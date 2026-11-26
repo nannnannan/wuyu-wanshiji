@@ -1,0 +1,120 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renders the five zones, independent injection depths, stable hash and budget receipts (golden) 1`] = `
+{
+  "budget": {
+    "A": [
+      86,
+      2000,
+    ],
+    "B": [
+      190,
+      4000,
+    ],
+    "C": [
+      111,
+      4500,
+    ],
+    "D": [
+      119,
+      4500,
+    ],
+    "total": 15000,
+  },
+  "cache": {
+    "breakpoints": [
+      "Z1",
+      "Z2",
+      "history@a2",
+    ],
+  },
+  "contextHash": "sha256:c2f54ccdcef5c643d0aae4714d68b57bc7a56fabe26941f13cb91710d82037e0",
+  "messages": [
+    {
+      "cacheBreakpoint": true,
+      "kind": "system",
+      "text": "候舟不催人，裁定不改写。
+【职责】写玩家所能感知的事。对白用 @人物ID「对白」。不替玩家表达意愿，不改写裁定与已发生事实。
+【天理】仅有一条公开记录，日后可以再行核对。
+",
+      "zone": "Z1",
+    },
+    {
+      "cacheBreakpoint": true,
+      "kind": "system",
+      "text": "【场景与人物】
+玩家道果：归舟／炼气一层／道心澄明／执念「等待归舟」。
+【月门】仍活着，在前庭执剑当值
+【水寨】仅有一条公开记录，日后可以再行核对。
+【长青】仅有一条公开记录，日后可以再行核对。
+【青兰】仅有一条公开记录，日后可以再行核对。
+【宗课】仅有一条公开记录，日后可以再行核对。
+【桥规】仅有一条公开记录，日后可以再行核对。
+【渡时】仅有一条公开记录，日后可以再行核对。
+",
+      "zone": "Z2",
+    },
+    {
+      "kind": "system",
+      "text": "【长期记忆】
+",
+      "zone": "Z3a",
+    },
+    {
+      "kind": "turn",
+      "nodeId": "u1",
+      "role": "user",
+      "text": "玩家原话1",
+    },
+    {
+      "kind": "turn",
+      "nodeId": "a1",
+      "role": "assistant",
+      "text": "旁白原话1",
+    },
+    {
+      "kind": "turn",
+      "nodeId": "u2",
+      "role": "user",
+      "text": "玩家原话2",
+    },
+    {
+      "cacheBreakpoint": true,
+      "kind": "turn",
+      "nodeId": "a2",
+      "role": "assistant",
+      "text": "旁白原话2",
+    },
+    {
+      "depth": 1,
+      "kind": "injection",
+      "label": "state",
+      "text": "【当前状态，以此为准】星历1年 春／雨水／巳时；东苍；地点水寨；玩家境界炼气一层。
+",
+    },
+    {
+      "depth": 1,
+      "kind": "injection",
+      "label": "lore",
+      "text": "【寒灯】仅有一条公开记录，日后可以再行核对。
+【春粥】仅有一条公开记录，日后可以再行核对。
+【节灯】仅有一条公开记录，日后可以再行核对。
+",
+    },
+    {
+      "kind": "turn",
+      "role": "user",
+      "text": "青兰，寒灯呢？",
+    },
+    {
+      "depth": 0,
+      "kind": "injection",
+      "label": "tail",
+      "text": "【尾置指令】
+天道接梗：先把话说清。
+本轮主回应者：青兰；可插话：长青；其余在场者仅作背景，不抢戏。
+以人设和裁定优先于百科。用 @人物ID「对白」，留出玩家回应的位置。",
+    },
+  ],
+}
+`;

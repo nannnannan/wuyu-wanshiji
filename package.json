@@ -10,7 +10,10 @@
     "test": "vitest run",
     "verify": "pnpm run typecheck && pnpm run lint:deps && pnpm test",
     "seed": "node --disable-warning=ExperimentalWarning apps/server/src/cli/seed.ts",
-    "lore:get": "node --disable-warning=ExperimentalWarning apps/server/src/cli/lore-get.ts"
+    "lore:get": "node --disable-warning=ExperimentalWarning apps/server/src/cli/lore-get.ts",
+    "lore:probe": "node --disable-warning=ExperimentalWarning apps/server/src/cli/lore-probe.ts",
+    "ctx:build": "node --disable-warning=ExperimentalWarning apps/server/src/cli/ctx-build.ts",
+    "inspect": "node --disable-warning=ExperimentalWarning apps/server/src/cli/inspect.ts"
   },
   "devDependencies": {
     "@types/node": "24.10.9",

@@ -69,6 +69,7 @@ const inspectorCandidate = z.strictObject({
   id: text, tier: CandidateSchema.shape.tier, score: z.number().optional(),
   hits: z.array(inspectorHit).optional(), gates: z.array(GateResultSchema).optional(),
   placed: PlacementSchema.omit({ id: true }).optional(),
+  recursionDepth: CandidateSchema.shape.recursionDepth.optional(), reason: text.optional(),
 });
 export const InspectorSnapshotSchema = z.strictObject({
   turnId: text, profile: ProfileIdSchema, seed: count, contextHash: text, loreRevision: WorldRevisionSchema,
@@ -86,6 +87,8 @@ export const InspectorSnapshotSchema = z.strictObject({
     breakpoints: z.array(text), providerCacheRead: count.optional(), providerCacheWrite: count.optional(),
   }),
   verdict: VerdictSummarySchema.optional(),
+  vector: z.enum(['ok', 'disabled', 'timeout', 'unavailable']).optional(),
+  input: z.strictObject({ originalChars: count, usedChars: count }).optional(),
 });
 export type InspectorSnapshot = z.infer<typeof InspectorSnapshotSchema>;
 
@@ -102,11 +105,59 @@ export const AssembledContextSchema = z.strictObject({
 });
 export type AssembledContext = z.infer<typeof AssembledContextSchema>;
 
+export const PathNodeSchema = z.strictObject({
+  id: text, role: z.enum(['user', 'narrator', 'system_note']), speaker: text.nullable(),
+  contentCanon: z.string(), summary: z.string().nullable(), seasonIndex: count,
+  addressedNpcId: text.optional(),
+});
+export type PathNode = z.infer<typeof PathNodeSchema>;
+export const TurnActivationSchema = z.strictObject({
+  userNodeId: text, outputNodeId: text, loreId: text, granularity: GranularitySchema, seasonIndex: count,
+});
+export const MemorySummarySchema = z.strictObject({
+  id: positive, level: z.literal([1, 2, 3]), owner: text, fromNode: text.nullable(), toNode: text.nullable(),
+  seasonIndex: count, text: z.string(), supersededBy: positive.nullable(),
+});
+export const ContextBondSchema = z.strictObject({
+  id: positive, a: text, b: text, summary: text, sourceNode: text.nullable(), sealed: z.boolean(),
+});
+export const ContextFactSchema = z.strictObject({
+  subject: text, predicate: text, object: text, nodeId: text.nullable().optional(), entryId: text.optional(),
+});
+export type TurnActivation = z.infer<typeof TurnActivationSchema>;
+export type MemorySummary = z.infer<typeof MemorySummarySchema>;
+export type ContextBond = z.infer<typeof ContextBondSchema>;
+export type ContextFact = z.infer<typeof ContextFactSchema>;
+
 // A data snapshot, not a database handle or a state mutation capability.
 export const ReadSnapshotSchema = z.strictObject({
   headNodeId: text, loreRevision: WorldRevisionSchema, state: StateSnapshotSchema.readonly(),
   messages: z.array(CanonicalMessageSchema.readonly()).readonly(),
   flags: z.record(text, FlagValueSchema).readonly(),
+  // Path in oldest-first order, pinned to headNodeId. Legacy snapshots can supply only messages.
+  path: z.array(PathNodeSchema.readonly()).readonly().optional(),
+  currentUserNodeId: text.optional(),
+  turnActivations: z.array(TurnActivationSchema.readonly()).readonly().optional(),
+  playerName: text.optional(),
+  playerFactionId: text.optional(),
+  activeEventIds: z.array(text).readonly().optional(),
+  sceneSummary: z.string().optional(),
+  npcMeta: z.record(text, z.strictObject({
+    entityId: text.optional(), title: text.optional(), initiative: z.number().optional(),
+    state: StateSnapshotSchema.shape.player.optional(),
+  })).readonly().optional(),
+  memory: z.strictObject({
+    summaries: z.array(MemorySummarySchema).readonly().optional(),
+    bonds: z.array(ContextBondSchema).readonly().optional(),
+    facts: z.array(ContextFactSchema).readonly().optional(),
+    thread: z.array(PathNodeSchema.readonly()).readonly().optional(),
+    episodes: z.array(z.strictObject({ owner: text, text, nodeId: text.nullable() })).readonly().optional(),
+    chronicle: z.array(z.strictObject({ region: RegionSchema, seasonIndex: count, text })).readonly().optional(),
+    attempts: z.array(z.string()).readonly().optional(),
+    priorSteps: z.array(z.string()).readonly().optional(),
+  }).readonly().optional(),
+  verdict: VerdictSummarySchema.extend({ guidance: z.string().optional() }).optional(),
+  turnId: text.optional(),
 }).readonly();
 export type ReadSnapshot = z.infer<typeof ReadSnapshotSchema>;
 export const AssembleSchema = z.function({

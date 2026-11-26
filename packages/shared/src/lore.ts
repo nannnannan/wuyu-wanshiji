@@ -18,6 +18,7 @@ export const BindRuleSchema = z.strictObject({
   locations: z.array(text).optional(), npcs: z.array(text).optional(),
   seasons: z.array(SeasonSchema).optional(), solarTerms: z.array(SolarTermSchema).optional(),
   events: z.array(text).optional(),
+  factions: z.array(text).optional(),
 });
 export type BindRule = z.infer<typeof BindRuleSchema>;
 export const SecretGateSchema = z.strictObject({

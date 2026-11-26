@@ -2,6 +2,14 @@ import { LoreIdSchema, PublicLoreEntrySchema } from '@wuyu/shared';
 import type { PublicLoreEntry } from '@wuyu/shared';
 import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
 
+export { compareText, normalizeKey } from './automaton.ts';
+export type { IndexedKey, KeyMatch } from './automaton.ts';
+export { LoreIndex, readSaveLore } from './lore-index.ts';
+export type { Bindings, BoundHit, DynamicLore, EntryBody, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, RelationEdge, SaveLore } from './lore-index.ts';
+export { readSavePath } from './save-context.ts';
+export { createVectorRecall, requestVector, VectorMatrix } from './vector.ts';
+export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
+
 // Select the public projection in SQL. No secret-related column or metadata is read here.
 const publicColumns = [
   'id', 'category', 'title', 'region', 'location_id', 'faction_id', 'alignment', 'importance',

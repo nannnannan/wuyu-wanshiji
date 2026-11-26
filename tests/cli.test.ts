@@ -3,7 +3,7 @@ import { existsSync, writeFileSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
 import { expect, it } from 'vitest';
 import { WORKSPACE_ROOT } from '../apps/server/src/infra/paths/index.ts';
-import { LoreGetResponseSchema } from '../packages/shared/src/index.ts';
+import { InspectorDiffSchema, InspectorSnapshotSchema, LoreGetResponseSchema } from '../packages/shared/src/index.ts';
 import { makeBundle, npcId, privateText, tempDirectory } from './helpers.ts';
 
 function pnpmCommand(): [string, ...string[]] {
@@ -69,6 +69,38 @@ it('seeds, reseeds and reads the actual root pnpm commands in an isolated databa
     expect(invalid.status).toBe(1);
     expect(invalid.stderr).toContain('Invalid seed bundle JSON');
     expect(invalid.stdout + invalid.stderr).not.toContain(privateText);
+  } finally {
+    temp.cleanup();
+  }
+});
+
+it('runs recall, context assembly, and Inspector JSON/gzip diff through the root CLI scripts', { timeout: 60_000 }, () => {
+  const temp = tempDirectory();
+  try {
+    const fixture = join(temp.path, 'lore.json');
+    writeFileSync(fixture, JSON.stringify(makeBundle()), 'utf8');
+    const seeded = runPnpm(temp.path, 'seed', fixture);
+    expect(seeded.status, seeded.stderr).toBe(0);
+    const probe = runPnpm(temp.path, 'lore:probe', '师姐，聚气丹怎么炼？');
+    expect(probe.status, probe.stderr).toBe(0);
+    expect(JSON.parse(probe.stdout).matches).toContainEqual(expect.objectContaining({
+      id: 'dyn.demo.qi_gathering', source: 'dynamic', tier: 1,
+    }));
+    const gzip = join(temp.path, '当前.gz');
+    const json = join(temp.path, '上一轮.json');
+    const context = runPnpm(temp.path, 'ctx:build', '--profile', 'narrator', '--input', '师姐，聚气丹怎么炼？', '--snapshot', gzip);
+    expect(context.status, context.stderr).toBe(0);
+    const payload = JSON.parse(context.stdout);
+    expect(payload.contextHash).toMatch(/^sha256:[0-9a-f]{64}$/u);
+    const inspector = InspectorSnapshotSchema.parse(payload.inspector);
+    const full = runPnpm(temp.path, 'inspect', gzip);
+    expect(full.status, full.stderr).toBe(0);
+    expect(InspectorSnapshotSchema.parse(JSON.parse(full.stdout))).toEqual(inspector);
+    writeFileSync(json, JSON.stringify({ ...inspector, turnId: 'previous', candidates: [] }), 'utf8');
+    const diff = runPnpm(temp.path, 'inspect', gzip, '--diff', json);
+    expect(diff.status, diff.stderr).toBe(0);
+    expect(InspectorDiffSchema.parse(JSON.parse(diff.stdout)).added.map(({ id }) => id)).toContain('dyn.demo.qi_gathering');
+    expect(context.stdout).not.toContain(privateText);
   } finally {
     temp.cleanup();
   }
