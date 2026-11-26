@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "authoritySchema": "tavernweave/project-orchestration/v1",
+  "projectId": "wuyu-wanshiji",
+  "title": "五域万世纪",
+  "profile": "blueprint-set",
+  "state": "brainstorm-candidate",
+  "authorityFile": "总设计案.md",
+  "nextFile": "NEXT.md",
+  "blueprintPolicy": {
+    "masterFile": "蓝图集/BLUEPRINT_INDEX.md",
+    "maxDepth": 2,
+    "maxChildren": 5,
+    "runtimePersistentBlueprintBudget": 0,
+    "blueprints": [
+      {
+        "id": "BP-ROOT",
+        "path": "蓝图集/BLUEPRINT_INDEX.md",
+        "parentId": null,
+        "depth": 1,
+        "status": "candidate"
+      }
+    ]
+  },
+  "runtimeRefinementPolicy": {
+    "trigger": "observed-problem-or-failed-exit-condition",
+    "maxDepth": 1,
+    "maxOpenBranches": 1,
+    "persistent": false,
+    "mayExpandProductScope": false,
+    "mustReturnToParent": true
+  },
+  "runtimeRefinements": [],
+  "discussionDirections": [
+    {
+      "id": "product-form-and-multiplayer",
+      "title": "产品形态与单机/联机起步策略",
+      "level": "foundational",
+      "roundLimit": 4,
+      "roundsUsed": 1,
+      "status": "frozen"
+    },
+    {
+      "id": "time-clock-and-ruling-engine",
+      "title": "双层固定时间流速、离线规则与天道裁判机制",
+      "level": "foundational",
+      "roundLimit": 4,
+      "roundsUsed": 3,
+      "status": "frozen"
+    },
+    {
+      "id": "gameplay-ui-and-companionship",
+      "title": "日常交互形态、陪伴关系与高定新中式视听目标",
+      "level": "core",
+      "roundLimit": 3,
+      "roundsUsed": 3,
+      "status": "frozen"
+    },
+    {
+      "id": "lorebook-library-and-multi-agent",
+      "title": "万条级词条母库建设、多路 AI 推演与多通道模型分派",
+      "level": "core",
+      "roundLimit": 3,
+      "roundsUsed": 3,
+      "status": "frozen"
+    },
+    {
+      "id": "worldbuilding-obsession-and-reincarnation",
+      "title": "五域定名、执念与正魔一体三重设计、地府轮回闭环",
+      "level": "core",
+      "roundLimit": 3,
+      "roundsUsed": 3,
+      "status": "frozen"
+    },
+    {
+      "id": "engineering-backbone-and-delivery",
+      "title": "工程主干、单账本规则与首步落盘策略",
+      "level": "standard",
+      "roundLimit": 2,
+      "roundsUsed": 1,
+      "status": "frozen"
+    }
+  ],
+  "frontendDecision": {
+    "recommended": "independent-ui",
+    "fit": "suitable",
+    "reason": "《五域万世纪》定位为脱离 SillyTavern 的独立修仙大世界应用，需要承载万条级世界书检索、双层固定时间窗口、传音玉简后台主动消息、可交互水墨五域舆图、道果心境卷轴与高定新中式视听表现，酒馆内嵌界面已无法承载。",
+    "fallback": "首期可先以干净的新中式文字叙事主舞台 + 轻量侧栏跑通核心闭环，立绘、水墨舆图交互特效与配乐按既定插槽分阶段升级至旗舰标准。",
+    "reopenWhen": "若进入实际界面开发前发现浏览器性能、离线存储或桌面端打包边界变化，或联机底座引入新的客户端状态同步要求时重新评估。",
+    "driverOverride": false,
+    "prototypeGateRequired": true,
+    "realHostGateRequired": true
+  },
+  "acceptance": {
+    "automated": "not-run",
+    "staticPreview": "not-run",
+    "realHost": "pending",
+    "driver": {
+      "status": "pending",
+      "source": "driver"
+    }
+  }
+}
