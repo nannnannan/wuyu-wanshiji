@@ -1,0 +1,57 @@
+import { LoreIdSchema, PublicLoreEntrySchema } from '@wuyu/shared';
+import type { PublicLoreEntry } from '@wuyu/shared';
+import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
+
+// Select the public projection in SQL. No secret-related column or metadata is read here.
+const publicColumns = [
+  'id', 'category', 'title', 'region', 'location_id', 'faction_id', 'alignment', 'importance',
+  'activation', 'priority', 'realm_visibility', 'summary_compact', 'content_core',
+  'body_json', 'bind_json', 'match_json', 'recursion', 'group_key', 'group_priority', 'group_override',
+  'group_weight', 'timed_json', 'flavor_prob', 'profiles', 'status', 'version', 'schema_version', 'batch_id', 'updated_at',
+].join(', ');
+
+function json(value: DbValue | undefined): unknown {
+  if (typeof value !== 'string') throw new Error('Invalid stored lore JSON column');
+  try {
+    return JSON.parse(value) as unknown;
+  } catch {
+    throw new Error('Invalid stored lore JSON column');
+  }
+}
+
+export function getPublicLore(db: ReadonlyDb, id: string): PublicLoreEntry | undefined {
+  if (!LoreIdSchema.safeParse(id).success) return undefined;
+  const row = db.get('SELECT ' + publicColumns + " FROM lore_entries WHERE id = ? AND status = 'canon'", id);
+  if (!row) return undefined;
+  const parsed = PublicLoreEntrySchema.safeParse({
+    ...row,
+    body_json: json(row.body_json), bind_json: json(row.bind_json),
+    match_json: json(row.match_json), timed_json: json(row.timed_json),
+    keys: db.all('SELECT key, kind, weight FROM lore_keys WHERE entry_id = ? ORDER BY kind, key', id),
+  });
+  if (!parsed.success) throw new Error('Invalid stored public lore entry');
+  return parsed.data;
+}
+
+export function searchPublicLore(db: ReadonlyDb, input: string, limit = 20): PublicLoreEntry[] {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('Invalid lore query limit');
+  const query = input.trim();
+  if (query.includes('\0')) return [];
+  const length = [...query].length;
+  if (length < 2) return [];
+
+  const rows = length === 2
+    ? db.all(`
+        SELECT e.id FROM lore_keys AS k JOIN lore_entries AS e ON e.id = k.entry_id
+        WHERE e.status = 'canon' AND k.key = ? AND k.kind IN ('primary', 'alias')
+        GROUP BY e.id ORDER BY max(k.weight) DESC, e.id LIMIT ?
+      `, query, limit)
+    : db.all(`
+        SELECT e.id FROM lore_fts JOIN lore_entries AS e ON e.rowid = lore_fts.rowid
+        WHERE lore_fts MATCH ? AND e.status = 'canon' ORDER BY bm25(lore_fts), e.id LIMIT ?
+      `, '"' + query.replaceAll('"', '""') + '"', limit);
+  return rows.flatMap(({ id }) => {
+    const entry = typeof id === 'string' ? getPublicLore(db, id) : undefined;
+    return entry ? [entry] : [];
+  });
+}

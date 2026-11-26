@@ -1,0 +1,34 @@
+[
+  {
+    "id": "strip-leading-think",
+    "stage": "output",
+    "pattern": "^\\s*<think\\b[^>]*>[\\s\\S]*?</think\\s*>\\s*",
+    "flags": "i",
+    "replace": "",
+    "enabled": true
+  },
+  {
+    "id": "strip-leading-analysis-tag",
+    "stage": "output",
+    "pattern": "^\\s*<analysis\\b[^>]*>[\\s\\S]*?</analysis\\s*>\\s*",
+    "flags": "i",
+    "replace": "",
+    "enabled": true
+  },
+  {
+    "id": "strip-legacy-mood-presentation",
+    "stage": "prompt",
+    "pattern": "</?mood-ripple(?:\\s[^>]*)?>",
+    "flags": "gi",
+    "replace": "",
+    "enabled": true
+  },
+  {
+    "id": "strip-empty-display-marker",
+    "stage": "display",
+    "pattern": "^\\[\\[segment-break\\]\\]\\s*$",
+    "flags": "gm",
+    "replace": "",
+    "enabled": true
+  }
+]

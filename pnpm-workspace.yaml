@@ -1,0 +1,12 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+storeDir: .pnpm-store
+cacheDir: .pnpm-store/cache
+
+# Vitest's Rollup uses its WASM distribution so the workspace installs no Node addons.
+overrides:
+  rollup: npm:@rollup/wasm-node@4.53.3
+  vite: 7.3.1
+ignoreScripts: true

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "probeStatus": "unverified",
+  "rules": [
+    {
+      "provider": "openai_compat",
+      "modelPattern": ".*",
+      "temperature": false,
+      "topP": false,
+      "exclusiveTempTopP": false,
+      "topK": false,
+      "maxOutputField": "max_completion_tokens",
+      "thinkingStyle": "none",
+      "minCacheTokens": 1024,
+      "jsonMode": "none",
+      "midSystem": false
+    },
+    {
+      "provider": "gemini",
+      "modelPattern": ".*",
+      "temperature": false,
+      "topP": false,
+      "exclusiveTempTopP": false,
+      "topK": false,
+      "maxOutputField": "maxOutputTokens",
+      "thinkingStyle": "none",
+      "jsonMode": "none",
+      "midSystem": false
+    },
+    {
+      "provider": "anthropic",
+      "modelPattern": ".*",
+      "temperature": false,
+      "topP": false,
+      "exclusiveTempTopP": true,
+      "topK": false,
+      "maxOutputField": "max_tokens",
+      "thinkingStyle": "none",
+      "jsonMode": "none",
+      "midSystem": false
+    }
+  ],
+  "notes": "未探活时的保守起点，不表示某家真实模型已通过契约检查。详细能力与缓存阈值留到 S4 按通道验证。"
+}
