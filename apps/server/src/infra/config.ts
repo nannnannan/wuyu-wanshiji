@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BudgetCharsSchema, ChannelSettingsRequestSchema, ProfileBindingSchema, ProfileIdSchema, PublicConfigSchema } from '@wuyu/shared';
-import type { PublicConfig } from '@wuyu/shared';
+import type { ChannelSettingsRequest, ProfileBinding, ProfileId, PublicConfig } from '@wuyu/shared';
 import { z } from 'zod';
 import { resolveDataDirectory } from './paths/index.ts';
 
@@ -20,10 +20,13 @@ const localConfig = z.strictObject({
   }
 });
 type LocalConfig = z.infer<typeof localConfig>;
+export type RouterSettings = Pick<LocalConfig, 'channels' | 'bindings'>;
+
+export class InvalidLocalConfig extends Error {}
 
 function validate(input: unknown): LocalConfig {
   const result = localConfig.safeParse(input);
-  if (!result.success) throw new Error('Invalid local config');
+  if (!result.success) throw new InvalidLocalConfig('Invalid local config');
   return result.data;
 }
 
@@ -61,14 +64,41 @@ export function readPublicConfig(dataDirectory = resolveDataDirectory()): Public
 }
 
 /** Server-side bootstrap only. Use readPublicConfig for anything returned to clients. */
-export function readRouterSettings(dataDirectory = resolveDataDirectory()): Pick<LocalConfig, 'channels' | 'bindings'> {
+export function readRouterSettings(dataDirectory = resolveDataDirectory()): RouterSettings {
   const { channels, bindings } = readLocalConfig(dataDirectory);
   return { channels, bindings };
 }
 
 export function writeLocalConfig(input: unknown, dataDirectory = resolveDataDirectory()): PublicConfig {
+  return updateConfig(input, dataDirectory).publicConfig;
+}
+
+interface ConfigUpdate {
+  publicConfig: PublicConfig;
+  routerSettings: RouterSettings;
+}
+
+/** Write the public channel list without treating an omitted credential as a rotation. */
+export function writeChannelSettings(channels: ChannelSettingsRequest, dataDirectory = resolveDataDirectory()): ConfigUpdate {
+  const previous = readLocalConfig(dataDirectory);
+  const stored = new Map(previous.channels.map((channel) => [channel.id, channel]));
+  return updateConfig({ ...previous, channels: channels.map((channel) => {
+    if (channel.apiKey !== undefined || channel.apiKeyRef !== undefined) return channel;
+    const existing = stored.get(channel.id);
+    if (existing?.apiKey !== undefined) return { ...channel, apiKey: existing.apiKey };
+    if (existing?.apiKeyRef !== undefined) return { ...channel, apiKeyRef: existing.apiKeyRef };
+    return channel;
+  }) }, dataDirectory);
+}
+
+export function writeProfileBinding(id: ProfileId, binding: ProfileBinding, dataDirectory = resolveDataDirectory()): ConfigUpdate {
+  const previous = readLocalConfig(dataDirectory);
+  return updateConfig({ ...previous, bindings: { ...previous.bindings, [id]: binding } }, dataDirectory);
+}
+
+function updateConfig(input: unknown, dataDirectory: string): ConfigUpdate {
   const config = validate(input);
-  const response = project(config);
+  const publicConfig = project(config);
   const target = join(dataDirectory, 'config.json');
   const staging = join(dataDirectory, '.config-' + randomUUID() + '.tmp');
   let staged = false;
@@ -89,5 +119,5 @@ export function writeLocalConfig(input: unknown, dataDirectory = resolveDataDire
     }
     throw new Error('Could not write local config');
   }
-  return response;
+  return { publicConfig, routerSettings: { channels: config.channels, bindings: config.bindings } };
 }

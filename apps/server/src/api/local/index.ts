@@ -1,0 +1,82 @@
+import { Hono } from 'hono';
+import { ChannelProbeResponseSchema } from '@wuyu/shared';
+import type { Candidate, LoreSearchRequest } from '@wuyu/shared';
+import { getPublicLore, searchPublicLore } from '../../domain/lore/read/index.ts';
+import { InvalidLocalConfig, readPublicConfig, writeChannelSettings, writeProfileBinding } from '../../infra/config.ts';
+import type { RouterSettings } from '../../infra/config.ts';
+import { readLoreRevision } from '../../infra/db/read/index.ts';
+import type { ReadonlyDb } from '../../infra/db/read/index.ts';
+import { RouterError } from '../../infra/router/index.ts';
+import type { ModelRouter } from '../../infra/router/index.ts';
+import { ApiFault, jsonRoute } from '../http/index.ts';
+
+interface LocalRouteOptions {
+  readonly world: ReadonlyDb;
+  readonly dataDirectory: string;
+  readonly router: Pick<ModelRouter, 'probeChannel' | 'updateSettings'>;
+  readonly signal: AbortSignal;
+}
+
+function search(db: ReadonlyDb, { query, filters }: LoreSearchRequest): Candidate[] {
+  const channel = [...query.trim()].length === 2 ? 'keyword' : 'fts';
+  return searchPublicLore(db, query, 100).filter((entry) =>
+    (!filters.categories || filters.categories.includes(entry.category))
+    && (!filters.regions || filters.regions.includes(entry.region))
+    && (filters.realmVisibilityMax === undefined || entry.realm_visibility <= filters.realmVisibilityMax),
+  ).slice(0, 20).map((entry, index) => {
+    // Preserve the underlying search order. These are public search hits, not in-turn activations.
+    const score = 1 / (1 + index);
+    return { id: entry.id, source: 'master', category: entry.category, tier: 3, score,
+      hits: [{ channel, detail: channel, raw: score }], gates: [], recursionDepth: 0 };
+  });
+}
+
+export function createLocalRoutes({ world, dataDirectory, router, signal }: LocalRouteOptions) {
+  function update<T extends { routerSettings: RouterSettings }>(persist: () => T): T {
+    try {
+      const result = persist();
+      router.updateSettings(result.routerSettings);
+      return result;
+    } catch (error) {
+      if (error instanceof InvalidLocalConfig) throw new ApiFault('INVALID_SETTINGS');
+      throw error;
+    }
+  }
+
+  return new Hono()
+    .get('/api/health', jsonRoute('GET /api/health', () => ({
+      ok: true, loreRevision: readLoreRevision(world), node: process.version, sqlite: process.versions.sqlite ?? 'unknown',
+    })))
+    .get('/api/settings/channels', jsonRoute('GET /api/settings/channels', () => readPublicConfig(dataDirectory).channels))
+    .put('/api/settings/channels', jsonRoute('PUT /api/settings/channels', ({ body }) =>
+      update(() => writeChannelSettings(body, dataDirectory)).publicConfig.channels))
+    .post('/api/channels/:id/probe', jsonRoute('POST /api/channels/:id/probe', async ({ params }, c) => {
+      if (!readPublicConfig(dataDirectory).channels.some((channel) => channel.id === params.id)) throw new ApiFault('NOT_FOUND');
+      try {
+        const probe = await router.probeChannel(params.id, { signal: AbortSignal.any([signal, c.req.raw.signal]) });
+        return ChannelProbeResponseSchema.parse(probe);
+      } catch (error) {
+        if (error instanceof RouterError) {
+          if (error.kind === 'auth') throw new ApiFault('UPSTREAM_AUTH');
+          if (error.kind === 'quota') throw new ApiFault('UPSTREAM_QUOTA');
+          if (error.kind === 'retryable') throw new ApiFault('UPSTREAM_RETRYABLE');
+        }
+        throw new ApiFault('UPSTREAM_UNAVAILABLE');
+      }
+    }))
+    .get('/api/profiles/:id/binding', jsonRoute('GET /api/profiles/:id/binding', ({ params }) => {
+      const binding = readPublicConfig(dataDirectory).bindings[params.id];
+      if (!binding) throw new ApiFault('NOT_FOUND');
+      return binding;
+    }))
+    .put('/api/profiles/:id/binding', jsonRoute('PUT /api/profiles/:id/binding', ({ params, body }) => {
+      update(() => writeProfileBinding(params.id, body, dataDirectory));
+      return body;
+    }))
+    .post('/api/lore/search', jsonRoute('POST /api/lore/search', ({ body }) => search(world, body)))
+    .get('/api/lore/:id', jsonRoute('GET /api/lore/:id', ({ params }) => {
+      const lore = getPublicLore(world, params.id);
+      if (!lore) throw new ApiFault('NOT_FOUND');
+      return lore;
+    }));
+}

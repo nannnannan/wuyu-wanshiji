@@ -9,6 +9,7 @@
     "lint:deps": "depcruise --config .dependency-cruiser.cjs packages apps && node scripts/check-writer-exports.ts",
     "test": "vitest run",
     "verify": "pnpm run typecheck && pnpm run lint:deps && pnpm test",
+    "dev:server": "node --disable-warning=ExperimentalWarning apps/server/src/api/start.ts --dev",
     "seed": "node --disable-warning=ExperimentalWarning apps/server/src/cli/seed.ts",
     "lore:get": "node --disable-warning=ExperimentalWarning apps/server/src/cli/lore-get.ts",
     "lore:probe": "node --disable-warning=ExperimentalWarning apps/server/src/cli/lore-probe.ts",

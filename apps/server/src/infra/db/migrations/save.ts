@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { SaveModeSchema, TimestampSchema, WorldRevisionSchema } from '@wuyu/shared';
 import type { SaveMode } from '@wuyu/shared';
 import { metadataInt, readDatabaseVersion, readMetadata } from '../database-version.ts';
@@ -18,7 +19,7 @@ export interface SaveMetadata {
   worldMasterRevision: number;
   createdAt: string;
   tz: string;
-  dayBoundaryHour: 4;
+  dayBoundaryHour: number;
 }
 
 function validTz(tz: string): string {
@@ -35,7 +36,8 @@ function saveMetadata(db: Db): SaveMetadata {
   const fromDb = (key: string) => readMetadata(db, 'save', key);
   const mode = SaveModeSchema.safeParse(fromDb('mode'));
   const createdAt = TimestampSchema.safeParse(fromDb('created_at'));
-  if (!mode.success || !createdAt.success || fromDb('day_boundary_hour') !== '4') {
+  const dayBoundaryHour = metadataInt(fromDb('day_boundary_hour') ?? '4');
+  if (!mode.success || !createdAt.success || dayBoundaryHour > 23) {
     throw new Error('Invalid save initialization metadata');
   }
   return {
@@ -43,7 +45,7 @@ function saveMetadata(db: Db): SaveMetadata {
     schemaVersion: metadataInt(fromDb('schema_version')),
     worldMasterRevision: metadataInt(fromDb('world_master_revision')),
     tz: validTz(fromDb('tz') ?? ''),
-    dayBoundaryHour: 4,
+    dayBoundaryHour,
   };
 }
 
@@ -67,5 +69,22 @@ export function migrateSave(db: Db, initialization?: SaveInitialization): SaveMe
     const existing = saveMetadata(db);
     if (initialization && initialization.mode !== existing.mode) throw new Error('Save mode is immutable');
     return existing;
+  });
+}
+
+// Explicit opt-in. migrateSave still creates precisely the V1 schema.
+export function upgradeSaveV2(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version === 0) throw new Error('Initialize the V1 save before upgrading it');
+    saveMetadata(db);
+    if (version === 1) {
+      db.exec(readFileSync(new URL('save-v2.sql', import.meta.url), 'utf8'));
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (2, ?)', at);
+      db.run("UPDATE save_meta SET value = '2' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 2');
+    }
+    return saveMetadata(db);
   });
 }

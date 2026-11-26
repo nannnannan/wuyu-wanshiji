@@ -130,14 +130,15 @@ export function createVectorRecall(matrix: VectorMatrix, embed: EmbeddingProvide
   }
   return async (query, view) => {
     if (!query.text.trim()) return { status: 'disabled', ...empty };
-    const result = await resolve(query.text);
-    if (result.status !== 'ok') return { status: result.status, ...empty };
     const mask = matrix.mask((id) => {
       const entry = view.get(id);
       return !!entry && entry.source === 'master' && entry.status === 'canon' && entry.activation !== 'manual'
         && (entry.region === query.region || entry.region === 'global') && entry.realm_visibility <= query.visibility
         && (entry.profiles === '*' || entry.profiles.split(',').includes(query.profile));
     });
+    if (!mask.some(Boolean)) return { status: 'ok', ...empty };
+    const result = await resolve(query.text);
+    if (result.status !== 'ok') return { status: result.status, ...empty };
     return { status: 'ok', hits: matrix.topK(result.value, mask) };
   };
 }

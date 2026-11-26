@@ -1,0 +1,100 @@
+import { TreeNodeSchema } from '@wuyu/shared';
+import type { PathNode, TreeNode, TreeQuery, TreeSlice, TurnActivation } from '@wuyu/shared';
+import type { DbReader, DbRow } from '../../infra/db/read/index.ts';
+
+export interface StoryNode extends TreeNode {
+  contentRaw: string;
+  summary: string | null;
+  sceneId: string | null;
+  taint: string | null;
+}
+
+const columns = `n.id, n.parent_id AS parentId, n.role, n.speaker, n.season_index AS seasonIndex,
+  n.content_canon AS content, n.hidden, n.edited, n.sealed, n.created_at AS createdAt,
+  n.swipe_group AS swipeGroup, n.swipe_index AS swipeIndex, n.content_raw AS contentRaw, n.summary, n.scene_id AS sceneId, n.taint`;
+function mapNode(row: DbRow): StoryNode {
+  const { contentRaw, summary, sceneId, taint, hidden, edited, sealed, swipeGroup, swipeIndex, ...rest } = row;
+  if (typeof contentRaw !== 'string' || !(summary === null || typeof summary === 'string')
+    || !(sceneId === null || typeof sceneId === 'string') || !(taint === null || typeof taint === 'string')) throw new Error('Invalid stored tree node');
+  return {
+    ...TreeNodeSchema.parse({ ...rest, hidden: hidden === 1, edited: edited === 1, sealed: sealed === 1,
+      ...(swipeGroup === null ? {} : { swipeGroup }), ...(swipeIndex === null ? {} : { swipeIndex }) }),
+    contentRaw, summary, sceneId, taint,
+  };
+}
+
+export function readNode(db: DbReader, id: string): StoryNode | undefined {
+  const row = db.get('SELECT ' + columns + ' FROM nodes n WHERE n.id = ?', id);
+  return row ? mapNode(row) : undefined;
+}
+
+export function activeHead(db: DbReader): string | null {
+  const id = db.get('SELECT node_id FROM heads WHERE is_active = 1')?.node_id;
+  return typeof id === 'string' ? id : null;
+}
+
+const ancestry = `WITH RECURSIVE path(id) AS (
+  SELECT id FROM nodes WHERE id = ?
+  UNION SELECT n.parent_id FROM nodes n JOIN path p ON n.id = p.id WHERE n.parent_id IS NOT NULL
+)`;
+
+// Hidden nodes still carry topology and historical state.
+export function readTreePath(db: DbReader, head: string): StoryNode[] {
+  const rows = db.all(ancestry + ' SELECT ' + columns + ' FROM nodes n JOIN path p ON p.id = n.id', head);
+  const nodes = new Map(rows.map((row) => [row.id, mapNode(row)] as const));
+  const path: StoryNode[] = [];
+  let current: string | null = head;
+  while (current !== null) {
+    const row = nodes.get(current);
+    if (!row) throw new Error('Invalid or missing save head path');
+    path.push(row);
+    nodes.delete(current);
+    current = row.parentId;
+  }
+  return path.reverse();
+}
+
+// Keep IDs in the prompt path for memory/activation bounds. Hidden prose and its speaker never enter the prompt.
+export function promptPath(path: readonly StoryNode[], currentUserNodeId?: string): PathNode[] {
+  return path.map((node) => {
+    const concealed = node.hidden && node.id !== currentUserNodeId;
+    return { id: node.id, role: concealed ? 'system_note' : node.role, speaker: concealed ? null : node.speaker,
+      contentCanon: concealed ? '' : node.content, summary: concealed ? null : node.summary, seasonIndex: node.seasonIndex };
+  });
+}
+
+export function readActivations(db: DbReader, path: readonly StoryNode[]): TurnActivation[] {
+  const ids = JSON.stringify(path.map(({ id }) => id));
+  return db.all(`SELECT r.user_node, r.output_node, a.lore_id, a.granularity, n.season_index
+    FROM turn_activations a JOIN turn_runs r ON r.id = a.turn_id JOIN nodes n ON n.id = r.output_node
+    WHERE r.status = 'done' AND r.output_node IN (SELECT value FROM json_each(?))
+    ORDER BY a.lore_id, r.user_node, r.output_node`, ids).map((row) => ({
+    userNodeId: String(row.user_node), outputNodeId: String(row.output_node), loreId: String(row.lore_id),
+    granularity: Number(row.granularity) as TurnActivation['granularity'], seasonIndex: Number(row.season_index),
+  }));
+}
+
+export function readTree(db: DbReader, query: TreeQuery = {}): TreeSlice {
+  const head = activeHead(db);
+  const from = query.from ?? (head ? readTreePath(db, head)[0]?.id : undefined);
+  if (!from) return { nodes: [], activeHead: head, truncated: false };
+  if (!readNode(db, from)) throw new Error('Invalid or missing save head path');
+  const limit = 500;
+  const depth = Math.min(query.depth ?? 100, 100);
+  const rows = db.all(`WITH RECURSIVE subtree(id, level) AS (
+      SELECT ?, 0 UNION ALL SELECT n.id, s.level + 1 FROM nodes n JOIN subtree s ON n.parent_id = s.id
+      WHERE s.level <= ? LIMIT ?
+    )
+    SELECT ${columns}, s.level FROM nodes n JOIN subtree s ON s.id = n.id
+    ORDER BY s.level, n.created_at, n.swipe_index, n.id`, from, depth, limit + 1);
+  return { activeHead: head, truncated: rows.length > limit || rows.some(({ level }) => Number(level) > depth),
+    nodes: rows.filter(({ level }) => Number(level) <= depth).slice(0, limit).map(({ level: _, ...row }) => {
+      const { contentRaw: _raw, summary: _summary, taint: _taint, sceneId: _scene, ...node } = mapNode(row);
+      return node;
+    }) };
+}
+
+export function readCheckpoints(db: DbReader) {
+  return db.all('SELECT name, node_id AS nodeId, created_at AS createdAt FROM checkpoints ORDER BY name')
+    .map(({ name, nodeId, createdAt }) => ({ name: String(name), nodeId: String(nodeId), createdAt: String(createdAt) }));
+}

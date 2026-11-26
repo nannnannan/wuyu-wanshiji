@@ -89,6 +89,10 @@ export const InspectorSnapshotSchema = z.strictObject({
   verdict: VerdictSummarySchema.optional(),
   vector: z.enum(['ok', 'disabled', 'timeout', 'unavailable']).optional(),
   input: z.strictObject({ originalChars: count, usedChars: count }).optional(),
+  stateWrites: z.array(z.strictObject({
+    source: z.enum(['judge', 'extractor']), status: z.enum(['accepted', 'rejected']), reason: text.optional(),
+  })).optional(),
+  output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text) }).optional(),
 });
 export type InspectorSnapshot = z.infer<typeof InspectorSnapshotSchema>;
 

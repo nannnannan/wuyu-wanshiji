@@ -1,6 +1,7 @@
 import type { DbReader } from './types.ts';
 
 export const SCHEMA_VERSION = 1;
+export const SAVE_SCHEMA_VERSION = 2;
 export type DatabaseKind = 'world' | 'save';
 
 export function metadataTable(kind: DatabaseKind): 'meta' | 'save_meta' {
@@ -21,9 +22,10 @@ export function metadataInt(value: string | undefined): number {
 }
 
 export function readDatabaseVersion(db: DbReader, kind: DatabaseKind): number {
+  const supported = kind === 'save' ? SAVE_SCHEMA_VERSION : SCHEMA_VERSION;
   const native = db.get('PRAGMA user_version')?.user_version;
   if (typeof native !== 'number' || native < 0) throw new Error('Invalid SQLite user_version');
-  if (native > SCHEMA_VERSION) throw new Error('Unsupported future database schema version');
+  if (native > supported) throw new Error('Unsupported future database schema version');
 
   const objects = new Set(db.all("SELECT name FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'")
     .map((row) => row.name));
@@ -34,12 +36,12 @@ export function readDatabaseVersion(db: DbReader, kind: DatabaseKind): number {
     return 0;
   }
   const versions = db.all('SELECT version FROM schema_migrations ORDER BY version').map((row) => row.version);
-  if (versions.some((version) => typeof version === 'number' && version > SCHEMA_VERSION)) {
+  if (versions.some((version) => typeof version === 'number' && version > supported)) {
     throw new Error('Unsupported future database schema version');
   }
   if (!objects.has(metadataTable(kind))) throw new Error('Database metadata table is missing');
   const metadata = metadataInt(readMetadata(db, kind, 'schema_version'));
-  if (metadata > SCHEMA_VERSION) throw new Error('Unsupported future database schema version');
+  if (metadata > supported) throw new Error('Unsupported future database schema version');
   if (native === 0 || metadata !== native || versions.length !== native
     || versions.some((version, index) => version !== index + 1)) {
     throw new Error('Inconsistent database schema version');

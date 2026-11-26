@@ -6,6 +6,7 @@ import { createTokenEstimator } from '../index.ts';
 import { anthropic } from './adapters/anthropic.ts';
 import { gemini } from './adapters/gemini.ts';
 import { openaiCompat } from './adapters/openai-compat.ts';
+import { observeScopedAttempt } from './attempt-scope.ts';
 import { CapsStore, requestUsed } from './caps.ts';
 import { createCassetteFetch } from './cassette.ts';
 import { PriorityQueue } from './queue.ts';
@@ -23,6 +24,7 @@ const targetKey = (target: ModelTarget) => JSON.stringify([target.channel, targe
 type EventSink = (event: StreamEvent) => void;
 type RetryBudget = { transient: number; parameter: boolean };
 type BindingTarget = Pick<ModelSpec, 'channel' | 'model'>;
+type RouterSettings = { channels: ReadonlyMap<string, ChannelWrite>; bindings: PublicConfig['bindings'] };
 const newBudget = (): RetryBudget => ({ transient: 0, parameter: false });
 
 export interface AttemptRecord extends ModelTarget {
@@ -71,8 +73,7 @@ function retryAfter(res: Response): number | undefined {
 }
 
 export class ModelRouter {
-  readonly #channels: Map<string, ChannelWrite>;
-  readonly #bindings: PublicConfig['bindings'];
+  #settings: RouterSettings = { channels: new Map(), bindings: {} };
   readonly #caps: CapsStore;
   readonly #queue: PriorityQueue;
   readonly #fetch: ModelFetch;
@@ -87,8 +88,7 @@ export class ModelRouter {
   readonly #estimator = createTokenEstimator();
 
   constructor(options: RouterOptions = {}) {
-    this.#channels = new Map(options.channels?.map((channel) => [channel.id, channel]));
-    this.#bindings = options.bindings ?? {};
+    this.updateSettings(options);
     this.#caps = options.caps ?? new CapsStore();
     this.#queue = new PriorityQueue(options.concurrency);
     this.#fetch = options.fetch ?? createCassetteFetch();
@@ -100,6 +100,30 @@ export class ModelRouter {
     this.#sleep = options.sleep ?? (async (ms, signal) => { await delay(ms, undefined, signal ? { signal } : {}); });
     this.#onAttempt = options.onAttempt;
     this.#onWarning = options.onWarning;
+  }
+
+  /** Apply persisted settings to future calls without draining or replacing the shared queue. */
+  updateSettings({ channels = [], bindings = {} }: Pick<RouterOptions, 'channels' | 'bindings'>): void {
+    this.#settings = { channels: new Map(channels.map((channel) => [channel.id, structuredClone(channel)])),
+      bindings: structuredClone(bindings) };
+  }
+
+  /** Resolve only an explicitly configured, embedding-capable channel for this exact model. */
+  embeddingTarget(model: string): ModelSpec | undefined {
+    const settings = this.#settings;
+    const bound = Object.values(settings.bindings).flatMap((binding) => binding ? [binding, ...binding.fallback] : []);
+    for (const channel of settings.channels.values()) {
+      if (!adapters[channel.kind].embedding || !(channel.models?.includes(model)
+        || bound.some((target) => target.channel === channel.id && target.model === model))) continue;
+      try {
+        const spec = this.#spec(channel.id, model, settings);
+        // Explicit compatible endpoints can be local and require no key.
+        if (spec.apiKey || (spec.kind === 'openai_compat' && spec.baseUrl)) return spec;
+      } catch (error) {
+        if (!(error instanceof RouterError) || error.kind !== 'auth') throw error;
+      }
+    }
+    return undefined;
   }
 
   refusalStats(profile: ProfileId): RefusalStats {
@@ -114,7 +138,8 @@ export class ModelRouter {
     if (call.signal?.aborted) return this.#deliver(call, resultFor('aborted'), options.onEvent, false);
     if (!Number.isSafeInteger(call.maxOutputTokens) || call.maxOutputTokens < 1) throw new RouterError('param');
     let chain: readonly (ModelSpec | BindingTarget)[];
-    try { chain = options.chain ?? this.#chain(call.profile); }
+    const settings = this.#settings;
+    try { chain = options.chain ?? this.#chain(call.profile, settings); }
     catch (error) {
       const failure = safeError(error, 'parse');
       if (call.profile === 'tiandao_judge') return this.#conservative(failure, options.onEvent);
@@ -130,7 +155,7 @@ export class ModelRouter {
         : undefined;
       try {
         checkAbort(call.signal);
-        const spec = 'kind' in target ? target : this.#spec(target.channel, target.model);
+        const spec = 'kind' in target ? target : this.#spec(target.channel, target.model, settings);
         const result = await this.#runTarget(call, spec, publish, () => published);
         if (!isRefused(result.stopReason)) return this.#deliver(call, result, options.onEvent, published);
         last = new RouterError('refusal', { stopReason: result.stopReason, partial: result });
@@ -258,9 +283,9 @@ export class ModelRouter {
       cacheProbe: { supported: readTokens > 0 || writeTokens > 0, readTokens, writeTokens } };
   }
 
-  #spec(channelId: string, model?: string): ModelSpec {
-    const channel = this.#channels.get(channelId);
-    const bound = Object.values(this.#bindings).filter((binding) => binding !== undefined)
+  #spec(channelId: string, model?: string, settings = this.#settings): ModelSpec {
+    const channel = settings.channels.get(channelId);
+    const bound = Object.values(settings.bindings).filter((binding) => binding !== undefined)
       .flatMap((binding) => [binding, ...binding.fallback]).find((target) => target.channel === channelId)?.model;
     const selected = model ?? channel?.models?.[0] ?? bound;
     if (!channel || !selected) throw new RouterError('param');
@@ -271,8 +296,8 @@ export class ModelRouter {
       ...(channel.baseUrl ? { baseUrl: channel.baseUrl } : {}), ...(apiKey ? { apiKey } : {}) };
   }
 
-  #chain(profile: ProfileId): BindingTarget[] {
-    const binding = this.#bindings[profile];
+  #chain(profile: ProfileId, settings: RouterSettings): BindingTarget[] {
+    const binding = settings.bindings[profile];
     if (!binding) throw new RouterError('param');
     return [binding, ...binding.fallback];
   }
@@ -413,8 +438,10 @@ export class ModelRouter {
       this.#stats.set(call.profile, next);
       if (next.alert && !previous.alert) notify(this.#onWarning, { profile: call.profile, ...next });
     }
-    notify(this.#onAttempt, { ...publicTarget(spec), profile: call.profile, usage: { ...usage }, status,
-      totalMs: Math.max(0, this.#now() - started), ...(ttftMs === undefined ? {} : { ttftMs }) });
+    const attempt: AttemptRecord = { ...publicTarget(spec), profile: call.profile, usage: { ...usage }, status,
+      totalMs: Math.max(0, this.#now() - started), ...(ttftMs === undefined ? {} : { ttftMs }) };
+    observeScopedAttempt(attempt);
+    notify(this.#onAttempt, attempt);
   }
 
   async #retry<T>(

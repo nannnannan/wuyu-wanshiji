@@ -9,6 +9,8 @@ export type { Bindings, BoundHit, DynamicLore, EntryBody, EntryLite, FtsHit, Lor
 export { readSavePath } from './save-context.ts';
 export { createVectorRecall, requestVector, VectorMatrix } from './vector.ts';
 export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
+export { readVectorIndex } from './vector-storage.ts';
+export type { StoredVectorIndex } from './vector-storage.ts';
 
 // Select the public projection in SQL. No secret-related column or metadata is read here.
 const publicColumns = [

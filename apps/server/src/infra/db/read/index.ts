@@ -4,7 +4,7 @@ import type { ReadonlyDb } from '../types.ts';
 
 export { openReadonlyDb } from '../node-sqlite.ts';
 export { readDatabaseVersion, readLoreRevision } from '../database-version.ts';
-export type { DbNamedBindings, DbRow, DbValue, ReadonlyDb, ReadonlyStatement } from '../types.ts';
+export type { DbNamedBindings, DbReader, DbRow, DbValue, ReadonlyDb, ReadonlyStatement } from '../types.ts';
 
 export function openWorldMasterReadonly(file: string): ReadonlyDb {
   const db = openReadonlyDb(file);
