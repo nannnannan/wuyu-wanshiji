@@ -39,12 +39,12 @@ function project(config: LocalConfig): PublicConfig {
   return result.data;
 }
 
-export function readPublicConfig(dataDirectory = resolveDataDirectory()): PublicConfig {
+function readLocalConfig(dataDirectory: string): LocalConfig {
   let raw: string;
   try {
     raw = readFileSync(join(dataDirectory, 'config.json'), 'utf8');
   } catch (error) {
-    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return project(validate({}));
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return validate({});
     throw new Error('Could not read local config');
   }
   let input: unknown;
@@ -53,7 +53,17 @@ export function readPublicConfig(dataDirectory = resolveDataDirectory()): Public
   } catch {
     throw new Error('Invalid local config JSON');
   }
-  return project(validate(input));
+  return validate(input);
+}
+
+export function readPublicConfig(dataDirectory = resolveDataDirectory()): PublicConfig {
+  return project(readLocalConfig(dataDirectory));
+}
+
+/** Server-side bootstrap only. Use readPublicConfig for anything returned to clients. */
+export function readRouterSettings(dataDirectory = resolveDataDirectory()): Pick<LocalConfig, 'channels' | 'bindings'> {
+  const { channels, bindings } = readLocalConfig(dataDirectory);
+  return { channels, bindings };
 }
 
 export function writeLocalConfig(input: unknown, dataDirectory = resolveDataDirectory()): PublicConfig {

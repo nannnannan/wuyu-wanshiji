@@ -1,0 +1,137 @@
+import { wireStructure, withStructurePrompt } from '../structured.ts';
+import { RouterError } from '../types.ts';
+import type { FinalResult, ModelSpec, ProviderAdapter, ProviderEvent, StopReason, ToolOutput, Usage } from '../types.ts';
+import { classifyHttp, conversation, count, embeddingVector, endpoint, first, frames, inBandError, isObject, list, obj, post, str } from './common.ts';
+import type { Obj } from './common.ts';
+
+const base = 'https://api.openai.com/v1';
+const headers = (spec: ModelSpec): Record<string, string> => spec.apiKey ? { authorization: 'Bearer ' + spec.apiKey } : {};
+const joinBlocks = (blocks: readonly { text: string }[]) => blocks.map(({ text }) => text).join('\n\n');
+
+function usage(data: Obj): Usage {
+  return {
+    inputTokens: count(data.prompt_tokens), outputTokens: count(data.completion_tokens),
+    cacheReadTokens: count(obj(data.prompt_tokens_details).cached_tokens), cacheWriteTokens: 0,
+  };
+}
+
+function stop(reason: unknown, refusal: unknown): StopReason {
+  if (reason === 'content_filter') return 'safety';
+  if (str(refusal) || reason === 'refusal') return 'refusal';
+  return reason === 'length' ? 'length' : 'end';
+}
+
+const content = (value: unknown): string => typeof value === 'string' ? value : list(value)
+  .map((part) => obj(part)).filter((part) => part.type === 'text').map((part) => str(part.text)).join('');
+
+// Leave the caller's Zod semantics intact; unsupported strict schemas fall through to the next mode.
+function strictSchema(schema: Obj): Obj {
+  const result = { ...schema };
+  for (const key of ['properties', 'definitions', '$defs']) {
+    if (isObject(schema[key])) {
+      result[key] = Object.fromEntries(Object.entries(obj(schema[key])).map(([name, child]) =>
+        [name, isObject(child) ? strictSchema(child) : child]));
+    }
+  }
+  if (result.type === 'object' && isObject(result.properties) && result.additionalProperties === undefined) {
+    result.additionalProperties = false;
+  }
+  for (const key of ['items', 'additionalProperties', 'not']) {
+    if (isObject(schema[key])) result[key] = strictSchema(obj(schema[key]));
+  }
+  for (const key of ['anyOf', 'oneOf', 'allOf']) {
+    if (Array.isArray(schema[key])) result[key] = list(schema[key]).map((child) => isObject(child) ? strictSchema(child) : child);
+  }
+  return result;
+}
+
+function final(json: unknown): FinalResult {
+  const body = obj(json);
+  const failure = inBandError(body);
+  if (failure) throw failure;
+  const choice = first(body.choices);
+  const message = obj(choice.message);
+  if (!isObject(choice.message) && typeof choice.finish_reason !== 'string') throw new RouterError('parse');
+  const toolCalls = list(message.tool_calls).map((tool) => {
+    const fn = obj(obj(tool).function);
+    return { name: str(fn.name), input: fn.arguments };
+  });
+  return { text: content(message.content), stopReason: stop(choice.finish_reason, message.refusal),
+    usage: usage(obj(body.usage)), ...(toolCalls.length ? { toolCalls } : {}) };
+}
+
+async function* stream(response: Response, signal?: AbortSignal): AsyncGenerator<ProviderEvent> {
+  let reason: StopReason | undefined;
+  let tokens: Usage | undefined;
+  const tools = new Map<number, { name: string; input: string }>();
+  for await (const { json } of frames(response, signal)) {
+    if (!json) { reason ??= 'end'; break; }
+    const choice = first(json.choices);
+    const delta = obj(choice.delta);
+    if (typeof choice.finish_reason === 'string' || str(delta.refusal)) {
+      const next = stop(choice.finish_reason, delta.refusal);
+      if (next === 'safety' || (reason !== 'refusal' && reason !== 'safety')) reason = next;
+    }
+    const text = content(delta.content);
+    if (text && reason !== 'safety' && reason !== 'refusal') yield { type: 'text', delta: text };
+    for (const entry of list(delta.tool_calls)) {
+      const item = obj(entry);
+      const index = count(item.index);
+      const fn = obj(item.function);
+      const tool = tools.get(index) ?? { name: '', input: '' };
+      tool.name += str(fn.name);
+      const args = str(fn.arguments);
+      tool.input += args;
+      tools.set(index, tool);
+      if (args) yield { type: 'tool_delta' };
+    }
+    if (isObject(json.usage)) tokens = usage(json.usage);
+  }
+  if (!reason) throw new RouterError('parse');
+  for (const [, tool] of [...tools.entries()].sort(([a], [b]) => a - b)) {
+    yield { type: 'tool', tool: tool satisfies ToolOutput };
+  }
+  if (tokens) yield { type: 'usage', usage: tokens };
+  yield { type: 'stop', reason };
+}
+
+export const openaiCompat: ProviderAdapter = {
+  kind: 'openai_compat',
+  build(call, spec, caps, structure) {
+    const wire = wireStructure(call, 'openai_compat', caps, structure);
+    const { system, turns } = conversation(withStructurePrompt(call.messages, wire), caps.midSystem, false);
+    const messages = [
+      ...(system.length ? [{ role: 'system', content: joinBlocks(system) }] : []),
+      ...turns.map(({ role, blocks }) => ({ role, content: joinBlocks(blocks) })),
+    ];
+    if (messages[0]?.role === 'system' && messages[1]?.role === 'system') {
+      messages[0].content += '\n\n' + messages[1].content;
+      messages.splice(1, 1);
+    }
+    const body: Obj = { model: spec.model, messages, stream: call.stream };
+    if (call.stream && !caps.disabled?.includes('stream_options')) body.stream_options = { include_usage: true };
+    if (caps.maxOutputField !== 'maxOutputTokens' && !caps.disabled?.includes(caps.maxOutputField)) {
+      body[caps.maxOutputField] = call.maxOutputTokens;
+    }
+    if (caps.temperature && call.sampling?.temperature !== undefined) body.temperature = call.sampling.temperature;
+    if (caps.topP && call.sampling?.topP !== undefined && !(caps.exclusiveTempTopP && body.temperature !== undefined)) body.top_p = call.sampling.topP;
+    if (caps.topK && call.sampling?.topK !== undefined) body.top_k = call.sampling.topK;
+    if (caps.thinkingStyle === 'reasoning_effort' && call.thinking && call.thinking !== 'off') body.reasoning_effort = call.thinking;
+    if (wire?.mode === 'schema') {
+      body.response_format = { type: 'json_schema', json_schema: { name: wire.name, schema: strictSchema(wire.schema), strict: true } };
+    } else if (wire?.mode === 'tools') {
+      body.tools = [{ type: 'function', function: { name: wire.name, parameters: wire.schema } }];
+      body.tool_choice = { type: 'function', function: { name: wire.name } };
+    }
+    return post(endpoint(spec, base, '/chat/completions'), body, headers(spec), call.signal);
+  },
+  stream, final, classify: classifyHttp,
+  embedding: {
+    build: (text, spec, signal) => post(endpoint(spec, base, '/embeddings'), { model: spec.model, input: text }, headers(spec), signal),
+    final(json) {
+      const error = inBandError(obj(json));
+      if (error) throw error;
+      return embeddingVector(first(obj(json).data).embedding);
+    },
+  },
+};

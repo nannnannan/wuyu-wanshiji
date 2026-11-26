@@ -38,7 +38,78 @@
       "thinkingStyle": "none",
       "jsonMode": "none",
       "midSystem": false
+    },
+    {
+      "provider": "openai_compat",
+      "modelPattern": "^gpt-(?:3\\.5-turbo|4(?:-turbo)?)(?:-\\d.*|-preview|$)",
+      "temperature": true,
+      "topP": true,
+      "maxOutputField": "max_tokens",
+      "jsonMode": "tools",
+      "tools": true
+    },
+    {
+      "provider": "openai_compat",
+      "modelPattern": "^gpt-(?:4o(?:-mini)?|4\\.1(?:-mini|-nano)?)(?:-\\d.*|$)",
+      "temperature": true,
+      "topP": true,
+      "jsonMode": "schema",
+      "tools": true
+    },
+    {
+      "provider": "openai_compat",
+      "modelPattern": "^(?:o[134]|gpt-5(?:\\.\\d+)?)(?:-mini|-nano)?(?:-\\d.*|$)",
+      "thinkingStyle": "reasoning_effort",
+      "jsonMode": "schema",
+      "tools": true
+    },
+    {
+      "provider": "gemini",
+      "modelPattern": "^gemini-(?:2\\.[05]|3(?:\\.\\d+)?)-(?:flash|pro)(?:[-.]|$)",
+      "temperature": true,
+      "topP": true,
+      "topK": true,
+      "jsonMode": "schema",
+      "tools": true
+    },
+    {
+      "provider": "gemini",
+      "modelPattern": "^gemini-2\\.5-(?:flash|pro)(?:[-.]|$)",
+      "thinkingStyle": "thinkingBudget"
+    },
+    {
+      "provider": "gemini",
+      "modelPattern": "^gemini-3(?:\\.\\d+)?-(?:flash|pro)(?:[-.]|$)",
+      "thinkingStyle": "thinkingLevel"
+    },
+    {
+      "provider": "anthropic",
+      "modelPattern": "^claude-",
+      "temperature": true,
+      "topP": true,
+      "topK": true,
+      "jsonMode": "tools",
+      "tools": true
+    },
+    {
+      "provider": "anthropic",
+      "modelPattern": "^claude-(?:opus-4[.-][56]|haiku-4[.-]5)(?:[-.]|$)",
+      "minCacheTokens": 4096
+    },
+    {
+      "provider": "anthropic",
+      "modelPattern": "^claude-(?:opus-4[.-]6|sonnet-4[.-]6)(?:[-.]|$)",
+      "thinkingStyle": "adaptive"
+    },
+    {
+      "provider": "anthropic",
+      "modelPattern": "^claude-opus-(?:4[.-](?:[7-9]|[1-9]\\d+)|(?:[5-9]|[1-9]\\d+)(?:[.-]\\d+)?)(?:[-.]|$)",
+      "temperature": false,
+      "topP": false,
+      "topK": false,
+      "minCacheTokens": 2048,
+      "thinkingStyle": "adaptive"
     }
   ],
-  "notes": "未探活时的保守起点，不表示某家真实模型已通过契约检查。详细能力与缓存阈值留到 S4 按通道验证。"
+  "notes": "规则按顺序叠加，后命中者覆盖前项。家族规则是未探活的起点，不代表中转站承诺支持。实测覆盖按通道和模型保存在本地 data/cache。"
 }
