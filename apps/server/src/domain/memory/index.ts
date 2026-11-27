@@ -60,10 +60,10 @@ export function readMemory(db: DbReader, path: readonly StoryNode[], season: num
   const facts = db.all(`SELECT subject, predicate, object, node_id AS nodeId FROM memory_facts
     WHERE retracted = 0 AND season_index <= ? ORDER BY id`, season)
     .filter(({ nodeId }) => onPath(nodeId)).map((row) => ContextFactSchema.parse(row));
-  const episodes = db.all(`SELECT owner, text, node_id AS nodeId FROM memory_episodes
+  const episodes = db.all(`SELECT owner, text, node_id AS nodeId, season_index AS seasonIndex FROM memory_episodes
     WHERE season_index <= ? ORDER BY importance DESC, id DESC`, season)
     .filter(({ nodeId }) => onPath(nodeId))
-    .map((row) => z.strictObject({ owner: z.string(), text: z.string(), nodeId: z.string().nullable() }).parse(row));
+    .map((row) => z.strictObject({ owner: z.string(), text: z.string(), nodeId: z.string().nullable(), seasonIndex: z.int().nonnegative() }).parse(row));
   const chronicle = readChronicle(db, season).flatMap(({ scope, seasonIndex, text }) => {
     const region = RegionSchema.safeParse(scope === 'world' ? 'global' : scope);
     return region.success ? [{ region: region.data, seasonIndex, text }] : [];

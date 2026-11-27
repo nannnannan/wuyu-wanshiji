@@ -7,19 +7,25 @@ export interface StoryNode extends TreeNode {
   summary: string | null;
   sceneId: string | null;
   taint: string | null;
+  dayInSeason: number | null;
+  shichen: number | null;
 }
 
 const columns = `n.id, n.parent_id AS parentId, n.role, n.speaker, n.season_index AS seasonIndex,
   n.content_canon AS content, n.hidden, n.edited, n.sealed, n.created_at AS createdAt,
-  n.swipe_group AS swipeGroup, n.swipe_index AS swipeIndex, n.content_raw AS contentRaw, n.summary, n.scene_id AS sceneId, n.taint`;
+  n.swipe_group AS swipeGroup, n.swipe_index AS swipeIndex, n.content_raw AS contentRaw, n.summary, n.scene_id AS sceneId, n.taint,
+  n.day_in_season AS dayInSeason, n.shichen`;
 function mapNode(row: DbRow): StoryNode {
-  const { contentRaw, summary, sceneId, taint, hidden, edited, sealed, swipeGroup, swipeIndex, ...rest } = row;
+  const { contentRaw, summary, sceneId, taint, dayInSeason, shichen, hidden, edited, sealed, swipeGroup, swipeIndex, ...rest } = row;
   if (typeof contentRaw !== 'string' || !(summary === null || typeof summary === 'string')
-    || !(sceneId === null || typeof sceneId === 'string') || !(taint === null || typeof taint === 'string')) throw new Error('Invalid stored tree node');
+    || !(sceneId === null || typeof sceneId === 'string') || !(taint === null || typeof taint === 'string')
+    || !(dayInSeason === null || typeof dayInSeason === 'number') || !(shichen === null || typeof shichen === 'number')) {
+    throw new Error('Invalid stored tree node');
+  }
   return {
     ...TreeNodeSchema.parse({ ...rest, hidden: hidden === 1, edited: edited === 1, sealed: sealed === 1,
       ...(swipeGroup === null ? {} : { swipeGroup }), ...(swipeIndex === null ? {} : { swipeIndex }) }),
-    contentRaw, summary, sceneId, taint,
+    contentRaw, summary, sceneId, taint, dayInSeason, shichen,
   };
 }
 
@@ -59,7 +65,9 @@ export function promptPath(path: readonly StoryNode[], currentUserNodeId?: strin
   return path.map((node) => {
     const concealed = node.hidden && node.id !== currentUserNodeId;
     return { id: node.id, role: concealed ? 'system_note' : node.role, speaker: concealed ? null : node.speaker,
-      contentCanon: concealed ? '' : node.content, summary: concealed ? null : node.summary, seasonIndex: node.seasonIndex };
+      contentCanon: concealed ? '' : node.content, summary: concealed ? null : node.summary, seasonIndex: node.seasonIndex,
+      ...(node.dayInSeason === null ? {} : { dayInSeason: node.dayInSeason }),
+      ...(node.shichen === null ? {} : { shichen: node.shichen }) };
   });
 }
 
@@ -89,7 +97,7 @@ export function readTree(db: DbReader, query: TreeQuery = {}): TreeSlice {
     ORDER BY s.level, n.created_at, n.swipe_index, n.id`, from, depth, limit + 1);
   return { activeHead: head, truncated: rows.length > limit || rows.some(({ level }) => Number(level) > depth),
     nodes: rows.filter(({ level }) => Number(level) <= depth).slice(0, limit).map(({ level: _, ...row }) => {
-      const { contentRaw: _raw, summary: _summary, taint: _taint, sceneId: _scene, ...node } = mapNode(row);
+      const { contentRaw: _raw, summary: _summary, taint: _taint, sceneId: _scene, dayInSeason: _day, shichen: _shichen, ...node } = mapNode(row);
       return node;
     }) };
 }

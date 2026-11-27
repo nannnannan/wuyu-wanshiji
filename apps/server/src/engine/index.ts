@@ -12,7 +12,7 @@ import { getPublicLore, LoreIndex } from '../domain/lore/read/index.ts';
 import type { SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import type { StoredEntity } from '../domain/state/read/index.ts';
-import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision } from '../infra/db/read/index.ts';
+import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision, SAVE_SCHEMA_VERSION } from '../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { resolveDataDirectory, WORKSPACE_ROOT, worldMasterPath } from '../infra/paths/index.ts';
 import { createModelRouter, RouterError, withModelAttempts } from '../infra/router/index.ts';
@@ -296,7 +296,9 @@ export function createEngine(options: EngineOptions = {}) {
   for (const id of uncheckedFiles()) {
     const db = openReadonlyDb(filename(id));
     try {
-      if (db.get('PRAGMA user_version')?.user_version === 2 && (db.get("SELECT node_id FROM response_effects WHERE status = 'pending' LIMIT 1")
+      const version = db.get('PRAGMA user_version')?.user_version;
+      if (typeof version === 'number' && version >= 2 && version <= SAVE_SCHEMA_VERSION
+        && (db.get("SELECT node_id FROM response_effects WHERE status = 'pending' LIMIT 1")
         || db.get("SELECT id FROM turn_runs WHERE status = 'streaming' LIMIT 1"))) store(id);
     } finally { db.close(); }
   }
@@ -381,7 +383,7 @@ export function createEngine(options: EngineOptions = {}) {
     turnForNode: (nodeId: string) => store(findOwner('node', nodeId)).runForNode(nodeId),
     getVerdict: (userId: string) => store(findOwner('node', userId)).verdict(userId),
     getNode: (nodeId: string) => {
-      const { contentRaw: _, ...node } = store(findOwner('node', nodeId)).node(nodeId);
+      const { contentRaw: _, dayInSeason: _day, shichen: _shichen, ...node } = store(findOwner('node', nodeId)).node(nodeId);
       return node;
     },
     segments: (nodeId: string) => store(findOwner('node', nodeId)).segments(nodeId),

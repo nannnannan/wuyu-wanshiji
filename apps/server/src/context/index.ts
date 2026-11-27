@@ -3,7 +3,7 @@ import type { AssembledContext, ContextRequest, InspectorSnapshot, ReadSnapshot 
 import type { LoreView, VectorOutcome, VectorRecall } from '../domain/lore/read/index.ts';
 import { activate, activePath, currentInput } from './activate/index.ts';
 import { allocateBudget, chars, prepareLore, scaleBudget } from './budget/index.ts';
-import { hashContext, Timings } from './inspector/index.ts';
+import { deriveUncertainties, hashContext, Timings } from './inspector/index.ts';
 import { chooseResponder, macroValues, placeLayout, prepareLayout } from './layout/index.ts';
 import { getProfile } from './profiles/index.ts';
 import { renderMacros } from './render/index.ts';
@@ -57,6 +57,10 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
   const { A, B, C, D, total } = allocation.budget;
   if (sent !== A[0] + B[0] + C[0] + D[0] || sent > total) throw new Error('Context budget and rendered text disagree');
   const placements = new Map(allocation.placements.map(({ id, ...placed }) => [id, placed]));
+  const inputUsage = layout.fixed.user === undefined ? undefined
+    : { originalChars: chars(layout.fixed.user), usedChars: allocation.blocks.get('user') ?? 0 };
+  const uncertainties = deriveUncertainties({ profile, activation, candidates: activation.candidates, allocation,
+    layout, snapshot, view: deps.lore, input: inputUsage });
   const inspector: InspectorSnapshot = {
     turnId: snapshot.turnId ?? snapshot.currentUserNodeId ?? request.headNodeId,
     profile: request.profile, seed: request.seed, contextHash, loreRevision: snapshot.loreRevision,
@@ -69,10 +73,11 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
         recursionDepth: candidate.recursionDepth, ...(placed ? { placed } : {}), ...(reason ? { reason } : {}) };
     }),
     groups: activation.groups, indexLine: allocation.indexLine, history, cache, vector: activation.vector,
-    ...(layout.fixed.user !== undefined ? { input: { originalChars: chars(layout.fixed.user), usedChars: allocation.blocks.get('user') ?? 0 } } : {}),
+    ...(inputUsage ? { input: inputUsage } : {}),
     ...(snapshot.verdict ? {
       verdict: { id: snapshot.verdict.id, intent: snapshot.verdict.intent, verdict: snapshot.verdict.verdict },
     } : {}),
+    ...(uncertainties.length ? { uncertainties } : {}),
   };
   finish();
   return { messages, contextHash, inspector };

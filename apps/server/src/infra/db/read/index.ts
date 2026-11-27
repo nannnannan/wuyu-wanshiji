@@ -3,7 +3,7 @@ import { openReadonlyDb } from '../node-sqlite.ts';
 import type { ReadonlyDb } from '../types.ts';
 
 export { openReadonlyDb } from '../node-sqlite.ts';
-export { readDatabaseVersion, readLoreRevision } from '../database-version.ts';
+export { readDatabaseVersion, readLoreRevision, SAVE_SCHEMA_VERSION } from '../database-version.ts';
 export type { DbNamedBindings, DbReader, DbRow, DbValue, ReadonlyDb, ReadonlyStatement } from '../types.ts';
 
 export function openWorldMasterReadonly(file: string): ReadonlyDb {

@@ -78,8 +78,20 @@ export interface SeasonStepContext {
   saveId: string; jobId: string; headNodeId: string; fromSeason: number; snapshot: ReadSnapshot;
   priorSteps: Readonly<Record<string, SeasonResult>>; signal: AbortSignal;
 }
-export interface SeasonStep { id: string; run(input: SeasonStepContext): SeasonProposal | Promise<SeasonProposal> }
-export interface SeasonPlugin { steps: readonly SeasonStep[] }
+export interface SeasonStep {
+  id: string;
+  /** Steps in higher layers wait for all steps in lower layers. */
+  layer?: number;
+  dependsOn?: readonly string[];
+  /** Extra attempts after a failed proposal, from zero to three. Defaults to one. */
+  retries?: number;
+  run(input: SeasonStepContext): SeasonProposal | Promise<SeasonProposal>;
+}
+export interface SeasonPlugin {
+  steps: readonly SeasonStep[];
+  /** Maximum number of simultaneously running steps, from one to eight. Defaults to four. */
+  maxConcurrency?: number;
+}
 export type SeasonJobStatus = 'pending' | 'running' | 'awaiting_commit' | 'committed' | 'failed' | 'abandoned';
 export interface SeasonJob { id: string; head: string; fromSeason: number; status: SeasonJobStatus }
 export interface SelectedResponse { nodeId: string; userNodeId: string; answer: string; dueMs: number; ticket: number }

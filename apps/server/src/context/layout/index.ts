@@ -10,10 +10,12 @@ import type { MacroValues } from '../render/index.ts';
 import type { SceneDirector } from './director.ts';
 import { planHistory } from './history.ts';
 import { planMemory } from './memory.ts';
+import type { MemoryLine, MemoryNote } from './memory.ts';
 
 export { chooseResponder } from './director.ts';
 export type { SceneDirector } from './director.ts';
 export { groupTurns, planHistory, staircaseStart } from './history.ts';
+export type { MemoryNote } from './memory.ts';
 
 const regions = { global: '五域', dongcang: '东苍', xihuang: '西荒', nanman: '南蛮', beihai: '北海', zhongtian: '中天' } as const;
 const seasons = ['春', '夏', '秋', '冬'];
@@ -45,7 +47,8 @@ interface LayoutPlan {
   profile: ProfileSpec;
   blocks: BudgetBlock[];
   fixed: Partial<Record<Zone, string>>;
-  memory: { key: string; zone: 'Z2' | 'Z3a'; text: string; summaryId?: number }[];
+  memory: MemoryLine[];
+  notes: MemoryNote[];
   history: HistoryBlock[];
   historyStable?: string;
   inputNode?: string;
@@ -149,10 +152,11 @@ export function prepareLayout(
     blocks.push({ key, slot: 'D', chars: messages.reduce((sum, message) => sum + chars(message.text), 0),
       mode: required ? 'floor' : 'optional', queue: 'raw' });
   }
-  const memory = planMemory(req, snap, profile, view, path, planned.before, ranked).filter((line) => has(line.zone));
+  const { lines, notes } = planMemory(req, snap, profile, view, path, planned.before, ranked);
+  const memory = lines.filter((line) => has(line.zone));
   const memoryDraft = memory.map((line) => ({ ...line, text: render(line.text, line.key, 0) }));
   for (const line of memoryDraft) blocks.push({ key: line.key, slot: 'D', chars: chars(line.text),
-    mode: line.required ? 'floor' : 'optional' });
+    mode: line.required ? 'floor' : 'optional', ...(line.queue === undefined ? {} : { queue: line.queue }) });
   if (profile.id === 'workshop_writer') {
     for (const id of [...new Set(req.focus?.entryIds)].sort(compareText)) {
       const entry = view.get(id);
@@ -168,7 +172,7 @@ export function prepareLayout(
   }
   const stable = planned.turns[stableEnd];
   const stableKey = stable ? 'history:' + stable.key : undefined;
-  return { profile, fixed, blocks, memory: memoryDraft, history, ...(stableKey ? { historyStable: stableKey } : {}),
+  return { profile, fixed, blocks, memory: memoryDraft, notes, history, ...(stableKey ? { historyStable: stableKey } : {}),
     ...(snap.currentUserNodeId ? { inputNode: snap.currentUserNodeId } : {}) };
 }
 

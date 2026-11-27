@@ -61,3 +61,5 @@ export function advanceShichen(clock: WorldClock, requested: number, usedThisTur
 }
 
 export const shichenOf = (clock: WorldClock): number => (clock.dayInSeason - 1) * SHICHEN_PER_DAY + clock.shichen;
+
+export * from './time-label.ts';

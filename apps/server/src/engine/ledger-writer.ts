@@ -3,7 +3,7 @@ import { z } from 'zod';
 import {
   AssembledContextSchema, DeltaOpSchema, InspectorSnapshotSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
-import type { AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, StateSnapshot, TreeQuery } from '@wuyu/shared';
+import type { AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, StateSnapshot, TreeQuery, WorldClock } from '@wuyu/shared';
 import { gzipInspector, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
@@ -17,7 +17,7 @@ import { appendDeltas, appendMemory, materialize, readPace, storyId, WriteReject
 import type { CatalogLookup } from '../domain/state/write/index.ts';
 import { activeHead, promptPath, readActivations, readCheckpoints, readNode, readTree } from '../domain/tree/index.ts';
 import type { StoryNode } from '../domain/tree/index.ts';
-import { migrateSave, openWritableDb, upgradeSaveV2 } from '../infra/db/index.ts';
+import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
 import { EngineError, ExtractionSchema, SeasonProposalSchema } from './contracts/index.ts';
 import type {
@@ -32,6 +32,7 @@ const noNode = () => new EngineError('node_not_found', '没有找到这一楼。
 const noTurn = () => new EngineError('turn_not_found', '没有找到这一回合。', 404);
 const moved = () => new EngineError('head_changed', '当前剧情位置已变化，请刷新后再试。');
 const sealed = () => new EngineError('season_sealed', '这一季已经落定，不能改写这一楼。');
+const nodeStamp = ({ dayInSeason, shichen }: WorldClock) => ({ day: dayInSeason, shichen });
 const runMap = (row: DbRow): Run => ({
   id: String(row.id), userNodeId: String(row.user_node), outputNodeId: row.output_node === null ? null : String(row.output_node),
   kind: row.gen_type as RunKind, seed: Number(row.seed), status: row.status as RunStatus,
@@ -77,10 +78,11 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
   const db = openWritableDb(file);
-  let meta: ReturnType<typeof upgradeSaveV2>;
+  let meta: ReturnType<typeof upgradeSaveV3>;
   try {
     if (init) migrateSave(db, { mode: init.mode, tz: init.tz, worldMasterRevision: init.worldRevision, createdAt: at() });
-    meta = upgradeSaveV2(db, at());
+    upgradeSaveV2(db, at());
+    meta = upgradeSaveV3(db, at());
     if (init) db.transaction(() => initialize(db, init, clock.now(), id()));
     const missing = !activeHead(db) || !db.get('SELECT season_index FROM world_clock WHERE id = 1');
     if (missing) throw new EngineError('save_uninitialized', '该档没有 S5 起始基线。', 422);
@@ -182,9 +184,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return replay(nodeId);
   }
   function addNode(nodeId: string, parentId: string | null, role: StoryNode['role'], season: number, createdAt: string,
-    raw = '', canon = raw, speaker: string | null = null, swipe?: { group: string; index: number }) {
-    db.run(`INSERT INTO nodes(id, parent_id, role, speaker, season_index, content_raw, content_canon, swipe_group, swipe_index, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, nodeId, parentId, role, speaker, season, raw, canon, swipe?.group ?? null, swipe?.index ?? null, createdAt);
+    stamp?: { day: number; shichen: number }, raw = '', canon = raw, speaker: string | null = null, swipe?: { group: string; index: number }) {
+    db.run(`INSERT INTO nodes(id, parent_id, role, speaker, season_index, content_raw, content_canon, swipe_group, swipe_index, created_at,
+      day_in_season, shichen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, nodeId, parentId, role, speaker, season, raw, canon,
+    swipe?.group ?? null, swipe?.index ?? null, createdAt, stamp?.day ?? null, stamp?.shichen ?? null);
   }
   function reserveNew(fromHead: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string): ReservedRun {
     observe();
@@ -200,7 +203,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const turnId = id();
       const seed = seedFor(userNodeId);
       const kind = source ? 'after_edit' : 'normal';
-      addNode(userNodeId, parent, 'user', storyline.state.clock.seasonIndex, stamp, input, input, 'player');
+      addNode(userNodeId, parent, 'user', storyline.state.clock.seasonIndex, stamp, nodeStamp(storyline.state.clock), input, input, 'player');
       const selected = setHead(userNodeId, clock.now());
       materialize(db, selected.state);
       insertRun(turnId, userNodeId, kind, seed, stamp);
@@ -284,10 +287,12 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return db.transaction(() => {
       if (readRun(run.id)?.status !== 'streaming') throw new EngineError('turn_closed', '回合已经关闭。');
       const user = currentNode(run.userNodeId);
+      const storyline = replay(user.id);
       const index = Number(db.get('SELECT coalesce(max(swipe_index), -1) + 1 AS idx FROM nodes WHERE swipe_group = ?', user.id)?.idx);
       const outputNodeId = id();
       const speaker = output.segments.find((part) => part.type === 'dialogue')?.speaker ?? null;
-      addNode(outputNodeId, user.id, 'narrator', user.seasonIndex, at(), output.raw, output.canon, speaker, { group: user.id, index });
+      addNode(outputNodeId, user.id, 'narrator', storyline.state.clock.seasonIndex, at(), nodeStamp(storyline.state.clock),
+        output.raw, output.canon, speaker, { group: user.id, index });
       if (output.taint) db.run('UPDATE nodes SET taint = ? WHERE id = ?', output.taint, outputNodeId);
       db.run('INSERT INTO response_effects(node_id, status, accepted_text, segments_json) VALUES (?, ?, ?, ?)',
         outputNodeId, output.status === 'aborted' ? 'ineligible' : 'unselected', output.extractionText ?? output.canon, JSON.stringify(output.segments));
@@ -442,7 +447,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
 
   // Additional mediated season and companion operations are below.
   function addBase(base: string, parent: string, next: ReplayState, stamp: string) {
-    addNode(base, parent, 'system_note', next.clock.seasonIndex, stamp);
+    addNode(base, parent, 'system_note', next.clock.seasonIndex, stamp, nodeStamp(next.clock));
     const season = next.clock.seasonIndex;
     if (db.get('SELECT season_index FROM season_baselines WHERE season_index = ?', season)) {
       db.run('INSERT INTO sandbox_baselines VALUES (?, ?, ?, ?)', base, season, packState(next), stamp);
@@ -607,7 +612,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
           || checkedJob.head !== job.head || checkedJob.fromSeason !== job.fromSeason) throw moved();
         const stamp = iso(seen.now);
         const close = id();
-        addNode(close, checkedJob.head, 'system_note', checkedJob.fromSeason, stamp);
+        addNode(close, checkedJob.head, 'system_note', checkedJob.fromSeason, stamp, nodeStamp(branch.state.clock));
         const seasonDeltas = outputs.flatMap((step) => step.deltas);
         const writeBatch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: close, userNodeId: close, at: stamp, catalog, pace,
           provenance: { kind: 'season_sim', jobId: checkedJob.id } });
@@ -698,7 +703,8 @@ function initialize(db: Db, init: Initialization, now: number, root: string) {
   db.run(`INSERT INTO lives(life_no, name, origin_region, past_life_refs, obsession, start_season_index, legacy_json)
     VALUES (1, ?, ?, ?, ?, 0, ?)`, init.character.name, init.character.originRegion, JSON.stringify(init.character.pastLifeRefs),
   init.character.obsession, JSON.stringify({ talents: init.character.talents }));
-  db.run(`INSERT INTO nodes(id, role, season_index, content_raw, content_canon, created_at) VALUES (?, 'system_note', 0, '', '', ?)`, root, stamp);
+  db.run(`INSERT INTO nodes(id, role, season_index, content_raw, content_canon, created_at, day_in_season, shichen)
+    VALUES (?, 'system_note', 0, '', '', ?, 1, 0)`, root, stamp);
   db.run("INSERT INTO heads VALUES ('active', ?, 1)", root);
   const initial: ReplayState = {
     clock: { eraName: '天衍', year: 1, season: 0, seasonIndex: 0, dayInSeason: 1, shichen: 0, solarTerm: 0, lastAdvanceLocalDay: null, updatedAt: stamp },

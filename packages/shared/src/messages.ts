@@ -71,6 +71,19 @@ const inspectorCandidate = z.strictObject({
   placed: PlacementSchema.omit({ id: true }).optional(),
   recursionDepth: CandidateSchema.shape.recursionDepth.optional(), reason: text.optional(),
 });
+export const UncertaintyCodeSchema = z.enum([
+  'vector_timeout', 'vector_unavailable', 'vector_not_configured',
+  'region_downgrade', 'overlay_applied', 'budget_tight', 'core_trimmed', 'input_clipped',
+  'unknown_reference', 'npc_state_missing', 'memory_index_truncated', 'time_anomaly',
+]);
+export const UncertaintySchema = z.strictObject({
+  code: UncertaintyCodeSchema,
+  detail: z.string().min(1).max(200),
+  refs: z.array(text).max(20).optional(),
+});
+export type UncertaintyCode = z.infer<typeof UncertaintyCodeSchema>;
+export type Uncertainty = z.infer<typeof UncertaintySchema>;
+
 export const InspectorSnapshotSchema = z.strictObject({
   turnId: text, profile: ProfileIdSchema, seed: count, contextHash: text, loreRevision: WorldRevisionSchema,
   budget: z.strictObject({ total: count, A: budgetSlot, B: budgetSlot, C: budgetSlot, D: budgetSlot }),
@@ -93,6 +106,7 @@ export const InspectorSnapshotSchema = z.strictObject({
     source: z.enum(['judge', 'extractor']), status: z.enum(['accepted', 'rejected']), reason: text.optional(),
   })).optional(),
   output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text) }).optional(),
+  uncertainties: z.array(UncertaintySchema).max(32).optional(),
 });
 export type InspectorSnapshot = z.infer<typeof InspectorSnapshotSchema>;
 
@@ -101,6 +115,7 @@ export const InspectorDiffSchema = z.strictObject({
   added: z.array(z.strictObject({ id: text, reason: text })),
   removed: z.array(z.strictObject({ id: text, reason: text })),
   downgraded: z.array(z.strictObject({ id: text, from: GranularitySchema, to: GranularitySchema, reason: text })),
+  uncertainties: z.strictObject({ added: z.array(UncertaintySchema), resolved: z.array(UncertaintySchema) }).optional(),
 });
 export type InspectorDiff = z.infer<typeof InspectorDiffSchema>;
 
@@ -113,6 +128,8 @@ export const PathNodeSchema = z.strictObject({
   id: text, role: z.enum(['user', 'narrator', 'system_note']), speaker: text.nullable(),
   contentCanon: z.string(), summary: z.string().nullable(), seasonIndex: count,
   addressedNpcId: text.optional(),
+  dayInSeason: z.int().min(1).max(90).optional(),
+  shichen: z.int().min(0).max(11).optional(),
 });
 export type PathNode = z.infer<typeof PathNodeSchema>;
 export const TurnActivationSchema = z.strictObject({
@@ -124,6 +141,7 @@ export const MemorySummarySchema = z.strictObject({
 });
 export const ContextBondSchema = z.strictObject({
   id: positive, a: text, b: text, summary: text, sourceNode: text.nullable(), sealed: z.boolean(),
+  seasonIndex: count.optional(),
 });
 export const ContextFactSchema = z.strictObject({
   subject: text, predicate: text, object: text, nodeId: text.nullable().optional(), entryId: text.optional(),
@@ -155,7 +173,7 @@ export const ReadSnapshotSchema = z.strictObject({
     bonds: z.array(ContextBondSchema).readonly().optional(),
     facts: z.array(ContextFactSchema).readonly().optional(),
     thread: z.array(PathNodeSchema.readonly()).readonly().optional(),
-    episodes: z.array(z.strictObject({ owner: text, text, nodeId: text.nullable() })).readonly().optional(),
+    episodes: z.array(z.strictObject({ owner: text, text, nodeId: text.nullable(), seasonIndex: count.optional() })).readonly().optional(),
     chronicle: z.array(z.strictObject({ region: RegionSchema, seasonIndex: count, text })).readonly().optional(),
     attempts: z.array(z.string()).readonly().optional(),
     priorSteps: z.array(z.string()).readonly().optional(),

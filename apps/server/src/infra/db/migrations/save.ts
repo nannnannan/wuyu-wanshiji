@@ -88,3 +88,19 @@ export function upgradeSaveV2(db: Db, at = new Date().toISOString()): SaveMetada
     return saveMetadata(db);
   });
 }
+
+export function upgradeSaveV3(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 2) throw new Error('Initialize and upgrade the save to V2 before upgrading to V3');
+    saveMetadata(db);
+    if (version === 2) {
+      db.exec(readFileSync(new URL('save-v3.sql', import.meta.url), 'utf8'));
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (3, ?)', at);
+      db.run("UPDATE save_meta SET value = '3' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 3');
+    }
+    return saveMetadata(db);
+  });
+}

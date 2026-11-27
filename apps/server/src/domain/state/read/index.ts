@@ -208,4 +208,4 @@ export function stateLore(state: ReplayState): SaveLore {
 }
 
 export const stateBonds = (state: ReplayState): ContextBond[] => state.bonds
-  .map(({ id, a, b, summary, sourceNode, sealed }) => ({ id, a, b, summary, sourceNode, sealed }));
+  .map(({ id, a, b, summary, sourceNode, sealed, seasonIndex }) => ({ id, a, b, summary, sourceNode, sealed, seasonIndex }));

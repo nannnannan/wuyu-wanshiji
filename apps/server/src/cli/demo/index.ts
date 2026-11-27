@@ -73,7 +73,13 @@ export async function withDemo<T>(
       playerName: '归舟', playerFactionId: 'sect.dongcang.xuanxiao', flags: {},
       npcMeta: { [su]: { title: '玄霄宗师姐', initiative: 80 }, [gu]: { initiative: 30 } },
       sceneSummary: '云梦泽临水廊下，师姐带新人旁听丹课。',
-      memory: { bonds: [{ id: 1, a: su, b: 'player', summary: '初遇时一同收过渡头的旧伞。', sealed: true, sourceNode: 'demo.head' }] },
+      memory: {
+        bonds: [{ id: 1, a: su, b: 'player', summary: '初遇时一同收过渡头的旧伞。', sealed: true, sourceNode: 'demo.head' }],
+        ...(profile === 'narrator' ? { summaries: [{
+          id: 12, level: 2, owner: 'world', fromNode: null, toNode: null, seasonIndex: 1, supersededBy: null,
+          text: '去年夏天山路雨急，师姐借你一柄竹伞，说下回路过渡头时再还也不迟。',
+        }] } : {}),
+      },
     };
     return await use(req, snap, {
       lore, z1Core: content('z1-core.md'), cleaner: compileCleaning(jsonContent('cleaning-rules.json'), jsonContent('banned-words.json')),

@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { InspectorSnapshotSchema } from '@wuyu/shared';
-import type { CanonicalMessage, InspectorDiff, InspectorSnapshot } from '@wuyu/shared';
+import type { CanonicalMessage, InspectorDiff, InspectorSnapshot, Uncertainty } from '@wuyu/shared';
 import { compareText } from '../../domain/lore/read/index.ts';
 
 export { Timings } from './timing.ts';
+export { deriveUncertainties } from './uncertainty.ts';
 
 function canonicalJson(value: unknown): string {
   return JSON.stringify(value, (_key: string, next: unknown) => {
@@ -38,6 +39,14 @@ function blocked(row: Row | undefined, snapshot: InspectorSnapshot, id: string):
   return gate?.reason ?? (gate ? 'gate:' + gate.gate : row ? 'budget_no_space' : 'no_recall');
 }
 
+function uncertaintyEntries(rows: readonly Uncertainty[] = []) {
+  const entries = rows.map((row) => {
+    const refs = row.refs && [...row.refs].sort(compareText);
+    return [row.code + '|' + (refs?.join(',') ?? ''), { ...row, ...(refs ? { refs } : {}) }] as const;
+  });
+  return new Map(entries.sort(([a], [b]) => compareText(a, b)));
+}
+
 export function diffInspector(curr: InspectorSnapshot, prev: InspectorSnapshot): InspectorDiff {
   const before = new Map(prev.candidates.map((row) => [row.id, row]));
   const after = new Map(curr.candidates.map((row) => [row.id, row]));
@@ -59,5 +68,12 @@ export function diffInspector(curr: InspectorSnapshot, prev: InspectorSnapshot):
       });
     }
   }
+  const oldNotes = uncertaintyEntries(prev.uncertainties);
+  const newNotes = uncertaintyEntries(curr.uncertainties);
+  const only = (left: typeof newNotes, right: typeof oldNotes) =>
+    [...left].filter(([key]) => !right.has(key)).map(([, value]) => value);
+  const added = only(newNotes, oldNotes);
+  const resolved = only(oldNotes, newNotes);
+  if (added.length || resolved.length) diff.uncertainties = { added, resolved };
   return diff;
 }
