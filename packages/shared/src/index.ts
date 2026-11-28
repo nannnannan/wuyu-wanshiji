@@ -4,5 +4,6 @@ export * from './common.ts';
 export * from './lore.ts';
 export * from './messages.ts';
 export * from './realm.ts';
+export * from './scope.ts';
 export * from './state.ts';
 export * from './taxonomy.ts';

@@ -6,6 +6,8 @@ const entryPoints = [server + '(?!(?:infra|domain|context|engine)/)', '^apps/web
 const ledger = server + 'engine/ledger-writer\\.ts$';
 const stateWrite = server + 'domain/state/write(?:/|\\.[cm]?[jt]s$)';
 const loreWrite = server + 'domain/lore/write(?:/|\\.[cm]?[jt]s$)';
+const secretRead = server + 'domain/lore/read/secret\\.ts$';
+const selfSecretClients = [server + 'engine/pipeline/npc-intent\\.ts$', server + 'engine/(?:life|companion)/'];
 // The read and write facades share the adapter and its private transaction helper.
 // Those internals are guarded by private-db-adapter, not by capability reachability.
 const dbWrite = db + '(?:index\\.ts$|migrations/|write(?:[/.]|$))';
@@ -69,6 +71,13 @@ module.exports = {
     rule('narrator-no-write', { path: server + 'engine/narrator(?:[./_-]|$)' }, {
       path: writeCapabilities, reachable: true,
     }, 'Narrator cannot reach the ledger, a write-side domain module or a writable DB capability.'),
+    rule('secret-capability-allowlist', { path: project, pathNot: [
+      server + 'engine/judge\\.ts$', server + 'engine/pipeline/undercurrent\\.ts$', server + 'engine/world/', ...selfSecretClients,
+    ] }, { path: secretRead }, 'Only authorized engine roles may directly import private lore capabilities.'),
+    rule('public-context-no-secret-capability', { path: [
+      server + 'context/layout/', server + 'engine/narrator(?:[./_-]|$)',
+      server + 'engine/pipeline/(?:probe-lore|probe-memory|scene)\\.ts$',
+    ] }, { path: secretRead, reachable: true }, 'Public windows cannot reach the private lore capability module, even indirectly.'),
     rule('no-unresolved', { path: project }, { couldNotResolve: true },
       'Unresolved edges cannot be checked for boundary violations.'),
   ],

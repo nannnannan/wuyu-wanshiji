@@ -3,7 +3,7 @@ import { NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIn
 import { CATEGORY_BODY_SCHEMAS } from './body.ts';
 import { RealmVisibilitySchema } from './realm.ts';
 import { RelationStageSchema } from './state.ts';
-import { RegionSchema } from './taxonomy.ts';
+import { CANON_CATEGORY_CODES, RegionSchema } from './taxonomy.ts';
 import type { CategoryCode } from './taxonomy.ts';
 
 export const MatchRuleSchema = z.strictObject({
@@ -94,6 +94,7 @@ function withCategoryBody<S extends z.ZodRawShape>(fields: S) {
     entry('art_technique'), entry('treasure_artifact'), entry('herb_flora'), entry('material_ore'),
     entry('pill_medicine'), entry('formation_array'), entry('talisman_puppet_gu'), entry('natal_talent'),
     entry('currency_trade'), entry('event_adventure'), entry('event_tianmo'), entry('rumor_lore'),
+    ...CANON_CATEGORY_CODES.map(entry),
   ]);
 }
 
@@ -122,7 +123,18 @@ function validateSecret(row: { content_secret: string | null; secret_gate: Secre
   }
 }
 
-export const PublicLoreEntrySchema = withCategoryBody(commonFields).superRefine(validateEditorial);
+export const CanonIdSchema = z.string().regex(/^WY-V[0-9]{2}-[A-Z]{3}-[0-9]{3,}$/u);
+export type CanonId = z.infer<typeof CanonIdSchema>;
+export const CanonRefSectionSchema = z.enum(['index', 'public', 'secret', 'meta']);
+export type CanonRefSection = z.infer<typeof CanonRefSectionSchema>;
+const worldFields = {
+  source: z.enum(['seed', 'canon']),
+  canon_id: CanonIdSchema.nullable(),
+  normative: dbFlag,
+  content_hash: z.string().regex(/^[0-9a-f]{64}$/u),
+  public_tokens: count,
+} as const;
+export const PublicLoreEntrySchema = withCategoryBody({ ...commonFields, ...worldFields }).superRefine(validateEditorial);
 export type PublicLoreEntry = z.infer<typeof PublicLoreEntrySchema>;
 export const LoreEntrySchema = withCategoryBody({ ...commonFields, ...secrets })
   .superRefine((row, ctx) => { validateEditorial(row, ctx); validateSecret(row, ctx); });

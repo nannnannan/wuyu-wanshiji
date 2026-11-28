@@ -272,7 +272,7 @@ export function createEngine(options: EngineOptions = {}) {
     track: (saveId, turnId, userId) => { turnOwners.set(turnId, saveId); nodeOwners.set(userId, saveId); },
     trackNode: (saveId, nodeId) => { nodeOwners.set(nodeId, saveId); },
     prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate,
-    rule: (input) => rule({ ...input, pace }), editReason,
+    rule: (input) => rule({ ...input, pace, world }), editReason,
     assemble: assembleNarrator, continueContext: continuationContext, narrate, rejected: deltaWriteRejection, publish: events.publish,
   });
   const companions = createCompanions({ store, clock, emit: events.emitGlobal, router: (saveId) => model(saveId, null),

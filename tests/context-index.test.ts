@@ -39,9 +39,13 @@ it('keeps public/secret body caches separate and rejects an index after publicat
   try {
     expect(built.view.get('test.secret')).not.toHaveProperty('content_core');
     expect(built.view.get('test.secret')).not.toHaveProperty('content_secret');
-    expect(built.view.body('test.secret')?.secret).toBeUndefined();
-    expect(built.view.body('test.secret', true)?.secret).toBeTruthy();
-    expect(built.view.body('test.secret')?.secret).toBeUndefined();
+    const snap = makeSnap(built.index.revision);
+    expect(built.view.publicBody('test.secret')).toContain('公开记录');
+    expect(built.view.unlockedSecret('test.secret', snap, 'narrator')).toBeUndefined();
+    expect(built.view.unlockedSecret('test.secret', { ...snap, flags: { unlock_trial: true },
+      state: { ...snap.state, relations: [{ a: 'test.secret', b: 'player', stage: 'jiaoxin' }] },
+    }, 'narrator')).toBeTruthy();
+    expect(built.view.unlockedSecret('test.secret', snap, 'narrator')).toBeUndefined();
     seedWorldMaster(built.file, { entries: [rumor('new.rule', '新规')], canon_facts: [], lore_relations: [] });
     expect(() => built.view.assertRevision()).toThrow('revision changed');
     expect(new LoreIndex(built.db).view().get('new.rule')).toBeDefined();

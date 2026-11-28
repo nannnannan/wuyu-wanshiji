@@ -21,6 +21,12 @@ const artGrade = ArtGradeSchema.optional(); // Pre-C1 art, medicine, array and c
 const PriceAnchorSchema = z.strictObject({ item: text, min: nonnegative, max: nonnegative })
   .refine(({ min, max }) => min <= max, { path: ['max'], message: 'max is below min' });
 
+// Provenance only. Inner prose, expansion directions and private references are not public body fields.
+export const CanonBodySchema = z.strictObject({
+  volume: z.int().min(1).max(99), belonging: text, categoryLabel: text, layerMode: text,
+});
+export type CanonBody = z.infer<typeof CanonBodySchema>;
+
 export const CATEGORY_BODY_SCHEMAS = {
   law_cosmology: z.strictObject({ principle: text, scope: texts, limits: texts }),
   realm_tribulation: z.preprocess((input) => normalizeRealmFields(input, 'stage', 'phase'), z.strictObject({
@@ -65,6 +71,11 @@ export const CATEGORY_BODY_SCHEMAS = {
   rumor_lore: z.strictObject({
     teller: text, rumor: text, certainty: z.enum(['unverified', 'contested', 'corroborated']), hook: text,
   }),
+  canon_cos: CanonBodySchema, canon_rel: CanonBodySchema, canon_cul: CanonBodySchema,
+  canon_pat: CanonBodySchema, canon_era: CanonBodySchema, canon_imm: CanonBodySchema,
+  canon_art: CanonBodySchema, canon_rlm: CanonBodySchema, canon_geo: CanonBodySchema,
+  canon_cal: CanonBodySchema, canon_fac: CanonBodySchema, canon_fig: CanonBodySchema,
+  canon_prv: CanonBodySchema, canon_lex: CanonBodySchema,
 } satisfies Record<CategoryCode, z.ZodType>;
 
 export type CategoryBody<C extends CategoryCode> = z.infer<(typeof CATEGORY_BODY_SCHEMAS)[C]>;

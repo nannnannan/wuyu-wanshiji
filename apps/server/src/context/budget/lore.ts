@@ -80,10 +80,11 @@ export function prepareLore(
         const summary = clipText(render(entry.summary_compact, id + ':card', depth, template), 120);
         text = prefix + summary + suffix;
       } else {
-        const body = view.body(id, grade === 3 && max === 3 && entry.has_secret);
-        if (!body) throw new Error('Selected lore body is missing');
-        let core = render(body.core, id + ':core', depth, template);
-        const secret = grade === 3 && max === 3 && body.secret ? render(body.secret, id + ':secret', depth, template) : '';
+        const body = view.publicBody(id);
+        if (body === undefined) throw new Error('Selected lore body is missing');
+        let core = render(body, id + ':core', depth, template);
+        const inner = grade === 3 && max === 3 && entry.has_secret ? view.unlockedSecret(id, snap, req.profile) : undefined;
+        const secret = inner ? render(inner, id + ':secret', depth, template) : '';
         if (grade === 2) core = cutPublic(core, Math.max(1, (slot === 'B' ? publicSceneLimit : 900) - chars(prefix) - chars(suffix)));
         text = prefix + core + (secret ? '\n已解锁里层：' + secret : '') + suffix;
       }

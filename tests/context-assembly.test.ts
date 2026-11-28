@@ -8,6 +8,7 @@ import { diffInspector, gzipInspector, hashContext, readInspector } from '../app
 import { chooseResponder, staircaseStart } from '../apps/server/src/context/layout/index.ts';
 import { getProfile, PROFILES, SEASON_PROFILES } from '../apps/server/src/context/profiles/index.ts';
 import { compileCleaning, parseDialogue, renderMacros, validateMacros } from '../apps/server/src/context/render/index.ts';
+import { judgeLoreView } from '../apps/server/src/engine/judge.ts';
 import type { MacroValues } from '../apps/server/src/context/render/index.ts';
 import { AssembledContextSchema, realmVisibility, REALM_STAGES } from '../packages/shared/src/index.ts';
 import type { PathNode, ReadSnapshot } from '../packages/shared/src/index.ts';
@@ -46,10 +47,10 @@ describe('assembled prompt privacy', () => {
       const snap: ReadSnapshot = { ...bare, flags: { unlock_trial: flag }, state: { ...bare.state,
         relations: [{ a: belongs ? 'test.secret' : 'test.other', b: 'player', stage }] } };
       const can = belongs && ['jiaoxin', 'xindong', 'daolv'].includes(stage) && (flag === true || flag === 'confirmed');
-      const body = vi.fn(fixture.view.body);
-      const result = await assembleContext(makeReq(snap, '玻盏', { seed }), snap, { ...deps, lore: { ...fixture.view, body } });
+      const unlockedSecret = vi.fn(fixture.view.unlockedSecret);
+      const result = await assembleContext(makeReq(snap, '玻盏', { seed }), snap, { ...deps, lore: { ...fixture.view, unlockedSecret } });
       expect(msg(result).includes(secret)).toBe(can);
-      expect(body.mock.calls.some(([id, readSecret]) => id === 'test.secret' && readSecret)).toBe(can);
+      expect(unlockedSecret.mock.calls.some(([id]) => id === 'test.secret')).toBe(can);
       expect(JSON.stringify(result.inspector)).not.toContain(secret);
     }), { numRuns: 150, seed: 331 });
   });
@@ -61,7 +62,9 @@ describe('assembled prompt privacy', () => {
         const result = await build('级密卷' + visibility, snap);
         expect(msg(result).includes('VIS_GRADE_' + visibility + '_END')).toBe(visibility <= realmVisibility(realm) + 1);
       }), { numRuns: 150, seed: 771 });
-    const judge = await assembleContext(makeReq(bare, '天秘 玻盏', { profile: 'tiandao_judge' }), bare, deps);
+    const judgeReq = makeReq(bare, '天秘 玻盏', { profile: 'tiandao_judge' });
+    expect(msg(await assembleContext(judgeReq, bare, deps))).not.toContain(secret);
+    const judge = await assembleContext(judgeReq, bare, { ...deps, lore: judgeLoreView(fixture.db, fixture.view) });
     expect(msg(judge)).toContain(highCore);
     expect(msg(judge)).toContain(secret);
   });

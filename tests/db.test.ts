@@ -47,7 +47,7 @@ function assertStrict(db: Db, tables: string[]) {
   for (const table of tables) expect(flags.find((row) => row.name === table)).toMatchObject({ type: 'table', strict: 1 });
 }
 
-describe('v1 migrations and real SQLite database capabilities', () => {
+describe('world-v2, save migrations and real SQLite database capabilities', () => {
   it('reuses prepared statements with positional and named bindings without exposing a read-side run', () => {
     const { db, file } = writable();
     db.exec('CREATE TABLE prepared_values (id INTEGER PRIMARY KEY, value TEXT NOT NULL) STRICT');
@@ -84,16 +84,17 @@ describe('v1 migrations and real SQLite database capabilities', () => {
     expect(db.all('SELECT n FROM counts ORDER BY n')).toEqual([{ n: 1 }, { n: 4 }]);
   });
 
-  it('creates the full world schema, all 24 distinct body JSON schemas and stable version rows', () => {
+  it('creates the full schema including 24 distinct seed bodies and the shared canon body, with stable migration rows', () => {
     const { db } = writable();
-    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 1, loreRevision: 0 });
+    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 2, loreRevision: 0 });
     const ledger = db.all('SELECT * FROM schema_migrations');
-    expect(ledger).toEqual([{ version: 1, applied_at: expect.any(String) }]);
-    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 1, loreRevision: 0 });
+    expect(ledger).toEqual([1, 2].map((version) => ({ version, applied_at: expect.any(String) })));
+    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 2, loreRevision: 0 });
     expect(db.all('SELECT * FROM schema_migrations')).toEqual(ledger);
     assertStrict(db, [
       'meta', 'lore_categories', 'lore_entries', 'lore_keys', 'lore_relations', 'canon_facts',
-      'lore_embeddings', 'lore_history', 'schema_migrations',
+      'lore_embeddings', 'lore_history', 'schema_migrations', 'lore_secrets', 'canon_imports', 'canon_slots', 'canon_refs',
+      'scopes', 'scope_members',
     ]);
     expect(db.get("SELECT type, strict FROM pragma_table_list WHERE name = 'lore_fts'")).toEqual({ type: 'virtual', strict: 0 });
     expect(objects(db, 'index')).toEqual(expect.arrayContaining([
@@ -106,7 +107,8 @@ describe('v1 migrations and real SQLite database capabilities', () => {
     expect(categories.map((row) => row.code)).toEqual(CATEGORY_CODES);
     expect(categories.map(({ name_zh, division, default_slot }) => [name_zh, division, default_slot]))
       .toEqual(TAXONOMY.map(({ nameZh, division, defaultSlot }) => [nameZh, division, defaultSlot]));
-    expect(new Set(categories.map((row) => row.body_schema)).size).toBe(24);
+    expect(new Set(categories.filter(({ division }) => division !== 'canon').map(({ body_schema }) => body_schema)).size).toBe(24);
+    expect(new Set(categories.filter(({ division }) => division === 'canon').map(({ body_schema }) => body_schema)).size).toBe(1);
     expect(categories.map(({ body_schema }) => body_schema))
       .toEqual(CATEGORY_CODES.map((code) => JSON.stringify(categoryBodyJsonSchema(code))));
     for (const row of categories) {
@@ -114,7 +116,7 @@ describe('v1 migrations and real SQLite database capabilities', () => {
       expect(schema).toMatchObject({ type: 'object', additionalProperties: false });
       expect(schema.required.length).toBeGreaterThan(0);
     }
-    expect(db.get('PRAGMA user_version')).toEqual({ user_version: 1 });
+    expect(db.get('PRAGMA user_version')).toEqual({ user_version: 2 });
     expect(db.get('PRAGMA foreign_keys')).toEqual({ foreign_keys: 1 });
     expect(db.get('PRAGMA journal_mode')).toEqual({ journal_mode: 'wal' });
     expect(db.get('PRAGMA recursive_triggers')).toEqual({ recursive_triggers: 1 });
@@ -133,15 +135,15 @@ describe('v1 migrations and real SQLite database capabilities', () => {
     expect(() => migrateWorldMaster(failing)).toThrow('simulated taxonomy failure');
     expect(objects(db, 'table')).toHaveLength(0);
     expect(db.get('PRAGMA user_version')).toEqual({ user_version: 0 });
-    expect(migrateWorldMaster(db).schemaVersion).toBe(1);
+    expect(migrateWorldMaster(db).schemaVersion).toBe(2);
   });
 
   it.each(['ledger', 'native', 'meta'])('rejects a future version from the %s marker', (marker) => {
     const { db, file } = writable();
     migrateWorldMaster(db);
-    if (marker === 'ledger') db.run('INSERT INTO schema_migrations VALUES (?, ?)', 2, stamp);
-    else if (marker === 'native') db.exec('PRAGMA user_version = 2');
-    else db.run("UPDATE meta SET value = '2' WHERE key = 'schema_version'");
+    if (marker === 'ledger') db.run('INSERT INTO schema_migrations VALUES (?, ?)', 3, stamp);
+    else if (marker === 'native') db.exec('PRAGMA user_version = 3');
+    else db.run("UPDATE meta SET value = '3' WHERE key = 'schema_version'");
     expect(() => migrateWorldMaster(db)).toThrow('Unsupported future database schema version');
     expect(() => openWorldMasterReadonly(file)).toThrow('Unsupported future database schema version');
     expect(db.get("SELECT value FROM meta WHERE key = 'lore_revision'")?.value).toBe('0');
@@ -218,8 +220,11 @@ describe('strict SQL and save protections', () => {
     publishSeedBundle(db, makeBundle(), stamp);
     expect(() => db.run("UPDATE lore_entries SET priority = 'high' WHERE id = ?", npcId)).toThrow(/cannot store/iu);
     expect(() => db.run('UPDATE lore_entries SET realm_visibility = 13 WHERE id = ?', npcId)).toThrow(/CHECK/u);
-    for (const col of ['body_json', 'secret_gate', 'bind_json', 'match_json', 'timed_json']) {
+    for (const col of ['body_json', 'bind_json', 'match_json', 'timed_json']) {
       expect(() => db.run('UPDATE lore_entries SET ' + col + ' = ? WHERE id = ?', '{bad', npcId)).toThrow(/CHECK/u);
+    }
+    for (const col of ['gate_json', 'leak_terms']) {
+      expect(() => db.run('UPDATE lore_secrets SET ' + col + ' = ? WHERE entry_id = ?', '{bad', npcId)).toThrow(/CHECK/u);
     }
     expect(() => db.run("UPDATE lore_categories SET body_schema = 'bad'")).toThrow(/CHECK/u);
     expect(() => db.run('INSERT INTO lore_history VALUES (?, ?, ?, NULL, ?)', npcId, 9, 'bad', stamp)).toThrow(/CHECK/u);

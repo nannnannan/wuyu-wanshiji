@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import {
   API_CONTRACTS, BindRuleSchema, CandidateSchema, CanonicalMessageSchema,
-  CATEGORY_CODES, ChannelSettingsRequestSchema, ChannelSettingsResponseSchema, ContextRequestSchema,
+  SEED_CATEGORY_CODES, ChannelSettingsRequestSchema, ChannelSettingsResponseSchema, ContextRequestSchema,
   DELTA_POLICY, DIVISIONS, DeltaOpSchema, GlobalStreamEventSchema, InspectorSnapshotSchema,
   LastEventIdHeadersSchema, LoreGetResponseSchema, MatchRuleSchema, MoodStateSchema, REALM_LADDER,
   REALM_STAGES, REALM_VISIBILITY_ORDINALS, RealmStageSchema, RealmVisibilitySchema, RelationStageSchema, SeedBundleSchema,
   SseResumeMetadataSchema, TAXONOMY, TimedRuleSchema, TurnStreamEventSchema, nextRealmStage, realmRank, realmVisibility,
 } from '../packages/shared/src/index.ts';
-import type { CategoryBody, CategoryCode, DeltaOp, TurnStreamEvent } from '../packages/shared/src/index.ts';
+import type { CategoryBody, DeltaOp, TurnStreamEvent } from '../packages/shared/src/index.ts';
 import { GenTypeSchema, ProfileIdSchema } from '../packages/shared/src/messages.ts';
 import type { GenType, ProfileId } from '../packages/shared/src/messages.ts';
 import { CATEGORY_BODY_SCHEMAS } from '../packages/shared/src/taxonomy.ts';
@@ -50,29 +50,30 @@ const bodies = {
   event_adventure: { trigger: '夜雨', beats: ['遇旅人'], choices: ['留客'], consequence: '共看雨' },
   event_tianmo: { omens: ['月有影'], phases: ['前兆', '交涉'], response: ['护乡'], aftermath: '长谈旧事' },
   rumor_lore: { teller: '舟人', rumor: '旧桥下有诗', certainty: 'contested', hook: '寻残句' },
-} satisfies { [C in CategoryCode]: CategoryBody<C> };
+} satisfies { [C in typeof SEED_CATEGORY_CODES[number]]: CategoryBody<C> };
 
 describe('L0 taxonomy, lore and realm contracts', () => {
   it('keeps all original category codes, Chinese names and divisions in order', () => {
-    expect(CATEGORY_CODES).toEqual(Object.keys(bodies));
-    expect(TAXONOMY.map(({ ord }) => ord)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
-    expect(TAXONOMY.map(({ nameZh }) => nameZh)).toEqual(labels);
+    const original = TAXONOMY.filter(({ division }) => division !== 'canon');
+    expect(original.map(({ code }) => code)).toEqual(Object.keys(bodies));
+    expect(original.map(({ ord }) => ord)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
+    expect(original.map(({ nameZh }) => nameZh)).toEqual(labels);
     expect(DIVISIONS).toEqual({
       law: '天道与法则纲', realm_force: '山河与势力纲', beings: '众生与万物纲',
-      arts_items: '道途百艺与灵物纲', events: '岁月风云与奇遇纲',
+      arts_items: '道途百艺与灵物纲', events: '岁月风云与奇遇纲', canon: '世界观正典纲',
     });
     expect(Object.fromEntries(TAXONOMY.filter(({ defaultSlot }) => defaultSlot !== 'C')
       .map(({ code, defaultSlot }) => [code, defaultSlot]))).toMatchObject({
       law_cosmology: 'A', realm_tribulation: 'A', currency_trade: 'A',
       npc_core: 'B', npc_archetype: 'B', location_city: 'B',
     });
-    expect(TAXONOMY.map(({ division }) => division)).toEqual([
+    expect(original.map(({ division }) => division)).toEqual([
       ...Array(4).fill('law'), ...Array(5).fill('realm_force'), ...Array(3).fill('beings'),
       ...Array(9).fill('arts_items'), ...Array(3).fill('events'),
     ]);
   });
 
-  it.each(CATEGORY_CODES)('validates %s using its own required fields', (category) => {
+  it.each(SEED_CATEGORY_CODES)('validates %s using its own required fields', (category) => {
     const schema = CATEGORY_BODY_SCHEMAS[category];
     const body = bodies[category];
     expect(schema.parse(body)).toEqual(body);

@@ -49,7 +49,7 @@ const golden: [string, () => Promise<void>][] = [
   }],
   ['04 three Han characters keep main name evidence', async () => {
     const row = ranked(await query('聚气丹'), 'test.three');
-    expect(row?.hits.map(({ channel }) => channel)).toEqual(['keyword', 'fts']);
+    expect(row?.hits.map(({ channel }) => channel)).toEqual(['keyword']); // Titles are keys, not part of the body-only FTS.
     expect(row?.primary).toBe(true);
   }],
   ['05 alias raw 0.8', async () => { expect(kw(await query('夜盏'), 'test.two')?.raw).toBe(0.8); }],
@@ -183,7 +183,7 @@ const golden: [string, () => Promise<void>][] = [
     }] });
     expect(ranked(await query('古瓶和三孔瓶', bare, {}, view), 'test.shadow')).toBeUndefined();
     expect(ranked(await query('新瓶', bare, {}, view), 'test.shadow')?.source).toBe('dynamic');
-    expect(view.body('test.shadow')?.core).toContain('本档记录');
+    expect(view.publicBody('test.shadow')).toContain('本档记录');
   }],
   ['39 destruction and death remain gated cards, not active bodies', async () => {
     const view = fixture.index.view({ overlays: [

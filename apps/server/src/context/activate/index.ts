@@ -205,7 +205,17 @@ export async function activate(
   timings.run('fts', () => {
     if (!hasChannel('fts')) return;
     const normalized = buffer.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
-    for (const hit of view.fts(phrasesForFts(input))) {
+    const phrases = phrasesForFts(input);
+    // Prefer a complete phrase to the n-grams generated from it. Otherwise a common
+    // three-character fragment can rank nearly the entire library for an exact lookup.
+    const exact = phrases.filter((phrase) => !phrases.some((longer) => longer.length > phrase.length && longer.includes(phrase)));
+    const top = view.fts(exact);
+    const hasExact = exact.length !== phrases.length && top.some(({ id }) => {
+      const entry = view.get(id);
+      return entry && matchesSpeaker(entry, buffer[0]!) && matchesSecondary(entry, normalized)
+        && publicReferenceAllowed(entry, req, snap, profile, view);
+    });
+    for (const hit of hasExact || exact.length === phrases.length ? top : view.fts(phrases)) {
       const entry = view.get(hit.id);
       if (!entry || !matchesSpeaker(entry, buffer[0]!) || !matchesSecondary(entry, normalized)) continue;
       add(hit.id, 'fts', hit.raw, 'bm25');
@@ -228,7 +238,7 @@ export async function activate(
       }
     }
     for (const seed of seeds) {
-      for (const edge of view.relations(seed.id)) {
+      for (const edge of view.relations(seed.id, ['index', 'public'])) {
         const target = view.get(edge.id);
         if (!target || edge.id === seed.id || target.activation === 'manual' || target.activation === 'vector_only') continue;
         add(edge.id, 'relation', seed.score * edge.weight * relationFactor(edge.rel),
@@ -260,8 +270,8 @@ export async function activate(
       for (const row of frontier) {
         if (row.entry.recursion === 'no_further' || (row.recursionDepth === 0 && row.maxGranularity < 2)
           || !publicReferenceAllowed(row.entry, req, snap, profile, view)) continue;
-        const body = view.body(row.id);
-        if (body) scan.push({ text: body.core, speaker: row.id, kind: 'lore', depth: 0 });
+        const body = view.publicBody(row.id);
+        if (body) scan.push({ text: body, speaker: row.id, kind: 'lore', depth: 0 });
       }
       for (const hit of keywordMatches(view, scan)) {
         const previous = delayed.get(hit.id);

@@ -11,6 +11,7 @@ const web = 'apps/web/src/';
 const config = join(WORKSPACE_ROOT, '.dependency-cruiser.cjs');
 const cruiser = join(WORKSPACE_ROOT, 'node_modules/dependency-cruiser/bin/dependency-cruiser.mjs');
 const writerCheck = join(WORKSPACE_ROOT, 'scripts/check-writer-exports.ts');
+const secretCheck = join(WORKSPACE_ROOT, 'scripts/check-secret-imports.ts');
 const allowed: Record<string, string> = {
   'package.json': '{"type":"module"}',
   'tsconfig.json': '{"compilerOptions":{"module":"NodeNext","moduleResolution":"NodeNext","allowImportingTsExtensions":true,"noEmit":true}}',
@@ -198,4 +199,58 @@ it('also rejects the local-name and object-alias forms of forwarding an imported
   } finally {
     temp.cleanup();
   }
+});
+
+const secretModule = server + 'domain/lore/read/secret.ts';
+const secretFixture = {
+  [secretModule]: 'export const FullSecretCapability = 1, RegionSecretCapability = 2, SelfSecretCapability = 3;',
+  [server + 'engine/judge.ts']: "import { FullSecretCapability } from '../domain/lore/read/secret.ts'; export const judge = FullSecretCapability;",
+  [server + 'engine/world/index.ts']: "import { RegionSecretCapability } from '../../domain/lore/read/secret.ts'; export const world = RegionSecretCapability;",
+  [server + 'engine/pipeline/undercurrent.ts']: "import { FullSecretCapability } from '../../domain/lore/read/secret.ts'; export const current = FullSecretCapability;",
+  [server + 'engine/pipeline/npc-intent.ts']: "import { SelfSecretCapability as own } from '../../domain/lore/read/secret.ts'; const focus = own;",
+  [server + 'engine/life/index.ts']: "import { SelfSecretCapability } from '../../domain/lore/read/secret.ts'; const self = SelfSecretCapability;",
+  [server + 'engine/companion/index.ts']: "import { SelfSecretCapability } from '../../domain/lore/read/secret.ts'; const self = SelfSecretCapability;",
+};
+const checkSelfCapabilities = (root: string) =>
+  spawnSync(process.execPath, [secretCheck, root], { encoding: 'utf8', timeout: 15_000 });
+
+it('authorizes the specified private windows and only the self constructor for NPC roles', { timeout: 30_000 }, () => {
+  const allowed = fixture(secretFixture);
+  const bad = fixture({
+    ...secretFixture,
+    [server + 'engine/life/index.ts']: "import { FullSecretCapability as SelfSecretCapability } from '../../domain/lore/read/secret.ts';",
+    [server + 'engine/companion/index.ts']: "import * as privateLore from '../../domain/lore/read/secret.ts';",
+    [server + 'engine/pipeline/npc-intent.ts']: "const secret = import('../../domain/lore/read/secret.ts');",
+  });
+  try {
+    expect(inspect(allowed.path)).toEqual({ status: 0, issues: [] });
+    expect(checkSelfCapabilities(allowed.path).status).toBe(0);
+    const badResult = checkSelfCapabilities(bad.path);
+    expect(badResult.status).toBe(1);
+    for (const name of ['life', 'companion', 'npc-intent.ts']) expect(badResult.stderr).toContain(name);
+  } finally { allowed.cleanup(); bad.cleanup(); }
+});
+
+it('blocks direct capability imports and indirect narrator access even through an allowed world role', { timeout: 30_000 }, () => {
+  const banned = [
+    'context/layout/index.ts', 'engine/pipeline/probe-lore.ts', 'engine/pipeline/probe-memory.ts', 'engine/pipeline/scene.ts',
+  ];
+  const bad = fixture({
+    ...secretFixture,
+    ...Object.fromEntries(banned.map((file) => [server + file, "import { FullSecretCapability } from '../../domain/lore/read/secret.ts';"])),
+    [server + 'engine/narrator/index.ts']: "export { world } from '../world/index.ts';",
+  });
+  try {
+    const { status, issues } = inspect(bad.path);
+    expect(status).not.toBe(0);
+    for (const file of banned) {
+      for (const name of ['secret-capability-allowlist', 'public-context-no-secret-capability']) {
+        expect(issues).toContainEqual(expect.objectContaining({ from: server + file, to: secretModule, rule: expect.objectContaining({ name }) }));
+      }
+    }
+    expect(issues).toContainEqual(expect.objectContaining({
+      from: server + 'engine/narrator/index.ts', to: secretModule,
+      rule: expect.objectContaining({ name: 'public-context-no-secret-capability' }),
+    }));
+  } finally { bad.cleanup(); }
 });

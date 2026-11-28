@@ -5,7 +5,7 @@ import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
 export { compareText, normalizeKey } from './automaton.ts';
 export type { IndexedKey, KeyMatch } from './automaton.ts';
 export { LoreIndex, readSaveLore } from './lore-index.ts';
-export type { Bindings, BoundHit, DynamicLore, EntryBody, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, RelationEdge, SaveLore } from './lore-index.ts';
+export type { Bindings, BoundHit, DynamicLore, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, RelationEdge, SaveLore } from './lore-index.ts';
 export { readSavePath } from './save-context.ts';
 export { createVectorRecall, requestVector, VectorMatrix } from './vector.ts';
 export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
@@ -18,6 +18,7 @@ const publicColumns = [
   'activation', 'priority', 'realm_visibility', 'summary_compact', 'content_core',
   'body_json', 'bind_json', 'match_json', 'recursion', 'group_key', 'group_priority', 'group_override',
   'group_weight', 'timed_json', 'flavor_prob', 'profiles', 'status', 'version', 'schema_version', 'batch_id', 'updated_at',
+  'source', 'canon_id', 'normative', 'content_hash', 'public_tokens',
 ].join(', ');
 
 function json(value: DbValue | undefined): unknown {
@@ -50,16 +51,18 @@ export function searchPublicLore(db: ReadonlyDb, input: string, limit = 20): Pub
   const length = [...query].length;
   if (length < 2) return [];
 
-  const rows = length === 2
-    ? db.all(`
-        SELECT e.id FROM lore_keys AS k JOIN lore_entries AS e ON e.id = k.entry_id
-        WHERE e.status = 'canon' AND k.key = ? AND k.kind IN ('primary', 'alias')
-        GROUP BY e.id ORDER BY max(k.weight) DESC, e.id LIMIT ?
-      `, query, limit)
-    : db.all(`
-        SELECT e.id FROM lore_fts JOIN lore_entries AS e ON e.rowid = lore_fts.rowid
-        WHERE lore_fts MATCH ? AND e.status = 'canon' ORDER BY bm25(lore_fts), e.id LIMIT ?
-      `, '"' + query.replaceAll('"', '""') + '"', limit);
+  // Titles and editorial aliases are exact lookups, not documents in the body-only FTS index.
+  const byKey = db.all(`
+    SELECT e.id FROM lore_keys AS k JOIN lore_entries AS e ON e.id = k.entry_id
+    WHERE e.status = 'canon' AND k.key = ? AND k.kind IN ('primary', 'alias')
+    GROUP BY e.id ORDER BY max(k.weight) DESC, e.id LIMIT ?
+  `, query, limit);
+  const byBody = length === 2 || byKey.length >= limit ? [] : db.all(`
+    SELECT e.id FROM lore_fts JOIN lore_entries AS e ON e.rowid = lore_fts.rowid
+    WHERE lore_fts MATCH ? AND e.status = 'canon' AND e.id NOT IN (SELECT value FROM json_each(?))
+    ORDER BY bm25(lore_fts), e.id LIMIT ?
+  `, '"' + query.replaceAll('"', '""') + '"', JSON.stringify(byKey.map(({ id }) => id)), limit - byKey.length);
+  const rows = [...byKey, ...byBody];
   return rows.flatMap(({ id }) => {
     const entry = typeof id === 'string' ? getPublicLore(db, id) : undefined;
     return entry ? [entry] : [];

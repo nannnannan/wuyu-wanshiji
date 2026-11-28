@@ -1,15 +1,34 @@
 import { nextRealmStep } from '@wuyu/shared';
-import type { Intent } from '@wuyu/shared';
+import type { Intent, ProfileId, ReadSnapshot } from '@wuyu/shared';
 import { assembleContext } from '../context/index.ts';
 import { clipText } from '../context/budget/index.ts';
 import { RulingProposalSchema, breakthroughAttemptKey } from '../domain/ledger/index.ts';
 import type { AttemptGate, FrozenDice, Ruling } from '../domain/ledger/index.ts';
+import type { LoreView } from '../domain/lore/read/index.ts';
+import { FullSecretCapability } from '../domain/lore/read/secret.ts';
 import { realmPaceGate } from '../domain/state/read/index.ts';
 import type { Pace } from '../domain/state/read/index.ts';
+import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import type { ModelClient, PreparedContext, VerdictDraft } from './contracts/index.ts';
 
 const gentle = (reason: string, guidance: string, verdict: Ruling['verdict'] = 'soften'): Ruling =>
   ({ verdict, reason, guidance, deltas: [] });
+
+/** Only this judge composition can grant its own window a full view. A ProfileId alone cannot. */
+export function judgeLoreView(world: ReadonlyDb, lore: LoreView): LoreView {
+  const full = FullSecretCapability();
+  const authorized = (id: string, snap: ReadSnapshot, profile: ProfileId): boolean => {
+    const entry = lore.get(id);
+    return profile === 'tiandao_judge' && snap.loreRevision === lore.revision
+      && entry?.source === 'master' && entry.status === 'canon' && entry.has_secret;
+  };
+  return Object.freeze<LoreView>({
+    ...lore,
+    secretUnlocked: (id, snap, profile) => authorized(id, snap, profile) || lore.secretUnlocked(id, snap, profile),
+    unlockedSecret: (id, snap, profile) => authorized(id, snap, profile)
+      ? full.read(world, id)?.body : lore.unlockedSecret(id, snap, profile),
+  });
+}
 
 export function attemptGate(intent: Intent, prep: PreparedContext, input: string): AttemptGate | null {
   const { player, scene } = prep.snap.state;
@@ -37,7 +56,7 @@ export function attemptGate(intent: Intent, prep: PreparedContext, input: string
 
 export async function rule(input: {
   intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null;
-  prepared?: PreparedContext; router: ModelClient; signal: AbortSignal; pace: Pace;
+  prepared?: PreparedContext; router: ModelClient; signal: AbortSignal; pace: Pace; world: ReadonlyDb;
 }): Promise<VerdictDraft> {
   const { intent, gate, dice, cooldown, prepared, router, signal } = input;
   const base = { intent, gate, dice, model: null };
@@ -55,7 +74,7 @@ export async function rule(input: {
   if (prepared && !signal.aborted) {
     try {
       const { req, snap, deps } = prepared;
-      const context = await assembleContext(req, snap, deps);
+      const context = await assembleContext(req, snap, { ...deps, lore: judgeLoreView(input.world, deps.lore) });
       const instructions = dice
         ? '代码骰固定为' + (dice.won ? '通过' : '未通过') + '。裁定不得改变骰果。'
         : '本次没有随机事件。';

@@ -162,10 +162,10 @@ export function prepareLayout(
       const entry = view.get(id);
       if (!entry || !publicReferenceAllowed(entry, req, snap, profile, view)) continue;
       const key = 'parent-entry:' + id;
-      const body = view.body(id);
+      const body = view.publicBody(id);
       if (!body) continue;
       const text = '父条目【' + tidy(entry.title, 60) + '】'
-        + cutPublic(render(body.core, key, 0, entry.source === 'master'), 500) + '\n';
+        + cutPublic(render(body, key, 0, entry.source === 'master'), 500) + '\n';
       memoryDraft.push({ key, zone: 'Z2', text });
       blocks.push({ key, slot: 'B', chars: chars(text) });
     }

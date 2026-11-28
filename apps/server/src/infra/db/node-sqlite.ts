@@ -3,6 +3,14 @@ import type { StatementSync } from 'node:sqlite';
 import { inTransaction } from './transaction.ts';
 import type { Db, DbReader, ReadonlyDb, ReadonlyStatement } from './types.ts';
 
+const rebuild = Symbol('schema rebuild');
+type RebuildDb = Db & { [rebuild]<T>(perform: () => T): T };
+
+/** Private to the DB module. The app-facing exec/run authorizer cannot disable foreign keys. */
+export function inSchemaRebuild<T>(db: Db, perform: () => T): T {
+  return (db as RebuildDb)[rebuild](perform);
+}
+
 const options = {
   timeout: 5_000,
   enableForeignKeyConstraints: true,
@@ -64,10 +72,17 @@ export function openWritableDb(file: string): Db {
     if (mode !== 'wal' && file !== ':memory:') throw new Error('Could not enable WAL on writable database');
     // A caller using the write capability must not turn off the constraints used by the ledgers.
     const protectedPragmas = new Set(['foreign_keys', 'recursive_triggers', 'journal_mode']);
+    let togglingForeignKeys = false;
     connection.setAuthorizer((action, arg1, arg2) =>
       action === constants.SQLITE_PRAGMA && arg2 !== null && arg1 !== null && protectedPragmas.has(arg1.toLowerCase())
+        && !(togglingForeignKeys && arg1.toLowerCase() === 'foreign_keys')
         ? constants.SQLITE_DENY : constants.SQLITE_OK);
-    const db: Db = {
+    const foreignKeys = (enabled: boolean) => {
+      togglingForeignKeys = true;
+      try { connection.exec(enabled ? 'PRAGMA foreign_keys = ON' : 'PRAGMA foreign_keys = OFF'); }
+      finally { togglingForeignKeys = false; }
+    };
+    const db: RebuildDb = {
       access: 'write',
       ...readerMethods(connection),
       prepare: (sql) => {
@@ -77,6 +92,17 @@ export function openWritableDb(file: string): Db {
       run: (sql, ...params) => connection.prepare(sql).run(...params),
       exec: (sql) => connection.exec(sql),
       transaction: (perform) => inTransaction(db, perform),
+      [rebuild]: (perform) => {
+        if (connection.isTransaction) throw new Error('World schema rebuild must start outside a transaction');
+        foreignKeys(false);
+        try {
+          return db.transaction(() => {
+            const result = perform();
+            if (db.get('PRAGMA foreign_key_check')) throw new Error('World rebuild violates a foreign key');
+            return result;
+          });
+        } finally { foreignKeys(true); }
+      },
     };
     return Object.freeze(db);
   } catch (error) {

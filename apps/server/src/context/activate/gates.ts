@@ -1,13 +1,9 @@
 import { realmLabel, realmVisibility } from '@wuyu/shared';
-import type { ContextRequest, GateResult, Granularity, ReadSnapshot, Region, RelationStage } from '@wuyu/shared';
+import type { ContextRequest, GateResult, Granularity, ReadSnapshot, Region } from '@wuyu/shared';
 import type { EntryLite, LoreOverlay, LoreView } from '../../domain/lore/read/index.ts';
 import { createRng } from '../../infra/rng.ts';
 import type { ProfileSpec } from '../profiles/index.ts';
 import type { activeTiming } from './path.ts';
-
-const relations: readonly RelationStage[] = [
-  'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv',
-];
 
 export const seedDraw = (seed: number, key: string): number => createRng(JSON.stringify([seed, key])).next();
 
@@ -33,29 +29,7 @@ function isCanon(entry: EntryLite, rows: readonly LoreOverlay[]): boolean {
 }
 
 export function isNpc(entry: EntryLite): boolean {
-  return entry.category === 'npc_core' || entry.category === 'npc_archetype';
-}
-
-function flagEnabled(snap: ReadSnapshot, key: string): boolean {
-  if (!Object.hasOwn(snap.flags, key)) return false;
-  const value = snap.flags[key];
-  return !!value && value !== 'false' && value !== '0';
-}
-
-function isSecretOpen(entry: EntryLite, req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec): boolean {
-  if (profile.secretAccess === 'judge') return true;
-  const gate = entry.secret_gate;
-  if (profile.secretAccess === 'none' || !gate || !(gate.flags?.length || gate.relationMin || gate.profiles?.length)) return false;
-  if (gate.profiles && !gate.profiles.includes(req.profile)) return false;
-  if (gate.flags && !gate.flags.every((key) => flagEnabled(snap, key))) return false;
-  if (gate.relationMin) {
-    const entityId = snap.npcMeta?.[entry.id]?.entityId ?? entry.id;
-    const stage = snap.state.relations.find(({ a, b }) =>
-      a === 'player' && b === entityId || b === 'player' && a === entityId)?.stage;
-    const minimum = relations.indexOf(gate.relationMin);
-    if (!stage || (minimum < 0 ? stage !== gate.relationMin : relations.indexOf(stage) < minimum)) return false;
-  }
-  return true;
+  return entry.category === 'npc_core' || entry.category === 'npc_archetype' || entry.category === 'canon_fig';
 }
 
 export function visibilityCap(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec): number {
@@ -125,7 +99,7 @@ export function applyGates(entry: EntryLite, primary: boolean, input: GateInput)
     ? 'visibility_' + entry.realm_visibility + '_above_' + limit
     : profile.secretAccess === 'judge' ? 'judge_exempt' : undefined);
 
-  if (entry.has_secret && !isSecretOpen(entry, req, snap, profile)) {
+  if (entry.has_secret && (profile.secretAccess === 'none' || !view.secretUnlocked(entry.id, snap, req.profile))) {
     maxGranularity = Math.min(maxGranularity, 2) as Granularity;
     gate('secret', false, 'secret_gate_locked_public_only', false);
   } else gate('secret', true);

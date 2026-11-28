@@ -1,0 +1,57 @@
+{
+  "nodes": [
+    { "id": "heaven", "level": 0, "kind": "heaven", "parent": null, "region": "global" },
+    { "id": "region:dongcang", "level": 1, "kind": "region", "parent": "heaven", "region": "dongcang", "lore_id": "wy-v07-geo-006" },
+    { "id": "region:xihuang", "level": 1, "kind": "region", "parent": "heaven", "region": "xihuang", "lore_id": "wy-v07-geo-011" },
+    { "id": "region:nanman", "level": 1, "kind": "region", "parent": "heaven", "region": "nanman", "lore_id": "wy-v07-geo-016" },
+    { "id": "region:beihai", "level": 1, "kind": "region", "parent": "heaven", "region": "beihai", "lore_id": "wy-v07-geo-021" },
+    { "id": "region:zhongtian", "level": 1, "kind": "region", "parent": "heaven", "region": "zhongtian", "lore_id": "wy-v02-rel-006" },
+    { "id": "subregion:tianting", "level": 1, "kind": "subregion", "parent": "region:zhongtian", "region": "zhongtian", "lore_id": "wy-v02-rel-005" },
+    { "id": "subregion:difu", "level": 1, "kind": "subregion", "parent": "region:zhongtian", "region": "zhongtian", "lore_id": "wy-v02-rel-009" },
+    { "id": "region:waihai", "level": 1, "kind": "region", "parent": "heaven", "region": "global", "lore_id": "wy-v07-geo-027" }
+  ],
+  "derive": {
+    "locationCategories": ["canon_geo", "canon_rlm", "location_city", "secret_realm"],
+    "factionCategories": ["canon_fac", "sect_force"],
+    "excludeLocations": ["wy-v06-rlm-001", "wy-v07-geo-001", "wy-v07-geo-003", "wy-v07-geo-004", "wy-v07-geo-005", "wy-v07-geo-006", "wy-v07-geo-011", "wy-v07-geo-016", "wy-v07-geo-021", "wy-v07-geo-026"],
+    "excludeFactions": ["wy-v09-fac-001", "wy-v09-fac-002", "wy-v09-fac-011", "wy-v09-fac-021", "wy-v09-fac-022", "wy-v09-fac-025", "wy-v09-fac-026", "wy-v09-fac-027"],
+    "parentOverrides": {
+      "wy-v06-rlm-009": "region:zhongtian", "wy-v06-rlm-010": "subregion:tianting",
+      "wy-v07-geo-002": "region:zhongtian", "wy-v07-geo-027": "region:waihai", "wy-v09-fac-024": "region:waihai"
+    },
+    "crossRegion": ["wy-v09-fac-023", "wy-v09-fac-024"]
+  },
+  "worldCategories": ["law_cosmology", "realm_tribulation", "obsession_heart", "calendar_custom", "currency_trade", "canon_cos", "canon_cul", "canon_pat", "canon_era", "canon_imm", "canon_art", "canon_cal", "canon_lex"],
+  "memberships": {
+    "wy-v02-rel-001": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v02-rel-003": [{ "scope_id": "subregion:tianting", "role": "landmark" }],
+    "wy-v02-rel-004": [{ "scope_id": "subregion:tianting", "role": "landmark" }],
+    "wy-v02-rel-007": [{ "scope_id": "subregion:tianting", "role": "history" }],
+    "wy-v02-rel-008": [{ "scope_id": "subregion:tianting", "role": "history" }, { "scope_id": "subregion:difu", "role": "history" }],
+    "wy-v02-rel-010": [{ "scope_id": "subregion:difu", "role": "landmark" }],
+    "wy-v02-rel-011": [{ "scope_id": "subregion:difu", "role": "history" }],
+    "wy-v02-rel-012": [{ "scope_id": "subregion:difu", "role": "history" }],
+    "wy-v02-rel-013": [{ "scope_id": "subregion:difu", "role": "history" }],
+    "wy-v06-rlm-001": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v07-geo-001": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v07-geo-003": [{ "scope_id": "heaven", "role": "landmark" }],
+    "wy-v07-geo-004": [{ "scope_id": "heaven", "role": "landmark" }],
+    "wy-v07-geo-005": [{ "scope_id": "heaven", "role": "landmark" }],
+    "wy-v07-geo-026": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-001": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-002": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-011": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-021": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-022": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-025": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-026": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v09-fac-027": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v10-fig-001": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v10-fig-018": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v10-fig-029": [{ "scope_id": "heaven", "role": "history" }],
+    "wy-v10-fig-027": [
+      { "scope_id": "faction:wy-v09-fac-023", "role": "member" },
+      { "scope_id": "faction:wy-v09-fac-024", "role": "member" }
+    ]
+  }
+}
