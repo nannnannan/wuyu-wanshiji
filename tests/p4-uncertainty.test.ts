@@ -117,7 +117,10 @@ it('keeps sorted, bounded refs and rejects out-of-contract uncertainty codes', (
     snapshot: { state: { ...snap.state, scene: { ...snap.state.scene, npcIds } } } });
   expect(withMissing([...ids].reverse())).toEqual(withMissing(ids));
   expect(withMissing(ids)[0]?.refs).toEqual(ids.slice(0, 20));
-  expect(UncertaintyCodeSchema.options).toHaveLength(13);
+  expect(UncertaintyCodeSchema.options).toHaveLength(17);
+  expect(UncertaintyCodeSchema.options).toEqual(expect.arrayContaining([
+    'focus_clamped', 'purity_violation', 'cache_prefix_changed', 'spoiler_term_hit',
+  ]));
   expect(UncertaintyCodeSchema.parse('window_clamped_by_model')).toBe('window_clamped_by_model');
   expect(UncertaintyCodeSchema.safeParse('other').success).toBe(false);
 });

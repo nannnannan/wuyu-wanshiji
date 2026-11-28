@@ -1,3 +1,4 @@
+import { ROLE_SPECS } from '@wuyu/shared';
 import type { ChannelHit, ProfileId, SlotId } from '@wuyu/shared';
 
 export type RecallChannel = Exclude<ChannelHit['channel'], 'recursion'>;
@@ -33,6 +34,20 @@ const seasonBase = {
   output: 'json', stream: false, cache: bp1, budget: budgets(1_400, 3_300, 2_500, 2_800),
 } as const;
 
+export const FRONT_INSTRUCTIONS = {
+  'probe.lore': '只判断本知识分片与当下场景的相关性。picks 填 id、granularity、relevance（0 到 1）和 why。只选真正相关的条目，正文由代码完整取用，不必重述。',
+  'probe.undercurrent': '只解读本场提供的里层。写单回合创作引导 hint，不复述核心密辛，不写成玩家已经知晓的事实。用 sourceIds 标注根据，确有解锁条件才提 unlockSuggest。没有输入的线索不要编造。',
+  'probe.memory': '只回溯本场可用的过往、羁绊与未了伏笔。callbacks 的 ref 必须来自给定材料。continuity 只提醒前后照应，不创作新事实。',
+  'steward.scene': '只描绘当前地点此时此景。参考本地已经到达的消息，不编造他地的情报或事件。给出 sensory、crowd、weather、rumors、offstage。',
+  npc_intent: '只为本人拟定当下立场、欲望、情绪与一个小动作。旁人的名片不是他们的内心。withhold 只给主笔泛化的留白约束，不可复述密辛。npcId 用给定人物编号。',
+} as const;
+type FrontProfile = keyof typeof FRONT_INSTRUCTIONS;
+const frontProfile = (id: FrontProfile, binding: ProfileSpec['binding'], secretAccess: ProfileSpec['secretAccess']): ProfileSpec => ({
+  id, key: id, zones: ['Z1', 'Z2', 'history', 'user', 'inj_tail'], channels: [], secretAccess, binding,
+  history: { mode: 'recent', limit: 6 }, budget: budgets(1_000, 3_000, 0, 4_000), output: 'json', stream: false,
+  cache: ROLE_SPECS[id].cachePlan, memory: [], instruction: FRONT_INSTRUCTIONS[id], lite: true,
+});
+
 export const SEASON_PROFILES = {
   region: {
     ...seasonBase, key: 'season_director.region', channels: ['bound', 'relation'], binding: 'region',
@@ -54,6 +69,11 @@ export const SEASON_PROFILES = {
 } as const satisfies Record<string, ProfileSpec>;
 
 export const PROFILES = {
+  'probe.lore': frontProfile('probe.lore', 'none', 'gated'),
+  'probe.undercurrent': frontProfile('probe.undercurrent', 'none', 'none'),
+  'probe.memory': frontProfile('probe.memory', 'none', 'none'),
+  'steward.scene': frontProfile('steward.scene', 'scene', 'gated'),
+  npc_intent: frontProfile('npc_intent', 'solo', 'none'),
   narrator: {
     id: 'narrator', key: 'narrator', zones: full,
     channels: ['constant', 'bound', 'keyword', 'fts', 'relation', 'vector'],

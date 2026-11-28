@@ -8,6 +8,8 @@ export interface ModelCall<T = unknown> {
   role: AgentRole;
   scope?: string;
   taskId?: string;
+  /** Front structured lanes own one deadline, covering queueing, retries and the entire response. */
+  deadlineOwner?: 'front';
   /** Legacy telemetry label. Routing and fallback always use role. */
   profile?: ProfileId;
   messages: readonly CanonicalMessage[];

@@ -30,7 +30,7 @@ const details = {
   memory_index_truncated: '记忆索引超过条数上限，只保留最新的条目。',
   time_anomaly: '记忆时间晚于当前分支时钟，时序待核。',
   window_clamped_by_model: '所选模型窗口小于设定，可用输入已按模型窗口缩减。',
-} as const satisfies Record<Exclude<UncertaintyCode, 'budget_tight'>, string>;
+} as const satisfies Partial<Record<UncertaintyCode, string>>;
 
 export function deriveUncertainties({ profile, activation, candidates, allocation, layout, snapshot, view, input, clampedTo }: UncertaintyInput): Uncertainty[] {
   const result: Uncertainty[] = [];

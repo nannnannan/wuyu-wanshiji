@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { BudgetCharsSchema, GenTypeSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, WorldRevisionSchema } from './common.ts';
 import { FlagValueSchema, StateSnapshotSchema } from './state.ts';
 import { CategoryCodeSchema, GranularitySchema, RegionSchema, SlotIdSchema } from './taxonomy.ts';
+import { AgentRoleSchema } from './agents.ts';
 
 export { GenTypeSchema, ProfileIdSchema };
 export type { GenType, ProfileId } from './common.ts';
@@ -50,7 +51,7 @@ export const CanonicalMessageSchema = z.discriminatedUnion('kind', [
     nodeId: text.optional(), cacheBreakpoint: z.boolean().optional(),
   }),
   z.strictObject({
-    kind: z.literal('injection'), depth: z.literal([0, 1]), label: z.enum(['state', 'lore', 'tail']),
+    kind: z.literal('injection'), depth: z.literal([0, 1]), label: z.enum(['state', 'lore', 'tail', 'hint']),
     text: z.string(),
   }),
 ]);
@@ -75,7 +76,7 @@ export const UncertaintyCodeSchema = z.enum([
   'vector_timeout', 'vector_unavailable', 'vector_not_configured',
   'region_downgrade', 'overlay_applied', 'budget_tight', 'core_trimmed', 'input_clipped',
   'unknown_reference', 'npc_state_missing', 'memory_index_truncated', 'time_anomaly',
-  'window_clamped_by_model',
+  'window_clamped_by_model', 'focus_clamped', 'cache_prefix_changed', 'purity_violation', 'spoiler_term_hit',
 ]);
 export const UncertaintySchema = z.strictObject({
   code: UncertaintyCodeSchema,
@@ -103,14 +104,25 @@ export const InspectorSnapshotSchema = z.strictObject({
   }),
   cache: z.strictObject({
     breakpoints: z.array(text), providerCacheRead: count.optional(), providerCacheWrite: count.optional(),
+    stableHash: z.strictObject({ Z1: text, Z2: text }).optional(),
+    cacheReadRatio: z.number().min(0).max(1).optional(),
   }),
+  front: z.strictObject({
+    sceneEpoch: count,
+    lanes: z.array(z.strictObject({
+      role: AgentRoleSchema, scope: text, outcome: z.enum(['ok', 'error', 'timeout', 'soft_deadline', 'aborted']),
+      settledMs: count, stableHash: z.strictObject({ Z1: text, Z2: text.optional() }).optional(),
+      cacheReadRatio: z.number().min(0).max(1).optional(),
+    })),
+    degraded: z.array(text),
+  }).optional(),
   verdict: VerdictSummarySchema.optional(),
   vector: z.enum(['ok', 'disabled', 'timeout', 'unavailable']).optional(),
   input: z.strictObject({ originalChars: count, usedChars: count }).optional(),
   stateWrites: z.array(z.strictObject({
     source: z.enum(['judge', 'extractor']), status: z.enum(['accepted', 'rejected']), reason: text.optional(),
   })).optional(),
-  output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text) }).optional(),
+  output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text), spoilerRefs: z.array(text).optional() }).optional(),
   uncertainties: z.array(UncertaintySchema).max(32).optional(),
 });
 export type InspectorSnapshot = z.infer<typeof InspectorSnapshotSchema>;

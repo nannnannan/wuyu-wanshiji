@@ -3,8 +3,10 @@ import type { ProfileId, ReadSnapshot, RelationStage, SecretGate } from '@wuyu/s
 const relations: readonly RelationStage[] = ['stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv'];
 
 export function secretGateOpens(id: string, gate: SecretGate, snap: ReadSnapshot, profile: ProfileId): boolean {
-  if (profile === 'intent_gate' || !(gate.flags?.length || gate.relationMin || gate.profiles?.length)) return false;
-  if (gate.profiles && !gate.profiles.includes(profile)) return false;
+  if (profile === 'intent_gate' || (gate.profiles && !gate.profiles.includes(profile))) return false;
+  // A judge's explicit grant is replayed with the branch, not written into the canonical gate.
+  if (Object.hasOwn(snap.flags, 'secret.' + id) && snap.flags['secret.' + id] === 'full') return true;
+  if (!(gate.flags?.length || gate.relationMin || gate.profiles?.length)) return false;
   if (gate.flags?.some((key) => {
     if (!Object.hasOwn(snap.flags, key)) return true;
     const value = snap.flags[key];

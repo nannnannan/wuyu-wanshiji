@@ -9,7 +9,7 @@ import { CapsStore, ModelRouter } from '../apps/server/src/infra/router/index.ts
 import type { ModelCall, ModelFetch } from '../apps/server/src/infra/router/index.ts';
 import { tempDirectory } from './helpers.ts';
 import { openaiJson } from './router-fixtures.ts';
-import { character, decoded, fixtureWorld, json, prose, rejected } from './s6-fixture.ts';
+import { character, decoded, fixtureWorld, frontModelJson, json, prose, rejected } from './s6-fixture.ts';
 
 const apiKey = 'c3-fixture-private-plain-key';
 const envReference = 'env:WUYU_C3_TEST_KEY_REFERENCE';
@@ -201,7 +201,10 @@ it('keeps the old profile write contract and maps a legacy sub-profile to a live
 
 it('uses the active model window in actual turn assembly and records its clamp and fixed input in Inspector', async () => {
   const fixture = fixtureWorld();
-  const fetch = vi.fn<ModelFetch>(async () => prose('归舟与兰舟沿渡口散步。'));
+  const fetch = vi.fn<ModelFetch>(async (_url, init) => {
+    const body = JSON.parse(String(init.body));
+    return body.stream ? prose('归舟与兰舟沿渡口散步。') : frontModelJson(body.response_format?.json_schema.name) ?? new Response(null, { status: 401 });
+  });
   const compact = { id: 'tiny', kind: 'openai_compat', baseUrl: 'https://tiny.fixture.invalid/v1',
     models: [{ id: 'chat', contextWindowTokens: 8_000 }] };
   const binding = { channel: 'tiny', model: 'chat', fallback: [] };
@@ -221,8 +224,9 @@ it('uses the active model window in actual turn assembly and records its clamp a
       input: { originalChars: 8_000, usedChars: expect.any(Number) },
       uncertainties: expect.arrayContaining([expect.objectContaining({ code: 'window_clamped_by_model' }), expect.objectContaining({ code: 'input_clipped' })]),
     });
-    expect(fetch).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(String(fetch.mock.calls[0]![1].body))).toMatchObject({ model: 'chat', max_completion_tokens: 1_000 });
+    const narrator = fetch.mock.calls.map(([, init]) => JSON.parse(String(init.body))).filter(({ stream }) => stream === true);
+    expect(narrator).toHaveLength(1);
+    expect(narrator[0]).toMatchObject({ model: 'chat', max_completion_tokens: 1_000 });
   } finally { runtime.close(); fixture.cleanup(); }
 });
 

@@ -5,7 +5,7 @@ import { openWritableDb } from '../apps/server/src/infra/db/index.ts';
 import { API_CONTRACTS, ApiErrorSchema, GlobalStreamEventSchema, TurnStreamEventSchema } from '../packages/shared/src/index.ts';
 import type { ApiEndpoint, ApiResponse } from '../packages/shared/src/index.ts';
 import { rumor } from './context-fixture.ts';
-import { makeBundle, tempDirectory } from './helpers.ts';
+import { makeBundle, npcId, tempDirectory } from './helpers.ts';
 
 export const worldVectorId = 'aroma.dongcang.vector';
 export const worldVectorText = '临潮风里的芷木香只有后廊能闻见。';
@@ -120,4 +120,16 @@ export function prose(content: string): Response {
 export function modelJson(data: unknown): Response {
   return Response.json({ choices: [{ message: { content: JSON.stringify(data) }, finish_reason: 'stop' }],
     usage: { prompt_tokens: 100, completion_tokens: 20 } });
+}
+
+// New foreground window replies use the same offline gateway as the S6 narration fixtures.
+export function frontModelJson(name: string | undefined, picks: readonly string[] = []): Response | undefined {
+  switch (name) {
+    case 'lore_picks': return modelJson({ picks: picks.map((id) => ({ id, granularity: 3, relevance: 0.9, why: '现场线索' })) });
+    case 'undercurrent': return modelJson({ hint: null, sourceIds: [], unlockSuggest: [], arcClues: [] });
+    case 'recall': return modelJson({ callbacks: [], continuity: [] });
+    case 'scene_ambience': return modelJson({ sensory: '旧渡轻风。', crowd: '', weather: '', rumors: [], offstage: [] });
+    case 'npc_intent': return modelJson({ npcId, stance: '照应', desire: '问候', beat: '留话头', emotion: '温和', withhold: [] });
+    default: return undefined;
+  }
 }

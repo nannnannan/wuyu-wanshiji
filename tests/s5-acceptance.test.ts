@@ -25,7 +25,9 @@ it('extracts real elapsed time from the selected pre-edit answer only', async ()
 
     f.prose.push('一个时辰过去了，茶色渐浓。', elapsed);
     const next = await say(e, id, wait);
+    const beforeSwipe = f.sent.length;
     const picked = await finished(e, e.swipe(next.nodeId));
+    expect(f.sent.slice(beforeSwipe).map(({ profile }) => profile)).toEqual(['narrator']);
     await f.clock.elapse(60_000);
     expect(e.getState(id).clock.shichen).toBe(0); // A mismatch and an unselected match both abstain.
     e.select(picked);
@@ -38,7 +40,8 @@ it('extracts real elapsed time from the selected pre-edit answer only', async ()
     expect(e.getState(id).clock.shichen).toBe(2);
     expect(f.raw(id, (db) => db.all('SELECT node_id, source, op FROM state_deltas')))
       .toEqual([{ node_id: picked, source: 'extractor', op: 'time.advance' }]);
-    expect(f.sent.map(({ profile }) => profile)).toEqual(Array(4).fill('narrator'));
+    expect(f.sent.filter(({ profile }) => profile === 'narrator')).toHaveLength(4);
+    expect(f.sent.filter(({ profile }) => profile === 'tiandao_judge' || profile === 'intent_gate')).toEqual([]);
   } finally { f.cleanup(); }
 });
 

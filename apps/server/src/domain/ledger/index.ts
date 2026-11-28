@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  DeltaOpSchema, IntentSchema, LEGACY_REALM_STAGES, TimestampSchema, VerdictValueSchema, nextRealmStep, normalizeLegacyRealmWithPhase,
+  DeltaOpSchema, IntentSchema, LEGACY_REALM_STAGES, TimestampSchema, UnlockSuggestionSchema, VerdictValueSchema, nextRealmStep, normalizeLegacyRealmWithPhase,
 } from '@wuyu/shared';
 import type { RealmStep } from '@wuyu/shared';
 import type { DbReader } from '../../infra/db/read/index.ts';
@@ -37,6 +37,7 @@ export const RulingProposalSchema = z.strictObject({
   verdict: z.enum(['allow', 'soften', 'reject']),
   reason: z.string().min(1).max(1000), guidance: z.string().min(1).max(1500),
   deltas: z.array(DeltaOpSchema).max(32).default([]),
+  unlock: z.array(UnlockSuggestionSchema).optional(),
 });
 export type RulingProposal = z.infer<typeof RulingProposalSchema>;
 const rulingSchema = RulingProposalSchema.extend({ verdict: VerdictValueSchema });

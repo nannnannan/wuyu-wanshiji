@@ -1,24 +1,34 @@
 import type {
-  AssembledContext, ContextRequest, InspectorSnapshot, Intent, NodeEditResponse, ProfileId, TurnCreateResponse, TurnStartResponse,
+  AssembledContext, InspectorSnapshot, Intent, NarratorBrief, NodeEditResponse, ProfileId, ReadSnapshot, TurnCreateResponse, TurnStartResponse, Uncertainty,
 } from '@wuyu/shared';
+import { addUncertainty } from '../context/inspector/index.ts';
+import { frontScenePrefix, sceneActors, withFrontHint, withoutFrontHint } from '../context/layout/index.ts';
+import type { FrontLayoutInput } from '../context/layout/index.ts';
 import type { Cleaner, Segment } from '../context/render/index.ts';
 import type { AttemptGate, FrozenDice, FrozenVerdict } from '../domain/ledger/index.ts';
 import { RouterError } from '../infra/router/index.ts';
 import { EngineError, schedule } from './contracts/index.ts';
 import type {
   CompletedProse, DurableEvent, EngineClock, Extractor, ModelClient, OutputNotes, PreparedContext, ReservedRun, Run,
-  SelectedResponse, StateWrite, StoryNode, StreamPayload, VerdictDraft,
+  ProseLeakGuard, SelectedResponse, StateWrite, StoryNode, StreamPayload, VerdictDraft,
 } from './contracts/index.ts';
+import { freezeBrief } from './pipeline/index.ts';
+import type { FrontEvidence, FrontTaskStore, JudgeLane, runFront } from './pipeline/index.ts';
 
 export interface TurnStore {
   head(): string;
   node(id: string): StoryNode;
   reserveNew(head: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string): ReservedRun;
   reserveReplay(nodeId: string, kind: 'swipe' | 'continue'): ReservedRun;
-  freeze(run: ReservedRun, draft: VerdictDraft): FrozenVerdict;
+  freeze(run: ReservedRun, draft: VerdictDraft, brief?: (verdict: FrozenVerdict) => NarratorBrief): FrozenVerdict;
   verdict(id: string): FrozenVerdict | undefined;
   cooldown(gate: AttemptGate, season: number): number | null;
   frozenContext(id: string): AssembledContext | undefined;
+  frozenBrief(id: string): NarratorBrief | undefined;
+  frontTasks(run: Run): FrontTaskStore;
+  frontEvidence(snap: ReadSnapshot, actors: readonly string[]): FrontEvidence;
+  guardLoreIds(id: string): string[];
+  parentInspector(id: string): InspectorSnapshot | undefined;
   saveContext(run: Run, context: AssembledContext, freeze?: AssembledContext): void;
   finish(run: ReservedRun, output: CompletedProse): DurableEvent[];
   fail(run: Run, error: Extract<StreamPayload, { event: 'error' }>['data'], totalMs?: number, notes?: OutputNotes, ttftMs?: number): DurableEvent[];
@@ -26,6 +36,7 @@ export interface TurnStore {
   pending(): SelectedResponse | undefined;
   acceptExtraction(job: SelectedResponse, draft: unknown, rejectedReason?: string): boolean;
   writeSummary(turnId: string, item: StateWrite): void;
+  markSpoiler(turnId: string, refs: string[]): void;
   acceptedText(id: string): string;
   editAnswer(id: string, expected: string, canon: string, segments: Segment[], taint: string | null): { ok: true; nodeId: string };
   mode: 'formal' | 'sandbox';
@@ -34,7 +45,10 @@ export interface TurnStore {
 type ProseInput = {
   router: ModelClient; assembled: AssembledContext; cleaner: Cleaner; signal: AbortSignal; measure: () => number;
   onToken: (delta: string) => void; prior?: { raw: string; canon: string; accepted: string; taint?: string };
+  guard?: ProseLeakGuard; onSpoiler?: (refs: string[]) => void; scope?: string;
 };
+type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null };
+type FrontInput = Omit<Parameters<typeof runFront>[0], 'world' | 'context' | 'config' | 'clock'>;
 interface TurnPorts {
   clock: EngineClock; cleaner: Cleaner; extractor: Extractor; measure: () => number;
   store(saveId: string): TurnStore;
@@ -44,17 +58,17 @@ interface TurnPorts {
   prepare(saveId: string, run: Run, profile: ProfileId, head?: string): PreparedContext & { lifeNo: number };
   model(saveId: string, turnId: string): ModelClient;
   seed(saveId: string, userNodeId: string): number;
-  classify(input: string, prepare: () => PreparedContext, router: ModelClient, signal: AbortSignal): Promise<Intent>;
+  classify(input: string, prepare: () => PreparedContext, router: ModelClient, signal: AbortSignal, onViolation: (note: Uncertainty) => void): Promise<Intent>;
   attemptGate(intent: Intent, prepared: PreparedContext, input: string): AttemptGate | null;
   dice(saveId: string, life: number, season: number, gate: AttemptGate): FrozenDice;
-  rule(input: {
-    intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null;
-    prepared?: PreparedContext; router: ModelClient; signal: AbortSignal;
-  }): Promise<VerdictDraft>;
+  rule(input: RulingBasis & { prepared: PreparedContext; router: ModelClient; signal: AbortSignal; lane: JudgeLane }): Promise<VerdictDraft>;
+  fallbackRule(input: RulingBasis): VerdictDraft;
+  front(input: FrontInput): ReturnType<typeof runFront>;
+  leakGuard(ids: readonly string[]): ProseLeakGuard;
   editReason(original: string, updated: string): string | undefined;
   rejected(error: unknown): string | undefined;
-  assemble(input: PreparedContext): Promise<AssembledContext>;
-  continueContext(input: PreparedContext, previous: StoryNode): Promise<AssembledContext>;
+  assemble(input: PreparedContext, front?: FrontLayoutInput): Promise<AssembledContext>;
+  continueContext(input: PreparedContext, previous: StoryNode, frozen?: AssembledContext): Promise<AssembledContext>;
   narrate(input: ProseInput): Promise<CompletedProse | { error: EngineError | RouterError; notes?: OutputNotes; totalMs: number; ttftMs?: number }>;
   publish(turnId: string, rows: readonly DurableEvent[]): void;
 }
@@ -108,8 +122,8 @@ export function createTurns(ports: TurnPorts) {
         const prep = ports.prepare(saveId,
           { id: row.nodeId, userNodeId: row.userNodeId, outputNodeId: row.nodeId, kind: 'normal', seed: 0, status: 'done' },
           'tiandao_judge', row.nodeId);
-        result = await ports.extractor({ saveId, userNodeId: row.userNodeId, nodeId: row.nodeId, input: writer.node(row.userNodeId).content,
-          answer: row.answer, verdict, snapshot: prep.snap }, controller.signal);
+        result = row.answer ? await ports.extractor({ saveId, userNodeId: row.userNodeId, nodeId: row.nodeId, input: writer.node(row.userNodeId).content,
+          answer: row.answer, verdict, snapshot: prep.snap }, controller.signal) : {};
       } catch { failure = 'extraction_failed'; }
       if (stopped) return;
       writer.acceptExtraction(row, result, failure);
@@ -154,30 +168,40 @@ export function createTurns(ports: TurnPorts) {
       ports.publish(run.id, rows);
     };
     let writeNote: StateWrite | undefined;
+    const gateNotes: Uncertainty[] = [];
     try {
       let verdict = writer.verdict(run.userNodeId);
+      let brief = writer.frozenBrief(run.userNodeId);
+      let front: Awaited<ReturnType<typeof runFront>> | undefined;
+      let visibility: ReadSnapshot | undefined;
       if (!verdict) {
         const input = writer.node(run.userNodeId).content;
-        const prepare = () => ports.prepare(saveId, run, 'tiandao_judge');
-        const intent = await ports.classify(input, () => ports.prepare(saveId, run, 'intent_gate'), routed, signal);
+        const intent = await ports.classify(input, () => ports.prepare(saveId, run, 'intent_gate'), routed, signal, (note) => { gateNotes.push(note); });
         if (stopped) return;
-        const prepared = prepare();
+        const prepared = ports.prepare(saveId, run, 'narrator');
+        visibility = prepared.snap;
         const season = prepared.snap.state.clock.seasonIndex;
         const gate = ports.attemptGate(intent, prepared, input);
         const cooldown = gate ? writer.cooldown(gate, season) : null;
         const dice = gate && cooldown === null && !signal.aborted ? ports.dice(saveId, prepared.lifeNo, season, gate) : null;
-        const draft: VerdictDraft = signal.aborted
-          ? { intent, gate: null, dice: null, model: null, ruling: { verdict: 'soften', reason: '玩家提前停笔。', guidance: '不变更状态。', deltas: [] } }
-          : await ports.rule({ intent, gate, dice, cooldown, prepared, router: routed, signal });
+        const basis = { intent, gate, dice, cooldown };
+        if (!signal.aborted) front = await ports.front({ prepared, userNodeId: run.userNodeId, router: routed, signal, intent,
+          tasks: writer.frontTasks(run), evidence: (actors) => writer.frontEvidence(prepared.snap, actors),
+          judge: (lane) => ports.rule({ ...basis, prepared: ports.prepare(saveId, run, 'tiandao_judge'), router: lane.router, signal: lane.signal, lane }),
+          fallbackJudge: () => ports.fallbackRule(basis) });
         if (stopped) return;
+        if (front && !signal.aborted) prepared.deps.lore.assertRevision();
+        const draft = front?.draft ?? ports.fallbackRule(basis);
         if (signal.aborted) {
           draft.gate = null;
           draft.dice = null;
           draft.ruling = { verdict: 'soften', reason: '玩家提前停笔。', guidance: '不变更状态。', deltas: [] };
         }
+        const makeBrief = front && !signal.aborted ? (accepted: FrozenVerdict) => (brief = freezeBrief({ ...front!,
+          userNodeId: run.userNodeId, sceneEpoch: front!.prefix.sceneEpoch, verdict: accepted })) : undefined;
         try {
-          verdict = writer.freeze(run, draft);
-          if (draft.ruling.deltas.length) writeNote = { source: 'judge', status: 'accepted' };
+          verdict = writer.freeze(run, draft, makeBrief);
+          if (draft.ruling.deltas.length || draft.ruling.unlock?.length) writeNote = { source: 'judge', status: 'accepted' };
         } catch (error) {
           const reason = ports.rejected(error);
           if (!reason) throw error;
@@ -185,7 +209,7 @@ export function createTurns(ports: TurnPorts) {
           const fixedDuel = intent === 'duel' && draft.dice?.won;
           verdict = writer.freeze(run, { ...draft, ruling: { verdict: fixedDuel ? 'allow' : 'soften',
             reason: '提案未通过账本校验。', guidance: fixedDuel ? '骰果仍为获胜。不追加未获许可的奖励。'
-              : '不写成已经得宝、升境或发生权威状态变化。', deltas: [] } });
+              : '不写成已经得宝、升境或发生权威状态变化。', deltas: [] } }, makeBrief);
         }
       } else {
         // The writer associates the replay run with the existing frozen verdict, without amending it.
@@ -196,16 +220,40 @@ export function createTurns(ports: TurnPorts) {
 
       const freeze = writer.frozenContext(run.userNodeId);
       const old = run.continuationOf ? writer.node(run.continuationOf) : undefined;
-      const pinned = old ? await ports.continueContext(ports.prepare(saveId, run, 'narrator'), old)
-        : freeze ?? await ports.assemble(ports.prepare(saveId, run, 'narrator'));
+      const previous = old?.taint === 'spoiler_risk' ? { ...old, content: writer.acceptedText(old.id) } : old;
+      const prep = freeze && !old ? undefined : ports.prepare(saveId, run, 'narrator');
+      let pinned: AssembledContext;
+      let saveFrozen: AssembledContext | undefined;
+      if (brief && freeze) {
+        pinned = withFrontHint(freeze, brief.hint);
+      } else if (brief && prep) {
+        // Restart between the ruling transaction and the first context write: reuse the brief without running any roles.
+        const parentId = writer.node(run.userNodeId).parentId;
+        const visible = visibility ?? (parentId ? ports.prepare(saveId, run, 'narrator', parentId).snap : prep.snap);
+        const prefix = front?.prefix ?? frontScenePrefix(visible, prep.deps, sceneActors(visible, prep.deps.lore));
+        const activation = front?.activation ?? { ranked: brief.lore, candidates: [], groups: [], vector: 'disabled' as const };
+        pinned = await ports.assemble(prep, { brief, prefix, activation, visibility: visible, uncertainties: [...gateNotes, ...(front?.notes ?? [])] });
+        if (front) pinned.inspector.front = front.front;
+        notePrefixChange(pinned.inspector, writer.parentInspector(run.userNodeId));
+        saveFrozen = withoutFrontHint(pinned);
+      } else if (previous) {
+        pinned = await ports.continueContext(prep!, previous);
+      } else {
+        pinned = freeze ?? await ports.assemble(prep!);
+        if (!freeze) saveFrozen = pinned;
+      }
+      if (previous && brief) pinned = await ports.continueContext(prep!, previous, pinned);
       if (stopped) return;
       const inspector: InspectorSnapshot = { ...pinned.inspector, turnId: run.id };
       const context = { ...pinned, inspector };
-      writer.saveContext(run, context, freeze || old ? undefined : pinned);
+      writer.saveContext(run, context, saveFrozen);
       if (writeNote) writer.writeSummary(run.id, writeNote);
       if (signal.aborted) { complete(abortedProse); return; }
+      const guard = front?.guard ?? (brief ? ports.leakGuard(writer.guardLoreIds(run.userNodeId)) : undefined);
       const output = await ports.narrate({ router: routed, assembled: context, cleaner, signal, measure: ports.measure,
         onToken: (delta) => emit(saveId, run.id, { event: 'token', data: { delta } }),
+        ...(guard ? { guard, onSpoiler: (refs) => { try { writer.markSpoiler(run.id, refs); } catch { /* Inspector must not stop prose. */ } } } : {}),
+        ...(brief ? { scope: 'scene:' + brief.sceneEpoch } : {}),
         ...(old ? { prior: { raw: old.contentRaw, canon: old.content, accepted: writer.acceptedText(old.id), ...(old.taint ? { taint: old.taint } : {}) } } : {}),
       });
       if (stopped) return;
@@ -224,6 +272,19 @@ export function createTurns(ports: TurnPorts) {
         fail({ code: 'turn_failed', message: '这一回合没能完成，请重试。', retryable: true });
       }
     }
+  }
+
+  function notePrefixChange(snapshot: InspectorSnapshot, before: InspectorSnapshot | undefined) {
+    if (!before) return;
+    const last = before.cache.stableHash, current = snapshot.cache.stableHash;
+    const changed = last && current ? (['Z1', 'Z2'] as const).filter((zone) => last[zone] !== current[zone]).map(String) : [];
+    const byScope = new Map(before.front?.lanes.map((lane) => [lane.role + ':' + lane.scope, lane.stableHash]));
+    for (const lane of snapshot.front?.lanes ?? []) {
+      const key = lane.role + ':' + lane.scope;
+      const prior = byScope.get(key);
+      if (prior && lane.stableHash && (prior.Z1 !== lane.stableHash.Z1 || prior.Z2 !== lane.stableHash.Z2)) changed.push(key);
+    }
+    if (changed.length) addUncertainty(snapshot, { code: 'cache_prefix_changed', detail: '与本分支上一楼相比，部分稳定前缀已有变化。', refs: changed.slice(0, 20) });
   }
 
   async function create(saveId: string, headNodeId: string, input: string, editOf?: string): Promise<TurnCreateResponse> {

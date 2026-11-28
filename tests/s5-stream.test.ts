@@ -45,8 +45,9 @@ describe('S5 · durable turn stream, live subscribe and Inspector', () => {
     const stream = provider();
     const started = deferred();
     const router = createModelRouter({ channels: [channel], bindings: binding,
-      fetch: async (url) => {
+      fetch: async (url, init) => {
         expect(new URL(url).hostname).toBe('s5.fixture.invalid');
+        if (!JSON.parse(String(init.body)).stream) return new Response(null, { status: 401 });
         started.resolve();
         return stream.response;
       },
@@ -88,7 +89,7 @@ describe('S5 · durable turn stream, live subscribe and Inspector', () => {
       expect(await collect(e.watchTurn(live.turnId, '2'))).toEqual(saved.slice(2));
       expect(() => e.watchTurn(live.turnId, '999')).toThrow(expect.objectContaining({ code: 'invalid_event_cursor' }));
       expect(e.inspector(live.turnId)?.cache.providerCacheRead).toBe(8);
-      expect(f.raw(id, (db) => db.get('SELECT profile, model, in_tokens, cache_read, status FROM llm_calls'))).toEqual({
+      expect(f.raw(id, (db) => db.get("SELECT profile, model, in_tokens, cache_read, status FROM llm_calls WHERE role = 'narrator'"))).toEqual({
         profile: 'narrator', model: 'offline-stream', in_tokens: 45, cache_read: 8, status: 'ok',
       });
       const restarted = f.reopen();
@@ -101,7 +102,10 @@ describe('S5 · durable turn stream, live subscribe and Inspector', () => {
     const stream = provider(), entered = deferred();
     let extracted = 0;
     const router = createModelRouter({ channels: [channel], bindings: binding,
-      fetch: async () => { entered.resolve(); return stream.response; } });
+      fetch: async (_url, init) => {
+        if (!JSON.parse(String(init.body)).stream) return new Response(null, { status: 401 });
+        entered.resolve(); return stream.response;
+      } });
     const f = s5({ router, extractor: () => { extracted++; return { deltas: [{ op: 'time.advance', shichen: 1 }] }; } });
     try {
       const id = f.save(), e = f.engine;
@@ -120,13 +124,14 @@ describe('S5 · durable turn stream, live subscribe and Inspector', () => {
       await f.clock.elapse(60_000);
       expect(extracted).toBe(0);
       expect(e.state(id).clock.shichen).toBe(0);
-      expect(f.raw(id, (db) => db.get('SELECT status, ttft_ms FROM llm_calls'))).toMatchObject({ status: 'aborted', ttft_ms: expect.any(Number) });
+      expect(f.raw(id, (db) => db.get("SELECT status, ttft_ms FROM llm_calls WHERE role = 'narrator'"))).toMatchObject({ status: 'aborted', ttft_ms: expect.any(Number) });
     } finally { f.cleanup(); }
   });
 
   it('records stable errors and Inspector diffs without exposing raw provider internals', async () => {
     let calls = 0;
-    const f = s5({ script(_call, opts) {
+    const f = s5({ script(call, opts) {
+      if (call.role !== 'narrator') throw new RouterError('param');
       calls++;
       if (calls === 3) throw new RouterError('auth');
       const text = '渡边的兰舟把窗子推开。';
@@ -151,7 +156,8 @@ describe('S5 · durable turn stream, live subscribe and Inspector', () => {
 
   it('marks interrupted model runs as failed on reopen and only resumes explicitly selected extraction', async () => {
     const block = deferred(), entered = deferred();
-    const f = s5({ async script(_call, opts) {
+    const f = s5({ async script(call, opts) {
+      if (call.role !== 'narrator') throw new RouterError('param');
       opts?.onEvent?.({ type: 'text', delta: '一缕灯火。' });
       entered.resolve();
       await block.promise;

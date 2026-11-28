@@ -13,6 +13,7 @@ import type { SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
+import { readLocalConfig } from '../infra/config.ts';
 import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision, SAVE_SCHEMA_VERSION } from '../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { resolveDataDirectory, WORKSPACE_ROOT, worldMasterPath } from '../infra/paths/index.ts';
@@ -27,9 +28,10 @@ import { makeEvents } from './events.ts';
 import { editReason } from './edit-gate.ts';
 import { defaultExtractor } from './extractor.ts';
 import { classifyIntent } from './intent-gate.ts';
-import { attemptGate, rule } from './judge.ts';
+import { attemptGate, fallbackRuling, rule } from './judge.ts';
 import { deltaWriteRejection, newStoryId, openSaveWriter } from './ledger-writer.ts';
 import { assembleNarrator, continuationContext, narrate } from './narrator/index.ts';
+import { replayLeakGuard, runFront } from './pipeline/index.ts';
 import { createSeasons } from './season/index.ts';
 import { createTurns } from './turn.ts';
 
@@ -93,6 +95,7 @@ export function createEngine(options: EngineOptions = {}) {
   const turnOwners = new Map<string, string>();
   const nodeOwners = new Map<string, string>();
   const busy = new Set<string>();
+  const lifetime = new AbortController();
   let closed = false;
 
   function refreshLore() {
@@ -205,7 +208,7 @@ export function createEngine(options: EngineOptions = {}) {
     const locationId = typeof start === 'string' ? start : null;
     const stamp = new Date(now).toISOString();
     const npcs = locationId ? world.all(`SELECT id FROM lore_entries WHERE status = 'canon' AND category IN ('npc_core','npc_archetype')
-      AND location_id = ? ORDER BY category, id LIMIT 8`, locationId)
+      AND location_id = ? ORDER BY category, id`, locationId)
       .flatMap(({ id }) => { const found = npc(String(id), stamp); return found ? [found] : []; }) : [];
     mkdirSync(directory, { recursive: true });
     const file = filename(saveId);
@@ -240,7 +243,8 @@ export function createEngine(options: EngineOptions = {}) {
     return { req, snap: { ...snap, loreRevision: deps.lore.revision }, deps, lifeNo };
   }
   function model(saveId: string, turnId: string | null): ModelClient {
-    return { async call<T>(call: ModelCall<T>, opts?: RouteOptions) {
+    return { ...(router.budgetFor ? { budgetFor: (role: Parameters<NonNullable<ModelClient['budgetFor']>>[0]) => router.budgetFor!(role) } : {}),
+      async call<T>(call: ModelCall<T>, opts?: RouteOptions) {
       const started = measure();
       let ttftMs: number | undefined;
       let observed = false;
@@ -277,7 +281,12 @@ export function createEngine(options: EngineOptions = {}) {
     track: (saveId, turnId, userId) => { turnOwners.set(turnId, saveId); nodeOwners.set(userId, saveId); },
     trackNode: (saveId, nodeId) => { nodeOwners.set(nodeId, saveId); },
     prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate,
-    rule: (input) => rule({ ...input, pace, world }), editReason,
+    rule: (input) => rule({ ...input, pace, world }), fallbackRule: fallbackRuling,
+    front(input) {
+      const { context, frontPipeline: config } = readLocalConfig(data);
+      return runFront({ ...input, world, clock, context, config, signal: AbortSignal.any([input.signal, lifetime.signal]) });
+    },
+    leakGuard: (ids) => replayLeakGuard(world, ids), editReason,
     assemble: assembleNarrator, continueContext: continuationContext, narrate, rejected: deltaWriteRejection, publish: events.publish,
   });
   const companions = createCompanions({ store, clock, emit: events.emitGlobal, router: (saveId) => model(saveId, null),
@@ -412,7 +421,7 @@ export function createEngine(options: EngineOptions = {}) {
     close() {
       if (closed) return;
       closed = true;
-      turns.close(); seasons.close(); companions.close(); events.close();
+      turns.close(); lifetime.abort(); seasons.close(); companions.close(); events.close();
       for (const writer of stores.values()) writer.close();
       stores.clear();
       if (!options.world) world.close();

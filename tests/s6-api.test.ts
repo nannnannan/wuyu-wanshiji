@@ -10,7 +10,7 @@ import type { SaveMode, TurnStreamEvent } from '../packages/shared/src/index.ts'
 import { rumor } from './context-fixture.ts';
 import { npcId, stamp } from './helpers.ts';
 import {
-  character, decoded, fixtureChat, fixtureEmbedding, fixtureUrl, fixtureWorld, json, modelJson, nextGlobal, nextTurn,
+  character, decoded, fixtureChat, fixtureEmbedding, fixtureUrl, fixtureWorld, frontModelJson, json, modelJson, nextGlobal, nextTurn,
   prose, providerStream, rejected, turnEvents, worldVectorId, worldVectorSummary, worldVectorText,
 } from './s6-fixture.ts';
 
@@ -74,7 +74,7 @@ it('runs a mocked turn through intent, vector context, streaming, frozen swipe, 
         structured.push(name);
         return modelJson({ verdict: 'soften', reason: '不可跳季。', guidance: '回到此刻的渡口。', deltas: [] });
       }
-      throw new Error('Unexpected structured fixture request');
+      return frontModelJson(name, [worldVectorId]) ?? new Response(null, { status: 401 });
     }
     outbound.push(JSON.stringify(body.messages));
     return prose(answer);
@@ -170,6 +170,8 @@ it('supports connected disconnect and replay across completion, and only explici
   const secondProvider = providerStream();
   const transportSignals: (AbortSignal | null | undefined)[] = [];
   const fetch = vi.fn<ModelFetch>(async (_url, init) => {
+    const body = JSON.parse(String(init.body));
+    if (!body.stream) return frontModelJson(body.response_format?.json_schema.name) ?? new Response(null, { status: 401 });
     transportSignals.push(init.signal);
     return (transportSignals.length === 1 ? firstProvider : secondProvider).response;
   });
@@ -190,7 +192,7 @@ it('supports connected disconnect and replay across completion, and only explici
     expect((await nextTurn(reader)).event).toBe('verdict');
     const heartbeat = await nextTurn(reader);
     expect(heartbeat).toEqual({ event: 'heartbeat', data: { at: stamp } });
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(transportSignals).toHaveLength(1);
     firstProvider.token('水面起了细波，');
     const token = await nextTurn(reader);
     if (token.event !== 'token') throw new Error('Expected connected token');
@@ -236,13 +238,15 @@ it('supports connected disconnect and replay across completion, and only explici
     expect((await b.read()).done).toBe(true);
     await engine.waitForTurn(second.turnId);
 
+    const called = fetch.mock.calls.length;
+    expect(transportSignals).toHaveLength(2);
     runtime.close();
     const restarted = createRuntime({ dataDirectory: runtime.path, clock, fetch, dev: false });
     try {
       const replay = await turnEvents(await restarted.app.request(abortPath, { headers: { 'Last-Event-ID': '1' } }));
       expect(done(replay)).toEqual(aborted);
       expect(replay.some((event) => event.event === 'verdict')).toBe(false);
-      expect(fetch).toHaveBeenCalledTimes(2);
+      expect(fetch).toHaveBeenCalledTimes(called);
     } finally { restarted.close(); }
   } finally { runtime.dispose(); }
 });

@@ -45,6 +45,11 @@ export type StreamPayload<T = TurnStreamEvent> = T extends { id: string } ? Omit
 export type DurableEvent = Extract<TurnStreamEvent, { id: string }>;
 export type StateWrite = NonNullable<InspectorSnapshot['stateWrites']>[number];
 export type OutputNotes = NonNullable<InspectorSnapshot['output']>;
+export interface ProseLeakGuard {
+  hits(text: string): string[];
+  strip(text: string): string;
+  stream(): { push(delta: string): void; refs(): string[] };
+}
 export interface CompletedProse {
   raw: string; canon: string; segments: Segment[]; notes: OutputNotes;
   extractionText?: string; taint?: string;

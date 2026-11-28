@@ -18,6 +18,15 @@ export function hashContext(messages: readonly CanonicalMessage[]): string {
   return 'sha256:' + createHash('sha256').update(canonicalJson(messages), 'utf8').digest('hex');
 }
 
+export function hashText(text: string): string {
+  return 'sha256:' + createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+export function addUncertainty(snapshot: InspectorSnapshot, item: Uncertainty): void {
+  // Keep later, actionable guard findings even when many optional retrieval notes exist.
+  snapshot.uncertainties = [...(snapshot.uncertainties ?? []).filter(({ code }) => code !== item.code).slice(-31), item];
+}
+
 export function gzipInspector(snapshot: InspectorSnapshot): Buffer {
   return gzipSync(canonicalJson(InspectorSnapshotSchema.parse(snapshot)));
 }

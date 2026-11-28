@@ -198,7 +198,10 @@ it('chooses named, prior question, initiative, then seeded responder and trims a
 
 it('focuses every Profile on its declared history, channels, budgets and output', async () => {
   const entries = Object.values(PROFILES);
-  expect(entries).toHaveLength(7);
+  expect(entries).toHaveLength(12);
+  for (const id of ['probe.lore', 'probe.undercurrent', 'probe.memory', 'steward.scene', 'npc_intent'] as const) {
+    expect(getProfile(id)).toMatchObject({ id, output: 'json', stream: false });
+  }
   expect(Object.keys(SEASON_PROFILES)).toEqual(['region', 'npc_batch', 'chief', 'historian']);
   const snap = attachPath(pathTurns(12), scene(npcIds.slice(0, 2)));
   const intent = await assembleContext(makeReq(snap, '玻盏', { profile: 'intent_gate' }), snap, deps);

@@ -45,6 +45,7 @@ interface BatchOptions {
   nodeId: string; userNodeId: string; at: string; pace: Pace; catalog: CatalogLookup; provenance: Provenance;
 }
 const opArray = z.array(DeltaOpSchema).max(32);
+const unlockOps = z.array(DeltaOpSchema);
 const seasonOps = z.array(DeltaOpSchema).max(512);
 const qualifiedItemIntent = new Set(['item_claim', 'duel', 'karma']);
 const keyPair = (a: string, b: string) => JSON.stringify(orderedPair(a, b));
@@ -63,7 +64,8 @@ export function storyId(ms: number): string {
 export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelta[] {
   const { db, state, at, catalog, pace, nodeId, userNodeId, provenance } = opts;
   const source: Source = SourceSchema.parse(provenance.kind);
-  const parsed = (source === 'season_sim' ? seasonOps : opArray).safeParse(proposals);
+  const unlocks = new Set(provenance.kind === 'judge' ? provenance.verdict.ruling.unlock?.map(({ loreId }) => loreId) : []);
+  const parsed = (source === 'season_sim' ? seasonOps : unlocks.size ? unlockOps.max(32 + unlocks.size) : opArray).safeParse(proposals);
   requireWrite(parsed.success, 'invalid_delta_shape');
   if (provenance.kind === 'season_sim') {
     requireWrite(db.get("SELECT id FROM sim_jobs WHERE id = ? AND status = 'awaiting_commit'", provenance.jobId), 'unverified_season_job');
@@ -209,6 +211,10 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       case 'life.end': requireWrite(!state.life.end, 'life_already_ended'); break;
       case 'flag.set':
         requireWrite(/^[a-zA-Z0-9_.:-]{1,100}$/u.test(op.key) && !['__proto__', 'prototype', 'constructor'].includes(op.key), 'invalid_flag_key');
+        if (op.key.startsWith('secret.')) {
+          const loreId = op.key.slice('secret.'.length);
+          requireWrite(source === 'judge' && unlocks.has(loreId) && op.value === 'full' && catalog.loreExists(loreId), 'unverified_secret_unlock');
+        }
         break;
     }
     const delta: StoredDelta = { seq: ++seq, nodeId, source, userNodeId, op, createdAt: at, resolved };

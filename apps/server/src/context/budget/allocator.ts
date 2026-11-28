@@ -45,6 +45,7 @@ export class BudgetFloorError extends Error {
 }
 
 export const chars = (text: string): number => {
+  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) return text.length;
   let count = 0;
   for (const _char of text) count++;
   return count;

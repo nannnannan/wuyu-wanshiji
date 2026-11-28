@@ -139,22 +139,24 @@ it('keeps V4 table constraints live without starting any of the future jobs', ()
 
 it('opens new engine saves at V4 and persists the model-attempt role, scope and task ID through the ledger writer', async () => {
   const router = new ModelRouter({
-    fetch: async () => prose('归舟望向渡口。'), caps: new CapsStore({ overrideFile: false }),
+    fetch: async (_url, init) => JSON.parse(String(init.body)).stream ? prose('归舟望向渡口。') : new Response(null, { status: 401 }),
+    caps: new CapsStore({ overrideFile: false }),
     channels: [{ id: 'fixture', kind: 'openai_compat', baseUrl: 'https://telemetry.fixture.invalid/v1' }],
     defaults: { channel: 'fixture', model: 'offline-model', fallback: [] },
   });
   const game = s5({ router: { call: <T>(call: ModelCall<T>, opts?: RouteOptions) =>
-    router.call({ ...call, scope: 'scene:old-ferry', taskId: 'offline-test-task' }, opts) } });
+    router.call(call.role === 'narrator' ? { ...call, scope: 'scene:old-ferry', taskId: 'offline-test-task' } : call, opts) } });
   try {
     const save = game.save();
     const turn = await say(game.engine, save);
     game.raw(save, (db) => {
       expect(readDatabaseVersion(db, 'save')).toBe(4);
-      expect(db.get('SELECT turn_id,profile,role,scope,task_id,channel,model,status FROM llm_calls')).toEqual({
+      expect(db.get("SELECT turn_id,profile,role,scope,task_id,channel,model,status FROM llm_calls WHERE role = 'narrator'")).toEqual({
         turn_id: turn.turnId, profile: 'narrator', role: 'narrator', scope: 'scene:old-ferry', task_id: 'offline-test-task',
         channel: 'fixture', model: 'offline-model', status: 'ok',
       });
-      expect(db.get('SELECT COUNT(*) AS count FROM agent_tasks')?.count).toBe(0);
+      expect(db.get("SELECT COUNT(*) AS count FROM agent_tasks WHERE kind <> 'front'")?.count).toBe(0);
+      expect(db.get("SELECT COUNT(*) AS count FROM llm_calls c JOIN agent_tasks t ON c.task_id = t.id WHERE t.kind = 'front'")?.count).toBeGreaterThan(0);
     });
   } finally { game.cleanup(); }
 });

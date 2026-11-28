@@ -200,6 +200,8 @@ export class ModelRouter {
   async call<T>(request: ModelCall<T> | LegacyModelCall<T>, options: RouteOptions = {}): Promise<FinalResult<T>> {
     const role = request.role ?? roleForProfile(request.profile!);
     if (!role) throw new RouterError('param', { hint: 'no_model_for_role' });
+    if (request.deadlineOwner === 'front' && (!request.signal || request.priority !== 0 || request.stream
+      || request.output.type !== 'json' || ROLE_SPECS[role].lane !== 'wait')) throw new RouterError('param');
     const settings = this.#settings;
     const tuning = settings.roleTuning[role];
     const roleBudget = roleWindowSettings(settings.context, role);
@@ -455,7 +457,7 @@ export class ModelRouter {
       const partial: FinalResult = { ...resultFor('end'), target: publicTarget(spec) };
       let request: WireRequest | undefined;
       try {
-        await this.#timed(call.priority, queueSignal, async (signal, firstToken) => {
+        const execute = async (signal: AbortSignal, firstToken: () => void) => {
           const mark = () => { ttftMs ??= Math.max(0, this.#now() - started); firstToken(); };
           request = adapter.build({ ...call, signal }, spec, this.#caps.resolve(spec), wire);
           const response = await this.#send(request, adapter, signal);
@@ -480,7 +482,11 @@ export class ModelRouter {
           }
           if (!stopped) throw new RouterError('parse');
           if (tools.length) partial.toolCalls = tools;
-        });
+        };
+        // Non-streaming C4 replies have no first token until the full JSON arrives. Do not
+        // cut them at the narrator's older 8s watchdog while the front deadline is still open.
+        if (call.deadlineOwner === 'front') await execute(queueSignal, () => {});
+        else await this.#timed(call.priority, queueSignal, execute);
         if (observe) this.#observe(call, spec, partial.usage, isRefused(partial.stopReason) ? 'refused' : 'ok', started, ttftMs);
         return partial;
       } catch (error) {

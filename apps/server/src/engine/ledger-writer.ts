@@ -1,10 +1,11 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
-  AssembledContextSchema, DeltaOpSchema, InspectorSnapshotSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
+  AssembledContextSchema, DeltaOpSchema, InspectorSnapshotSchema, LoreIdSchema, NarratorBriefSchema, ROLE_SPECS,
+  SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
-import type { AgentRole, AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, StateSnapshot, TreeQuery, WorldClock } from '@wuyu/shared';
-import { gzipInspector, readInspector } from '../context/inspector/index.ts';
+import type { AgentRole, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, StateSnapshot, TreeQuery, WorldClock } from '@wuyu/shared';
+import { addUncertainty, gzipInspector, hashText, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
 import { cooldownUntil, FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
@@ -24,6 +25,7 @@ import type {
   CompletedProse, DurableEvent, EngineClock, ReservedRun, Run, RunKind, RunStatus, SeasonJob, SeasonJobStatus,
   SeasonResult, SelectedResponse, StateWrite, StreamPayload, VerdictDraft,
 } from './contracts/index.ts';
+import type { FrontEvidence, FrontTaskStore } from './pipeline/index.ts';
 
 const delay = 60_000;
 const iso = (now: number) => new Date(now).toISOString();
@@ -92,6 +94,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         appendEvents(String(row.id), [{ event: 'error', data: { code: 'turn_interrupted', message: '生成中断，可以重试。', retryable: true } }]);
       });
     }
+    db.run("UPDATE agent_tasks SET status = 'abandoned', error = 'interrupted', updated_at = ?, finished_at_ms = ? WHERE kind = 'front' AND status = 'running'", at(), clock.now());
     observe();
   } catch (error) {
     db.close();
@@ -154,7 +157,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return {
       snap: {
         headNodeId: nodeId, loreRevision: meta.worldMasterRevision, state: game, messages: [], flags: replayed.flags,
-        path: promptPath(path, userNodeId), ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
+        path: promptPath(path, userNodeId).map((floor, i) => path[i]?.taint === 'spoiler_risk' && floor.role === 'narrator'
+          ? { ...floor, contentCanon: acceptedText(floor.id), summary: null } : floor), ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
         turnActivations: readActivations(db, path), playerName: player.name,
         npcMeta: Object.fromEntries(replayed.entities.filter(({ id }) => id !== 'player').map((row) => [
           row.loreId ?? row.id, { entityId: row.id, state: row.state },
@@ -234,7 +238,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         ...(kind === 'continue' ? { continuationOf: original.id } : {}) };
     });
   }
-  function freeze(run: ReservedRun, draft: VerdictDraft): FrozenVerdict {
+  function freeze(run: ReservedRun, draft: VerdictDraft, makeBrief?: (verdict: FrozenVerdict) => NarratorBrief): FrozenVerdict {
     return db.transaction(() => {
       const user = currentNode(run.userNodeId);
       if (user.role !== 'user') throw noNode();
@@ -247,15 +251,18 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const branch = replay(user.id);
       const stamp = at();
       const cooling = draft.gate && cooldownUntil(db, draft.gate, branch.state.clock.seasonIndex) !== null;
-      if (cooling && (draft.dice || draft.ruling.verdict === 'allow' || draft.ruling.deltas.length)) throw new WriteRejected('attempt_cooldown');
+      if (cooling && (draft.dice || draft.ruling.verdict === 'allow' || draft.ruling.deltas.length || draft.ruling.unlock?.length)) throw new WriteRejected('attempt_cooldown');
       const ruling = FrozenVerdictSchema.shape.ruling.parse(draft.ruling);
+      if (ruling.deltas.some((op) => op.op === 'flag.set' && op.key.startsWith('secret.'))) throw new WriteRejected('unverified_secret_unlock');
+      const grants: DeltaOp[] = [...new Set(ruling.unlock?.map(({ loreId }) => loreId))].map((loreId) =>
+        ({ op: 'flag.set', key: 'secret.' + loreId, value: 'full' }));
       const inserted = db.run(`INSERT INTO verdicts(user_node, intent, verdict, dice_json, ruling_json, model, created_at)
         VALUES (?, ?, ?, ?, ?, ?, ?)`, user.id, draft.intent, ruling.verdict, JSON.stringify(draft.dice ?? {}),
       JSON.stringify(ruling), draft.model, stamp);
       const choice = readVerdict(db, user.id)!;
       const writeBatch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: user.id, userNodeId: user.id,
         at: stamp, catalog, pace, provenance: { kind: 'judge', verdict: choice, gate: draft.gate } });
-      const written = writeBatch({ source: 'judge', ops: ruling.deltas, nodeId: user.id, verdictId: choice.id });
+      const written = writeBatch({ source: 'judge', ops: [...ruling.deltas, ...grants], nodeId: user.id, verdictId: choice.id });
       if (draft.gate && !cooling) {
         let outcome: AttemptOutcome = draft.dice?.won && choice.ruling.verdict === 'allow' ? 'success' : 'fail';
         if (outcome === 'success' && draft.gate.kind === 'breakthrough' && !written.some(({ op }) => op.op === 'realm.set')) outcome = 'deferred';
@@ -267,8 +274,82 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       }
       db.run('UPDATE turn_runs SET verdict_id = ? WHERE id = ?', choice.id, run.id);
       if (written.length && head() === user.id) materialize(db, branch.state);
+      if (makeBrief) {
+        const frozen = NarratorBriefSchema.parse(makeBrief(choice));
+        if (frozen.userNodeId !== run.userNodeId) throw new Error('Brief does not belong to this turn');
+        db.run('INSERT INTO turn_briefs (user_node, brief_gz, created_at) VALUES (?, ?, ?)', user.id, gzipSync(JSON.stringify(frozen)), stamp);
+      }
       return choice;
     });
+  }
+
+  function frozenBrief(userId: string): NarratorBrief | undefined {
+    const bytes = db.get('SELECT brief_gz FROM turn_briefs WHERE user_node = ?', userId)?.brief_gz;
+    return bytes instanceof Uint8Array ? NarratorBriefSchema.parse(JSON.parse(gunzipSync(bytes).toString('utf8'))) : undefined;
+  }
+  function frontTasks(run: Run): FrontTaskStore {
+    const payload = (value: unknown, lockedLoreIds?: readonly string[]) => lockedLoreIds === undefined
+      ? value === undefined ? null : JSON.stringify(value)
+      : JSON.stringify({ lockedLoreIds, ...(value === undefined ? {} : { result: value }) });
+    return {
+      start(plan, lockedLoreIds) {
+        const key = JSON.stringify(['front', run.userNodeId, plan.role, plan.scope]);
+        const taskId = id();
+        const stamp = at();
+        db.run(`INSERT INTO agent_tasks(id, role, scope, kind, scope_key, idempotency_key, input_hash, base_head,
+          priority, status, attempts, output_json, created_at, updated_at) VALUES (?, ?, ?, 'front', ?, ?, ?, ?, ?, 'running', 1, ?, ?, ?)`,
+        taskId, plan.role, plan.scope, plan.scope, key, hashText(key + '\n' + node(run.userNodeId).content), run.userNodeId,
+        ROLE_SPECS[plan.role].priority, payload(undefined, lockedLoreIds), stamp, stamp);
+        return taskId;
+      },
+      settle(taskId, outcome, value, lockedLoreIds) {
+        const status = outcome === 'ok' ? 'done' : outcome === 'aborted' ? 'abandoned' : 'failed';
+        db.run(`UPDATE agent_tasks SET status = ?, output_json = ?, error = ?, updated_at = ?, finished_at_ms = ?
+          WHERE id = ? AND kind = 'front' AND (status = 'running' OR (error = 'timeout' AND ? = 'done'))`,
+        status, payload(value, lockedLoreIds), outcome === 'ok' ? null : outcome, at(), clock.now(), taskId, status);
+      },
+    };
+  }
+  function guardLoreIds(userId: string): string[] {
+    const raw = db.get(`SELECT output_json FROM agent_tasks WHERE base_head = ? AND kind = 'front' AND role = 'probe.undercurrent'`, userId)?.output_json;
+    if (typeof raw !== 'string') return [];
+    return z.array(LoreIdSchema).parse(JSON.parse(raw).lockedLoreIds ?? []);
+  }
+  function frontEvidence(snap: ReadSnapshot, actors: readonly string[]): FrontEvidence {
+    const { locationId } = snap.state.scene;
+    const season = snap.state.clock.seasonIndex;
+    const here = locationId ? 'location:' + locationId : null;
+    const deliveredNews = (observers: readonly string[]) => db.all(`SELECT l.id AS newsId, l.public_text AS text FROM news_ledger AS l
+      WHERE l.season_index <= ? AND EXISTS (SELECT 1 FROM news_receipts AS r WHERE r.news_id = l.id
+        AND r.season_index <= ? AND r.observer IN (SELECT value FROM json_each(?))) ORDER BY l.season_index, l.id`, season, season, JSON.stringify(observers))
+      .map(({ newsId, text }) => ({ newsId: String(newsId), text: String(text) }));
+    const localObservers = here && locationId ? [here, locationId] : [];
+    const news = deliveredNews(['player', ...localObservers]);
+    const localNews = here ? deliveredNews(localObservers) : [];
+    const residents = new Set(actors.flatMap((actor) => [actor, snap.npcMeta?.[actor]?.entityId ?? actor]));
+    const delivered = readJade(db).filter(({ status, seasonIndex }) => seasonIndex <= season && (status === 'delivered' || status === 'read'));
+    const threads = new Set(delivered.filter(({ sender }) => residents.has(sender)).map(({ threadId }) => threadId));
+    const jade = delivered.filter(({ sender, threadId }) => residents.has(sender) || (sender === 'player' && threads.has(threadId)))
+      .map(({ id, sender, content }) => ({ ref: 'jade:' + id, sender, text: content }));
+    // C4 only consumes reports already available to its scope. It does not run or schedule the C5/C6 writers.
+    const latest = (scope: string) => {
+      const row = db.get(`SELECT report_json FROM scope_reports WHERE scope = ? AND season_index <= ?
+        ORDER BY season_index DESC, created_at DESC LIMIT 1`, scope, season);
+      if (!row) return undefined;
+      const parsed = z.object({ scope: z.string().optional(), digest: z.string().optional(), intent: z.string().optional(),
+        offstage: z.array(z.string()).optional() }).safeParse(JSON.parse(String(row.report_json)));
+      return parsed.success && (parsed.data.scope === undefined || parsed.data.scope === scope) ? parsed.data : undefined;
+    };
+    const local = here ? latest(here) : undefined;
+    const actorPlans = new Map(actors.flatMap((actor) => {
+      const plan = latest('actor:' + actor);
+      return plan?.intent ? [[actor, plan.intent] as const] : [];
+    }));
+    return { news, localNews, jade, actorPlans, ...(local ? { report: { text: local.digest ?? '', offstage: local.offstage ?? [] } } : {}) };
+  }
+  function parentInspector(userId: string): InspectorSnapshot | undefined {
+    const row = db.get('SELECT t.id FROM nodes AS n JOIN turn_runs AS t ON t.output_node = n.parent_id WHERE n.id = ?', userId);
+    return row ? inspector(String(row.id)) : undefined;
   }
   function pending(): SelectedResponse | undefined {
     const row = db.get(`SELECT e.node_id, e.accepted_text, e.due_ms, e.ticket, n.parent_id FROM response_effects e
@@ -308,7 +389,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         if (output.usage) {
           inspector.cache.providerCacheRead = output.usage.cacheReadTokens;
           inspector.cache.providerCacheWrite = output.usage.cacheWriteTokens;
+          if (output.usage.inputTokens > 0 && inspector.cache.stableHash) inspector.cache.cacheReadRatio = Math.min(1, output.usage.cacheReadTokens / output.usage.inputTokens);
         }
+        if (output.notes.spoilerRefs?.length) addUncertainty(inspector, { code: 'spoiler_term_hit',
+          detail: '正文命中未解锁条目的明确密辛词。已保留正文并跳过该句的记忆抽取。', refs: output.notes.spoilerRefs.slice(0, 20) });
       });
       return appendEvents(run.id, [
         ...output.segments.map(({ text }, index): StreamPayload => ({ event: 'segment', data: { index, text } })),
@@ -333,6 +417,11 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   }
   function writeSummary(turnId: string, item: StateWrite) {
     annotate(turnId, (snap) => { snap.stateWrites = [...snap.stateWrites ?? [], item]; });
+  }
+  function markSpoiler(turnId: string, refs: string[]) {
+    if (!refs.length) return;
+    annotate(turnId, (inspector) => addUncertainty(inspector, { code: 'spoiler_term_hit',
+      detail: '正文命中未解锁条目的明确密辛词。保留正文，抽取时跳过该句。', refs: refs.slice(0, 20) }));
   }
   function acceptExtraction(job: SelectedResponse, draft: unknown, rejectedReason?: string) {
     const complete = (status: 'applied' | 'rejected', reason?: string) => {
@@ -684,19 +773,21 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     ownsNode: (nodeId: string) => Boolean(readNode(db, nodeId)),
     checkpoints: () => readCheckpoints(db), attempts: () => readAttempts(db), clockLedger: () => readClockLedger(db),
     cooldown: (gate: AttemptGate, season: number) => cooldownUntil(db, gate, season), verdict: (userId: string) => readVerdict(db, userId),
-    reserveNew, reserveReplay, freeze, finish, fail, pending, acceptExtraction, frozenContext, saveContext, writeSummary,
+    reserveNew, reserveReplay, freeze, finish, fail, pending, acceptExtraction, frozenContext, frozenBrief, frontTasks, frontEvidence,
+    guardLoreIds, parentInspector, saveContext, writeSummary, markSpoiler,
     appendEvent: (turnId: string, item: StreamPayload) => appendEvents(turnId, [item])[0]!, history, inspector,
     select, editAnswer, hide, switchBranch, checkpoint,
     deleteSandboxLeaf, dial, prepareSeason, readJob, jobStatus, readStep, beginStep, finishStep, commitSeason,
     telemetry, queue, deliver, beginPresence, updatePresence, markJade,
     mode: meta.mode,
     jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db),
-    acceptedText: (nodeId: string) => {
-      const row = db.get('SELECT accepted_text FROM response_effects WHERE node_id = ?', nodeId);
-      return typeof row?.accepted_text === 'string' ? row.accepted_text : node(nodeId).content;
-    },
+    acceptedText,
     segments: (nodeId: string) => JSON.parse(String(db.get('SELECT segments_json FROM response_effects WHERE node_id = ?', nodeId)?.segments_json ?? '[]')) as Segment[],
   };
+  function acceptedText(nodeId: string) {
+    const row = db.get('SELECT accepted_text FROM response_effects WHERE node_id = ?', nodeId);
+    return typeof row?.accepted_text === 'string' ? row.accepted_text : node(nodeId).content;
+  }
 }
 
 function initialize(db: Db, init: Initialization, now: number, root: string) {
