@@ -8,7 +8,7 @@ import { openWritableDb } from '../apps/server/src/infra/db/index.ts';
 import type { Db } from '../apps/server/src/infra/db/index.ts';
 import type { FinalResult, ModelCall, RouteOptions } from '../apps/server/src/infra/router/index.ts';
 import type { AttemptGate } from '../apps/server/src/domain/ledger/index.ts';
-import type { SaveMode, TurnStartResponse } from '../packages/shared/src/index.ts';
+import type { ProfileId, SaveMode, TurnStartResponse } from '../packages/shared/src/index.ts';
 import { makeBundle, npcId, stamp, tempDirectory } from './helpers.ts';
 
 export const ferry = 'loc.testing.ferry';
@@ -52,7 +52,8 @@ export function manualClock(initial = Date.parse(stamp)) {
   } satisfies EngineClock & { set(ms: number): void; elapse(ms: number): Promise<void> };
 }
 
-type Script = (call: ModelCall, opts?: RouteOptions) => FinalResult | Promise<FinalResult>;
+type RecordedCall = ModelCall & { profile: ProfileId };
+type Script = (call: RecordedCall, opts?: RouteOptions) => FinalResult | Promise<FinalResult>;
 export const textResult = (text: string, stopReason: FinalResult['stopReason'] = 'end'): FinalResult => ({ text, usage, target, stopReason });
 export type TestOptions = Omit<EngineOptions, 'clock' | 'dataDirectory' | 'newId'> & {
   initial?: number; saveName?: string; script?: Script; judgement?: unknown;
@@ -74,14 +75,15 @@ export function s5(opts: TestOptions = {}) {
   seedWorldMaster(worldFile, bundle);
   const clock = manualClock(opts.initial);
   let names = 0;
-  const sent: ModelCall[] = [];
+  const sent: RecordedCall[] = [];
   const prose: string[] = [];
   const router = {
     async call<T>(call: ModelCall<T>, route?: RouteOptions): Promise<FinalResult<T>> {
-      sent.push(call);
-      if (opts.script) return await opts.script(call, route) as FinalResult<T>;
+      const recorded = { ...call, profile: call.profile ?? call.role };
+      sent.push(recorded);
+      if (opts.script) return await opts.script(recorded, route) as FinalResult<T>;
       if (call.output.type === 'json') {
-        const json: unknown = call.profile === 'intent_gate' ? { intent: 'daily', confidence: 0.66, spans: [] } : opts.judgement ?? denied;
+        const json: unknown = call.role === 'intent_gate' ? { intent: 'daily', confidence: 0.66, spans: [] } : opts.judgement ?? denied;
         return { ...textResult(JSON.stringify(json)), json: json as T };
       }
       if (call.signal?.aborted) return textResult('', 'aborted') as FinalResult<T>;

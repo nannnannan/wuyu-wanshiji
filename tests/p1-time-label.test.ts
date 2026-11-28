@@ -3,12 +3,37 @@ import { describe, expect, it } from 'vitest';
 import { absoluteWorldTime, chineseNumber, relativeWorldTime, worldTimeLabel } from '../apps/server/src/domain/clock/index.ts';
 import { promptPath, readNode, readTree, readTreePath } from '../apps/server/src/domain/tree/index.ts';
 import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3 } from '../apps/server/src/infra/db/index.ts';
+import type { Db } from '../apps/server/src/infra/db/index.ts';
 import { readDatabaseVersion } from '../apps/server/src/infra/db/read/index.ts';
 import { TreeSliceSchema } from '../packages/shared/src/index.ts';
 import { stamp } from './helpers.ts';
 import { s5, say, successful } from './s5-fixture.ts';
 
 const at = (seasonIndex: number, dayInSeason: number, shichen: number) => ({ seasonIndex, dayInSeason, shichen });
+
+// Only used on temporary test saves created by the current engine. Remove later additions
+// so the reopen path sees a complete, consistent old schema rather than a faked version marker.
+function oldSaveFixture(db: Db, version: 2 | 3) {
+  db.transaction(() => {
+    db.exec(`
+      DROP TABLE deferred_effects; DROP TABLE proposal_queue; DROP TABLE agent_tasks;
+      DROP TABLE scene_locks; DROP TABLE turn_briefs; DROP TABLE scope_reports; DROP TABLE scope_directives;
+      DROP TABLE season_clusters; DROP TABLE news_receipts; DROP TABLE news_ledger;
+      DROP TABLE fortune_arcs; DROP TABLE activity_scores;
+      ALTER TABLE sim_jobs DROP COLUMN plan_json;
+      ALTER TABLE entities DROP COLUMN version;
+      ALTER TABLE llm_calls DROP COLUMN role;
+      ALTER TABLE llm_calls DROP COLUMN scope;
+      ALTER TABLE llm_calls DROP COLUMN task_id;
+      DELETE FROM save_meta WHERE key = 'arc_visibility';
+    `);
+    if (version === 2) db.exec('ALTER TABLE nodes DROP COLUMN shichen; ALTER TABLE nodes DROP COLUMN day_in_season');
+    db.run('DELETE FROM schema_migrations WHERE version > ?', version);
+    db.run("UPDATE save_meta SET value = ? WHERE key = 'schema_version'", String(version));
+    db.exec('PRAGMA user_version = ' + version);
+    expect(readDatabaseVersion(db, 'save')).toBe(version);
+  });
+}
 
 describe('P1 · deterministic world time labels', () => {
   it.each([
@@ -130,7 +155,7 @@ describe('P1 · save-v3 migration and node timestamps', () => {
     try {
       const saveId = f.save();
       const root = f.engine.getSave(saveId).activeHead!;
-      expect(f.raw(saveId, (db) => readDatabaseVersion(db, 'save'))).toBe(3);
+      expect(f.raw(saveId, (db) => readDatabaseVersion(db, 'save'))).toBe(4);
       const turn = await say(f.engine, saveId, '三年后，我回到旧渡。');
       const before = f.raw(saveId, (db) => promptPath(readTreePath(db, turn.nodeId)));
       expect(before).toMatchObject([
@@ -167,16 +192,12 @@ describe('P1 · save-v3 migration and node timestamps', () => {
       const saveId = f.save();
       const first = await say(f.engine, saveId);
       f.engine.close();
-      f.raw(saveId, (db) => db.transaction(() => {
-        db.exec("ALTER TABLE nodes DROP COLUMN shichen; ALTER TABLE nodes DROP COLUMN day_in_season; "
-          + "DELETE FROM schema_migrations WHERE version = 3; UPDATE save_meta SET value = '2' WHERE key = 'schema_version'; PRAGMA user_version = 2");
-        expect(readDatabaseVersion(db, 'save')).toBe(2);
-      }));
+      f.raw(saveId, (db) => oldSaveFixture(db, 2));
       f.reopen();
       expect(f.engine.getSave(saveId).activeHead).toBe(first.nodeId);
       const second = await say(f.engine, saveId);
       f.raw(saveId, (db) => {
-        expect(readDatabaseVersion(db, 'save')).toBe(3);
+        expect(readDatabaseVersion(db, 'save')).toBe(4);
         expect(readNode(db, first.nodeId)).toMatchObject({ dayInSeason: null, shichen: null });
         expect(readNode(db, second.nodeId)).toMatchObject({ dayInSeason: 1, shichen: 0 });
       });
@@ -192,6 +213,8 @@ describe('P1 · save-v3 migration and node timestamps', () => {
     try {
       const saveId = f.save();
       const turn = await say(f.engine, saveId);
+      f.engine.close();
+      f.raw(saveId, (db) => oldSaveFixture(db, 3));
       f.reopen();
       await f.clock.elapse(60_000);
       expect(extracted).toEqual([turn.nodeId]);

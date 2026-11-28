@@ -10,7 +10,7 @@ import { getProfile, PROFILES, SEASON_PROFILES } from '../apps/server/src/contex
 import { compileCleaning, parseDialogue, renderMacros, validateMacros } from '../apps/server/src/context/render/index.ts';
 import { judgeLoreView } from '../apps/server/src/engine/judge.ts';
 import type { MacroValues } from '../apps/server/src/context/render/index.ts';
-import { AssembledContextSchema, realmVisibility, REALM_STAGES } from '../packages/shared/src/index.ts';
+import { AssembledContextSchema, realmVisibility, REALM_STAGES, roleForProfile, ROLE_SPECS } from '../packages/shared/src/index.ts';
 import type { PathNode, ReadSnapshot } from '../packages/shared/src/index.ts';
 import { deadCore, defaultCleaner, faction, goldenBundle, highCore, location, makeReq, makeSnap, npcIds, openFixture,
   pathTurns, rumor, secret } from './context-fixture.ts';
@@ -202,7 +202,8 @@ it('focuses every Profile on its declared history, channels, budgets and output'
   expect(Object.keys(SEASON_PROFILES)).toEqual(['region', 'npc_batch', 'chief', 'historian']);
   const snap = attachPath(pathTurns(12), scene(npcIds.slice(0, 2)));
   const intent = await assembleContext(makeReq(snap, '玻盏', { profile: 'intent_gate' }), snap, deps);
-  expect(intent.inspector).toMatchObject({ budget: { total: 2_000 }, candidates: [], history: { rawTurns: 2 }, cache: { breakpoints: ['Z1'] } });
+  expect(intent.inspector).toMatchObject({ context: { effectiveFocus: 20_000 }, candidates: [], history: { rawTurns: 2 }, cache: { breakpoints: ['Z1'] } });
+  expect(intent.inspector.budget.total).toBe(20_000 + intent.inspector.context!.fixedUsed);
   const judge = await assembleContext(makeReq(snap, '', { profile: 'tiandao_judge' }), snap, deps);
   expect(judge.inspector.history.rawTurns).toBe(6);
   const solo = await assembleContext(makeReq(snap, '', { profile: 'npc_companion', focus: { npcId: npcIds[0]! } }),
@@ -212,7 +213,9 @@ it('focuses every Profile on its declared history, channels, budgets and output'
   for (const key of Object.keys(SEASON_PROFILES)) {
     const result = await assembleContext(makeReq(snap, '', { profile: 'season_director', subProfile: key }), snap, deps);
     expect(result.inspector.history.rawTurns).toBe(0);
-    expect(result.inspector.budget.total).toBe(getProfile('season_director', key).budget.total);
+    const role = roleForProfile('season_director', key)!;
+    expect(result.inspector.context?.effectiveFocus).toBe(ROLE_SPECS[role].defaults.focusTokens);
+    expect(result.inspector.budget.total).toBe(ROLE_SPECS[role].defaults.focusTokens + result.inspector.context!.fixedUsed);
     if (key === 'region') expect(result.inspector.candidates.find(({ id }) => id === faction)?.placed?.granularity).toBe(1);
   }
   const writer = await assembleContext(makeReq(snap, '', { profile: 'workshop_writer', focus: { entryIds: ['test.rel_root'] } }), snap, deps);

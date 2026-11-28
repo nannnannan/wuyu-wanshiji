@@ -11,7 +11,7 @@ import { openaiJson, openaiText, targets, textCall } from './router-fixtures.ts'
 const primary = { ...targets.openai_compat, apiKey: 'TEST_ONLY_NOT_A_REAL_CREDENTIAL' };
 const backup = { ...primary, channel: 'alternate', baseUrl: 'https://next.fixture.invalid/v1', model: 'local-backup' };
 const verdict = {
-  ...textCall, stream: false, profile: 'tiandao_judge',
+  ...textCall, stream: false, role: 'tiandao_judge',
   output: { type: 'json', name: 'verdict', schema: HealthResponseSchema.pick({ ok: true, node: true }) },
 } satisfies ModelCall;
 const requestBody = (init: RequestInit) => JSON.parse(String(init.body));

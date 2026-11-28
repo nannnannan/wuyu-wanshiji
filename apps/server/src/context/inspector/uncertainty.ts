@@ -14,6 +14,7 @@ interface UncertaintyInput {
   snapshot: Pick<ReadSnapshot, 'state' | 'npcMeta'>;
   view: Pick<LoreView, 'get'>;
   input?: InspectorSnapshot['input'];
+  clampedTo?: number;
 }
 
 const details = {
@@ -28,9 +29,10 @@ const details = {
   npc_state_missing: '在场人物缺少存档状态。',
   memory_index_truncated: '记忆索引超过条数上限，只保留最新的条目。',
   time_anomaly: '记忆时间晚于当前分支时钟，时序待核。',
+  window_clamped_by_model: '所选模型窗口小于设定，可用输入已按模型窗口缩减。',
 } as const satisfies Record<Exclude<UncertaintyCode, 'budget_tight'>, string>;
 
-export function deriveUncertainties({ profile, activation, candidates, allocation, layout, snapshot, view, input }: UncertaintyInput): Uncertainty[] {
+export function deriveUncertainties({ profile, activation, candidates, allocation, layout, snapshot, view, input, clampedTo }: UncertaintyInput): Uncertainty[] {
   const result: Uncertainty[] = [];
   function add(code: keyof typeof details, refs?: readonly string[]) {
     if (refs?.length === 0) return;
@@ -39,6 +41,7 @@ export function deriveUncertainties({ profile, activation, candidates, allocatio
   const vectorCode = { timeout: 'vector_timeout', unavailable: 'vector_unavailable', disabled: 'vector_not_configured', ok: undefined } as const;
   const vector = vectorCode[activation.vector];
   if (vector && profile.channels.includes('vector')) add(vector);
+  if (clampedTo !== undefined) add('window_clamped_by_model');
 
   add('region_downgrade', candidates.filter(({ gates }) => gates?.some(({ gate, pass, reason }) =>
     gate === 'region' && pass && reason === 'cross_region_primary_card_only')).map(({ id }) => id));

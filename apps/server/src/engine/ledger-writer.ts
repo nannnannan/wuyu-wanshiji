@@ -3,7 +3,7 @@ import { z } from 'zod';
 import {
   AssembledContextSchema, DeltaOpSchema, InspectorSnapshotSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
-import type { AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, StateSnapshot, TreeQuery, WorldClock } from '@wuyu/shared';
+import type { AgentRole, AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, StateSnapshot, TreeQuery, WorldClock } from '@wuyu/shared';
 import { gzipInspector, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
@@ -17,7 +17,7 @@ import { appendDeltas, appendMemory, materialize, storyId, WriteRejected } from 
 import type { CatalogLookup } from '../domain/state/write/index.ts';
 import { activeHead, promptPath, readActivations, readCheckpoints, readNode, readTree } from '../domain/tree/index.ts';
 import type { StoryNode } from '../domain/tree/index.ts';
-import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3 } from '../infra/db/index.ts';
+import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
 import { EngineError, ExtractionSchema, SeasonProposalSchema } from './contracts/index.ts';
 import type {
@@ -77,11 +77,12 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
   const db = openWritableDb(file);
-  let meta: ReturnType<typeof upgradeSaveV3>;
+  let meta: ReturnType<typeof upgradeSaveV4>;
   try {
     if (init) migrateSave(db, { mode: init.mode, tz: init.tz, worldMasterRevision: init.worldRevision, createdAt: at() });
     upgradeSaveV2(db, at());
-    meta = upgradeSaveV3(db, at());
+    upgradeSaveV3(db, at());
+    meta = upgradeSaveV4(db, at());
     if (init) db.transaction(() => initialize(db, init, clock.now(), id()));
     const missing = !activeHead(db) || !db.get('SELECT season_index FROM world_clock WHERE id = 1');
     if (missing) throw new EngineError('save_uninitialized', '该档没有 S5 起始基线。', 422);
@@ -665,13 +666,15 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   }
   function telemetry(turnId: string | null, record: {
     profile: string; channel: string; model: string; status: string; totalMs: number; ttftMs?: number;
+    role: AgentRole; scope?: string; taskId?: string;
     usage?: { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number };
   }) {
-    db.run(`INSERT INTO llm_calls(turn_id, profile, channel, model, ttft_ms, total_ms, in_tokens, out_tokens, cache_read, cache_write, status, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, turnId, record.profile, record.channel, record.model,
+    db.run(`INSERT INTO llm_calls(turn_id, profile, channel, model, ttft_ms, total_ms, in_tokens, out_tokens, cache_read, cache_write,
+      status, created_at, role, scope, task_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    turnId, record.profile, record.channel, record.model,
     record.ttftMs === undefined ? null : Math.max(0, Math.round(record.ttftMs)),
     Math.max(0, Math.round(record.totalMs)), record.usage?.inputTokens ?? null, record.usage?.outputTokens ?? null, record.usage?.cacheReadTokens ?? null,
-    record.usage?.cacheWriteTokens ?? null, record.status, at());
+    record.usage?.cacheWriteTokens ?? null, record.status, at(), record.role, record.scope ?? null, record.taskId ?? null);
     db.run('DELETE FROM llm_calls WHERE id < (SELECT id FROM llm_calls ORDER BY id DESC LIMIT 1 OFFSET 4999)');
   }
 

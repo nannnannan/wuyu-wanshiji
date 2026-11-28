@@ -1,5 +1,5 @@
 export { ModelRouter, createModelRouter } from './router.ts';
-export type { AttemptRecord, EmbedOptions, ProbeOptions, RefusalStats, RouteOptions, RouterOptions } from './router.ts';
+export type { AttemptRecord, EmbedOptions, ModelBudget, ProbeOptions, RefusalStats, RouteOptions, RouterOptions } from './router.ts';
 export { CapsStore } from './caps.ts';
 export { withModelAttempts } from './attempt-scope.ts';
 export type { CapsOptions } from './caps.ts';

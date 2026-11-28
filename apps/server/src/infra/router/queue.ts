@@ -1,4 +1,5 @@
 import { RouterError } from './types.ts';
+import { DEFAULT_CHANNEL_CONCURRENCY, ParallelLimitSchema } from '@wuyu/shared';
 import type { Priority } from './types.ts';
 
 const preempted = Symbol('queue.preempted');
@@ -15,12 +16,17 @@ interface ChannelQueue { running: Set<Job>; waiting: Job[] }
 
 /** A token covers one HTTP attempt, not time spent waiting/backing off. FIFO within each priority. */
 export class PriorityQueue {
-  readonly #concurrency: number;
+  readonly #concurrency: (channel: string) => number;
   readonly #channels = new Map<string, ChannelQueue>();
 
-  constructor(concurrency = 4) {
-    if (!Number.isSafeInteger(concurrency) || concurrency < 1) throw new RouterError('param');
-    this.#concurrency = concurrency;
+  constructor(concurrency: number | ((channel: string) => number) = DEFAULT_CHANNEL_CONCURRENCY) {
+    if (typeof concurrency === 'number' && !ParallelLimitSchema.safeParse(concurrency).success) throw new RouterError('param');
+    this.#concurrency = typeof concurrency === 'number' ? () => concurrency : concurrency;
+  }
+
+  /** Recheck limits immediately after hot reload without replacing any channel queue. */
+  refresh(): void {
+    for (const [channel, state] of this.#channels) this.#dispatch(channel, state);
   }
 
   run<T>(channel: string, priority: Priority, task: (signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T> {
@@ -48,7 +54,8 @@ export class PriorityQueue {
   }
 
   #dispatch(channel: string, state: ChannelQueue): void {
-    while (state.waiting.length && state.running.size < this.#concurrency) {
+    const limit = this.#concurrency(channel);
+    while (state.waiting.length && state.running.size < limit) {
       let next = 0;
       for (let i = 1; i < state.waiting.length; i++) {
         if (state.waiting[i]!.priority < state.waiting[next]!.priority) next = i;
@@ -81,7 +88,7 @@ export class PriorityQueue {
     // Each waiting foreground job may free one slot, but never interrupt priority 0–2 work.
     const urgent = state.waiting.filter((job) => job.priority === 0).length;
     const retiring = [...state.running].filter((job) => job.controller?.signal.aborted).length;
-    if (urgent > retiring) {
+    if (state.running.size <= limit && urgent > retiring) {
       const victim = [...state.running].reverse().find((job) => job.priority === 3 && !job.controller?.signal.aborted);
       victim?.controller?.abort(preempted);
     }

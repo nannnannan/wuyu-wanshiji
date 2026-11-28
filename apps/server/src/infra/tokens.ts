@@ -36,6 +36,7 @@ export function createTokenEstimator(alpha = 0.2) {
   const factorFor = (model: string) => factors.get(model) ?? 1;
   return {
     factorFor,
+    hasObservation: (model: string) => factors.has(model),
     estimate: (model: string, text: string) => estimateTokens(text, factorFor(model)),
     observe(model: string, text: string, inputTokens: number): number {
       if (!Number.isSafeInteger(inputTokens) || inputTokens < 0) throw new Error('Invalid observed token count');

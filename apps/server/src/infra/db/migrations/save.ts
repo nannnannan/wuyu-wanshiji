@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { SaveModeSchema, TimestampSchema, WorldRevisionSchema } from '@wuyu/shared';
+import { normalizeRealmFields, SaveModeSchema, TimestampSchema, WorldRevisionSchema } from '@wuyu/shared';
 import type { SaveMode } from '@wuyu/shared';
 import { metadataInt, readDatabaseVersion, readMetadata } from '../database-version.ts';
 import type { Db } from '../types.ts';
@@ -100,6 +100,35 @@ export function upgradeSaveV3(db: Db, at = new Date().toISOString()): SaveMetada
       db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (3, ?)', at);
       db.run("UPDATE save_meta SET value = '3' WHERE key = 'schema_version'");
       db.exec('PRAGMA user_version = 3');
+    }
+    return saveMetadata(db);
+  });
+}
+
+export function upgradeSaveV4(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 3) throw new Error('Initialize and upgrade the save to V3 before upgrading to V4');
+    saveMetadata(db);
+    if (version === 3) {
+      db.exec(readFileSync(new URL('save-v4.sql', import.meta.url), 'utf8'));
+      // Only the regenerable projection is normalized. Replays use the existing read-time schemas
+      // for the sealed nodes, compressed baselines, deltas, and append-only attempt ledger.
+      const update = db.prepare('UPDATE entities SET state_json = ? WHERE id = ?');
+      for (const { id, state_json } of db.all('SELECT id, state_json FROM entities')) {
+        const raw: unknown = JSON.parse(String(state_json));
+        const state = normalizeRealmFields(raw, 'realm', 'realmPhase', true);
+        if (state === raw) continue;
+        const before = raw as Record<string, unknown>;
+        const after = state as Record<string, unknown>;
+        if (before.realm !== after.realm || before.realmPhase !== after.realmPhase) {
+          update.run(JSON.stringify(after), String(id));
+        }
+      }
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (4, ?)', at);
+      db.run("UPDATE save_meta SET value = '4' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 4');
     }
     return saveMetadata(db);
   });

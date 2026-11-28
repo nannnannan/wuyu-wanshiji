@@ -11,7 +11,7 @@ export const targets = {
 } satisfies Record<ProviderKind, ModelSpec>;
 
 export const textCall: ModelCall = {
-  profile: 'narrator', output: { type: 'text' }, messages: [{ kind: 'turn', role: 'user', text: '夜里去渡口。' }],
+  role: 'narrator', output: { type: 'text' }, messages: [{ kind: 'turn', role: 'user', text: '夜里去渡口。' }],
   stream: true, maxOutputTokens: 64, priority: 0,
 };
 export const probeCall: ModelCall = {

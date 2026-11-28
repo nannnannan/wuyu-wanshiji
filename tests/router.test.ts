@@ -311,7 +311,7 @@ describe('per-channel scheduling', () => {
         cancel() { cancelled.push(label); controls.delete(label); },
       }), { headers: sseHeaders });
     });
-    const router = mockRouter(fetch);
+    const router = mockRouter(fetch, { concurrency: 4 });
     const lowEvents = Array.from({ length: 4 }, () => [] as StreamEvent[]);
     const low = lowEvents.map((events, index) => router.call({
       ...textCall, priority: 3, messages: [{ kind: 'turn', role: 'user', text: 'low' + index }],

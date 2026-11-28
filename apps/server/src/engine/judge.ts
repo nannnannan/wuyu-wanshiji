@@ -1,4 +1,4 @@
-import { nextRealmStep } from '@wuyu/shared';
+import { nextRealmStep, ROLE_SPECS } from '@wuyu/shared';
 import type { Intent, ProfileId, ReadSnapshot } from '@wuyu/shared';
 import { assembleContext } from '../context/index.ts';
 import { clipText } from '../context/budget/index.ts';
@@ -83,7 +83,9 @@ export async function rule(input: {
       const realmStep = next ? '若准许破境，realm.set 只能写 to=' + next.major
         + (next.phase ? '、phase=' + next.phase : '，不填 phase') + '。' : '';
       const paceGate = next ? realmPaceGate(input.pace, next.major, next.phase) : undefined;
-      const result = await router.call({ profile: 'tiandao_judge', stream: false, signal, priority: 0, maxOutputTokens: 1200,
+      const { role, priority, defaults } = ROLE_SPECS.tiandao_judge;
+      const result = await router.call({ role, scope: 'turn:' + context.inspector.turnId, stream: false, signal, priority,
+        maxOutputTokens: context.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
         messages: [...context.messages, { kind: 'injection', depth: 0, label: 'tail',
           text: '分诊：' + intent + '。' + instructions + realmStep + (paceGate ? '此小期条件：' + clipText(paceGate, 180) : '') }],
         output: { type: 'json', name: 'tiandao_ruling', schema: RulingProposalSchema } });

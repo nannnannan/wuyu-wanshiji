@@ -1,7 +1,7 @@
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  CheckpointCreateRequestSchema, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
+  CheckpointCreateRequestSchema, roleForProfile, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
@@ -222,14 +222,17 @@ export function createEngine(options: EngineOptions = {}) {
       throw error;
     }
   }
-  function dependencies(saveLore: SaveLore) {
+  function dependencies(saveLore: SaveLore, profile: ProfileId) {
+    const role = roleForProfile(profile);
+    const modelBudget = role && router.budgetFor?.(role);
     return { lore: refreshLore().view(saveLore), cleaner, z1Core, profileTemplates: profiles, measure,
+      ...(modelBudget ? { modelBudget } : {}),
       ...(options.vector ? { vector: options.vector } : {}) };
   }
   function prepare(saveId: string, run: Run, profile: ProfileId, requested?: string) {
     const head = requested ?? run.userNodeId;
     const { snap, lore, lifeNo } = store(saveId).snapshot(head, run.userNodeId, run.id);
-    const deps = dependencies(lore);
+    const deps = dependencies(lore, profile);
     const budget = typeof options.budgetChars === 'function' ? options.budgetChars() : options.budgetChars;
     const req: ContextRequest = { profile, saveId, headNodeId: head,
       genType: profile === 'narrator' && run.kind === 'swipe' ? 'normal' : run.kind,
@@ -242,6 +245,8 @@ export function createEngine(options: EngineOptions = {}) {
       let ttftMs: number | undefined;
       let observed = false;
       const elapsed = () => Math.max(0, Math.round(measure() - started));
+      const identity = { profile: call.profile ?? call.role, role: call.role,
+        ...(call.scope === undefined ? {} : { scope: call.scope }), ...(call.taskId === undefined ? {} : { taskId: call.taskId }) };
       const telemetry = (next: Parameters<ReturnType<typeof store>['telemetry']>[1]) => {
         if (closed) return;
         try { store(saveId).telemetry(turnId, next); } catch { /* Telemetry does not grant or withdraw a ruling. */ }
@@ -254,13 +259,13 @@ export function createEngine(options: EngineOptions = {}) {
           if (event.type === 'text' && event.delta) ttftMs ??= elapsed();
           opts?.onEvent?.(event);
         } } : {}) }));
-        if (!observed) telemetry({ profile: call.profile, channel: result.target?.channel ?? 'unreported', model: result.target?.model ?? 'unreported',
+        if (!observed) telemetry({ ...identity, channel: result.target?.channel ?? 'unreported', model: result.target?.model ?? 'unreported',
           ...(ttftMs === undefined ? {} : { ttftMs }), totalMs: elapsed(), usage: result.usage,
           status: result.degradation ? 'error:' + result.degradation.reason
             : result.stopReason === 'aborted' ? 'aborted' : result.stopReason === 'refusal' || result.stopReason === 'safety' ? 'refused' : 'ok' });
         return result;
       } catch (error) {
-        if (!observed) telemetry({ profile: call.profile, channel: 'unreported', model: 'unreported', totalMs: elapsed(),
+        if (!observed) telemetry({ ...identity, channel: 'unreported', model: 'unreported', totalMs: elapsed(),
           ...(ttftMs === undefined ? {} : { ttftMs }),
           status: call.signal?.aborted ? 'aborted' : 'error:' + (error instanceof RouterError ? error.kind : 'unknown') });
         throw error;
@@ -278,7 +283,7 @@ export function createEngine(options: EngineOptions = {}) {
   const companions = createCompanions({ store, clock, emit: events.emitGlobal, router: (saveId) => model(saveId, null),
     prepare(saveId, input) {
       const { snap, lore } = store(saveId).snapshot(undefined, undefined, undefined, input);
-      const deps = dependencies(lore);
+      const deps = dependencies(lore, 'npc_companion');
       return { req: { profile: 'npc_companion', saveId, headNodeId: snap.headNodeId, genType: 'background',
         seed: turnSeed(saveId, snap.headNodeId), focus: { npcId: input.npcId }, ...(input.input === undefined ? {} : { input: input.input }) },
       snap: { ...snap, loreRevision: deps.lore.revision }, deps };

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AgentFamilySchema, AgentRoleSchema } from './agents.ts';
 import {
   BudgetCharsSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count,
   ProfileIdSchema, SaveModeSchema, TimestampSchema, WorldRevisionSchema,
@@ -6,6 +7,10 @@ import {
 import { LoreIdSchema, PublicLoreEntrySchema } from './lore.ts';
 import { CandidateSchema, InspectorDiffSchema, InspectorSnapshotSchema, VerdictSummarySchema } from './messages.ts';
 import { RealmVisibilitySchema } from './realm.ts';
+import {
+  BindingUpdateSchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema, ContextSettingsRequestSchema,
+  ContextSettingsResponseSchema, ParallelLimitSchema, ProfileBindingSchema, RoleSettingsResponseSchema,
+} from './settings.ts';
 import { CharacterDraftSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
 import { CategoryCodeSchema, RegionSchema } from './taxonomy.ts';
 
@@ -25,9 +30,18 @@ const publicUrl = z.url({ protocol: /^https?$/ }).refine((value) => {
     return false;
   }
 });
+export const ChannelModelSchema = z.union([
+  text, z.strictObject({ id: text, contextWindowTokens: z.int().positive().optional() }),
+]);
+export type ChannelModel = z.infer<typeof ChannelModelSchema>;
+export const modelId = (entry: ChannelModel): string => typeof entry === 'string' ? entry : entry.id;
+export function modelWindowTokens(channel: { models?: readonly ChannelModel[] | undefined } | undefined, model: string): number | undefined {
+  const entry = channel?.models?.find((entry) => typeof entry === 'object' && entry.id === model && entry.contextWindowTokens !== undefined);
+  return typeof entry === 'object' ? entry.contextWindowTokens : undefined;
+}
 export const ChannelConfigSchema = z.strictObject({
   id: text, kind: ProviderKindSchema, name: text.optional(),
-  baseUrl: publicUrl.optional(), models: z.array(text).optional(),
+  baseUrl: publicUrl.optional(), models: z.array(ChannelModelSchema).optional(), maxConcurrent: ParallelLimitSchema.optional(),
 });
 export type ChannelConfig = z.infer<typeof ChannelConfigSchema>;
 export const ChannelWriteSchema = ChannelConfigSchema.extend({
@@ -39,9 +53,8 @@ export type ChannelSettingsRequest = z.infer<typeof ChannelSettingsRequestSchema
 export const ChannelSettingsResponseSchema = z.array(ChannelConfigSchema);
 export type ChannelSettingsResponse = z.infer<typeof ChannelSettingsResponseSchema>;
 
-const modelTarget = z.strictObject({ channel: text, model: text });
-export const ProfileBindingSchema = modelTarget.extend({ fallback: z.array(modelTarget).default([]) });
-export type ProfileBinding = z.infer<typeof ProfileBindingSchema>;
+export { ProfileBindingSchema } from './settings.ts';
+export type { ProfileBinding } from './settings.ts';
 export const PublicConfigSchema = z.strictObject({
   channels: ChannelSettingsResponseSchema,
   bindings: z.partialRecord(ProfileIdSchema, ProfileBindingSchema),
@@ -203,6 +216,16 @@ export const API_CONTRACTS = {
   'GET /api/health': { response: HealthResponseSchema },
   'GET /api/settings/channels': { response: ChannelSettingsResponseSchema },
   'PUT /api/settings/channels': { body: ChannelSettingsRequestSchema, response: ChannelSettingsResponseSchema },
+  'GET /api/settings/roles': { response: RoleSettingsResponseSchema },
+  'PUT /api/settings/defaults': { body: BindingUpdateSchema, response: BindingUpdateSchema },
+  'PUT /api/settings/families/:family': {
+    params: z.strictObject({ family: AgentFamilySchema }), body: BindingUpdateSchema, response: BindingUpdateSchema,
+  },
+  'PUT /api/settings/roles/:role': {
+    params: z.strictObject({ role: AgentRoleSchema }), body: BindingUpdateSchema, response: BindingUpdateSchema,
+  },
+  'PUT /api/settings/context': { body: ContextSettingsRequestSchema, response: ContextSettingsResponseSchema },
+  'PUT /api/settings/concurrency': { body: ConcurrencySettingsRequestSchema, response: ConcurrencySettingsResponseSchema },
   'POST /api/channels/:id/probe': { params: id, response: ChannelProbeResponseSchema },
   'GET /api/profiles/:id/binding': { params: profileId, response: ProfileBindingSchema },
   'PUT /api/profiles/:id/binding': { params: profileId, body: ProfileBindingSchema, response: ProfileBindingSchema },

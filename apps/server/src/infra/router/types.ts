@@ -1,11 +1,15 @@
-import type { CanonicalMessage, ModelCaps as SharedModelCaps, ProfileId, ProviderKind } from '@wuyu/shared';
+import type { AgentPriority, AgentRole, CanonicalMessage, ModelCaps as SharedModelCaps, ProfileId, ProviderKind } from '@wuyu/shared';
 import type { ZodType } from 'zod';
 
-export type Priority = 0 | 1 | 2 | 3;
+export type Priority = AgentPriority;
 export type ModelOutput<T = unknown> = { type: 'text' } | { type: 'json'; schema: ZodType<T>; name: string };
 
 export interface ModelCall<T = unknown> {
-  profile: ProfileId;
+  role: AgentRole;
+  scope?: string;
+  taskId?: string;
+  /** Legacy telemetry label. Routing and fallback always use role. */
+  profile?: ProfileId;
   messages: readonly CanonicalMessage[];
   output: ModelOutput<T>;
   stream: boolean;
@@ -16,9 +20,11 @@ export interface ModelCall<T = unknown> {
   signal?: AbortSignal;
 }
 
+/** Compatibility for pre-C3 caller objects. New code supplies ModelCall.role. */
+export type LegacyModelCall<T = unknown> = Omit<ModelCall<T>, 'role'> & { role?: never; profile: ProfileId };
 export interface ModelTarget { channel: string; kind: ProviderKind; model: string }
 /** Resolved, server-side target. Never include this object in public results. */
-export interface ModelSpec extends ModelTarget { baseUrl?: string; apiKey?: string }
+export interface ModelSpec extends ModelTarget { baseUrl?: string; apiKey?: string; contextWindowTokens?: number }
 
 export const rejectedParameters = [
   'temperature', 'top_p', 'top_k', 'max_completion_tokens', 'max_tokens', 'maxOutputTokens',
@@ -73,6 +79,7 @@ const errors = {
 } as const;
 export type RouterErrorKind = keyof typeof errors;
 export interface RouterErrorDetails {
+  hint?: 'no_model_for_role' | 'context_window_exceeded';
   status?: number;
   parameter?: RejectedParameter;
   retryAfterMs?: number;

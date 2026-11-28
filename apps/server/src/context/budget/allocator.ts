@@ -68,7 +68,7 @@ export function cutPublic(text: string, limit: number): string {
 }
 
 export function scaleBudget(base: BudgetPlan, total = base.total): BudgetPlan {
-  if (!Number.isSafeInteger(total) || total <= 0 || !Number.isSafeInteger(base.total) || base.total <= 0
+  if (!Number.isSafeInteger(total) || total < 0 || !Number.isSafeInteger(base.total) || base.total <= 0
     || slots.some((slot) => !Number.isSafeInteger(base[slot]) || base[slot] < 0)
     || slots.reduce((sum, slot) => sum + base[slot], 0) !== base.total) throw new Error('Invalid context budget');
   const values = slots.map((slot) => ({ slot, raw: base[slot] * total / base.total }));

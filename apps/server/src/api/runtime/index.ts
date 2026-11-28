@@ -3,7 +3,7 @@ import { openOrSeedWorldMaster } from '../../engine/bootstrap/index.ts';
 import { createEngine, EngineError } from '../../engine/index.ts';
 import type { EngineClock, Extractor, SeasonPlugin, StoryEngine } from '../../engine/index.ts';
 import { createWorldVectorRecall } from '../../engine/gateway/index.ts';
-import { readPublicConfig, readRouterSettings } from '../../infra/config.ts';
+import { readRouterSettings } from '../../infra/config.ts';
 import { resolveDataDirectory } from '../../infra/paths/index.ts';
 import { CapsStore, ModelRouter } from '../../infra/router/index.ts';
 import type { ModelFetch } from '../../infra/router/index.ts';
@@ -35,7 +35,6 @@ function openLocalRuntime(options: RuntimeOptions) {
   const heartbeatMs = interval(options.heartbeatMs, 15_000);
   const pollMs = interval(options.lorePollMs, 1_000);
   const dataDirectory = resolveDataDirectory(options.dataDirectory);
-  const { budgetChars } = readPublicConfig(dataDirectory);
   const router = options.router ?? new ModelRouter({
     ...readRouterSettings(dataDirectory),
     caps: new CapsStore({ overrideFile: join(dataDirectory, 'cache', 'model-caps-overrides.json') }),
@@ -45,7 +44,7 @@ function openLocalRuntime(options: RuntimeOptions) {
   const lifetime = new AbortController();
   try {
     return {
-      world, dataDirectory, budgetChars, router, heartbeatMs, lifetime,
+      world, dataDirectory, router, heartbeatMs, lifetime,
       dev: options.dev ?? process.env.NODE_ENV === 'development',
       vector: createWorldVectorRecall(world, router, lifetime.signal),
       events: createGlobalEvents(world, lifetime.signal, heartbeatMs, pollMs),
@@ -78,7 +77,7 @@ function storyError(error: unknown): ErrorCode | undefined {
 
 export function createRuntime(options: RuntimeOptions = {}) {
   const local = openLocalRuntime(options);
-  const { world, dataDirectory, budgetChars, router, heartbeatMs, lifetime, dev, vector, events } = local;
+  const { world, dataDirectory, router, heartbeatMs, lifetime, dev, vector, events } = local;
   let engine: StoryEngine | undefined;
   let unsubscribe: (() => void) | undefined;
   function close(): void {
@@ -88,7 +87,7 @@ export function createRuntime(options: RuntimeOptions = {}) {
     try { engine?.close(); } finally { world.close(); }
   }
   try {
-    const story = createEngine({ world, dataDirectory, router, budgetChars, heartbeatMs, vector,
+    const story = createEngine({ world, dataDirectory, router, heartbeatMs, vector,
       ...(options.clock ? { clock: options.clock } : {}), ...(options.timeZone ? { timeZone: options.timeZone } : {}),
       ...(options.extractor ? { extractor: options.extractor } : {}), ...(options.seasonPlugin ? { seasonPlugin: options.seasonPlugin } : {}),
     });

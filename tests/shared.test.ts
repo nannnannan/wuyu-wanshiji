@@ -201,7 +201,8 @@ describe('State and context contracts', () => {
       seed: 1938475, budgetChars: 15_000,
     };
     expect(ContextRequestSchema.parse(request)).toEqual(request);
-    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 32_001 }).success).toBe(false);
+    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 4_000_000 }).success).toBe(true);
+    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 4_000_001 }).success).toBe(false);
     expect(ContextRequestSchema.safeParse({ ...request, genType: 'retry' }).success).toBe(false);
     expect(CanonicalMessageSchema.safeParse({ kind: 'system', zone: 'Z3a', text: '' }).success).toBe(true);
     expect(CanonicalMessageSchema.safeParse({ kind: 'system', zone: 'Z4', text: '' }).success).toBe(false);
@@ -239,9 +240,11 @@ describe('State and context contracts', () => {
 });
 
 describe('Transport contracts only', () => {
-  it('covers every §7.2 method/path, with distinct request and response contracts', () => {
+  it('covers every §7.2 and r3 C3 method/path, keeping credential inputs separate from public responses', () => {
     expect(Object.keys(API_CONTRACTS)).toEqual([
-      'GET /api/health', 'GET /api/settings/channels', 'PUT /api/settings/channels', 'POST /api/channels/:id/probe',
+      'GET /api/health', 'GET /api/settings/channels', 'PUT /api/settings/channels', 'GET /api/settings/roles',
+      'PUT /api/settings/defaults', 'PUT /api/settings/families/:family', 'PUT /api/settings/roles/:role',
+      'PUT /api/settings/context', 'PUT /api/settings/concurrency', 'POST /api/channels/:id/probe',
       'GET /api/profiles/:id/binding', 'PUT /api/profiles/:id/binding', 'POST /api/saves', 'GET /api/saves',
       'GET /api/saves/:id', 'GET /api/saves/:id/state', 'GET /api/saves/:id/tree', 'POST /api/saves/:id/turns',
       'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/nodes/:nodeId/swipe',

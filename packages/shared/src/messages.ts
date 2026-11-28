@@ -75,6 +75,7 @@ export const UncertaintyCodeSchema = z.enum([
   'vector_timeout', 'vector_unavailable', 'vector_not_configured',
   'region_downgrade', 'overlay_applied', 'budget_tight', 'core_trimmed', 'input_clipped',
   'unknown_reference', 'npc_state_missing', 'memory_index_truncated', 'time_anomaly',
+  'window_clamped_by_model',
 ]);
 export const UncertaintySchema = z.strictObject({
   code: UncertaintyCodeSchema,
@@ -87,6 +88,10 @@ export type Uncertainty = z.infer<typeof UncertaintySchema>;
 export const InspectorSnapshotSchema = z.strictObject({
   turnId: text, profile: ProfileIdSchema, seed: count, contextHash: text, loreRevision: WorldRevisionSchema,
   budget: z.strictObject({ total: count, A: budgetSlot, B: budgetSlot, C: budgetSlot, D: budgetSlot }),
+  context: z.strictObject({
+    windowTokens: count, focusTokens: count, maxOutputTokens: count, fixedUsed: count,
+    effectiveWindow: count, effectiveFocus: count, clampedTo: count.optional(),
+  }).optional(),
   timingsMs: z.record(text, z.number().nonnegative()),
   candidates: z.array(inspectorCandidate),
   groups: z.array(z.strictObject({

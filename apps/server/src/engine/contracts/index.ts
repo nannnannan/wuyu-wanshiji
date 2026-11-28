@@ -5,7 +5,7 @@ import type { ContextDeps } from '../../context/index.ts';
 import type { Segment } from '../../context/render/index.ts';
 import type { AttemptGate, FrozenDice, FrozenVerdict, Ruling } from '../../domain/ledger/index.ts';
 import { ChronicleDraftSchema, JadeDraftSchema, MemoryDraftSchema } from '../../domain/memory/index.ts';
-import type { ModelRouter, Usage } from '../../infra/router/index.ts';
+import type { FinalResult, ModelCall, ModelRouter, RouteOptions, Usage } from '../../infra/router/index.ts';
 
 export class EngineError extends Error {
   override readonly name = 'EngineError';
@@ -31,7 +31,10 @@ export function schedule(clock: EngineClock, callback: () => void, delayMs: numb
   timer.unref();
   return () => clearTimeout(timer);
 }
-export type ModelClient = Pick<ModelRouter, 'call'>;
+export interface ModelClient {
+  call<T>(call: ModelCall<T>, options?: RouteOptions): Promise<FinalResult<T>>;
+  budgetFor?: ModelRouter['budgetFor'];
+}
 export type RunKind = 'normal' | 'swipe' | 'continue' | 'after_edit';
 export type RunStatus = 'streaming' | 'done' | 'aborted' | 'failed';
 export interface Run {

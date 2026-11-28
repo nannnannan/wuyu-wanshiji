@@ -1,3 +1,4 @@
+import { ROLE_SPECS } from '@wuyu/shared';
 import type { AssembledContext, GlobalStreamEvent } from '@wuyu/shared';
 import { assembleContext } from '../../context/index.ts';
 import type { JadeDraft, JadeMessage } from '../../domain/memory/index.ts';
@@ -68,8 +69,10 @@ export function createCompanions(ports: CompanionPorts) {
   async function generate(saveId: string, input: CompanionContextRequest, signal?: AbortSignal) {
     const context = await assemble(saveId, input);
     const routes = ports.router(saveId);
-    const result = await routes.call({ profile: 'npc_companion', messages: context.messages, maxOutputTokens: 500,
-      output: { type: 'text' }, stream: false, priority: 2, ...(signal ? { signal } : {}) });
+    const { role, priority, defaults } = ROLE_SPECS.npc_companion;
+    const result = await routes.call({ role, scope: 'actor:' + input.npcId, messages: context.messages,
+      maxOutputTokens: context.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
+      output: { type: 'text' }, stream: false, priority, ...(signal ? { signal } : {}) });
     if (result.stopReason !== 'end' || result.degradation) throw new EngineError('companion_unavailable', '这封传音没有写完。', 502, true);
     const clean = ports.prepare(saveId, input).deps.cleaner.output(result.text);
     if (clean.blocked || !clean.text) throw new EngineError('companion_unavailable', '这封传音没有通过清洗。', 502, true);

@@ -95,14 +95,15 @@ export const PROFILES = {
     output: 'json', stream: false, cache: bp1, memory: ['facts'], lite: true,
     instruction: '核查草稿的事实冲突、品类字段和文风。用 JSON 返回评分、有证据的问题及修改建议，不把草稿视为已发布词条。',
   },
-} as const satisfies Record<ProfileId, ProfileSpec>;
+} as const satisfies Partial<Record<ProfileId, ProfileSpec>>;
 
 export function getProfile(id: ProfileId, subProfile?: string): ProfileSpec {
+  if (id.startsWith('season_director.') && subProfile === undefined) return getProfile('season_director', id);
   if (id === 'season_director' && subProfile !== undefined) {
     const name = subProfile.replace(/^season_director\./u, '');
     if (!Object.hasOwn(SEASON_PROFILES, name)) throw new Error('Unknown season_director subProfile');
     return SEASON_PROFILES[name as keyof typeof SEASON_PROFILES];
   }
   if (subProfile !== undefined || !Object.hasOwn(PROFILES, id)) throw new Error('Unknown context Profile or subProfile');
-  return PROFILES[id];
+  return PROFILES[id as keyof typeof PROFILES];
 }

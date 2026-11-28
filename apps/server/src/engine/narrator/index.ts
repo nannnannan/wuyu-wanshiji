@@ -1,3 +1,4 @@
+import { ROLE_SPECS } from '@wuyu/shared';
 import type { AssembledContext, PathNode } from '@wuyu/shared';
 import { assembleContext } from '../../context/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
@@ -67,8 +68,10 @@ export async function narrate(input: {
   }
   let streamFailure: unknown;
   try {
-    const result = await router.call({ profile: 'narrator', messages: assembled.messages, stream: true, maxOutputTokens: 2048,
-      priority: 0, output: { type: 'text' }, signal }, { onEvent(event) {
+    const { role, priority, defaults } = ROLE_SPECS.narrator;
+    const result = await router.call({ role, messages: assembled.messages, stream: true,
+      maxOutputTokens: assembled.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
+      priority, output: { type: 'text' }, signal }, { onEvent(event) {
         if (signal.aborted || event.type !== 'text' || streamFailure) return;
         try { raw = (raw + event.delta).slice(0, maxProseChars); show(raw, false); }
         catch (error) { streamFailure = error; }

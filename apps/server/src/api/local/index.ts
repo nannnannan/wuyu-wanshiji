@@ -2,13 +2,16 @@ import { Hono } from 'hono';
 import { ChannelProbeResponseSchema } from '@wuyu/shared';
 import type { Candidate, LoreSearchRequest } from '@wuyu/shared';
 import { getPublicLore, searchPublicLore } from '../../domain/lore/read/index.ts';
-import { InvalidLocalConfig, readPublicConfig, writeChannelSettings, writeProfileBinding } from '../../infra/config.ts';
+import {
+  InvalidLocalConfig, readLocalConfig, readPublicConfig, writeBinding, writeChannelSettings, writeConcurrencySettings,
+  writeContextSettings, writeProfileBinding,
+} from '../../infra/config.ts';
 import type { RouterSettings } from '../../infra/config.ts';
 import { readLoreRevision } from '../../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { RouterError } from '../../infra/router/index.ts';
 import type { ModelRouter } from '../../infra/router/index.ts';
-import { ApiFault, jsonRoute } from '../http/index.ts';
+import { ApiFault, jsonRoute, roleSettingsCatalog } from '../http/index.ts';
 
 interface LocalRouteOptions {
   readonly world: ReadonlyDb;
@@ -50,6 +53,27 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
     .get('/api/settings/channels', jsonRoute('GET /api/settings/channels', () => readPublicConfig(dataDirectory).channels))
     .put('/api/settings/channels', jsonRoute('PUT /api/settings/channels', ({ body }) =>
       update(() => writeChannelSettings(body, dataDirectory)).publicConfig.channels))
+    .get('/api/settings/roles', jsonRoute('GET /api/settings/roles', () => roleSettingsCatalog(readLocalConfig(dataDirectory))))
+    .put('/api/settings/defaults', jsonRoute('PUT /api/settings/defaults', ({ body }) => {
+      update(() => writeBinding('default', null, body, dataDirectory));
+      return body;
+    }))
+    .put('/api/settings/families/:family', jsonRoute('PUT /api/settings/families/:family', ({ params, body }) => {
+      update(() => writeBinding('family', params.family, body, dataDirectory));
+      return body;
+    }))
+    .put('/api/settings/roles/:role', jsonRoute('PUT /api/settings/roles/:role', ({ params, body }) => {
+      update(() => writeBinding('role', params.role, body, dataDirectory));
+      return body;
+    }))
+    .put('/api/settings/context', jsonRoute('PUT /api/settings/context', ({ body }) => {
+      const { context, frontPipeline } = update(() => writeContextSettings(body, dataDirectory)).config;
+      return { context, frontPipeline };
+    }))
+    .put('/api/settings/concurrency', jsonRoute('PUT /api/settings/concurrency', ({ body }) => {
+      const { concurrency, npcLife, ambient, world } = update(() => writeConcurrencySettings(body, dataDirectory)).config;
+      return { concurrency, npcLife, ambient, world };
+    }))
     .post('/api/channels/:id/probe', jsonRoute('POST /api/channels/:id/probe', async ({ params }, c) => {
       if (!readPublicConfig(dataDirectory).channels.some((channel) => channel.id === params.id)) throw new ApiFault('NOT_FOUND');
       try {
