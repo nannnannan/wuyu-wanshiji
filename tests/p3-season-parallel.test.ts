@@ -257,7 +257,7 @@ it.each([
   expect(() => harness({ steps })).toThrow(/^Invalid season step graph:/u);
 });
 
-it.each([0, 1.5, 9])('rejects maxConcurrency %s at construction', (maxConcurrency) => {
+it.each([0, 1.5, 1025])('rejects maxConcurrency %s at construction', (maxConcurrency) => {
   expect(() => harness({ steps: [], maxConcurrency })).toThrow('invalid maxConcurrency');
 });
 

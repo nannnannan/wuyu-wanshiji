@@ -4,7 +4,7 @@ import {
   BondDraftSchema, CategoryCodeSchema, DeltaOpSchema, EntityStateSchema, FlagValueSchema, LifeEndCauseSchema,
   MortalRegionSchema, OverlayFieldSchema, RelationStageSchema, RegionSchema, SourceSchema, StateSnapshotSchema, WorldClockSchema,
 } from '@wuyu/shared';
-import type { ContextBond, DeltaOp, Source, StateSnapshot } from '@wuyu/shared';
+import type { ContextBond, DeltaOp, RelationStage, Source, StateSnapshot } from '@wuyu/shared';
 import type { DbReader } from '../../../infra/db/read/index.ts';
 import { advanceShichen } from '../../clock/index.ts';
 import type { SaveLore } from '../../lore/read/index.ts';
@@ -58,6 +58,8 @@ export function unpackState(blob: unknown): ReplayState {
 export const entity = (state: ReplayState, id: string) => state.entities.find((row) => row.id === id);
 export const orderedPair = (a: string, b: string): [string, string] => a < b ? [a, b] : [b, a];
 const relationLadder = ['rival', 'estranged', 'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv'] as const;
+export const stepRelationStage = (stage: RelationStage, amount: number): RelationStage =>
+  relationLadder[Math.max(0, Math.min(relationLadder.length - 1, relationLadder.indexOf(stage) + amount))]!;
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 
 // The reducer uses only durable, already-authorized data. It never calls a model, the wall clock, or mutable lore.
@@ -91,7 +93,7 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
         row = { a, b, stage: 'stranger', affinity: 0, notes: '', updatedSeq: null };
         state.relations.push(row);
       }
-      row.stage = relationLadder[Math.max(0, Math.min(relationLadder.length - 1, relationLadder.indexOf(row.stage) + op.dir))]!;
+      row.stage = stepRelationStage(row.stage, op.dir);
       row.affinity = Math.max(-100, Math.min(100, row.affinity + op.dir * 10));
       row.notes = op.why;
       row.updatedSeq = seq;
@@ -138,7 +140,10 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
       else state.overlays[index] = row;
       break;
     }
-    case 'life.end': state.life.end = { cause: op.cause, seasonIndex: state.clock.seasonIndex }; break;
+    case 'life.end':
+      if (op.target && op.target !== 'player') target(op.target).alive = false;
+      else state.life.end = { cause: op.cause, seasonIndex: state.clock.seasonIndex };
+      break;
   }
 }
 
@@ -211,7 +216,7 @@ export function publicState(state: PublicStateRows, locationRegion: LocationRegi
   const player = state.entities.find(({ id }) => id === 'player')?.state;
   if (!player) throw new Error('Save has no player state');
   const locationId = player.locationId;
-  const npcIds = state.entities.filter((row) => row.id !== 'player' && row.state.locationId === locationId && locationId !== null)
+  const npcIds = state.entities.filter((row) => row.id !== 'player' && row.state.alive !== false && row.state.locationId === locationId && locationId !== null)
     .map((row) => row.loreId ?? row.id).sort(compare);
   return StateSnapshotSchema.parse({ clock: state.clock, player,
     scene: { locationId, npcIds, region: (locationId ? locationRegion(locationId) : undefined) ?? state.life.originRegion },

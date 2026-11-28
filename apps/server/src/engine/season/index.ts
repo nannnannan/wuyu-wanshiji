@@ -1,34 +1,41 @@
 import { createHash } from 'node:crypto';
-import type { GlobalStreamEvent, ReadSnapshot, SeasonAdvanceResponse } from '@wuyu/shared';
+import { setImmediate } from 'node:timers/promises';
+import type { GlobalStreamEvent, ReadSnapshot, SeasonAdvanceResponse, Uncertainty } from '@wuyu/shared';
 import { RouterError } from '../../infra/router/index.ts';
-import { EngineError, SeasonProposalSchema } from '../contracts/index.ts';
-import type { SeasonJob, SeasonJobStatus, SeasonPlugin, SeasonResult, SeasonStep } from '../contracts/index.ts';
+import { EngineError, SeasonGraphSchema, SeasonProposalSchema } from '../contracts/index.ts';
+import type { SeasonGraph, SeasonJob, SeasonJobStatus, SeasonPlugin, SeasonResult, SeasonStep, SeasonStepSpec } from '../contracts/index.ts';
 
 type Locked = Extract<SeasonAdvanceResponse, { locked: true }>;
 interface SeasonStore {
   prepareSeason(saveId: string): Locked | SeasonJob;
   readJob(jobId: string): SeasonJob | undefined;
   jobStatus(jobId: string, status: Exclude<SeasonJobStatus, 'pending' | 'committed'>): void;
-  readStep(jobId: string, step: string): SeasonResult | undefined;
+  readPlan?(jobId: string): SeasonGraph | undefined;
+  savePlan?(jobId: string, graph: SeasonGraph): void;
+  readStep(jobId: string, step: string, inputHash?: string): SeasonResult | undefined;
   beginStep(jobId: string, step: string, inputHash: string): void;
-  finishStep(jobId: string, step: string, result: SeasonResult | null): void;
+  finishStep(jobId: string, step: string, result: SeasonResult | null, graph?: SeasonGraph): void;
   commitSeason(job: SeasonJob, outputs: readonly SeasonResult[]): Locked | undefined;
 }
 interface SeasonPorts {
   plugin?: SeasonPlugin;
+  maxConcurrency?(): number;
   store(saveId: string): SeasonStore;
   acquire(saveId: string): () => void;
   flush(saveId: string): Promise<void>;
   snapshot(saveId: string, head: string): ReadSnapshot;
   emit(event: GlobalStreamEvent): void;
   afterCommit(saveId: string): void;
+  afterRun?(saveId: string): void;
 }
 
 const graphError = (message: string) => new Error('Invalid season step graph: ' + message);
 const inRange = (value: number, min: number, max: number) => Number.isInteger(value) && value >= min && value <= max;
 
-export function planSeasonSteps(steps: readonly SeasonStep[]) {
-  const byId = new Map<string, SeasonStep>();
+function compileSteps<T extends { id: string; layer?: number | undefined; retries?: number | undefined; dependsOn?: readonly string[] | undefined }>(
+  steps: readonly T[], directOnly = false,
+) {
+  const byId = new Map<string, T>();
   for (const step of steps) {
     const { id, layer, retries, dependsOn } = step;
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_.-]{1,80}$/u.test(id)) throw graphError('invalid step id');
@@ -39,13 +46,13 @@ export function planSeasonSteps(steps: readonly SeasonStep[]) {
     byId.set(id, step);
   }
   const ids = steps.map(({ id }) => id);
-  if (!steps.some(({ layer, dependsOn }) => layer !== undefined || dependsOn !== undefined)) {
+  if (!directOnly && !steps.some(({ layer, dependsOn }) => layer !== undefined || dependsOn !== undefined)) {
     return steps.map((step, i) => ({ step, priorIds: ids.slice(0, i), retries: step.retries ?? 1 }));
   }
 
   const visiting = new Set<string>();
   const closures = new Map<string, ReadonlySet<string>>();
-  function prerequisites(step: SeasonStep): ReadonlySet<string> {
+  function prerequisites(step: T): ReadonlySet<string> {
     const cached = closures.get(step.id);
     if (cached) return cached;
     if (visiting.has(step.id)) throw graphError('cycle at ' + step.id);
@@ -61,7 +68,8 @@ export function planSeasonSteps(steps: readonly SeasonStep[]) {
       const predecessor = byId.get(id);
       if (!predecessor) throw graphError(step.id + ' depends on unknown step ' + id);
       all.add(id);
-      for (const ancestor of prerequisites(predecessor)) all.add(ancestor);
+      const ancestors = prerequisites(predecessor);
+      if (!directOnly) for (const ancestor of ancestors) all.add(ancestor);
     }
     visiting.delete(step.id);
     closures.set(step.id, all);
@@ -69,27 +77,27 @@ export function planSeasonSteps(steps: readonly SeasonStep[]) {
   }
   return steps.map((step) => {
     const closure = prerequisites(step);
-    return { step, priorIds: ids.filter((id) => closure.has(id)), retries: step.retries ?? 1 };
+    return { step, priorIds: directOnly ? [...closure] : ids.filter((id) => closure.has(id)), retries: step.retries ?? 1 };
   });
 }
 
+export const planSeasonSteps = (steps: readonly SeasonStep[]) => compileSteps(steps);
+
 export function createSeasons(ports: SeasonPorts) {
-  const steps = planSeasonSteps(ports.plugin?.steps ?? []);
-  const concurrency = ports.plugin?.maxConcurrency;
-  if (concurrency !== undefined && !inRange(concurrency, 1, 8)) throw graphError('invalid maxConcurrency');
-  const maxConcurrency = concurrency ?? 4;
+  const plugin = ports.plugin;
+  const staticSteps = planSeasonSteps(plugin?.steps ?? []);
+  const concurrency = plugin?.maxConcurrency;
+  if (concurrency !== undefined && !inRange(concurrency, 1, 1024)) throw graphError('invalid maxConcurrency');
   const active = new Map<string, Promise<SeasonAdvanceResponse>>();
+  const simulating = new Set<string>();
   const jobs = new Map<string, { controller: AbortController; result: Promise<SeasonJobStatus> }>();
   let closed = false;
 
-  function emit(id: string, status: SeasonJobStatus, completed: number) {
-    ports.emit({ event: 'job_progress', data: { jobId: id, status, completed, total: steps.length } });
-  }
   function advance(saveId: string): Promise<SeasonAdvanceResponse> {
     const old = active.get(saveId);
     if (old) return old;
     const release = ports.acquire(saveId);
-    function cleanup() { release(); active.delete(saveId); }
+    function cleanup() { simulating.delete(saveId); release(); active.delete(saveId); }
     const start = Promise.resolve().then(async () => {
       try {
         await ports.flush(saveId);
@@ -97,10 +105,13 @@ export function createSeasons(ports: SeasonPorts) {
         const store = ports.store(saveId);
         const job = store.prepareSeason(saveId);
         if ('locked' in job) { cleanup(); return job; }
+        simulating.add(saveId);
         const controller = new AbortController();
         const result = Promise.resolve().then(() => run(saveId, job, store, controller.signal)).finally(() => {
           cleanup();
           jobs.delete(job.id);
+          plugin?.closeJob?.(job.id);
+          if (!closed) ports.afterRun?.(saveId);
         });
         void result.catch(() => {});
         jobs.set(job.id, { controller, result });
@@ -117,66 +128,147 @@ export function createSeasons(ports: SeasonPorts) {
   async function run(saveId: string, job: SeasonJob, store: SeasonStore, jobSignal: AbortSignal): Promise<SeasonJobStatus> {
     if (closed) return 'abandoned';
     const outputs = new Map<string, SeasonResult>();
+    const fingerprints = new Map<string, string>();
     const running = new Map<string, Promise<void>>();
     const stepController = new AbortController();
     const signal = AbortSignal.any([jobSignal, stepController.signal]);
+    type Entry = { step: SeasonStep | SeasonStepSpec; priorIds: string[]; retries: number };
+    let steps: Entry[] = staticSteps;
+    let graph: SeasonGraph | undefined;
+    let fixedSnapshot: ReadSnapshot | undefined;
+    const base = () => ({ saveId, jobId: job.id, headNodeId: job.head, fromSeason: job.fromSeason,
+      snapshot: fixedSnapshot ?? ports.snapshot(saveId, job.head), signal });
+    const emit = (status: SeasonJobStatus) => ports.emit({
+      event: 'job_progress', data: { jobId: job.id, status, completed: outputs.size, total: steps.length },
+    });
 
-    async function perform({ step, priorIds, retries }: (typeof steps)[number]) {
-      const previous = Object.fromEntries(priorIds.map((id) => [id, outputs.get(id)!]));
-      const inputHash = createHash('sha256').update(JSON.stringify([job.head, job.fromSeason, step.id, previous])).digest('hex');
+    function previousFor(entry: Entry) {
+      return Object.fromEntries(entry.priorIds.map((id) => [id, outputs.get(id)!]));
+    }
+    function hash(entry: Entry, previous: ReturnType<typeof previousFor>) {
+      const parts: unknown[] = graph
+        ? [job.head, job.fromSeason, entry.step.id, 'data' in entry.step ? entry.step.data : null,
+          entry.priorIds.map((id) => [id, fingerprints.get(id)])]
+        : [job.head, job.fromSeason, entry.step.id, previous];
+      return createHash('sha256').update(JSON.stringify(parts)).digest('hex');
+    }
+    function remember(id: string, result: SeasonResult) {
+      outputs.set(id, result);
+      if (graph) fingerprints.set(id, createHash('sha256').update(JSON.stringify(result)).digest('hex'));
+    }
+    function saveExpansion(step: SeasonStepSpec, result: SeasonResult) {
+      if (!graph || !plugin?.expand) return store.finishStep(job.id, step.id, result);
+      const expansion = plugin.expand(step, result, graph);
+      if (!expansion) return store.finishStep(job.id, step.id, result);
+      const next = SeasonGraphSchema.parse(expansion);
+      const compiled = compileSteps(next.steps, true);
+      const byId = new Map(compiled.map((entry) => [entry.step.id, entry]));
+      for (const entry of steps) {
+        const replacement = byId.get(entry.step.id);
+        if (!replacement || ((outputs.has(entry.step.id) || running.has(entry.step.id) || entry.step.id === step.id)
+            && JSON.stringify(entry.step) !== JSON.stringify(replacement.step))) throw graphError('changed an already started step');
+      }
+      store.finishStep(job.id, step.id, result, next);
+      graph = next;
+      steps = compiled;
+    }
+
+    async function perform(entry: Entry) {
+      const { step, retries } = entry;
+      const previous = previousFor(entry);
+      const inputHash = hash(entry, previous);
+      const notes: Uncertainty[] = [];
       for (let attempt = 0; ; attempt++) {
         store.beginStep(job.id, step.id, inputHash);
         let result: SeasonResult;
+        const input = { ...base(), priorSteps: previous, note: (note: Uncertainty) => notes.push(note) };
         try {
-          result = SeasonProposalSchema.parse(await step.run({
-            saveId, jobId: job.id, headNodeId: job.head, fromSeason: job.fromSeason, snapshot: ports.snapshot(saveId, job.head),
-            priorSteps: previous, signal,
-          }));
+          result = SeasonProposalSchema.parse(await ('run' in step ? step.run(input) : plugin!.run!(step, input, graph!)));
         } catch (error) {
           if (closed) return;
           // The model router owns transport retries. Proposal bodies and plugin validation may be retried here.
           if (!signal.aborted && attempt < retries && (!(error instanceof RouterError) || error.kind === 'parse')) continue;
-          store.finishStep(job.id, step.id, null);
-          stepController.abort();
-          return;
+          const fallback = !signal.aborted && graph && !('run' in step) ? plugin?.fallback?.(step, input, graph) : undefined;
+          if (fallback === undefined) {
+            store.finishStep(job.id, step.id, null);
+            stepController.abort();
+            return;
+          }
+          result = SeasonProposalSchema.parse(fallback);
         }
         if (closed) return; // Engine shutdown has already closed its save handle.
         if (signal.aborted) store.finishStep(job.id, step.id, null);
         else {
-          store.finishStep(job.id, step.id, result);
-          outputs.set(step.id, result);
-          emit(job.id, 'running', outputs.size);
+          if (notes.length) result = { ...result, notes: [...result.notes ?? [], ...notes] };
+          if ('run' in step) store.finishStep(job.id, step.id, result);
+          else saveExpansion(step, result);
+          remember(step.id, result);
+          emit('running');
         }
         return;
       }
     }
 
     try {
+      const maxConcurrency = concurrency ?? ports.maxConcurrency?.() ?? 4;
+      if (!inRange(maxConcurrency, 1, 1024)) throw graphError('invalid maxConcurrency');
+      if (plugin?.plan) {
+        if (!store.readPlan || !store.savePlan || !plugin.run) throw graphError('dynamic plan needs plan storage and an executor');
+        graph = store.readPlan(job.id);
+        fixedSnapshot = ports.snapshot(saveId, job.head);
+        if (!graph) {
+          const planned = await plugin.plan(base());
+          if (closed) return 'abandoned';
+          if (planned) {
+            graph = SeasonGraphSchema.parse(planned);
+            compileSteps(graph.steps, true);
+            store.savePlan(job.id, graph);
+          }
+        }
+        if (graph) steps = compileSteps(graph.steps, true);
+      }
       for (const { step } of steps) {
         const checkpoint = store.readStep(job.id, step.id);
-        if (checkpoint) outputs.set(step.id, checkpoint);
+        if (checkpoint) remember(step.id, checkpoint);
       }
-      emit(job.id, job.status, outputs.size);
+      if (graph) for (const entry of steps) {
+        if (outputs.has(entry.step.id)
+            && (!entry.priorIds.every((id) => outputs.has(id)) || !store.readStep(job.id, entry.step.id, hash(entry, previousFor(entry))))) {
+          throw graphError('checkpoint input changed for ' + entry.step.id);
+        }
+      }
+      emit(job.status);
       store.jobStatus(job.id, 'running');
-      emit(job.id, 'running', outputs.size);
+      emit('running');
+      let assembled = 0;
       while (!signal.aborted && outputs.size < steps.length) {
+        let yielded = false;
         for (const entry of steps) {
           if (signal.aborted || running.size >= maxConcurrency) break;
           const { id } = entry.step;
           if (outputs.has(id) || running.has(id) || !entry.priorIds.every((prior) => outputs.has(prior))) continue;
           const task = perform(entry).catch(() => { stepController.abort(); }).finally(() => { running.delete(id); });
           running.set(id, task);
+          // In C6 a wave can have hundreds of ready windows. Yield between assembly batches.
+          if (graph && ++assembled === 16) {
+            await setImmediate();
+            assembled = 0;
+            yielded = true;
+            break;
+          }
         }
+        if (signal.aborted || outputs.size === steps.length) break;
+        if (yielded) continue;
         if (running.size === 0) throw graphError('no runnable steps');
         await Promise.race(running.values());
       }
       await Promise.all(running.values());
       if (!signal.aborted) {
         store.jobStatus(job.id, 'awaiting_commit');
-        emit(job.id, 'awaiting_commit', outputs.size);
+        emit('awaiting_commit');
         const lock = store.commitSeason(job, steps.map(({ step }) => outputs.get(step.id)!));
         if (lock) return 'awaiting_commit';
-        emit(job.id, 'committed', outputs.size);
+        emit('committed');
         try { ports.afterCommit(saveId); } catch { /* The commit already succeeded. Delivery can retry on the next heartbeat. */ }
         return 'committed';
       }
@@ -186,12 +278,12 @@ export function createSeasons(ports: SeasonPorts) {
     }
     if (closed) return 'abandoned';
     store.jobStatus(job.id, 'failed');
-    emit(job.id, 'failed', outputs.size);
+    emit('failed');
     return 'failed';
   }
 
   return {
-    advance,
+    advance, isSimulating: (saveId: string) => simulating.has(saveId),
     wait(saveId: string, jobId: string) {
       return jobs.get(jobId)?.result ?? Promise.resolve(ports.store(saveId).readJob(jobId)?.status);
     },

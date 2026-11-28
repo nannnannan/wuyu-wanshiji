@@ -1,10 +1,15 @@
 import { z } from 'zod';
-import { DeltaOpSchema, IntentSchema } from '@wuyu/shared';
-import type { AssembledContext, ContextRequest, InspectorSnapshot, ReadSnapshot, TurnStreamEvent } from '@wuyu/shared';
+import { ActorPlanSchema, ClusterRulingSchema, DeltaOpSchema, IntentSchema, NewsDraftSchema, RegionDigestSchema, ScopeDirectiveSchema,
+  ScopeIdSchema, ScopeReportSchema, UncertaintySchema, WorldDigestSchema } from '@wuyu/shared';
+import type { AssembledContext, ContextRequest, InspectorSnapshot, ReadSnapshot, TurnStreamEvent, Uncertainty } from '@wuyu/shared';
 import type { ContextDeps } from '../../context/index.ts';
 import type { Segment } from '../../context/render/index.ts';
+import type { SaveLore } from '../../domain/lore/read/index.ts';
 import type { AttemptGate, FrozenDice, FrozenVerdict, Ruling } from '../../domain/ledger/index.ts';
 import { ChronicleDraftSchema, JadeDraftSchema, MemoryDraftSchema } from '../../domain/memory/index.ts';
+import { ClaimArbitrationSchema } from '../../domain/world/index.ts';
+import type { FortuneArc, readNews } from '../../domain/world/index.ts';
+import type { ReplayState, StoredDelta } from '../../domain/state/read/index.ts';
 import type { FinalResult, ModelCall, ModelRouter, RouteOptions, Usage } from '../../infra/router/index.ts';
 
 export class EngineError extends Error {
@@ -76,28 +81,79 @@ export type ExtractionContext = {
 };
 export type Extractor = (input: ExtractionContext, signal: AbortSignal) => ExtractionDraft | Promise<ExtractionDraft>;
 
+export { ActorPlanSchema, ClaimSchema, ClusterRulingSchema, RegionDigestSchema, ScopeDirectiveSchema, ScopeReportSchema, WorldDigestSchema } from '@wuyu/shared';
+
+export const SeasonNewsSchema = NewsDraftSchema.extend({ id: z.string().min(1), originScope: ScopeIdSchema, originRegion: z.string().min(1) });
+export type SeasonNews = z.infer<typeof SeasonNewsSchema>;
+const ScopedRegionDigestSchema = RegionDigestSchema.extend({
+  scope: ScopeIdSchema,
+  confirmationRequests: z.array(z.strictObject({ claimId: z.string().min(1), subject: z.string(), text: z.string() })).default([]),
+});
+export const SeasonFinalSchema = z.strictObject({
+  ops: z.array(DeltaOpSchema), news: z.array(SeasonNewsSchema),
+  seeds: ScopeReportSchema.shape.jadeSeeds,
+  events: z.array(z.strictObject({ scope: ScopeIdSchema, subject: z.string(), text: z.string() })),
+});
+export type SeasonFinal = z.infer<typeof SeasonFinalSchema>;
 export const SeasonProposalSchema = z.strictObject({
   deltas: z.array(DeltaOpSchema).max(32).default([]), memory: MemoryDraftSchema.prefault({}),
   chronicle: z.array(ChronicleDraftSchema).max(32).default([]), jade: z.array(JadeDraftSchema).max(48).default([]),
+  report: z.union([ActorPlanSchema, ScopeReportSchema]).optional(),
+  quietReports: z.array(ActorPlanSchema).optional(), directives: z.array(ScopeDirectiveSchema).optional(),
+  arbitration: ClaimArbitrationSchema.optional(),
+  collected: z.array(ScopeReportSchema.omit({ claims: true })).optional(),
+  arbitrationDirectives: z.array(ScopeDirectiveSchema).optional(),
+  cluster: z.strictObject({ id: z.string().min(1), resolution: z.enum(['deterministic', 'council']), ruling: ClusterRulingSchema }).optional(),
+  regionDigest: ScopedRegionDigestSchema.optional(), worldDigest: WorldDigestSchema.optional(),
+  finalized: SeasonFinalSchema.optional(), carryNews: z.array(z.string().min(1)).optional(),
+  notes: z.array(UncertaintySchema).optional(),
 });
 export type SeasonProposal = z.input<typeof SeasonProposalSchema>;
 export type SeasonResult = z.output<typeof SeasonProposalSchema>;
-export interface SeasonStepContext {
+export interface SeasonPlanContext {
   saveId: string; jobId: string; headNodeId: string; fromSeason: number; snapshot: ReadSnapshot;
-  priorSteps: Readonly<Record<string, SeasonResult>>; signal: AbortSignal;
+  signal: AbortSignal;
+}
+export interface SeasonStepContext extends SeasonPlanContext {
+  priorSteps: Readonly<Record<string, SeasonResult>>;
+  note?: (note: Uncertainty) => void;
+}
+export const SeasonStepSpecSchema = z.strictObject({
+  id: z.string().regex(/^[a-zA-Z0-9_.-]{1,80}$/u), dependsOn: z.array(z.string()).optional(),
+  layer: z.int().min(0).max(99).optional(), retries: z.int().min(0).max(3).optional(),
+  data: z.json().optional(),
+});
+export const ActivityScoreSchema = z.strictObject({
+  id: z.string().min(1), kind: z.enum(['actor', 'location', 'faction']), score: z.number(), tier: z.enum(['S', 'A', 'B', 'C']),
+});
+export type ActivityScore = z.infer<typeof ActivityScoreSchema>;
+export const SeasonGraphSchema = z.strictObject({
+  version: z.literal(1), steps: z.array(SeasonStepSpecSchema), data: z.json().optional(), activity: z.array(ActivityScoreSchema).optional(),
+});
+export type SeasonGraph = z.infer<typeof SeasonGraphSchema>;
+export type SeasonStepSpec = z.infer<typeof SeasonStepSpecSchema>;
+export interface SeasonBasis {
+  state: ReplayState; lore: SaveLore; deltas: readonly StoredDelta[];
+  activity: readonly ActivityScore[]; reports: ReadonlyMap<string, SeasonResult['report']>;
+  locationReports: ReadonlyMap<string, string>;
+  news: ReturnType<typeof readNews>; arcs: readonly FortuneArc[];
+  cooldown(gate: AttemptGate): boolean;
 }
 export interface SeasonStep {
   id: string;
-  /** Steps in higher layers wait for all steps in lower layers. */
-  layer?: number;
-  dependsOn?: readonly string[];
-  /** Extra attempts after a failed proposal, from zero to three. Defaults to one. */
-  retries?: number;
+  /** Static plugins keep the original transitive-input and layer behavior. */
+  layer?: number; dependsOn?: readonly string[]; retries?: number;
   run(input: SeasonStepContext): SeasonProposal | Promise<SeasonProposal>;
 }
 export interface SeasonPlugin {
-  steps: readonly SeasonStep[];
-  /** Maximum number of simultaneously running steps, from one to eight. Defaults to four. */
+  steps?: readonly SeasonStep[];
+  /** Persisted dynamic plans bind executable steps by descriptor; no function goes into SQLite. */
+  plan?(input: SeasonPlanContext): SeasonGraph | null | Promise<SeasonGraph | null>;
+  run?(step: SeasonStepSpec, input: SeasonStepContext, graph: SeasonGraph): SeasonProposal | Promise<SeasonProposal>;
+  expand?(step: SeasonStepSpec, result: SeasonResult, graph: SeasonGraph): SeasonGraph | undefined;
+  fallback?(step: SeasonStepSpec, input: SeasonStepContext, graph: SeasonGraph): SeasonProposal | undefined;
+  closeJob?(jobId: string): void;
+  /** Maximum number of simultaneously running steps, from one to 1024. */
   maxConcurrency?: number;
 }
 export type SeasonJobStatus = 'pending' | 'running' | 'awaiting_commit' | 'committed' | 'failed' | 'abandoned';

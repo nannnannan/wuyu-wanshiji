@@ -4,6 +4,9 @@ import { RegionSchema } from './taxonomy.ts';
 
 export const ScopeIdSchema = z.string().regex(/^(?:heaven|(?:region|subregion|location|faction):[a-z0-9][a-z0-9_.-]*)$/u);
 export type ScopeId = z.infer<typeof ScopeIdSchema>;
+// Actors are per-save scopes. They do not become nodes of the static C2 master tree.
+export const ActorScopeIdSchema = z.string().regex(/^actor:[a-zA-Z0-9][a-zA-Z0-9_.-]*$/u);
+export const SeasonScopeIdSchema = z.union([ScopeIdSchema, ActorScopeIdSchema]);
 export const ScopeKindSchema = z.enum(['heaven', 'region', 'subregion', 'location', 'faction']);
 export type ScopeKind = z.infer<typeof ScopeKindSchema>;
 export const ScopeLevelSchema = z.literal([0, 1, 2]);

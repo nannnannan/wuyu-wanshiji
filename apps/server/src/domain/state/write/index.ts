@@ -39,7 +39,7 @@ function requireWrite(ok: unknown, reason: string): asserts ok {
 
 type Provenance = { kind: 'judge'; verdict: FrozenVerdict; gate: AttemptGate | null }
   | { kind: 'extractor'; verdict: FrozenVerdict }
-  | { kind: 'season_sim'; jobId: string }
+  | { kind: 'season_sim'; jobId: string; claims?: boolean }
   | { kind: 'npc_life' | 'steward'; scopeId: string }
   | { kind: 'system' }
   | { kind: 'sandbox' };
@@ -53,7 +53,7 @@ const seasonOps = z.array(DeltaOpSchema).max(512);
 const qualifiedItemIntent = new Set(['item_claim', 'duel', 'karma']);
 const keyPair = (a: string, b: string) => JSON.stringify(orderedPair(a, b));
 export function deltaEntityIds(op: DeltaOp): string[] {
-  if ('target' in op) return [op.target];
+  if ('target' in op && op.target !== undefined) return [op.target];
   if (op.op === 'relation.step') return [op.a, op.b];
   if (op.op === 'bond.add') return [op.bond.a, op.bond.b];
   if (op.op === 'life.end') return ['player'];
@@ -99,12 +99,15 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
   const currentSeason = state.clock.seasonIndex;
   const recent = source === 'npc_life' || source === 'steward' ? [] : opts.pathDeltas.filter((delta) =>
     delta.userNodeId === userNodeId && delta.source !== 'npc_life' && delta.source !== 'steward');
-  const relations = new Set<string>();
+  const relations = new Map<string, number>();
   const realms = new Set<string>();
   let shichen = 0;
   for (const delta of recent) {
     if (delta.op.op === 'time.advance') shichen += delta.op.shichen;
-    if (delta.op.op === 'relation.step') relations.add(keyPair(delta.op.a, delta.op.b));
+    if (delta.op.op === 'relation.step') {
+      const key = keyPair(delta.op.a, delta.op.b);
+      relations.set(key, (relations.get(key) ?? 0) + 1);
+    }
     if (delta.op.op === 'realm.set') realms.add(delta.op.target);
   }
   const written: StoredDelta[] = [];
@@ -113,6 +116,10 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
   for (const proposed of parsed.data) {
     let op = proposed;
     requireWrite((DELTA_POLICY[op.op] as readonly Source[]).includes(source), 'source_forbidden:' + op.op);
+    const hierarchy = provenance.kind === 'season_sim' && provenance.claims === true;
+    if (source === 'season_sim' && !hierarchy) {
+      requireWrite(op.op !== 'location.move' && op.op !== 'item.remove' && op.op !== 'bond.add', 'source_forbidden:' + op.op);
+    }
     if (provenance.kind === 'judge') {
       const { ruling, intent, dice } = provenance.verdict;
       requireWrite(intent !== 'god_mode' && intent !== 'ooc' && (ruling.verdict === 'allow'
@@ -165,8 +172,9 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
           requireWrite(a.state.locationId !== null && a.state.locationId === b.state.locationId, 'extractor_relation_requires_scene');
         }
         const key = keyPair(op.a, op.b);
-        requireWrite(!relations.has(key), 'relation_step_limit');
-        relations.add(key);
+        const used = relations.get(key) ?? 0;
+        requireWrite(used < (hierarchy ? 2 : 1), 'relation_step_limit');
+        relations.set(key, used + 1);
         break;
       }
       case 'item.add': {
@@ -182,6 +190,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         if (natal === true || rank.stackable === false) {
           requireWrite(op.item.count === 1, 'unique_item_count');
           requireWrite(!target.state.items.some(({ id }) => id === itemId), 'unique_item_exists');
+          if (hierarchy) requireWrite(!state.entities.some((row) => row.state.items.some(({ id }) => id === itemId)), 'unique_item_owned');
         }
         requireWrite(Number.isSafeInteger((target.state.items.find(({ id }) => id === itemId)?.count ?? 0) + op.item.count), 'item_count_overflow');
         if (provenance.kind === 'judge') requireWrite(qualifiedItemIntent.has(provenance.verdict.intent), 'item_requires_judge_provenance');
@@ -221,9 +230,11 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       case 'entity.spawn': {
         if (sameAppend(state, op)) continue;
         const id = 'dyn.' + storyId(Date.parse(at)).toLowerCase();
+        const playerLocation = entity(state, 'player')?.state.locationId ?? null;
+        const spawnLocation = hierarchy && playerLocation && catalog.locationRegion(playerLocation) !== op.draft.region ? null : playerLocation;
         resolved.push({ id, loreId: id, kind: 'dynamic', name: op.draft.title, activeCircle: false,
           state: { realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', obsession: op.draft.summary_compact, lifespanYears: 80,
-            locationId: entity(state, 'player')?.state.locationId ?? null }, updatedAt: at, updatedSeq: seq + 1 });
+            locationId: spawnLocation }, updatedAt: at, updatedSeq: seq + 1 });
         break;
       }
       case 'overlay.set': {
@@ -234,7 +245,11 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         if (field === 'location_id') requireWrite(catalog.locationRegion(value), 'unknown_overlay_location');
         break;
       }
-      case 'life.end': requireWrite(!state.life.end, 'life_already_ended'); break;
+      case 'life.end':
+        if (op.target && op.target !== 'player') {
+          requireWrite(hierarchy && getEntity(op.target).state.alive !== false, 'npc_life_end_forbidden');
+        } else requireWrite(!state.life.end, 'life_already_ended');
+        break;
       case 'flag.set':
         requireWrite(/^[a-zA-Z0-9_.:-]{1,100}$/u.test(op.key) && !['__proto__', 'prototype', 'constructor'].includes(op.key), 'invalid_flag_key');
         if (op.key.startsWith('secret.')) {
@@ -301,9 +316,9 @@ export function materializeAcceptedDeltas(db: StateDb, state: ReplayState, delta
   const ids = new Set<string>();
   for (const { op, seq, resolved } of deltas) {
     for (const { id } of resolved) ids.add(id);
-    if ('target' in op) ids.add(op.target);
+    if ('target' in op && op.target !== undefined) ids.add(op.target);
     if (op.op === 'time.advance') writeClock(db, state);
-    if (op.op === 'life.end') writeLife(db, state);
+    if (op.op === 'life.end' && (!op.target || op.target === 'player')) writeLife(db, state);
     if (op.op === 'flag.set') db.run('INSERT INTO state_flags VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json',
       op.key, JSON.stringify(state.flags[op.key]));
     if (op.op === 'overlay.set') {

@@ -17,6 +17,7 @@ export interface WindowGrants {
   unlocked?: ReadonlySet<string>;
   secret?: ReadonlySet<string>;
   episodeOwners?: ReadonlySet<string>;
+  actorLoreId?: string;
 }
 export interface ScopedWindow<T extends ScopedPart> {
   role: AgentRole;
@@ -61,8 +62,16 @@ export function assertPurity<T extends ScopedPart>(window: ScopedWindow<T>, opti
       if (ref.kind === 'lore' && ref.id !== scope.id && ref.owner !== scope.id) return false;
     }
     if (role === 'macro.location') {
-      if (ref.kind === 'scope' && ref.id !== 'location:' + scope.id) return false;
+      if (ref.kind === 'scope' && ref.id !== 'location:' + scope.id && !(part.projection === 'region_directive'
+        && /^(?:region|subregion):/u.test(ref.id))) return false;
       if (ref.kind === 'lore' && ref.access !== 'public' && (part.projection !== 'location_full_card' || ref.owner !== scope.id)) return false;
+    }
+    if (role === 'macro.faction' && ref.kind === 'lore' && ref.access !== 'public'
+      && (part.projection !== 'faction_full_card' || ref.owner !== scope.id)) return false;
+    if (role === 'actor.npc') {
+      if (part.projection === 'actor_full_card' && ref.kind === 'entity' && ref.id !== scope.id) return false;
+      if (ref.kind === 'lore' && ref.access !== 'public' && (part.projection !== 'actor_full_card'
+        || ref.owner !== scope.id || ref.id !== grants.actorLoreId)) return false;
     }
     if (role === 'steward.scene' && ref.kind === 'scope' && ref.id !== 'location:' + scope.id) return false;
     if (ref.kind !== 'lore') return true;

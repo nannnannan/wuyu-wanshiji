@@ -33,6 +33,8 @@ function check(file: string) {
 }
 const npc = join(engine, 'pipeline', 'npc-intent.ts');
 if (existsSync(npc)) check(npc);
+const seasonActor = join(engine, 'world', 'actor.ts');
+if (existsSync(seasonActor)) check(seasonActor);
 for (const directory of [join(engine, 'life'), join(engine, 'companion')]) {
   if (!existsSync(directory)) continue;
   for (const item of readdirSync(directory, { withFileTypes: true, recursive: true })) {

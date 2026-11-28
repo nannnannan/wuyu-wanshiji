@@ -41,7 +41,7 @@ import { createSeasons } from './season/index.ts';
 import { callTask, createTaskScheduler, inputHash } from './tasks/index.ts';
 import type { TaskProduct } from './tasks/index.ts';
 import { createTurns } from './turn.ts';
-import { runAmbient } from './world/index.ts';
+import { createWorldSeason, runAmbient } from './world/index.ts';
 
 export { EngineError, ExtractionSchema, RulingProposalSchema, SeasonProposalSchema } from './contracts/index.ts';
 export type { EngineClock, ExtractionContext, ExtractionDraft, Extractor, SeasonStep, SeasonPlugin, SeasonProposal } from './contracts/index.ts';
@@ -343,7 +343,8 @@ export function createEngine(options: EngineOptions = {}) {
         locations: targets.locations.filter((scope) => active(scope, scope.slice(9))) };
     },
     basis: (id) => store(id).mergeBasis(),
-    drain: (id, online) => store(id).merger.drainOnce(online),
+    // Keep the branch used by a running quarter stable; completed online proposals stay in the merge queue.
+    drain: (id, online) => seasons.isSimulating(id) ? undefined : store(id).merger.drainOnce(online),
     async execute(saveId, task, signal): Promise<TaskProduct> {
       const writer = store(saveId);
       if (task.role === 'extractor') {
@@ -415,10 +416,15 @@ export function createEngine(options: EngineOptions = {}) {
       void pending.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
     });
   }
+  const seasonPlugin = options.seasonPlugin ?? createWorldSeason({
+    world, cleaner, pace, npc, item: catalog.itemGrade, place: (id) => !!catalog.locationRegion(id),
+    basis: (id, head) => store(id).seasonBasis(head), lore: (overlays) => refreshLore().view(overlays),
+    config: () => readLocalConfig(data), model: (id) => model(id, null),
+  });
   const seasons = createSeasons({ store, acquire, flush: (saveId) => turns.flushSelected(saveId, false),
-    ...(options.seasonPlugin ? { plugin: options.seasonPlugin } : {}),
+    plugin: seasonPlugin, maxConcurrency: () => readLocalConfig(data).concurrency.seasonMaxParallel,
     snapshot(saveId, head) { const { snap } = store(saveId).snapshot(head); return { ...snap, loreRevision: refreshLore().revision }; },
-    afterCommit(id) { companions.afterSeason(id); tasks.wake(id); }, emit: events.emitGlobal,
+    afterCommit(id) { companions.afterSeason(id); }, afterRun: tasks.wake, emit: events.emitGlobal,
   });
   // A restarted process resumes the selected-answer timer, but never restarts a model stream automatically.
   for (const id of uncheckedFiles()) {

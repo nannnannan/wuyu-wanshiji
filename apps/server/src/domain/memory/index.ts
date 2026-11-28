@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ContextFactSchema, MemorySummarySchema, NonemptyStringSchema, RegionSchema } from '@wuyu/shared';
+import { ContextFactSchema, MemorySummarySchema, NonemptyStringSchema, RegionSchema, ScopeIdSchema } from '@wuyu/shared';
 import type { PathNode, ReadSnapshot } from '@wuyu/shared';
 import type { DbReader } from '../../infra/db/read/index.ts';
 import type { StoryNode } from '../tree/index.ts';
@@ -19,7 +19,8 @@ export const JadeDraftSchema = z.strictObject({
 });
 export type JadeDraft = z.input<typeof JadeDraftSchema>;
 export const ChronicleDraftSchema = z.strictObject({
-  scope: z.union([RegionSchema, z.literal(['world', 'personal'])]).default('world'),
+  scope: z.union([RegionSchema, z.literal(['world', 'personal']),
+    ScopeIdSchema.refine((id) => id.startsWith('region:') || id.startsWith('subregion:'))]).default('world'),
   title: NonemptyStringSchema, text: shortText,
 });
 
@@ -65,7 +66,7 @@ export function readMemory(db: DbReader, path: readonly StoryNode[], season: num
     .filter(({ nodeId }) => onPath(nodeId))
     .map((row) => z.strictObject({ owner: z.string(), text: z.string(), nodeId: z.string().nullable(), seasonIndex: z.int().nonnegative() }).parse(row));
   const chronicle = readChronicle(db, season).flatMap(({ scope, seasonIndex, text }) => {
-    const region = RegionSchema.safeParse(scope === 'world' ? 'global' : scope);
+    const region = RegionSchema.safeParse(scope === 'world' ? 'global' : scope.replace(/^region:/u, ''));
     return region.success ? [{ region: region.data, seasonIndex, text }] : [];
   });
   return { summaries, facts, episodes, chronicle };

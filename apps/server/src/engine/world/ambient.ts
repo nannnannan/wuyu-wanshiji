@@ -11,6 +11,7 @@ import type { ModelClient } from '../contracts/index.ts';
 import { createLeakGuard } from '../pipeline/index.ts';
 import { callTask } from '../tasks/index.ts';
 import type { Task, TaskProduct } from '../tasks/index.ts';
+import { isPerson } from './season-data.ts';
 
 export const AmbientReportSchema = z.strictObject({
   scope: z.string().optional(), digest: z.string(),
@@ -35,7 +36,9 @@ export async function runAmbient(input: {
   const secrets = [...localIds].flatMap((id) => {
     const entry = lore.get(id);
     // Authority must pass both gates: explicit membership in this place and a physical region match.
-    if (!entry || entry.region !== region || !entry.has_secret || entry.source !== 'master') return [];
+    if (!entry || entry.region !== region || !entry.has_secret || entry.source !== 'master' || isPerson(entry.category)
+      || (id !== location && (entry.location_id !== location || !!entry.faction_id || scopeId.success
+        && (lore.scope('location:' + id) || lore.scope('faction:' + id))))) return [];
     const inner = cap.read(world, id);
     return inner ? [{ id, ...inner }] : [];
   });

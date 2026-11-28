@@ -22,9 +22,9 @@ import { advanceArc, FortuneArcDraftSchema, publicArcs, readArcs, readNews, real
 import type { ArcEvent, FortuneArc } from '../domain/world/index.ts';
 import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
-import { EngineError, ExtractionSchema, SeasonProposalSchema } from './contracts/index.ts';
+import { ActivityScoreSchema, EngineError, ExtractionSchema, SeasonGraphSchema, SeasonProposalSchema } from './contracts/index.ts';
 import type {
-  CompletedProse, DurableEvent, EngineClock, ReservedRun, Run, RunKind, RunStatus, SeasonJob, SeasonJobStatus,
+  CompletedProse, DurableEvent, EngineClock, ReservedRun, Run, RunKind, RunStatus, SeasonBasis, SeasonGraph, SeasonJob, SeasonJobStatus,
   SeasonResult, SelectedResponse, StateWrite, StreamPayload, VerdictDraft,
 } from './contracts/index.ts';
 import type { FrontEvidence, FrontTaskStore } from './pipeline/index.ts';
@@ -261,15 +261,16 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (old !== nodeId) releaseMissingLocks(branch);
     return branch;
   }
-  function releaseSceneLocks(keep: ReadonlySet<string>, newLocation?: string | null) {
+  function releaseSceneLocks(keep: ReadonlySet<string>, newLocation?: string | null, seasonCommit = false) {
     const departed = db.all('SELECT entity_id, scene_scope FROM scene_locks').filter(({ entity_id }) => !keep.has(String(entity_id)));
     for (const row of departed) {
       const actorId = String(row.entity_id);
       const pending = db.all(`SELECT e.proposal_seq, q.effects_json FROM deferred_effects e JOIN proposal_queue q ON q.seq = e.proposal_seq
-        WHERE e.entity_id = ? AND e.release_on = 'scene_exit' AND q.status = 'deferred'`, actorId);
+        WHERE e.entity_id = ? AND (e.release_on = 'scene_exit' OR ?) AND q.status = 'deferred'`, actorId, Number(seasonCommit));
       db.run('DELETE FROM scene_locks WHERE entity_id = ?', actorId);
       for (const { proposal_seq: seq, effects_json } of pending) {
-        db.run("DELETE FROM deferred_effects WHERE entity_id = ? AND proposal_seq = ? AND release_on = 'scene_exit'", actorId, seq!);
+        db.run("DELETE FROM deferred_effects WHERE entity_id = ? AND proposal_seq = ? AND (release_on = 'scene_exit' OR ?)",
+          actorId, seq!, Number(seasonCommit));
         const effects = decodeEffects(effects_json);
         if (typeof row.scene_scope === 'string' && !effects.released?.some((x) => x.actorId === actorId && x.scope === row.scene_scope)) {
           const from = placeRegion(row.scene_scope.slice('location:'.length));
@@ -611,6 +612,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     // A past season's model output must not become this season's report. Deferred moods can cross
     // a season boundary because committing the season is explicitly a scene exit.
     rejectUnless(baseSeason === season || (effects.released?.length && parsed.data.every((op) => op.op === 'mood.shift')), 'stale_base');
+    if (baseSeason !== season) {
+      const newer = db.all(`SELECT json_extract(payload_json, '$.target') AS target FROM state_deltas
+        WHERE season_index = ? AND seq > ? AND source = 'season_sim' AND op = 'mood.shift'
+        AND node_id IN (SELECT value FROM json_each(?))`, baseSeason, Number(row.base_seq), JSON.stringify(branch.path.map(({ id }) => id)));
+      const settled = new Set(newer.map(({ target }) => target));
+      rejectUnless(!parsed.data.some((op) => op.op === 'mood.shift' && settled.has(op.target)), 'season_priority');
+    }
     rejectUnless(!node(active).sealed, 'base_superseded');
     const scope = String(row.scope ?? '');
     const scopeId = scope.slice(scope.indexOf(':') + 1);
@@ -723,7 +731,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     }
     return decide(row, rebased ? 'rebased' : 'applied', undefined, active);
   }
-  function writeReport(scope: string, source: 'ambient' | 'life', report: unknown, season: number, taskId: string, stamp: string) {
+  function writeReport(scope: string, source: 'ambient' | 'life' | 'season', report: unknown, season: number, taskId: string, stamp: string) {
     // Multiple accepted completions may share a clock millisecond (especially with a replay clock).
     const latest = db.get('SELECT max(created_at) AS at FROM scope_reports WHERE scope = ? AND season_index = ? AND source = ?',
       scope, season, source)?.at;
@@ -777,8 +785,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return z.array(LoreIdSchema).parse(JSON.parse(raw).lockedLoreIds ?? []);
   }
   function latestReport(scope: string, season: number, path: ReadonlySet<string>) {
-    const rows = db.all(`SELECT r.report_json, q.bind_node FROM scope_reports r LEFT JOIN proposal_queue q ON q.task_id = r.job_id
+    const rows = db.all(`SELECT r.report_json, coalesce(j.from_head, q.bind_node) AS bind_node FROM scope_reports r
+      LEFT JOIN proposal_queue q ON q.task_id = r.job_id LEFT JOIN sim_jobs j ON j.id = r.job_id
       WHERE r.scope = ? AND r.season_index <= ? AND (q.seq IS NULL OR q.status IN ('applied', 'rebased'))
+      AND (r.source <> 'season' OR j.id IS NULL OR j.status = 'committed')
       ORDER BY r.season_index DESC, r.created_at DESC, r.rowid DESC`, scope, season);
     for (const row of rows) {
       if (typeof row.bind_node === 'string' && !path.has(row.bind_node)) continue;
@@ -905,7 +915,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     }
     for (const id of actors) {
       const actor = actorInfo(id);
-      if (!actor || actor.id !== id) { actors.delete(id); if (actor) actors.add(actor.id); }
+      if (!actor || actor.state.alive === false || actor.id !== id) {
+        actors.delete(id);
+        if (actor && actor.state.alive !== false) actors.add(actor.id);
+      }
       if (actor?.state.locationId) locations.add(actor.state.locationId);
     }
     return { actors: [...actors].sort().map((id) => 'actor:' + id),
@@ -1196,6 +1209,33 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (!row || typeof row.from_head !== 'string') return undefined;
     return { id: String(row.id), head: row.from_head, fromSeason: Number(row.from_season_index), status: row.status as SeasonJobStatus };
   }
+  function seasonBasis(nodeId: string): SeasonBasis {
+    const branch = replay(nodeId);
+    const season = branch.state.clock.seasonIndex;
+    const path = new Set(branch.path.map(({ id }) => id));
+    const activity = db.all('SELECT entity_id AS id, kind, score, tier FROM activity_scores WHERE season_index = ? ORDER BY entity_id', season)
+      .map((row) => ActivityScoreSchema.parse(row));
+    const reports = new Map<string, SeasonResult['report']>();
+    for (const row of db.all(`SELECT r.scope, r.report_json, j.from_head FROM scope_reports r JOIN sim_jobs j ON j.id = r.job_id
+      WHERE r.source = 'season' AND r.season_index = ? AND j.status = 'committed' ORDER BY r.created_at DESC, r.rowid DESC`, season - 1)) {
+      const scope = String(row.scope);
+      if (!path.has(String(row.from_head)) || reports.has(scope)) continue;
+      const parsed = SeasonProposalSchema.shape.report.parse(JSON.parse(String(row.report_json)));
+      if (parsed?.scope === scope && parsed.season === season - 1) reports.set(scope, parsed);
+    }
+    const locationReports = new Map<string, string>();
+    for (const row of db.all(`SELECT r.scope, r.report_json, q.bind_node FROM scope_reports r
+      LEFT JOIN proposal_queue q ON q.task_id = r.job_id
+      WHERE r.source = 'ambient' AND r.season_index <= ? AND (q.seq IS NULL OR q.status IN ('applied', 'rebased'))
+      ORDER BY r.season_index DESC, r.created_at DESC, r.rowid DESC`, season)) {
+      if (typeof row.bind_node === 'string' && !path.has(row.bind_node)) continue;
+      const scope = String(row.scope);
+      const digest = (JSON.parse(String(row.report_json)) as { digest?: unknown }).digest;
+      if (typeof digest === 'string' && !locationReports.has(scope)) locationReports.set(scope, digest);
+    }
+    return { state: branch.state, deltas: branch.deltas, lore: stateLore(branch.state), activity, reports, locationReports,
+      news: readNews(db, season, path), arcs: readArcs(db, season), cooldown: (gate) => cooldownUntil(db, gate, season) !== null };
+  }
   function prepareSeason(saveId: string): SeasonLock | SeasonJob {
     const seen = observe();
     return db.transaction(() => {
@@ -1212,7 +1252,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         if (job.head !== active) {
           // Outputs for a different source branch can never be resumed on this one.
           db.run('DELETE FROM sim_steps WHERE job_id = ?', job.id);
-          db.run("UPDATE sim_jobs SET from_head = ?, status = 'pending', updated_at = ? WHERE id = ?", active, stamp, job.id);
+          db.run("DELETE FROM scope_reports WHERE job_id = ? AND source = 'season'", job.id);
+          db.run('DELETE FROM scope_directives WHERE job_id = ?', job.id);
+          db.run('DELETE FROM season_clusters WHERE job_id = ?', job.id);
+          db.run("UPDATE sim_jobs SET from_head = ?, plan_json = NULL, status = 'pending', updated_at = ? WHERE id = ?", active, stamp, job.id);
           return { ...job, head: active, status: 'pending' };
         }
         return job;
@@ -1226,8 +1269,24 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   function jobStatus(jobId: string, status: Exclude<SeasonJobStatus, 'committed' | 'pending'>) {
     db.run("UPDATE sim_jobs SET status = ?, updated_at = ? WHERE id = ? AND status <> 'committed'", status, at(), jobId);
   }
-  function readStep(jobId: string, step: string): SeasonResult | undefined {
-    const row = db.get("SELECT output_json FROM sim_steps WHERE job_id = ? AND step = ? AND status = 'done'", jobId, step);
+  function readPlan(jobId: string): SeasonGraph | undefined {
+    const raw = db.get('SELECT plan_json FROM sim_jobs WHERE id = ?', jobId)?.plan_json;
+    return typeof raw === 'string' ? SeasonGraphSchema.parse(JSON.parse(raw)) : undefined;
+  }
+  function writePlan(jobId: string, plan: SeasonGraph) {
+    const job = readJob(jobId);
+    if (!job || job.status === 'committed') throw moved();
+    db.run('UPDATE sim_jobs SET plan_json = ?, updated_at = ? WHERE id = ?', JSON.stringify(plan), at(), jobId);
+    for (const { id, kind, score, tier } of plan.activity ?? []) {
+      db.run(`INSERT INTO activity_scores(entity_id, kind, score, tier, season_index) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(entity_id) DO UPDATE SET kind=excluded.kind, score=excluded.score, tier=excluded.tier, season_index=excluded.season_index
+        WHERE score <> excluded.score OR tier <> excluded.tier OR season_index <> excluded.season_index`, id, kind, score, tier, job.fromSeason);
+    }
+  }
+  function savePlan(jobId: string, plan: SeasonGraph) { db.transaction(() => writePlan(jobId, plan)); }
+  function readStep(jobId: string, step: string, hash?: string): SeasonResult | undefined {
+    const row = db.get("SELECT output_json, input_hash FROM sim_steps WHERE job_id = ? AND step = ? AND status = 'done'", jobId, step);
+    if (hash !== undefined && row?.input_hash !== hash) return undefined;
     return typeof row?.output_json === 'string' ? SeasonProposalSchema.parse(JSON.parse(row.output_json)) : undefined;
   }
   function beginStep(jobId: string, step: string, inputHash: string) {
@@ -1235,9 +1294,34 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       ON CONFLICT(job_id, step) DO UPDATE SET status='running', input_hash=excluded.input_hash,
       attempts=sim_steps.attempts+1, updated_at=excluded.updated_at, error=NULL`, jobId, step, inputHash, at());
   }
-  function finishStep(jobId: string, step: string, proposal: SeasonResult | null) {
-    db.run('UPDATE sim_steps SET status = ?, output_json = ?, error = ?, updated_at = ? WHERE job_id = ? AND step = ?',
-      proposal ? 'done' : 'failed', proposal ? JSON.stringify(proposal) : null, proposal ? null : 'simulation_step_failed', at(), jobId, step);
+  function finishStep(jobId: string, step: string, proposal: SeasonResult | null, plan?: SeasonGraph) {
+    db.transaction(() => {
+      const stamp = at(), job = readJob(jobId);
+      if (job?.status !== 'running') throw moved();
+      if (plan) writePlan(jobId, plan);
+      if (proposal) {
+        for (const report of [...proposal.report ? [proposal.report] : [], ...proposal.quietReports ?? []]) {
+          if (report.season !== job.fromSeason) throw new Error('Report season mismatch');
+          writeReport(report.scope, 'season', report, report.season, jobId, stamp);
+        }
+        for (const directive of proposal.directives ?? []) {
+          if (directive.season !== job.fromSeason) throw new Error('Directive season mismatch');
+          db.run('INSERT INTO scope_directives VALUES (?, ?, ?, ?)', jobId, directive.from, directive.to, JSON.stringify(directive));
+        }
+        for (const cluster of proposal.arbitration?.clusters ?? []) {
+          db.run('INSERT INTO season_clusters VALUES (?, ?, ?, ?, ?, ?)', jobId, cluster.id, cluster.scope,
+            JSON.stringify(cluster.claims.map(({ id }) => id)), cluster.ruling ? 'deterministic' : 'pending',
+            cluster.ruling ? JSON.stringify(cluster.ruling) : null);
+        }
+        if (proposal.cluster) {
+          const { id, resolution, ruling } = proposal.cluster;
+          if (!changed(db.run("UPDATE season_clusters SET resolution = ?, ruling_json = ? WHERE job_id = ? AND cluster_id = ? AND resolution = 'pending'",
+            resolution, JSON.stringify(ruling), jobId, id))) throw new Error('No pending cluster to resolve');
+        }
+      }
+      db.run('UPDATE sim_steps SET status = ?, output_json = ?, error = ?, updated_at = ? WHERE job_id = ? AND step = ?',
+        proposal ? 'done' : 'failed', proposal ? JSON.stringify(proposal) : null, proposal ? null : 'simulation_step_failed', stamp, jobId, step);
+    });
   }
   function queue(draft: JadeDraft, season = readClock().clock.seasonIndex, stamp = at(), jadeId = id()) {
     const data = JadeDraftSchema.parse(draft);
@@ -1286,18 +1370,33 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
           || checkedJob.head !== job.head || checkedJob.fromSeason !== job.fromSeason) throw moved();
         const stamp = iso(seen.now);
         const close = id();
-        releaseSceneLocks(new Set());
+        releaseSceneLocks(new Set(), undefined, true);
         addNode(close, checkedJob.head, 'system_note', checkedJob.fromSeason, stamp, nodeStamp(branch.state.clock));
-        const seasonDeltas = outputs.flatMap((step) => step.deltas);
+        const final = outputs.flatMap((step) => step.finalized ? [step.finalized] : []);
+        const oldDeltas = outputs.flatMap((step) => step.deltas);
+        const planned = readPlan(job.id)?.data;
+        const hierarchy = !!planned && typeof planned === 'object' && !Array.isArray(planned) && planned.kind === 'hierarchy';
+        if (final.length !== (hierarchy ? 1 : 0) || (hierarchy && oldDeltas.length)) throw new Error('Invalid season settlement');
+        const seasonDeltas = hierarchy ? final[0]!.ops : oldDeltas;
         const writeBatch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: close, userNodeId: close, at: stamp, catalog, pace,
-          provenance: { kind: 'season_sim', jobId: checkedJob.id } });
-        writeBatch({ source: 'season_sim', ops: seasonDeltas, nodeId: close });
+          provenance: { kind: 'season_sim', jobId: checkedJob.id, claims: hierarchy } });
+        // Chunk the reducer input, not the transaction. Any late rejection rolls back every earlier chunk and every lock release.
+        for (let i = 0; i < seasonDeltas.length; i += 192) {
+          branch.deltas.push(...writeBatch({ source: 'season_sim', ops: seasonDeltas.slice(i, i + 192), nodeId: close }));
+        }
+        for (const n of final[0]?.news ?? []) db.run(`INSERT INTO news_ledger(id, season_index, origin_scope, origin_region, scope,
+          importance, public_text, omen_text, min_realm_rank, lore_ref, job_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        n.id, job.fromSeason, n.originScope, n.originRegion, n.scope, n.importance, n.text, n.omenText ?? null, n.minRealmRank, n.loreId ?? null, job.id, stamp);
         for (const step of outputs) {
           // Bind season memory to the path that the simulation actually committed.
           appendMemory(db, step.memory, 'season_sim', job.head, close, job.fromSeason, stamp, catalog);
           for (const row of step.chronicle) db.run(`INSERT INTO chronicle(season_index, scope, title, text, job_id, created_at)
             VALUES (?, ?, ?, ?, ?, ?)`, job.fromSeason, row.scope, row.title, row.text, job.id, stamp);
-          for (const jade of step.jade) queue(jade, job.fromSeason + 1, stamp);
+          for (const jade of step.jade) {
+            const queued = queue(jade, job.fromSeason + 1, stamp);
+            for (const newsId of step.carryNews ?? []) db.run(`INSERT INTO news_receipts(news_id, observer, via, jade_id, season_index)
+              VALUES (?, 'player', 'jade', ?, ?) ON CONFLICT(news_id, observer) DO NOTHING`, newsId, queued.id, job.fromSeason + 1);
+          }
         }
         const closingBranch = { ...branch, path: [...branch.path, node(close)] };
         sealPath(closingBranch);
@@ -1363,7 +1462,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     guardLoreIds, parentInspector, saveContext, writeSummary, markSpoiler,
     appendEvent: (turnId: string, item: StreamPayload) => appendEvents(turnId, [item])[0]!, history, inspector,
     select, editAnswer, hide, switchBranch, checkpoint,
-    deleteSandboxLeaf, dial, prepareSeason, readJob, jobStatus, readStep, beginStep, finishStep, commitSeason,
+    deleteSandboxLeaf, dial, prepareSeason, readJob, jobStatus, readPlan, savePlan, readStep, beginStep, finishStep, commitSeason, seasonBasis,
     telemetry, queue, deliver, beginPresence, updatePresence, markJade,
     merger: SaveMerger, taskStore, mergeBasis, lockScene, actorEvidence, actorLoreId, locationEvidence, activeTargets, backgroundNote,
     backgroundLore: () => readMaterializedLore(db),

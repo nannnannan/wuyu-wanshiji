@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { ROLE_SPECS, roleWindowSettings } from '@wuyu/shared';
-import type { CanonicalMessage, ContextBond, ContextConfig, DeltaOp, EntityState, PathNode, ReadSnapshot, RelationStage, SceneNews, Source } from '@wuyu/shared';
+import type { AgentRole, CanonicalMessage, ContextBond, ContextConfig, DeltaOp, EntityState, PathNode, ReadSnapshot, RelationStage, SceneNews, Source } from '@wuyu/shared';
 import { chars, clampBudget } from '../../context/budget/index.ts';
 import type { LocalConfigV2 } from '../../infra/config.ts';
 import { RouterError } from '../../infra/router/index.ts';
@@ -80,7 +80,7 @@ interface Ports {
 const key = (role: BackgroundRole, scope: string) => role + '\u0000' + scope;
 export const taskScopeKey = key;
 
-export async function callTask<T>(router: ModelClient, task: Pick<Task, 'id' | 'role' | 'scope'>,
+export async function callTask<T>(router: ModelClient, task: Pick<Task, 'id' | 'scope'> & { role: AgentRole },
   messages: CanonicalMessage[], output: ModelCall<T>['output'], config: ContextConfig, signal: AbortSignal) {
   const budget = router.budgetFor?.(task.role);
   const settings = budget?.settings ?? roleWindowSettings(config, task.role);

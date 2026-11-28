@@ -26,6 +26,7 @@ export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(in
   realm: RealmStageSchema, realmPhase: RealmPhaseSchema.optional(), obsession: text, mood: MoodStateSchema, lifespanYears: index,
   items: z.array(ItemRefSchema), locationId: text.nullable(),
   path: CultivationPathSchema.optional(), moodNote: text.optional(),
+  alive: z.boolean().optional(),
 }));
 export type EntityState = z.infer<typeof EntityStateSchema>;
 
@@ -61,7 +62,7 @@ const DeltaVariants = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('bond.add'), bond: BondDraftSchema }),
   z.strictObject({ op: z.literal('entity.spawn'), draft: DynamicLoreDraftSchema }),
   z.strictObject({ op: z.literal('overlay.set'), loreId: text, field: OverlayFieldSchema, value: z.string() }),
-  z.strictObject({ op: z.literal('life.end'), cause: LifeEndCauseSchema }),
+  z.strictObject({ op: z.literal('life.end'), cause: LifeEndCauseSchema, target: EntityIdSchema.optional() }),
 ]);
 export const DeltaOpSchema = z.preprocess((input) => {
   if (!input || typeof input !== 'object' || !('op' in input)) return input;
@@ -75,14 +76,14 @@ export type DeltaOp = z.infer<typeof DeltaOpSchema>;
 
 export const DELTA_POLICY = {
   'time.advance':   ['extractor','judge','system'],
-  'location.move':  ['extractor','judge'],
+  'location.move':  ['extractor','judge','season_sim'],
   'mood.shift':     ['judge','season_sim','npc_life'],
   'relation.step':  ['extractor','judge','season_sim','npc_life'],
   'item.add':       ['judge','season_sim'],
-  'item.remove':    ['extractor','judge'],
+  'item.remove':    ['extractor','judge','season_sim'],
   'realm.set':      ['judge','season_sim'],
   'flag.set':       ['judge','season_sim','system','npc_life','steward'],
-  'bond.add':       ['judge'],
+  'bond.add':       ['judge','season_sim'],
   'entity.spawn':   ['judge','season_sim'],
   'overlay.set':    ['season_sim','system','sandbox','steward'],
   'life.end':       ['judge','season_sim'],
@@ -103,6 +104,13 @@ export const SCOPE_POLICY = {
   steward: (location: string, op: DeltaOp) => !!location && (op.op === 'overlay.set'
     ? op.loreId === location && op.field === 'content_note'
     : op.op === 'flag.set' && ownsFlag(op.key, 'scope.' + location + '.')),
+  location: (location: string, op: DeltaOp) => !!location && (op.op === 'overlay.set'
+    ? op.loreId === location && op.field === 'content_note'
+    : op.op === 'flag.set' && ownsFlag(op.key, 'scope.' + location + '.')),
+  faction: (faction: string, op: DeltaOp, within: { members: ReadonlySet<string>; lands: ReadonlySet<string> }) => !!faction
+    && (op.op === 'overlay.set' ? (op.loreId === faction && op.field === 'content_note')
+        || (op.field === 'faction_id' && op.value === faction && within.lands.has(op.loreId))
+      : op.op === 'flag.set' && [...within.members].some((id) => ownsFlag(op.key, 'faction.' + faction + '.office.' + id + '.'))),
 } as const;
 
 export function mergeKind(op: DeltaOp, stackableItem = false): 'commutative' | 'replace' | 'append' | 'flag' {

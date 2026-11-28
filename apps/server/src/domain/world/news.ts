@@ -27,6 +27,7 @@ const newsScope = z.enum(['local', 'regional', 'world', 'zhongtian']);
 const newsSchema = z.object({
   id: z.string(), seasonIndex: z.int().nonnegative(), originScope: z.string(), originRegion: z.string(),
   scope: newsScope, importance: z.enum(['S', 'A', 'B']), publicText: z.string(), omenText: z.string().nullable(), minRealmRank: z.int(),
+  loreId: z.string().nullable().optional(),
 });
 export type News = z.infer<typeof newsSchema>;
 type Receipt = { newsId: string; observer: string; seasonIndex: number; via: string };
@@ -51,13 +52,17 @@ export function visibleNews(rows: readonly News[], observer: NewsObserver, now: 
 
 export function readNews(db: DbReader, now: number, path: ReadonlySet<string>) {
   const rows = db.all(`SELECT l.id, l.season_index AS seasonIndex, l.origin_scope AS originScope, l.origin_region AS originRegion,
-    l.scope, l.importance, l.public_text AS publicText, l.omen_text AS omenText, l.min_realm_rank AS minRealmRank, q.bind_node
+    l.scope, l.importance, l.public_text AS publicText, l.omen_text AS omenText, l.min_realm_rank AS minRealmRank, l.lore_ref AS loreId,
+    coalesce(j.from_head, q.bind_node) AS bind_node
     FROM news_ledger AS l LEFT JOIN proposal_queue AS q ON q.task_id = l.job_id
+    LEFT JOIN sim_jobs AS j ON j.id = l.job_id
     WHERE l.season_index <= ? AND (q.seq IS NULL OR q.status IN ('applied', 'rebased')) ORDER BY l.season_index, l.id`, now)
     .flatMap(({ bind_node, ...row }) => typeof bind_node !== 'string' || path.has(bind_node) ? [newsSchema.parse(row)] : []);
   const receipts = db.all(`SELECT r.news_id AS newsId, r.observer, r.via, r.season_index AS seasonIndex, q.bind_node
     FROM news_receipts r LEFT JOIN proposal_queue q ON q.task_id = r.jade_id
-    WHERE r.season_index <= ? AND (q.seq IS NULL OR q.status IN ('applied', 'rebased'))`, now)
+    LEFT JOIN jade_messages j ON j.id = r.jade_id
+    WHERE r.season_index <= ? AND (q.seq IS NULL OR q.status IN ('applied', 'rebased'))
+    AND (j.id IS NULL OR j.status IN ('delivered', 'read'))`, now)
     .flatMap(({ newsId, observer, via, seasonIndex, bind_node }) => typeof bind_node === 'string' && !path.has(bind_node) ? []
       : [{ newsId: String(newsId), observer: String(observer), via: String(via), seasonIndex: Number(seasonIndex) }]);
   // C4 used presence receipts as explicit addresses for targeted messages before regional delivery existed.

@@ -131,7 +131,7 @@ export const ROLE_SPECS: RoleTable = {
   'council.region': spec('council.region', '域级合议', 'region', 'region', 'none', 1, 300_000, 16_000, 'RegionDigest', scoped, 'concat_digest',
     ['region_accepted_claim_summaries', 'region_cluster_rulings', 'region_l1_l3_digests']),
   'council.world': spec('council.world', '总合议', 'world', 'full', 'none', 1, 400_000, 16_000, 'WorldDigest', bp1, 'fail_resume',
-    ['region_digests', 'cross_region_cluster_rulings', 'fact_ledger', 'heaven_report']),
+    ['region_digests', 'cross_region_cluster_rulings', 'fact_ledger']),
   'chronicle.historian': spec('chronicle.historian', '天机录史官', 'scope', 'unlocked', 'none', 1, 200_000, 16_000, 'text', scoped, 'structured_list',
     ['scope_final_events_public_projection', 'player_visible_scope']),
 };
