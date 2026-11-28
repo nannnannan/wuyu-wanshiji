@@ -115,7 +115,7 @@ export const TreeSliceSchema = z.strictObject({
 });
 export type TreeSlice = z.infer<typeof TreeSliceSchema>;
 
-export const TurnCreateRequestSchema = z.strictObject({ headNodeId: text, input: text });
+export const TurnCreateRequestSchema = z.strictObject({ headNodeId: text, input: text, arcResponses: z.array(text).optional() });
 export type TurnCreateRequest = z.infer<typeof TurnCreateRequestSchema>;
 export const TurnStartResponseSchema = z.strictObject({ turnId: text });
 export type TurnStartResponse = z.infer<typeof TurnStartResponseSchema>;

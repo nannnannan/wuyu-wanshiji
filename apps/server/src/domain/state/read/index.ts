@@ -41,6 +41,11 @@ export type ReplayState = z.infer<typeof ReplayStateSchema>;
 export type StoredDelta = {
   seq: number; nodeId: string; userNodeId: string; source: Source; op: DeltaOp; createdAt: string; resolved: StoredEntity[];
 };
+export function lastDeltaSeq(db: DbReader): number {
+  // Sandbox pruning must not let an old read set mistake a reused sequence for the same write.
+  return Number(db.get(`SELECT max((SELECT coalesce(max(seq), 0) FROM state_deltas),
+    coalesce((SELECT CAST(value AS INTEGER) FROM save_meta WHERE key = 'delta_seq_highwater'), 0)) AS seq`)!.seq);
+}
 const blobLimit = 32 * 1024 * 1024;
 export function packState(state: ReplayState): Uint8Array {
   return gzipSync(JSON.stringify(ReplayStateSchema.parse(state)));
@@ -147,10 +152,12 @@ export function replayState(db: DbReader, head: string) {
   if (start < 0) throw new Error('Save has no season baseline for this path');
   const baseId = path[start]!.id;
   const state = unpackState(byId.get(baseId));
-  const sameEpoch = path.slice(start + 1);
+  // A new baseline is itself a playable head. Online effects can arrive there before its first turn.
+  const sameEpoch = path.slice(start);
   const nodes = new Map(sameEpoch.map((node) => [node.id, node]));
-  const deltas: StoredDelta[] = db.all(`SELECT seq, node_id, source, op, payload_json, resolved_json, created_at FROM state_deltas
-    WHERE season_index = ? AND node_id IN (SELECT value FROM json_each(?)) ORDER BY seq`,
+  const deltas: StoredDelta[] = db.all(`SELECT d.seq, d.node_id, coalesce(m.source, d.source) AS source, d.op, d.payload_json, d.resolved_json, d.created_at
+    FROM state_deltas d LEFT JOIN state_delta_merge_sources m ON m.seq = d.seq
+    WHERE d.season_index = ? AND d.node_id IN (SELECT value FROM json_each(?)) ORDER BY d.seq`,
   state.clock.seasonIndex, JSON.stringify(sameEpoch.map(({ id }) => id))).map((row) => {
     const node = nodes.get(String(row.node_id))!;
     const payload = DeltaOpSchema.parse(JSON.parse(String(row.payload_json)));
@@ -216,6 +223,18 @@ export function publicState(state: PublicStateRows, locationRegion: LocationRegi
 export function stateLore(state: ReplayState): SaveLore {
   return { dynamic: state.dynamic.map(({ promoted: _, createdNode: _node, createdSeasonIndex: _season, ...row }) => row),
     overlays: state.overlays.map(({ source: _, deltaSeq: _seq, ...row }) => row) };
+}
+
+const ProjectedDynamic = Dynamic.omit({ promoted: true, createdNode: true, createdSeasonIndex: true });
+const ProjectedOverlay = Overlay.omit({ source: true, deltaSeq: true });
+/** The active branch already owns these projections. Background windows do not need a full story replay to read cards. */
+export function readMaterializedLore(db: DbReader): SaveLore {
+  return {
+    dynamic: db.all(`SELECT id, category, title, region, summary_compact, content_core, keys_json FROM dynamic_lore`)
+      .map(({ keys_json, ...row }) => ProjectedDynamic.parse({ ...row, keys: JSON.parse(String(keys_json)) })),
+    overlays: db.all('SELECT lore_id AS loreId, field, value, since_season_index AS sinceSeasonIndex FROM world_overlay')
+      .map((row) => ProjectedOverlay.parse(row)),
+  };
 }
 
 export const stateBonds = (state: ReplayState): ContextBond[] => state.bonds

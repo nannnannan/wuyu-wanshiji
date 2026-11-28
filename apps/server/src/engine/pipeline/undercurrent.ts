@@ -39,14 +39,19 @@ export const emptyUndercurrent = (): Undercurrent => ({ hint: null, sourceIds: [
 export async function probeUndercurrent(ctx: FrontContext, lane: LaneCall, records: readonly SecretRecord[]): Promise<Undercurrent> {
   const ids = new Set(records.map(({ id }) => id));
   const locked = new Set(records.filter(({ unlocked }) => !unlocked).map(({ id }) => id));
+  const arcs = ctx.evidence.fortune ?? [];
+  const arcIds = new Set(arcs.map(({ id }) => id));
   const result = await scopedJson(ctx, lane, 'probe.undercurrent', ctx.prepared.snap.state.scene.locationId ?? ctx.prepared.snap.state.scene.region,
-    { lore: ids, secret: ids }, [
+    { lore: ids, secret: ids, memory: arcIds }, [
       ...records.map(({ id, body, linked }) => part(linked ? 'scene_secret_refs' : 'candidate_secrets',
         id + '\n' + body, [loreRef(id, 'secret')], true)),
       part('unlock_flags', '已解锁：' + records.filter(({ unlocked }) => unlocked).map(({ id }) => id).join('、'),
         records.filter(({ unlocked }) => unlocked).map(({ id }) => loreRef(id, 'secret'))),
+      ...arcs.map(({ id, sourceRef, status, stage, clues }) => part('fortune_arcs',
+        '机缘线（内部，仅提炼可感知线索）：' + JSON.stringify({ id, sourceRef, status, stage, clues }), [{ kind: 'memory', id }])),
       part('input', '本轮输入：' + ctx.input),
     ], 'undercurrent', UndercurrentSchema);
   return { hint: result.hint, sourceIds: [...new Set(result.sourceIds.filter((id) => ids.has(id)))],
-    unlockSuggest: result.unlockSuggest.filter(({ loreId }) => locked.has(loreId)), arcClues: [] };
+    unlockSuggest: result.unlockSuggest.filter(({ loreId }) => locked.has(loreId)),
+    arcClues: result.arcClues.filter(({ arcId }) => arcIds.has(arcId)) };
 }

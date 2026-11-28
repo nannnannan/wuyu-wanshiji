@@ -55,6 +55,15 @@ export function assertPurity<T extends ScopedPart>(window: ScopedWindow<T>, opti
     if (!grants[ref.kind]?.has(ref.id)) return false;
     if (role === 'npc_intent' && (part.projection === 'actor_full_card' || part.projection === 'actor_previous_plan')
       && (ref.kind === 'lore' || ref.kind === 'entity') && ref.id !== scope.id) return false;
+    if ((role === 'npc_life' || role === 'npc_companion') && (part.projection === 'actor_full_card'
+      || part.projection === 'actor_previous_plan' || part.projection === 'scene_lock')) {
+      if (ref.kind === 'entity' && ref.id !== scope.id) return false;
+      if (ref.kind === 'lore' && ref.id !== scope.id && ref.owner !== scope.id) return false;
+    }
+    if (role === 'macro.location') {
+      if (ref.kind === 'scope' && ref.id !== 'location:' + scope.id) return false;
+      if (ref.kind === 'lore' && ref.access !== 'public' && (part.projection !== 'location_full_card' || ref.owner !== scope.id)) return false;
+    }
     if (role === 'steward.scene' && ref.kind === 'scope' && ref.id !== 'location:' + scope.id) return false;
     if (ref.kind !== 'lore') return true;
     if (role === 'steward.scene' && ref.id !== scope.id) return false;

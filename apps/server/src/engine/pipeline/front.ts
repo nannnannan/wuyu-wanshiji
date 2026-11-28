@@ -72,7 +72,7 @@ export async function runFront(input: FrontInput) {
   const { req, snap, deps } = prepared;
   const actors = sceneActors(snap, deps.lore);
   const ctx: FrontContext = { prepared, config, actors, input: currentInput(req, snap), recent: recentFloors(activePath(snap)), evidence: input.evidence(actors) };
-  const notes: Uncertainty[] = [];
+  const notes: Uncertainty[] = [...ctx.evidence.notes ?? []];
   const onViolation = (note: Uncertainty) => { notes.push(note); };
   const prefix = frontScenePrefix(snap, deps, actors, onViolation);
   const activation = await activate(req, snap, deps.lore, { ...(deps.vector ? { vector: deps.vector } : {}) });

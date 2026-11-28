@@ -181,7 +181,7 @@ describe('State and context contracts', () => {
     }
     expect(DELTA_POLICY['item.add']).toEqual(['judge', 'season_sim']);
     expect(DELTA_POLICY['realm.set']).toEqual(['judge', 'season_sim']);
-    expect(DELTA_POLICY['overlay.set']).toEqual(['season_sim', 'system', 'sandbox']);
+    expect(DELTA_POLICY['overlay.set']).toEqual(['season_sim', 'system', 'sandbox', 'steward']);
     expect(MoodStateSchema.options).toEqual(['澄明', '微澜', '偏执', '化魔', '圆融']);
     expect(RelationStageSchema.options).toContain('jiaoxin');
   });

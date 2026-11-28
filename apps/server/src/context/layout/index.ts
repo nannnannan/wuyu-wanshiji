@@ -223,3 +223,4 @@ export function placeLayout(plan: LayoutPlan, allocation: BudgetResult): {
       summariesUsed: memory.flatMap(({ summaryId }) => summaryId === undefined ? [] : [summaryId]) },
   };
 }
+export { backgroundPart, backgroundWindow } from './background.ts';

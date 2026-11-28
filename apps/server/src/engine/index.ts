@@ -1,15 +1,19 @@
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { z } from 'zod';
 import {
   CheckpointCreateRequestSchema, roleForProfile, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
+import { inactiveOverlay } from '../context/activate/index.ts';
 import { diffInspector } from '../context/inspector/index.ts';
+import { backgroundPart, backgroundWindow, loreRef } from '../context/layout/index.ts';
 import { compileCleaning } from '../context/render/index.ts';
 import type { Cleaner } from '../context/render/index.ts';
 import { getPublicLore, LoreIndex } from '../domain/lore/read/index.ts';
 import type { SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
+import { MemoryDraftSchema } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
@@ -19,10 +23,10 @@ import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { resolveDataDirectory, WORKSPACE_ROOT, worldMasterPath } from '../infra/paths/index.ts';
 import { createModelRouter, RouterError, withModelAttempts } from '../infra/router/index.ts';
 import type { ModelCall, RouteOptions } from '../infra/router/index.ts';
-import { createCompanions } from './companion/index.ts';
+import { CompanionTaskInput, createCompanions } from './companion/index.ts';
 import type { CompanionContextRequest } from './companion/index.ts';
-import { EngineError, realClock } from './contracts/index.ts';
-import type { EngineClock, Extractor, ModelClient, Run, SeasonPlugin } from './contracts/index.ts';
+import { EngineError, ExtractionSchema, realClock } from './contracts/index.ts';
+import type { EngineClock, Extractor, ModelClient, Run, SeasonPlugin, SelectedResponse } from './contracts/index.ts';
 import { rollGate, turnSeed } from './dice.ts';
 import { makeEvents } from './events.ts';
 import { editReason } from './edit-gate.ts';
@@ -30,10 +34,14 @@ import { defaultExtractor } from './extractor.ts';
 import { classifyIntent } from './intent-gate.ts';
 import { attemptGate, fallbackRuling, rule } from './judge.ts';
 import { deltaWriteRejection, newStoryId, openSaveWriter } from './ledger-writer.ts';
+import { tickLife } from './life/index.ts';
 import { assembleNarrator, continuationContext, narrate } from './narrator/index.ts';
 import { replayLeakGuard, runFront } from './pipeline/index.ts';
 import { createSeasons } from './season/index.ts';
+import { callTask, createTaskScheduler, inputHash } from './tasks/index.ts';
+import type { TaskProduct } from './tasks/index.ts';
 import { createTurns } from './turn.ts';
+import { runAmbient } from './world/index.ts';
 
 export { EngineError, ExtractionSchema, RulingProposalSchema, SeasonProposalSchema } from './contracts/index.ts';
 export type { EngineClock, ExtractionContext, ExtractionDraft, Extractor, SeasonStep, SeasonPlugin, SeasonProposal } from './contracts/index.ts';
@@ -65,6 +73,9 @@ export interface EngineOptions {
 const content = (name: string): string => readFileSync(join(WORKSPACE_ROOT, 'content', name), 'utf8').replace(/^\uFEFF/u, '');
 const jsonContent = (name: string): unknown => JSON.parse(content(name)) as unknown;
 const safeSaveId = /^[a-zA-Z0-9_-]{1,100}$/u;
+const selectedResponse = z.strictObject({ nodeId: z.string(), userNodeId: z.string(), answer: z.string(),
+  dueMs: z.int(), ticket: z.int() });
+const memorySegment = z.strictObject({ from: z.string().min(1), to: z.string().min(1) });
 const missing = (kind: 'save' | 'turn' | 'node') => new EngineError(kind + '_not_found',
   { save: '没有找到这个存档。', turn: '没有找到这一回合。', node: '没有找到这一楼。' }[kind], 404);
 const available = (reason: string) => new EngineError(reason, '这个存档正在处理另一项操作，请稍后再试。', 409, true);
@@ -109,7 +120,7 @@ export function createEngine(options: EngineOptions = {}) {
   const master = () => refreshLore().view();
   function npc(id: string, stamp: string): StoredEntity | undefined {
     const entry = getPublicLore(world, id);
-    if (!entry || (entry.category !== 'npc_core' && entry.category !== 'npc_archetype')) return undefined;
+    if (!entry || entry.status !== 'canon' || (entry.category !== 'npc_core' && entry.category !== 'npc_archetype')) return undefined;
     const origin = entry.body_json;
     const obsession = 'obsession' in origin && typeof origin.obsession === 'string' ? origin.obsession : entry.summary_compact;
     return { id, loreId: id, kind: entry.category === 'npc_core' ? 'core_npc' : 'archetype_npc', name: entry.title,
@@ -126,15 +137,22 @@ export function createEngine(options: EngineOptions = {}) {
       const entry = master().get(id);
       return entry?.category === 'location_city' && entry.status === 'canon' ? entry.region : undefined;
     },
+    newsRegion(id: string) {
+      const view = master();
+      const scope = view.scope('location:' + id);
+      const parent = scope?.parent;
+      return parent === 'region:waihai' ? 'waihai' : scope?.region;
+    },
+    npcRegion: (id: string) => master().get(id)?.region,
     itemGrade: (id: string) => {
       const item = getPublicLore(world, id);
       if (!item) return undefined;
       if (item.category === 'treasure_artifact') {
         const { grade, natal } = item.body_json;
-        return { grade, ...(natal === undefined ? {} : { natal }) };
+        return { grade, ...(natal === undefined ? {} : { natal }), stackable: false };
       }
       if (['pill_medicine', 'herb_flora', 'material_ore', 'currency_trade', 'talisman_puppet_gu'].includes(item.category)) {
-        return { grade: 'fanqi' as const };
+        return { grade: 'fanqi' as const, stackable: true };
       }
       return undefined;
     },
@@ -155,6 +173,7 @@ export function createEngine(options: EngineOptions = {}) {
     const writer = openSaveWriter(filename(id), { clock, catalog, pace, newId: nextId });
     stores.set(id, writer);
     turns.scheduleSelected(id);
+    tasks.wake(id);
     return writer;
   }
   function acquire(saveId: string) {
@@ -277,7 +296,17 @@ export function createEngine(options: EngineOptions = {}) {
     } };
   }
 
-  const turns = createTurns({ store, clock, cleaner, measure, extractor: options.extractor ?? defaultExtractor, acquire,
+  const extractor = options.extractor ?? defaultExtractor;
+  async function extractSelected(saveId: string, response: SelectedResponse) {
+    try {
+      await tasks.submit(saveId, { role: 'extractor', scope: 'turn:' + response.nodeId, input: response, baseHead: response.nodeId });
+    } catch (error) {
+      // A rejected proposal has already recorded its reason on the selected reply. A branch
+      // switch or a reselection has its own ticket, and must never inherit this result.
+      if (!closed && store(saveId).pending()?.ticket === response.ticket && store(saveId).pending()?.nodeId === response.nodeId) throw error;
+    }
+  }
+  const turns = createTurns({ store, clock, cleaner, measure, acquire, extract: extractSelected, sceneChanged: (id) => tasks.wake(id),
     track: (saveId, turnId, userId) => { turnOwners.set(turnId, saveId); nodeOwners.set(userId, saveId); },
     trackNode: (saveId, nodeId) => { nodeOwners.set(nodeId, saveId); },
     prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate,
@@ -289,7 +318,8 @@ export function createEngine(options: EngineOptions = {}) {
     leakGuard: (ids) => replayLeakGuard(world, ids), editReason,
     assemble: assembleNarrator, continueContext: continuationContext, narrate, rejected: deltaWriteRejection, publish: events.publish,
   });
-  const companions = createCompanions({ store, clock, emit: events.emitGlobal, router: (saveId) => model(saveId, null),
+  const companions = createCompanions({ store, clock, world, emit: events.emitGlobal, router: (saveId) => model(saveId, null),
+    evidence: (saveId, input) => store(saveId).actorEvidence(input.npcId, input.threadId),
     prepare(saveId, input) {
       const { snap, lore } = store(saveId).snapshot(undefined, undefined, undefined, input);
       const deps = dependencies(lore, 'npc_companion');
@@ -298,10 +328,97 @@ export function createEngine(options: EngineOptions = {}) {
       snap: { ...snap, loreRevision: deps.lore.revision }, deps };
     },
   });
+  const tasks = createTaskScheduler({ clock, store: (id) => store(id).taskStore,
+    config: () => readLocalConfig(data), isOnline: companions.isOnline, onlineRemainingMs: companions.onlineRemainingMs,
+    discover(id, config) {
+      const writer = store(id);
+      const targets = writer.activeTargets(config);
+      const view = refreshLore().view(writer.backgroundLore());
+      const active = (scope: string, loreId: string) => {
+        const entry = view.get(loreId);
+        return (!entry || entry.status === 'canon') && !inactiveOverlay(view.overlays(loreId))
+          && !inactiveOverlay(view.overlays(scope.slice(scope.indexOf(':') + 1)));
+      };
+      return { actors: targets.actors.filter((scope) => active(scope, writer.actorLoreId(scope.slice(6)))),
+        locations: targets.locations.filter((scope) => active(scope, scope.slice(9))) };
+    },
+    basis: (id) => store(id).mergeBasis(),
+    drain: (id, online) => store(id).merger.drainOnce(online),
+    async execute(saveId, task, signal): Promise<TaskProduct> {
+      const writer = store(saveId);
+      if (task.role === 'extractor') {
+        const selected = selectedResponse.parse(task.input);
+        const result = (draft: unknown, failure?: string): TaskProduct => ({
+          output: draft, ops: ExtractionSchema.safeParse(draft).data?.deltas ?? [],
+          effects: { kind: 'extraction', selected, draft, ...(failure ? { failure } : {}) },
+        });
+        try {
+          const verdict = writer.verdict(selected.userNodeId);
+          if (!verdict) return result(null, 'extraction_verdict_missing');
+          const { snap } = writer.snapshot(selected.nodeId, selected.userNodeId);
+          return result(selected.answer ? await extractor({ saveId, userNodeId: selected.userNodeId, nodeId: selected.nodeId,
+            input: writer.node(selected.userNodeId).content, answer: selected.answer, verdict, snapshot: snap }, signal) : {});
+        } catch { return result(null, 'extraction_failed'); }
+      }
+      const { context } = readLocalConfig(data);
+      const onViolation = (note: Parameters<typeof writer.backgroundNote>[1]) => writer.backgroundNote(task.id, note);
+      const scopeId = task.scope.slice(task.scope.indexOf(':') + 1);
+      if (task.role === 'npc_companion') return companions.generateTask(saveId, task, context, signal, onViolation);
+      const view = refreshLore().view(writer.backgroundLore());
+      const routed = model(saveId, null);
+      if (task.role === 'npc_life') return tickLife({ world, lore: view, cleaner, context, task, model: routed, signal, onViolation,
+        evidence: writer.actorEvidence(scopeId) });
+      if (task.role === 'macro.location') {
+        const entry = view.get(scopeId);
+        if (!entry) throw new EngineError('location_not_found', '没有找到这个地点。', 404);
+        return runAmbient({ world, lore: view, cleaner, context, task, model: routed, signal, onViolation, location: scopeId,
+          evidence: writer.locationEvidence(scopeId, entry.region) });
+      }
+      const { from, to } = memorySegment.parse(task.input);
+      const { snap } = writer.snapshot(to);
+      const path = snap.path ?? [];
+      const begin = path.findIndex(({ id }) => id === from);
+      if (begin < 0) throw new EngineError('base_superseded', '这段记忆不在当前分支。');
+      const floors = path.slice(begin).filter(({ role }) => role !== 'system_note');
+      const ids = new Set(floors.map(({ id }) => id));
+      const actors = new Set(floors.flatMap(({ speaker }) => speaker && speaker !== 'player' && view.get(speaker)?.status === 'canon' ? [speaker] : []));
+      const summaries = (snap.memory?.summaries ?? []).filter(({ fromNode, toNode, supersededBy }) =>
+        fromNode && toNode && ids.has(fromNode) && ids.has(toNode) && supersededBy === null);
+      const messages = backgroundWindow('memory_compactor', scopeId,
+        '【记忆压实】仅归纳这一段已经发生的世事，保留原文，不创建新的世界事实。',
+        { memory: new Set([...ids, ...summaries.map(({ id }) => 'summary:' + id)]), lore: actors }, [
+          ...floors.map(({ id, role, contentCanon }) => backgroundPart('segment_raw_floors', role + '：' + contentCanon, [{ kind: 'memory', id }])),
+          ...summaries.map(({ id, text }) => backgroundPart('existing_summaries', text, [{ kind: 'memory', id: 'summary:' + id }])),
+          ...[...actors].map((id) => backgroundPart('related_public_cards', view.publicBody(id) ?? '', [loreRef(id)], true)),
+        ], cleaner, onViolation);
+      const result = await callTask(routed, task, messages, { type: 'json', name: 'memory_draft', schema: MemoryDraftSchema }, context, signal);
+      const draft = MemoryDraftSchema.parse(result.json);
+      return { output: draft, effects: { kind: 'memory', from, to, draft } };
+    },
+    onSettled(id, decision) {
+      if (!decision.taskId || (decision.status !== 'applied' && decision.status !== 'rebased')) return;
+      const writer = store(id);
+      const task = writer.taskStore.read(decision.taskId);
+      if (task?.role === 'npc_companion') companions.emit(writer.jade().filter((jade) => jade.id === task.id));
+    },
+  });
+  function generateCompanion(saveId: string, request: CompanionContextRequest, signal?: AbortSignal) {
+    signal?.throwIfAborted();
+    const input = CompanionTaskInput.parse(request);
+    const pending = tasks.submit(saveId, { role: 'npc_companion', scope: 'actor:' + input.npcId, input,
+      inputHash: inputHash([store(saveId).head(), input]) }).then(({ id, output }) => ({ id, ...z.object({ content: z.string() }).parse(output) }));
+    if (!signal) return pending;
+    return new Promise<Awaited<typeof pending>>((resolve, reject) => {
+      // Disconnecting a caller stops waiting, not an already accepted durable task.
+      const abort = () => reject(signal.reason);
+      signal.addEventListener('abort', abort, { once: true });
+      void pending.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+    });
+  }
   const seasons = createSeasons({ store, acquire, flush: (saveId) => turns.flushSelected(saveId, false),
     ...(options.seasonPlugin ? { plugin: options.seasonPlugin } : {}),
     snapshot(saveId, head) { const { snap } = store(saveId).snapshot(head); return { ...snap, loreRevision: refreshLore().revision }; },
-    afterCommit: companions.afterSeason, emit: events.emitGlobal,
+    afterCommit(id) { companions.afterSeason(id); tasks.wake(id); }, emit: events.emitGlobal,
   });
   // A restarted process resumes the selected-answer timer, but never restarts a model stream automatically.
   for (const id of uncheckedFiles()) {
@@ -310,12 +427,14 @@ export function createEngine(options: EngineOptions = {}) {
       const version = db.get('PRAGMA user_version')?.user_version;
       if (typeof version === 'number' && version >= 2 && version <= SAVE_SCHEMA_VERSION
         && (db.get("SELECT node_id FROM response_effects WHERE status = 'pending' LIMIT 1")
-        || db.get("SELECT id FROM turn_runs WHERE status = 'streaming' LIMIT 1"))) store(id);
+        || db.get("SELECT id FROM turn_runs WHERE status = 'streaming' LIMIT 1")
+        || (version >= 4 && (db.get("SELECT id FROM agent_tasks WHERE kind = 'background' AND status IN ('pending','running') LIMIT 1")
+          || db.get("SELECT seq FROM proposal_queue WHERE status IN ('queued','deferred') LIMIT 1"))))) store(id);
     } finally { db.close(); }
   }
 
   function getSave(id: string) { const writer = store(id); writer.observe(); return writer.detail(id); }
-  function getState(id: string, head?: string) { const writer = store(id); writer.observe(); return writer.state(head); }
+  function getState(id: string, head?: string) { const writer = store(id); writer.observe(); return writer.publicGameState(head); }
   function getTree(id: string, query: TreeQuery = {}) {
     const writer = store(id);
     const checked = TreeQuerySchema.parse(query);
@@ -323,8 +442,8 @@ export function createEngine(options: EngineOptions = {}) {
     return writer.tree(checked);
   }
   function createTurn(id: string, request: TurnCreateRequest) {
-    const { headNodeId, input } = TurnCreateRequestSchema.parse(request);
-    return turns.create(id, headNodeId, input);
+    const { headNodeId, input, arcResponses } = TurnCreateRequestSchema.parse(request);
+    return turns.create(id, headNodeId, input, undefined, arcResponses);
   }
   function getRun(id: string) {
     const writer = store(findOwner('turn', id));
@@ -341,6 +460,7 @@ export function createEngine(options: EngineOptions = {}) {
     return exclusive(id, () => {
       const result = store(id).select(nodeId);
       turns.scheduleSelected(id);
+      tasks.wake(id);
       return result;
     });
   }
@@ -355,6 +475,7 @@ export function createEngine(options: EngineOptions = {}) {
       nodeOwners.set(store(id).head(), id);
       turns.scheduleSelected(id);
       companions.afterSeason(id);
+      tasks.wake(id);
       return result;
     });
   }
@@ -374,6 +495,7 @@ export function createEngine(options: EngineOptions = {}) {
       const result = store(id).dial(SandboxDialRequestSchema.parse({ seasons }).seasons);
       turns.scheduleSelected(id);
       companions.afterSeason(id);
+      tasks.wake(id);
       return result;
     });
   }
@@ -406,22 +528,34 @@ export function createEngine(options: EngineOptions = {}) {
       return exclusive(id, () => {
         const result = store(id).deleteSandboxLeaf(nodeId);
         turns.scheduleSelected(id);
+        tasks.wake(id);
         nodeOwners.delete(nodeId);
         return result;
       });
     },
     watchEvents: events.watchGlobal, subscribeEvents: events.subscribeEvents, refreshLoreRevision: () => refreshLore().revision,
-    assembleCompanion: companions.assemble, generateCompanion: companions.generate,
+    assembleCompanion: companions.assemble, generateCompanion,
+    compactMemory(id: string, input: z.input<typeof memorySegment>) {
+      const range = memorySegment.parse(input);
+      return tasks.submit(id, { role: 'memory_compactor', scope: 'memory_segment:' + range.from + ':' + range.to,
+        input: range, baseHead: range.to }).then(({ output }) => MemoryDraftSchema.parse(output));
+    },
+    setArcVisibility: (id: string, visibility: Parameters<ReturnType<typeof store>['setArcVisibility']>[0]) =>
+      store(id).setArcVisibility(visibility),
+    openFortuneArc: (id: string, input: unknown) => store(id).openFortuneArc(input),
+    wakeFortuneArc: (id: string, arcId: string) => store(id).markFortuneArc(arcId, 'wake'),
+    resolveFortuneArc: (id: string, arcId: string) => store(id).markFortuneArc(arcId, 'resolve'),
     queueJade: (id: string, draft: JadeDraft) => companions.queue(id, draft),
     listJade: (id: string, threadId?: string) => store(id).jade(threadId),
     markJadeRead: (id: string, jadeId: string) => store(id).markJade(jadeId),
     listChronicle: (id: string) => store(id).chronicle(),
-    beginOnline: companions.enter, pulseOnline: companions.tick,
-    endOnline: (id: string, sessionId?: number) => companions.tick(id, sessionId, true),
+    beginOnline(id: string) { const result = companions.enter(id); tasks.wake(id); return result; },
+    pulseOnline(id: string, sessionId?: number) { const result = companions.tick(id, sessionId); tasks.wake(id); return result; },
+    endOnline(id: string, sessionId?: number) { const result = companions.tick(id, sessionId, true); tasks.wake(id); return result; },
     close() {
       if (closed) return;
       closed = true;
-      turns.close(); lifetime.abort(); seasons.close(); companions.close(); events.close();
+      turns.close(); lifetime.abort(); seasons.close(); tasks.close(); companions.close(); events.close();
       for (const writer of stores.values()) writer.close();
       stores.clear();
       if (!options.world) world.close();

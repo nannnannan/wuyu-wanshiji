@@ -46,7 +46,7 @@ export const OverlayFieldSchema = z.enum(['status', 'alive', 'realm', 'location_
 export type OverlayField = z.infer<typeof OverlayFieldSchema>;
 export const LifeEndCauseSchema = z.enum(['lifespan', 'sacrifice', 'battle']);
 export type LifeEndCause = z.infer<typeof LifeEndCauseSchema>;
-export const SourceSchema = z.enum(['extractor', 'judge', 'season_sim', 'system', 'sandbox']);
+export const SourceSchema = z.enum(['extractor', 'judge', 'season_sim', 'system', 'sandbox', 'npc_life', 'steward']);
 export type Source = z.infer<typeof SourceSchema>;
 
 const DeltaVariants = z.discriminatedUnion('op', [
@@ -76,17 +76,48 @@ export type DeltaOp = z.infer<typeof DeltaOpSchema>;
 export const DELTA_POLICY = {
   'time.advance':   ['extractor','judge','system'],
   'location.move':  ['extractor','judge'],
-  'mood.shift':     ['judge','season_sim'],
-  'relation.step':  ['extractor','judge','season_sim'],
+  'mood.shift':     ['judge','season_sim','npc_life'],
+  'relation.step':  ['extractor','judge','season_sim','npc_life'],
   'item.add':       ['judge','season_sim'],
   'item.remove':    ['extractor','judge'],
   'realm.set':      ['judge','season_sim'],
-  'flag.set':       ['judge','season_sim','system'],
+  'flag.set':       ['judge','season_sim','system','npc_life','steward'],
   'bond.add':       ['judge'],
   'entity.spawn':   ['judge','season_sim'],
-  'overlay.set':    ['season_sim','system','sandbox'],
+  'overlay.set':    ['season_sim','system','sandbox','steward'],
   'life.end':       ['judge','season_sim'],
 } as const satisfies Readonly<Record<DeltaOp['op'], readonly Source[]>>;
+
+const ownsFlag = (key: string, prefix: string) => key.startsWith(prefix) && key.length > prefix.length;
+const actorWrites = (self: string, op: DeltaOp) => {
+  if (!self) return false;
+  if (op.op === 'relation.step') return op.a !== op.b && (op.a === self || op.b === self);
+  if (op.op === 'flag.set') return ownsFlag(op.key, 'life.' + self + '.');
+  return 'target' in op && op.target === self;
+};
+
+/** Scope can narrow, never widen, the independently checked DELTA_POLICY. */
+export const SCOPE_POLICY = {
+  actor: actorWrites,
+  npc_life: actorWrites,
+  steward: (location: string, op: DeltaOp) => !!location && (op.op === 'overlay.set'
+    ? op.loreId === location && op.field === 'content_note'
+    : op.op === 'flag.set' && ownsFlag(op.key, 'scope.' + location + '.')),
+} as const;
+
+export function mergeKind(op: DeltaOp, stackableItem = false): 'commutative' | 'replace' | 'append' | 'flag' {
+  if (op.op === 'flag.set') return 'flag';
+  if (op.op === 'bond.add' || op.op === 'entity.spawn') return 'append';
+  if (op.op === 'relation.step' || op.op === 'mood.shift' || (op.op === 'item.add' && op.item.natal !== true && stackableItem)) return 'commutative';
+  return 'replace';
+}
+
+export const ArcVisibilitySchema = z.enum(['blind', 'transparent']);
+export type ArcVisibility = z.infer<typeof ArcVisibilitySchema>;
+export const ArcStatusSchema = z.enum(['latent', 'noticed', 'active', 'dormant', 'resolved']);
+export const PublicFortuneArcSchema = z.strictObject({
+  id: text, clues: z.array(text), status: ArcStatusSchema.optional(), stage: index.optional(),
+});
 
 export const CharacterDraftSchema = z.strictObject({
   name: text, originRegion: MortalRegionSchema, obsession: text,
@@ -113,5 +144,6 @@ export type RelationshipState = z.infer<typeof RelationshipStateSchema>;
 export const StateSnapshotSchema = z.strictObject({
   clock: WorldClockSchema, player: EntityStateSchema, scene: SceneStateSchema,
   relations: z.array(RelationshipStateSchema),
+  fortuneArcs: z.array(PublicFortuneArcSchema).optional(),
 });
 export type StateSnapshot = z.infer<typeof StateSnapshotSchema>;

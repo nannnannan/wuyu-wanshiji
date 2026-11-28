@@ -6,6 +6,7 @@ import { hashText } from '../../context/inspector/index.ts';
 import { FRONT_INSTRUCTIONS } from '../../context/profiles/index.ts';
 import { RouterError } from '../../infra/router/index.ts';
 import type { ModelClient, PreparedContext } from '../contracts/index.ts';
+import type { FortuneArc } from '../../domain/world/index.ts';
 import { assertPurity } from './purity.ts';
 import type { WindowGrants, WindowRef } from './purity.ts';
 
@@ -19,6 +20,8 @@ export interface FrontEvidence {
   jade: { ref: string; sender: string; text: string }[];
   report?: { text: string; offstage: string[] };
   actorPlans: ReadonlyMap<string, string>;
+  fortune?: readonly FortuneArc[];
+  notes?: readonly Uncertainty[];
 }
 export interface FrontContext {
   prepared: PreparedContext;

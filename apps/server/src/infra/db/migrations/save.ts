@@ -130,6 +130,9 @@ export function upgradeSaveV4(db: Db, at = new Date().toISOString()): SaveMetada
       db.run("UPDATE save_meta SET value = '4' WHERE key = 'schema_version'");
       db.exec('PRAGMA user_version = 4');
     }
+    if (version === 3 || !db.all('PRAGMA table_info(agent_tasks)').some(({ name }) => name === 'input_json')) {
+      db.exec(readFileSync(new URL('save-c5.sql', import.meta.url), 'utf8'));
+    }
     return saveMetadata(db);
   });
 }

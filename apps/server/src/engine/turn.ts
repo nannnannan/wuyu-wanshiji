@@ -2,14 +2,16 @@ import type {
   AssembledContext, InspectorSnapshot, Intent, NarratorBrief, NodeEditResponse, ProfileId, ReadSnapshot, TurnCreateResponse, TurnStartResponse, Uncertainty,
 } from '@wuyu/shared';
 import { addUncertainty } from '../context/inspector/index.ts';
-import { frontScenePrefix, sceneActors, withFrontHint, withoutFrontHint } from '../context/layout/index.ts';
+import { chooseResponder, frontScenePrefix, sceneActors, withFrontHint, withoutFrontHint } from '../context/layout/index.ts';
+import { activePath, currentInput } from '../context/activate/index.ts';
+import { getProfile } from '../context/profiles/index.ts';
 import type { FrontLayoutInput } from '../context/layout/index.ts';
 import type { Cleaner, Segment } from '../context/render/index.ts';
 import type { AttemptGate, FrozenDice, FrozenVerdict } from '../domain/ledger/index.ts';
 import { RouterError } from '../infra/router/index.ts';
 import { EngineError, schedule } from './contracts/index.ts';
 import type {
-  CompletedProse, DurableEvent, EngineClock, Extractor, ModelClient, OutputNotes, PreparedContext, ReservedRun, Run,
+  CompletedProse, DurableEvent, EngineClock, ModelClient, OutputNotes, PreparedContext, ReservedRun, Run,
   ProseLeakGuard, SelectedResponse, StateWrite, StoryNode, StreamPayload, VerdictDraft,
 } from './contracts/index.ts';
 import { freezeBrief } from './pipeline/index.ts';
@@ -18,7 +20,7 @@ import type { FrontEvidence, FrontTaskStore, JudgeLane, runFront } from './pipel
 export interface TurnStore {
   head(): string;
   node(id: string): StoryNode;
-  reserveNew(head: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string): ReservedRun;
+  reserveNew(head: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string, arcResponses?: readonly string[]): ReservedRun;
   reserveReplay(nodeId: string, kind: 'swipe' | 'continue'): ReservedRun;
   freeze(run: ReservedRun, draft: VerdictDraft, brief?: (verdict: FrozenVerdict) => NarratorBrief): FrozenVerdict;
   verdict(id: string): FrozenVerdict | undefined;
@@ -34,7 +36,7 @@ export interface TurnStore {
   fail(run: Run, error: Extract<StreamPayload, { event: 'error' }>['data'], totalMs?: number, notes?: OutputNotes, ttftMs?: number): DurableEvent[];
   appendEvent(id: string, item: StreamPayload): DurableEvent;
   pending(): SelectedResponse | undefined;
-  acceptExtraction(job: SelectedResponse, draft: unknown, rejectedReason?: string): boolean;
+  lockScene(epoch: number, locationId: string | null, actorIds: readonly string[]): void;
   writeSummary(turnId: string, item: StateWrite): void;
   markSpoiler(turnId: string, refs: string[]): void;
   acceptedText(id: string): string;
@@ -50,9 +52,11 @@ type ProseInput = {
 type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null };
 type FrontInput = Omit<Parameters<typeof runFront>[0], 'world' | 'context' | 'config' | 'clock'>;
 interface TurnPorts {
-  clock: EngineClock; cleaner: Cleaner; extractor: Extractor; measure: () => number;
+  clock: EngineClock; cleaner: Cleaner; measure: () => number;
   store(saveId: string): TurnStore;
   acquire(saveId: string): () => void;
+  extract(saveId: string, response: SelectedResponse): Promise<void>;
+  sceneChanged(saveId: string): void;
   track(saveId: string, turnId: string, userNodeId: string): void;
   trackNode(saveId: string, nodeId: string): void;
   prepare(saveId: string, run: Run, profile: ProfileId, head?: string): PreparedContext & { lifeNo: number };
@@ -81,7 +85,7 @@ export function createTurns(ports: TurnPorts) {
   const { store, cleaner, clock } = ports;
   const active = new Map<string, { controller: AbortController; finished: Promise<void> }>();
   const pendingTimers = new Map<string, () => void>();
-  const extracting = new Map<string, { promise: Promise<void>; controller: AbortController }>();
+  const extracting = new Map<string, Promise<void>>();
   let stopped = false;
 
   function scheduleSelected(saveId: string) {
@@ -110,26 +114,13 @@ export function createTurns(ports: TurnPorts) {
     }
     const key = JSON.stringify([saveId, row.nodeId, row.ticket]);
     const existing = extracting.get(key);
-    if (existing) return existing.promise;
-    const controller = new AbortController();
+    if (existing) return existing;
     const promise = Promise.resolve().then(async () => {
       if (stopped) return;
-      let result: unknown;
-      let failure: string | undefined;
-      try {
-        const verdict = writer.verdict(row.userNodeId);
-        if (!verdict) throw new Error('missing verdict');
-        const prep = ports.prepare(saveId,
-          { id: row.nodeId, userNodeId: row.userNodeId, outputNodeId: row.nodeId, kind: 'normal', seed: 0, status: 'done' },
-          'tiandao_judge', row.nodeId);
-        result = row.answer ? await ports.extractor({ saveId, userNodeId: row.userNodeId, nodeId: row.nodeId, input: writer.node(row.userNodeId).content,
-          answer: row.answer, verdict, snapshot: prep.snap }, controller.signal) : {};
-      } catch { failure = 'extraction_failed'; }
-      if (stopped) return;
-      writer.acceptExtraction(row, result, failure);
-      scheduleSelected(saveId);
+      await ports.extract(saveId, row);
+      if (!stopped) scheduleSelected(saveId);
     }).finally(() => { extracting.delete(key); });
-    extracting.set(key, { controller, promise });
+    extracting.set(key, promise);
     return promise;
   }
 
@@ -159,6 +150,7 @@ export function createTurns(ports: TurnPorts) {
       const last = rows.at(-1);
       if (last?.event === 'done') ports.trackNode(saveId, last.data.nodeId);
       try { scheduleSelected(saveId); } catch { /* The selected record is durable and can be resumed on reopen. */ }
+      ports.sceneChanged(saveId);
       unlock();
       ports.publish(run.id, rows);
     };
@@ -169,7 +161,16 @@ export function createTurns(ports: TurnPorts) {
     };
     let writeNote: StateWrite | undefined;
     const gateNotes: Uncertainty[] = [];
+    const lock = ({ req, snap, deps }: PreparedContext) => {
+      const actors = sceneActors(snap, deps.lore);
+      const main = chooseResponder(req, snap, getProfile('narrator'), deps.lore, activePath(snap), currentInput(req, snap)).main?.id;
+      const b = frontScenePrefix(snap, deps, actors);
+      const ids = [...snap.state.scene.npcIds, ...(main ? [main] : [])].map((id) => snap.npcMeta?.[id]?.entityId ?? id);
+      writer.lockScene(b.sceneEpoch, snap.state.scene.locationId, ids);
+      ports.sceneChanged(saveId);
+    };
     try {
+      lock(ports.prepare(saveId, run, 'narrator', writer.head()));
       let verdict = writer.verdict(run.userNodeId);
       let brief = writer.frozenBrief(run.userNodeId);
       let front: Awaited<ReturnType<typeof runFront>> | undefined;
@@ -217,6 +218,10 @@ export function createTurns(ports: TurnPorts) {
       }
       emit(saveId, run.id, { event: 'verdict', data: { id: verdict.id, intent: verdict.intent, verdict: verdict.ruling.verdict } });
       if (signal.aborted) { complete(abortedProse); return; }
+
+      if (visibility && visibility.state.scene.locationId !== ports.prepare(saveId, run, 'narrator', writer.head()).snap.state.scene.locationId) {
+        lock(ports.prepare(saveId, run, 'narrator', writer.head()));
+      }
 
       const freeze = writer.frozenContext(run.userNodeId);
       const old = run.continuationOf ? writer.node(run.continuationOf) : undefined;
@@ -287,7 +292,7 @@ export function createTurns(ports: TurnPorts) {
     if (changed.length) addUncertainty(snapshot, { code: 'cache_prefix_changed', detail: '与本分支上一楼相比，部分稳定前缀已有变化。', refs: changed.slice(0, 20) });
   }
 
-  async function create(saveId: string, headNodeId: string, input: string, editOf?: string): Promise<TurnCreateResponse> {
+  async function create(saveId: string, headNodeId: string, input: string, editOf?: string, arcResponses?: readonly string[]): Promise<TurnCreateResponse> {
     if (!input.trim() || input.length > 32_000) throw invalidText();
     const release = ports.acquire(saveId);
     try {
@@ -295,7 +300,7 @@ export function createTurns(ports: TurnPorts) {
       if (writer.head() !== headNodeId) throw new EngineError('head_changed', '当前剧情位置已变化，请刷新后再试。');
       if (!editOf) await flushSelected(saveId);
       if (stopped) throw new EngineError('engine_closed', '游戏引擎已关闭。', 503);
-      const run = writer.reserveNew(headNodeId, input, (id) => ports.seed(saveId, id), editOf);
+      const run = writer.reserveNew(headNodeId, input, (id) => ports.seed(saveId, id), editOf, arcResponses);
       start(saveId, run, release);
       return { turnId: run.id, userNodeId: run.userNodeId };
     } catch (error) { release(); throw error; }
@@ -336,7 +341,6 @@ export function createTurns(ports: TurnPorts) {
       for (const cancel of pendingTimers.values()) cancel();
       pendingTimers.clear();
       for (const run of active.values()) run.controller.abort();
-      for (const job of extracting.values()) job.controller.abort();
     },
   };
 }
