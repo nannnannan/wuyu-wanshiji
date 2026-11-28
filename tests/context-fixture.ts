@@ -122,7 +122,7 @@ export function makeSnap(revision: number, changes: Partial<ReadSnapshot> = {}):
     clock: { eraName: '星历', year: 1, season: 0, seasonIndex: 4, dayInSeason: 2, shichen: 5,
       solarTerm: 1, updatedAt: stamp, lastAdvanceLocalDay: null },
     scene: { locationId: null, region: 'dongcang', npcIds: [] },
-    player: { realm: 'lianqi_1', mood: '澄明', obsession: '等待归舟', lifespanYears: 20, locationId: null, items: [] },
+    player: { realm: 'lianqi', realmPhase: 'early', mood: '澄明', obsession: '等待归舟', lifespanYears: 20, locationId: null, items: [] },
     relations: [],
   }, ...changes };
 }

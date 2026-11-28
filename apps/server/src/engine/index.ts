@@ -1,7 +1,7 @@
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  CheckpointCreateRequestSchema, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema, TreasureGradeSchema,
+  CheckpointCreateRequestSchema, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
@@ -11,7 +11,8 @@ import type { Cleaner } from '../context/render/index.ts';
 import { getPublicLore, LoreIndex } from '../domain/lore/read/index.ts';
 import type { SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
-import type { StoredEntity } from '../domain/state/read/index.ts';
+import { readPace, summarizePace } from '../domain/state/read/index.ts';
+import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
 import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision, SAVE_SCHEMA_VERSION } from '../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { resolveDataDirectory, WORKSPACE_ROOT, worldMasterPath } from '../infra/paths/index.ts';
@@ -66,19 +67,9 @@ const missing = (kind: 'save' | 'turn' | 'node') => new EngineError(kind + '_not
   { save: '没有找到这个存档。', turn: '没有找到这一回合。', node: '没有找到这一楼。' }[kind], 404);
 const available = (reason: string) => new EngineError(reason, '这个存档正在处理另一项操作，请稍后再试。', 409, true);
 
-function judgeTemplate(pace: unknown) {
-  const table = pace as { maxShichenPerTurn: number; stages: Array<{ stage: string; gate: string; maxItemGrade: string }> };
+function judgeTemplate(pace: Pace) {
   const price = jsonContent('price-table.json') as { unit: string; anchors: Array<{ item: string; min: number; max: number }> };
-  const groups = new Map<string, string[]>();
-  for (const { stage, gate, maxItemGrade } of table.stages) {
-    const key = gate + '（物品上限 ' + maxItemGrade + '）';
-    const prior = groups.get(key) ?? [];
-    prior.push(stage);
-    groups.set(key, prior);
-  }
-  return '每轮上限 ' + table.maxShichenPerTurn + ' 时辰。境界只能逐级。\n'
-    + [...groups].map(([rule, stages]) => stages.join('、') + '：' + rule).join('\n')
-    + '\n物价（' + price.unit + '）：' + price.anchors.map(({ item, min, max }) => item + ' ' + min + '–' + max).join('、');
+  return summarizePace(pace) + '\n物价（' + price.unit + '）：' + price.anchors.map(({ item, min, max }) => item + ' ' + min + '–' + max).join('、');
 }
 
 export function createEngine(options: EngineOptions = {}) {
@@ -90,7 +81,7 @@ export function createEngine(options: EngineOptions = {}) {
   const nextId = options.newId ?? newStoryId;
   const cleaner = options.cleaner ?? compileCleaning(jsonContent('cleaning-rules.json'), jsonContent('banned-words.json'));
   const z1Core = options.z1Core ?? content('z1-core.md');
-  const pace = options.paceTable ?? jsonContent('pace-table.json');
+  const pace = readPace(options.paceTable ?? jsonContent('pace-table.json'));
   const profiles = { tiandao_judge: judgeTemplate(pace), ...options.profileTemplates };
   const router = options.router ?? createModelRouter();
   const heartbeatMs = options.heartbeatMs ?? 15_000;
@@ -120,7 +111,7 @@ export function createEngine(options: EngineOptions = {}) {
     const obsession = 'obsession' in origin && typeof origin.obsession === 'string' ? origin.obsession : entry.summary_compact;
     return { id, loreId: id, kind: entry.category === 'npc_core' ? 'core_npc' : 'archetype_npc', name: entry.title,
       activeCircle: entry.category === 'npc_core', updatedSeq: null, updatedAt: stamp,
-      state: { realm: 'lianqi_1', obsession, mood: '澄明', lifespanYears: 80, locationId: entry.location_id, items: [] } };
+      state: { realm: 'lianqi', realmPhase: 'early', obsession, mood: '澄明', lifespanYears: 80, locationId: entry.location_id, items: [] } };
   }
   const catalog = {
     npc,
@@ -135,8 +126,13 @@ export function createEngine(options: EngineOptions = {}) {
     itemGrade: (id: string) => {
       const item = getPublicLore(world, id);
       if (!item) return undefined;
-      if (item.category === 'treasure_artifact' && 'grade' in item.body_json) return TreasureGradeSchema.parse(item.body_json.grade);
-      if (['pill_medicine', 'herb_flora', 'material_ore', 'currency_trade', 'talisman_puppet_gu'].includes(item.category)) return 'faqi' as const;
+      if (item.category === 'treasure_artifact') {
+        const { grade, natal } = item.body_json;
+        return { grade, ...(natal === undefined ? {} : { natal }) };
+      }
+      if (['pill_medicine', 'herb_flora', 'material_ore', 'currency_trade', 'talisman_puppet_gu'].includes(item.category)) {
+        return { grade: 'fanqi' as const };
+      }
       return undefined;
     },
   };
@@ -275,7 +271,8 @@ export function createEngine(options: EngineOptions = {}) {
   const turns = createTurns({ store, clock, cleaner, measure, extractor: options.extractor ?? defaultExtractor, acquire,
     track: (saveId, turnId, userId) => { turnOwners.set(turnId, saveId); nodeOwners.set(userId, saveId); },
     trackNode: (saveId, nodeId) => { nodeOwners.set(nodeId, saveId); },
-    prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate, rule, editReason,
+    prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate,
+    rule: (input) => rule({ ...input, pace }), editReason,
     assemble: assembleNarrator, continueContext: continuationContext, narrate, rejected: deltaWriteRejection, publish: events.publish,
   });
   const companions = createCompanions({ store, clock, emit: events.emitGlobal, router: (saveId) => model(saveId, null),

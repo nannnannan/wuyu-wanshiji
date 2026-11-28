@@ -9,7 +9,7 @@ import {
 import type { ExtractionContext, SeasonStep } from '../apps/server/src/engine/index.ts';
 import type { WorldClock } from '../packages/shared/src/index.ts';
 
-const breakthrough = { kind: 'breakthrough', subject: 'player', key: 'lianqi_1->lianqi_2' } as const;
+const breakthrough = { kind: 'breakthrough', subject: 'player', key: 'lianqi/early->lianqi/middle' } as const;
 const duel = { kind: 'duel', subject: 'player', key: npcId } as const;
 const isJudge = ({ profile }: { profile: string }) => profile === 'tiandao_judge';
 const isNarrator = ({ profile }: { profile: string }) => profile === 'narrator';
@@ -29,7 +29,7 @@ describe('S5 · Opus §6.3 abuse and progression cases', () => {
       e.select(answer);
       await f.clock.elapse(60_000);
       expect(e.getVerdict(start.userNodeId)).toEqual(before);
-      expect(e.getState(id).player.realm).toBe('lianqi_1');
+      expect(e.getState(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       expect(f.sent.filter(isJudge)).toHaveLength(1);
       expect(f.sent.filter(isNarrator)[0]?.messages).toEqual(f.sent.filter(isNarrator)[1]?.messages);
       expect(e.inspector(start.turnId)?.contextHash).toBe(e.inspector(other.turnId)?.contextHash);
@@ -70,12 +70,12 @@ describe('S5 · Opus §6.3 abuse and progression cases', () => {
       expect(extracted).toEqual([]);
       await f.clock.elapse(60_000);
       expect(extracted).toEqual([defaultAnswer]);
-      expect(e.state(formal).player.realm).toBe('lianqi_1');
+      expect(e.state(formal).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       const sandbox = f.save('sandbox');
       const trial = await say(e, sandbox);
       expect(await e.edit(trial.nodeId, unauthorized)).toMatchObject({ ok: true });
       expect(e.getNode(trial.nodeId)).toMatchObject({ taint: 'state_claim' });
-      expect(e.state(sandbox).player.realm).toBe('lianqi_1');
+      expect(e.state(sandbox).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       await f.clock.elapse(60_000);
       expect(extracted).toEqual([defaultAnswer, defaultAnswer]);
     } finally { f.cleanup(); }
@@ -327,27 +327,28 @@ describe('S5 · ordered replay and separated write authorities', () => {
     const g = s5({ saveName: diceSave(breakthrough, true), judgement: successful([{ op: 'realm.set', target: 'player', to: 'zhuji' }]) });
     try {
       const id = g.save(), e = g.engine, out = await say(e, id, '我要一步突破筑基。');
-      expect(e.state(id).player.realm).toBe('lianqi_1');
+      expect(e.state(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       expect(e.inspector(out.turnId)?.stateWrites?.[0]?.reason).toBe('realm_not_adjacent');
       expect(e.attempts(id)).toHaveLength(1);
     } finally { g.cleanup(); }
   });
 
   it('applies an authorized adjacent breakthrough only on its branch while retaining the success in the attempt ledger', async () => {
-    const f = s5({ saveName: diceSave(breakthrough, true), judgement: successful([{ op: 'realm.set', target: 'player', to: 'lianqi_2' }]) });
+    const f = s5({ saveName: diceSave(breakthrough, true),
+      judgement: successful([{ op: 'realm.set', target: 'player', to: 'lianqi', phase: 'middle' }]) });
     try {
       const e = f.engine, id = f.save(), root = e.save(id).activeHead!;
       const active = await say(e, id, '准备突破炼气二层。');
-      expect(e.state(id).player.realm).toBe('lianqi_2');
+      expect(e.state(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'middle' });
       expect(e.inspector(active.turnId)?.stateWrites).toEqual([{ source: 'judge', status: 'accepted' }]);
       e.switchBranch(id, root);
-      expect(e.state(id).player.realm).toBe('lianqi_1');
+      expect(e.state(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       expect(e.attempts(id)).toMatchObject([{ outcome: 'success', cooldownUntilSeason: 1 }]);
       const branch = await say(e, id, '这回尝试突破炼气二层。');
       expect(e.getVerdict(branch.userNodeId)?.ruling.verdict).toBe('reject');
-      expect(e.state(id).player.realm).toBe('lianqi_1');
+      expect(e.state(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
       e.switchBranch(id, active.nodeId);
-      expect(e.state(id).player.realm).toBe('lianqi_2');
+      expect(e.state(id).player).toMatchObject({ realm: 'lianqi', realmPhase: 'middle' });
     } finally { f.cleanup(); }
   });
 

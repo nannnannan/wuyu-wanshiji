@@ -1,4 +1,4 @@
-import { REALM_LADDER, realmVisibility } from '@wuyu/shared';
+import { realmLabel, realmVisibility } from '@wuyu/shared';
 import type { ContextRequest, GateResult, Granularity, ReadSnapshot, Region, RelationStage } from '@wuyu/shared';
 import type { EntryLite, LoreOverlay, LoreView } from '../../domain/lore/read/index.ts';
 import { createRng } from '../../infra/rng.ts';
@@ -59,7 +59,9 @@ function isSecretOpen(entry: EntryLite, req: ContextRequest, snap: ReadSnapshot,
 }
 
 export function visibilityCap(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec): number {
-  return profile.secretAccess === 'judge' && req.profile === 'tiandao_judge' ? 12 : realmVisibility(snap.state.player.realm) + 1;
+  const top = realmVisibility('zhenxian');
+  return profile.secretAccess === 'judge' && req.profile === 'tiandao_judge'
+    ? top : Math.min(top, realmVisibility(snap.state.player.realm) + 1);
 }
 
 export function profileAllows(entry: EntryLite, req: ContextRequest, profile: ProfileSpec): boolean {
@@ -149,5 +151,4 @@ export function applyGates(entry: EntryLite, primary: boolean, input: GateInput)
   return { gates, allowed, maxGranularity, sticky };
 }
 
-export const realmName = (realm: ReadSnapshot['state']['player']['realm']): string =>
-  REALM_LADDER.find(({ id }) => id === realm)?.nameZh ?? realm;
+export const realmName = realmLabel;

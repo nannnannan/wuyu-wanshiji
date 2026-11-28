@@ -1,17 +1,20 @@
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import {
-  DELTA_POLICY, DeltaOpSchema, REALM_STAGES, RealmStageSchema, SourceSchema, TreasureGradeSchema, nextRealmStage,
+  DELTA_POLICY, DeltaOpSchema, RealmStageSchema, SourceSchema, TREASURE_GRADES, nextRealmStep,
 } from '@wuyu/shared';
-import type { DeltaOp, RealmStage, Region, Source, TreasureGrade } from '@wuyu/shared';
+import type { DeltaOp, Region, Source, TreasureGrade } from '@wuyu/shared';
 import type { DbReader, DbValue } from '../../../infra/db/read/index.ts';
 import { advanceShichen, shichenOf } from '../../clock/index.ts';
-import { cooldownUntil } from '../../ledger/index.ts';
+import { breakthroughAttemptKey, cooldownUntil, normalizeAttemptKey } from '../../ledger/index.ts';
 import type { AttemptGate, FrozenVerdict } from '../../ledger/index.ts';
 import { MemoryDraftSchema } from '../../memory/index.ts';
 import type { MemoryDraft } from '../../memory/index.ts';
-import { applyDelta, entity, orderedPair } from '../read/index.ts';
-import type { ReplayState, StoredDelta, StoredEntity } from '../read/index.ts';
+import { applyDelta, entity, itemGradeCeiling, orderedPair } from '../read/index.ts';
+import type { Pace, ReplayState, StoredDelta, StoredEntity } from '../read/index.ts';
+
+export { readPace } from '../read/index.ts';
+export type { Pace } from '../read/index.ts';
 
 export interface StateDb extends DbReader {
   run(sql: string, ...params: DbValue[]): { changes: number | bigint; lastInsertRowid: number | bigint };
@@ -19,21 +22,10 @@ export interface StateDb extends DbReader {
 export interface CatalogLookup {
   locationRegion(id: string): Region | undefined;
   npc(id: string, at: string): StoredEntity | undefined;
-  itemGrade(id: string): TreasureGrade | undefined;
+  itemGrade(id: string): { grade: TreasureGrade; natal?: boolean } | undefined;
   loreExists(id: string): boolean;
   conflictsWithCanon(subject: string, predicate: string, object: string): boolean;
 }
-const PaceSchema = z.object({
-  schemaVersion: z.literal(1), maxShichenPerTurn: z.int().min(1).max(36),
-  stages: z.array(z.strictObject({ stage: RealmStageSchema, maxItemGrade: TreasureGradeSchema, gate: z.string().min(1) })),
-});
-export function readPace(input: unknown) {
-  const pace = PaceSchema.parse(input);
-  const maxGrade = new Map(pace.stages.map(({ stage, maxItemGrade }) => [stage, maxItemGrade]));
-  if (maxGrade.size !== REALM_STAGES.length || maxGrade.size !== pace.stages.length) throw new Error('Incomplete or duplicate pace rules');
-  return { maxShichenPerTurn: pace.maxShichenPerTurn, maxGrade };
-}
-export type Pace = ReturnType<typeof readPace>;
 export class WriteRejected extends Error {
   override readonly name = 'WriteRejected';
   readonly reason: string;
@@ -155,15 +147,17 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       }
       case 'item.add': {
         const target = getEntity(op.target);
-        const grade = catalog.itemGrade(op.item.id);
-        requireWrite(grade, 'unknown_item_grade');
-        requireWrite(!op.item.grade || op.item.grade === grade, 'item_grade_does_not_match_catalog');
-        const ceiling = pace.maxGrade.get(target.state.realm);
-        requireWrite(ceiling && TreasureGradeSchema.options.indexOf(grade) <= TreasureGradeSchema.options.indexOf(ceiling), 'pace_item_grade');
+        const rank = catalog.itemGrade(op.item.id);
+        requireWrite(rank, 'unknown_item_grade');
+        const { grade, natal } = rank;
+        requireWrite((!op.item.grade || op.item.grade === grade) && (op.item.natal !== true || natal === true),
+          'item_grade_does_not_match_catalog');
+        const ceiling = itemGradeCeiling(pace, target.state.realm, target.state.realmPhase);
+        requireWrite(grade !== 'zhenjie' && ceiling && TREASURE_GRADES.indexOf(grade) <= TREASURE_GRADES.indexOf(ceiling), 'pace_item_grade');
         const itemId = op.item.id;
         requireWrite(Number.isSafeInteger((target.state.items.find(({ id }) => id === itemId)?.count ?? 0) + op.item.count), 'item_count_overflow');
         if (provenance.kind === 'judge') requireWrite(qualifiedItemIntent.has(provenance.verdict.intent), 'item_requires_judge_provenance');
-        op = { ...op, item: { ...op.item, grade } };
+        op = { ...op, item: { id: itemId, count: op.item.count, ...rank } };
         break;
       }
       case 'item.remove': {
@@ -172,17 +166,18 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         break;
       }
       case 'realm.set': {
-        const realm: RealmStage = getEntity(op.target).state.realm;
-        requireWrite(nextRealmStage(realm) === op.to, 'realm_not_adjacent');
+        const target = getEntity(op.target).state;
+        const next = nextRealmStep(target.realm, target.realmPhase);
+        requireWrite(next && next.major === op.to && next.phase === op.phase, 'realm_not_adjacent');
         requireWrite(!realms.has(op.target), 'realm_step_limit');
         realms.add(op.target);
-        const to = op.to;
-        const key = realm + '->' + to;
+        const key = breakthroughAttemptKey({ major: target.realm, phase: target.realmPhase }, next);
         const gate: AttemptGate = { kind: 'breakthrough', subject: op.target, key };
         requireWrite(cooldownUntil(db, gate, currentSeason) === null, 'attempt_cooldown');
         if (provenance.kind === 'judge') {
           requireWrite(provenance.verdict.intent === 'realm_claim' && provenance.verdict.dice?.won
-            && provenance.gate?.kind === 'breakthrough' && provenance.gate.key === key && provenance.gate.subject === op.target,
+            && provenance.gate?.kind === 'breakthrough' && normalizeAttemptKey(provenance.gate.key, 'breakthrough') === key
+            && provenance.gate.subject === op.target,
           'realm_requires_breakthrough_provenance');
         } else requireWrite(op.target !== 'player', 'player_realm_requires_judge');
         break;
@@ -199,7 +194,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       case 'entity.spawn': {
         const id = 'dyn.' + storyId(Date.parse(at)).toLowerCase();
         resolved.push({ id, loreId: id, kind: 'dynamic', name: op.draft.title, activeCircle: false,
-          state: { realm: 'lianqi_1', items: [], mood: '澄明', obsession: op.draft.summary_compact, lifespanYears: 80,
+          state: { realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', obsession: op.draft.summary_compact, lifespanYears: 80,
             locationId: entity(state, 'player')?.state.locationId ?? null }, updatedAt: at, updatedSeq: seq + 1 });
         break;
       }

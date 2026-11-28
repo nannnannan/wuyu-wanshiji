@@ -156,12 +156,12 @@ it('can label the chronicle outside season-director prompts that have byte-compa
   ]);
 });
 
-// Hashes captured with the unmodified assembler at 9b3b7b6. They cover all message bytes.
+// Full message hashes from 9b3b7b6, with only the chief/historian realm label updated for C1 (炼气一层 → 炼气初期).
 const fixed = '【长期记忆】\n场景摘要：本季场景。\n事实：player／候渡／有凭据\n上游推演：第一批已完结。\n';
 it.each([
   ['region', '29cecda87c19a026037c2dc1bf8c249dd3e30210efb87fb9b9200ae75848edd8', '【长期记忆】\n上季天机录：旧季渡口收伞。\n'],
-  ['chief', 'bd49eee9829adbedfe6ee7de7d196d68729b43def2af88fe49aa6a1be27fe10d', fixed],
-  ['historian', '1db2752dd195558c77e144991e38f58ec181a08660aa79e8579f09b8814705f2', fixed],
+  ['chief', '79f0b874d013cd1e1afb991a94ed5e14a82423439d28afcdf3b0f1af655bab88', fixed],
+  ['historian', 'f044fd4b020848006fb8421f11d0967b52322252412628f5a3363005bafc9d08', fixed],
   ['npc_batch', '3b5a201d8f39aa8ead1a0a00e060cbfc2cebdc2f4fa185ae4fdb89249d9446e5', '【长期记忆】\n'],
 ])('keeps every season-director %s prompt byte-identical', async (subProfile, hash, z3a) => {
   const snap = makeSnap(fixture.index.revision, { memory: {

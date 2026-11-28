@@ -1,12 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { performance } from 'node:perf_hooks';
-import { REALM_LADDER } from '@wuyu/shared';
 import type { ContextRequest, PathNode, ProfileId, ReadSnapshot } from '@wuyu/shared';
 import { BudgetFloorError } from '../../context/budget/index.ts';
 import type { ContextDeps } from '../../context/index.ts';
 import { compileCleaning } from '../../context/render/index.ts';
 import { LoreIndex } from '../../domain/lore/read/index.ts';
+import { readPace, summarizePace } from '../../domain/state/read/index.ts';
 import { openWorldMasterReadonly } from '../../infra/db/read/index.ts';
 import { WORKSPACE_ROOT, worldMasterPath } from '../../infra/paths/index.ts';
 
@@ -32,19 +32,11 @@ function content(name: string): string {
 const jsonContent = (name: string): unknown => JSON.parse(content(name)) as unknown;
 
 function judgeTables(): string {
-  const pace = jsonContent('pace-table.json') as {
-    maxShichenPerTurn: number; stages: { stage: string; maxItemGrade: string; gate: string }[];
-  };
+  const pace = readPace(jsonContent('pace-table.json'));
   const price = jsonContent('price-table.json') as {
     unit: string; rates: { middle: number; upper: number }; anchors: { item: string; min: number; max: number }[];
   };
-  const groups = new Map<string, string[]>();
-  for (const stage of pace.stages) {
-    const key = stage.gate + '（物品上限 ' + stage.maxItemGrade + '）';
-    groups.set(key, [...(groups.get(key) ?? []), REALM_LADDER.find(({ id }) => id === stage.stage)?.nameZh ?? stage.stage]);
-  }
-  return '节奏：每轮最多推进 ' + pace.maxShichenPerTurn + ' 时辰，只能逐境。\n'
-    + [...groups].map(([rule, stages]) => stages.join('、') + '：' + rule).join('\n')
+  return '节奏：' + summarizePace(pace)
     + '\n物价（' + price.unit + '）：' + price.anchors.map(({ item, min, max }) => item + ' ' + min + '–' + max).join('、')
     + '；中品 ' + price.rates.middle + '，上品 ' + price.rates.upper + '。';
 }
@@ -66,7 +58,8 @@ export async function withDemo<T>(
       state: {
         clock: { eraName: '天衍', year: 3, season: 0, seasonIndex: 4, dayInSeason: 15, shichen: 5, solarTerm: 1,
           lastAdvanceLocalDay: null, updatedAt: date },
-        player: { realm: 'lianqi_3', obsession: '把欠师门的一封信写完', mood: '澄明', lifespanYears: 80, items: [], locationId: location },
+        player: { realm: 'lianqi', realmPhase: 'early', obsession: '把欠师门的一封信写完', mood: '澄明', lifespanYears: 80,
+          items: [], locationId: location },
         scene: { region: 'dongcang', locationId: location, npcIds: [su, gu] },
         relations: [{ a: su, b: 'player', stage: 'friendly' }],
       },

@@ -7,13 +7,13 @@ import type { AssembledContext, CharacterDraft, InspectorSnapshot, SaveMode, Sta
 import { gzipInspector, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
-import { cooldownUntil, FrozenVerdictSchema, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
+import { cooldownUntil, FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
 import type { AttemptGate, AttemptOutcome, FrozenVerdict } from '../domain/ledger/index.ts';
 import { JadeDraftSchema, jadeThread, readChronicle, readJade, readMemory } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import { entity, packState, publicState, readMaterializedState, readWorldClock, replayState, stateBonds, stateLore, unpackState } from '../domain/state/read/index.ts';
-import type { ReplayState, StoredEntity } from '../domain/state/read/index.ts';
-import { appendDeltas, appendMemory, materialize, readPace, storyId, WriteRejected } from '../domain/state/write/index.ts';
+import type { Pace, ReplayState, StoredEntity } from '../domain/state/read/index.ts';
+import { appendDeltas, appendMemory, materialize, storyId, WriteRejected } from '../domain/state/write/index.ts';
 import type { CatalogLookup } from '../domain/state/write/index.ts';
 import { activeHead, promptPath, readActivations, readCheckpoints, readNode, readTree } from '../domain/tree/index.ts';
 import type { StoryNode } from '../domain/tree/index.ts';
@@ -39,7 +39,7 @@ const runMap = (row: DbRow): Run => ({
 });
 
 interface WriterOptions {
-  clock: EngineClock; catalog: CatalogLookup; pace: unknown;
+  clock: EngineClock; catalog: CatalogLookup; pace: Pace;
   newId?: (ms: number) => string;
 }
 interface Initialization {
@@ -72,8 +72,7 @@ function deltaBatchFor(trusted: Parameters<typeof appendDeltas>[0]) {
 
 // This is the only engine file that opens a writable save or imports its state writer.
 export function openSaveWriter(file: string, options: WriterOptions, init?: Initialization) {
-  const { clock, catalog } = options;
-  const pace = readPace(options.pace);
+  const { clock, catalog, pace } = options;
   const newId = options.newId ?? storyId;
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
@@ -248,19 +247,21 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const stamp = at();
       const cooling = draft.gate && cooldownUntil(db, draft.gate, branch.state.clock.seasonIndex) !== null;
       if (cooling && (draft.dice || draft.ruling.verdict === 'allow' || draft.ruling.deltas.length)) throw new WriteRejected('attempt_cooldown');
+      const ruling = FrozenVerdictSchema.shape.ruling.parse(draft.ruling);
       const inserted = db.run(`INSERT INTO verdicts(user_node, intent, verdict, dice_json, ruling_json, model, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`, user.id, draft.intent, draft.ruling.verdict, JSON.stringify(draft.dice ?? {}),
-      JSON.stringify(draft.ruling), draft.model, stamp);
+        VALUES (?, ?, ?, ?, ?, ?, ?)`, user.id, draft.intent, ruling.verdict, JSON.stringify(draft.dice ?? {}),
+      JSON.stringify(ruling), draft.model, stamp);
       const choice = readVerdict(db, user.id)!;
       const writeBatch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: user.id, userNodeId: user.id,
         at: stamp, catalog, pace, provenance: { kind: 'judge', verdict: choice, gate: draft.gate } });
-      const written = writeBatch({ source: 'judge', ops: draft.ruling.deltas, nodeId: user.id, verdictId: choice.id });
+      const written = writeBatch({ source: 'judge', ops: ruling.deltas, nodeId: user.id, verdictId: choice.id });
       if (draft.gate && !cooling) {
         let outcome: AttemptOutcome = draft.dice?.won && choice.ruling.verdict === 'allow' ? 'success' : 'fail';
         if (outcome === 'success' && draft.gate.kind === 'breakthrough' && !written.some(({ op }) => op.op === 'realm.set')) outcome = 'deferred';
         if (!draft.dice) outcome = 'deferred';
         db.run(`INSERT INTO attempt_ledger(kind, subject, key, season_index, outcome, cooldown_until_season, verdict_id, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, draft.gate.kind, draft.gate.subject, draft.gate.key, branch.state.clock.seasonIndex,
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, draft.gate.kind, draft.gate.subject,
+        normalizeAttemptKey(draft.gate.key, draft.gate.kind), branch.state.clock.seasonIndex,
         outcome, branch.state.clock.seasonIndex + 1, Number(inserted.lastInsertRowid), stamp);
       }
       db.run('UPDATE turn_runs SET verdict_id = ? WHERE id = ?', choice.id, run.id);
@@ -709,7 +710,8 @@ function initialize(db: Db, init: Initialization, now: number, root: string) {
   const initial: ReplayState = {
     clock: { eraName: '天衍', year: 1, season: 0, seasonIndex: 0, dayInSeason: 1, shichen: 0, solarTerm: 0, lastAdvanceLocalDay: null, updatedAt: stamp },
     entities: [{ id: 'player', kind: 'player', loreId: null, name: init.character.name, activeCircle: false,
-      state: { realm: 'lianqi_1', items: [], mood: '澄明', lifespanYears: 80, obsession: init.character.obsession, locationId: init.locationId, path: 'undecided' },
+      state: { realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', lifespanYears: 80, obsession: init.character.obsession,
+        locationId: init.locationId, path: 'undecided' },
       updatedSeq: null, updatedAt: stamp }, ...init.npcs],
     relations: [], overlays: [], dynamic: [], bonds: [], flags: {}, life: { no: 1, originRegion: init.character.originRegion, end: null },
   };

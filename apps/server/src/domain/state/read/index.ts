@@ -10,6 +10,9 @@ import { advanceShichen } from '../../clock/index.ts';
 import type { SaveLore } from '../../lore/read/index.ts';
 import { readTreePath } from '../../tree/index.ts';
 
+export { itemGradeCeiling, readPace, realmPaceGate, summarizePace } from './pace.ts';
+export type { Pace } from './pace.ts';
+
 const id = z.string().min(1);
 const seq = z.int().positive().nullable();
 const ordinal = z.int().nonnegative();
@@ -69,7 +72,13 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
     case 'time.advance': state.clock = advanceShichen(state.clock, op.shichen, 0, createdAt); break;
     case 'location.move': target(op.target).locationId = op.to; break;
     case 'mood.shift': Object.assign(target(op.target), { mood: op.to, moodNote: op.why }); break;
-    case 'realm.set': target(op.target).realm = op.to; break;
+    case 'realm.set': {
+      const current = target(op.target);
+      current.realm = op.to;
+      if (op.to === 'zhenxian') delete current.realmPhase;
+      else current.realmPhase = op.phase ?? 'early';
+      break;
+    }
     case 'relation.step': {
       const [a, b] = orderedPair(op.a, op.b);
       let row = state.relations.find((row) => row.a === a && row.b === b);
@@ -86,8 +95,10 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
     case 'item.add': {
       const items = target(op.target).items;
       const existing = items.find(({ id }) => id === op.item.id);
-      if (existing) existing.count += op.item.count;
-      else items.push({ ...op.item });
+      if (existing) {
+        existing.count += op.item.count;
+        if (op.item.natal === true) existing.natal = true;
+      } else items.push({ ...op.item });
       break;
     }
     case 'item.remove': {

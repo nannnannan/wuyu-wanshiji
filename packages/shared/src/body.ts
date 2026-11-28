@@ -1,23 +1,36 @@
 import { z } from 'zod';
 import { NonemptyStringSchema as text, NonnegativeIntSchema as nonnegative, PositiveIntSchema as positive, SeasonSchema, SolarTermSchema } from './common.ts';
-import { RealmStageSchema } from './realm.ts';
+import { ART_GRADES, RealmPhaseSchema, RealmStageSchema, TREASURE_GRADES, normalizeLegacyTreasureGrade, normalizeRealmFields } from './realm.ts';
 import type { CategoryCode } from './taxonomy.ts';
 
 const texts = z.array(text);
-export const TreasureGradeSchema = z.enum(['faqi', 'lingqi', 'fabao', 'natal', 'xianqi']);
+export const TreasureGradeSchema = z.preprocess(normalizeLegacyTreasureGrade, z.enum(TREASURE_GRADES));
 export type TreasureGrade = z.infer<typeof TreasureGradeSchema>;
+export const ArtGradeSchema = z.enum(ART_GRADES);
+export type ArtGrade = z.infer<typeof ArtGradeSchema>;
+
+export function normalizeNatalGrade(input: unknown): unknown {
+  return input && typeof input === 'object' && 'grade' in input && input.grade === 'natal'
+    ? { ...input, natal: true } : input;
+}
+
+const entryRealmFields = { entryRealm: RealmStageSchema, entryPhase: RealmPhaseSchema.optional() };
+const normalizeEntryRealm = (input: unknown) => normalizeRealmFields(input, 'entryRealm', 'entryPhase');
+const artGrade = ArtGradeSchema.optional(); // Pre-C1 art, medicine, array and craft entries had no grade.
 
 const PriceAnchorSchema = z.strictObject({ item: text, min: nonnegative, max: nonnegative })
   .refine(({ min, max }) => min <= max, { path: ['max'], message: 'max is below min' });
 
 export const CATEGORY_BODY_SCHEMAS = {
   law_cosmology: z.strictObject({ principle: text, scope: texts, limits: texts }),
-  realm_tribulation: z.strictObject({ stage: RealmStageSchema, signs: texts, lifespanYears: nonnegative, trial: text }),
+  realm_tribulation: z.preprocess((input) => normalizeRealmFields(input, 'stage', 'phase'), z.strictObject({
+    stage: RealmStageSchema, phase: RealmPhaseSchema.optional(), signs: texts, lifespanYears: nonnegative.nullable(), trial: text,
+  })),
   obsession_heart: z.strictObject({ motif: text, trigger: text, states: texts, release: text }),
   calendar_custom: z.strictObject({ season: SeasonSchema, solarTerm: SolarTermSchema, custom: text, etiquette: text }),
   sect_force: z.strictObject({ mandate: text, practice: text, customs: texts, boundary: text }),
   location_city: z.strictObject({ landscape: text, landmarks: texts, livelihoods: texts, hospitality: text }),
-  secret_realm: z.strictObject({ entryRealm: RealmStageSchema, window: text, dangers: texts, resources: texts }),
+  secret_realm: z.preprocess(normalizeEntryRealm, z.strictObject({ ...entryRealmFields, window: text, dangers: texts, resources: texts })),
   celestial_court: z.strictObject({ office: text, jurisdiction: texts, duties: texts, limits: texts }),
   underworld_reincarnation: z.strictObject({ office: text, procedure: texts, legacy: text, limits: texts }),
   npc_core: z.strictObject({
@@ -26,19 +39,21 @@ export const CATEGORY_BODY_SCHEMAS = {
   }),
   npc_archetype: z.strictObject({ occupation: text, surface: text, motive: text, contradiction: text, voice: text }),
   spirit_beast: z.strictObject({ habitat: text, habits: texts, intelligence: text, yields: texts, bond: text }),
-  art_technique: z.strictObject({
-    path: z.enum(['zheng', 'mo', 'neutral']), entryRealm: RealmStageSchema,
+  art_technique: z.preprocess(normalizeEntryRealm, z.strictObject({
+    path: z.enum(['zheng', 'mo', 'neutral']), ...entryRealmFields, grade: artGrade,
     practice: text, effects: texts, risks: texts,
-  }),
-  treasure_artifact: z.strictObject({ grade: TreasureGradeSchema, materials: texts, care: text, effect: text }),
+  })),
+  treasure_artifact: z.preprocess(normalizeNatalGrade, z.strictObject({
+    grade: TreasureGradeSchema, natal: z.boolean().optional(), materials: texts, care: text, effect: text,
+  })),
   herb_flora: z.strictObject({ habitat: text, season: text, nature: text, uses: texts }),
   material_ore: z.strictObject({ origin: text, properties: texts, processing: text, applications: texts }),
-  pill_medicine: z.strictObject({
-    entryRealm: RealmStageSchema, ingredients: texts, preparation: text, sensation: text, limits: texts,
-  }),
-  formation_array: z.strictObject({ materials: texts, anchor: text, exit: text, effect: text, failure: text }),
+  pill_medicine: z.preprocess(normalizeEntryRealm, z.strictObject({
+    ...entryRealmFields, grade: artGrade, ingredients: texts, preparation: text, sensation: text, limits: texts,
+  })),
+  formation_array: z.strictObject({ grade: artGrade, materials: texts, anchor: text, exit: text, effect: text, failure: text }),
   talisman_puppet_gu: z.strictObject({
-    art: z.enum(['talisman', 'puppet', 'gu', 'music_incense']), materials: texts,
+    art: z.enum(['talisman', 'puppet', 'gu', 'music_incense']), grade: artGrade, materials: texts,
     method: text, purpose: text, boundary: text,
   }),
   natal_talent: z.strictObject({ gift: text, benefits: texts, tradeoff: text, tell: text }),

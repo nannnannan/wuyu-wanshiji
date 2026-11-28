@@ -1,8 +1,11 @@
-import { nextRealmStage } from '@wuyu/shared';
+import { nextRealmStep } from '@wuyu/shared';
 import type { Intent } from '@wuyu/shared';
 import { assembleContext } from '../context/index.ts';
-import { RulingProposalSchema } from '../domain/ledger/index.ts';
+import { clipText } from '../context/budget/index.ts';
+import { RulingProposalSchema, breakthroughAttemptKey } from '../domain/ledger/index.ts';
 import type { AttemptGate, FrozenDice, Ruling } from '../domain/ledger/index.ts';
+import { realmPaceGate } from '../domain/state/read/index.ts';
+import type { Pace } from '../domain/state/read/index.ts';
 import type { ModelClient, PreparedContext, VerdictDraft } from './contracts/index.ts';
 
 const gentle = (reason: string, guidance: string, verdict: Ruling['verdict'] = 'soften'): Ruling =>
@@ -12,8 +15,9 @@ export function attemptGate(intent: Intent, prep: PreparedContext, input: string
   const { player, scene } = prep.snap.state;
   switch (intent) {
     case 'realm_claim': {
-      const next = nextRealmStage(player.realm);
-      return next ? { kind: 'breakthrough', subject: 'player', key: player.realm + '->' + next } : null;
+      const next = nextRealmStep(player.realm, player.realmPhase);
+      return next ? { kind: 'breakthrough', subject: 'player',
+        key: breakthroughAttemptKey({ major: player.realm, phase: player.realmPhase }, next) } : null;
     }
     case 'duel': {
       const present = [...scene.npcIds].sort();
@@ -33,7 +37,7 @@ export function attemptGate(intent: Intent, prep: PreparedContext, input: string
 
 export async function rule(input: {
   intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null;
-  prepared?: PreparedContext; router: ModelClient; signal: AbortSignal;
+  prepared?: PreparedContext; router: ModelClient; signal: AbortSignal; pace: Pace;
 }): Promise<VerdictDraft> {
   const { intent, gate, dice, cooldown, prepared, router, signal } = input;
   const base = { intent, gate, dice, model: null };
@@ -55,8 +59,14 @@ export async function rule(input: {
       const instructions = dice
         ? '代码骰固定为' + (dice.won ? '通过' : '未通过') + '。裁定不得改变骰果。'
         : '本次没有随机事件。';
+      const player = snap.state.player;
+      const next = intent === 'realm_claim' ? nextRealmStep(player.realm, player.realmPhase) : undefined;
+      const realmStep = next ? '若准许破境，realm.set 只能写 to=' + next.major
+        + (next.phase ? '、phase=' + next.phase : '，不填 phase') + '。' : '';
+      const paceGate = next ? realmPaceGate(input.pace, next.major, next.phase) : undefined;
       const result = await router.call({ profile: 'tiandao_judge', stream: false, signal, priority: 0, maxOutputTokens: 1200,
-        messages: [...context.messages, { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions }],
+        messages: [...context.messages, { kind: 'injection', depth: 0, label: 'tail',
+          text: '分诊：' + intent + '。' + instructions + realmStep + (paceGate ? '此小期条件：' + clipText(paceGate, 180) : '') }],
         output: { type: 'json', name: 'tiandao_ruling', schema: RulingProposalSchema } });
       const valid = !result.degradation && result.stopReason === 'end' ? RulingProposalSchema.safeParse(result.json) : undefined;
       if (valid?.success) { ruling = valid.data; model = result.target?.model ?? null; }

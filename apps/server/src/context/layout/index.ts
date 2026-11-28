@@ -32,7 +32,7 @@ export function macroValues(
   const location = scene.locationId ? view.get(scene.locationId) : undefined;
   return {
     player: clipText(snap.playerName ?? '玩家', 60),
-    'player.realm': realmName(player.realm),
+    'player.realm': realmName(player.realm, player.realmPhase ?? 'early'),
     'player.region': regions[scene.region],
     npc: director.main ? clipText(director.main.title, 60) : '',
     'npc.title': director.main ? clipText(snap.npcMeta?.[director.main.id]?.title ?? director.main.title, 60) : '',

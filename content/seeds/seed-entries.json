@@ -81,16 +81,17 @@
       "category": "realm_tribulation",
       "title": "炼气入门",
       "region": "global",
-      "summary_compact": "初学者先把一口气吐匀，再谈引灵入脉；九境各有功课，快不得也急不得。",
-      "content_core": "资深弟子教吐纳，多叫人来井边拎两桶水。肩背先松下来，人才知道什么叫气走得顺。炼气九境有各自的功课，熟了第一境也要照练下一境。心浮时少做一轮，不算把功课断掉。",
+      "summary_compact": "初学者先把一口气吐匀，再谈引灵入脉；四个小期各有功课，快不得也急不得。",
+      "content_core": "资深弟子教吐纳，多叫人来井边拎两桶水。肩背先松下来，人才知道什么叫气走得顺。炼气从初期到圆满，各有各的功课。初期的吐纳稳了，也要接着练，不能跳过中后两期。心浮时少做一轮，不算把功课断掉。",
       "body_json": {
-        "stage": "lianqi_1",
+        "stage": "lianqi",
         "signs": [
           "能察觉灵息进出",
           "吐纳后掌心微温"
         ],
         "lifespanYears": 100,
-        "trial": "初入门无飞升雷劫，先学会见疲则止；寿元为日常叙事基准而非保证。"
+        "trial": "初入门无飞升雷劫，先学会见疲则止；寿元为日常叙事基准而非保证。",
+        "phase": "early"
       },
       "keys": [
         {
@@ -107,14 +108,15 @@
         }
       ],
       "activation": "constant",
-      "importance": "S"
+      "importance": "S",
+      "version": 2
     },
     {
       "id": "realm.zhongtian.ascension",
       "category": "realm_tribulation",
       "title": "飞升雷劫",
       "region": "zhongtian",
-      "summary_compact": "元婴修士经雷劫并过问心，才有资格踏入中天人仙之境，旧缘并不随雷云散去。",
+      "summary_compact": "渡劫圆满的修士经雷劫与寂潮试心，才有资格踏入中天人仙之境，旧缘并不随雷云散去。",
       "content_core": "渡劫前可请故人护住山外道路，却无人能替应劫者回答那一道问心。它问的未必是生死大事，有时只是当年一封迟迟没回的信。应劫者能否承认仍有遗憾，比能不能背全戒律更要紧。过关之后，中天有人接引，也留有散居之地。",
       "body_json": {
         "stage": "renxian",
@@ -122,8 +124,8 @@
           "雷后界门可辨",
           "能感到中天清浊两脉"
         ],
-        "lifespanYears": 1200,
-        "trial": "元婴之后经飞升雷劫与问心关，方列人仙。"
+        "lifespanYears": null,
+        "trial": "渡劫圆满，经飞升雷劫与寂潮试心，方列人仙。人仙与天地同寿。"
       },
       "keys": [
         {
@@ -140,7 +142,8 @@
         }
       ],
       "importance": "A",
-      "realm_visibility": 8
+      "realm_visibility": 2,
+      "version": 2
     },
     {
       "id": "heart.global.one_lamp",
@@ -401,7 +404,8 @@
         }
       ],
       "importance": "A",
-      "realm_visibility": 9
+      "realm_visibility": 3,
+      "version": 2
     },
     {
       "id": "sect.dongcang.xuanxiao",
@@ -547,7 +551,7 @@
       "summary_compact": "云梦泽春潮退后三晚能见芦镜入口，结伴持灯入内，认不清影子就原路退。",
       "content_core": "洞天把人的脚步倒映成先行的影。有新弟子跟着自己的影快走，直到下水才觉冷，于是后来人都用系着短绳的木灯辨真火。浅湾生沉露竹，三晚太短，不值得为多一截竹子把同伴留在回潮里。",
       "body_json": {
-        "entryRealm": "lianqi_6",
+        "entryRealm": "lianqi",
         "window": "春潮稳退后三夜，风起提前撤回。",
         "dangers": [
           "水镜误导方向",
@@ -556,7 +560,8 @@
         "resources": [
           "沉露竹",
           "镜边露水"
-        ]
+        ],
+        "entryPhase": "middle"
       },
       "keys": [
         {
@@ -573,7 +578,8 @@
         }
       ],
       "location_id": "loc.dongcang.yunmeng",
-      "realm_visibility": 3
+      "realm_visibility": 0,
+      "version": 2
     },
     {
       "id": "court.zhongtian.xunjie",
@@ -614,8 +620,9 @@
       ],
       "location_id": "loc.zhongtian.idle_step",
       "alignment": "tianting",
-      "realm_visibility": 9,
-      "importance": "A"
+      "realm_visibility": 3,
+      "importance": "A",
+      "version": 2
     },
     {
       "id": "underworld.zhongtian.ferry",
@@ -654,8 +661,9 @@
       ],
       "location_id": "loc.zhongtian.idle_step",
       "alignment": "difu",
-      "realm_visibility": 9,
-      "importance": "A"
+      "realm_visibility": 3,
+      "importance": "A",
+      "version": 2
     },
     {
       "id": "npc.dongcang.gu_changyuan",
@@ -698,13 +706,14 @@
       "summary_compact": "苏晚晴的本命断剑，现有旧柄与一线寒光。温养靠日常，不靠临阵求奇效。",
       "content_core": "剑短了半截，收鞘时仍要让开一指，免得碰钝断口。这把剑的寒意适合截住一时乱气，很少拿来炫耀。苏晚晴每次归渡都擦旧柄，早课时可用普通木剑先把步子练匀。",
       "body_json": {
-        "grade": "natal",
+        "grade": "fabao",
         "materials": [
           "旧玄铁",
           "青霜剑柄"
         ],
         "care": "擦干剑柄，以平稳吐纳温养，不用旁人寿元弥补断痕。",
-        "effect": "能暂稳近身紊乱的灵气，器主若心乱也会失准。"
+        "effect": "能暂稳近身紊乱的灵气，器主若心乱也会失准。",
+        "natal": true
       },
       "keys": [
         {
@@ -721,7 +730,8 @@
         }
       ],
       "alignment": "zheng",
-      "importance": "A"
+      "importance": "A",
+      "version": 2
     },
     {
       "id": "npc.dongcang.su_wanqing",
@@ -939,7 +949,7 @@
       "content_core": "听雨剑息的一课只有三次慢起剑。雨点刚匀时教人觉察手腕，骤急时反而收剑等它落过去。遇见停雨就记自己的脚步，换个地方仍可练，并不因此凭空通晓秘传神通。",
       "body_json": {
         "path": "zheng",
-        "entryRealm": "lianqi_2",
+        "entryRealm": "lianqi",
         "practice": "分三次慢起剑，靠短促滴答校验吐纳，不追每一下雨点。",
         "effects": [
           "稳住起式脚力",
@@ -948,7 +958,8 @@
         "risks": [
           "呼吸急促时硬练会眩晕",
           "受伤时停练"
-        ]
+        ],
+        "entryPhase": "early"
       },
       "keys": [
         {
@@ -965,7 +976,8 @@
         }
       ],
       "faction_id": "sect.dongcang.xuanxiao",
-      "alignment": "zheng"
+      "alignment": "zheng",
+      "version": 2
     },
     {
       "id": "art.beihai.warmwick",
@@ -976,7 +988,7 @@
       "content_core": "运气的人往灯心念出想护住的那件小事，微火足够引下一条船回港。火势回敛后不该再催，带过课的人给修者端热粥，守到掌心回暖才让他独自回去。",
       "body_json": {
         "path": "mo",
-        "entryRealm": "lianqi_7",
+        "entryRealm": "lianqi",
         "practice": "回想约好的归期，一次短运后换人接灯。",
         "effects": [
           "护住已点的灯芯免于潮风",
@@ -985,7 +997,8 @@
         "risks": [
           "久撑会出现手麻与疲劳",
           "休息不足不能重复点灯"
-        ]
+        ],
+        "entryPhase": "late"
       },
       "keys": [
         {
@@ -1002,7 +1015,8 @@
         }
       ],
       "faction_id": "sect.beihai.xuanzhu",
-      "alignment": "mo"
+      "alignment": "mo",
+      "version": 2
     },
     {
       "id": "herb.nanman.sixiu",
@@ -1080,7 +1094,7 @@
       "summary_compact": "用四袖草的温洗汤为受寒手脚回温，不是破境药。发热或起疹就即停。",
       "content_core": "陶锅里的汤清淡，先舀到薄瓷盏里，等能稳稳握住再倒进盆。蛊宗的药童把最小一块柔布留给后来的伤客，手脚仍没知觉或出了疹便停下，请会诊的人接手。",
       "body_json": {
-        "entryRealm": "lianqi_1",
+        "entryRealm": "lianqi",
         "ingredients": [
           "herb.nanman.sixiu",
           "干净温水"
@@ -1091,7 +1105,8 @@
           "只作叙事内的外用温洗",
           "不能替代治创或破境",
           "出现不适应停止"
-        ]
+        ],
+        "entryPhase": "early"
       },
       "keys": [
         {
@@ -1107,7 +1122,8 @@
           "kind": "alias"
         }
       ],
-      "faction_id": "sect.nanman.guzong"
+      "faction_id": "sect.nanman.guzong",
+      "version": 2
     },
     {
       "id": "formation.xihuang.shelter",

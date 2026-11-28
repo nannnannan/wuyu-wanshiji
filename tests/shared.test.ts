@@ -24,7 +24,7 @@ const labels = [
 ];
 const bodies = {
   law_cosmology: { principle: '执念为源', scope: ['五域'], limits: [] },
-  realm_tribulation: { stage: 'lianqi_3', signs: ['观息'], lifespanYears: 100, trial: '问心' },
+  realm_tribulation: { stage: 'lianqi', signs: ['观息'], lifespanYears: 100, trial: '问心' },
   obsession_heart: { motif: '故友未归', trigger: '灯灭', states: ['澄明'], release: '系舟' },
   calendar_custom: { season: 0, solarTerm: 23, custom: '看灯', etiquette: '留座' },
   sect_force: { mandate: '护山', practice: '守夜', customs: ['晨练'], boundary: '不扰民居' },
@@ -38,11 +38,11 @@ const bodies = {
   },
   npc_archetype: { occupation: '舵手', surface: '沉默', motive: '等人', contradiction: '怕离别', voice: '请上船。' },
   spirit_beast: { habitat: '云窟', habits: ['听雨'], intelligence: '聪慧', yields: ['羽'], bond: '另留一盏' },
-  art_technique: { path: 'neutral', entryRealm: 'lianqi_8', practice: '凝息', effects: ['宁静'], risks: ['勿贪多'] },
-  treasure_artifact: { grade: 'faqi', materials: ['油纸'], care: '阴凉', effect: '挡雨' },
+  art_technique: { path: 'neutral', entryRealm: 'lianqi', practice: '凝息', effects: ['宁静'], risks: ['勿贪多'] },
+  treasure_artifact: { grade: 'fanqi', materials: ['油纸'], care: '阴凉', effect: '挡雨' },
   herb_flora: { habitat: '溪谷', season: '清明', nature: '微凉', uses: ['煎茶'] },
   material_ore: { origin: '南山', properties: ['清韧'], processing: '晒干', applications: ['制匣'] },
-  pill_medicine: { entryRealm: 'lianqi_1', ingredients: ['青叶'], preparation: '煎煮', sensation: '清润', limits: ['勿过量'] },
+  pill_medicine: { entryRealm: 'lianqi', ingredients: ['青叶'], preparation: '煎煮', sensation: '清润', limits: ['勿过量'] },
   formation_array: { materials: ['云石'], anchor: '八风', exit: '北门', effect: '聚灵', failure: '雾散' },
   talisman_puppet_gu: { art: 'music_incense', materials: ['松墨'], method: '画符', purpose: '安神', boundary: '不强求' },
   natal_talent: { gift: '药心', benefits: ['闻香'], tradeoff: '易困', tell: '掌温' },
@@ -99,15 +99,15 @@ describe('L0 taxonomy, lore and realm contracts', () => {
     }).success).toBe(false);
   });
 
-  it('keeps 15 unique progression ranks while persisting only the 13 visibility ordinals', () => {
+  it('keeps 13 unique major ranks and persists those same 13 visibility ordinals', () => {
     expect(REALM_LADDER.map(({ id }) => id)).toEqual([
-      'lianqi_1', 'lianqi_2', 'lianqi_3', 'lianqi_4', 'lianqi_5', 'lianqi_6', 'lianqi_7', 'lianqi_8', 'lianqi_9',
-      'zhuji', 'jindan', 'yuanying', 'renxian', 'dixian', 'tianxian',
+      'lianqi', 'zhuji', 'jindan', 'yuanying', 'huashen', 'lianxu', 'heti', 'dacheng', 'dujie',
+      'renxian', 'dixian', 'tianxian', 'zhenxian',
     ]);
-    expect(REALM_STAGES.map(realmRank)).toEqual(Array.from({ length: 15 }, (_, i) => i));
+    expect(REALM_STAGES.map(realmRank)).toEqual(Array.from({ length: 13 }, (_, i) => i));
     expect(REALM_STAGES.map(nextRealmStage)).toEqual([...REALM_STAGES.slice(1), undefined]);
     expect(REALM_VISIBILITY_ORDINALS).toEqual(Array.from({ length: 13 }, (_, i) => i));
-    expect(REALM_STAGES.map(realmVisibility)).toEqual([0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(REALM_STAGES.map(realmVisibility)).toEqual(REALM_VISIBILITY_ORDINALS);
     expect(REALM_STAGES.every((stage) => RealmVisibilitySchema.safeParse(realmVisibility(stage)).success)).toBe(true);
     expect(RealmStageSchema.safeParse(2).success).toBe(false);
     expect(RealmVisibilitySchema.safeParse(13).success).toBe(false);
@@ -162,7 +162,7 @@ describe('State and context contracts', () => {
       { op: 'relation.step', a: 'a', b: 'b', dir: -1, why: '争执' },
       { op: 'item.add', target: 'player', item: { id: 'item.a', count: 1 }, provenance: '赠礼' },
       { op: 'item.remove', target: 'player', itemId: 'item.a', why: '消耗' },
-      { op: 'realm.set', target: 'player', to: 'lianqi_3' },
+      { op: 'realm.set', target: 'player', to: 'lianqi', phase: 'early' },
       { op: 'flag.set', key: 'flag', value: false },
       { op: 'bond.add', bond: { a: 'a', b: 'b', kind: 'first_meet', summary: '于渡口相逢' } },
       { op: 'entity.spawn', draft: {
