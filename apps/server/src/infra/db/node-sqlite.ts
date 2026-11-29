@@ -48,6 +48,7 @@ export function openReadonlyDb(file: string): ReadonlyDb {
     const allowedPragmas = new Set([
       'data_version', // FTS5 reads this internally when checking its index.
       'foreign_keys', 'journal_mode', 'user_version', 'query_only', 'recursive_triggers',
+      'foreign_key_check', 'quick_check',
     ]);
     connection.setAuthorizer((action, arg1, arg2) => {
       if (action === constants.SQLITE_SELECT || action === constants.SQLITE_READ
@@ -85,6 +86,7 @@ export function openWritableDb(file: string): Db {
     const db: RebuildDb = {
       access: 'write',
       ...readerMethods(connection),
+      get isTransaction() { return connection.isTransaction; },
       prepare: (sql) => {
         const statement = connection.prepare(sql);
         return Object.freeze({ ...readStatement(statement), run: statement.run.bind(statement) });

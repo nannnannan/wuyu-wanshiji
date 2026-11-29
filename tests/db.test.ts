@@ -86,10 +86,10 @@ describe('world-v2, save migrations and real SQLite database capabilities', () =
 
   it('creates the full schema including 24 distinct seed bodies and the shared canon body, with stable migration rows', () => {
     const { db } = writable();
-    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 2, loreRevision: 0 });
+    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 3, loreRevision: 0 });
     const ledger = db.all('SELECT * FROM schema_migrations');
-    expect(ledger).toEqual([1, 2].map((version) => ({ version, applied_at: expect.any(String) })));
-    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 2, loreRevision: 0 });
+    expect(ledger).toEqual([1, 2, 3].map((version) => ({ version, applied_at: expect.any(String) })));
+    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 3, loreRevision: 0 });
     expect(db.all('SELECT * FROM schema_migrations')).toEqual(ledger);
     assertStrict(db, [
       'meta', 'lore_categories', 'lore_entries', 'lore_keys', 'lore_relations', 'canon_facts',
@@ -116,7 +116,7 @@ describe('world-v2, save migrations and real SQLite database capabilities', () =
       expect(schema).toMatchObject({ type: 'object', additionalProperties: false });
       expect(schema.required.length).toBeGreaterThan(0);
     }
-    expect(db.get('PRAGMA user_version')).toEqual({ user_version: 2 });
+    expect(db.get('PRAGMA user_version')).toEqual({ user_version: 3 });
     expect(db.get('PRAGMA foreign_keys')).toEqual({ foreign_keys: 1 });
     expect(db.get('PRAGMA journal_mode')).toEqual({ journal_mode: 'wal' });
     expect(db.get('PRAGMA recursive_triggers')).toEqual({ recursive_triggers: 1 });
@@ -135,15 +135,15 @@ describe('world-v2, save migrations and real SQLite database capabilities', () =
     expect(() => migrateWorldMaster(failing)).toThrow('simulated taxonomy failure');
     expect(objects(db, 'table')).toHaveLength(0);
     expect(db.get('PRAGMA user_version')).toEqual({ user_version: 0 });
-    expect(migrateWorldMaster(db).schemaVersion).toBe(2);
+    expect(migrateWorldMaster(db).schemaVersion).toBe(3);
   });
 
   it.each(['ledger', 'native', 'meta'])('rejects a future version from the %s marker', (marker) => {
     const { db, file } = writable();
     migrateWorldMaster(db);
-    if (marker === 'ledger') db.run('INSERT INTO schema_migrations VALUES (?, ?)', 3, stamp);
-    else if (marker === 'native') db.exec('PRAGMA user_version = 3');
-    else db.run("UPDATE meta SET value = '3' WHERE key = 'schema_version'");
+    if (marker === 'ledger') db.run('INSERT INTO schema_migrations VALUES (?, ?)', 4, stamp);
+    else if (marker === 'native') db.exec('PRAGMA user_version = 4');
+    else db.run("UPDATE meta SET value = '4' WHERE key = 'schema_version'");
     expect(() => migrateWorldMaster(db)).toThrow('Unsupported future database schema version');
     expect(() => openWorldMasterReadonly(file)).toThrow('Unsupported future database schema version');
     expect(db.get("SELECT value FROM meta WHERE key = 'lore_revision'")?.value).toBe('0');

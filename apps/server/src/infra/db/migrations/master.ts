@@ -24,17 +24,21 @@ export function migrateWorldMaster(db: Db): { schemaVersion: number; loreRevisio
       applyV1(db, 'world', at, { lore_revision: '0', taxonomy_version: '1', embedding_model: '', embedding_dim: '0' });
       seedCategories(false);
     }
-    db.exec(readFileSync(new URL('world-v2.sql', import.meta.url), 'utf8'));
-    seedCategories(true);
-    const update = db.prepare('UPDATE lore_entries SET content_hash = ?, public_tokens = ? WHERE id = ?');
-    for (const { id, content_core } of db.all('SELECT id, content_core FROM lore_entries')) {
-      if (typeof id !== 'string' || typeof content_core !== 'string') throw new Error('Invalid world public body');
-      update.run(createHash('sha256').update(content_core).digest('hex'), estimateTokens(content_core), id);
+    if (version < 2) {
+      db.exec(readFileSync(new URL('world-v2.sql', import.meta.url), 'utf8'));
+      seedCategories(true);
+      const update = db.prepare('UPDATE lore_entries SET content_hash = ?, public_tokens = ? WHERE id = ?');
+      for (const { id, content_core } of db.all('SELECT id, content_core FROM lore_entries')) {
+        if (typeof id !== 'string' || typeof content_core !== 'string') throw new Error('Invalid world public body');
+        update.run(createHash('sha256').update(content_core).digest('hex'), estimateTokens(content_core), id);
+      }
+      db.run("UPDATE meta SET value = ? WHERE key = 'taxonomy_version'", String(TAXONOMY_VERSION));
+      db.run('INSERT INTO schema_migrations VALUES (2, ?)', at);
     }
-    db.run("UPDATE meta SET value = ? WHERE key = 'taxonomy_version'", String(TAXONOMY_VERSION));
-    db.run("UPDATE meta SET value = '2' WHERE key = 'schema_version'");
-    db.run('INSERT INTO schema_migrations VALUES (2, ?)', at);
-    db.exec('PRAGMA user_version = 2');
+    db.exec(readFileSync(new URL('world-v3.sql', import.meta.url), 'utf8'));
+    db.run("UPDATE meta SET value = '3' WHERE key = 'schema_version'");
+    db.run('INSERT INTO schema_migrations VALUES (3, ?)', at);
+    db.exec('PRAGMA user_version = 3');
     return result();
   });
 }

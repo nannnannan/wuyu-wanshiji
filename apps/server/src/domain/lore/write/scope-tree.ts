@@ -41,6 +41,7 @@ export function readScopeTree(file = DEFAULT_SCOPE_TREE): ScopeTreeRules {
 
 export interface ScopeLore {
   id: string; category: CategoryCode; region: Region; location_id: string | null; faction_id: string | null;
+  fromPack?: boolean;
 }
 export interface ScopePlan {
   nodes: readonly Scope[];
@@ -51,7 +52,8 @@ export const memberKey = ({ scope_id, lore_id, role }: ScopeMember): string => J
 const isPerson = (category: CategoryCode) => category === 'canon_fig' || category === 'npc_core' || category === 'npc_archetype';
 const contextRole = (entry: ScopeLore): ScopeMemberRole => entry.category === 'canon_era' ? 'history' : 'landmark';
 
-export function deriveScopes(entries: readonly ScopeLore[], refs: readonly CanonRef[], tree: ScopeTreeRules): ScopePlan {
+export function deriveScopes(entries: readonly ScopeLore[], refs: readonly CanonRef[], tree: ScopeTreeRules,
+  extraMembers: readonly ScopeMember[] = []): ScopePlan {
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   const nodes = new Map<ScopeId, Scope>();
   const owningScopes = new Map<string, Scope[]>();
@@ -67,15 +69,24 @@ export function deriveScopes(entries: readonly ScopeLore[], refs: readonly Canon
   const { locationCategories, factionCategories, excludeLocations, excludeFactions, parentOverrides, crossRegion } = tree.derive;
   const noLocation = new Set(excludeLocations);
   const noFaction = new Set(excludeFactions);
+  const crossRegionIds = new Set(crossRegion);
+  const waihai = new Set(extraMembers.filter(({ scope_id }) => scope_id === 'region:waihai').map(({ lore_id }) => lore_id));
   const regionalParent = (entry: ScopeLore) => entry.region === 'global' ? undefined : nodes.get('region:' + entry.region)?.id;
   for (const entry of entries) {
     const kind = locationCategories.includes(entry.category) && !noLocation.has(entry.id) ? 'location'
       : factionCategories.includes(entry.category) && !noFaction.has(entry.id) ? 'faction' : undefined;
     if (!kind) continue;
-    const parent = parentOverrides[entry.id] ?? regionalParent(entry);
+    let parent = parentOverrides[entry.id] ?? regionalParent(entry);
+    if (!parent && entry.fromPack && entry.region === 'global') {
+      const offshore = waihai.has(entry.id) || (entry.location_id !== null && waihai.has(entry.location_id));
+      parent = offshore && nodes.has('region:waihai') ? 'region:waihai' : 'region:global';
+      // Keep a genuine global pack scope in the L0 → L1 → L2 hierarchy without assigning it a homeland.
+      if (!nodes.has(parent)) addScope({ id: parent, kind: 'region', level: 1, parent: 'heaven',
+        region: 'global', lore_id: null, cross_region: 0 });
+    }
     if (!parent) continue; // No invented homeland for a genuinely global entry. Report it if it has no affiliation.
     const id = ScopeIdSchema.parse(kind + ':' + entry.id);
-    addScope({ id, level: 2, kind, parent, lore_id: entry.id, region: entry.region, cross_region: crossRegion.includes(entry.id) ? 1 : 0 });
+    addScope({ id, level: 2, kind, parent, lore_id: entry.id, region: entry.region, cross_region: crossRegionIds.has(entry.id) ? 1 : 0 });
   }
   const members = new Map<string, ScopeMember>();
   const assigned = new Set<string>();
@@ -123,6 +134,9 @@ export function deriveScopes(entries: readonly ScopeLore[], refs: readonly Canon
     for (const scope of owningScopes.get(src) ?? []) {
       if (permitted(scope, other)) add(scope.id, dst, contextRole(other));
     }
+  }
+  for (const { scope_id, lore_id, role } of extraMembers) {
+    if (nodes.has(scope_id) && byId.has(lore_id)) add(scope_id, lore_id, role);
   }
   return {
     nodes: [...nodes.values()], members: [...members.values()],

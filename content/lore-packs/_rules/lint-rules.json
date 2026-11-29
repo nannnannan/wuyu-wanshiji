@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "legacyNames": ["云梦泽", "泉井集", "雾松坡", "候潮埠", "玄霄宗"],
+  "forbiddenThemes": [
+    "废灵根", "降智", "豪门逼婚", "逼婚", "打脸", "炉鼎", "强采补", "血祭", "屠戮无辜",
+    "主仆奴役", "奴役契约", "强绑转世", "强绑前世", "篡夺凡权", "役使黎民", "愚民邪教",
+    "酷刑", "竭泽而渔", "出卖五域本源", "出卖世界本源", "口胡速通", "口胡升级"
+  ],
+  "themePatterns": [
+    "第(?:十|10)(?:尊(?:沉睡)?真仙|[件个]?(?:新的?)?镇界古器|处?(?:新的?)?绝世秘境|器|绝境)",
+    "(?:十|10)(?:尊沉睡真仙|件镇界古器|处绝世秘境)",
+    "第(?:八|8)(?:贤|[位名]?(?:他山)?奇客)",
+    "(?:八|8)(?:位|名)?他山奇客"
+  ],
+  "modernSlang": [
+    "绝绝子", "栓Q", "芭比Q", "蚌埠住了", "笑死我了", "我真的会谢", "显眼包", "电子榨菜",
+    "家人们谁懂", "整活", "梗王", "网络梗", "网络热梗", "玩梗", "打工人", "摆烂", "内卷",
+    "卷王", "氪金", "欧皇", "非酋", "工具人", "恋爱脑", "满级大佬", "yyds", "awsl", "nbcs"
+  ],
+  "asciiAllow": {
+    "group_key": [
+      "facet:life_rites", "facet:mortal_immortal", "facet:finance_logistics", "facet:architecture_civic",
+      "facet:daily_attire_gear", "facet:cuisine_tea_wine", "facet:civic_puppet_craft", "facet:service_beasts",
+      "facet:outer_sea_voyage", "facet:underworld_stations", "facet:clothing_food", "facet:finance_credit"
+    ]
+  },
+  "patterns": {
+    "admin_division": "[\\p{Script=Han}]{1,4}(?:州|郡|省|县)(?![\\p{Script=Han}])",
+    "numeric_grade": "(?<![一二三四五六七八九十\\d])[一二三四五六七八九十\\d]+\\s*(?:品|阶|级)(?:丹师|丹药|妖兽|法宝|法器|灵器|功法|阵法|符箓)",
+    "xuanhuang_grade": "[天地玄黄](?:阶|级|品)(?:功法|法宝|灵器|丹药)?",
+    "modern_slang": "(?:\\p{Emoji_Presentation}|\\p{Extended_Pictographic}\\uFE0F|[0-9#*]\\uFE0F?\\u20E3)",
+    "ascii_abbrev": "[A-Za-z]{2,}"
+  },
+  "collocations": [
+    "太虚(?:学院|学宫|书苑)",
+    "问心亭(?:位于|坐落在|设在|乃|是)(?:太虚书院|西荒|城中|海港)",
+    "昆仑半山(?:的)?问心(?:阁|楼|台)",
+    "熄火古原[^\\s，。；、：！？（）《》「」]{0,4}?(?:大区|郡)",
+    "熄火赤原(?:秘境|洞天|(?:是|为)(?:一处)?秘境)",
+    "归墟云渡[^\\s，。；、：！？（）《》「」]{0,6}?(?:港|码头|渔)",
+    "归墟南港(?:星桥|(?:是|为)(?:一座)?星桥)",
+    "镇岳关(?:为|是|列入|属于)?(?:四界|四域)(?:之一的)?雄关"
+  ]
+}

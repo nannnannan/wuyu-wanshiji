@@ -157,30 +157,30 @@ export function draftCanon(source: CanonSource, mapping: CanonMapping): CanonDra
   return { entries, headings, downgradedIndexRefs };
 }
 
-type LeakDocument = { publicText: string; hiddenText: string };
+export type LeakDocument = { publicText: string; hiddenText: string };
 const termPattern = /^[\p{L}\p{N}][\p{L}\p{N}·\-]*$/u;
 const ordinarySentence = /^(?:严禁|绝不|绝无|不得|不许|不应|从不|每[一二三四五六七八九十百千0-9]+年)/u;
-const plain = (s: string) => normalizeKey(s.normalize('NFKC').replace(/[*`「」《》]/gu, ''));
-function candidates(entry: CanonDraft): Map<string, string> {
-  const blocked = new Set(entry.termRules.deny.map(plain));
+export const normalizeLeakText = (s: string) => normalizeKey(s.normalize('NFKC').replace(/[*`「」《》]/gu, ''));
+export function collectLeakCandidates(secret: string, rules: CanonDraft['termRules']): Map<string, string> {
+  const blocked = new Set(rules.deny.map(normalizeLeakText));
   const allowed = new Map<string, string>();
   const add = (raw: string, editorial = false) => {
     const value = raw.trim().replace(/^[「《]|[」》]$/gu, '').trim();
-    const key = plain(value);
+    const key = normalizeLeakText(value);
     if (termPattern.test(value) && [...key].length >= 3 && (editorial || !ordinarySentence.test(value))
       && !blocked.has(key) && !allowed.has(key)) allowed.set(key, value);
   };
-  const hidden = plain(entry.secret);
-  for (const term of entry.termRules.allow) if (hidden.includes(plain(term))) add(term, true);
+  const hidden = normalizeLeakText(secret);
+  for (const term of rules.allow) if (hidden.includes(normalizeLeakText(term))) add(term, true);
   for (const mark of [/\*\*([^\n*]+)\*\*/gu, /「([^」\n]+)」/gu, /《([^》\n]+)》/gu]) {
-    for (const match of entry.secret.matchAll(mark)) add(match[1]!);
+    for (const match of secret.matchAll(mark)) add(match[1]!);
   }
   return allowed;
 }
 
 /** One automaton makes document-frequency and public-overlap checks linear in the corpus, not entries × terms. */
-export function extractLeakTerms(entries: readonly CanonDraft[], seeds: readonly LeakDocument[]): Map<string, string[]> {
-  const perEntry = entries.map(candidates);
+export function extractLeakTerms(entries: readonly CanonDraft[], leakCorpus: readonly LeakDocument[]): Map<string, string[]> {
+  const perEntry = entries.map(({ secret, termRules }) => collectLeakCandidates(secret, termRules));
   const universe = new Set(perEntry.flatMap((terms) => [...terms.keys()]));
   const result = new Map<string, string[]>();
   if (!universe.size) return result;
@@ -189,8 +189,8 @@ export function extractLeakTerms(entries: readonly CanonDraft[], seeds: readonly
   const documentCounts = new Map<string, number>();
   const scan = (publicText: string, hiddenText: string) => {
     const seen = new Set<string>();
-    for (const { id } of ac.scan(plain(publicText))) { publiclySeen.add(id); seen.add(id); }
-    for (const { id } of ac.scan(plain(hiddenText))) seen.add(id);
+    for (const { id } of ac.scan(normalizeLeakText(publicText))) { publiclySeen.add(id); seen.add(id); }
+    for (const { id } of ac.scan(normalizeLeakText(hiddenText))) seen.add(id);
     for (const id of seen) documentCounts.set(id, (documentCounts.get(id) ?? 0) + 1);
   };
   for (const entry of entries) scan(
@@ -198,8 +198,8 @@ export function extractLeakTerms(entries: readonly CanonDraft[], seeds: readonly
       entry.body_json.belonging, entry.body_json.categoryLabel].join('\n'),
     entry.secret + '\n' + entry.meta,
   );
-  for (const seed of seeds) scan(seed.publicText, seed.hiddenText);
-  const size = entries.length + seeds.length;
+  for (const document of leakCorpus) scan(document.publicText, document.hiddenText);
+  const size = entries.length + leakCorpus.length;
   entries.forEach(({ id }, i) => {
     const eligible = [...perEntry[i]!].filter(([term]) => !publiclySeen.has(term) && (documentCounts.get(term) ?? 0) * 20 < size);
     if (eligible.length) result.set(id, eligible.slice(0, 12).map(([, term]) => term));

@@ -53,7 +53,7 @@ export class KeywordAutomaton {
   readonly #states: State[] = [{ next: new Map(), fail: 0, suffix: 0, keys: [] }];
   readonly #regex: { key: IndexedKey; pattern: RegExp }[] = [];
 
-  constructor(keys: readonly IndexedKey[], approvedRegex?: ReadonlySet<string>) {
+  constructor(keys: readonly IndexedKey[], approvedRegex?: ReadonlySet<string>, minLiteralLength: 1 | 2 = 2) {
     for (const key of keys) {
       if (key.kind === 'regex') {
         if (this.#regex.length >= 50) throw new Error('Lore index supports at most 50 regex keys');
@@ -62,7 +62,7 @@ export class KeywordAutomaton {
         continue;
       }
       const literal = normalizeKey(key.key);
-      if ([...literal].length < 2) throw new Error('Indexed literal lore keys need at least two characters');
+      if ([...literal].length < minLiteralLength) throw new Error('Indexed literal lore keys need at least two characters');
       let node = 0;
       for (let i = 0; i < literal.length; i++) {
         const char = literal[i]!;

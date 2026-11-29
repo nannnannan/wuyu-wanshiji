@@ -1,0 +1,50 @@
+{
+  "canon_facts": [
+    {
+      "predicate": "fixture_fact",
+      "entry_id": "law.global.test_alpha",
+      "subject": "law.global.test_alpha",
+      "object": "test_value",
+      "functional": true
+    },
+    {
+      "subject": "A",
+      "predicate": "fixture_fact",
+      "object": "test_m2",
+      "entry_id": "law.global.test_third"
+    }
+  ],
+  "entries": [
+    {
+      "title": "夹具法则丙",
+      "keys": [
+        {
+          "kind": "primary",
+          "key": "夹具法则丙"
+        }
+      ],
+      "id": "law.global.test_third",
+      "content_core": "FIXTURE_CORE_LAW_THIRD",
+      "summary_compact": "这是一条用来测试合并和索引的模拟记录。",
+      "body_json": {
+        "limits": [],
+        "principle": "fixture",
+        "scope": []
+      },
+      "region": "global",
+      "category": "law_cosmology"
+    }
+  ],
+  "lore_relations": [
+    {
+      "rel": "fixture_rel",
+      "dst": "law.global.test_alpha",
+      "src": "law.global.test_zeta"
+    },
+    {
+      "src": "law.global.test_third",
+      "dst": "law.global.test_zeta",
+      "rel": "fixture_other"
+    }
+  ]
+}

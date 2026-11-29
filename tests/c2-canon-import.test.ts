@@ -389,7 +389,7 @@ it('migrates real v1 seed bodies, gates, rowids, keys, facts, embeddings and bod
     const oldFts = db.all('SELECT rowid FROM lore_fts WHERE lore_fts MATCH ?', literal('玲珑塔'));
     const kept = Object.fromEntries(['lore_keys', 'lore_relations', 'canon_facts', 'lore_embeddings']
       .map((table) => [table, db.all('SELECT * FROM ' + table)]));
-    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 2, loreRevision: 7 });
+    expect(migrateWorldMaster(db)).toEqual({ schemaVersion: 3, loreRevision: 7 });
     expect(db.all('SELECT entry_id, body, gate_json FROM lore_secrets ORDER BY entry_id')).toEqual(legacy);
     expect(db.all('SELECT rowid FROM lore_fts WHERE lore_fts MATCH ?', literal('玲珑塔'))).toEqual(oldFts);
     for (const [table, old] of Object.entries(kept)) expect(db.all('SELECT * FROM ' + table)).toEqual(old);

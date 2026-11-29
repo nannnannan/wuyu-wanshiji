@@ -28,6 +28,7 @@ export interface ReadonlyDb extends DbReader {
 
 export interface Db extends DbReader {
   readonly access: 'write';
+  readonly isTransaction: boolean;
   prepare(sql: string): DbStatement;
   run(sql: string, ...params: DbValue[]): DbRunResult;
   exec(sql: string): void;

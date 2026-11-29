@@ -1,0 +1,58 @@
+{
+  "lore_relations": [
+    {
+      "rel": "fixture_rel",
+      "dst": "law.global.test_alpha",
+      "src": "law.global.test_zeta"
+    }
+  ],
+  "entries": [
+    {
+      "title": "夹具法则甲",
+      "keys": [
+        {
+          "kind": "primary",
+          "key": "夹具法则甲"
+        }
+      ],
+      "id": "law.global.test_zeta",
+      "content_core": "FIXTURE_CORE_LAW_ZETA",
+      "summary_compact": "这是一条用来测试合并和索引的模拟记录。",
+      "body_json": {
+        "limits": [],
+        "principle": "fixture",
+        "scope": []
+      },
+      "group_override": true,
+      "region": "global",
+      "category": "law_cosmology"
+    },
+    {
+      "title": "夹具法则乙",
+      "keys": [
+        {
+          "kind": "primary",
+          "key": "夹具法则乙"
+        }
+      ],
+      "id": "law.global.test_alpha",
+      "content_core": "FIXTURE_CORE_LAW_ALPHA",
+      "summary_compact": "这是一条用来测试合并和索引的模拟记录。",
+      "body_json": {
+        "limits": [],
+        "principle": "fixture",
+        "scope": []
+      },
+      "region": "global",
+      "category": "law_cosmology"
+    }
+  ],
+  "canon_facts": [
+    {
+      "predicate": "fixture_fact",
+      "entry_id": "law.global.test_alpha",
+      "subject": "law.global.test_alpha",
+      "object": "test_value"
+    }
+  ]
+}

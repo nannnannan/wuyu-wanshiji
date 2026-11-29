@@ -202,6 +202,32 @@ it('also rejects the local-name and object-alias forms of forwarding an imported
 });
 
 const secretModule = server + 'domain/lore/read/secret.ts';
+
+it('keeps pack commands and pack-domain modules transitively isolated from the private lore capability', { timeout: 30_000 }, () => {
+  const result = spawnSync(process.execPath, [cruiser, '--config', config, '--output-type', 'json', 'apps', 'packages'],
+    { cwd: WORKSPACE_ROOT, encoding: 'utf8', timeout: 15_000, maxBuffer: 8 * 1024 * 1024, windowsHide: true });
+  expect(result.error).toBeUndefined();
+  expect(result.status).toBe(0);
+  const report = JSON.parse(result.stdout) as { modules: { source: string; dependencies: { resolved: string }[] }[] };
+  const graph = new Map(report.modules.map(({ source, dependencies }) => [source, dependencies.map(({ resolved }) => resolved)]));
+  const roots = [...graph.keys()].filter((file) => file === server + 'cli/lore-packs.ts'
+    || file.startsWith(server + 'cli/lore-packs/') || file.startsWith(server + 'domain/lore/packs/'));
+  expect(roots).toContain(server + 'cli/lore-packs.ts');
+  expect(roots).toContain(server + 'cli/lore-packs/smoke.ts');
+  expect(roots).toContain(server + 'domain/lore/packs/index-build.ts');
+  const smokeEdges = graph.get(server + 'cli/lore-packs/smoke.ts') ?? [];
+  expect(smokeEdges).toContain(server + 'domain/lore/repository.ts');
+  expect(smokeEdges.filter((to) => to.startsWith('tests/') || to === server + 'infra/db/index.ts')).toEqual([]);
+  const seen = new Set<string>();
+  while (roots.length) {
+    const file = roots.pop()!;
+    if (seen.has(file)) continue;
+    seen.add(file);
+    roots.push(...graph.get(file) ?? []);
+  }
+  expect(seen.has(secretModule)).toBe(false);
+});
+
 const secretFixture = {
   [secretModule]: 'export const FullSecretCapability = 1, RegionSecretCapability = 2, SelfSecretCapability = 3;',
   [server + 'engine/judge.ts']: "import { FullSecretCapability } from '../domain/lore/read/secret.ts'; export const judge = FullSecretCapability;",

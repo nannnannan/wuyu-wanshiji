@@ -1,6 +1,6 @@
 import type { DbReader } from './types.ts';
 
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const SAVE_SCHEMA_VERSION = 4;
 export type DatabaseKind = 'world' | 'save';
 

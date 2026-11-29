@@ -3,6 +3,7 @@ export * from './api.ts';
 export * from './body.ts';
 export * from './common.ts';
 export * from './front.ts';
+export * from './lore-packs.ts';
 export * from './lore.ts';
 export * from './messages.ts';
 export * from './realm.ts';
