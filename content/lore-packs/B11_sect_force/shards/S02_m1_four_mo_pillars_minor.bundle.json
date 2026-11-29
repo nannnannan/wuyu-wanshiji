@@ -1,0 +1,2064 @@
+{
+  "entries": [
+    {
+      "id": "sect.global.four_mo_guardian_oath_hall",
+      "title": "魔道四擘护世血誓盟约堂",
+      "category": "sect_force",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-011",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "西荒赤霄、东苍幽月、北海孤星、南蛮红莲四擘十年轮值共掌的盟约堂，保存护世血誓全文、魔门收徒验心三问与肃清邪修公案。",
+      "content_core": "魔道四擘护世血誓盟约堂由西荒赤霄魔殿、东苍幽月魔阁、北海孤星魔宗与南蛮红莲无羁谷共同维系，不设固定总坛，按十年一轮在四宗山门石殿间移交铁匣与玄墨名册。堂中供奉心火分流纪初立、守堤同舟纪重刻的护世血誓全文：燃执破障唯斩强横与迷障，严守绝不加害无辜黎民、绝不借双修掠夺他人灵脉与寿元、绝不私售五域山河灵眼三条铁线。凡投奔四擘及各域侠魔山门的炼气、筑基少年，入门前多半须经盟约堂定下的验心三问，只察其胸中执念是否磊落、愿护何人、逢弱是否肯收手，不问家世寒微或灵根多寡。若四域出现冒用魔门名号欺压乡里、强掠行旅的邪修败类，盟约堂可径直签发赤心清理帖，由四宗合议共讨，追缴赃物归还苦主。盟约堂只裁底线大义，绝不替各宗干涉功法传承与收徒名额。",
+      "content_secret": "轮值铁匣底层压着四枚焦黑的燃灰盟印与一册极薄的同舟断誓暗录。暗录不载寻常邪修，专记历代四宗高阶长老中偶因久历沙场而生厌世暗念、险些响应极远虚空冷潮却在铸错前被同门及时截停的旧名讳。每逢十年换届，四宗掌教须在无窗石室共点残烛核对暗录，确认涉事者皆已送入照心镜静修或安稳归寂，严防虚空暗息借烈焰心火趁虚侵蚀。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world",
+          "macro.faction"
+        ]
+      },
+      "body_json": {
+        "mandate": "维系四擘护世血誓底线、统筹魔门收徒验心尺规与跨宗清肃邪道公案",
+        "practice": "不修独门功法，十年一轮于四擘石殿移交血誓原碑拓本与清肃卷宗，由四宗推举金丹以上执事共录案情",
+        "customs": [
+          "每十年冬至交接铁匣时，四宗掌教各饮半碗粗酒，余半碗洒在守堤英烈牌位前",
+          "新收外门弟子入册前须亲手按朱砂指印于血誓副本，知晓何事可狂、何线必守",
+          "凡清肃冒牌邪修所得无主资财，一律折成灵米与伤药送往就近凡人驿村"
+        ],
+        "boundary": "只掌底线铁律与跨宗联手缉恶，无权向四域中小魔门摊派供奉，亦不得干涉各宗私下与正道演武立约"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "四擘护世血誓盟约堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "护世血誓全文",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "魔门验心三问",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "四擘轮值铁匣",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.global.four_mo_discipline_tribunal",
+      "title": "四擘肃纪执法公所与赤心清理帖",
+      "category": "sect_force",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-011",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "魔道四擘合派铁面长老轮值驻守的肃纪公所，专司核发赤心清理帖缉拿害民邪修，并按护短不护恶的尺规惩处越线魔修。",
+      "content_core": "四擘肃纪执法公所直承护世血誓盟约堂授权，由赤霄、幽月、孤星、红莲四宗各遣两名元婴或化神境执法长老轮值三年，随案情奔走四域。公所最重护短而不护恶的分寸：若有魔门弟子在外被强横团伙构陷围杀，公所核明实情后先亮赤令护人，并责令行凶方公开赔礼；若查实确系自家门人仗修为欺凌凡民、强夺散修机缘，公所往往比正道律堂落手更快，当场削去门籍、封锁经脉，折价赔偿苦主损失，再押送北海照心冰窟外静思醒心。公所发出的赤心清理帖通传四域关市与四海云驿，凡见帖者无论正魔或散修皆可依帖协缉害民邪修，缉获后凭证领取公所备下的澄石酬谢。执法长老办案必须留存双方口供与乡邻证词，严禁凭传闻私刑处决，更不得借肃纪之名插手宗门内部切磋恩怨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "核发赤心清理帖追缉害民邪修，严裁魔门越线违律案，守住护短不护恶的江湖公信",
+        "practice": "合修封脉锁灵秘法与四域传讯赤符，执法长老出手以生擒验供为先，唯遇负隅拒捕伤民者方准当场击毙",
+        "customs": [
+          "赤心清理帖以朱砂写于玄铁薄片，事了后由办案长老当众熔毁并张榜告示结果",
+          "执法长老赴他域查案时必先向当地正道大宗或隐世圣手递拜帖通气，免生误会",
+          "遭误查错扣的无辜散修，公所须奉双倍澄石赔礼并手书清白凭据"
+        ],
+        "boundary": "不得越权裁断凡人古国刑狱与正道宗门家务，亦严禁刑讯逼供或隐匿自家亲传罪责"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "四擘肃纪执法公所",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤心清理帖",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "魔道护短不护恶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.global.four_domains_mo_post_network",
+      "title": "四域魔门互助总驿与逆命引路馆",
+      "category": "sect_force",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": "wy-v09-fac-011",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "散设于四界雄关关市与商道岔口的魔道互助驿馆网络，为寒门逆命游侠提供平价歇脚、疗伤换药与择宗引荐，与四海云驿互认路引。",
+      "content_core": "四域魔门互助总驿由魔道四擘与三十余家侠魔小宗合资筹建，在镇北、落日、青鸾、断云四界雄关关市及商道岔口各立分馆，门楣只挂一只素漆赤铜风灯，俗称逆命引路馆。它不隶属四海云驿，却与云驿互认商旅路引，专迎出身寒微、性情炽烈而不惯清规的孤行游侠与小魔门弟子。囊中羞涩的炼气、筑基旅人进馆歇脚，可免缴散晶宿费，只需留下一桩沿途见闻、替驿馆劈半日柴或护送一程凡人药车即可抵账；负伤归来的魔修还能以成本价换取百草药王谷外坊供货的止血散与定心茶。凡欲拜入四擘或合缘侠魔小宗的少年，馆主会先观其行止数日，再手书引荐木牌送往相应山门试心。馆内严禁持械斗殴与强逼入教，哪怕宿敌同席吃面也须把兵刃挂在门廊铜钩上。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "照应四域孤行侠魔与寒门游侠衣食伤药，并依性情引荐合缘山门而不强纳门下",
+        "practice": "主理跨域书信传递、基础吐纳纠偏与心火燥意初诊，馆主多由退隐金丹侠魔轮任",
+        "customs": [
+          "入夜后驿馆灶上常年温着一大锅杂粮肉粥，过路饥客不论正魔凡人皆可盛一碗",
+          "馆墙钉着各域侠魔小宗招徒告示与护商短工木签，供游侠自取自择",
+          "离馆启程时若逢雨雪，馆主常免费借出油布斗笠，约定下次路过随便哪家分馆归还即可"
+        ],
+        "boundary": "严禁在馆内拔刃寻仇、高利放贷或私扣旅人信件，未明底细的通缉邪修不得藏匿馆中"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "四域魔门互助总驿",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "逆命引路馆",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "魔门赤铜风灯驿",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "title": "赤霄魔殿断戟先贤堂与烈酒试锋礼",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "wy-v09-fac-012",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "赤霄魔殿坐落断戟峡北崖的先贤堂，奉守堤同舟纪十万英烈青铜名册，主持岁末赤原演武开坛烈酒礼与少殿主燃砂试锋旧制。",
+      "content_core": "赤霄魔殿断戟先贤堂凿于西荒熄火赤原断戟峡北崖红岩深处，由殿中退隐战修与断戟老守碑隔谷呼应。堂内铜壁镌刻着守堤同舟纪七昼夜死守孤城的先贤名录，凡战殁于熄火古原与荒潮防线的赤霄弟子、镇岳武院枪客及瀚海诸国边军，皆按同袍并列入册，绝不因修为高低或仙凡出身分排先后。每逢岁末赤原英雄演武启幕前夕，赤霄殿主与镇岳院长须先至堂前行三碗烈酒开坛礼：首碗敬无名凡卒，次碗敬并肩同舟袍泽，末碗由两宗参赛小辈共饮，约定台上全力对轰而不下阴手、台下同抬伤员共换金疮药。赤霄少殿主与亲传弟子晋阶金丹或元婴前，皆须赴堂后峡顶行燃砂试锋礼，持未开锋的红岩木戟在热风沙暴中独撑七关，既验战骨更磨急躁。当年少殿主烈红缨便是在此连闯七关后，先去替碑林老卒补齐了三块风化铭牌。",
+      "content_secret": "先贤堂供桌下方的黑铁夹格藏有一卷从未外泄的缺名战册，所载并非载入青铜壁的修士大能，而是守堤孤城七昼夜间冒死挑水送粮、连籍贯姓氏都失考的三千凡人驼夫与少年哨兵，册末唯以木炭画满粗拙水囊与驼铃记号。历代赤霄殿主接掌大印前一夜，必独宿堂中将这卷无字画册从头翻到尾，再以滚烫红岩砂烙在左掌心留疤，谨记魔殿炽烈战意究竟为谁而燃。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world",
+          "macro.faction"
+        ]
+      },
+      "body_json": {
+        "mandate": "奉祀守堤同舟英烈名册，主持正魔演武开坛烈酒礼与亲传弟子燃砂试锋历练",
+        "practice": "以红岩木戟在赤原狂沙中行七关试锋，兼修赤霄本门烈火戟法收放火候，务求千丈战相不惊十里民居",
+        "customs": [
+          "岁末祭碑礼首碗烈酒必先洒向凡人边军无名墓冢，再敬仙门先贤",
+          "试锋过关的弟子须亲手挑一担清泉洗刷十块旧战碑，方能领受本命赤霄神金坯料",
+          "演武场上击碎对手护甲者，赛后须按旧例请对方去换盏亭吃一锅大漠羊肉"
+        ],
+        "boundary": "严禁借试锋名义私斗夺命，亦不许将先贤名录拿去向瀚海诸国居功索税"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤霄断戟先贤堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤原演武烈酒礼",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "少殿主燃砂试锋",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "断戟峡先贤名录",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.chixiao_ember_nursery_hall",
+      "title": "赤霄魔殿火种堂与边关育孤规",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "faction_id": "wy-v09-fac-012",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "赤霄魔殿设于外坊换盏亭后坡的育孤学舍，收养西荒商路与边关战乱遗孤，授识字与谋生之艺，成年后去留自便绝不强迫入魔。",
+      "content_core": "赤霄魔殿火种堂建于西荒熄火赤原赤霄外坊换盏亭后坡，一排厚土红岩瓦房背风向阳，专门收养在西荒商道遭失智荒兽冲散、或于边关守城战殁卒伍留下的孤童。堂中经费全由赤霄魔殿长老自俸与西荒护商公账支应，另常有镇岳武院教头与神火城匠人顺道来兼课。火种堂立下三条硬规：第一，孩童未满十二岁前不授猛烈魔功，只教识字算账、寻辨暗沙泉眼、骑乘星驼与基础强身吐纳；第二，满十六岁成年后去留全凭自愿，愿拜赤霄外门练戟、愿投镇岳武院守关、愿去神火城打铁或回瑶光天池城做掌柜，堂中一概赠十枚澄石与一套新衣送行；第三，凡从火种堂走出的孩子，不论日后贫富或入正入魔，绝不许挟恩索报，只盼每年立秋捎一封平安简信回坡上挂红绳。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "抚育西荒边关与商路失散孤童，授其立足红尘的识字谋生本事而不挟恩束缚去路",
+        "practice": "童蒙阶段授基础导引吐纳、辨沙识水与木工铁匠杂艺，十六岁后方按个人意愿引荐至正魔各门或凡俗商行",
+        "customs": [
+          "堂前老胡杨树每逢立秋挂满各地旧童寄回的平安布条，殿主燕狂澜常独坐树下逐条细看",
+          "孤童初入堂先领一盏刻着乳名的陶泥油灯，离堂远行时灯盏留在窗台不灭三日",
+          "神火百炼坊外徒每季送来一车粗铁农具与铁锅，免费替火种堂更换旧厨具"
+        ],
+        "boundary": "严禁强迫受抚孤童立誓效忠赤霄魔殿，亦不许外坊弟子向堂内孩童灌输门户偏见"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤霄火种堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "西荒边关育孤规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "换盏亭后坡孤童舍",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.redrock_sandblade_camp",
+      "title": "红岩赤刃营",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.guyan_damo_kezhan",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "扎根西荒孤烟大漠客栈西侧赤谷的侠魔刀宗，修滚沙断风刀，以三成市价承接星驼险段护镖，遇劫凡民盐米车必无偿拔刀。",
+      "content_core": "红岩赤刃营坐落西荒孤烟大漠客栈西侧十里的风蚀红岩谷中，由三百年前几名因顶撞苛刻商主而出走的绿洲护镖刀客共创，尊赤霄魔殿为北邻挚友而自立山门，现由一位元婴境老刀魁领着百余名粗衣魔修。门下专修兵戈战道玄法《滚沙断风刀》，借大漠正午热浪淬炼厚背短刀，出刀刚猛迅疾，专破沙暴里的失智荒兽与流窜马匪。红岩赤刃营常年承接西荒星驼商队横穿赤沙险段的护镖差事，定规只收三成常价酒水钱，若遇沙匪抢劫凡民运粮运盐的骡马车，营中刀客分文不取便提刀截杀。门人刀鞘一律悬一块晒干胡杨木牌，客栈掌柜与驼队领班见牌便免其马草水钱。营规严禁无故拔刀吓唬凡商，更不准私扣商队遗落货物，违者由全营当众折断木牌逐出红岩谷。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以刚直短刀护持西荒星驼险段商路，济护凡民盐粮车队而不依附豪商",
+        "practice": "主修玄法《滚沙断风刀》与热沙淬体步，本命短刀多采西荒火铜混陨铁打制为灵器与法宝",
+        "customs": [
+          "出镖前全营在谷口摔碎一只粗陶碗，平安交货后再去孤烟客栈补买新碗",
+          "每逢秋分沙暴季，营中免费派两名练气老手驻守客栈井台替过客看护骆驼",
+          "刀鞘所挂胡杨木牌刻有本人小名与籍贯，若战死沙海便由同袍捎木牌回乡报信"
+        ],
+        "boundary": "严禁替商号夹带违禁灵矿或垄断镖路，与镇岳武院、昭阳剑阁巡哨相遇须互报行踪免生误斗"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "红岩赤刃营",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "滚沙断风刀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "胡杨木牌刀客",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.scarlet_furnace_fist_sect",
+      "title": "炎炉赤拳门",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.danxia_huoyu_kuangji",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "依西荒千灯丹霞岭火玉矿集南坡地热矿洞立寨的体修魔门，修地火淬骨拳，矿井塌方时常以肉身撑梁救出矿工。",
+      "content_core": "炎炉赤拳门扎在西荒千灯丹霞岭丹霞火玉矿集南坡的废弃地热老窑里，由早年开凿火玉矿的力工与神火城退下的外坊学徒共同结社，百余年来传成一座讲义气的体修小魔门。门下不重华丽兵刃，专修灵法《地火赤拳》与护背铁肩功，借老窑余热锤炼皮骨，筑基弟子便能徒手搬开千斤塌岩。矿集深井偶发地火倒灌或顶板松裂时，炎炉赤拳门弟子多半最先冲入烟尘，以脊背顶住木梁替矿工争出逃生空隙，事后从不索要重金，只收矿头递来的一把干枣与两壶凉茶。门规严禁弟子在矿集街市借酒挥拳欺负摊贩，若有人手痒生事，门主直接罚其去神火城力工温泉街替伤病老矿工挑水劈柴三个月，直到街坊点头才准回窑练拳。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "护持丹霞火玉矿集井下力工安危，以地火体修之术立足而不仗力凌弱",
+        "practice": "修灵法《地火赤拳》与赤砂揉筋诀，常借老窑地热温养气血，双臂多缠浸透耐火药汁的粗麻布",
+        "customs": [
+          "每逢小雪寒夜在窑口支起大铁锅煮全羊汤，矿集力工与神火城打铁学徒皆可免费入席",
+          "新入外门者先学井下听石辨裂的保命本事，满一年方准学破岩重拳",
+          "井下救人受伤的弟子，全门轮流替其照看家中老人与牲口"
+        ],
+        "boundary": "严禁插手矿脉采额争端或充当矿主私兵，更不得在神火百炼坊禁武地界挥拳试招"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "炎炉赤拳门",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "地火赤拳",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "丹霞护矿体修",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.starfall_wild_spear_band",
+      "title": "狂沙落星枪社",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xijimo_xingfeng_shiying",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "栖于西荒坠星西极漠避沙星风石营外围的侠魔枪社，修借风长枪散手，常年巡行磁砂洼敲钲引回迷途采陨铁散修。",
+      "content_core": "狂沙落星枪社盘踞在西荒坠星西极漠避沙星风石营西侧的半埋古石阵中，七八十名性情直爽的魔道枪修常年与星风为伴。社中无华贵殿宇，每人只守一顶抗风羊皮帐与一杆以坠星碎陨铁打尖的长枪，修习灵法《星风卷沙枪》，擅借西极漠凛冽磁风拔枪纵跃。每逢大风卷起磁砂遮蔽星象、令采陨铁散修的罗盘失灵时，枪社便分作四队沿磁砂落星洼外缘敲响大铜钲，循声把迷途客拉回石营烤火喝咸茶。社里不讲究论资排辈，谁这一年从黑沙暴里救回的人最多，冬至夜便坐炭盆主位亲手割肉分酒。枪社与轮值望星镇的昭阳剑阁亲传素来井水不犯河水，偶遇星渊外缘荒兽成群异动，两家便吹响骨哨并肩截杀，绝不互抢风头。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "于西极漠风暴季巡洼敲钲引路，救护迷途采陨铁散修并磨炼狂沙枪意",
+        "practice": "修灵法《星风卷沙枪》与磁砂听风诀，以零星碎陨铁配胡杨老杆自铸长枪",
+        "customs": [
+          "出帐巡洼必背一面三尺铜钲与两囊融冰盐茶，铜钲一响即报安全方位",
+          "冬至夜以救人多寡排座次，不看境界高低与入门早晚",
+          "救回的散修若囊中空空，只需留半把干沙枣或修补一根断帐绳便算结清"
+        ],
+        "boundary": "严禁越界私闯坠星古界残陆核心禁区，亦不得向受救散修强买陨铁矿石"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "狂沙落星枪社",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "西极漠敲钲枪修",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星风卷沙枪",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.hanhai_lone_lantern_pavilion",
+      "title": "胡杨孤灯堡",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "建于西荒胡杨古渠镇外死水林边的守水侠魔小宗，修胡杨枯荣劲蒸盐通渠，旱年抢修暗井水闸却只讨两坛胡杨酿挂枝。",
+      "content_core": "胡杨孤灯堡立在西荒瑶光绿洲道胡杨古渠镇外十里的枯死胡杨林边，灰石矮堡顶端终年挑着一盏防风赤灯。创堡先祖原是因抗议上游豪族截水而决裂出走的倔强魔修，后来带领几十名同样脾气硬的孤侠在此扎根。门人专修灵法《胡杨枯荣劲》，把魔道炽烈心火炼成一股耐旱韧劲，既能在沙暴里挥铁锹劈开板结盐碱土，也能借温热真气蒸散地下暗渠的毒盐雾气。平日堡中人极少进镇寒暄，每逢西荒大旱或古渠塌堵，堡主便领全堡提灯连夜下井清淤补闸，保住下游胡杨古渠镇与瀚海农田的命脉。事毕绝不收官府赏银与田亩，只让镇老在堡门枯胡杨枝头挂两坛新酿胡杨酒，待秋夜全堡对月分饮。堡规明禁截断下游水源或向农人索取水税。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "疏通维护瑶光绿洲道地下暗渠与古井，守住大漠边镇春灌活水",
+        "practice": "修灵法《胡杨枯荣劲》与辟盐火息术，本命器多为可掘岩亦可御敌的玄铁短锹与赤铜水灯",
+        "customs": [
+          "每次修通暗渠后只在堡门枯枝取走镇民所挂两坛胡杨酒，多余谢礼一概退回",
+          "夜巡水渠时腰挂赤铜风灯，绿洲夜行人望见红灯便知近处必有可饮甜井",
+          "堡中弟子若在镇上与人争执，先罚挑满十口公用蓄水缸再论是非"
+        ],
+        "boundary": "绝不借护水之功干预瀚海诸国城政，亦严禁私蓄暗河灵泉高价倒卖"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "胡杨孤灯堡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "胡杨枯荣劲",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "古渠守水侠魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.ironanvil_duel_hall",
+      "title": "铁砧问戟武堂",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chiyan_xunshao_shibao",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "倚西荒赤岩双宗巡哨石堡东坡而筑的正道重兵小宗，与赤霄魔殿及红岩赤刃营共用校场拆招换药，素有正魔演武旧谊。",
+      "content_core": "铁砧问戟武堂坐落西荒熄火赤原赤岩双宗巡哨石堡东坡，由昔年镇岳武院退隐护商教头所建，属西荒重兵正道小山门，与赤霄魔殿外坊及红岩赤刃营比邻三百余年。武堂弟子修玄法《铁砧镇岳枪》，身法沉稳厚重，最缺一股破阵锐气；而魔道战修招式炽烈，久练容易心火浮躁。三家先辈索性在石堡北侧合修一座青石校场，立下白日拆招问戟、入夜共换金疮药的旧谊。铁砧武堂弟子每逢冲击筑基或金丹前，惯例拎一坛天池淬体酒步行到赤霄外坊，找魔修同辈实打实对轰三十合以磨去骄惰之气，败者不恼、胜者扶人。逢荒兽潮逼近赤岩关道，武堂与两家魔门合吹铜角并肩顶在最前，从不因正魔名号互相猜忌。堂规严禁切磋动用破脉毒器，亦不许外人借正道名义挑唆三家旧交。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以沉稳重枪协守赤岩商道，借正魔同场演武互磨心性与兵戈火候",
+        "practice": "主修兵戈战道玄法《铁砧镇岳枪》与重甲桩功，常请赤霄魔修与红岩刀客喂招试锋",
+        "customs": [
+          "弟子破境前必携天池淬体酒赴赤霄外坊约战三十合，切磋点到为止",
+          "每逢谷雨与霜降两度合修校场石板，正魔三家同吃一顿大锅炖驼肉",
+          "堂中常备镇岳静心茶与赤霄火膏，凡受伤魔修登门讨药皆一视同仁"
+        ],
+        "boundary": "演武严禁私带暗伤毒器与留后手废人道基，亦不介入魔门内部肃纪家务"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "铁砧问戟武堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤岩正魔共场演武",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "铁砧镇岳枪",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "title": "幽月魔阁暗峰月会与重诺契堂",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": "wy-v09-fac-013",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "幽月魔阁设于扶风暗峰银月水榭的重诺契堂，统筹中秋暗峰月下剑会、执掌百年重诺簿，并联络翠影听风剑庵、荷影醉笛水榭等东苍雅魔。",
+      "content_core": "幽月魔阁暗峰月会与重诺契堂筑于东苍扶风青原幽月暗峰外缘的银月地下河水榭，廊檐夜悬素银风灯，是幽月魔阁对外立诺与邀客论剑的雅席。重诺契堂执掌阁中流传百年的银笺重诺簿：凡托付幽月魔修护送孤本、寻访失散故人或代守山谷旧墓者，皆可携一枚信物入堂立契。成约前执事必先核明三事，即所托绝不伤害无辜、绝不涉景明古朝权争、绝不背离护世血誓；一旦落印，纵隔百年风雪亦必履诺。若托付人中途变节作恶，契堂则当面焚笺退回信物，两不相欠。每逢中秋前后，契堂主持扶风暗峰月下剑会，广邀翠影听风剑庵、荷影醉笛水榭等东苍魔修雅门，亦发素帖请青霄剑宗与书画剑族剑客携酒过招，场上只凭剑光分雅俗，不以阵营定座次。",
+      "content_secret": "契堂寒玉暗匣最底压着半张被梅露浸黄的缺页契签，记着百年前一名幽月外门执事受托护送故友幼女南下青溪书城却连人带剑凭空失踪的旧案，签角拓有一枚细小的青铜竹节印纹。当代阁中唯陆星沉与私下追查此案的苏辞月见过这半张签条，对外簿册只以梅雨朽损四字略过，以免惊动隐在幕后的旧线。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world",
+          "macro.faction"
+        ]
+      },
+      "body_json": {
+        "mandate": "核验与履践幽月百年重诺契，主持扶风暗峰中秋月下剑会并联络东苍雅魔诸门",
+        "practice": "兼修兵戈战道暗影窄剑与心魂情道幻月辨心诀，能察托付者言辞虚实",
+        "customs": [
+          "重诺契以银粉书于青竹素笺，一式两份，履诺后由托付人与执事共沉银月水潭",
+          "暗峰月下剑会不设金银彩头，拔得头筹者唯获阁主亲题折扇一柄与青溪新酒一坛",
+          "受邀赴会的青霄剑宗弟子下山时，契堂必回赠一包暗峰采制的银露冷茶"
+        ],
+        "boundary": "严禁承接买凶刺杀、夺宝构陷与朝堂密谋类委托，不得以重诺之名逼迫门人违背本心"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽月重诺契堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "扶风暗峰月下剑会",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "幽月百年重诺簿",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.bamboo_shadow_sword_hermitage",
+      "title": "翠影听风剑庵",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhuhai_tingfeng_station",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "隐于东苍扶风青原竹海听风驿深处的冷峻剑修魔门，修听竹截风剑，冬夜常暗中巡乡替孤寡老屋补瓦放炭而不留名号。",
+      "content_core": "翠影听风剑庵掩映在东苍扶风青原竹海听风驿西侧千亩青竹坡间，竹篱素瓦，清寂无喧，与幽月魔阁互通声息却独立授徒。庵中弟子不论男女皆着墨青窄袖竹布衫，性情偏冷寡言，不爱与世家豪绅周旋，专修兵戈战道玄法《听竹截风剑》与辨音步法，能凭百步外一片竹叶坠地之声截断暗箭与突袭。虽挂魔门名籍，翠影听风剑庵却守着一桩传承二百年的月夜巡乡旧俗：每逢大雪压竹或春汛夜涨，庵中筑基、金丹剑修便趁夜沿竹溪独行，悄悄替山村孤寡老屋压实漏瓦、在柴棚码好干竹炭，偶遇夜路受惊的采笋农人则远远弹剑鸣竹驱散野猪，天明前便敛影归庵。庵规明定，不得向乡邻表功索谢，亦严禁砍伐竹海幼笋以伤地脉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "静修冷峻竹剑之道，以不留名的月夜巡乡照应竹海山村孤寡老幼",
+        "practice": "主修玄法《听竹截风剑》与耳听八风术，本命窄剑多配青竹节柄，出鞘清脆无血腥气",
+        "customs": [
+          "每年清明前各弟子自削三把竹扫帚送至听风驿与村口土地祠",
+          "冬夜巡乡所放干炭皆以青竹篾捆成十字结，山民见结便知是竹影剑客来过",
+          "庵中逢中秋受邀赴幽月暗峰剑会，常携自酿苦竹露换一坛青溪桂花酒"
+        ],
+        "boundary": "严禁在凡人村落显露惊世剑阵或收受乡老供奉，外客未得竹牌引路不得擅闯后坡剑林"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠影听风剑庵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听竹截风剑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "竹海月夜巡乡",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.drunken_moon_pavilion",
+      "title": "荷影醉笛水榭",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.huafang_canal_wharf",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "临东苍千镜水国画舫运河埠支汊荷塘而筑的雅魔小宗，善吹银笛与短剑快攻，月夜泛舟安神并专惩欺凌船工的恶客。",
+      "content_core": "荷影醉笛水榭建在东苍千镜水国画舫运河埠外一湾冷荷水汊里，三进青瓦水榭临波垂柳，专收性情疏狂、爱吹横笛又不肯低眉奉承权贵的江湖雅魔，与幽月魔阁交厚。门人兼修心魂情道音律与短剑快攻，代表玄法《醉月疏狂引》既能以清冽笛音震散暗袭飞针，也能在夜深人静时抚平伤病游侠胸中的焦躁心火。水榭定有一条水乡皆知的解围规矩：若有外地恶客仗着微末修为在运河画舫间强占船位、赖掉船工工钱或出言轻薄歌女，水榭弟子多半不废话，吹一曲破醉笛音卷起柔和浪花把滋事者掀落浅水醒酒，待其认错赔足船钱后再抛去一块干布衫，绝不伤人筋骨。水榭平日也靠代写水灯诗笺与修补银笛玉箫自给，绝不向画舫埠头抽收一文保护钱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以疏狂笛剑守护千镜水国画舫船工与行旅清净，兼以月夜清音疏解旅人心火烦忧",
+        "practice": "兼修心魂情道玄法《醉月疏狂引》与水袖藏短剑术，本命银笛多以千镜寒银混翠竹炼制",
+        "customs": [
+          "每月十五泛扁舟绕画舫运河吹一曲安澜调，替守夜船家驱散水雾寒气",
+          "掀人落水醒酒后必留一块干净粗布衫与一碗姜汤，只教规矩不结死仇",
+          "小筑廊下备有空白折扇与笔墨，寒门书生凭一首好诗可免费讨一壶荷叶醉酒"
+        ],
+        "boundary": "严禁仗笛音迷惑凡人心智或强索船家酬谢，与青霄剑宗或官府巡船相遇须按水路礼让行"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "荷影醉笛水榭",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "醉月疏狂引",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "千镜银笛雅魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.inkfrost_blade_manor",
+      "title": "墨霜短刃庄",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingzhu_paper_town",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "落于东苍青竹造纸古镇北麓溪畔的魔修匠作小宗，白日捣竹制墨卖纸谋生，夜里磨炼暗墨短刀，专接孤本书画护送差事。",
+      "content_core": "墨霜短刃庄坐落东苍青竹造纸古镇北麓湿雾溪畔，前院是终年飘着松烟味的制墨纸坊，后院石坪才是庄中魔修磨刀练势的所在。创庄师祖原是遭人骗光孤本画稿的落魄画匠，气极顿悟墨尽锋生的刚烈刀意，创出灵法《墨霜截锋刃》，收下一批手巧性倔的寒门散修。庄中弟子白日里老实收松烟、舂竹浆、晒宣纸，卖给青溪书城与太虚书院外坊换取灵石；入夜便以冷溪水磨砺乌沉短刀。墨霜短刃庄对外只接两类活计：一是替书画世家或寒门藏家跨城押送孤本古籍，二是替遭盗卷的画师追索失物。古镇逢夏汛溪水漫入纸坊时，庄主常带全庄提刀开沟泄洪，从不坐视邻里竹浆被冲毁。庄规严禁伪造名家书画与强抢孤本。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以制墨卖纸自食其力，专护东苍文脉孤本流转并惩治盗卷贼人",
+        "practice": "修灵法《墨霜截锋刃》与松烟隐锋步，短刀常以古墨黑铁淬火，出刀收势干净不损卷轴",
+        "customs": [
+          "新弟子入门须先学会舂好一槽无杂质的青竹宣纸，方能领受乌铁短刀",
+          "每次护送孤本交割无误后，只收约定脚资外加一幅主家手书小楷留念",
+          "每年惊蛰免费替青竹古镇各纸坊清理溪坝枯木与淤泥"
+        ],
+        "boundary": "严禁替豪商仿冒古画牟利，亦不得私自拓印或扣留受托护送的秘本图谱"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "墨霜短刃庄",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "墨霜截锋刃",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青竹古镇护卷魔门",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.eastwave_unfettered_hall",
+      "title": "东浪无拘堂",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tingtao_gallery_street",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "倚东苍听涛城画舫街尾海礁而建的水战侠魔小宗，与南蛮红莲无羁谷互通海信，专替小渔船押运鲜货并驱逐近礁失智海兽。",
+      "content_core": "东浪无拘堂搭在东苍东溟海畔听涛城画舫街尾的玄青潮礁上，木栈直伸浪花之中，与南蛮红莲无羁谷常年通寄海信。门人多为出海谋生的渔家子弟与厌倦内陆拘束的年轻侠魔，专修灵法《斩浪红绸枪》，擅驾单桅快舟迎风贴浪疾驰，于秋潮暴涨之际驱离闯入近海渔场的失智海兽。听涛城大商号自有灵舟护卫，唯独单帮小渔船常在远礁遇险，东浪无拘堂便定下平价合船押运的旧例：渔民只交两尾鲜鱼或半斤海盐，堂中弟子便驾快舟同行护返。堂内最厌繁文缛节，新入门少年不必跪拜献礼，只要敢在秋分大潮稳立船头劈开三丈浪头，便能与堂主平席烤鱼分酒。堂规严禁骚扰东溟龙宫外殿巡海族人，更不得捕杀通灵幼鲸。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "护持东溟近海寒门渔船平安归港，清剿侵扰礁区的失智海兽",
+        "practice": "修灵法《斩浪红绸枪》与踏浪控舟术，长枪缠浸过防潮桐油的赤布以辨雾中方位",
+        "customs": [
+          "秋分试浪日全堂少年轮番登船头劈浪，过关者当晚与堂主共分大锅烤海鱼",
+          "遇大雾封港时在礁顶升起赤色松烟火把，与听涛城灯塔互为暗礁标示",
+          "收到南蛮红莲无羁谷海信时，必回寄一筐听涛城晒制的金丝海带"
+        ],
+        "boundary": "严禁越界惊扰东溟龙宫水府禁域，不得向寒门渔户加收护航费或强买渔获"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东浪无拘堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "斩浪红绸枪",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "听涛礁头侠魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.qingxi_mirror_sword_club",
+      "title": "镜堤问月剑馆",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tongzui_stele_embankment",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "筑于东苍千镜水国同醉碑堤南岸的正道清雅剑馆，每月朔望备木剑与镜水春茶，与幽月魔阁及荷影醉笛水榭年轻剑客对剑论道。",
+      "content_core": "镜堤问月剑馆坐落东苍千镜水国同醉碑堤南端柳荫水岸，由历代敬重青霄剑宗与幽月魔阁百年镜水旧约的正道散剑名士合建，门风清朗不拘门户。剑馆专修兵戈战道玄法《镜波静水剑》，招式绵密平和，最宜化解躁进剑意。每逢农历朔望两夜，馆主便在同醉碑堤青石坪摆出二十柄未开刃的苦木剑、两坛镜水新茶与粗瓷酒碗，专候幽月魔阁年轻剑客、荷影醉笛水榭笛修以及过路正道同辈上堤拆招。双方约定以木剑对拆至三百回合为限，若见对方心火偏躁或剑势偏寒，便立刻撤剑坐看湖面月影、分茶闲话，待气机平顺再续。剑馆平日亦免费向千镜水国少年讲解握剑护腕的基础法门，从不以正魔出身设槛，唯拒品行卑劣、毁诺背信之徒入馆。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "承续千镜水国正魔对剑饮茶清风，以木剑论道互鉴剑理而不分门户偏见",
+        "practice": "主修玄法《镜波静水剑》与观水定息诀，讲求以柔静剑势映照对手招中破绽",
+        "customs": [
+          "朔望月夜摆设苦木剑架与新焙镜水茶，正魔年轻剑客均可登记上堤拆招",
+          "凡在碑堤打坏苦木剑者，须亲手削补一柄新木剑挂回馆壁才算了结",
+          "秋露时节与幽月重诺契堂互赠自焙冷茶与青溪新酒，维系百年邻谊"
+        ],
+        "boundary": "严禁在碑堤动用真剑死斗或借论剑羞辱败者，亦不得替任何宗门打探他派密传功法"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜堤问月剑馆",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "同醉碑堤木剑会",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "镜波静水剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.guxing_stargaze_stele_court",
+      "title": "孤星魔宗幽烛观星碑院与融雪旧司",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "孤星魔宗坐落北海幽烛断崖灯柱群的观星碑院，执掌刻星石碑阵纹、北冥炼星兵法与大雪封山之冬暗融雪路的无名旧司。",
+      "content_core": "孤星魔宗幽烛观星碑院倚北海幽烛断崖玄石灯柱群高台而立，院中十二方黑玄岩刻星古碑与崖顶长明冷星火遥相呼应，统管北冥炼星兵法传习与大雪封山时的融雪旧司。碑院弟子主修天地法道与兵戈战道合流之北冥炼星护道兵诀，以坠海星铁碎砾锻铸星盘与灯枪，临敌可召星辉破潮，入冬则能将冷冽星火转作温润暖流。每逢苍雪古部遭暴雪封断牧道与冰桥，融雪旧司便在极夜最深处静默出动，沿百里雪原撒落星火融出可供驯鹿冰橇通行的坦途。碑院立有一条外冷内热的死规矩：弟子融雪毕必须立刻退回断崖，严禁进牧民毡帐讨谢或留报姓名，仅在雪道尽头玄石上插一根熄灭铁烛指明安全路向。凡不肯向权贵低头却怀热肠的北境修士，皆可凭一颗赤诚心登崖求学炼星兵法。",
+      "content_secret": "观星碑院最北那方玄岩古碑背面深凿着一道仅在极夜星磁大潮时才渗出微红的星磁偏度刻槽。孤星老祖萧独明每逢十年大寒夜必独登碑背拓录偏角刻痕，再悄然送往照心冰窟外，与太微玄冰宫主留存的极光冰笺逐行校对，暗查极北寒海尽头是否夹带异常静默寒息；此事从不录入碑院公开观星志，免令北境牧民与年少弟子徒增恐慌。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world",
+          "macro.faction"
+        ]
+      },
+      "body_json": {
+        "mandate": "看护幽烛断崖刻星古碑、传授北冥炼星兵法并在暴雪封山之冬暗助苍雪古部融开雪道",
+        "practice": "兼修北冥炼星护道兵诀与星铁炼兵术，以极夜星磁温养灯枪星盘，刚柔并用兼顾护道与融冰",
+        "customs": [
+          "冬夜融开百里雪道后只在道口玄石插一根熄灭铁烛为记，全员绝不进毡帐留名讨谢",
+          "极夜初降日全院共登断崖清扫十二方星碑积雪，并添注新采鱼油入玄石灯柱",
+          "每逢大寒，孤星老祖常遣弟子暗送两筐星铁暖炉置在照心冰窟外暖亭风口"
+        ],
+        "boundary": "严禁借融雪恩情干涉苍雪古部部族推举，亦不得将炼星火阵引至未封冻的冰川引动雪崩"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星幽烛观星碑院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "孤星融雪旧司",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北冥炼星兵法",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "幽烛断崖刻星碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.guxing_cliff_haven_ward",
+      "title": "孤星魔宗崖壁收孤寮与星铁工坊",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.guxing_cliff_warm_inn",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "孤星魔宗依崖壁暖火避风客栈内窟而设的收孤寮与工坊，照护北境刚直孤儿与冻伤少年，授辨星铁与打制冰橇钉之艺且去留自便。",
+      "content_core": "孤星魔宗崖壁收孤寮与星铁工坊凿在北海孤星崖壁暖火避风客栈内侧的干燥玄岩暖窟里，由退隐外门老铁匠与数名少言寡语的金丹执事共管。北境严寒，每逢暴风雪袭卷牧场或海船遇险，失亲无依的牧部孤童与寒门冻伤少年皆可被背入暖窟歇息疗伤。寮中先以地热药汤替孩子保住冻伤手脚，再按各自脾气教认星铁碎砾、打制耐寒雪橇钉、缝补海兽皮袄，若孩子有志向道则传授基础星火吐纳法。老铁匠常说北境人骨头要硬，不能靠磕头讨饭吃，因此寮里绝不强留一人入宗：少年满十七岁后，愿上断崖拜入孤星魔宗、愿下冰原回苍雪古部放牧打渔、或去玄冥冰城开铺子，工坊皆赠一柄顺手铁锤与一盏能长燃十年的冷星油灯送行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "收护北境暴雪与海难遗孤，传授星铁匠艺与基础护身吐纳，助其凭双手立身雪原",
+        "practice": "白天于工坊习辨星铁、锻打冰爪与雪橇钉，夜晚随执事习温和的星火暖脉吐纳法",
+        "customs": [
+          "离寮自立的少年每人获赠一盏冷星油灯，凭灯可在北境任意孤星崖驿免费添油歇脚",
+          "工坊多余的耐寒铁钉与修船铁钩按半价售予苍雪牧民，所得悉数买成冻鱼与厚棉被",
+          "每逢岁灯夜，孤星长老不声不响在寮口堆满刚烤熟的红薯与热鹿奶"
+        ],
+        "boundary": "严禁克扣孤童口粮或借收容之名强行留人做杂役，外客未经客栈管事引介不得擅入内窟"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星崖壁收孤寮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "幽烛星铁工坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北境冷星油灯旧例",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.frostiron_spear_brotherhood",
+      "title": "冻土寒枪会",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "扎营于北海北方冰原断戟旧营西南雪脊的侠魔枪会，修裂冰回锋枪，极夜暴雪时巡护驯鹿冰橇驿道并无偿救护倒雪孤旅。",
+      "content_core": "冻土寒枪会驻扎在北海北方冰原断戟旧营西南三里的避风雪脊上，由守堤同舟纪随先贤踏雪清剿荒兽的北境散修后裔传袭而成，现有百余名硬骨侠魔。会中人以冰原黑铁混星铁碎砾锻铸短柄寒枪，专修兵戈战道玄法《裂冰回锋枪》，招式短促狠辣，专在能见度不足十步的极夜白毛风里斩杀偷袭雪橇队的失智冰原荒兽。每年立冬至惊蛰，寒枪会与苍雪驯鹿冰橇驿道互通巡锣时刻，分三班沿木灯标廊来回巡逻。会规极短却无人敢违：雪原上见倒地冻僵的孤旅，无论正魔凡人须先背回最近暖庐救醒，绝不许翻动昏迷旅人的行囊灵石；谁敢趁人之危拿走半块散晶，便由全会当众掰断枪杆逐出北境冰原。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "极夜暴雪季巡护北方冰原驯鹿驿道，驱斩失智荒兽并救护迷途冻伤旅人",
+        "practice": "主修玄法《裂冰回锋枪》与抗寒铁息功，短柄枪尾带防滑铁锥，既可借力登冰亦可探查冰裂",
+        "customs": [
+          "巡雪前每人腰挂一壶烈麦酒与两块厚油饼，酒只给被救旅人暖身，巡班者绝不饮醉",
+          "每逢立冬在断戟旧营烽台前集体磨枪祭酒，向冰原南望三拜以念先烈",
+          "与寒梅映星剑斋轮换补修木灯标廊的防风木桩，彼此以铜哨互通暴雪警讯"
+        ],
+        "boundary": "严禁在雪原私设关卡抽收过路费，更不得触碰昏迷或遇难旅人的随身遗物"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冻土寒枪会",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "裂冰回锋枪",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "冰原巡道侠魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.aurora_shadow_lamp_sect",
+      "title": "极夜赤灯门",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_ice_lantern_alley",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "栖于北海霜华不夜城冰灯夜集北巷的匠作魔门，擅将炽烈星火封入厚冰罩制赤芯冰灯，平日修烟道雕冰灯并维护街坊公道。",
+      "content_core": "极夜赤灯门藏在北海霜华不夜城冰灯夜集北巷尽头的一座旧炭房里，门人不过六十余口，全是将魔道烈火收束到寸许火苗的巧手匠修。他们把炽烈心火压进厚冰罩内，雕成风吹不灭、捧在怀里暖手不烫皮的赤芯冰灯，平日靠替夜集摊贩雕冰灯、疏通地热温泉烟道换取日常用度。门下暗修一门刚猛贴身灵法《赤芯寸劲拳》，出拳势短力沉，只震退对手而不震碎三步外的冰雕摊架。不夜城极夜长市偶有外域醉客赖账砸摊、或恶商克扣冻渔民工钱时，赤灯门人便提着赤芯冰灯往铺门前一字排开静静讲理，真动起手来也严守不伤街坊铺面的底线。门规禁止收受地头例钱，更不准私售劣质漏火冰灯害人冻伤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以赤芯冰灯与地热修缮立足霜华夜集，凭寸劲短拳护持街坊小贩不被欺压",
+        "practice": "兼修控火凝冰灯艺与灵法《赤芯寸劲拳》，要求炼气后期便能做到掌出劲聚而不融冰罩",
+        "customs": [
+          "大雪封巷夜免费给北巷独居老人门檐挂一盏赤芯冰灯，整冬不收灯油钱",
+          "门人出面调解街坊赖账纠纷时先提红灯敲地三下，对方知错赔清便不再动拳",
+          "每逢小寒收摊后与南坊烤鱼棚摊主拼炭炉共吃热鱼汤"
+        ],
+        "boundary": "严禁在冰灯夜集拉帮占地盘收保护费，动手护街不得波及无辜摊位与温泉管道"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极夜赤灯门",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤芯不灭冰灯",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "赤芯寸劲拳",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.stariron_shore_smith_clan",
+      "title": "拾星赤岩坞",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.stariron_drift_shore",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "筑于北海幽烛崖下星铁碎砾拾荒滩东礁的炼兵侠魔小宗，退潮捞星铁锻造破冰钩镰，立冬免费替鲲鹏渡寒海冰船修撞角。",
+      "content_core": "拾星赤岩坞建在北海幽烛崖下星铁碎砾拾荒滩东侧的一道玄岩防浪堤后，炉烟终年混着咸冷海雾，与崖顶孤星魔宗互通星铁潮信而自立门户。坞中弟子皆练就一身抗寒皮肉与粗粝火气，专修灵法《赤潮锻骨锤》，习惯趁寒海退潮的短短两刻钟跳入冰缝，徒手捞出带着微弱磁光的坠海星铁碎砾，再以北海鲸鱼油混红松炭锻成破冰钩镰、护雪臂甲与坚韧船铆。坞中传下一条海港皆赞的旧例：每年立冬寒海封冰前，拾星赤岩坞必派匠修前往鲲鹏渡冰船船坞，免费替中小渔帮的破冰渔船补焊三回船艏撞角，只换两木桶晒干冻鳕鱼过冬。坞规严禁囤积星铁哄抬船材市价，更不许替海盗锻造破舱铁钩。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "采捞北海坠海星铁锻造实用破冰农渔兵具，护持寒海小船平安破冰出海",
+        "practice": "修灵法《赤潮锻骨锤》与冰水闭气术，擅以星铁混普通寒铁炼出耐撞不开裂的凡器与灵器",
+        "customs": [
+          "立冬前无偿替鲲鹏渡寒海中小渔船修补三回船艏撞角，只换冻鳕鱼不收灵石",
+          "退潮捞星铁时两人互系腰绳，若遇海浪骤卷即刻鸣螺齐撤，绝不贪铁丧命",
+          "逢观鲸断崖迎潮仪，必赠沧冥道宗与渔社一箱新打的防滑冰锚"
+        ],
+        "boundary": "严禁高价垄断星铁船铆，亦不得私拆沉船古碑充作锻料"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "拾星赤岩坞",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤潮锻骨锤",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "寒海修船星铁坞",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.plumfrost_sword_pavilion",
+      "title": "寒梅映星剑斋",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_cliff_teahouse",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "坐落北海寒梅崖东半坡听雪茶寮上方的正道剑斋，与孤星魔宗及冻土寒枪会订有小寒试剑、大雪同巡旧约，雪夜换茶拆招。",
+      "content_core": "寒梅映星剑斋立在北海寒梅崖东半坡听雪茶寮上方十丈雪台，承太微玄冰宫暖雪剑意而自立小宗，常年只养三十余名静心剑修。因同守北境冰原驿道，剑斋与孤星魔宗、冻土寒枪会订下百年未断的小寒试剑、大雪同巡旧约：北境正道寒剑久修易在经脉里积下滞涩冷气，魔门星火枪诀过烈又易灼伤心脉，三家便趁小寒古梅初绽时在梅林石坪摆开木剑与钝头寒枪过招拆势，以星火热意融去剑修寒滞，以梅剑清冽稳住魔修心火。战罢全员下坡到听雪茶寮围炉共饮热姜雪茶，谁也不提门户高低。大雪封山之际，剑斋弟子亦随寒枪会同巡木灯标廊。斋规严禁借试剑伤及古梅老枝，亦不许冷眼轻慢落单魔修过客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "守望寒梅渡驿路风雪，借小寒正魔试剑消解寒滞与燥火并同巡北境雪道",
+        "practice": "主修兵戈战道玄法《寒梅疏影剑》与暖脉吐纳法，常与孤星魔修、寒枪会众互喂剑枪之招",
+        "customs": [
+          "小寒梅绽日必备两大铜壶热姜雪茶，邀孤星魔宗与冻土寒枪会同辈上坪拆招",
+          "大雪封路时派弟子与寒枪会合巡驯鹿驿道，彼此以青红双色烟花报信",
+          "凡雪夜借宿听雪茶寮的魔门伤者，剑斋免费分赠两包暖雪安神茶"
+        ],
+        "boundary": "试剑切磋严禁震断梅林古干与伤人本命经脉，亦不得代太微玄冰宫擅裁他宗事务"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅映星剑斋",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "小寒正魔梅林试剑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒梅疏影剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.honglian_port_escort_court",
+      "title": "红莲无羁谷南港船契堂与赤崖潮舞碑",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.honglian_redcliff_tavern",
+      "faction_id": "wy-v09-fac-015",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "红莲无羁谷设于归墟南港赤崖海坪的船契堂，执掌海贸护航契录、赤崖潮汐练舞碑与外海游侠挂灯归谷礼，寒门渔船一律免酬。",
+      "content_core": "红莲无羁谷南港船契堂建在南蛮归墟南港东侧赤崖酒肆后方临海石坪，崖壁刻有历代红莲先贤顺着潮汐涨落琢出的红莲潮舞碑，是谷中弟子练步与护港司事的枢纽。船契堂执掌南港往来近海与外海边缘的护航船契录，立规分明：富商云舟与大宝船按航程险度公允付酬，凡寒门小渔船与采贝独木舟遇风暴或海盗侵扰，一律免费编入护航尾队，绝不收半枚散晶。每逢外海探险归来的游侠、失落群岛来客泊靠赤崖，谷中必行挂灯归谷礼：在赤崖老榕挂起一盏防风红莲海灯，摆开海蟹果酒迎风洗尘，不问来客昔年出身或遭过何等冷眼，唯验此行是否亏欠无辜良心。潮舞碑亦对外开放，哪怕灵渊青莲宗或散修路过，也能在退潮时上石坪观摩红莲踏浪步意。",
+      "content_secret": "船契堂潮蚀崖壁深处的青铜暗龛里锁着一卷外海残岛归客手札，零星抄录了几名从极远迷雾群岛死里逃生的孤舟水手口述：无风海面偶会出现连海鸥都不敢靠近、星盘指针骤然凝滞的灰白静雾墙。红莲谷主下令严密封存此札，仅在岁末由专使密呈东溟龙宫巡海长老核对海图异动，绝不向南港市井张扬，免令渔户商帮无端生乱。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world",
+          "macro.faction"
+        ]
+      },
+      "body_json": {
+        "mandate": "统筹归墟南港海路护航契约、传习赤崖潮汐战舞并接引外海归航游侠",
+        "practice": "主修南港分浪赤焰战诀与赤崖潮汐战舞，以赤铜双环、珊瑚长鞭和红莲伞分浪御寇",
+        "customs": [
+          "外海游侠平安泊靠赤崖时必悬一盏红莲海灯并备海蟹果酒洗尘，不问出身唯验良心",
+          "每逢南港海贸大市，谷中弟子主动轮值外海航道清剿海盗，寒门渔船分文不取",
+          "立夏潮头常邀青浪对锋剑庐与百草药王谷外徒登赤崖看舞饮果酒"
+        ],
+        "boundary": "严禁向寒门渔户索取护航费、私扣遇难商船漂货，亦不得强留外海遗族来客入谷"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "红莲南港船契堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤崖潮汐练舞碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "外海游侠归谷礼",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "南港护航船契录",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.redcoral_whip_fleet",
+      "title": "赤珊长鞭水寨",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_sailor_stele_quay",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "倚南蛮归墟南港望归人龙碑栈南湾浅礁而建的侠魔水寨，修赤珊卷涛诀，飓风骤雨里抛珊瑚长鞭勾索抢救脱锚商渔船。",
+      "content_core": "赤珊长鞭水寨搭在南蛮归墟南港望归人龙碑栈南侧浅礁湾上，几十座防风铁木吊脚楼连成弧形水栅，与红莲无羁谷互为犄角而自立账目。寨中男女腰间皆盘一条浸过海火灵油的赤色珊瑚软鞭，专修灵法《赤珊卷涛诀》与稳船绳艺。每逢大暑飓风袭港或狂涛拍断锚链，水寨弟子便纵跃湿滑礁梁，甩出数丈珊瑚软鞭凌空勾住脱锚渔船与商船缆柱，合力把险些撞礁的船只拽回避风港湾。水寨与南港船契堂共认一条清白账规：剿灭外海凶盗缴获的财货，须先对照船契退还失主；确实无主认领的贼赃，悉数折成修补望归人龙碑栈的石料钱与沉船水手遗属抚恤银。寨中严禁假借救船强扣船货，违者削去珊瑚鞭逐离南港。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "飓风季抢救归墟南港脱锚商渔船，协剿外海凶盗并抚恤沉船水手遗属",
+        "practice": "主修灵法《赤珊卷涛诀》与软鞭控缆术，珊瑚长鞭柔韧耐盐蚀，既可缠浪御敌亦可远抛救人",
+        "customs": [
+          "每逢初一十五派年轻寨众擦拭望归人龙碑栈上的海盐青苔并添上防风油灯",
+          "救船成功后只收船主一坛椰酒谢意，寒门渔家则连酒也不收",
+          "寨中缴获无主贼赃当众在碑栈开箱记账，由船老与红莲执事共同核印"
+        ],
+        "boundary": "严禁趁风暴抬价索要救船酬金或私吞漂流货箱，不得违背南溟神祭坛禁捕休渔古期"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤珊长鞭水寨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤珊卷涛诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "南港抢船珊瑚鞭",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.crimson_vine_blade_hamlet",
+      "title": "绛藤斩瘴寨",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_vine_market",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "栖于南蛮句芒林银苔藤桥早市外缘赤岩藤崖的山林侠魔小宗，修赤藤破瘴刀焚散毒雾替采药队开路，严守护林撒种旧规。",
+      "content_core": "绛藤斩瘴寨建在南蛮句芒林银苔藤桥早市西侧三里的赤岩悬藤崖上，由早年替采药人开路的山林刀客与性情火烈的南国散修聚居成门，与织星灵蛊宗、百草药王谷及灵渊青莲宗邻里和睦。门人专修玄法《赤藤破瘴刀》，刀锋带一股温和收敛的火木真气，劈入潮湿腐瘴谷地时可瞬息焚净毒雾而绝不点着周围活树。每逢谷雨至芒种采药旺季，寨中筑基与金丹刀客常受雇替进山药队探路斩瘴，顺道驱离闯入药径的失智毒蟒。寨规刻在寨口赤岩上：严禁火焚百年活古树、严禁毁坏林中灵兽巢穴，每劈开一段腐瘴死藤旧道，弟子须亲手撒下一把灵渊青莲宗岁时赠予的清露草籽，让草木在秋雨里重新生根。寨中若误伤山精木灵，必亲赴句芒山神祠赔礼植树十株。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以可控火木刀气焚散深林腐瘴、护持采药队开路，并兼守句芒林草木休养之约",
+        "practice": "主修玄法《赤藤破瘴刀》与藤崖纵跃步，短刀刃脊涂有药王谷秘调的抑火草灰，防火星溅伤活林",
+        "customs": [
+          "开完瘴道必撒一把清露草籽，确保腐瘴散后林下重披青苔药草",
+          "早市采药散修若中轻瘴，可凭一捆干柴到寨口换一碗热姜解瘴汤",
+          "春分斗蛊宴期间负责维持银苔藤桥早市外围林道通行秩序"
+        ],
+        "boundary": "严禁擅入万妖圣庭太古建木祖林核心禁地，亦不得私采未成熟药灵幼苗"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "绛藤斩瘴寨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤藤破瘴刀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "句芒开路侠魔寨",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.bonfire_flute_wanderers",
+      "title": "炽火芦笙社",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_bonfire_plaza",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "常驻南蛮彩云百族邦龙凤同春潭畔火坪西侧竹楼的歌舞侠魔小门，以铜管炽火芦笙领舞助兴，亦吹震岳火调引开袭田失智荒兽。",
+      "content_core": "炽火芦笙社落脚在南蛮彩云百族邦龙凤同春潭畔火坪西侧的两座高脚竹楼里，由十部里性子火烈、不愿循规守旧的年轻歌者与火法游侠结社而成。门人个个背着一具红铜焊管的大芦笙，修习心魂情道与火法结合的灵法《炽火踏歌调》：平日里凭欢快热烈的笙舞替百族婚嫁、火节丰收领场助兴，赚取散晶与糯米酒度日；一旦深山失智荒兽趁夜下山踩毁稻田，社中弟子便吹响高亢炽烈的震岳火笙，以音浪火光主动把兽群引离村寨，再联手青鸾百药城护卫将其驱回荒壑。社中极重乡邻情分，每次赶完兽群必连夜扛锄把被踩塌的田埂踩实补好才回竹楼。社规严禁借音律魅惑凡人成亲，更不许在火坪酒醉动火伤及木楼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "传习彩云百族火热笙舞并护持山寨稻田，危急时以炽火笙音引离失智荒兽",
+        "practice": "修灵法《炽火踏歌调》与铜笙吐火术，以红铜与南蛮响竹合制本命芦笙",
+        "customs": [
+          "寒门山民嫁娶请社中吹笙领舞时，只收一坛自酿米酒与两串红椒",
+          "每回联手驱兽后必替受灾农户修好塌损田埂与竹篱，绝不拍手径走",
+          "中秋夜常与九歌歌城年轻乐修在火坪斗曲换酒，胜负皆以一曲合奏收场"
+        ],
+        "boundary": "严禁动用音律扰乱凡人神智或强逼对歌定情，火坪禁火季须将铜笙火窍封蜡"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "炽火芦笙社",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "炽火踏歌调",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "彩云火坪笙舞侠魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.cuijiang_flame_raft_guild",
+      "title": "翠江燃篙帮",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "聚于南蛮灵渊翠江竹筏总埠下游险滩石岸的水上侠魔小宗，以铁头火竹篙点水借力，洪峰稳渡药筏且救人优先于捞货。",
+      "content_core": "翠江燃篙帮驻在南蛮灵渊翠江竹筏总埠下游三里的九涡险滩石岸边，成员大多是世代闯急流撑竹排的水上硬汉与热心侠魔。门人专修灵法《赤竹破涡劲》，手持三丈长的铁头火老竹篙，借炽烈真气点水卸力，即便在夏汛暴雨、浊浪翻涌之时，也能把满载药材与灵米的竹排稳稳撑过九道暗礁漩涡。帮中立有一条江上人人信服的铁规：凡见上游冲下翻沉竹筏或落水行客，全帮一律先救活人再捞药篓；救起寒门药农与凡人渔户分文不取，只顺手讨一捧晒干薄荷或草茶回去熬水去湿。帮里从不霸占码头排挤散户撑排人，反倒常在汛期替新学撑篙的少年免费标画暗礁水位竹标。凡敢趁洪峰漫天要价的帮众，即刻缴篙除名。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "护渡灵渊翠江九涡险滩药材与粮筏，汛期无偿抢救落水行客与翻沉竹排",
+        "practice": "修灵法《赤竹破涡劲》与江面踏筏步，本命器为包铁火烤南蛮老楠竹长篙",
+        "customs": [
+          "汛期每日清晨派两只空筏在九涡险滩上游巡水，专候抢救失控竹排",
+          "帮岸石亭常年免费供过往排工歇脚烘干湿衣，灶火昼夜不熄",
+          "每年立夏在险滩峭壁重涂朱砂水位尺，供所有江船竹筏免费观水"
+        ],
+        "boundary": "严禁封锁翠江总埠航道收买路钱，亦不得扣押捞起的无主药材强令失主高价赎回"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江燃篙帮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤竹破涡劲",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九涡险滩救渡侠魔",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.lotus_tide_sword_cottage",
+      "title": "青浪对锋剑庐",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.qinglian_water_town",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "建于南蛮青莲水镇入海潮口的正道剑庐，与红莲无羁谷及赤珊长鞭水寨订有立夏潮头试锋、白露互赠药酒的百年旧谊。",
+      "content_core": "青浪对锋剑庐建在南蛮灵渊翠江入海口的青莲水镇外滩，三间青竹水屋面向咸淡交汇的潮头，一脉承自灵渊青莲宗的清净水木剑意，又常年与红莲无羁谷、赤珊长鞭水寨在潮退浅滩切磋水火剑鞭。三家订下立夏潮头试锋、白露互赠药酒的百年旧谊：立夏大潮涌入江口时，剑庐弟子执青莲剑与红莲双环、赤珊软鞭在浅滩踏浪对招，借魔道炽烈海火淬炼青浪剑气的破障锋芒，也以青莲水韵帮魔修散去久战外海积下的焦躁心火；白露夜剑庐送出十坛自采青莲清露，红莲无羁谷则回赠外海深滩采得的温海玉砂供剑庐磨剑。遇海盗乘涨潮偷袭入江，三家共鸣海螺并肩御敌。庐规明言切磋不得伤人灵海，亦绝不因魔道名号拒收受伤水寨弟子入庐静养。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "守望青莲水镇入海江口，借立夏正魔潮头试锋共进水火剑理并协防海寇",
+        "practice": "主修玄法《青浪映莲剑》与净瘴水息诀，常于潮头与红莲无羁谷、赤珊水寨对招互鉴",
+        "customs": [
+          "立夏潮头试锋以浪退为限，胜负双方共饮一碗青莲清露与海果酒",
+          "白露互赠清露与温海玉砂，百余年来从无一年断绝",
+          "剑庐偏厢常年留两张干爽竹榻，专供外海护航归来负伤的红莲与赤珊弟子静养"
+        ],
+        "boundary": "切磋严禁波及青莲水镇民船与盐田，亦不得借正道清名替商帮向水寨施压"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青浪对锋剑庐",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "立夏潮头正魔试锋",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青浪映莲剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "sect.global.four_mo_guardian_oath_hall",
+      "dst": "wy-v09-fac-011",
+      "rel": "expands",
+      "weight": 1,
+      "note": "补全魔道四擘护世血誓原文、验心三问收徒尺规与轮值铁匣公案制度"
+    },
+    {
+      "src": "sect.global.four_mo_discipline_tribunal",
+      "dst": "sect.global.four_mo_guardian_oath_hall",
+      "rel": "implements",
+      "weight": 0.95,
+      "note": "承护世血誓盟约堂授权核发赤心清理帖，落实护短不护恶肃纪铁律"
+    },
+    {
+      "src": "sect.global.four_domains_mo_post_network",
+      "dst": "wy-v09-fac-011",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "在四界雄关关市为孤行侠魔与寒门游侠提供落脚疗伤与引荐通道"
+    },
+    {
+      "src": "sect.xihuang.chixiao_duanji_stele_hall",
+      "dst": "wy-v09-fac-012",
+      "rel": "expands",
+      "weight": 1,
+      "note": "补全赤霄魔殿断戟峡先贤青铜名录、赤原演武烈酒礼与少殿主燃砂试锋历程"
+    },
+    {
+      "src": "sect.xihuang.chixiao_ember_nursery_hall",
+      "dst": "wy-v09-fac-012",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "赤霄魔殿外坊抚育西荒边关与商路遗孤之半开放学舍"
+    },
+    {
+      "src": "sect.xihuang.redrock_sandblade_camp",
+      "dst": "wy-v09-fac-012",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "熄火赤原侠魔刀宗，尊赤霄魔殿为北邻挚友而自立山门护商"
+    },
+    {
+      "src": "sect.xihuang.scarlet_furnace_fist_sect",
+      "dst": "loc.xihuang.danxia_huoyu_kuangji",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "扎根丹霞火玉矿集南坡老窑，井下塌方时护持矿工安危"
+    },
+    {
+      "src": "sect.xihuang.starfall_wild_spear_band",
+      "dst": "loc.xihuang.xijimo_xingfeng_shiying",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "驻守西极漠避沙石营外围，磁砂风暴季敲钲引回迷途采陨铁散修"
+    },
+    {
+      "src": "sect.xihuang.hanhai_lone_lantern_pavilion",
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "护持胡杨古渠镇地下暗渠与甜井的守水侠魔小宗"
+    },
+    {
+      "src": "sect.xihuang.ironanvil_duel_hall",
+      "dst": "sect.xihuang.chixiao_duanji_stele_hall",
+      "rel": "sparring_pact",
+      "weight": 0.9,
+      "note": "西荒正道重兵小宗，与赤霄魔殿及红岩赤刃营共用赤岩校场拆招换药"
+    },
+    {
+      "src": "sect.xihuang.ironanvil_duel_hall",
+      "dst": "sect.xihuang.redrock_sandblade_camp",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "赤岩校场三家演武互赠旧谊，荒兽袭关时并肩守路"
+    },
+    {
+      "src": "sect.dongcang.youyue_darkpeak_oath_court",
+      "dst": "wy-v09-fac-013",
+      "rel": "expands",
+      "weight": 1,
+      "note": "补全扶风暗峰月下剑会、幽月百年重诺契规与东苍雅魔联络礼制"
+    },
+    {
+      "src": "sect.dongcang.bamboo_shadow_sword_hermitage",
+      "dst": "wy-v09-fac-013",
+      "rel": "allied_with",
+      "weight": 0.9,
+      "note": "扶风青原竹海冷峻魔门，常赴幽月暗峰月下剑会并暗中巡乡照应孤寡"
+    },
+    {
+      "src": "sect.dongcang.drunken_moon_pavilion",
+      "dst": "wy-v09-fac-013",
+      "rel": "allied_with",
+      "weight": 0.9,
+      "note": "千镜水国画舫运河雅魔小筑，与幽月魔阁相交甚厚"
+    },
+    {
+      "src": "sect.dongcang.inkfrost_blade_manor",
+      "dst": "loc.dongcang.qingzhu_paper_town",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "青竹造纸古镇制墨卖纸并专护孤本书画的魔修小宗"
+    },
+    {
+      "src": "sect.dongcang.eastwave_unfettered_hall",
+      "dst": "wy-v09-fac-015",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "听涛城海礁水战侠魔，与南蛮红莲无羁谷常年通寄海信"
+    },
+    {
+      "src": "sect.dongcang.qingxi_mirror_sword_club",
+      "dst": "sect.dongcang.youyue_darkpeak_oath_court",
+      "rel": "sparring_pact",
+      "weight": 0.9,
+      "note": "同醉碑堤正道清雅剑馆，每月朔望备木剑新茶与幽月年轻剑客对剑论道"
+    },
+    {
+      "src": "sect.dongcang.qingxi_mirror_sword_club",
+      "dst": "sect.dongcang.drunken_moon_pavilion",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "千镜水国正魔木剑论道与秋露换茶旧谊"
+    },
+    {
+      "src": "sect.beihai.guxing_stargaze_stele_court",
+      "dst": "wy-v09-fac-014",
+      "rel": "expands",
+      "weight": 1,
+      "note": "补全幽烛断崖刻星古碑、北冥炼星兵法与大雪融路无名旧司细制"
+    },
+    {
+      "src": "sect.beihai.guxing_cliff_haven_ward",
+      "dst": "wy-v09-fac-014",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "孤星魔宗于崖壁暖火客栈内窟收护北境遗孤并授星铁匠艺之院寮"
+    },
+    {
+      "src": "sect.beihai.frostiron_spear_brotherhood",
+      "dst": "wy-v09-fac-014",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "北方冰原巡护驯鹿驿道的侠魔枪会，与孤星魔宗互报雪原险情"
+    },
+    {
+      "src": "sect.beihai.aurora_shadow_lamp_sect",
+      "dst": "loc.beihai.shuanghua_ice_lantern_alley",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "霜华冰灯夜集以赤芯冰灯与寸劲拳护街的匠作魔门"
+    },
+    {
+      "src": "sect.beihai.stariron_shore_smith_clan",
+      "dst": "sect.beihai.guxing_stargaze_stele_court",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "幽烛崖下拾荒滩炼兵小宗，与孤星魔宗互通星铁潮信并无偿修补寒海渔船"
+    },
+    {
+      "src": "sect.beihai.plumfrost_sword_pavilion",
+      "dst": "sect.beihai.guxing_stargaze_stele_court",
+      "rel": "sparring_pact",
+      "weight": 0.9,
+      "note": "北海寒梅崖正道剑斋，与孤星魔宗订有小寒梅林试剑、冬夜互换暖炉雪茶旧约"
+    },
+    {
+      "src": "sect.beihai.plumfrost_sword_pavilion",
+      "dst": "sect.beihai.frostiron_spear_brotherhood",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "大雪封山季与冻土寒枪会合巡驯鹿冰橇驿道"
+    },
+    {
+      "src": "sect.nanman.honglian_port_escort_court",
+      "dst": "wy-v09-fac-015",
+      "rel": "expands",
+      "weight": 1,
+      "note": "补全归墟南港护航船契录、赤崖潮汐练舞碑与外海游侠挂灯归谷礼"
+    },
+    {
+      "src": "sect.nanman.redcoral_whip_fleet",
+      "dst": "wy-v09-fac-015",
+      "rel": "allied_with",
+      "weight": 0.9,
+      "note": "归墟南港浅礁水寨，与红莲无羁谷互为犄角抢救脱锚船并协剿海盗"
+    },
+    {
+      "src": "sect.nanman.crimson_vine_blade_hamlet",
+      "dst": "loc.nanman.jumang_vine_market",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "句芒林赤岩藤崖开瘴护药的侠魔小宗，严守开道撒种护林古约"
+    },
+    {
+      "src": "sect.nanman.bonfire_flute_wanderers",
+      "dst": "loc.nanman.caiyun_bonfire_plaza",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "彩云百族邦火坪笙舞侠魔，危急时以炽火芦笙引离袭田失智荒兽"
+    },
+    {
+      "src": "sect.nanman.cuijiang_flame_raft_guild",
+      "dst": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "rel": "located_in",
+      "weight": 0.85,
+      "note": "灵渊翠江九涡险滩水上侠魔，洪峰稳渡药筏且救人优先于捞货"
+    },
+    {
+      "src": "sect.nanman.lotus_tide_sword_cottage",
+      "dst": "sect.nanman.honglian_port_escort_court",
+      "rel": "sparring_pact",
+      "weight": 0.9,
+      "note": "青莲水镇正道剑庐，与红莲无羁谷订有立夏潮头试锋与白露互赠清露玉砂旧谊"
+    },
+    {
+      "src": "sect.nanman.lotus_tide_sword_cottage",
+      "dst": "sect.nanman.redcoral_whip_fleet",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "南国江口水火对招旧友，常留竹榻供外海负伤水寨弟子静养"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "魔道四擘护世血誓盟约堂",
+      "predicate": "轮值与底线铁律",
+      "object": "由赤霄、幽月、孤星、红莲四宗十年一轮移交铁匣共掌，严守绝不伤无辜黎民、绝不借双修掠夺灵脉寿元、绝不私售山河灵眼三条铁线",
+      "entry_id": "sect.global.four_mo_guardian_oath_hall",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "四擘肃纪执法公所",
+      "predicate": "赤心清理帖与护短尺规",
+      "object": "四宗各派两名铁面长老轮值三年，对外签发赤心清理帖缉拿害民邪修，对内严守护短不护恶，越线门人削籍赔损并押送照心冰窟外静思",
+      "entry_id": "sect.global.four_mo_discipline_tribunal",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤霄魔殿断戟先贤堂",
+      "predicate": "祭碑与试锋旧制",
+      "object": "青铜名录将战殁正魔袍泽与凡人边军并列奉祀，岁末行三碗烈酒开坛礼，少殿主与亲传须持未开锋红岩木戟在峡顶连过七关燃砂试锋",
+      "entry_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤霄魔殿火种堂",
+      "predicate": "边关育孤原则",
+      "object": "十二岁前只授识字辨沙泉与谋生杂艺，满十六岁后无论入赤霄、投镇岳或回凡俗经商皆赠盘缠送行，绝不强迫入魔",
+      "entry_id": "sect.xihuang.chixiao_ember_nursery_hall",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "幽月魔阁重诺契堂",
+      "predicate": "立契先验与焚笺规",
+      "object": "承契前必验绝不伤无辜与不涉凡朝权争，落印后纵隔百年必履诺；若托付人中途失德则当面焚笺退回信物",
+      "entry_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "孤星魔宗融雪旧司",
+      "predicate": "冬夜融雪无名古俗",
+      "object": "暴雪封山时暗撒星火融开苍雪古部百里雪道，事毕只在道口玄石插一根熄灭铁烛指路，严禁进牧民毡帐讨谢留名",
+      "entry_id": "sect.beihai.guxing_stargaze_stele_court",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "红莲无羁谷南港船契堂",
+      "predicate": "护航免酬与归谷礼",
+      "object": "大商船按航程险度公允付酬，寒门小渔船与采贝独木舟一律免费编入护航尾队；外海游侠归港挂红莲海灯迎风洗尘，唯验良心不问出身",
+      "entry_id": "sect.nanman.honglian_port_escort_court",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "四域正魔演武旧谊小宗",
+      "predicate": "四域对位名录",
+      "object": "东苍镜堤问月剑馆、西荒铁砧问戟武堂、南蛮青浪对锋剑庐、北海寒梅映星剑斋均属正道小山门，分别与当地魔道长期对剑演武互赠茶药",
+      "entry_id": "sect.dongcang.qingxi_mirror_sword_club",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

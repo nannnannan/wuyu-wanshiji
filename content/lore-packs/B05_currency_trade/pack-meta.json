@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "batch_code": "B05",
+  "category": "currency_trade",
+  "wave": "W1",
+  "milestones_completed": [
+    "M1"
+  ],
+  "shards": [
+    {
+      "file": "S01_m1_currency_trade_routes.bundle.json",
+      "shard_no": 1,
+      "milestone": "M1",
+      "entries": 25,
+      "sha256": "55f1611ea2a3ad8fffda348a1befc41c9286c5ce6d90d4701f7a7e937e564cf6"
+    }
+  ],
+  "bundle_sha256": "be3d75840b673ea37532f766042e4f8cf131063ae0a166a6723aecafde990ad8",
+  "scope_members": [
+    {
+      "scope_id": "region:waihai",
+      "lore_id": "economy.waihai.exile_isle_tea_barter",
+      "role": "history"
+    },
+    {
+      "scope_id": "region:waihai",
+      "lore_id": "economy.waihai.deep_sea_salvage_charter",
+      "role": "history"
+    }
+  ],
+  "slot_bindings": [
+    {
+      "entry_id": "economy.global.cloudship_schedules_passes",
+      "fills_slot": "SLOT:WY-V08-CAL-008-EXT",
+      "canon_ref": "WY-V08-CAL-008"
+    },
+    {
+      "entry_id": "economy.global.wanbao_appraisal_charter",
+      "fills_slot": "SLOT:WY-V08-CAL-009-EXT",
+      "canon_ref": "WY-V08-CAL-009"
+    }
+  ],
+  "leak_terms_guard": [
+    {
+      "entry_id": "economy.global.cloudship_schedules_passes",
+      "terms": [
+        "微距星差标尺",
+        "跨域跃迁",
+        "启阵总数暗设硬顶"
+      ]
+    },
+    {
+      "entry_id": "economy.global.wanbao_appraisal_charter",
+      "terms": [
+        "青铜鉴汐盘",
+        "域外虚寒裂息",
+        "盘面泛起灰霜"
+      ]
+    },
+    {
+      "entry_id": "economy.zhongtian.yundu_fair_exchange",
+      "terms": [
+        "乡音小调",
+        "失了尘世牵挂"
+      ]
+    },
+    {
+      "entry_id": "economy.waihai.exile_isle_tea_barter",
+      "terms": [
+        "异界星历残片",
+        "旧星路坐标"
+      ]
+    }
+  ],
+  "canon_counterparts": [],
+  "sealed_secrets": [
+    "economy.global.cloudship_schedules_passes",
+    "economy.global.wanbao_appraisal_charter",
+    "economy.zhongtian.yundu_fair_exchange",
+    "economy.waihai.exile_isle_tea_barter"
+  ],
+  "lint_allow": []
+}

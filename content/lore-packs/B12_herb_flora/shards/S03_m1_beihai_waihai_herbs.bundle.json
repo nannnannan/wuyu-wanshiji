@@ -1,0 +1,2460 @@
+{
+  "entries": [
+    {
+      "id": "herb.beihai.aurora_ice_lotus",
+      "title": "极光冰莲",
+      "region": "beihai",
+      "location_id": "secret.beihai.beiming_aurora_ice_lotus_valley",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "生于北冥雪国极光冰莲凝露秘坳的寒水奇莲，大雪极光垂幕时承辉吐瓣，破晓花心所凝极光凝露可清目顺气，采露禁折花茎。",
+      "content_core": "极光冰莲生长在北海北冥雪国极光冰莲凝露秘坳与极渊外缘的寒泉冰隙间，须借冻土下温凉水脉与极夜寒气交替滋养，三载方抽一枝花葶。寻常白夜时只见圆厚冰青浮叶贴水，入大雪极光垂幕之夜，花苞才缓缓绽出七瓣素白冷光，瓣缘带淡青冰纹。次日破晓风止，花心凹处聚起三五滴清冽微甘的极光凝露，药性寒而不烈，炼气至金丹修士内服可清目化滞、安抚筑基期灵息浮躁，外点眼角亦能缓雪盲刺痛。万年玄冰髓凝露采收坊与北海药师共守采三留七旧规：采露须用温润玉勺顺花心轻舀，绝不可沾铁器或掐折花茎，每坳只取盛放花株三成晨露，其余留作母莲越冬养分。若连根掘离原生冰泥，莲茎半日内便融作寻常雪水，药性尽失，违约掘根者将被雪国诸坊列入拒收黑册。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.beiming_aurora_ice_lotus_valley",
+          "loc.beihai.ice_marrow_dew_workshop",
+          "loc.beihai.jiyuan_lotus_view_terrace"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 92,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极光冰莲",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极光凝露花株",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北冥冰莲",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "秘坳最深冰裂处偶现九瓣紫晕异莲，根须直探地下圣脉寒泉深井，与沉眠古仙余息隐微相通。若某岁极渊冰莲提前合瓣或紫晕骤暗，太微长老与巡脉者便可早一步察知极北地脉盈亏，寻常采露人只当是当年雪候偏早。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海北冥雪国极光冰莲凝露秘坳及极渊外缘寒泉冰隙，须冰下活水与极光共养。",
+        "season": "立冬结苞，大雪至小寒极光垂夜盛放，破晓风止时采收极光凝露。",
+        "nature": "性清寒而守生机，不伤经脉，忌铁器触碰与离冰闷热。",
+        "uses": [
+          "破晓以玉勺承接极光凝露，助筑基与金丹初期修士清目化滞、平复浮躁灵气",
+          "极北行商与雪国猎人兑温雪水轻拭双眼，缓解极昼雪盲刺痛",
+          "霜华不夜城丹坊作寒性清心散药引，每季按采三留七定额交割"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.hanmei_frost_plum",
+      "title": "寒梅渡雪瓣古梅",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "扎根北海玄冰裂谷寒梅渡断坡的古梅，小寒绽放厚蜡素瓣，只接落瓣不折活枝，可焙寒梅雪茶与酿温心梅酒。",
+      "content_core": "寒梅渡雪瓣古梅成片生在北海玄冰裂谷东侧背风断坡，老干苍黑虬结，枝梢多覆一层晶亮薄冰。每年小寒幽梅绽时，整坡寒枝迸出厚实的素白五瓣花，花萼带淡粉霜晕，冷风越紧香气越清朗。梅瓣性温微辛，经霜后苦涩褪尽，寒梅渡听雪茶寮与渡口酒坊只选风吹自落的完好花瓣，摊在青麻布上阴干去露：焙作寒梅雪茶可散行旅寒湿，封入陶坛与雪水糙米同酿，便是玄冰裂谷一带最解乏的寒梅温酒。渡口立有护梅木牌，严禁攀折活枝或摇树震花，只因古梅在冻岩间抽新枝极慢，折去一截青枝，整株来冬往往只发空叶不着花蕾。过路剑修与散修常在树下铺布静候一阵穿谷风，接满一帕落瓣便去茶寮换壶热汤。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove",
+          "loc.beihai.hanmei_cliff_teahouse",
+          "secret.beihai.hanmei_frost_plum_fold"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 88,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅渡雪瓣古梅",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒梅雪瓣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "裂谷古梅",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海玄冰裂谷寒梅渡背风断坡与雪瓣小洞天外缘冻岩层。",
+        "season": "小寒盛放至立春初落，仅于晴风日铺布接取自然飘落之瓣。",
+        "nature": "味清香微辛，性温平而不燥热，忌强火急烘以免焦苦。",
+        "uses": [
+          "阴干文火轻焙成寒梅雪茶，渡口茶寮冬日免费温奉过路旅人",
+          "配雪水与青燕麦曲入陶坛酿成寒梅温酒，散寒通络且不助躁火",
+          "花萼晒干缝入护胸棉囊，供冰原长途行客定气暖胸"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.xuanming_warm_moss",
+      "title": "玄冥温脉青苔",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_hotspring_street",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "附生霜华不夜城地热温泉石隙与玄冥不冻水岸的厚绒青苔，浸温水翠绿、离水成绒，可敷冻疮与隔靴潮。",
+      "content_core": "玄冥温脉青苔紧贴北海霜华不夜城地热温泉长廊的石槽内壁，也沿玄冥寒川不冻活水岸边成带蔓延。苔片细密重叠，浸在温热泉雾里鲜碧柔滑，捞出水面三刻便收水卷作灰褐软绒，轻软透气且极耐揉搓。不夜城药铺与凡人坊市惯用竹片轻刮外层肥厚苔毡，洗净晒干后分作两用：一用沸水泡软外敷冻裂手脚，去痒生肌见效快；二剪作鞋垫夹在驯鹿皮靴内，吸汗隔寒，走百里雪道不生冻泡。温泉坊规矩明言，采苔只许刮取浮面七成，必留贴石老根三分护住泉口石缝，否则泉雾散冷，来年整槽皆生滑腻黑藻而不再生温苔。散修调配炼气期固本药浴时，也常抓一把温脉青苔缓冲寒药烈性。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_hotspring_street",
+          "loc.beihai.xuanming_ice_canal_quay",
+          "secret.beihai.xuanming_thermal_jade_cavern"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冥温脉青苔",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "温脉青苔",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暖泉苔绒",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海霜华不夜城地热温泉石隙与玄冥寒川不冻河岸温雾带。",
+        "season": "四季常生，以小雪后泉雾最浓时苔毡最厚，春秋轮片刮采。",
+        "nature": "性甘温柔润，具收湿护肌之效，离温泉水脉极难移栽成活。",
+        "uses": [
+          "热水泡软外敷手足冻疮与裂口，北海药铺冬日常备平价敷料",
+          "晒成干绒垫入雪靴与护膝夹层，隔绝融雪寒潮",
+          "入温和药浴作调和药引，缓和北境寒草对凡人经脉的刺激"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.reindeer_silver_lichen",
+      "title": "驯鹿银衣地衣",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_reindeer_postroad",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "铺展在北海雪原避风低谷与冰橇驿道外坡的银灰细网地衣，系苍雪古部驯鹿越冬主草，采牧严守轮休十年规。",
+      "content_core": "驯鹿银衣地衣生于北海北冥雪国避风谷地与苍雪驯鹿冰橇驿道两侧冻石坡，无根无叶，极昼白夜舒展成蓬松银灰细网，入极夜埋在尺深干雪下仍保持柔韧。苍雪古部的驯鹿群全靠嗅雪刨食银衣地衣过冬，拉橇跑驿前吃饱一槽，奔行百里不喘气；遇暴雪封道粮缺时，牧人也会采来以草木灰水反复漂去微苦涩碱，煮成粘稠热粥充饥，耐饿且不寒胃。地衣长势极缓，一年仅增半指厚，古部各帐因此立下严厉牧约：牧鹿按三季划区轮放，人工采备冬草只用宽齿骨耙隔行起片，每坡至多取三成、留七成原毡，同一片石坡采后必休十年。外客若在驿道旁放火烧坡或铲秃地衣搭灶，牧丁见了必当场拦阻并罚补三车干草。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_reindeer_postroad",
+          "loc.beihai.cangxue_winter_hunt_camp"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "驯鹿银衣地衣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "银衣地衣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "苍雪鹿草",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海北冥雪国避风低谷苔原与苍雪驯鹿冰橇驿道外侧石坡。",
+        "season": "极昼白夜舒展生长，立秋至小雪前以宽齿骨耙隔行采贮冬草。",
+        "nature": "生品微苦带碱，经草木灰水漂洗后味淡回甘，性平耐储。",
+        "uses": [
+          "苍雪古部驯鹿越冬与驿道长途拉橇核心饲草",
+          "经碱水漂煮制粥或烘饼，作暴雪封道时的备荒口粮",
+          "晒干塞入毡帐底层地席，阻隔冻土返寒"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.cangxue_snow_oat",
+      "title": "苍雪耐寒青燕麦",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangxue_winter_hunt_camp",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "北海地热浅融坡上极昼百日速熟的紫霜青燕麦，磨炒成粉配奶酒肉脯，收割留高茬保雪护墒。",
+      "content_core": "苍雪耐寒青燕麦是北海北冥雪国少数能在冻土浅融期收成的农粮，多播在苍雪古部避风冬营外围带地热微温的南向缓坡。谷雨融雪撒种，趁极昼日照绵长，百日便抽矮秆、结紧实长穗，成熟时谷壳覆一层淡紫薄霜，风吹不倒伏。古部妇人将麦粒入铁锅文火炒香，石磨碾作粗细两等炒麦粉：细粉冲热奶茶揉成团，入口微甜耐饥，是冬猎与冰橇跑商的随身主食；粗糠则混热汤喂幼鹿，或入窖发酵作青麦酒曲。北海农人收麦只割穗下三寸，刻意留下半尺麦茬过冬，既能兜住冬雪防冻土风蚀，也能替雪雀留些碎粒。古部铁规不许把麦田扩进雪原灯狐常栖的沙土丘，免得惊散替旅人引路的狐群。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangxue_winter_hunt_camp",
+          "loc.beihai.shuanghua_warm_bath_alley"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪耐寒青燕麦",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青燕麦炒粉",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "紫霜雪麦",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海北冥雪国地热南坡及苍雪古部避风营地周边浅融沃土。",
+        "season": "谷雨融雪播种，趁极昼日照百日速熟，立秋前后收割留茬。",
+        "nature": "性温甘厚实，耐霜抗倒伏，炒熟后易储藏不易生虫。",
+        "uses": [
+          "炒香磨粉拌热奶酒与酥油，作北海冬猎与冰橇驿道干粮",
+          "连壳制曲发酵，供寒梅渡与冰城酿制低度暖身麦酒",
+          "麦秸编草帘铺设冰屋暖房睡台，留茬麦地冬日护墒挡风"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.foxlight_ember_berry",
+      "title": "灯狐引路赤霜果",
+      "region": "beihai",
+      "location_id": "loc.beihai.foxlight_snow_shelter",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "生于雪原避风石寮矮丛的橘红浆果，寒夜微发光晕，雪原灯狐喜食并常留于石寮门缝，行客含服可暖喉醒神。",
+      "content_core": "灯狐引路赤霜果结在北海雪原避风石寮周遭的伏地矮灌木上，枝条贴雪匍匐，叶片窄硬带刺。立冬覆霜后，原本青涩的圆果转成亮橘红色，极夜黑雪里会透出米粒大的柔和暖晕，远远望去与雪原灯狐的橘红尾尖颇为相像。赤霜果味酸带一丝桂皮似的暖辛，风雪中冻僵发困的旅人含化两三粒，能迅速暖喉醒神、驱除初起的寒颤；多食则微发汗，故单次不宜超过一掌。雪原灯狐极爱此果，暴雪夜引落单行客进石寮避风时，常在门石下刨出自己提前藏好的几粒冻果。北海雪原行规只许捡拾熟落浆果或采向阳枝三成，必留七成挂枝供灯狐与越冬寒禽啄食，绝不可连枝砍回当柴烧。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.foxlight_snow_shelter",
+          "secret.beihai.foxlight_snow_hollow"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "灯狐引路赤霜果",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤霜果",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "灯狐暖果",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海雪原避风石寮外围及灯狐暖雪小窟周遭匍匐矮灌木丛。",
+        "season": "立冬经霜转红，大雪至小寒浆果最甜，雪化前自然落蒂。",
+        "nature": "味酸辛微甘，性温能醒神发汗，未熟青果涩口微麻须避食。",
+        "uses": [
+          "风雪夜含服两三粒暖喉提神，防迷途旅人失温昏睡",
+          "熬成厚赤果酱配烤冻鱼与燕麦饼，冬日补津解腻",
+          "石寮过客常在门前木碟留半捧干果，酬谢引路雪原灯狐"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.youzhu_basalt_fern",
+      "title": "幽烛玄岩星蕨",
+      "region": "beihai",
+      "location_id": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "生于幽烛断崖黑玄武岩隙的铜脉硬蕨，老叶三焯熬汤可散炼体瘀伤，崖下暖屋亦晒作驱寒熏草。",
+      "content_core": "幽烛玄岩星蕨攀生在北海幽烛断崖百丈黑玄武岩绝壁裂隙中，受崖下刚直金铁宝脉与咸冷海风共养，羽状叶片乌绿发亮，背脉泛着细碎暗铜纹，手指捻动硬韧带弹性。孤星魔宗炼体弟子常在霜降后攀岩采收老叶，以沸水三焯去其锐烈金气，再配烈酒姜片熬成熏洗汤药，专散重拳硬练留下的筋骨瘀结；崖壁三间暖火避风客栈也会备些干蕨叶投入炭盆，烟气清苦干爽，能散雪衣久捂的阴潮。此草幼春新卷的嫩芽含锐金微毒，凡人误当山菜生炒会绞腹伤胃，必须等霜降叶老、焯水变软后方能外洗或入药。断崖采蕨只剪每丛外围三成老叶，留住抱岩根茎以固崖隙碎石。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.youzhu_basalt_lantern_pillars",
+          "loc.beihai.guxing_cliff_warm_inn",
+          "secret.beihai.youzhu_star_basalt_cleft"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛玄岩星蕨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄岩星蕨",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "铜脉崖蕨",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": "断崖北侧几道深隙长出的星蕨，须根末梢偶沾细密暖红铁屑，洗之不褪。那是极北冻土深处那截崩落镇界古戟遗留的炽热战魂余温渗入岩缝所致，连常攀崖采药的魔宗外门弟子，也多只认作寻常赤铁矿锈。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海幽烛断崖黑玄武岩壁裂隙，依附金铁宝脉海风带。",
+        "season": "春季抽芽含锐气禁采，霜降后至立冬剪收外围老叶。",
+        "nature": "老叶性辛温散瘀，幼芽带锐金之气，凡人忌内服生品。",
+        "uses": [
+          "老叶沸水三焯配温酒熬汤，外洗化解炼体修士筋骨暗瘀",
+          "晒干撒入崖壁避风客栈松炭盆，驱除冻衣潮冷霉气",
+          "干叶脉揉粉调蜂蜡，供孤星门人擦拭铁甲与重兵防海盐生锈"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.ice_marrow_crystal_grass",
+      "title": "冰髓晶针草",
+      "region": "beihai",
+      "location_id": "loc.beihai.ice_marrow_dew_workshop",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "伴生万年玄冰髓蓝冰隙的透明三棱针草，既是老采工判别冰髓休养足年的活标，也是淬剑清火的寒润药草。",
+      "content_core": "冰髓晶针草细簇生于北海万年玄冰髓凝露采收坊周遭的透明蓝冰裂纹里，叶片呈半透明三棱细针，迎日光折出浅蓝微芒，指尖折断便散出薄荷混冷松的清冽气味。老采工向来靠它判断地下冰脉是否养足年头：一处采过的冰髓窍口封歇满三年，窍沿重新抽齐三寸高的晶针草且草尖凝出白霜，方说明底下新髓已润成，可再顺纹轻剥。晶针草剪取上端半寸嫩梢，捣汁调寒油可用于西荒与北海往来商队淬剑收火，也能研末配入清凉丹膏，缓解火修与炼器师初起的心火躁热。采收坊明禁连冰根齐挖，失了晶针草护窍，冰缝易渗进地表泥沙而毁掉整条玄冰髓脉。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.ice_marrow_dew_workshop",
+          "secret.beihai.xuanming_thermal_jade_cavern"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰髓晶针草",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晶针草",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "探髓针草",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海北冥雪国蓝冰裂隙，专伴万年玄冰髓窍口外缘丛生。",
+        "season": "全年常青，以寒露后草尖凝霜满三寸时药效最清纯。",
+        "nature": "性寒清透，辛凉退热，须以玉剪截梢，禁连冰根挖取。",
+        "uses": [
+          "作万年玄冰髓矿窍封歇三年复生的天然探脉活标",
+          "嫩梢榨汁配凉膏，供铸剑淬火与缓和炼器师心火微躁",
+          "干针研末佐清露，调敷火毒灼伤与烈阳晒伤"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.zhaoxin_quiet_orchid",
+      "title": "照心冷香雪兰",
+      "region": "beihai",
+      "location_id": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "生于照心冰窟外暖亭岩槽的素青寒兰，遇喧哗即合瓣敛香，落瓣泡茶可定躁气，只收自然凋瓣禁入窟乱采。",
+      "content_core": "照心冷香雪兰零星长在北海玄冰裂谷照心冰窟外不熄暖亭的背阴石槽里，叶片修长带霜白中脉，寒风越凛冽花苞越精神。此兰性子极静，亭中若有人高声争执或拔剑动气，正开着的素青花瓣半盏茶工夫便慢慢合拢、香息全收；唯有炭炉微响、人心沉定之时，才吐出一缕似冷杉又似初雪的清香。太微玄冰宫弟子与过路正魔修士偶得两片自然飘落的干瓣，夹在经卷或茶罐里，泡茶同饮可压下杂念躁火，临入冰窟照心前最能替人省去几分慌乱。暖亭石栏旁刻着浅字旧约：只许拾取槽边落瓣，绝不许掐折活花，更不可借采兰名目擅闯冰窟内廊惊扰静修之人。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.zhaoxin_everwarm_pavilion",
+          "secret.beihai.zhaoxin_warm_pavilion_gallery"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 82,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心冷香雪兰",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冷香雪兰",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暖亭雪兰",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海玄冰裂谷照心冰窟外暖亭背阴岩槽及冰廊石隙。",
+        "season": "大雪前后绽放，花期绵延至立春，仅拾取自然凋落花瓣。",
+        "nature": "性凉清静，香息随人声燥静隐现，移出裂谷寒气则多半不开花。",
+        "uses": [
+          "干瓣配雪水清茶冲饮，助修士入照心冰窟前定神澄念",
+          "夹入剑谱药札或安神香囊，缓和长年冰原独行生出的郁闷",
+          "暖亭守炉人观兰瓣开合，便知来客心气是否已平复"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.beiming_whale_kelp",
+      "title": "北溟星鲸长带藻",
+      "region": "beihai",
+      "location_id": "loc.beihai.beiming_starwhale_tide_deck",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "生于北溟寒海暗礁冷流带的丈余厚叶海藻，背生银白气囊，供星鲸刮食与鲲鹏渡渔社晒食熬胶。",
+      "content_core": "北溟星鲸长带藻密生在北海鲲鹏渡外侧与观鲸断崖水下的冷流暗礁区，叶片乌褐厚实、长达丈余，叶背排着两列银白小气囊，涨潮时整片浮曳在水下。每年春分海冰初裂，北归的百丈星鲸群最爱贴着礁带游过，用须颚轻刮藻叶果腹，幼鲸也会钻进藻林躲避风浪。鲲鹏渡渔社与沧冥道宗外门杂役趁夏至大退潮驾小舟割藻，严守“离礁三尺下刀、每湾留七成藻林”的老行规，绝不刮断附礁根盘，以免惊断星鲸觅食路。晒干的长带藻熬汤极鲜，远航破冰船队每旬煮两大锅分给水手，能补津防牙龈出血；老藻反复煮化析出的浓稠藻胶，掺细贝壳灰便是封堵破冰船板缝隙的上好防水腻子。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.beiming_starwhale_tide_deck",
+          "loc.beihai.kunpeng_icebreaker_shipyard",
+          "loc.beihai.whale_cliff_xuanwu_stele_plaza"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北溟星鲸长带藻",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星鲸长带藻",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北溟银囊藻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海观鲸断崖与鲲鹏渡近海冷流暗礁带，水深一至三丈处。",
+        "season": "春分供星鲸刮食禁采，夏至大退潮时节分段割取水面漂叶。",
+        "nature": "味咸鲜微韧，性微寒润燥，晒透耐放数年不霉。",
+        "uses": [
+          "远航破冰船队煮海汤佐餐，补津化痰并防久航缺蔬",
+          "老叶慢熬提取浓藻胶，调贝灰填塞寒海船板防水接缝",
+          "幼嫩藻尖清水漂盐后晒干，作霜华不夜城汤池烤鱼棚佐菜"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.frostsea_pearl_reed",
+      "title": "寒海明珠霜芦",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostsea_pearl_drying_cove",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "生于寒海明珠晒贝湾咸滩的耐盐芦苇，冬结白霜绒絮，供渔户编晒贝席、填防风袄及煎根解海腥。",
+      "content_core": "寒海明珠霜芦成片长在北海北溟寒海沿岸的晒贝湾咸水滩涂，芦秆比东苍水芦低矮粗壮，节壁厚实，耐海盐冲刷与冬冰挤压。秋末寒露雁南渡后，穗头绽出蓬松洁白的盐霜绒絮，抖落表层细盐便柔软轻暖。晒贝湾渔妇惯在小雪后趁冰滩冻实进苇荡割取枯秆，把细秆编作透风晒席铺在岸坡上晾晒寒海明珠与冻鱼，既隔地面潮泥又不易霉烂；厚穗绒絮则塞进渔民挡风棉袄与海童被褥里，沾水拍干不结硬块。芦根洗净切片煎汤，性凉微甜，渔户偶食生冷冻贝腹胀时喝一碗最舒坦。滩涂采芦必留水面下宿根与三成挡浪边芦，护住海岸沙堤不被春汛浮冰冲垮。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.frostsea_pearl_drying_cove"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 68,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒海明珠霜芦",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒贝湾霜芦",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "咸滩霜芦",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海寒海明珠晒贝湾咸水滩涂及冻渔盐场浅岸。",
+        "season": "寒露结霜絮，小雪冻滩后割取枯秆与绒穗，留宿根护岸。",
+        "nature": "芦秆韧而耐盐，芦根性微寒甘淡，能解生冷海产腥滞。",
+        "uses": [
+          "芦秆编织耐盐晒席，专铺晒贝湾晾晒寒海明珠与鱼干",
+          "抖净盐晶的霜芦绒絮填充防风渔袄，轻暖抗潮",
+          "洗净芦根切片煎水，渔户日常清热解海鱼积滞"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.kunpeng_ironbark_pine",
+      "title": "鲲鹏铁皮寒松",
+      "region": "beihai",
+      "location_id": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "生于鲲鹏渡背风坞与北海冻岩坡的黑皮沉水硬松，油脂耐寒不脆，为破冰舟副龙骨、驿道木灯柱与松炭主材。",
+      "content_core": "鲲鹏铁皮寒松挺立在北海鲲鹏渡背风山坞与北溟沿岸砾石冻坡上，生长极慢，百年方成合抱粗细。其外皮厚黑皲裂如铸铁鳞甲，心材紫褐细密、入水即沉，松脂天然耐冻，哪怕遇极夜严寒也不脆裂。鲲鹏渡船坞造包铁破冰船，最看重它作肋骨与副龙骨，受撞击有韧劲且耐海盐浸蚀；苍雪驯鹿冰橇驿道沿途刷朱漆的耐寒木灯柱、暖房火坑耐烧无爆星的松木炭，同样取自这片寒松的枯倒木与间伐材。北海船坞、苍雪古部与沧冥道宗三方立有护松契：伐一株必补种三株幼苗，临海防风带老松一律禁伐，割取松脂填船缝也只许在树干背风面划单道斜槽，绝不环剥伤皮。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.kunpeng_icebreaker_shipyard",
+          "loc.beihai.polar_reindeer_postroad"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "鲲鹏铁皮寒松",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "铁皮寒松",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北海造船寒松",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海鲲鹏渡背风山坞及北溟寒海沿岸砾石冻岩坡。",
+        "season": "四季常青，冬季液停时节择枯倒木与间伐老株采材，春季补苗。",
+        "nature": "木质致密耐寒抗腐，松脂温辛黏稠，严寒中不开裂爆火。",
+        "uses": [
+          "鲲鹏渡船坞造包铁破冰船的肋骨、舵柱与耐撞副龙骨",
+          "截段刷漆立作雪原驿道木灯柱，枯枝烧制暖房无烟松炭",
+          "单槽割脂配藻胶熬成船底防水油漆，也可入凡间暖贴药膏"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.cangming_bell_moss",
+      "title": "沧冥海钟石耳",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangming_sea_listening_ferry",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "生于沧冥听海渡口潮岩背风面的深褐钟形石耳，随海风微颤，漂净炖鱼极鲜且润肺止海风干咳。",
+      "content_core": "沧冥海钟石耳贴生在北海沧冥听海渡口与九钟海栈背风玄岩壁上，单片大如铜钱，边缘微卷成小钟形，海雾重时柔润泛黑褐光泽，潮风掠过崖壁偶有细微沙沙回响。渡口渔户与沧冥道宗外山厨役常在春分海冰化开后采摘，须以清水反复揉漂三遍去尽岩砂与微腥，再与寒海鲜鱼同炖，汤色乳白鲜润，饮下极能滋润被咸冷海风吹干的咽喉。石耳附生的海崖终年湿滑结霜，听海渡口立有采耳双人绳规：严禁单身徒手攀湿壁，亦不许用铁铲整片刮光岩面，每处岩壁必留大半未长开的幼耳，好让来年海雾里继续挂出新片。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangming_sea_listening_ferry"
+        ],
+        "seasons": [
+          0,
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 66,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧冥海钟石耳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "海钟石耳",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "听海渡石耳",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海沧冥听海渡口九钟海栈周边潮湿背风玄岩壁。",
+        "season": "春分至立夏雾润时采摘肥厚老片，严冬冰封崖面停采。",
+        "nature": "性平味甘润，清肺润燥，生品带细岩砂须三漂方入锅。",
+        "uses": [
+          "配寒海冻鱼慢炖成清鲜海耳汤，九钟海栈招牌暖客菜",
+          "晒干入润喉甘露茶，缓解船工与巡海弟子长期海风干咳",
+          "细切晒透作海市手信，常随破冰灯船南运换东苍茶米"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.halberd_ember_root",
+      "title": "断戟寒原余温参",
+      "region": "beihai",
+      "location_id": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "生于极北断戟旧营冻土浅洼的暗红温根，切面辛辣带铁气，浸酒可祛骨寒旧伤，采须留主根防脉枯。",
+      "content_core": "断戟寒原余温参隐生在北海北方冰原断戟旧营与余温铁壕外缘的冻土浅洼里，地上茎秆不过半尺，形似枯灰野蒿极易错认，地下却盘着指粗的暗红肉质根。刚掘出冻土时根体微温不结冰霜，切开断面泛赤褐细纹，带一股浓烈辛辣铁锈气。北海守关雪族与北境巡哨老兵常将其薄切浸入高粱或青燕麦烈酒，寒夜抿上一小口，专祛常年踏雪落下的膝骨寒湿旧痛。此参药性偏刚燥，凡人气血虚弱或正发高热时不可单服，须配两片寒梅干瓣同煎以平燥火。北境老药农采参讲究“只截五年以上侧须、回土掩护主参”，一来保药坡不断代，二来听说主根扎深处连着冻土下的微热气脉，妄掘反而容易惊动寒沟塌雪。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.north_iceplain_broken_halberd_camp",
+          "secret.beihai.north_iceplain_ember_trench"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 74,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断戟寒原余温参",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "余温参",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冻原赤根参",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海北方冰原断戟旧营及余温铁壕外缘浅洼冻土层。",
+        "season": "寒露草枯后依灰蒿残茎寻挖侧须，严寒封冻期休采。",
+        "nature": "性辛温偏刚燥，通络散深寒，气血燥热者须配寒梅瓣缓性。",
+        "uses": [
+          "切片浸入北海烈酒，守关雪族与猎户祛除冰原骨寒旧伤",
+          "配玄冥温脉青苔熬制成外敷暖筋膏，治冻僵麻木",
+          "炼气及筑基期体修小量佐汤，驱散极夜练功积滞的寒气"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.shuanghua_spring_tea",
+      "title": "霜华暖泉雪芽茶",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_warm_bath_alley",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "借玄冥冰城温泉地气冬日抽芽的绒叶暖茶，松火慢焙汤色橙明，是不夜城民用汤池与烤鱼棚常煮的解腻暖饮。",
+      "content_core": "霜华暖泉雪芽茶栽在北海霜华不夜城南坡地热雾气终年不散的阶梯石园中，借地下温泉脉回温，别处封冻的腊月里反倒抽出一茬肥厚绒芽。茶农采下带露嫩芽后先在冷玄石板上轻揉散青，再以铁皮寒松细炭文火慢焙，制成条索紧结的褐绿茶叶。沸水一冲，茶汤橙明透亮，带熟栗甜香与淡淡松烟气，丝毫不苦涩。不夜城南坊民用汤池烤鱼棚和霜华冰灯夜集里，大铁壶滚着的十有八九便是这种雪芽茶：刚从冰道拉橇进城的牧人吃罢油脂丰厚的烤冻鱼，灌两碗滚热雪芽茶，顿时胃暖身轻。此茶灵息极浅，不冲撞任何功法，凡人老少与来往散修皆可畅饮，唯石园面积有限，茶农只按熟客与坊市定额分售，不许商号囤积居奇。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_warm_bath_alley",
+          "loc.beihai.shuanghua_ice_lantern_alley"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜华暖泉雪芽茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖泉雪芽",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "不夜城雪芽茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海霜华不夜城南坡地热温泉雾气覆盖的阶梯石园。",
+        "season": "小寒至立春采头茬冬绒芽，夏至前轻剪休园养根。",
+        "nature": "性温醇和，汤带熟栗松烟香，不激灵气，老少咸宜。",
+        "uses": [
+          "不夜城汤池烤鱼棚与冰灯夜集大壶热煮，解鱼肉油腻、暖胃驱寒",
+          "压作紧实小茶砖，供苍雪牧民与星驼商队跨寒原随行煎饮",
+          "二道残茶晒干塞枕，取其清淡松栗气味安眠"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.icelantern_wax_shrub",
+      "title": "雪灯凝脂灌木",
+      "region": "beihai",
+      "location_id": "loc.beihai.icelantern_vigil_hermitage",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "生于冰灯守夜庵向阳雪坡的灰白蜡果矮木，煮压素白木蜡掺鲸脂制冰灯防风烛，采果必留低枝供寒鸟。",
+      "content_core": "雪灯凝脂灌木成簇长在北海冰灯守夜庵外围的向阳避风雪坡，枝干细韧不过腰高，入秋后叶落枝赤，枝头却密密挂满豆粒大小的灰白蜡果。立冬前后，守夜庵僧道与雪原乡民背藤筐逐枝轻捋熟果，带回石灶用沸水熬煮，撇出浮面一层素白清香的木蜡。将此木蜡与三分鲸脂混熔浇注冰灯长明盏，火苗稳亮不冒黑烟，就算在极夜零下寒风里灯芯也不脆断，冬至岁灯夜家家冰灯里的耐风烛多半靠它撑到天明。采蜡果旧规是“捋高不捋低、采七留三”，低矮贴雪的枝条须留给雪雀和寒鸦啄食过冬，绝不可图省事把整枝齐根砍走。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.icelantern_vigil_hermitage",
+          "loc.beihai.shuanghua_ice_lantern_alley"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 68,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "雪灯凝脂灌木",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雪灯蜡果",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北海木蜡灌木",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海冰灯守夜庵周遭向阳背风雪坡与低丘灌丛。",
+        "season": "立冬前蜡果泛白饱满时徒手轻捋，严禁折枝。",
+        "nature": "果蜡洁白耐寒、燃时无烟，生果硬涩不可入口。",
+        "uses": [
+          "掺鲸脂浇制北海玄冰长明盏与岁灯夜防风冰灯烛",
+          "熬成清润木蜡膏，涂抹雪橇滑木与皮靴接缝防水防裂",
+          "细蜡封存南运极光凝露玉瓶瓶口，锁住寒气不散"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.snowguard_bone_vine",
+      "title": "守关雪骨接筋藤",
+      "region": "beihai",
+      "location_id": "loc.beihai.snowguard_canglong_camp",
+      "faction_id": "wy-v09-fac-026",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "生于苍龙绝岭北坡冷杉石堆的粗节韧藤，剥皮捣敷止冻裂出血，干藤编雪鞋绑绳严寒不僵，只割侧蔓留主藤。",
+      "content_core": "守关雪骨接筋藤盘绕在北海苍龙绝岭北坡冷杉林下的乱石堆里，藤茎灰白，每隔半尺膨出一个酷似指骨的圆节，韧性远胜寻常麻绳。北海守关雪族巡雪营的士卒和翻越冰关的行脚商，腰间常绕着两卷晒干捶软的接筋藤，既能当攀冰防滑绑带和雪鞋扣绳，严寒之下仍柔软不发脆；遇人滑倒磕破皮肉或冻裂出血，撕下鲜藤内皮嚼烂或捶汁敷在伤处，一盏茶便能收口止血，还能减轻淤肿。藤皮味苦微涩，只作外敷不可内服。巡雪营对北坡藤林有明确采约：每窝老藤只许割取蔓延出石堆的侧蔓三成，紧抱岩缝的主藤一根不许动，免得林下碎石松动滑坡。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.snowguard_canglong_camp"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:clothing_food",
+      "group_priority": 70,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "守关雪骨接筋藤",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雪骨接筋藤",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "巡雪止血藤",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海苍龙绝岭北坡冷杉林下石堆与守关雪族巡道边缘。",
+        "season": "夏秋侧蔓蔓生茂盛时截采，冬季保留干藤护坡。",
+        "nature": "韧而抗冻，内皮味苦涩具收敛止血之效，仅限外用禁内服。",
+        "uses": [
+          "鲜藤内皮捣敷跌打裂伤与冰刃割口，巡雪营常用应急外伤药",
+          "干藤捶软编结雪鞋绑绳、冰爪束带与背篓系绳，严寒不脆断",
+          "老藤节泡热盐水煮后作夹板衬垫，固定雪坡扭伤脚踝"
+        ]
+      }
+    },
+    {
+      "id": "herb.beihai.stariron_salt_bracken",
+      "title": "星砾滩霜盐蕨",
+      "region": "beihai",
+      "location_id": "loc.beihai.stariron_drift_shore",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "生于幽烛崖下星砾滩背潮沙坡的脆嫩咸蕨，叶缘析白盐晶，焯水腌坛作极夜咸菜，采时须避黑矿水洼。",
+      "content_core": "星砾滩霜盐蕨零星钻出北海幽烛崖下星铁碎砾拾荒滩的背潮沙石缝，嫩叶肉厚脆嫩，日晒退潮后叶缘自然析出一层细碎白盐晶。极昼盛夏时，滩边拾铁碎砾的渔户与过路散修常提篮掐取三寸嫩梢，回来沸水快焯去苦涩，或凉拌生蒜，或连天然咸霜装入陶坛腌成极夜脆咸菜。长冬缺鲜菜时夹两筷配热粥，补盐生津极提胃口。老拾荒户带新人采蕨总要叮嘱一句规矩：只能摘清沙白霜坡上的翠绿嫩株，凡靠近暗黑铁锈水洼、叶柄泛紫黑的株丛一律不碰，那些株芽吸了重滞寒铁气，吃了容易胃冷腹泻；每片沙坡亦只掐嫩梢不挖匍匐根，翌年海雾一润便重新发齐。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.stariron_drift_shore"
+        ],
+        "seasons": [
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 65,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星砾滩霜盐蕨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜盐蕨",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星砾咸蕨",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "北海幽烛崖下星铁碎砾拾荒滩背潮清沙坡石缝。",
+        "season": "小暑至立秋极昼暖风期掐采嫩梢，忌采暗黑矿洼紫柄株。",
+        "nature": "味微咸清脆，性偏凉，沸水快焯去涩后宜腌渍久藏。",
+        "uses": [
+          "连叶缘天然盐霜装坛腌菜，北海沿海户冬日佐粥补盐",
+          "极昼鲜焯拌蒜醋，拾荒渔户与客栈夏日常备爽口小菜",
+          "晒干磨粗末撒入烤冻鱼，增添淡淡咸鲜海草香"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.taiwei_hearth_tea",
+      "title": "太微青灯院凡春茶",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": "wy-v09-fac-027",
+      "alignment": "tianting",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 9,
+      "summary_compact": "植于中天太微星穹青灯小院檐下的几株凡间春茶，承青灯余温与星露滋养却仍守人间初春回甘，饮之安抚长生倦意。",
+      "content_core": "太微青灯院凡春茶并非奇珍异种，原是数株生在人间山村的寻常春茶，移栽于中天太微星穹青灯小院石桌与山梅之间。经年沐着青灯温润余火与星海微露，老枝生出清透青筋，新芽却刻意不走浓烈仙韵路数，冲进粗陶瓦壶里仍是一股清明山野微苦与温软回甘。凡来小院议事或受邀静坐思过的仙人，饮下这盏凡春茶不会猛涨半点修为，却能把久居高处积攒的淡漠与焦躁慢慢化开，重新想起当年初入红尘捧碗喝热茶的温度。小院采茶从不借仙法催芽，只在清明前后顺时徒手掐取一芽二叶，炭炉小火慢慢烘透，一年所出不过数两，只留待故人来访或巡天天仙轮值归来共煎。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微青灯院凡春茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "太微凡春茶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青灯小院春茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "这几株旧茶树的根土原取自立序纪初一场大旱后劫后余生的无名山村。每逢下界大域遭遇风雪困苦，抑或岁灯夜千家点亮檐火，茶梢嫩叶便无风微颤、凝出极细暖珠，替守灯古尊遥遥记着尘世烟火的冷暖起伏。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中天太微星穹青灯小院山梅树侧，植于下界旧土与星露之间。",
+        "season": "清明前后顺时徒手采摘头茬一芽二叶，禁用仙诀催芽。",
+        "nature": "味清苦回甘，温润平心，不增法力而专化长生倦怠与躁气。",
+        "uses": [
+          "太微青灯小院瓦壶煎茶，款待巡天归来天仙与议事旧友",
+          "太微清茶静心约所用茶引，助心气浮傲的仙骄静坐思过",
+          "焙后余叶偶装素纸小包，赠予领符下界破除光阴倦意的仙人"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.yundu_star_spring_tea",
+      "title": "云渡迎新星露茶",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": "wy-v09-fac-027",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 9,
+      "summary_compact": "植于云渡仙坊迎新茶街星玉土坡的温润仙茶，兼融星泉与四域水土味，新飞升人仙入坊初盏多用此叶散雷燥。",
+      "content_core": "云渡迎新星露茶栽在中天云渡仙坊迎新茶街外廊的星玉阶坡上，茶树由历代自四域飞升的茶农与百艺仙人共同照料。它最奇之处在于极其合水：用星泉冲泡清冽如雪梨，换作东苍镜水、西荒雪水或南蛮山泉亦各显故土余韵，不挑茶具。新登人仙历尽渡劫雷火推开仙门后，在坊口迎新茶亭端起的第一盏热茶多半用此叶煎就，既能迅速散去经脉残留的雷火燥气，也能让初离人间的飞升者闻到熟悉的烟火茶香。茶街对星露茶实行共采公配，每年四采留老叶养树，严禁整坡包买；多余干茶常由茶肆掌柜免费塞进小竹筒，送给去云渡驿站领敛息星符归乡省亲的仙人带回下界敬师友。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street",
+          "loc.zhongtian.kunlun_star_talisman_post"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 82,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云渡迎新星露茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星露茶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "迎新星露茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中天云渡仙坊迎新茶街外廊星玉阶坡，兼受星桥雾露滋养。",
+        "season": "随星潮四时轻采，单株每季采三留七，禁重剪伤老干。",
+        "nature": "性清润合水，甘冽解雷燥，冲泡不拘星泉或四域山水。",
+        "uses": [
+          "云渡坊口茶亭款待新飞升人仙，涤去渡劫雷火烟尘与燥意",
+          "迎新茶街四域风物茶肆拼配家乡风味茶汤的通用底茶",
+          "装筒赠予持敛息星符归乡的仙人，作探望凡尘师友亲眷的伴手茶"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.qingxiao_cloud_pine_tea",
+      "title": "青霄听松云针茶",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+      "faction_id": "wy-v09-fac-027",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 9,
+      "summary_compact": "生于青霄云崖古松荫下的针形矮茶，自带松脂清气，为青霄论道台与百艺讲学常备醒神茶，忌雨天带湿采摘。",
+      "content_core": "青霄听松云针茶生长在中天青霄云崖古松浓荫覆盖的青石苔坡，茶株低矮，嫩叶细直微卷，形似初抽松针，搓开自带清冽松脂与山岚气。青霄三十六云玉论道台开坛辩法、人妖龙诸脉共席议事，抑或百艺仙师林坛讲学之时，案头瓷盏常烹此茶。它能令听道与论辩者神识澄明、久坐不倦，却不带辛辣亢奋之弊，反而让人语速缓下来、肯细听别家道理。采制云针茶极讲究天时：必须等云海散晴、叶面浮露收干后方可采摘，若在雨雾湿气重时抢采，焙出的茶叶发青带涩，入口失了松韵。云崖松坡由青霄轮值司人轻抚剪枯，绝不为了扩产而砍疏遮荫古松。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+          "loc.zhongtian.qingxiao_debate_cloud_isle"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄听松云针茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听松云针茶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青霄云针",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中天青霄云崖听松悟道境古松荫下青石苔坡。",
+        "season": "晴昼云散露干时节分批轻采，雨雾湿叶一律停采。",
+        "nature": "性凉清朗，自带松脂清香，醒神澄念而不生燥气。",
+        "uses": [
+          "青霄三十六云玉论道台辩法共席常备清茶",
+          "百艺仙师林坛讲学与万象录阁考卷校史时醒神提气",
+          "干针配青霄静听亭古琴余韵品啜，平复跨脉商议分歧"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.kunlun_wenxin_snow_tea",
+      "title": "昆仑问心雪涧茶",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "生于昆仑半山问心亭侧温雪古涧的野枞粗茶，初苦后甘最能定攀阶喘息，天下共属只许摘随行一壶。",
+      "content_core": "昆仑问心雪涧茶是野生在中央昆仑半山问心亭侧温雪古涧石隙里的老枞茶树，根系扎进太古祖脉外溢碎石缝，哪怕绝顶飘雪寒风凛冽，枝头叶片仍厚绿如玉。攀登昆仑古石阶的凡人旅人与四域求道修士行至半山往往气喘心浮，山麓青灯茶驿的老茶客与扫阶道人便会指点他们在谷雨后摘几片厚老青叶，以涧边化雪泉粗火一煮。头口微苦清冽，咽下三息后喉底泛起悠长回甘，最能收住攀山浊气，让人安稳坐到问心亭石阶上思量前路。昆仑山脉天下共属、绝不归任何一宗私占，涧边石刻明示护茶旧约：来客只许手摘够煮随行一壶的鲜叶，严禁背篓成筐采卖或连根挖移，违者茶驿拒借炉火。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+          "secret.zhongtian.kunlun_snow_spring_fold"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑问心雪涧茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问心雪涧茶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "昆仑半山野茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中央昆仑半山问心亭侧温雪古涧碎石缝，天下共属禁私占。",
+        "season": "谷雨至立秋叶厚味足，按需手摘随行一壶之量，冬雪覆枝停采。",
+        "nature": "性凉微苦，咽后回甘绵长，定喘清肺且不伤凡人脾胃。",
+        "uses": [
+          "攀登昆仑古石阶的旅人与修士半山煮茶定喘、静心刻志",
+          "昆仑山麓青灯茶驿熬大桶凉茶，免费供往来问道路人解渴",
+          "问道原五十年大典期间，扫阶道人与散修聚谈分饮的清苦老茶"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.wangchuan_qingchen_bud",
+      "title": "忘川清尘茶母株",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "faction_id": null,
+      "alignment": "difu",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "生于昆仑幽冥忘川清尘茶轩后坡的草木茶树，叶背覆细银霜，配彼岸晨露焙成清尘茶，涤病痛余悸而不抹挚爱记忆。",
+      "content_core": "忘川清尘茶母株生在中天昆仑幽冥地府忘川银江畔清尘茶轩后坡，枝干细润如江南春柳，与晚霞彼岸花交错成坡，嫩叶叶背覆一层极薄银霜。十座渡魂驿馆案头常年温着的清尘茶，便取此母株新芽，合彼岸花晨露与昆仑地下清泉文火慢焙而成。饮下此茶的亡魂绝不会忘却骨肉亲情、师友深谊或毕生挚爱，茶汤柔和的草木清气只抚平临终病痛缠绵、横祸惊惶与偏执苦楚，令神魂清安上路。茶坡由地府驿司专人徒手轻摘，按坡轮休且绝不急火重焙，免得茶性转苦伤魂；活人修士偶因机缘入幽冥小坐，可获赠一杯温茶定神，但严禁私折活枝带出地府，盖因此株离了忘川银江水雾三日便枯作飞灰。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_qingchen_teahouse",
+          "loc.zhongtian.wangchuan_first_ferry_station"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 88,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "忘川清尘茶母株",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清尘茶树",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "银霜清尘芽",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中天昆仑幽冥地府忘川银江畔清尘茶轩后坡，伴晚霞彼岸花共生。",
+        "season": "随幽冥地脉节律四时轮摘，离忘川银江水雾三日即枯不可外移。",
+        "nature": "性温润清和，草木气舒缓神魂痛楚，留挚爱真情而涤惊惧苦厄。",
+        "uses": [
+          "合彼岸花晨露与昆仑清泉焙制十座渡魂驿馆常供清尘茶",
+          "按亡魂生前执念伤痕轻重，调配不同浓淡火候的安魂茶汤",
+          "老茶叶阴干装入驿馆素布囊，悬于船篷抚平初渡亡魂忐忑"
+        ]
+      }
+    },
+    {
+      "id": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "title": "忘川晚霞彼岸花",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_sansheng_ferry_terrace",
+      "faction_id": null,
+      "alignment": "difu",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 84,
+      "realm_visibility": 0,
+      "summary_compact": "沿忘川银江绵延百里的温润晚霞色花海，晨露为焙清尘茶要引，只收自然落露，严禁折茎踏畦。",
+      "content_core": "忘川晚霞彼岸花沿中天昆仑幽冥地府忘川银江两岸绵延百里，花瓣呈温和晚霞橙红，绝非民间话本臆想的惨厉血色。花叶永不相见，却顺着十座渡魂驿馆的灯火节律分片轮替盛放，江风过处花海轻轻摇曳，把原本幽静的银江渡口衬得温暖从容。每天晨雾将散之时，舒展的花瓣尖端会凝出一滴晶亮花露，性极柔润，正是清尘茶轩焙制清尘茶不可或缺的调汤要引；自然谢落的干瓣收拢起来，也可填作渡魂驿馆安神香枕。忘川两岸护花规矩极为细致：采露只用浅口玉盘在瓣下轻承滚落露珠，严禁掐折未谢活茎或踩踏花畦泥土，连渡魂舟子靠岸系缆也必绕开低垂花带。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_sansheng_ferry_terrace",
+          "loc.zhongtian.wangchuan_qingchen_teahouse"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:underworld_stations",
+      "group_priority": 84,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "忘川晚霞彼岸花",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晚霞彼岸花",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "忘川彼岸花露",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "中天昆仑幽冥地府忘川银江两岸百里花坡与三生渡台外岸。",
+        "season": "沿十座渡魂驿馆节律分片轮放，终年不绝，晨雾将散时承露。",
+        "nature": "花色温润如晚霞，晨露清柔安魂，禁折活茎与带离幽冥水土。",
+        "uses": [
+          "晨露作清尘茶焙制要引，柔化茶汤并抚平亡魂惊痛",
+          "自然凋落干瓣填入渡魂驿馆素绸香囊，助远行魂灵安歇",
+          "两岸成片霞色花带为银江舟子与亡魂标示渡口岸线"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.stargull_beacon_blossom",
+      "title": "星鸥衔航白冠花",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 0,
+      "summary_compact": "生于无尽外海近洋星鸥航标屿礁顶的洁白重瓣海花，逢大雾放清香与微光，白羽星鸥常衔之引航，严禁毁折活株。",
+      "content_core": "星鸥衔航白冠花扎根在无尽太古外海近洋群岛星鸥航标屿的盐风礁顶，茎矮叶厚、耐烈浪盐雾，绽出层叠洁白圆冠花瓣，花蕊中藏着一星细密银粉。晴日里此花香淡不显，一旦外海起浓雾、海面星盘指针晃动难辨方位，白冠花便会主动张开内瓣，放出清越似柑橘的海风香气，并在雾里透出柔和微白光晕。栖居近岛的白羽星鸥喜衔此花铺垫海巢，暴雾夜里常衔着带银粉的花枝掠过迷航商舟桅顶，引船避开暗礁驶向安全泊湾。四海远航船帮因此立下铁规：过客只许捡拾离风枯干的落花作船舱驱潮香袋，谁敢攀礁掘株或掐折盛放花冠，一经查实，归墟南港与听涛城全帮船队一律拒载。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles",
+          "secret.waihai.star_gull_mist_reef_grotto"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 86,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鸥衔航白冠花",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白冠航花",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星鸥领航花",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海近洋星鸥航标屿高潮线以上盐风礁顶石缝。",
+        "season": "春末至深秋次第开放，浓雾与星潮日花香微光最盛。",
+        "nature": "耐盐抗风，雾中吐清冽柑香，离外海咸雾则花蕊不再发微光。",
+        "uses": [
+          "浓雾迷航时为海舟提供香息与白羽星鸥栖屿方位指引",
+          "拾取枯落干瓣悬于舱壁驱散咸湿霉味、醒神防昏沉",
+          "近岛渔户将少量干银花粉掺入海图护纸防虫蛀"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.sunken_bell_coral_flower",
+      "title": "沉海磐钟珊瑚花",
+      "region": "global",
+      "location_id": "loc.waihai.sunken_godcity_coral_reefs",
+      "faction_id": "wy-v09-fac-024",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 2,
+      "summary_compact": "附生无尽外海沉没古神城邦珊瑚礁壁的钟形半玉奇花，退潮风过轻鸣如磐，咸凉花蜜可作安魂丹辅药。",
+      "content_core": "沉海磐钟珊瑚花依附在无尽太古外海沉没古神城邦外围珊瑚礁壁上，茎质半木半玉，倒垂着一串串浅绯与青白相间的钟形花冠。高潮时整株没入海水汲取灵潮，大退潮露水半个时辰内，海风穿过空心花冠，会激起清越绵长的轻鸣，与礁底古碑水声相互应和。花心蓄着微咸清凉的花蜜，金丹至元婴丹师将其用作炼制安魂护神丹药的辅引，能稳住丹液凝形时的神识震荡。东溟龙宫巡海卫也常凭花冠闭合高度估算大潮返涌时辰。行规采蜜必须趁退潮露礁时用细竹管轻吸，每丛只取三成花蜜，绝不可敲砸下方活珊瑚底座，凡伤礁采花者均须按龙宫海律赔修礁林。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.sunken_godcity_coral_reefs",
+          "secret.waihai.dongming_coral_bell_ruins",
+          "secret.waihai.sunken_bell_coral_vault"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沉海磐钟珊瑚花",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "磐钟珊瑚花",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "古礁钟花",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "古礁最外缘深水坡生着数丛百年不凋的淡金异株，花冠细微震颤的缓急竟与极渊底镇海龙仙沉眠吐纳暗暗同频。东溟老龙巡海时侧耳听那几声极轻金鸣，便能察知深海暗渊安稳与否，外域海商并不知情。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海沉没古神城邦外围潮间带活珊瑚礁壁。",
+        "season": "四季随大潮露水开合，春秋大退潮时花蜜最清纯。",
+        "nature": "花冠半玉耐浪，花蜜味微咸清凉，护神定识，离礁即失鸣韵。",
+        "uses": [
+          "细竹管轻吸三成花蜜，作金丹与元婴期安魂护神丹辅药",
+          "东溟巡海卫与远航老水手听花冠风鸣、看瓣高测算返潮时辰",
+          "潮水自然冲落的干花冠壳，可缀于海舟船窗作报风响铃"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.exile_star_calyx",
+      "title": "遗族孤岛星萼茶花",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 2,
+      "summary_compact": "生于无尽外海星路遗族望星孤岛的靛叶奇花，夜照星辉展银丝花萼，干萼以物换五域灵茶丝帛，止晕稳目。",
+      "content_core": "遗族孤岛星萼茶花独生在无尽太古外海星路遗族望星孤岛的背风石阶圃中，株态与五域花木截然不同：叶片呈深沉靛蓝色，白昼紧裹不见花容，入夜星光澄明时才舒展银丝般细密的星芒花萼，晨曦初露即悄然收瓣。孤岛先民不以灵石银钱卖花，每年观星换茶集上，只将阴干的星萼装进贝壳小盒，平和换取五域远航船队带来的东苍镜水灵茶、棉布与耐盐稻种。星萼泡热水汤色淡银微蓝，入口似清梨带一丝凉润星气，最能止远洋颠簸引致的头晕目眩，也可助观星阵师夜间定目。岛民恪守旧约：只换干萼、绝不外售活种，且对冒昧强索或偷挖花根的船客永闭泊湾。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.stargazer_net_star_cove"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 82,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "遗族孤岛星萼茶花",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星萼茶花",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤岛靛叶星花",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "此花原本是远古濒寂他界仅剩的一捧草木遗种，随渡海先民扎根孤岛后历经漫长岁时才驯顺五域水土。岛上老者每逢望星祭典，总会亲手向某片遥远星域抛出一朵干萼，低声致谢昔年仗剑替弱界挡灾护归的那道苍茫身影。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海星路遗族望星孤岛背风石阶花圃，星辉夜展。",
+        "season": "无云星夜盛放，岛民趁黎明阖瓣前采收自然熟萼阴干。",
+        "nature": "性清凉甘润，稳神止晕，岛民只以干萼换茶物而不售活种。",
+        "uses": [
+          "沸水冲泡代茶，化解远洋船队风浪颠簸引起的头晕恶心",
+          "望星孤岛换茶集核心信物，易换东苍灵茶、细盐、布帛与稻种",
+          "观星师与海图绘手夜间饮用，缓解久观星盘生出的眼涩疲惫"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.mist_reef_compass_bloom",
+      "title": "迷雾礁指星兰",
+      "region": "global",
+      "location_id": "loc.waihai.outer_sea_mist_stele_reef",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 1,
+      "summary_compact": "生于无尽外海迷雾界碑礁咸湿石隙的悬垂海兰，淡青花序顺外海星潮来向偏倾，老海客凭之辨暗流而绝不拔移。",
+      "content_core": "迷雾礁指星兰垂生在无尽太古外海迷雾界碑礁与残岛浅境的咸湿岩缝里，草叶窄长坚韧，细梗上悬着五七朵淡青小兰。外海深处星潮扰动常令凡铁罗盘胡乱打转，这丛海兰的花序却会顺着当天暗流与星潮来向缓慢偏倾，幅度虽不过寸许，细心的老舵手泊舟停靠时观其倾角，便能提前知晓半日后海流改向与雾障散开的缺口。曾有贪奇海商将指星兰连苔挖入玉盆带回内陆，结果离了迷雾界碑礁的咸雾不到七日，花序便垂软失灵，不再指潮。自那以后，远航各帮都在海图旁批注戒条：泊礁观花记向即可，严禁拔根移盆，免得白毁了后来海客的天然潮标。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "secret.waihai.mist_stele_compass_shoal"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "迷雾礁指星兰",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "指星海兰",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "辨潮海兰",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海迷雾界碑礁与雾碑残岛背浪咸湿石隙。",
+        "season": "四季常青，外海星潮初起前两日淡青花序舒展最明。",
+        "nature": "草性清淡微咸，具感应外海星潮之奇，离原生雾礁七日即失灵。",
+        "uses": [
+          "罗盘失灵海域泊礁观花序倾角，预判半日内暗流与雾隙走向",
+          "远航绘师摹画花倾方位记入海图潮志，造福后继商舟",
+          "偶尔捡拾海风吹落的残瓣夹入航海日记，防纸页受潮粘连"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.dongming_tide_mirror_lotus",
+      "title": "东溟潮镜海莲",
+      "region": "global",
+      "location_id": "loc.waihai.dongming_outer_tide_market",
+      "faction_id": "wy-v09-fac-024",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 1,
+      "summary_compact": "浮生东溟外海潮信海市静水环礁的素银咸莲，满潮月夜吐淡碧清露，可调和丹火防药液沸溢，每季限采三成。",
+      "content_core": "东溟潮镜海莲漂浮在无尽外海东溟龙宫潮信海市外围的静水环礁池中，圆叶泛素银微光，任由咸水起伏托浮而不枯萎。每逢满潮晴朗月夜，莲叶间托出半透明水莲，花蕊缓缓渗出清香淡碧的海莲露。在潮信海市摆摊易物的炼丹散修与龙宫药师极看重此露：炼制火性猛烈的温补丹药时滴入两三滴，能柔润收束丹火、防止炉内药液骤沸成渣，却不冲淡主药药力。东溟海市执事替莲池划了静水浮标，立下两则硬规：一切法舟行过环礁外沿须收桨缓行，绝不许激起大浪折断莲梗；每季满潮只准持牌采露人乘小竹筏采收三成花露，余露随潮落回礁池滋养幼藕。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market",
+          "secret.waihai.dongming_tide_mirror_atoll"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东溟潮镜海莲",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "潮镜海莲",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东溟海莲露",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海东溟外海潮信海市外围静水环礁与潮信镜环礁池。",
+        "season": "每月大潮满月夜盛放吐露，每季限额采露三成。",
+        "nature": "性清润平和，能收束烈性丹火而不损主药，忌狂浪浊水。",
+        "uses": [
+          "炼丹入炉滴作收火调和辅液，防烈性火丹药液骤沸损炉",
+          "东溟潮信海市上与东苍药坊、西荒丹师对易灵材的紧俏清露",
+          "少量兑淡泉饮用，可解远海日晒与海风燥渴"
+        ]
+      }
+    },
+    {
+      "id": "herb.waihai.far_sea_lantern_bud",
+      "title": "极海夜灯浮蕾",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 1,
+      "summary_compact": "聚生无尽外海极海渔灯避风港暖流浅湾的发光水生圆蕾，晒干搓捻作耐雾渔灯芯，只捞漂离成熟浮蕾禁密网抄根。",
+      "content_core": "极海夜灯浮蕾成片聚生在无尽太古外海极海渔灯避风港的暖流浅湾里，白日不过是浮在水面的暗青圆苞，入暮后花苞却悄悄透出暖黄柔光，整片浅湾浮满盏盏小纸灯般的暖点，连雾夜归港的渔舟隔着数里就能望见港湾轮廓。浮蕾成熟后会自然断蒂随潮漂向岸边，避风港渔户趁清晨拿疏孔竹捞勺捞起离蒂熟蕾，晒透撕下绵韧蕾衣，搓捻成细绳浸鱼油作耐风渔灯芯。用这种灯芯点起的船灯穿透海雾极稳，微甜草香还能安抚夜航鱼群不惊撞船帮。港内老渔长严管浅湾护苗规矩：只许捞取漂离母株的熟蕾，绝不准撒密网进湾连水下母蔓一起抄捞，留住满湾夜灯替世世代代远归人照港。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven",
+          "secret.waihai.star_tide_drifting_isle"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极海夜灯浮蕾",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夜灯浮蕾",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "极海渔灯蕾",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "herb_flora",
+      "body_json": {
+        "habitat": "无尽外海极海渔灯避风港暖流交汇浅湾静水带。",
+        "season": "夏秋暖流旺时结蕾最密，清晨以疏孔竹勺捞收自然离蒂熟蕾。",
+        "nature": "蕾衣纤维绵韧耐湿，燃时微香暖亮，鲜苞微涩不可食。",
+        "uses": [
+          "晒干撕衣搓捻浸油，制极海海舟耐雾防风渔灯芯",
+          "浅湾成片暖黄夜蕾构成避风港天然夜间入港航标",
+          "干蕾碎屑撒入钓饵，微甜草香可引浅海银鳞鱼群而不惊大兽"
+        ]
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "herb.beihai.aurora_ice_lotus",
+      "dst": "secret.beihai.beiming_aurora_ice_lotus_valley",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "极光冰莲生于极光冰莲凝露秘坳寒泉冰隙，为极光凝露正宗母株"
+    },
+    {
+      "src": "herb.beihai.aurora_ice_lotus",
+      "dst": "wy-v07-geo-022",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "细化北冥雪国极光凝露冰莲株态、破晓玉勺采露与采三留七规矩"
+    },
+    {
+      "src": "herb.beihai.hanmei_frost_plum",
+      "dst": "loc.beihai.hanmei_ancient_plum_grove",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "寒梅渡古梅林主植，供给听雪茶寮雪茶与渡口梅酿落瓣"
+    },
+    {
+      "src": "herb.beihai.hanmei_frost_plum",
+      "dst": "custom.beihai.folk_plum_ferry_tea",
+      "rel": "supports_custom",
+      "weight": 0.85,
+      "note": "寒梅渡踏雪奉茶与小寒幽梅绽民俗的本草来源"
+    },
+    {
+      "src": "herb.beihai.xuanming_warm_moss",
+      "dst": "loc.beihai.shuanghua_hotspring_street",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "依附霜华不夜城地热温泉长廊与玄冥不冻水岸石缝生长"
+    },
+    {
+      "src": "herb.beihai.reindeer_silver_lichen",
+      "dst": "loc.beihai.polar_reindeer_postroad",
+      "rel": "supports_livelihood",
+      "weight": 0.9,
+      "note": "苍雪驯鹿冰橇驿道沿线驯鹿群越冬核心饲草与轮牧护坡地衣"
+    },
+    {
+      "src": "herb.beihai.cangxue_snow_oat",
+      "dst": "loc.beihai.cangxue_winter_hunt_camp",
+      "rel": "grows_in",
+      "weight": 0.9,
+      "note": "苍雪古部避风冬营南坡极昼速熟主粮，炒粉供冰原行旅"
+    },
+    {
+      "src": "herb.beihai.foxlight_ember_berry",
+      "dst": "loc.beihai.foxlight_snow_shelter",
+      "rel": "grows_in",
+      "weight": 0.9,
+      "note": "避风石寮周遭矮灌木暖果，雪原灯狐冬夜喜食并偶留予迷途旅人"
+    },
+    {
+      "src": "herb.beihai.youzhu_basalt_fern",
+      "dst": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "生于幽烛断崖黑玄武岩隙，承金铁宝脉供孤星门人散瘀熏洗"
+    },
+    {
+      "src": "herb.beihai.ice_marrow_crystal_grass",
+      "dst": "loc.beihai.ice_marrow_dew_workshop",
+      "rel": "indicator_of",
+      "weight": 0.95,
+      "note": "伴生万年玄冰髓窍口，为老采工判别封歇三年复生的天然活标"
+    },
+    {
+      "src": "herb.beihai.zhaoxin_quiet_orchid",
+      "dst": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "生于照心冰窟外不熄暖亭石槽，落瓣泡茶助人平心入窟"
+    },
+    {
+      "src": "herb.beihai.beiming_whale_kelp",
+      "dst": "loc.beihai.beiming_starwhale_tide_deck",
+      "rel": "grows_in",
+      "weight": 0.9,
+      "note": "北溟寒海暗礁冷流带藻林，春分供星鲸刮食，夏至割漂叶熬胶煮汤"
+    },
+    {
+      "src": "herb.beihai.frostsea_pearl_reed",
+      "dst": "loc.beihai.frostsea_pearl_drying_cove",
+      "rel": "grows_in",
+      "weight": 0.85,
+      "note": "晒贝湾咸滩霜芦，编晒贝席并留宿根护岸"
+    },
+    {
+      "src": "herb.beihai.kunpeng_ironbark_pine",
+      "dst": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "rel": "supplies_material",
+      "weight": 0.95,
+      "note": "鲲鹏渡船坞破冰巨舟耐寒副龙骨与雪原木灯柱主材"
+    },
+    {
+      "src": "herb.beihai.cangming_bell_moss",
+      "dst": "loc.beihai.cangming_sea_listening_ferry",
+      "rel": "grows_in",
+      "weight": 0.85,
+      "note": "沧冥听海渡口潮岩背风石耳，九钟海栈招牌炖鱼鲜材"
+    },
+    {
+      "src": "herb.beihai.halberd_ember_root",
+      "dst": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "rel": "grows_in",
+      "weight": 0.9,
+      "note": "极北断戟旧营冻土浅洼赤根参，浸酒祛守关雪族骨寒旧伤"
+    },
+    {
+      "src": "herb.beihai.shuanghua_spring_tea",
+      "dst": "loc.beihai.shuanghua_warm_bath_alley",
+      "rel": "grows_in",
+      "weight": 0.9,
+      "note": "不夜城温泉地气石园雪芽茶，配烤冻鱼解腻暖胃"
+    },
+    {
+      "src": "herb.beihai.icelantern_wax_shrub",
+      "dst": "loc.beihai.icelantern_vigil_hermitage",
+      "rel": "supports_custom",
+      "weight": 0.9,
+      "note": "守夜庵雪坡木蜡灌木，供北海玄冰长明盏与岁灯夜制烛"
+    },
+    {
+      "src": "herb.beihai.snowguard_bone_vine",
+      "dst": "loc.beihai.snowguard_canglong_camp",
+      "rel": "grows_in",
+      "weight": 0.85,
+      "note": "苍龙绝岭北坡冷杉石堆止血韧藤，供巡雪营外敷与编绳"
+    },
+    {
+      "src": "herb.beihai.stariron_salt_bracken",
+      "dst": "loc.beihai.stariron_drift_shore",
+      "rel": "grows_in",
+      "weight": 0.85,
+      "note": "幽烛崖下星砾滩清沙坡咸蕨，拾荒渔户腌作冬日咸菜"
+    },
+    {
+      "src": "herb.zhongtian.taiwei_hearth_tea",
+      "dst": "loc.zhongtian.taiwei_lantern_courtyard",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "植于太微青灯小院檐下山梅侧，承青灯余温而保凡春茶韵"
+    },
+    {
+      "src": "herb.zhongtian.taiwei_hearth_tea",
+      "dst": "court.zhongtian.taiwei_immortal_remonstrance_tea",
+      "rel": "supports_custom",
+      "weight": 0.9,
+      "note": "太微清茶静心约与守灯小院煎茶仪轨所用凡春茶源"
+    },
+    {
+      "src": "herb.zhongtian.yundu_star_spring_tea",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "云渡仙坊迎新茶街星玉土坡常茶，坊口迎新茶亭初盏用叶"
+    },
+    {
+      "src": "herb.zhongtian.qingxiao_cloud_pine_tea",
+      "dst": "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "青霄云崖听松悟道境古松荫下矮茶，供青霄论道台烹饮"
+    },
+    {
+      "src": "herb.zhongtian.kunlun_wenxin_snow_tea",
+      "dst": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "昆仑半山问心亭侧温雪古涧老枞野茶，天下共属禁囤卖"
+    },
+    {
+      "src": "herb.zhongtian.wangchuan_qingchen_bud",
+      "dst": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "忘川清尘茶轩后坡母株，为十座渡魂驿馆清尘茶嫩叶正源"
+    },
+    {
+      "src": "herb.zhongtian.wangchuan_qingchen_bud",
+      "dst": "underworld.zhongtian.qingchen_tea_zhaoxin_ladder",
+      "rel": "material_for",
+      "weight": 0.95,
+      "note": "与晚霞彼岸花晨露同焙清尘茶，涤痛留情而不抹挚爱记忆"
+    },
+    {
+      "src": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "dst": "loc.zhongtian.wangchuan_sansheng_ferry_terrace",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "沿忘川银江百里盛放的温润晚霞花海，晨露为焙清尘茶要引"
+    },
+    {
+      "src": "herb.waihai.stargull_beacon_blossom",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "外海近洋星鸥航标屿礁顶重瓣海花，雾夜放香供白羽星鸥引航"
+    },
+    {
+      "src": "herb.waihai.stargull_beacon_blossom",
+      "dst": "wy-v07-geo-027",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "细写无尽外海近洋群岛白冠航花生态与远航护株铁规"
+    },
+    {
+      "src": "herb.waihai.sunken_bell_coral_flower",
+      "dst": "loc.waihai.sunken_godcity_coral_reefs",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "沉没古神城邦珊瑚外礁钟形奇花，退潮风鸣且供安魂丹花蜜"
+    },
+    {
+      "src": "herb.waihai.exile_star_calyx",
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "grows_in",
+      "weight": 1,
+      "note": "星路遗族望星孤岛靛叶奇花，干萼作换茶集信物易五域灵茶"
+    },
+    {
+      "src": "herb.waihai.exile_star_calyx",
+      "dst": "economy.waihai.exile_isle_tea_barter",
+      "rel": "traded_in",
+      "weight": 0.95,
+      "note": "外海异界遗族孤岛换茶规矩中的核心异界奇花干萼"
+    },
+    {
+      "src": "herb.waihai.mist_reef_compass_bloom",
+      "dst": "loc.waihai.outer_sea_mist_stele_reef",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "外海迷雾界碑礁咸湿石隙指潮海兰，离原生礁七日即失灵"
+    },
+    {
+      "src": "herb.waihai.dongming_tide_mirror_lotus",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "东溟外海潮信海市静水环礁海莲，清露为丹师收火辅液"
+    },
+    {
+      "src": "herb.waihai.far_sea_lantern_bud",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "grows_in",
+      "weight": 0.95,
+      "note": "极海渔灯避风港浅湾暖流夜光浮蕾，蕾衣作耐雾渔灯芯"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "极光冰莲",
+      "predicate": "采露边界",
+      "object": "破晓以玉勺轻舀三成极光凝露，禁沾铁器、禁折花茎、禁掘冰泥母根",
+      "entry_id": "herb.beihai.aurora_ice_lotus",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "寒梅渡雪瓣古梅",
+      "predicate": "采瓣旧规",
+      "object": "只铺青布接取风吹自然落瓣，严禁攀折活枝或摇树震花",
+      "entry_id": "herb.beihai.hanmei_frost_plum",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "驯鹿银衣地衣",
+      "predicate": "轮牧休坡规",
+      "object": "每坡至多以骨耙隔行采三成、留七成原毡，同一石坡采后须休十年",
+      "entry_id": "herb.beihai.reindeer_silver_lichen",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "灯狐引路赤霜果",
+      "predicate": "人狐共生采约",
+      "object": "只拾落果或采向阳枝三成，必留七成挂枝供雪原灯狐与寒禽越冬",
+      "entry_id": "herb.beihai.foxlight_ember_berry",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "幽烛玄岩星蕨",
+      "predicate": "采炮禁忌",
+      "object": "春生幼芽含锐金微毒禁凡人误食，须霜降采老叶沸水三焯方可外洗入药",
+      "entry_id": "herb.beihai.youzhu_basalt_fern",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "冰髓晶针草",
+      "predicate": "探脉活标",
+      "object": "玄冰髓窍封歇满三年后窍沿重抽三寸带霜针草，只截半寸嫩梢禁连根挖",
+      "entry_id": "herb.beihai.ice_marrow_crystal_grass",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "北溟星鲸长带藻",
+      "predicate": "护鲸割藻规",
+      "object": "春分星鲸北归期停采，夏至退潮离礁三尺下刀并留七成藻林",
+      "entry_id": "herb.beihai.beiming_whale_kelp",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "鲲鹏铁皮寒松",
+      "predicate": "护林契约",
+      "object": "伐一补三、临海防风老松禁伐，取松脂只划背风单道斜槽",
+      "entry_id": "herb.beihai.kunpeng_ironbark_pine",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太微青灯院凡春茶",
+      "predicate": "采制铁律",
+      "object": "清明前后顺时手采一芽二叶，禁用仙诀催芽，唯留人间初春回甘化长生倦意",
+      "entry_id": "herb.zhongtian.taiwei_hearth_tea",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "昆仑问心雪涧茶",
+      "predicate": "共属采约",
+      "object": "昆仑天下共属，行客只许手摘随行一壶鲜叶，严禁背篓囤卖或挖移活株",
+      "entry_id": "herb.zhongtian.kunlun_wenxin_snow_tea",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "忘川清尘茶母株",
+      "predicate": "药性与水土界限",
+      "object": "涤去临终病痛余悸而不删生前挚爱记忆，离忘川银江水雾三日即枯不可外移",
+      "entry_id": "herb.zhongtian.wangchuan_qingchen_bud",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "忘川晚霞彼岸花",
+      "predicate": "采露护花规",
+      "object": "晨雾散时以浅玉盘轻承自然滚落花露，严禁掐折未谢活茎或踏毁花畦",
+      "entry_id": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星鸥衔航白冠花",
+      "predicate": "远航护株铁规",
+      "object": "只拾枯落干花，毁折礁顶活株者归墟南港与听涛城全帮船队一律拒载",
+      "entry_id": "herb.waihai.stargull_beacon_blossom",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "遗族孤岛星萼茶花",
+      "predicate": "孤岛易茶规",
+      "object": "只以阴干星萼换取五域灵茶丝帛稻种，绝不收银钱且绝不外售活种",
+      "entry_id": "herb.waihai.exile_star_calyx",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "迷雾礁指星兰",
+      "predicate": "原生界限",
+      "object": "花序顺外海星潮偏倾可辨暗流，离开原生迷雾礁咸雾七日即失灵",
+      "entry_id": "herb.waihai.mist_reef_compass_bloom",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

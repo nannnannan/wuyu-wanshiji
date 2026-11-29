@@ -1,0 +1,2595 @@
+{
+  "entries": [
+    {
+      "id": "craft.xihuang.qianji_mortise_charter",
+      "title": "千机暗榫七十二式与百炼匠作行规",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "faction_id": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "神火百炼坊承古传七十二式无钉木石咬合榫卯谱，用于万里云舟龙骨与惠民农具，严守进门卸兵、验料留印、修旧如旧与凡工可借公图之行规。",
+      "content_core": "西荒神火城神火百炼坊与丹霞云舟高台船坞共守一套七十二式木石咬合图谱，行内称作千机暗榫。这套榫卯通体不落半枚铁钉，全凭三向斜插楔木、凹槽自锁与弹力铜片相扣，遇高空罡风或山洪震颤时能借细微位移卸去折断之力，日常检修只须按序拔出主销即可逐块拆换。神火灵枢机关榫卯院把图谱分作三档：前二十四式贴在城东公廊，凡尘木匠石工不必求仙问道，凭坊牌即可临摹带回乡里造水车、碾磨与省力滑轮；中二十四式专供万里云舟龙骨、四海驿道吊机与破冰船架，须由巧手以上工师落印验尺；末二十四式涉微界储物灵匣与精密仪轨，只授给立过守礼誓的入室匠人。百炼坊匠作行规明定四事：外客进坊求修先卸佩兵封鞘，承接商舟必刻匠号备查，年满三十年的老机括优先替旧件换销而绝不劝客整架报废，凡带无端杀伤暗刺或伤及民生的来图一律退回拒造。",
+      "content_secret": "西荒榫卯院深处密阁藏有三卷铜版母本，系第八纪游方奇客亲手留下的水火机关初稿，卷末附有三枚胡杨与赤金互咬的微型自转仪刻图。历代大掌作口耳相传，南蛮深谷那只无锁旧木箱的内外三层嵌套扣，正是这位奇客当年借末三式暗合四时湿润伸缩所削，藉此护住箱内方寸灵壤历经万载不泄不腐。铜版上还留有他与观星旧匠合议飞舟节耗的墨批，如今唯有大掌作与公证院联席验印方可启阅。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yunzhou_xihuang_chuanwu",
+          "loc.xihuang.shenhuo_cheng_bailianfang",
+          "wy-v07-geo-014"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_cloudship_artisan_hall",
+          "sect.xihuang.shenhuo_bailian_main",
+          "wy-v09-fac-018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 18,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "千机暗榫七十二式",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "千机暗榫",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "百炼匠作行规",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "daofa",
+        "materials": [
+          "胡杨硅化古木芯",
+          "赤霄神金",
+          "百脉合缝灵胶",
+          "白虹寒青铜"
+        ],
+        "method": "按三向斜楔与阶梯凹槽顺木纹干削拼合，辅以极薄铜簧预留热胀冷缩余隙，不钉铁钉，拆装皆循主副销顺序。",
+        "purpose": "统领万里云舟龙骨、凡尘水利农器与微界灵匣的木石咬合构造，并确立五域匠作公开图谱、验尺留号与惠民守礼之行规。",
+        "boundary": "凡尘木工可免费临摹前二十四式公图；大件机括须经匠号验尺方可上路或升空，严禁擅自加装伤人暗刺，超龄旧销须按期退换。"
+      }
+    },
+    {
+      "id": "craft.xihuang.cloudship_keel_mortise_rig",
+      "title": "万里云舟灵枢龙骨榫卯构架",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "faction_id": "sect.xihuang.shenhuo_bailian_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 86,
+      "realm_visibility": 0,
+      "summary_compact": "定期往来四域的万里云舟核心承力骨架，以胡杨古木芯嵌赤霄神金槽成弹性榫节，稳渡九霄罡风并大幅省耗灵晶，每满十二航次须返坞逐节验销。",
+      "content_core": "定期往来四域的万里云舟不铸笨重铁壳，船底主龙骨由丹霞云舟高台船坞与归墟南港船坞联手打造，选万年胡杨硅化古木芯作主梁，内嵌赤霄神金槽与百脉合缝灵胶，沿船腹排布三十六组活络燕尾暗榫。舟行高天遭遇罡风侧切时，活络榫节允许龙骨做半寸以内的弹性错动，把猛烈撕扯力分摊到两侧肋板，船舱茶盏多半只起细纹而不倾覆；龙骨中段另设水火灵枢引道，借地火余温与灵石微流循环供能，比旧式硬接灵舟省去近半晶石开销。每艘云舟飞满十二个节气班次，或经历一次强雷暴侧风，必须停入西荒高台船坞或南港船坞拆开底舱甲板，由两名以上巧手工师敲木听音查验暗榫裂隙。若龙骨主销松动超过一分，无论商货多急，船坞执事有权当场扣牌停航，绝不容带病起飞。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yunzhou_xihuang_chuanwu",
+          "loc.nanman.guixu_shipyard_docks",
+          "loc.global.four_ranges_cloudship_beacons"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_bailian_main",
+          "sect.xihuang.shenhuo_cloudship_artisan_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 16,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "万里云舟灵枢龙骨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云舟活络暗榫",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "云舟龙骨榫卯",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "胡杨硅化古木芯",
+          "赤霄神金",
+          "百脉合缝灵胶",
+          "大漠地火精晶"
+        ],
+        "method": "沿船腹开三十六组活络燕尾暗榫，木梁与神金槽之间垫弹性胶片，使龙骨在受力时可微量错动泄力并导通灵枢。",
+        "purpose": "支撑万里云舟跨四域载客运货，兼顾抗罡风折断与节省灵石耗损。",
+        "boundary": "每满十二个班次或历强雷暴须返坞拆板听音验销；主销松动逾一分即强制停航，严禁外行私加铁箍锁死活络余隙。"
+      }
+    },
+    {
+      "id": "craft.global.cloudship_windvane_feather_wings",
+      "title": "云舟御风叠翼与稳舱配重机括",
+      "region": "global",
+      "location_id": "loc.global.four_ranges_cloudship_beacons",
+      "faction_id": "sect.global.tianhai_wanbao_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "装设在万里云舟两舷的竹木叠片御风翼与底舱玉砂配重滑轨，可随风向自动张合平抑颠簸，停泊收拢时严禁客商攀挂重物以免绞断牵索。",
+      "content_core": "万里云舟翻越四圣神山云道与四界雄关时，山脊乱流常令船身忽仰忽倾。天海万宝楼商队与神火百炼坊匠师在云舟两舷装设御风叠翼，每扇翼面由十八片轻韧青竹板与青冥蜕鹤羽筋索穿连，遇迎面疾风自动微张借升力，遇乱流横扫则顺势叠缩泄风。底舱同步铺设两条青铜滑轨，载着装满流光洗星砂与碎玉的配重石车，借铜链与舷侧风标联动：左舷受压抬升时，配重车便滑向高侧压稳重心，不必舟师耗费神识时时强压灵力。这套机括多半能省下三成以上巡航灵晶，让寻常凡人行商也能搭平价班船往来四域。靠港泊台前，舟手须先拉响铜铃收拢叠翼并卡死滑轨木闸；配重舱只许持牌机师入内清砂上油，严禁客商为图省运费把私货塞进配重轨槽，一旦卡阻滑轮，高空极易酿成侧翻险情。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.global.four_ranges_cloudship_beacons",
+          "loc.global.four_realm_passes_markets",
+          "loc.xihuang.yunzhou_xihuang_chuanwu"
+        ],
+        "factions": [
+          "sect.global.tianhai_wanbao_guild",
+          "sect.xihuang.shenhuo_cloudship_artisan_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 14,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云舟御风叠翼",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "稳舱配重机括",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "御风翼片",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "青冥蜕鹤羽",
+          "流光洗星砂",
+          "白虹寒青铜",
+          "翠江沉水乌铁木芯"
+        ],
+        "method": "两舷装可折合叠片风翼，借铜链与底舱玉砂配重滑车联动，随气压与倾角自动移位抵消横风。",
+        "purpose": "平抑万里云舟穿越山隘乱流时的颠簸，减少舟师灵力消耗并降低商旅票价。",
+        "boundary": "靠泊必先收翼落闸；配重轨槽严禁堆放私货或攀挂杂物，筋索每航行三月涂松油防脆裂。"
+      }
+    },
+    {
+      "id": "craft.nanman.micro_casket_nested_lock",
+      "title": "三叠节气暗榫微界灵匣法",
+      "region": "nanman",
+      "location_id": "loc.nanman.qingluan_baiyao_city",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 84,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮药行与百炼坊合制的三层嵌套灵木药匣暗锁法，无铜锁钥匙而依温湿与轻按顺序启闭，可护活株药苗跨冷暖域界不枯，暴力撬凿即自动锁死隔舱。",
+      "content_core": "南蛮百草药王谷与青鸾百药城的采药师跨域运送活株灵苗时，最怕西荒烈风抽干水汽或北海寒霜冻死根须。两地巧匠效法古传灵木匣机巧，以建木坠枝老芯削成三层嵌套薄壁，夹层填满句芒古林青木灵珀细屑与丹穴温脉朱砂晶，匣盖不配铜锁与铁扣，只留三枚随湿度微胀的竹木暗钮。持匣者须先以温水净手、按木纹先后轻推暗钮，匣内气隙才缓缓张开而不令寒热骤冲娇嫩叶芽；若心浮气躁猛力拍打，或以刀斧硬撬缝隙，内层弹簧木栓会反向咬死，隔舱同时释出清凉露雾护住活苗，宁毁外皮不伤内种。此法多用于装运百年以下常规灵草与救疫汤药，寻常药童学满三年木工便可替旧匣换簧；每逢雨水与白露两节，须取下暗钮以蜂蜡轻拭，防止南蛮湿气泡胀卡舌，却切忌在炭火旁强烤催干。",
+      "content_secret": "百草药王谷药库暗档记明，今世流通的三叠节气暗榫其实仅得原版外两层皮毛。远古那只守护上古谷种的灵木箱，内壁最深处另有一道感应掌心余温与呼吸频率的微界隔门：并非认血认主，而是感应来人指掌间是否常年沾染泥土草汁、脉息是否沉稳无躁。历代药谷长老曾默契试过，纵使神火坊大掌作亲自复刻木齿，也无法仿造那股随四季自行吐纳露气的内层灵韵。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qingluan_baiyao_city",
+          "loc.nanman.danxue_herb_drying_terrace",
+          "secret.nanman.shengchun_equinox_market"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.xihuang.shenhuo_cloudship_artisan_hall"
+        ],
+        "solarTerms": [
+          1,
+          14
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 16,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "三叠节气暗榫灵匣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "微界暗锁药匣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "节气暗榫",
+          "kind": "alias",
+          "weight": 0.86
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "daofa",
+        "materials": [
+          "建木坠枝老芯",
+          "句芒古林青木灵珀",
+          "丹穴温脉朱砂晶",
+          "百脉合缝灵胶"
+        ],
+        "method": "削三层嵌套木壁并置湿度感应暗钮，依先后轻推泄压启盖，受外力强撬时暗栓反向锁闭并保湿隔温。",
+        "purpose": "护送娇嫩活株灵药与救疫母种跨四域温差长途行旅，避免寒暑骤变伤根。",
+        "boundary": "仅贮常规灵草活苗，不得塞入燥烈火石或强腐蚀矿液；每逢雨水与白露涂蜡检修，禁用明火烘烤暗钮。"
+      }
+    },
+    {
+      "id": "craft.xihuang.shenhuo_hearth_bellows_automaton",
+      "title": "百炼地火鼓风司炉木傀",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "sect.xihuang.shenhuo_bailian_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "神火城地火大炉旁的耐高温双臂鼓风傀儡，外裹丹霞耐火蜥蜕，可辨炉焰色泽调节风门替锻师分劳，严禁连续运转超过六个时辰以免枢轴发红卡死。",
+      "content_core": "神火城百炼大炉坊地火终年炽热，锻造玄法以上器胚时须守炉数日，寻常学徒久拉风箱极易烤伤双臂。神火百炼坊匠师以断戟峡余烬青石雕出躯干底座，用赤霄熔岩黑曜晶作眼片，臂膀覆一层丹霞耐火蜥蜕与金阳烈日赤铜皮，制成稳立炉侧的鼓风司炉木傀。黑曜晶眼片对炉口焰色变化极敏锐：焰心转暗便加快拉风频次，焰色泛白将过火时立刻半掩风门并轻敲炉沿铜磬提醒掌炉师傅。司炉木傀只干拉风、拨炭与添引炉融金晶三样力气活，绝不代替锻师落锤定形，以免失掉以心火养器的分寸。坊中班规甚严：每具司炉木傀连值六个时辰必须歇炉浇温沙散火，拆下蜥蜕皮查验焦裂并重填石粉润滑；若铜磬报警而掌炉人不在场，木傀会自动落下断风石板压火，绝不擅自猛吹引发爆炉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang",
+          "loc.xihuang.zhubing_guzu_tiezhenpo"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_bailian_main",
+          "sect.xihuang.forging_ancient_clans"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "地火鼓风司炉木傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百炼司炉木傀",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "鼓风司炉傀",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "断戟峡余烬青石",
+          "丹霞耐火蜥蜕",
+          "赤霄熔岩黑曜晶",
+          "金阳烈日赤铜"
+        ],
+        "method": "青石基座配黑曜晶观焰镜与连杆铜臂，外包耐火蜥蜕，依炉焰明暗驱动风门与报信铜磬。",
+        "purpose": "在神火城地火大炉旁稳定控风拨炭，减轻锻师与学徒的灼伤劳损。",
+        "boundary": "每连值六个时辰须歇炉散火换脂；绝不代打锤形，掌炉离席且炉温异常时仅允许落板压火。"
+      }
+    },
+    {
+      "id": "craft.global.hundred_arts_mortise_assay_gauge",
+      "title": "百艺匠作公验榫尺与试机坊规",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": "sect.global.hundred_arts_evaluation_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "五域百艺联合评鉴行会与神火坊共颁的通用验榫骨铜尺及三日重载试机规程，凡涉民用舟车吊机与水车傀儡须验印过关方可售卖上路。",
+      "content_core": "五域山川相隔，各地木工坊自制的水车、摆渡绞盘与驼队机括尺寸曾互不咬合，一旦在半道断销，旅人往往难寻替件。五域百艺联合评鉴行会会同神火百炼坊，以白虹寒青铜镶温玉象牙蜕制出公验榫尺，刻度标明宽窄深浅与承力余隙，分发至四界雄关关市与各域主城工坊，作为通用量具。凡出厂用于载人、涉水、临崖或高空航行的机巧傀儡，必须按试机坊规连续空转一日、满载试运两日，再测紧急停机拉栓是否一拉即止，合格后在主梁灼烙行会验印与复检年月。规矩也留有体贴民间的弹性：乡民自做自用的小型碾磨与汲水滑轮，无须送城交费验印，只需到近邻匠铺借公验榫尺比量主销粗细，确保日后能顺手配到现成替木即可；凡冒烙假印出售劣质载人机括者，行会公榜除名并责令照价赔付。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.global.four_realm_passes_markets",
+          "loc.dongcang.baihong_east_forge_lane",
+          "loc.xihuang.shenhuo_cheng_bailianfang"
+        ],
+        "factions": [
+          "sect.global.hundred_arts_evaluation_guild",
+          "sect.xihuang.shenhuo_cloudship_artisan_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 14,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺公验榫尺",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "试机坊规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "公验榫尺",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "白虹寒青铜",
+          "温玉象牙蜕",
+          "定脉朱砂矿粉"
+        ],
+        "method": "青铜尺身嵌象牙蜕刻度并配标准插销模孔，结合三日空载重载及急停拉栓检验流程。",
+        "purpose": "统一五域巧工零件咬合尺寸，保障载人舟车、渡篮与水力机括在异乡也能顺利换件检修。",
+        "boundary": "乡民自用小农具免收验印费，唯商售载人临险机括须持印上路；冒烙假印者行会除名并追偿。"
+      }
+    },
+    {
+      "id": "craft.dongcang.qinglian_paddy_waterwheel_puppet",
+      "title": "青莲圩田自调水位水车机括",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qinglian_rice_polders",
+      "faction_id": "sect.dongcang.qingxiao_white_rainbow_forge_pact",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "东苍青莲灵米圩田通用的浮筒联动木水车，能随梅雨涨落自动开合泄水闸板，不耗灵石且凡人农夫可自行削竹换销。",
+      "content_core": "东苍青莲灵米圩田地势低平，春末梅雨骤降易淹秧苗，秋日晴久又易田埂龟裂。白虹城东街匠铺依神火坊公图改制出浮筒联动水车机括：水车立于田渠交汇处，外轮取扶风阴沉松珀芯耐浸不腐，轮轴旁挂一只涂桐油的空心葫芦木浮筒，以曲柄连着两扇活动竹木闸板。沟水漫过田埂警戒线时，浮筒顶起曲柄抬高泄水闸，把多余积水导入外河苇荡；晴天水位回落，浮筒下沉复原闸口，水车借慢流自行舀水漫灌稻畦。整套机括全靠水势推动，不必耗费半块灵石，也不惊扰田间栖息的青莲守田霜鹭。夏收之后，村中农夫会按农谚把水车支起清去缠轴水草，顺手给木轴抹一勺菜籽油；若遇大汛漂来枯木卡死轮叶，易断的细竹保险销会先折断脱扣，免得整座水车随急流撕毁田堤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qinglian_rice_polders",
+          "loc.dongcang.baihong_east_forge_lane"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲自调水位水车",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "圩田水车机括",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "扶风阴沉松珀芯",
+          "老毛竹",
+          "桐油",
+          "白虹寒青铜"
+        ],
+        "method": "水车木轮配桐油浮筒与曲柄闸板，设易断竹质保险销防漂木卡毁，随沟渠水位自行调蓄。",
+        "purpose": "替东苍灵米圩田自动防涝抗旱，减轻农人梅雨夜守田埂的辛劳。",
+        "boundary": "秋后须清草涂油；大汛枯木撞轮时借竹销断脱保堤，严禁农户贪省事把保险竹销换成粗铁棍。"
+      }
+    },
+    {
+      "id": "craft.dongcang.watermill_husk_puppet",
+      "title": "水力自转灵木碾米磨坊机",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingzhu_paper_town",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "东苍溪畔村镇合用的水力凸轮连杆碾磨机，谷斗空尽或混入碎石时压杆自动脱扣停杵，避免空磨起火，乡邻按轮值表共修共用。",
+      "content_core": "青竹造纸古镇与松阴山麓一带溪流不断，几户乡邻常凑钱在溪口搭一座木棚，安放百炼坊公图传下的水力自转碾米磨坊机。溪水冲动卧式水轮，带动硬木凸轮轮番拨起四根石木连杆碾杵，稻谷从上方竹斗顺斜槽徐徐滑入石臼，去壳均匀且极少碎米。与寻常水碓不同，这套机括在谷斗底藏了一块带配重小石的翻板，一旦稻谷漏空，翻板弹起卡住主凸轮拨齿，碾杵随即高悬停摆，绝不空杵砸裂石臼；斜槽口另装细筛木簧，混进溪沙砾石便震响木铃并合闸，防止摩擦迸火星引燃糠灰。磨坊按村约归十余户轮值打扫，每人碾完自留两勺米糠喂鹅，临走必拨落闸板放空水斗；逢冬日溪水结薄冰，须卸下轮叶晾干收进廊下，严禁泼开水硬融木轴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingzhu_paper_town",
+          "loc.dongcang.songyin_foot_fair"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "水力灵木碾磨机",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "自停碾米磨坊",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "苍龙青脉镇基石",
+          "扶风阴沉松珀芯",
+          "青竹",
+          "麻绳"
+        ],
+        "method": "卧轮带硬木凸轮举落四杵，谷斗底设空载翻板与筛石木簧，异常时自动抬杵停机。",
+        "purpose": "供东苍溪畔乡民省力碾米脱壳与舂制纸浆，无需灵力驱动。",
+        "boundary": "磨毕必扫清糠灰并落闸放水，严禁在棚内点明火烘衣；寒冬冰封前卸叶干存，禁泼沸水解冻。"
+      }
+    },
+    {
+      "id": "craft.dongcang.huafang_canal_sluice_crab",
+      "title": "画舫运河清淤木蟹机巧",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.huafang_canal_wharf",
+      "faction_id": "sect.dongcang.jingshui_tea_merchant_guild",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "画舫运河船帮沉入河床的系缆清淤木蟹，凭八足慢步松动淤泥并拢入吊篓，力道克制不惊游鱼产卵，入夜画舫泊岸即收绳歇工。",
+      "content_core": "东苍镜水茶商与画舫船帮往来画舫运河埠，河道泥沙若不勤清，秋浅水落时画舫龙骨极易搁浅。船帮请青溪巧匠造出系缆清淤木蟹：蟹背取沉水硬木嵌白虹寒青铜压舱块，腹下八条节肢以防水獭绒垫密封轴孔，靠岸上双人摇动绞盘牵拉双缆，令木蟹贴着河床横行慢爬，把板结淤泥轻拨入后拖的竹编泥篓。木蟹螯钳刻意削圆磨钝，力道只够松动软泥与勾出断缆破瓦，绝不夹断水底莲藕根，也留足三寸底隙让小鱼虾钻逃。船帮定下清河时辰：只在辰时至申时分段作业，两岸必挂蓝布清淤旗提醒往来小舟慢行，入夜画舫点灯奏笛便立刻提蟹上岸冲泥晾轴；春分至谷雨鱼群产卵期全线停工二十日，不教清河碍着一河生机。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.huafang_canal_wharf",
+          "loc.dongcang.tingtao_gallery_street"
+        ],
+        "factions": [
+          "sect.dongcang.jingshui_tea_merchant_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "清淤木蟹机巧",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "运河木蟹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "白虹寒青铜",
+          "沧澜防水獭绒",
+          "扶风阴沉松珀芯",
+          "粗麻缆"
+        ],
+        "method": "岸上绞盘双缆牵动沉水木蟹横行松泥，圆钝木螯配防水獭绒密封轴孔，后拖竹篓收淤。",
+        "purpose": "疏通画舫运河航道淤泥与沉底杂物，免去水手冬春下冰水摸泥之苦。",
+        "boundary": "作业须挂蓝布警示旗，入夜停工上岸洗轴；春分至谷雨鱼群产卵期停歇二十日，严禁无缆放漂。"
+      }
+    },
+    {
+      "id": "craft.nanman.cuijiang_bamboo_terraced_lifter",
+      "title": "翠江梯田连筒提水竹傀",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_terraced_waterlanes",
+      "faction_id": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "灵渊翠江梯田水巷沿山坡分级架设的竹筒跷跷提水傀儡，以沉水乌铁木作耐湿轴承，借底溪水冲力逐级抬水上高田，雨季须拆下顶筒防山洪冲垮田坎。",
+      "content_core": "南蛮灵渊翠江两岸山坡层叠，高处梯田离江面常有十余丈落差，往昔寨民肩挑木桶攀湿滑泥阶，老弱妇孺极易滑跌。翠江净瘴竹筏门弟子与山寨竹匠依百炼公图添入南蛮竹艺，造出分级连筒提水竹傀：江畔主水轮借江流摇动第一级竹臂，把满筒江水倾入石槽，借势压下第二级带配重石球的跷板竹傀，一递一接把清江水逐级送到七层梯田之上。整架竹傀唯有承力转轴选用翠江沉水乌铁木芯，泡水十年不易变形，其余竹筒、藤箍与活栓全取后山成林青竹，破损一根半时辰就能削新补上。寨中长老规定，每逢大暑暴雨前夕，须松开最顶两级藤扣放倒竹臂，免得山洪顺槽倒灌冲塌泥坎；平时严禁孩童攀坐配重石球玩闹，竹臂起落处一律绑挂红布铃提醒行人避让。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_terraced_waterlanes",
+          "loc.nanman.cuijiang_bamboo_raft_pier"
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_bamboo_raft_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "梯田连筒提水竹傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "翠江提水竹傀",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "翠江沉水乌铁木芯",
+          "老青竹",
+          "山藤缆",
+          "溪石配重"
+        ],
+        "method": "江畔水轮带动多级跷板竹臂与承水竹筒，沉水乌铁木作枢轴，借落差与配重逐层提水。",
+        "purpose": "把翠江清水省力送上多层山坡梯田与菜圃，免去山民负重登滑阶之险。",
+        "boundary": "暴雨山洪前须放倒顶层两级竹臂；转轴起落区悬红布铃示警，严禁攀坐配重石球。"
+      }
+    },
+    {
+      "id": "craft.nanman.danxue_herb_sunning_turner",
+      "title": "丹穴晒药翻帘木童",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "丹穴晒药云台沿木轨来回巡行的竹木翻药童傀，能辨云气湿重抢在阵雨前拉合油布棚，双耙力道极轻以防拨断须根，不承重物也不入煎药火房。",
+      "content_core": "丹穴晒药云台地处山腰云带，午后山雨常说来就来，成百竹匾的灵芝、归心草与蜜炙药根若淋湿发霉，整季心血便付诸东流。百草药王谷外门巧匠以轻质建木坠枝老芯雕出齐腰高的木童傀儡，脚踩药台边沿的凹槽木轨，手执细藤软耙，每过半个时辰便沿匾翻晒一次药材。木童头顶竹笠内悬一根吸湿发紧的琴弦丝，山风夹潮吹来，丝线微缩立刻牵动背脊铜簧，木童丢下软耙急扯棚索，能在雨点落地前把整排油纸雨帘拉严，同时摇响腰间竹梆喊药童回来收匾。软耙齿尖包着薄层云霞狐尾绒，力道轻到只翻药片不伤嫩须，因此也绝不能拿来搬运药缸或铁锅；每旬药童须替它擦净轨槽里的药粉与松针，严禁把木童推入煎药火房沾染浓烟炭火。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace",
+          "loc.nanman.baicao_free_clinic_square"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "晒药翻帘木童",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "丹穴翻药木童",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "建木坠枝老芯",
+          "云霞狐尾绒",
+          "细藤条",
+          "桐油纸帘"
+        ],
+        "method": "沿晒台凹槽木轨定时慢行翻药，笠内悬吸湿弦丝感应阵雨，触发铜簧拉合雨帘并敲梆示警。",
+        "purpose": "均匀翻晒丹穴药台百匾草药，在骤雨袭来前抢先遮棚保药。",
+        "boundary": "软耙仅翻轻质草药，严禁搬抬重缸或推近煎药明火；每旬清理木轨药屑并校调吸湿弦丝。"
+      }
+    },
+    {
+      "id": "craft.xihuang.huyang_karez_well_lifter",
+      "title": "胡杨古渠深井省力滑轮汲水傀",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": "sect.xihuang.hanhai_canal_guardian_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "胡杨古渠镇与绿洲村落井口架设的复式木滑轮与沙袋配重汲水傀，能让孤寡老人单手摇水不坠桶，汲水毕须挂好止退木棘以防空桶回砸。",
+      "content_core": "西荒胡杨古渠深藏沙地数丈之下，井口竖井陡峭，往年孤寡老人与孩童打一桶水常要两人合力拉绳，绳滑落井便会带倒井边人。瀚海护渠与胡杨义社按神火百炼坊惠民公图，在沿渠数十口公井架起胡杨木滑轮汲水傀：井架主柱以耐旱胡杨老木榫接，顶悬三联省力木滑轮，侧挂一只与满水桶齐重的沙袋配重臂，并装有只进不退的枣木棘齿卡扣。打水人只需单手轻摇胸前木柄，汲水傀的曲臂便稳稳提起二十斤清水，哪怕中途松手喘气，棘齿卡扣也会当即咬停绞轴，水桶稳悬半空绝不倒坠伤人。义社定下公井规矩：此傀只供饮水与浇菜，严禁借它下井淘沙或吊人探洞；每月朔望由义社匠人轮巡刷清轮槽细沙、更换起毛麻绳，井口木桶常年多备两只挂在梁下供过路驼客借用。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.huyang_guqu_zhen",
+          "loc.xihuang.xingtuo_sandao_bujizhan"
+        ],
+        "factions": [
+          "sect.xihuang.hanhai_canal_guardian_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "古渠滑轮汲水傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "胡杨深井汲水傀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "胡杨硅化古木芯",
+          "枣木棘齿",
+          "粗麻绳",
+          "绿洲细沙配重袋"
+        ],
+        "method": "井口榫接三联省力木滑轮与等重沙袋配重臂，装单向棘齿防倒转滑绳，单手摇柄即可提水。",
+        "purpose": "便利西荒绿洲老弱妇孺与过路商旅从深井取水，避免绳索脱手倒坠伤人。",
+        "boundary": "仅用于提水浇灌，严禁吊人下井或起吊巨石；每月朔望清沙验绳，汲毕必确认止退卡扣咬合。"
+      }
+    },
+    {
+      "id": "craft.beihai.shuanghua_thermal_pipe_valve",
+      "title": "霜华不夜城地热分温石阀机括",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_hotspring_street",
+      "faction_id": "sect.beihai.xuanming_warm_hearth_order",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "霜华不夜城温泉街与民用汤池共用的暖玉蜡芯自动调温石阀，热泉暴涨时自动泄汽分流防止烫伤街坊，极夜寒潮前须清垢换蜡。",
+      "content_core": "北海霜华不夜城靠地热温泉驱散极夜严寒，可地下热脉并非终年平稳，寒冬地压骤升时，温泉长廊与南坊民用汤池常突然喷出滚烫蒸汽。玄冥暖炉护道堂与霜华冰灯工匠行会合制出地热分温石阀机括：阀体以玄冥地热暖脉玉雕成套筒，内嵌铜簧与特制鲸油蜂蜡热敏柱，分接三条暗石水道。水温合宜时，石阀稳稳引温水进汤池与街面融雪暗沟；一旦地脉突涌烫水，热敏蜡柱受热迅速融胀，顶开铜簧把过热蒸汽泄往城外化冰池，并放进半股冷雪水调和池温，保住泡汤老人与烤鱼棚商贩不受烫伤。整套石阀无需值守修士寸步不离，但也有明令检修线：每年立冬极夜降临前，护道堂匠人必逐街启盖刮除温泉水垢、换新热敏蜡柱，平时严禁商户私塞泄汽口抢引旺火，违者停供该铺暖水一月。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_hotspring_street",
+          "loc.beihai.shuanghua_warm_bath_alley"
+        ],
+        "factions": [
+          "sect.beihai.xuanming_warm_hearth_order",
+          "sect.beihai.xuanming_ice_lantern_guild"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "地热分温石阀机括",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜华分温石阀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "玄冥地热暖脉玉",
+          "寒海鲸油蜂蜡",
+          "寒梅渡霜纹秘银",
+          "幽烛玄岩灯石"
+        ],
+        "method": "暖脉玉阀筒内置热敏蜡柱与弹性银簧，遇地热骤升自动顶开泄汽旁路并兑入雪水。",
+        "purpose": "稳控霜华不夜城温泉汤池与街面融雪沟水温，防范极夜地压突涌烫伤民户。",
+        "boundary": "立冬前须逐户除垢换蜡；严禁私堵泄汽孔或强压阀盖抢引高温热脉。"
+      }
+    },
+    {
+      "id": "craft.xihuang.star_camel_sand_cart_rig",
+      "title": "星驼商队防陷沙橇与卸力连杆",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "西荒星驼万里商帮配给踏沙灵驼的宽板防陷沙橇与弹性连杆，能随沙丘起伏卸去驼肩勒伤，每走五百里须给滑板抹羊脂并检铜销。",
+      "content_core": "西荒星驼商道穿行千里软沙，寻常木轮车一进流沙坡便陷轴难行，硬拽只会磨烂灵驼肩胛。西荒星驼万里商帮托神火坊匠人制成宽板防陷沙橇：橇底用胡杨老木蒸弯上翘，外包打磨光滑的赤沙古鲟旧鳞，吃沙面积宽出车轮三倍，载满盐石与药箱也能浮行沙面。橇架与驼鞍之间不系死绳，而接两根带弓形木簧的卸力连杆，遇到沙梁陡坡或灵驼突发小跑，连杆借木簧缓冲前冲后拽之力，极大护住踏沙灵驼关节；若后橇意外滑陷暗沙坑，驼夫一拉腰间红索即可瞬息脱钩，绝不把活生生的灵驼拖进流沙。商帮行规明确，载货上限刻在橇帮红线处，宁可多租一峰驼绝不超载压弯木簧；每到补给站须擦净连杆细沙、抹一层熬化羊脂，裂纹逾半寸的旧橇当场拆换。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xingtuo_sandao_bujizhan",
+          "loc.xihuang.sanshiliu_chi_tuoshi",
+          "loc.xihuang.guyan_damo_kezhan"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星驼防陷沙橇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "驼队卸力连杆",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "胡杨硅化古木芯",
+          "赤沙古鲟旧鳞",
+          "西漠灵驼底绒",
+          "金阳烈日赤铜"
+        ],
+        "method": "宽翘胡杨橇底包覆顺滑鲟鳞，借弓形木簧连杆与速脱拉索衔接驼鞍，缓震防陷。",
+        "purpose": "助星驼商队在软沙丘平稳运货，减轻灵驼肩背劳损并防范陷沙拖累。",
+        "boundary": "严守橇帮红线限载，每行五百里清沙涂羊脂验销；陷坑遇险须立拉速脱索护驼。"
+      }
+    },
+    {
+      "id": "craft.xihuang.desert_beacon_sand_hound",
+      "title": "大漠驿道探流沙机巧沙犬",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.guyan_damo_kezhan",
+      "faction_id": "sect.xihuang.guyan_lantern_escort_gate",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "孤烟驼铃义门与大漠护商队放行在驼队前方的轻木探路沙犬傀儡，借足底敲沙辨空穴并插旗示警，只探路不咬人，风沙过猛时须收回驼囊避埋。",
+      "content_core": "西荒大漠一夜狂风便能改换沙丘旧路，沙面看着平整，底下却常藏暗河淘空的流沙陷阱。孤烟驼铃义门与赤岩商道镖师请丹霞陨铁分坊匠人仿赤霄巡沙火獒身形，用轻韧胡杨木片与磁砂星纹旧甲拼成探流沙机巧沙犬。这具沙犬净重不到十二斤，四爪掌心各嵌一枚共鸣铜铃片，放行在商队前方二十丈处小步轻奔，每落一爪便敲沙听回响。沙层坚实则步履如常；一旦踏中底下中空的软沙窝，铜片回声转闷，沙犬随即后退三步，从背匣弹出三面绑着红布条的细竹标旗插在险区外缘，再昂首发出两声木哨提醒后方商旅绕行。沙犬口颌焊死不设利齿，专做探路活计；发条蓄能最多续跑一个时辰，黄昏风沙起时镖师必吹铜哨把它唤回装囊，免得被流沙活埋折损好器。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.guyan_damo_kezhan",
+          "loc.xihuang.xijimo_xingfeng_shiying"
+        ],
+        "factions": [
+          "sect.xihuang.guyan_lantern_escort_gate",
+          "sect.xihuang.danxia_meteor_forge_branch"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "探流沙机巧沙犬",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大漠探路沙犬",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "胡杨硅化古木芯",
+          "磁砂星纹旧甲",
+          "金阳烈日赤铜",
+          "红布细竹标旗"
+        ],
+        "method": "轻木骨架配足底共鸣铜片与背匣插旗簧，借敲沙回响辨别虚空流沙并鸣哨标界。",
+        "purpose": "为西荒商队与行旅探明风沙掩盖后的流沙暗穴，标出安全绕行线。",
+        "boundary": "无撕咬斗战构造，单次发条续跑一个时辰；遇黑沙暴须立即唤回收入驼囊并清理关节沙粒。"
+      }
+    },
+    {
+      "id": "craft.beihai.reindeer_ice_sled_brake",
+      "title": "苍雪冰橇防滑冰爪与避风折篷机括",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_reindeer_postroad",
+      "faction_id": "sect.beihai.polar_reindeer_post_brotherhood",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "苍雪驯鹿冰橇驿道通用的脚踏式铜铁冰爪刹与鲸骨防风折篷，下黑冰陡坡自动咬冰防撞鹿蹄，暴雪来袭一扳即合护住车内老幼。",
+      "content_core": "北海苍雪驯鹿冰橇驿道冬季风刀割面，冰坡结起暗黑镜冰时，满载盐粮与伤员的冰橇极易顺坡猛溜，撞伤前面拉橇的霜角驯鹿。极夜驯鹿驿路游侠社与苍雪木匠在冰橇底装设防滑冰爪刹：一对冻土断戟寒钢锻成的弧形抓齿平时离冰两寸，驯鹿往前平稳迈步时牵索自然松开抓齿；一旦下坡橇速压过鹿步，牵索松弛触发底簧，抓齿便顺势斜切冰面减速，御手也可踩踏脚板手动深咬停橇。橇身另架一具霜纹驯鹿角作撑骨的折叠风篷，外蒙厚毡与沧澜防水獭绒，迎面刮来白毛风时一扳侧杠，折篷在两息内拱起合拢，留出前方的云母小窗与透气孔，护住车内旅人免遭冻僵。每抵达避风石寮，御手必用木槌敲净冰爪上的冻冰，绝不可留着残雪放过夜以免早起卡死抓簧。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_reindeer_postroad",
+          "loc.beihai.foxlight_snow_shelter"
+        ],
+        "factions": [
+          "sect.beihai.polar_reindeer_post_brotherhood",
+          "sect.beihai.cangxue_shrine_keepers"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪冰橇防滑冰爪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "避风折篷机括",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "冻土断戟寒钢矿",
+          "霜纹驯鹿角",
+          "千灯石窟金云母片",
+          "沧澜防水獭绒"
+        ],
+        "method": "牵索联动寒钢斜切冰爪实现下坡自刹，鹿角拱骨配杠杆快展折篷挡暴风雪。",
+        "purpose": "保障北海极夜驯鹿驿路冰坡行车安全，并为旅人提供瞬息避风的暖棚。",
+        "boundary": "停寮必敲除抓齿残冰并抹防冻鱼油；折篷闭拢时严禁捂死透气孔或在篷内燃炭炉。"
+      }
+    },
+    {
+      "id": "craft.beihai.kunpeng_icebreaker_ram_rig",
+      "title": "鲲鹏渡破冰船前置撞冰榫架",
+      "region": "beihai",
+      "location_id": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "faction_id": "sect.beihai.beiming_fishery_escort_guild",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏渡冰船船坞专为寒海航道打造的可替换层叠破冰撞架，沉铁外刃配易剪硬木缓冲销，撞遇厚冰山时宁断前销而保主船肋骨不裂。",
+      "content_core": "北溟寒海秋末至次春常浮连片厚冰，护渔商船若直挺船首硬撞，纵是玄木船体也易震裂进水。鲲鹏渡冰船船坞的老工师以鲲鹏渡破冰沉铁锻出楔形冰犁，却不把铁犁死铆在主船头上，而是用三道阶梯榫槽与载星寒鼋旧甲垫片，将整具撞冰架活挂在船首之外。破冰航行时，铁犁先压裂三尺以内的常冰，三道层叠木簧吸收反弹钝震，令船舱鱼获与熟睡水手只觉轻晃；万一浓雾中误撞百丈厚的万年冰山，最外层预留的十二根硬木剪力销会先应声齐断，撞架顺势弹落卸掉致命冲撞力，保住主船龙骨完整无损，给舵手赢得转舵退避的时间。每回航入港，船坞必吊起撞冰架查验沉铁刃口与十二根剪力销，断损超两根即全组换新；严禁任何船主贪便宜用铁棒代木销，违例船只不得停泊北溟渔社良港。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.kunpeng_icebreaker_shipyard",
+          "loc.beihai.cangming_sea_listening_ferry"
+        ],
+        "factions": [
+          "sect.beihai.beiming_fishery_escort_guild",
+          "sect.beihai.starwhale_fishing_society"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 14,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "鲲鹏渡撞冰榫架",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "破冰前置榫架",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "鲲鹏渡破冰沉铁",
+          "载星寒鼋旧甲",
+          "翠江沉水乌铁木芯",
+          "白桦剪力木销"
+        ],
+        "method": "沉铁破冰犁借三道活络榫槽与十二根可断木销挂于船首，常冰压裂、巨冰断销卸力。",
+        "purpose": "替北溟护渔船与寒海商船开辟冰航道，并在误撞冰山时牺牲前架保全主船。",
+        "boundary": "每次回港必验十二根剪力销，断损两根以上即整组换新；严禁私换铁销或冲撞冰原星鲸群。"
+      }
+    },
+    {
+      "id": "craft.nanman.jianmu_canopy_pulley_basket",
+      "title": "建木树冠吊桥绞盘渡篮机巧",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_canopy_skybridge",
+      "faction_id": "sect.nanman.yaoting_five_elders_council",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "太古建木树冠层吊桥云驿悬设的藤木绞盘渡篮，内置甩块限速木轮以防断手滑绳时骤坠，绝不在古树活枝钉铁楔而全以宽藤垫皮捆系。",
+      "content_core": "南蛮太古建木树冠高入云雾，往来拜山的药客与走商不便御剑穿林惊动栖鸟，多由太古建木树冠层吊桥云驿乘渡篮上落。万妖圣庭灵巧木匠与百艺工师合造出绞盘渡篮机巧：整具架台只用宽韧古藤配熟牛皮垫稳稳环抱粗干，绝不向建木活枝钉入半根铁钉；绞盘中轴藏着三枚铜心甩块限速轮，平时手摇升降轻快平稳，一旦绞绳意外脱手或篮身下落过快，甩块受离心力外张死死顶住木刹圈，把渡篮稳稳拖慢至缓步落地之速。渡篮底编双层青竹配缓冲藤垫，单篮限乘四人或三百斤药材，篮沿垂挂三枚竹风铃，树间晨雾浓时听铃即知篮行高低。云驿守林员每逢初一、十五爬架检视藤索磨毛与皮垫松紧，雷雨大风日一律锁篮停运，改请访客在树下凉亭喝茶候晴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_canopy_skybridge",
+          "loc.nanman.yaoting_outer_council_grove"
+        ],
+        "factions": [
+          "sect.nanman.yaoting_five_elders_council",
+          "sect.nanman.jianmu_trial_grove_office"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木树冠绞盘渡篮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "树冠渡篮机巧",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "建木坠枝老芯",
+          "宽古藤缆",
+          "赤崖红莲地脉铜",
+          "熟牛皮护树垫"
+        ],
+        "method": "皮垫宽藤抱干不伤活木，绞盘轴内置离心铜甩块限速圈，松手滑绳时自动缓降。",
+        "purpose": "安全接送访客与药篓上下太古建木高空云驿，避免御剑喧扰林间生灵。",
+        "boundary": "单篮限四人或三百斤，雷暴大风停运；半月一查藤索与护树皮垫，严禁向建木活干打钉。"
+      }
+    },
+    {
+      "id": "craft.dongcang.baihong_ferry_winch_raft",
+      "title": "白鹭古渡过江绞缆摆渡木机",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.bailu_ferry_crossing",
+      "faction_id": "sect.dongcang.bailu_water_sword_pavilion",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "东苍白鹭古渡借江水斜冲力横渡大河的滑轮牵缆木筏机，一名船工即可稳渡满载茶车，汛期江水没过赤石标线即解缆收筏。",
+      "content_core": "东苍白鹭古渡江面宽阔、春汛水流颇急，旧时渡大车茶叶常要四名壮汉赤膊撑篙。白鹭听潮剑社与渡口木行依水力借势法架起过江绞缆摆渡木机：两岸青石墩高悬一根浸过桐油的粗麻主缆，摆渡大木筏借两根一长一短的滑轮副索挂在主缆下方。开渡时，船工只须轻扳舵柄让木筏船首与急流成斜角，奔涌江水拍击筏侧，反倒顺势推着木筏沿主缆平稳滑向对岸，靠岸前扳回副索拉平船身，便轻巧贴住木栈。往来茶商与赶考学子不必掏灵石付高价船资，只投几枚铜钱作修缆费即可过江。渡口立着一根刻有红线的青石水尺，江水涨没红线或下游飘来浓雾时，守渡人必吹竹哨停渡并把木筏牵入避水湾，高悬主缆留足三丈净空，绝不绊住过往画舫桅杆。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.bailu_ferry_crossing",
+          "loc.global.four_heavenly_rivers_ferries"
+        ],
+        "factions": [
+          "sect.dongcang.bailu_water_sword_pavilion"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "白鹭过江摆渡木机",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "绞缆摆渡木机",
+          "kind": "alias",
+          "weight": 0.86
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "扶风阴沉松珀芯",
+          "桐油粗麻主缆",
+          "苍龙青脉镇基石",
+          "白虹寒青铜滑轮"
+        ],
+        "method": "两岸石墩架高空主缆，木筏以双滑轮副索调偏航角，借江水侧推力自行横渡。",
+        "purpose": "低成本稳渡白鹭古渡的茶车与凡尘行人，单名船工即可轻松操持。",
+        "boundary": "江水没过赤石标线或起大雾须即停渡；主缆离水面留三丈净空防绊画舫，汛前换新主缆。"
+      }
+    },
+    {
+      "id": "craft.global.postroad_wooden_kite_relay",
+      "title": "四海云驿护驿传书木鸢",
+      "region": "global",
+      "location_id": "loc.global.four_seas_postroad_stele_pavilions",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 84,
+      "realm_visibility": 0,
+      "summary_compact": "四海云驿总栈与各域分馆通用的折翼传书木鸢，借气流滑翔递送急药清单与天象预警，遇雷云自动收翼降落避雷，严禁挟带火药爆符。",
+      "content_core": "四海云驿总栈串联五域数百处驿亭，寻常家书交驼队马帮，遇到灾疫告急、山洪预警或急诊药单，便放飞护驿传书木鸢。木鸢骨架削自轻质老竹与胡杨薄片，翼面蒙以织梦灵丝涂防水蜡，胸腹藏一枚巴掌大的发条灵枢与防水油布信筒，满弦可逆风疾飞三百里，顺风乘上升气流更可滑翔六百里落入下一处云驿塔台。木鸢尾羽嵌有一小片细铜感电片，天际积聚雷云、空气静电渐浓时，尾翼会自动偏折盘旋降落在最近的驿亭屋瓦或开阔草坡，绝不硬闯雷暴区引来天雷劈毁书信；翼尖缀两根素月消音翎，夜间落驿只闻极轻风声，不扰熟睡居民。云驿明禁私改木鸢载重或夹带易燃爆符，每飞完一趟须由驿卒验看翼布针脚与发条回弹，发条连用五十趟必退回工坊退火重绕。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.global.four_seas_postroad_stele_pavilions",
+          "loc.nanman.qingluan_cloud_post_hall",
+          "loc.dongcang.zhuhai_tingfeng_station"
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 16,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "护驿传书木鸢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "四海云驿木鸢",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "传书木鸢",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "老青竹片",
+          "织梦灵丝",
+          "素月消音翎",
+          "白虹寒青铜感电片"
+        ],
+        "method": "轻竹折翼蒙蜡丝配发条灵枢与防水信筒，尾嵌感电铜片遇雷自动盘降。",
+        "purpose": "在四海云驿各分馆间疾速传递灾情预警、急药书单与旅人平安简。",
+        "boundary": "限载书信药单二斤以内，严禁夹带易燃爆物；连飞五十趟必拆修发条，遇雷云强制降落。"
+      }
+    },
+    {
+      "id": "craft.xihuang.zhenyue_watchtower_signal_kite",
+      "title": "镇岳关夜哨鸣镝木鸢",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_guan",
+      "faction_id": "sect.xihuang.zhenyue_martial_garrison_order",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "镇岳关与西荒商道石堡夜间放飞的预警鸣镝木鸢，尾挂三孔骨哨与赤焰灯笼，遇沙暴或失智荒兽群可传警二十里而绝不主动伤人。",
+      "content_core": "镇岳关踞守西荒腹地要冲，南来北往的星驼队夜宿关外沙谷时，最怕骤起黑沙暴或熄火赤原边缘窜出失智荒兽。镇岳武院军阵演武与商道护卫盟在各座巡哨石堡常备鸣镝木鸢：宽大硬翼取赤风金雕翎搭胡杨薄条，能在七级大漠朔风中稳悬不翻，腹下悬一盏密闭金云母避风灯与三管瑶光环纹羚角削成的鸣镝骨哨。巡夜哨兵在塔台借长风放飞后，木鸢沿既定圆弧盘旋五里，风过三管骨哨发出不同音高：一长清音报路径通畅，三短急哨告前方沙暴将至，连鸣低呜则是提醒牧民与商队速入石堡避让狂躁荒兽。木鸢通体不装箭簇火油，专职照明示警，哨音力道克制，绝不惊骇正常迁徙的灵兽群；每次收绳降塔，哨兵须检视云母灯罩是否积烟发黑，以免误传灯色。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_guan",
+          "loc.xihuang.chiyan_xunshao_shibao",
+          "loc.xihuang.xihuo_chiyuan_shayi"
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_martial_garrison_order",
+          "sect.xihuang.zhenyue_stele_vigil_camp"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镇岳夜哨鸣镝木鸢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "鸣镝木鸢",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "赤风金雕翎",
+          "瑶光环纹羚角",
+          "千灯石窟金云母片",
+          "胡杨硅化古木芯"
+        ],
+        "method": "抗风宽翼配三孔羚角骨哨与密闭云母风灯，系长索借朔风盘旋巡空传讯。",
+        "purpose": "在西荒黑夜向商队与牧民播报沙暴、路况与荒兽动态，守护边关商道平安。",
+        "boundary": "严禁改装挂载箭簇火油；非险情不得吹响三短急哨，收塔后须拭净云母罩烟灰。"
+      }
+    },
+    {
+      "id": "craft.dongcang.youyue_mute_night_owl_puppet",
+      "title": "幽月暗峰静羽巡崖木枭",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "幽月魔阁覆以素月消音翎的静飞木枭傀儡，用于夜巡险崖、寻回迷途山客与投递重诺契函，魔阁铁律严禁放其潜入民宅窃听私语。",
+      "content_core": "东苍幽月暗峰山势陡绝、夜雾常浓，采茶人与过路旅人偶有失足困在半崖石台。幽月魔阁暗峰月会以幽月玄青岩薄片为心，选轻韧黑松木雕出翼展三尺的巡崖木枭，翅缘密插自然蜕落的素月消音翎，振翅滑翔时贴耳三步亦听不到半点风噪。木枭双目嵌澄琉晶夜光片，夜巡山崖时可借微弱月色辨认失温躺倒的迷途旅人，随即从腹囊掷下一枚发热姜丸与引路荧光丝带，再飞回月会敲窗报讯；平时也替重诺契堂投递紧急盟契与催约帖。魔阁虽行魔道直率之风，却对木枭定有极严戒尺：此傀只准在荒崖、山道与宗门外坪巡飞，谁敢私放木枭伏在凡人窗棂或他宗闺阁窃听隐私，一经查实当场砸毁木枭并罚面暗峰冰壁三月，重诺之名容不得偷鸡摸狗玷污。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youyue_dark_peak_rim",
+          "secret.dongcang.youyue_crescent_shadow_pool"
+        ],
+        "factions": [
+          "sect.dongcang.youyue_darkpeak_oath_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "静羽巡崖木枭",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "幽月巡崖木枭",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "素月消音翎",
+          "幽月玄青岩",
+          "镜水澄琉晶",
+          "黑松木"
+        ],
+        "method": "黑松木雕枭身并镶消音翎羽与夜视晶目，腹藏急救姜丸囊与契帖夹，靠滑翔机括静巡夜崖。",
+        "purpose": "夜巡幽月暗峰搜救迷途旅人，并静默递送幽月魔阁重诺契帖。",
+        "boundary": "严禁飞入民宅窗棂或他宗私室窃听；雨雪打湿翎羽后须阴干梳理，禁近烈火烘干。"
+      }
+    },
+    {
+      "id": "craft.beihai.guxing_cliff_lantern_walker",
+      "title": "孤星崖壁悬灯守夜铁木傀",
+      "region": "beihai",
+      "location_id": "loc.beihai.guxing_cliff_warm_inn",
+      "faction_id": "sect.beihai.guxing_cliff_haven_ward",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "孤星魔宗崖壁收孤寮的星铁攀岩守灯傀儡，极夜替弟子上冰崖添灯油、敲落悬冰凌以护屋顶，每巡两夜须拆足爪烘去暗霜防脆断。",
+      "content_core": "北海幽烛断崖终年寒风裹冰，孤星魔宗在崖壁暖坡建起收孤寮与避风客栈，沿百丈陡崖挂了三十六盏引路星灯。昔年极夜冰滑，年少弟子爬崖添灯油、敲除檐上重冰凌屡有冻伤失足。收孤寮星铁工坊便取幽烛崖下拾回的星铁碎砾锻出四爪攀岩钩，配耐寒硬木与幽烛玄岩灯石心，造成矮墩敦的悬灯守夜铁木傀。铁木傀背驮密封铜油壶与短柄木槌，沿崖壁预先凿好的石孔一步步稳扣攀行，灯芯暗了便挑芯添油，檐口垂冰长过一尺便轻敲震落到无人雪谷，免得砸塌下方孤儿住寮的木瓦。这具傀儡动作迟缓笨拙，全无斗法之能，却救下无数守灯人的手脚；工坊立有硬规，铁木傀每巡崖两夜必须下崖烘烤关节暗霜、换油封垫，遇十级寒风雪崩即缩入石龛扣死铁环停工，等风歇再动。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.guxing_cliff_warm_inn",
+          "loc.beihai.youzhu_basalt_lantern_pillars",
+          "loc.beihai.stariron_drift_shore"
+        ],
+        "factions": [
+          "sect.beihai.guxing_cliff_haven_ward"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星悬灯守夜铁木傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "崖壁守灯铁木傀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "天外玄星陨铁",
+          "幽烛玄岩灯石",
+          "冻土断戟寒钢矿",
+          "防冻鲸油"
+        ],
+        "method": "矮身四爪星铁钩扣紧崖壁石孔慢行，背壶添油并挥短木槌敲除危冰，内置微温岩心防冻僵。",
+        "purpose": "极夜代人攀爬孤星冰崖照料引路星灯、清除悬冰，守护收孤寮与客栈安全。",
+        "boundary": "每巡两夜须入坊烘霜检修；敲冰前必摇铃清场避人，遇强雪崩风切锁龛停工。"
+      }
+    },
+    {
+      "id": "craft.nanman.honglian_port_cargo_crane",
+      "title": "归墟南港赤崖悬臂吊货木机",
+      "region": "nanman",
+      "location_id": "loc.nanman.guixu_shipyard_docks",
+      "faction_id": "sect.nanman.honglian_port_escort_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "归墟南港海贸船坞与红莲无羁谷合置的配重悬臂吊货木机，能随潮汐起伏稳吊千斤海木盐缸，盐雾蚀缆极快须每旬淡水冲洗验钩。",
+      "content_core": "归墟南港每日吞吐四海海船，海潮涨落常令船舷忽高忽低，码头脚夫扛着数百斤的沉水海木与腌盐大缸走窄跳板，稍有失神便会连货落海。归墟南港海贸船行会与红莲无羁谷南港船契堂集资在码头建起十二座赤崖悬臂吊货木机：高耸斜臂以翠江沉水乌铁木芯拼榫，关节套赤崖红莲地脉铜防海水锈蚀，底座转盘挂着可随货重增减的石块配重箱，另配一根带水囊阻尼的稳荡杆。起吊时，稳荡杆自动消去海船随浪摇摆带来的晃荡，两名老水手摇动绞轮便能将千斤货笼平稳送至岸边栈台，脚夫们省下气力，伤病率降去七成。船契堂立有码头死规：吊臂下方划出红灰警戒圈，起货时无论贵客商主一律止步圈外；海风带盐极易蚀烂麻缆与铜轴，每旬必用淡水冲净滑轮、抽换起毛缆绳，台风挂赤旗前须放倒斜臂压石锁牢。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.guixu_shipyard_docks",
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.nangang_sailor_stele_quay"
+        ],
+        "factions": [
+          "sect.nanman.honglian_port_escort_court",
+          "sect.nanman.guixu_south_port_shipping_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "南港悬臂吊货木机",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤崖吊货木机",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "翠江沉水乌铁木芯",
+          "赤崖红莲地脉铜",
+          "配重石块",
+          "耐潮麻缆"
+        ],
+        "method": "乌铁木斜臂配铜套转盘与石块配重箱，加设水囊稳荡杆抵消潮浪摇晃。",
+        "purpose": "协助归墟南港码头在潮汐起伏间平稳装卸大宗海木、盐缸与药材货笼。",
+        "boundary": "起吊时严禁任何人踏入臂下警戒圈；每旬淡水洗盐验缆，台风预警前须放臂压石锁定。"
+      }
+    },
+    {
+      "id": "craft.dongcang.taixu_scroll_drying_cabinet",
+      "title": "太虚书院防蠹转轴晒书机柜",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.mofang_academy_quarter",
+      "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "太虚书院藏书楼通用的沙漏驱动慢转晒书香木柜，借樟木风鼓与暗窗折光均匀除湿防蠹，严禁放入刚题未干的湿墨新卷或明火熏炉。",
+      "content_core": "东苍青溪书城与太虚书院藏书万卷，江南梅雨连绵时，竹简与宣纸古籍极易发霉生蠹；若直接搬到烈日下暴晒，又会晒脆纸页、褪淡朱砂批注。太虚书院修史局与墨坊木工合作造出防蠹转轴晒书机柜：柜身取防虫老香樟木榫接，内设八层轻竹慢转书架，由顶部细沙漏与铅坠慢轮牵动，每半个时辰才轻缓转动一格。柜侧开百叶暗窗并连一只脚踏软风鼓，只引干燥穿堂清风吹过樟木碎屑与晒干芸草，把温和微风送进每页书缝，既驱潮杀蠹，又不使古卷见一寸直射毒日。守阁老儒立下借用规矩：书柜只收已干透的旧卷孤本，刚抄完的湿墨书稿须晾干三日方可入柜，以免微风粘连书页；每逢晴朗小暑大晒日，须倾空沙漏并扫除柜底落尘，绝不许嫌潮慢而在柜底放炭盆烘烤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.mofang_academy_quarter",
+          "loc.dongcang.qingxi_book_city"
+        ],
+        "factions": [
+          "sect.dongcang.taixu_academy_library_chronicles"
+        ],
+        "seasons": [
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "防蠹转轴晒书机柜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "书院晒书机柜",
+          "kind": "alias",
+          "weight": 0.86
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "fanfa",
+        "materials": [
+          "老香樟木",
+          "轻竹架",
+          "芸草干叶",
+          "青溪细沙"
+        ],
+        "method": "顶部细沙漏驱动慢轮缓转八层竹架，百叶暗窗配樟木风鼓均匀送干风驱潮。",
+        "purpose": "保护太虚书院与书城古籍在梅雨季免生蠹虫与霉斑，免受烈日暴晒脆裂。",
+        "boundary": "湿墨新卷须晾干三日再入柜；严禁在柜底置炭盆明火烘书，逢大暑清尘换芸草。"
+      }
+    },
+    {
+      "id": "craft.dongcang.tianji_solar_armillary_puppet",
+      "title": "天机星阵阁节气浑仪司时傀",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.xingguan_cloud_peak",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 84,
+      "realm_visibility": 0,
+      "summary_compact": "天机星阵阁星观主坛的水运铜玉浑仪司时傀儡，以恒流泉滴驱动三层星环敲钟报节气并校核云舟风道，严禁外人擅拨内环刻度。",
+      "content_core": "东苍星观云峰之上，天机星阵阁星观主坛矗立着一尊三丈高的水运铜玉浑仪司时傀，乃是节气推演院与神火百炼坊合力修缮数百年的传世重器。浑仪底座引山涧恒温活泉注入青莲澄泥灵瓷漏壶，水滴满斗便触发铜擒纵钩，推动内外三层寒青铜星环缓慢回转，与昼夜星辰丝毫不差；环侧立着两尊木衣执槌司时傀，每逢时辰交界轻敲玉磬，二十四节气交节当刻则齐鸣青铜编钟，替青冥周边农人与四域云舟班期校定准时。推演院弟子每日辰时查验漏壶浮箭、捞去漂叶，每逢春分与秋分须拆洗擒纵钩轴并涂抹细玉粉减磨；星环上虽留有多重游标，只许当值算师依天象实测微调，外客与低阶弟子绝不可贪奇伸手拨动内环，一旦齿距错位，重校往往要耗去整整半月晴夜观星。",
+      "content_secret": "天机星阵阁算学密匣藏着一份与浑仪内环对应的暗刻图样：最内层青铜环背藏有九道极浅的斜方格纹与弧线凹槽，并非用来推算常年农时，而是昔年测星前辈参照中天古尺星轨基准留下的暗校印记。历代阁主每六十年在九星微偏之夜独自对槽复核一次，藉此察觉五域灵脉汐动与云渡高空风廊的百年漂移，此秘未写入任何公开星历。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak",
+          "secret.dongcang.xingguan_astrolabe_terrace"
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.dongcang.tianji_dongzhu_branch"
+        ],
+        "solarTerms": [
+          3,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 16,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "节气浑仪司时傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星观水运浑仪傀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "白虹寒青铜",
+          "青莲澄泥灵瓷土",
+          "星观石青阵砂",
+          "镜水澄琉晶"
+        ],
+        "method": "山泉漏壶驱动铜擒纵钩缓转三层星环，联动两侧木衣司时傀报时鸣节。",
+        "purpose": "精准核定二十四节气交节时刻，并辅助校验东苍及四域云舟航道风信。",
+        "boundary": "每日晨间清壶捞叶，二分节气洗轴；外人严禁触摸或拨动内层星环游标。"
+      }
+    },
+    {
+      "id": "craft.zhongtian.kunlun_cloudbridge_maintenance_puppet",
+      "title": "昆仑古阶清雪护栏石木傀",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_star_talisman_post",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 9,
+      "summary_compact": "巡守中天昆仑星符驿坪与青莲古阶外坡的素玉松木护阶傀儡，专司扫霜铺砂、替茶驿添灯油并搀扶失温登阶客，从不问客来历也不执杀伐。",
+      "content_core": "中天昆仑星符驿坪至青莲古阶外坡海拔极高，常年云雾结霜，石阶湿滑且寒风刺骨。巡阶司在驿道沿线布有十六具清雪护栏石木傀，躯干以昆仑温雪玉髓嵌青霄老松木榫合，披素麻防风披肩，手中只执竹帚与暖石砂袋，不佩任何兵刃。寒霜凝结石面时，它们循阶缓行扫去暗冰、薄撒细砂防滑，顺路替昆仑山麓青灯茶驿添满灯油、拢旺火盆；若遇远道登阶却气息紊乱或足滑崴脚的访客，石木傀会停步伸出微温的玉髓木臂稳稳搀送至就近避风亭，递上一盏热雪茶后便默然离去，从不盘问对方正魔门户或修为高低。此类傀儡由天枢匠署每岁立冬前统一召回查验玉髓温脉与松木裂纹，严禁外客私自拆取其身玉髓或借其越界硬闯禁阶，触碰禁界碑时石木傀只会横帚止步轻声示警。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_star_talisman_post",
+          "loc.zhongtian.qinglian_ancient_steps_slope",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑清雪护阶石木傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清雪护栏石木傀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "daofa",
+        "materials": [
+          "昆仑温雪玉髓",
+          "青霄凝云仙晶",
+          "老青松木",
+          "太微引灯星珀"
+        ],
+        "method": "温雪玉髓为骨、松木榫合外身，执竹帚砂袋循阶巡扫，以微温双臂搀护登阶失温旅人。",
+        "purpose": "维持昆仑古阶防滑安全与沿途茶驿灯火，接引照顾远道登阶宾客。",
+        "boundary": "绝不执兵伤人亦不盘问门派；触禁界只横帚劝止，每岁立冬前由匠署回收验纹。"
+      }
+    },
+    {
+      "id": "craft.xihuang.mine_shaft_air_canary_puppet",
+      "title": "丹霞矿窟测浊气铜雀机括",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.danxia_huoyu_kuangji",
+      "faction_id": "sect.xihuang.danxia_meteor_forge_branch",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "西荒丹霞火玉与陨铁矿工随身提带的掌心铜雀，内衬湿润石膏薄片感应地下硫烟与缺氧浊气，险情未至便振翅急啼催矿工速撤。",
+      "content_core": "西荒丹霞火玉矿集与陨铁沙坪护脉矿营的深巷里，地火渗出的无色硫烟与滞闷浊气往往比塌方更险，矿灯将熄时人已腿软难逃。丹霞陨铁分坊的老匠师体恤采矿凡工，做出一掌大小的测浊气铜雀机括，悬在每支采矿小队领头人的竹笼里。铜雀以金阳烈日赤铜薄敲成羽，胸腔夹着一片浸过淡盐药汁的千灯石窟金云母与石膏敏片，微细发条顶着一根弹簧拨舌。坑道风清气畅时，铜雀只隔一盏茶轻点一次头；一旦巷道硫烟积浓或清气渐薄，敏片迅速变色蜷缩脱开卡扣，铜雀便在十息内猛拍双翅、连敲铜喙发出急促清脆的咔哒警声，比油灯发暗早出足足一炷香功夫。矿营铁律规定：下井不提铜雀者一律禁入深巷，铜雀只要急啼，不论前方刚露出多好的火玉晶簇，全队必须立刻丢镐撤回风口，待通风半日重测无恙再下。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.danxia_huoyu_kuangji",
+          "loc.xihuang.yuntie_shaping_kuangying"
+        ],
+        "factions": [
+          "sect.xihuang.danxia_meteor_forge_branch"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 12,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "测浊气铜雀机括",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "矿窟铜雀",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "金阳烈日赤铜",
+          "千灯石窟金云母片",
+          "药浸石膏敏片",
+          "细竹提笼"
+        ],
+        "method": "薄铜雀胸内置药浸云母石膏敏片连发条卡扣，遇硫烟浊气蜷缩脱扣，振翅叩喙急鸣。",
+        "purpose": "提前一炷香预警深矿巷道内的无色硫烟与缺氧浊气，保护采矿凡工与散修性命。",
+        "boundary": "每次出井须换新药浸敏片并试拨警簧；深井闻铜雀急啼须即刻停采撤离，严禁堵喙静音。"
+      }
+    },
+    {
+      "id": "craft.nanman.star_butterfly_silk_loom",
+      "title": "织星寨柔丝稳张木织机",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮织星灵蛊寨与彩云世家合制的软玉坠重稳张木织机，能将极细柔韧的织梦灵丝平顺织成安神衣料而不拉断丝韵，严禁以猛力脚踏赶工。",
+      "content_core": "织星灵蛊宗与星蝶平等共生，每季只在星蝶自然蜕茧之后收下柔软发微光的织梦灵丝。这类灵丝细若晨露蛛丝，若上寻常重木织布机，梭子稍重便会扯断丝络、震散其中的安神温韵。织星蛊寨巧手绣娘请百炼坊游方木匠依轻巧榫卯制成柔丝稳张木织机：机架选南蛮句芒老香木，每根经丝尾端不绑死木杠，而是分别系在一颗温润鹅卵小玉坠上，顺着织娘踩踏脚板的轻重自然垂滑张紧，断绝硬拉崩丝之虞；穿梭的木梭腹腔中空，内填细碎青木灵珀稳重心，滑过丝面如微风拂叶。此机半靠人手节奏、半借玉坠卸力，织成一匹安神星纱需七日静心慢织；寨中规矩明确，绝不许为赶市集重价拆掉玉坠强行紧绷赶工，织机停用须盖白麻布防尘，梅雨天以炭灰干燥盒放于机底吸潮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village",
+          "loc.nanman.caiyun_ten_tribes_street"
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main",
+          "sect.nanman.herb_brocade_clans"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星柔丝稳张木织机",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "柔丝稳张织机",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "句芒古林青木灵珀",
+          "老香木",
+          "溪磨鹅卵玉坠",
+          "织梦灵丝"
+        ],
+        "method": "每根经丝分系小玉坠恒力稳张，配中空灵珀轻梭随人手慢织，保住灵丝柔韧温韵。",
+        "purpose": "将星蝶自然遗留的织梦灵丝织成抚慰战伤与失眠的柔软星纱衣料。",
+        "boundary": "严禁拆坠硬绷赶工；停机盖布防尘，梅雨季机底放吸潮干灰盒，禁近烟火油烟。"
+      }
+    },
+    {
+      "id": "craft.waihai.reef_sounding_wooden_turtle",
+      "title": "外海探礁测深木龟水傀",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": "sect.nanman.guixu_south_port_shipping_guild",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 86,
+      "realm_visibility": 0,
+      "summary_compact": "外海远洋商船悬缆放行在船首前方的探礁测深木龟水傀，凭腹下压水囊沉浮测绘暗礁与暗流，拉绳报讯且遇珊瑚鱼群自绕，严禁潜探沉海古殿禁区。",
+      "content_core": "四极外海近洋群岛与迷雾界碑礁一带暗礁密布，水下珊瑚牙常随百年潮涌暗长，旧海图隔十年便不再牢靠。归墟南港海贸船行会与神火百炼坊工师合造出外海探礁测深木龟水傀：龟壳以翠江沉水乌铁木芯拼合沉海磐钟珊瑚铜薄边，内藏一颗雾碑辨向磁礁石定南北，腹下装一只可随绳索拉紧排水的牛皮浮沉囊。海船驶入陌生雾礁前，水手放出一百二十丈涂蜡标尺缆，让木龟水傀在船首前方半里潜游探路；龟首触须只要轻碰暗礁或撞进海底反常暗流，便即刻缩首止进，借腹内小铜锤敲击珊瑚铜壳传回清越水音，同时扯动标尺缆的彩结报出准确水深与方位。木龟触须裹着厚软鱼皮，绝不刮断活珊瑚或惊伤游鱼，只供安全寻道；海行规约严令，木龟所测航道须抄送南港海图亭共享，严禁驱使水傀钻入沉海古殿盗捞旧物，每航行一月必捞回涂防蛀漆并校磁石。",
+      "content_secret": "南港老船长与神火坊大匠私下留存的一本深水验音册载明，当探礁木龟水傀驶近深渊古墟外缘珊瑚沟最深处时，偶会在无人触碰的情形下自发传回三声极规律的空谷回响，连磁礁石指针亦随之微颤。老工师查验数回，确认那既非暗礁撞击亦非星鲸长吟，而是海床深处残留的远古镇潮石基仍在极慢脉动，遂在密册中批注外海商队见此回响立转南舵，切勿下潜惊扰。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles",
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "loc.waihai.sunken_godcity_coral_reefs"
+        ],
+        "factions": [
+          "sect.nanman.guixu_south_port_shipping_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 18,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "外海探礁木龟水傀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "探礁测深木龟",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "测深水傀儡",
+          "kind": "alias",
+          "weight": 0.86
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "xuanfa",
+        "materials": [
+          "翠江沉水乌铁木芯",
+          "沉海磐钟珊瑚铜",
+          "雾碑辨向磁礁石",
+          "软鱼皮触须"
+        ],
+        "method": "系百丈标尺缆于船首前潜行，凭腹下排水囊沉浮，遇暗礁急流叩铜壳并扯结报深。",
+        "purpose": "替远洋商船探明外海雾区新生暗礁与水下暗流，更新海图保障航行平安。",
+        "boundary": "严禁无缆放漂或潜入沉海古殿盗捞；触须包软皮护珊瑚，每月捞出涂防蛀漆校磁石。"
+      }
+    },
+    {
+      "id": "craft.waihai.mist_tide_buoy_carp_puppet",
+      "title": "极海雾潮引航浮灯木鲤",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": "sect.dongcang.dongming_east_branch_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "锚系在极海渔灯避风港与东溟外海雾道口的不倒浮灯木鲤水傀，借浪摆尾逆流稳立举灯，配易断麻绳扣以防缠绕过路星鲸与巡海蛟族。",
+      "content_core": "极海渔灯避风港与东溟龙宫外海潮信海市周边雾潮变幻莫测，寻常木浮标一遇斜涌横浪便倾覆熄灯，归港海船常在港门外一里触礁。东溟龙宫外殿工师与外海渔社合制出引航浮灯木鲤水傀：鱼身由轻韧杉木拼合东溟汐银矿砂压底，背鳍高擎一盏星鸥礁海盐琉璃罩，罩内嵌着久亮不灭的极海凝光渔灯石。海浪拍打时，木鲤空心尾鳍顺势左右摇摆产生轻微顶流推力，反倒把鱼身稳稳迎着来潮摆正，令琉璃暖灯在六尺大浪中仍端立水面，替避风渔船标出深水进口。水傀系泊在海底石锚的锚缆上留有两处易断细麻安全扣，一旦有北溟星鲸或海族大兽游经擦碰，安全扣即刻崩开释放木鲤漂浮，绝不勒伤水中生灵；风暴过后渔社小舟顺着灯影便能轻松捞回重系，每季须刮去鱼腹附着藤壶以免超重下沉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven",
+          "loc.waihai.dongming_outer_tide_market"
+        ],
+        "factions": [
+          "sect.dongcang.dongming_east_branch_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 16,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极海引航浮灯木鲤",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雾潮浮灯木鲤",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "引航水傀儡",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "category": "talisman_puppet_gu",
+      "body_json": {
+        "art": "puppet",
+        "grade": "lingfa",
+        "materials": [
+          "老杉木",
+          "东溟汐银矿砂",
+          "极海凝光渔灯石",
+          "星鸥礁海盐琉璃"
+        ],
+        "method": "汐银砂压底配活摆尾鳍借浪迎潮稳立，背举琉璃渔灯石罩，锚缆设易断护兽扣。",
+        "purpose": "在极海大雾与狂潮间稳标避风港门与安全深水道，护佑外海船只平安靠泊。",
+        "boundary": "锚缆必留易断安全扣免缠鲸蛟；每季刮除鱼腹藤壶，暴风漂失后凭灯影及时捞修。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "craft.xihuang.qianji_mortise_charter",
+      "dst": "wy-v05-era-018",
+      "rel": "expands",
+      "weight": 1,
+      "note": "承续千机巧圣无钉木石榫卯与惠民公图传统，落实神火百炼坊七十二式匠作行规"
+    },
+    {
+      "src": "craft.xihuang.qianji_mortise_charter",
+      "dst": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "神火灵枢机关榫卯院掌管七十二式图谱分级授艺与公廊惠民拓本"
+    },
+    {
+      "src": "craft.xihuang.qianji_mortise_charter",
+      "dst": "wy-v09-fac-018",
+      "rel": "derived_from",
+      "weight": 0.92,
+      "note": "神火百炼坊卸兵守礼与验料留印之匠作祖规"
+    },
+    {
+      "src": "craft.xihuang.cloudship_keel_mortise_rig",
+      "dst": "craft.xihuang.qianji_mortise_charter",
+      "rel": "derived_from",
+      "weight": 0.95,
+      "note": "万里云舟三十六组活络燕尾暗榫直接取法千机暗榫中二十四式"
+    },
+    {
+      "src": "craft.xihuang.cloudship_keel_mortise_rig",
+      "dst": "ore.xihuang.huyang_petrified_heartwood",
+      "rel": "uses_material",
+      "weight": 0.9,
+      "note": "以胡杨硅化古木芯作云舟主龙骨弹性主梁"
+    },
+    {
+      "src": "craft.xihuang.cloudship_keel_mortise_rig",
+      "dst": "ore.xihuang.chixiao_divine_gold",
+      "rel": "uses_material",
+      "weight": 0.9,
+      "note": "龙骨暗榫内槽镶嵌赤霄神金承抗九霄罡风侧切"
+    },
+    {
+      "src": "craft.xihuang.cloudship_keel_mortise_rig",
+      "dst": "economy.global.cloudship_schedules_passes",
+      "rel": "supports",
+      "weight": 0.92,
+      "note": "云舟活络龙骨与十二班次返坞验销制保障四域班期稳行"
+    },
+    {
+      "src": "craft.global.cloudship_windvane_feather_wings",
+      "dst": "craft.xihuang.cloudship_keel_mortise_rig",
+      "rel": "paired_with",
+      "weight": 0.92,
+      "note": "御风叠翼与稳舱配重滑轨配合云舟灵枢龙骨共省航程灵晶"
+    },
+    {
+      "src": "craft.global.cloudship_windvane_feather_wings",
+      "dst": "loc.global.four_ranges_cloudship_beacons",
+      "rel": "used_in",
+      "weight": 0.88,
+      "note": "跨越四圣山河云舟航道时借叠翼稳舱抵消山脊乱流"
+    },
+    {
+      "src": "craft.nanman.micro_casket_nested_lock",
+      "dst": "wy-v06-art-009",
+      "rel": "derived_from",
+      "weight": 0.92,
+      "note": "南蛮三叠节气暗榫药匣仿效古传无锁灵木匣护种之妙"
+    },
+    {
+      "src": "craft.nanman.micro_casket_nested_lock",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "utilized_by",
+      "weight": 0.9,
+      "note": "百草药王谷与青鸾百药城采药师用以跨域护送活株灵苗"
+    },
+    {
+      "src": "craft.nanman.micro_casket_nested_lock",
+      "dst": "ore.nanman.jianmu_fallen_heartwood",
+      "rel": "uses_material",
+      "weight": 0.88,
+      "note": "以建木坠枝老芯削制三层嵌套薄壁稳控湿度"
+    },
+    {
+      "src": "craft.xihuang.shenhuo_hearth_bellows_automaton",
+      "dst": "ore.xihuang.danxia_salamander_molt",
+      "rel": "uses_material",
+      "weight": 0.9,
+      "note": "司炉木傀双臂覆丹霞耐火蜥蜕耐受地火大炉炽烤"
+    },
+    {
+      "src": "craft.xihuang.shenhuo_hearth_bellows_automaton",
+      "dst": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "常驻神火城百炼大炉坊旁观焰调风替锻师分劳"
+    },
+    {
+      "src": "craft.global.hundred_arts_mortise_assay_gauge",
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "五域百艺联合评鉴行会颁布公验榫尺并执掌商售载人机括验印"
+    },
+    {
+      "src": "craft.dongcang.qinglian_paddy_waterwheel_puppet",
+      "dst": "loc.dongcang.qinglian_rice_polders",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "青莲灵米圩田架设浮筒联动水车自动防涝抗旱"
+    },
+    {
+      "src": "craft.dongcang.watermill_husk_puppet",
+      "dst": "loc.dongcang.qingzhu_paper_town",
+      "rel": "used_in",
+      "weight": 0.85,
+      "note": "青竹造纸古镇溪畔乡邻轮值共用自停水力碾米磨坊机"
+    },
+    {
+      "src": "craft.dongcang.huafang_canal_sluice_crab",
+      "dst": "sect.dongcang.jingshui_tea_merchant_guild",
+      "rel": "utilized_by",
+      "weight": 0.88,
+      "note": "镜水茶商与画舫船帮以系缆木蟹疏通运河航道淤泥"
+    },
+    {
+      "src": "craft.nanman.cuijiang_bamboo_terraced_lifter",
+      "dst": "ore.nanman.cuijiang_waterproof_ironwood",
+      "rel": "uses_material",
+      "weight": 0.88,
+      "note": "借翠江沉水乌铁木芯作连筒提水竹傀耐湿转轴"
+    },
+    {
+      "src": "craft.nanman.danxue_herb_sunning_turner",
+      "dst": "loc.nanman.danxue_herb_drying_terrace",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "丹穴晒药云台沿木轨巡行翻药并在山雨前拉合油纸帘"
+    },
+    {
+      "src": "craft.xihuang.huyang_karez_well_lifter",
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "used_in",
+      "weight": 0.92,
+      "note": "胡杨古渠镇公井架设省力滑轮汲水傀便利老弱单手提水"
+    },
+    {
+      "src": "craft.beihai.shuanghua_thermal_pipe_valve",
+      "dst": "ore.beihai.xuanming_thermal_warm_jade",
+      "rel": "uses_material",
+      "weight": 0.9,
+      "note": "暖脉玉套筒配热敏蜡柱稳控霜华不夜城汤池水温"
+    },
+    {
+      "src": "craft.xihuang.star_camel_sand_cart_rig",
+      "dst": "beast.xihuang.xihuang_star_camel",
+      "rel": "supports",
+      "weight": 0.92,
+      "note": "宽板防陷沙橇与弹性卸力连杆护佑踏沙灵驼肩背关节"
+    },
+    {
+      "src": "craft.xihuang.desert_beacon_sand_hound",
+      "dst": "sect.xihuang.guyan_lantern_escort_gate",
+      "rel": "utilized_by",
+      "weight": 0.88,
+      "note": "孤烟驼铃义门放行沙犬在前敲沙探穴并插旗引绕流沙"
+    },
+    {
+      "src": "craft.beihai.reindeer_ice_sled_brake",
+      "dst": "beast.beihai.cangxue_frost_reindeer",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "冰橇防滑冰爪下坡自刹，避免黑冰溜车撞伤苍雪霜角驯鹿"
+    },
+    {
+      "src": "craft.beihai.kunpeng_icebreaker_ram_rig",
+      "dst": "ore.beihai.kunpeng_icebreaker_iron",
+      "rel": "uses_material",
+      "weight": 0.92,
+      "note": "鲲鹏渡破冰沉铁锻造前置楔形冰犁并配可断缓冲木销"
+    },
+    {
+      "src": "craft.nanman.jianmu_canopy_pulley_basket",
+      "dst": "loc.nanman.jianmu_canopy_skybridge",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "宽藤皮垫抱干不伤建木活枝，限速渡篮护送旅人上下云驿"
+    },
+    {
+      "src": "craft.dongcang.baihong_ferry_winch_raft",
+      "dst": "loc.dongcang.bailu_ferry_crossing",
+      "rel": "used_in",
+      "weight": 0.88,
+      "note": "白鹭古渡借江水斜冲推力沿高空主缆稳渡茶车行人"
+    },
+    {
+      "src": "craft.global.postroad_wooden_kite_relay",
+      "dst": "sect.global.four_seas_cloud_post_network",
+      "rel": "utilized_by",
+      "weight": 0.95,
+      "note": "四海云驿总栈与各域分馆放飞折翼木鸢递送急讯药单"
+    },
+    {
+      "src": "craft.xihuang.zhenyue_watchtower_signal_kite",
+      "dst": "loc.xihuang.zhenyue_guan",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "镇岳关及商道石堡夜间放飞鸣镝木鸢警示沙暴与荒兽"
+    },
+    {
+      "src": "craft.dongcang.youyue_mute_night_owl_puppet",
+      "dst": "ore.dongcang.youyue_owl_mute_quill",
+      "rel": "uses_material",
+      "weight": 0.92,
+      "note": "翅缘密插素月消音翎令幽月巡崖木枭夜飞无声"
+    },
+    {
+      "src": "craft.beihai.guxing_cliff_lantern_walker",
+      "dst": "sect.beihai.guxing_cliff_haven_ward",
+      "rel": "utilized_by",
+      "weight": 0.9,
+      "note": "孤星魔宗收孤寮以星铁攀岩木傀极夜照料崖灯与清冰"
+    },
+    {
+      "src": "craft.nanman.honglian_port_cargo_crane",
+      "dst": "loc.nanman.guixu_shipyard_docks",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "归墟南港船坞借赤崖悬臂吊货木机在潮浪间稳卸重货"
+    },
+    {
+      "src": "craft.dongcang.taixu_scroll_drying_cabinet",
+      "dst": "sect.dongcang.taixu_academy_library_chronicles",
+      "rel": "utilized_by",
+      "weight": 0.88,
+      "note": "太虚书院藏书楼以慢转香樟机柜防蠹除湿护惜古卷"
+    },
+    {
+      "src": "craft.dongcang.tianji_solar_armillary_puppet",
+      "dst": "sect.dongcang.tianji_xingzhen_main",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "天机星阵阁星观主坛水运浑仪司时傀校定节气与云舟风信"
+    },
+    {
+      "src": "craft.zhongtian.kunlun_cloudbridge_maintenance_puppet",
+      "dst": "loc.zhongtian.kunlun_star_talisman_post",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "昆仑星符驿坪至青莲古阶外坡巡阶扫霜并搀护失温登阶客"
+    },
+    {
+      "src": "craft.xihuang.mine_shaft_air_canary_puppet",
+      "dst": "loc.xihuang.danxia_huoyu_kuangji",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "丹霞火玉矿集深巷必提铜雀提前一炷香预警无色硫烟"
+    },
+    {
+      "src": "craft.nanman.star_butterfly_silk_loom",
+      "dst": "ore.nanman.star_butterfly_silk",
+      "rel": "uses_material",
+      "weight": 0.92,
+      "note": "软玉坠重稳张织机专织星蝶自然蜕茧所留织梦灵丝"
+    },
+    {
+      "src": "craft.waihai.reef_sounding_wooden_turtle",
+      "dst": "ore.waihai.sunken_bell_coral_bronze",
+      "rel": "uses_material",
+      "weight": 0.92,
+      "note": "木龟外沿嵌沉海磐钟珊瑚铜耐盐蚀并传清越水下警音"
+    },
+    {
+      "src": "craft.waihai.reef_sounding_wooden_turtle",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "外海近洋群岛与迷雾界碑礁航道由木龟水傀先行测深避礁"
+    },
+    {
+      "src": "craft.waihai.mist_tide_buoy_carp_puppet",
+      "dst": "ore.waihai.far_sea_lantern_oilstone",
+      "rel": "uses_material",
+      "weight": 0.92,
+      "note": "木鲤背鳍琉璃罩内置极海凝光渔灯石在雾浪间长明引航"
+    },
+    {
+      "src": "craft.waihai.mist_tide_buoy_carp_puppet",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "used_in",
+      "weight": 0.9,
+      "note": "极海渔灯避风港门锚系不倒木鲤水傀指引风暴归船"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "千机暗榫七十二式",
+      "predicate": "分级公开与匠作禁例",
+      "object": "前二十四式贴于神火城公廊供凡尘木石工免费临摹造水车磨坊，中二十四式供云舟与大件舟车须巧手验尺，严禁承造无端伤民暗刺，进坊求修须封鞘卸兵",
+      "entry_id": "craft.xihuang.qianji_mortise_charter",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "万里云舟灵枢龙骨榫卯构架",
+      "predicate": "强制返坞检修周期",
+      "object": "每飞满十二个节气班次或经历强雷暴侧风须返船坞拆板听音验销，主销松动逾一分即扣牌停航，严禁私加铁箍锁死弹性余隙",
+      "entry_id": "craft.xihuang.cloudship_keel_mortise_rig",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "鲲鹏渡破冰船前置撞冰榫架",
+      "predicate": "剪力木销安全铁律",
+      "object": "船首破冰犁借十二根易断硬木剪力销挂接，误撞冰山时断销弃架以保全主船龙骨，严禁私换铁棒代木销",
+      "entry_id": "craft.beihai.kunpeng_icebreaker_ram_rig",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "四海云驿护驿传书木鸢",
+      "predicate": "避雷与载物边界",
+      "object": "尾嵌感电铜片遇雷云自动盘降避雷，限载二斤书信药单并严禁夹带易燃爆符，连飞五十趟须拆修发条",
+      "entry_id": "craft.global.postroad_wooden_kite_relay",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "幽月暗峰静羽巡崖木枭",
+      "predicate": "魔阁巡飞禁令",
+      "object": "仅准于荒崖山道搜救迷途旅人与递送重诺契帖，严禁放飞潜入凡人窗棂或他宗私室窃听，违者毁傀罚壁",
+      "entry_id": "craft.dongcang.youyue_mute_night_owl_puppet",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "丹霞矿窟测浊气铜雀机括",
+      "predicate": "矿井强制撤离规则",
+      "object": "下深矿必提铜雀，闻急啼无论前方露出何等珍矿须即刻停采撤回风口，严禁堵喙静音或欠换药浸敏片",
+      "entry_id": "craft.xihuang.mine_shaft_air_canary_puppet",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "外海探礁测深木龟水傀",
+      "predicate": "外海测绘与护生规范",
+      "object": "触须包软鱼皮免伤珊瑚鱼群，新测航道须抄送南港海图亭共享，严禁驱使钻入沉海古殿盗捞旧物",
+      "entry_id": "craft.waihai.reef_sounding_wooden_turtle",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "极海雾潮引航浮灯木鲤",
+      "predicate": "锚缆护鲸安全扣",
+      "object": "锚缆必留两处易断细麻安全扣，遇星鲸海族擦碰即崩开防勒伤，风暴后凭灯影捞回重系并每季刮除藤壶",
+      "entry_id": "craft.waihai.mist_tide_buoy_carp_puppet",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

@@ -1,0 +1,5216 @@
+{
+  "entries": [
+    {
+      "id": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "title": "昆仑问道大典名局与三脉礼席录",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wendaoyuan_white_terrace",
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "每五十载秋分澄霄明，人族各宗、万妖圣庭与东溟龙宫齐聚昆仑问道原九十日，同设论剑名局、玄谈雅席与百艺夺魁大展。",
+      "content_core": "每逢五十载秋分澄霄明，中央昆仑山麓问道原钟磬齐鸣，启办历时九十日的昆仑问道大典。大典由人族正魔中立诸宗与四海云驿散修、南蛮万妖圣庭、东溟龙宫三脉共襄盛举，不问出身境界，自炼气少年至渡劫宿老皆可登坪观礼或报名问心。席次依山海方位环白石坛错落排布，三脉使节平起平坐，凡涉名次评议与名器拓谱，均由九大圣手公证院当庭封册，不许门派私议偏袒。九十日间分设天骄论剑榜、万古玄谈与百艺造化大展三席，过往名局与夺魁巧器均留拓本供四海驿馆传抄。天衍盛纪最近一届大典上，寒门散修陈远舟携旧铁剑与名门俊杰拆招百合，不靠奇宝而以扎实剑势赢得满座敬茶，丹器两脉亦有巧匠临场晋入圣手引动灵禽绕坛。游历者可持驿帖旁听玄谈、登坪观剑，或在百艺展坊以物易谱，唯须守点到即止与禁辱他脉道途两道铁规。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wendaoyuan_white_terrace",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "npcs": [
+          "npc.global.chen_yuanzhou",
+          "npc.zhongtian.kunlun_saojie_yadaoren"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court",
+          "sect.global.four_seas_cloud_post_network",
+          "sect.nanman.yaoting_five_elders_council",
+          "sect.waihai.dongming_four_seas_halls"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑问道大典名局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问道大典三脉礼席",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "问道原九十日盛会",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "每届大典闭幕子夜，地底沉鼎会借九十日聚散人气极缓回沉半寸，稳住周边山骨微颤。此时白石坛北隅常有扫阶哑叟与佩暗纹星符的微服来客并立半炷香，二人互不交谈，只各取一枚无字温石贴阶试温，录下「昆仑鼎沉温册」后分头隐入山雾。若测得山骨余温较前届微升逾三厘，微服者便默记「三脉气脉偏亢」，带回太微星阁与九柱候息并案推演，不向台前宗门泄露分毫。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "秋分前三十日，昆仑山麓云海自散出清朗天道，四域万里云舟与山脚青灯茶驿陆续挂起三色引航灯。",
+          "问道原九百步白石坛晨露不干而泛玉光，坛周古松自发落尽枯针，新枝透出淡淡松脂清气。",
+          "南蛮彩云灵鹤队列北飞越过句芒林，东溟龙宫贝车沿天河主渡逆水而上，四海云驿驿马昼夜递送观礼帖。",
+          "秋分正午第一声铜磬响起时，问心亭石刻坪周遭灵气趋于平稳，凡人随行脚夫亦可安坐山麓饮茶而不觉灵压。"
+        ],
+        "phases": [
+          "迎宾定席期（首十五日）：三脉使节依约互赠山海信物，公证院核验报名玉牌，划定论剑白玉台、玄谈石阶与百艺长廊三区。",
+          "论剑与玄谈期（中四十五日）：青年俊杰登台拆招切磋，宿老与游子在石阶共辩长生与人间烟火，多场名局当场记入驿报。",
+          "百艺夺魁期（后二十日）：四域丹、器、阵、符、织锦与玉雕名家亮出压箱手艺，由公证院与百艺联合行会公评夺魁名器。",
+          "散席留拓期（末十日）：三脉共饮秋茶话别，名局剑谱与百艺拓本封存抄送四海云驿，白石坛恢复平日清净。"
+        ],
+        "response": [
+          "九大圣手公证院与五域百艺联合评鉴行会派出公证长老驻守各坛，只核实比试规矩与器物成色，绝不替宗门排定尊卑高低。",
+          "四海云驿总栈加开临时渡船与山麓借宿寮棚，为寒门散修提供平价食宿与基础兵刃租借，保障无宗无派者顺利入场。",
+          "万妖圣庭五大瑞兽长老与东溟龙宫四海分殿各自带队赴会，既展示本族古艺，也同人族修士互换灵茶海图。",
+          "昆仑山脚茶驿与凡人货郎沿官道摆设百里集市，借盛会贩卖四域土产，山门护场阵法隔绝斗法余波以保商旅无恙。"
+        ],
+        "aftermath": "大典落幕后，新录名局与夺魁器谱随云舟流布四域，催生十余年百艺互通与青年游学之风；《五域风华榜》依清议增补新星，榜末空席依旧敞开，静待下一代游历者接续。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.wendaoyuan_three_pulse_protocol",
+      "title": "问道原三脉使节迎宾仪注",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wendaoyuan_white_terrace",
+      "faction_id": "sect.nanman.yaoting_five_elders_council",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "昆仑问道大典首半月行三脉迎宾古礼，人族、万妖圣庭与东溟龙宫依方位环坐错席，互赠山海信物，绝不以血脉门第分主从。",
+      "content_core": "每届昆仑问道大典启幕前十五日，昆仑山麓青灯茶驿至问道原白石坛一线皆行三脉迎宾仪注。此礼承袭龙妖会盟旧约，专为提醒四域后辈：人族诸宗、南蛮万妖圣庭与东溟龙宫同为五域水土之主，共席而无高下。迎宾当日，东溟龙宫以珊瑚玉简与定涛海珠为贽，万妖圣庭献上建木新芽与百花酿，人族正魔中立代表与四海云驿散修则奉出当年新焙谷雨灵茶与四域星图拓卷。席位排布刻意打乱族群界限，采用「东南西北四环错席」，让妖族长老、龙宫巡海将与人族剑客同桌斟茶。若遇妖灵尚未化形而通灵智者，坛边另备温润草席与清泉石盆，绝不强求化作人形入座。礼成之后，各脉使节只留三名联络文书驻坪，其余随员皆可散入山麓集市自由访友，游历者只要持茶驿木牌便可入外环观礼并向各脉文书请教风俗。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wendaoyuan_white_terrace",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14,
+          15
+        ],
+        "factions": [
+          "sect.nanman.yaoting_five_elders_council",
+          "sect.waihai.dongming_four_seas_halls",
+          "sect.dongcang.four_domains_sect_covenant"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "三脉使节迎宾仪注",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "四环错席共茶礼",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "白露刚过，昆仑星符驿坪竖起青木、碧潮、素灯三面布幡，迎风不卷而齐向坛心舒展。",
+          "天河主渡口灵舟首尾相接，龙宫贝舆所过处水面不起狂浪，只留一缕淡银水痕。",
+          "青灯茶驿炉火连燃七昼夜，提前备齐适合人、妖、龙三脉体质饮用的三口温茶大釜。"
+        ],
+        "phases": [
+          "山麓卸兵礼：三脉车驾入青灯茶驿后各敛锋芒，大能主动收束灵压，佩剑长戟皆系红绸示礼。",
+          "三贽交换礼：三方代表登白石坛齐立石盟碑前，不叩拜、只抱拳行平礼，互换山海当年新物。",
+          "错席共茶礼：撤去宗门大旗，按抽签方位落座，由年轻弟子轮流奉茶，彼此通名叙旧。"
+        ],
+        "response": [
+          "四域大宗盟约议事长老与魔门互助总驿联席值守迎宾道，协调正魔两道同桌不生龃龉。",
+          "万妖圣庭五大瑞兽长老亲嘱随行妖修收起山林野气，亦提醒人族少年莫以猎奇目光打量未化形灵兽。",
+          "东溟龙宫东海别殿派出善通陆上礼数的水族司仪，协助外海初抵内陆的年轻龙族适应山间干风。"
+        ],
+        "aftermath": "迎宾仪注定下整场大典和睦平实的基调，不少跨族忘年交与同心伴生契佳话便在错席共茶间结下头绪，一直延续至散会多年以后。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "title": "问道大典寒门散修论剑席",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wendaoyuan_white_terrace",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "昆仑白玉台单辟寒门与散修平等试锋通道，以同境压器抽签切磋，陈远舟持旧剑凭驿栈基础剑诀惊艳四座便出于此席。",
+      "content_core": "昆仑问道大典的天骄论剑榜并非名门大宗专利，白石坛西侧单辟寒门散修论剑席，由四海云驿总栈与九大圣手公证院联名担保。凡骨龄未满甲子、身家清白且无欺民劣迹的散修或中小山门弟子，凭任意一处云驿荐信即可免费挂牌参试。比试严守同境压器之规：双方无论出身，皆把法宝灵威压至同阶，高阶护身秘宝与一次性重符一律封存台下，只论招式火候、应变心气与道心韧度。天衍盛纪初届大典上，出身寒微的陈远舟仅握一口磨损旧铁剑，施展四海云驿人人可学的寻常基础剑诀，连过七阵并与大宗剑子打成平手，台下诸宗宿老齐齐起身拱手敬茶。此事传回四域后，彻底打消了市井少年对名门垄断高台的顾虑。切磋不论输赢皆赠一册公证院点评简笺，点明招架破绽而不轻贬根骨，寻常游历者亦可上台请教三招。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wendaoyuan_white_terrace"
+        ],
+        "npcs": [
+          "npc.global.chen_yuanzhou",
+          "npc.dongcang.lin_jichuan"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15,
+          16
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network",
+          "sect.global.notary_nine_sages_court"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒门散修论剑席",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白玉台同境压器试剑",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "秋分后旬，四海云驿门前木榜贴出红底墨字抽签榜，散修背负竹笠旧剑结伴登坡。",
+          "白玉台四角压器阵石亮起柔和素光，将高阶灵器锋芒稳稳按在同境刻度之内。",
+          "台边长案摆满粗陶大碗与新沏清茶，每场散席不论胜负先由胜者斟茶递与对手。"
+        ],
+        "phases": [
+          "驿帖核名阶段：四海云驿与公证院逐一核对骨龄与行迹，不问灵根资质，唯排斥曾犯戒欺压凡民者。",
+          "同境初试阶段：按炼气、筑基、金丹、元婴分境抽签，三百回合未分高下即判双胜共进。",
+          "名局互评阶段：每场收剑后，两位当事人在台侧当众拆解得意一招与险招，供外围观战少年抄录。"
+        ],
+        "response": [
+          "青霄剑宗、昭阳剑阁与赤霄魔殿年轻弟子常主动申请下西台与散修拆招，以见识草野奇变招路。",
+          "中小山门掌门借机在台下结交同道，约定大典后互派弟子游学，打破闭门造车之弊。",
+          "百草药王谷与丹穴行医弟子驻守台角，凡比试擦伤或灵力岔气者当场施针奉汤，分文不取。"
+        ],
+        "aftermath": "寒门论剑席的每一份点评简笺都在四域驿站流传甚广，许多偏远村镇的炼气少年因陈远舟之例重拾练剑恒心，大宗收徒亦渐重品行与悟性而非唯看门第。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.wendaoyuan_eternal_debate",
+      "title": "问道原万古玄谈辩道会",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "大典中段于问道原石阶开万古玄谈，正魔中立与妖龙老少共辩修仙何为、百艺入道与凡尘之重，只争义理不许辱道。",
+      "content_core": "问道原万古玄谈承自上古问天遗风，在大典中段连开三十日，不设高台尊座，无论化神长老还是炼气书生，皆捧蒲团坐于青石阶上轮番发问。议题多绕着「长生与人间烟火孰重」「正道持守与魔道炽烈如何相济」「丹器耕织能否证道」展开，每年亦会纳入当年四域民间热议的新题。辩场只立两条死规：一不许以修为灵压逼人缄口，二不许出言轻蔑他脉根本道途。正因如此，石阶上屡见青霄剑宗清修长老与赤霄魔殿猛将争得面红耳赤，收声后却互相拍肩去山麓小馆讨两壶烈酒；亦曾有药王谷采药女童一语点破某位元婴剑客「只护剑意不顾灶火」的执拗，令满阶鼓掌称善。太虚书院修史局全程抄录辩词，成册后公开售于四域书坊，游历者亦可投递竹签提议次日辩题。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+          "loc.zhongtian.qinglian_ancient_steps_slope"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_qingci",
+          "npc.xihuang.yan_kuanglan"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15,
+          16
+        ],
+        "factions": [
+          "sect.dongcang.taixu_academy_library_chronicles",
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.xihuang.chixiao_duanji_stele_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "问道原万古玄谈",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问道石阶辩道会",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "寒露将至，问道原北坡青石阶自下而上排开千余只素色蒲团，石壁悬起墨书当日辩题的宽幅麻布。",
+          "太虚书院抄录书生携墨匣与留音玉筒入席，风过青莲古阶时石壁隐隐送来清越回声。",
+          "问心亭畔老松下支起铁锅煮沸姜枣热茶，供辩至深夜的修士润喉驱寒。"
+        ],
+        "phases": [
+          "投签定题阶段：各脉与游历者把心中困惑写在竹签投入木筒，由公证人与书院先生挑出最具共鸣者悬榜。",
+          "锋芒对辩阶段：主讲者先陈己见一炷香，随后台下不拘长幼起立追问，双方举真实亲历而非空洞玄词作答。",
+          "互敬收卷阶段：日落击磬止辩，不论是否说服对方，皆须道一声「受教」并录下分歧留待后世再议。"
+        ],
+        "response": [
+          "太虚书院藏书修史局逐字校勘《问道玄谈录》，剔除情绪争执，只留有实据与心法启发的问答。",
+          "青霄仙域与四域正魔两道宿老借玄谈化解多起百年宗门意气之争，避免门下后辈误解他宗心法。",
+          "云裳倾心阙与九歌琴阁弟子常在辩歇时奏一曲清平小调，缓和剑修与战修辩到激昂处的燥气。"
+        ],
+        "aftermath": "《问道玄谈录》随驿船传遍五域茶肆与书院，让无数困在境界瓶颈或道心迷惘中的散修找到平心思路，也令正魔互为归途的理念深入青年一代骨髓。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.wendaoyuan_hundred_arts_exhibition",
+      "title": "问道大典百艺造化夺魁展",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wendaoyuan_white_terrace",
+      "faction_id": "sect.global.hundred_arts_evaluation_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "大典后段连开二十日百艺造化大展，四域丹器阵符织锦玉雕同台献技，公评夺魁名器并记录宗师临场入圣手的天地致礼。",
+      "content_core": "昆仑问道大典后二十日，白石坛东侧长达十里的木架长廊尽数敞开，迎来五域百艺造化大展。丹医、炼器、阵法、符箓、傀儡、织锦、音律、灵农与龙宫玉雕共九大行当同场设案，由五域百艺联合评鉴行会与九大圣手公证院联名坐镇。参展者不论是百草药王谷丹师、神火百炼坊主炉大匠，还是彩云百族邦织娘、北海冰灯匠人，只要手艺扎实、能利济民生或护持修行，皆可挂牌献技。评鉴不唯材质珍贵，重在巧思与惠民实效：上届夺魁名器之一便是以寻常北海冻铁与南蛮竹篾合制的「温脉行医箱」，能让凡间郎中背药翻越雪岭而不损药性。偶有宗师当众解开数十年困局、临场悟破圣手门槛时，长廊上空会降下丹香绕原、百禽齐鸣或温风拂炉的天地致礼异象。所有夺魁名器的非秘传工序均须公开拓谱，留给四域工坊临摹改良。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wendaoyuan_white_terrace"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "npc.dongcang.mo_ziyuan"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          16,
+          17
+        ],
+        "factions": [
+          "sect.global.hundred_arts_evaluation_guild",
+          "sect.global.notary_nine_sages_court",
+          "sect.nanman.baicao_yaowang_main",
+          "sect.xihuang.shenhuo_bailian_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺造化夺魁展",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问道大典夺魁名器录",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "霜降前后，白石坛东侧搭起十里松木展棚，丹炉草香、锻铁松烟与织锦茜草气息在山风里混作一处。",
+          "九大圣手公证院抬出玄玉衡与留影石盘置于评鉴亭，提前三日校验灵压与火候标尺。",
+          "东溟龙宫玉雕师运来避水珠箱，南蛮采药世家挑担送来新鲜带露灵草，长廊彻夜灯火通明。"
+        ],
+        "phases": [
+          "亮艺验真阶段：各行匠人当众拆解半成品或现场开炉起阵，杜绝借他人旧宝冒名顶替。",
+          "实用试演阶段：邀普通散修与山麓凡民亲手试用新制农具、灯具、舟楫机关与常备丹膏，听取直白挑刺。",
+          "公评授魁阶段：公证院与百艺行会合议出本界夺魁名器录，公开宣读巧思所在并将拓谱发往四域分坊。"
+        ],
+        "response": [
+          "百草药王谷与神火百炼坊派核心长老现场点评年轻匠人手艺，遇可造之材当场赠予矿石药种而不强拉入门。",
+          "天机星阵阁与天海万宝楼联合筹设「百艺悬赏榜」，出资买下惠民巧器拓谱版权，免费分发偏远凡城工坊。",
+          "若现场出现宗师晋升圣手的天地致礼，四周修士自觉停手肃立半刻以示敬重，不扰其感悟。"
+        ],
+        "aftermath": "每届大展过后，四域灵舟耗损、雪原取暖与边关疗伤的实用器物都会焕然一新，百艺不再被视作炼剑之外的末技，越来越多年轻修士乐于以巧工入道。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.kunlun_cloud_envoy_watch",
+      "title": "大典归墟云渡微服观礼约",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_star_talisman_post",
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "tianting",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 4,
+      "summary_compact": "昆仑问道大典期间中天微服使者佩敛息星符立于归墟云渡远端与茶驿观礼，只护山门平安而不介入下界胜负与机缘。",
+      "content_core": "每当昆仑问道大典鸣磬启幕，中天仙界循云渡不惊雅约，派数名着素布衣衫的微服观礼使佩敛息星符下界，分驻归墟云渡远端云崖与昆仑星符驿坪。他们把仙气收束至寻常金丹修士水准，平日混在茶客与过路行商里喝粗茶、看剑影，从不亮明官身，更不接受任何宗门私宴请托。其职守边界极为严明：只负责暗中盯防域外星尘扰流、恶煞趁乱惊扰凡人集市，以及核查有无违约归乡仙人私下指点小辈或暗中赐宝。只要场内比试、玄谈与百艺竞逐未破伤及无辜的底线，即便某位仙人后裔在台上连输三阵，微服使也绝不出手偏护，更不会提前点破谁人具大机缘。下界化神以上宿老多知山麓茶驿里坐着中天来客，彼此心照不宣，路过时只多敬一壶热茶，绝不刻意攀附。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_star_talisman_post",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "归墟云渡微服观礼约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大典微服观礼使",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "秋分前七日，昆仑星符驿坪高悬的旧铜铃无风自响三下，随后归于沉寂。",
+          "青灯茶驿后院多出两三张平日空置的旧竹椅，偶有陌生素衫老者静坐煮茶，茶烟笔直冲霄不散。",
+          "归墟云渡外缘云海在晴夜泛出淡青微光，过往云舟罗盘指针丝毫不乱。"
+        ],
+        "phases": [
+          "佩符落驿阶段：微服使在云渡换领敛息星符，把修为压至凡尘日常尺度，凭普通行脚身份登记入驿。",
+          "静默巡场阶段：九十日间轮值巡查山麓集市、地脉阵眼与云舟码头，暗中消弭零星灵雾涡流与邪修滋事。",
+          "核册撤返阶段：大典散席三日后核实四域归程平安，即刻摘符登云返回中天，不留只言片语。"
+        ],
+        "response": [
+          "中天青霄诸司依自愿轮值规选派性情沉稳、素重凡尘礼数的仙官赴任，严禁好胜争名者随行。",
+          "九大圣手公证院仅在发生越界恶煞闯坛等罕见险情时，可凭旧符向星符驿坪递送求援简讯。",
+          "下界大宗掌门明令弟子莫去打听茶驿素衫客的来历，让大典的荣光完全归于当代少年。"
+        ],
+        "aftermath": "微服观礼之约守住了上界不压下界的清朗气象，使历届问道大典既得天时地利护场，又保有纯粹属于当代修士的公平竞争与自在欢喜。"
+      }
+    },
+    {
+      "id": "macro.global.three_guardian_walkers_succession",
+      "title": "三脉护器行走交接与引路细则",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "盛世唯断剑、万象匣、断戟三件镇界古器析韵择选护器行走，不问门第血脉、绝无内定，器本体镇地不移，道心变则韵自离。",
+      "content_core": "五域九件镇界古器之中，六器恒守本位不择人间行走，唯逢灵潮盛世，太古开天断剑、百草万象匣与燃心断戟三器会各析一缕轻灵器韵，于四域与外海开放择选剑道、百艺、战道三脉「一代护器行走」。九大圣手公证院所存历代交接简录载明三条铁律：其一，三器不问出身血脉，不论正魔中立、寒门散修、妖族或龙族，皆无唯一天命内定之说，即便名动西荒的烈红缨亦只与普通守关兵卒同列候补；其二，古器本体永镇旧地绝不私携离山，伴行者所得只是一缕护心清韵，能于危难时涤荡心火、增幅救民之法，却不可用来争霸夺利；其三，器韵择伴全凭当下一念赤诚，往往在救火、治疫、挡雪或护送凡民的无意瞬息间自行轻鸣引路。若行者日后道心结霜麻木或图谋私欲，器韵便不言不怒地悄然散回旧地；盛世功成后，行者亦照古例坦然归还器韵，留下一卷护民手记便回归常人生活。",
+      "bind_json": {
+        "npcs": [
+          "npc.xihuang.lie_hongying",
+          "npc.global.chen_yuanzhou"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court",
+          "sect.global.four_seas_cloud_post_network"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "三脉护器行走细则",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "护器行走历代交接",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "三器开放择主",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "中天青灯小院炉案下收有一卷《三脉回韵星历》，记录自上古至今三器同鸣的间隔并非严格百载，而是随五域人间微末善念聚散自动微调。历代交接中曾有两度出现某一脉长达三百载无人应招，小院并未下诏寻人，唯将那缕无主器韵散作轻雾沉入四域驿道与村塾灯火里，直到某位不知名小吏或独行药徒在风雪夜舍身护村，雾气才骤然凝韵附身。后台推演以「三脉空席雾化」记此律，认定器韵宁缺毋滥，绝不由仙界或大宗指派代持。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "极西沙海夜空划过一缕清越剑啸，南蛮丹穴药山百草逆季吐蕊，北海冰原旧营冻土下透出温润暖意。",
+          "九大圣手公证院古器择主见证堂的三枚素玉铃自发轻颤，却不指明任何姓氏方位。",
+          "四域驿道茶肆里，寻常游历者偶在替人解围或施药救危后，发觉随身旧器或药囊沾上一丝不散的清凉余温。"
+        ],
+        "phases": [
+          "古韵散游期：三件古器自旧地析出微韵随灵潮游走四域，不设报名坛口，不布人为试炼关卡。",
+          "本心应鸣期：无论宗门俊杰还是草野行客，于无求回报的护世举动中触发器韵共鸣，器韵随之轻附心脉或旧器。",
+          "公证备录期：应鸣者可自愿前往公证院分院留名备案，亦可终生隐姓埋名默默行善，绝不强制公开身份。",
+          "功成归韵期：灵潮平缓或行者年迈辞行时，器韵自行剥离回归镇界本体，静候下一代有缘人。"
+        ],
+        "response": [
+          "九大圣手公证院公开张贴《三脉择主澄清榜》，驳斥坊间所谓「大宗内定」「得韵可号令天下」的谣传。",
+          "四海云驿向各地游历者发放《引路简录》，提醒修士只需踏实行走、不负本心，刻意伪装行善反会被器韵避开。",
+          "大宗宿老严诫门人不得觊觎或逼问他人的器韵感应，凡敢强夺伪冒者即由四域盟约公议除名。"
+        ],
+        "aftermath": "开放平等的三脉交接法度打破了血脉与门第壁垒，让天衍盛纪的寻常散修、药童与边关守卒皆明白护世之责人人可担，不须仰望少数大能。"
+      }
+    },
+    {
+      "id": "macro.global.sword_walker_hearth_trial",
+      "title": "剑道护器行走护灯试心潮",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "极西太古开天断剑析出一缕剑韵游走四域，专问剑修是否只斩恶念、守护微末灯火，名门与寒门剑客皆在烟火琐事中同受试心。",
+      "content_core": "天衍盛纪灵潮初起，镇守极西的太古开天断剑析出一缕素白剑韵，顺着秋风与驿道灯火漫游四域，引发剑道护器行走试心潮。此韵从不降临在争锋斗狠的擂台杀阵，专在夜雨破庙、孤村渡口或荒野商路旁悄然试心：所问并非剑招是否凌厉绝伦，而是出剑者能否稳住锋芒、只斩作恶凶煞而护住身后那一盏微末人灯。青霄剑宗林霁川曾于东苍水乡夜雨中持剑替迷路船家劈开落崖巨石，剑脊轻响一声清鸣；同月西荒驿道旁，一名炼气后期散修以断鞘木剑护着孩童抵挡受惊狂兽，怀中旧刃亦泛起一寸素白霜华。两处感应一并报入公证院见证堂，证实剑韵既青睐剑骨通明者，更重护民微光。游历者若在四域行侠时听见佩剑无风微颤、刃身不寒反温，便知自己已入剑韵照看之列，唯切忌借机逞凶炫耀，否则剑意瞬息即散。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "loc.dongcang.qingxiao_cloud_cliff_foot"
+        ],
+        "npcs": [
+          "npc.dongcang.lin_jichuan",
+          "npc.global.chen_yuanzhou"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          12,
+          15
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.xihuang.zhaoyang_wangxing_watch_post",
+          "sect.global.notary_nine_sages_court"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "剑道护器护灯试心",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "开天断剑剑韵试心潮",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "立秋剑风清起时，西荒望星镇屋顶铁风标齐向东南微偏，夜空偶现一指宽的素白剑痕云。",
+          "四域剑庐与云驿兵器架上的寻常铁剑会在深宵齐齐轻振三息，刃口凝露而不生锈。",
+          "凡城夜归人的手提油灯在风口不易熄灭，灯焰边缘透出一丝极淡的清白亮色。"
+        ],
+        "phases": [
+          "剑韵入世期：一缕剑韵越过坠星西极漠，沿四大天河渡口与山道驿亭散作细微剑意。",
+          "护灯试心期：剑修在救险、平煞或护佑弱者时若克制杀气、止戈护人，佩剑便会生出温润共鸣。",
+          "多点并映期：四域陆续涌现十余位不同境界的护灯剑客，彼此并无排斥争位，反而常在驿道互通险情。"
+        ],
+        "response": [
+          "青霄剑宗与昭阳剑阁分别约束内门弟子，明言不许扎堆奔赴西极漠打扰古器本体，只令弟子下山历练守心。",
+          "北海寒梅听雪剑馆与东苍镜堤问月剑馆借此开设开放讲剑席，专谈「出剑止煞、收剑留温」的火候。",
+          "九大圣手公证院按月汇总四域护灯剑客实迹，只记护民之功，不评谁最接近剑道行走正席。"
+        ],
+        "aftermath": "护灯试心潮扭转了部分年轻剑客盲目追求一剑破山的浮躁风气，市井商旅夜间过荒岭更添安心，剑道与人间烟火贴得愈发紧密。"
+      }
+    },
+    {
+      "id": "macro.global.arts_walker_compassion_trial",
+      "title": "百艺护器行走济世共鸣潮",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮百草万象匣透出造化灵韵感应四域丹医、器匠、农人与符阵传人，唯重开源传艺与济世救民，不以师承品阶论高低。",
+      "content_core": "随着万年灵潮润泽南蛮丹穴，镇守药谷深处的百草万象匣散出一缕温厚药香与木灵清韵，循四域商道与义诊药棚蔓延，开启百艺护器行走济世共鸣潮。万象匣所择从来不限丹医一门：凡以医术、器工、灵农、织锦、阵符或音律安顿凡民疾苦，且愿把改良方略敞开授人、绝不囤积居奇者，皆有机会引动匣韵回应。某年芒种梅雨肆虐翠江两岸，一名刚入初窥境的药王谷外门药童连熬三昼夜避瘴汤，将自家改良的省炭煎药灶法画图贴在免诊碑旁，次晨药釜竟泛起三日不散的清碧露华，连寻常苦艾都平添三分温脉药力。西荒神火百炼坊的老铁匠因无偿替瀚海农人修补引水铜轮，炉火亦连烧七日无焦烟。此潮让百艺行当明白，匠心济世本身便是大道正途，游历者若在途中施药修桥、共享良方，常会偶得草木自香、器胚自润的静默嘉许。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.danxue_herb_drying_terrace"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "npc.dongcang.pei_jingxing"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          3,
+          8
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.global.hundred_arts_evaluation_guild",
+          "sect.xihuang.shenhuo_bailian_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺护器济世共鸣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "万象匣百艺试心潮",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "春分与芒种交节之际，南蛮丹穴晒药云台草药未焙自干，清苦药香顺风飘出百里。",
+          "四域义诊药棚、公用农具修坊与免费茶摊周遭的杂草间，偶发零星双瓣嫩芽。",
+          "匠人修缮民用农器或熬制平价汤药时，炉灰呈洁净素白，灶火稳而不爆星。"
+        ],
+        "phases": [
+          "灵韵润百工期：万象匣清气借春风播撒四域，凡设义诊、公坊与开源学塾之地皆先感温润。",
+          "布施应鸣期：无论宗师圣手还是学徒药童，在敞开传艺或救急济困之时，手中丹药、工具或种子忽生微光。",
+          "良方流布期：各地受益工坊与药铺自发抄录共享图谱，形成跨四域的平价百艺互助网。"
+        ],
+        "response": [
+          "百草药王谷与青鸾百药城义诊堂顺势公开三十六道常备时疫简方，供四域凡间郎中免费抄用。",
+          "五域百艺联合评鉴行会重申行规，凡借共鸣之名抬高丹价或秘藏救命方者，取消当年评鉴资格。",
+          "东苍农桑学社与西荒护渠匠帮趁潮互换耐旱灵谷与净水阵图，切实减缓边地荒旱之忧。"
+        ],
+        "aftermath": "济世共鸣潮让开源传艺在五域蔚然成风，草野学徒与中小工坊借此学会不少实用真本事，百艺一脉的护器候补星散在四域市井灶火之间。"
+      }
+    },
+    {
+      "id": "macro.global.war_walker_ironbone_trial",
+      "title": "战道护器行走碎锋赴义潮",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "燃心断戟北海碎锋余火于西荒赤原与北海冰原间应招，烈红缨与边关守卒、北海游侠全然平等，唯问挡风雪护凡城之铁骨。",
+      "content_core": "镇守熄火古原的燃心断戟早年曾有碎锋余火散落北海冰原，天衍盛纪灵潮初升，南北两处残锋微火隔空呼应，掀起战道护器行走碎锋赴义潮。此脉所试绝非逞凶斗狠或以战养煞，而是明明白白拷问一颗敢为凡城挡风雪、护弱民而不退半步的赤诚铁骨，同时检验行者能否守住正魔互为归途的胸襟，不因血气方刚滑入心火灼身。坊间曾误传赤霄魔殿少殿主烈红缨早已内定战道席位，实则公证院与断戟先贤堂均公开申明：烈红缨仅是众多候补之一，与西荒镇岳关老兵、北海孤星崖守夜游侠、四海云驿护商武修全然平起平坐。去冬北海暴雪封路，一名断臂退伍老卒独自提枪立于风口护住七辆送煤雪橇三昼夜，枪缨无火自生三寸绛红暖光，驱散刺骨严寒。凡愿在危境挺身护民而不欺凌弱小者，无论正魔出身，皆可在此潮中感召断戟余温。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.beihai.north_iceplain_broken_halberd_camp"
+        ],
+        "npcs": [
+          "npc.xihuang.lie_hongying",
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.duanji_laoshoubei"
+        ],
+        "seasons": [
+          1,
+          3
+        ],
+        "solarTerms": [
+          9,
+          21
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.xihuang.zhenyue_stele_vigil_camp",
+          "sect.beihai.frostiron_spear_brotherhood"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "战道护器碎锋赴义",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "燃心断戟碎锋应招",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "西荒断戟峡碑林残戟在朔风里发出低沉金铁嗡鸣，碑面旧刻字痕在暮色中透出微红余热。",
+          "北海断戟旧营冻土化出一圈丈许暖雪，冰原驿卒夜间守篝火时不易受寒风侵骨。",
+          "四域边关哨塔与护商武坊的铁枪重戟，偶在主人挺身阻拦邪修或失智荒兽时自生一缕护心暖流。"
+        ],
+        "phases": [
+          "南北遥鸣期：熄火古原主戟与北海冰原碎锋在冬夏二至微振，唤醒战道护民旧韵。",
+          "风雪赴义期：西荒商路清邪、北海冰原救险与四域护城战事中，多位不知名武修与名门战修陆续触发暖光共鸣。",
+          "同袍切磋期：烈红缨、秦镇北与北海游侠常于边关擂台敞开切磋，比完共饮烈酒、互通清剿邪修线报。"
+        ],
+        "response": [
+          "赤霄魔殿断戟先贤堂与魔道四擘肃纪公所严惩借碎锋名义招摇滋事的假魔修，维护战道铁骨清名。",
+          "镇岳武院与北海冻土寒枪会沿边关驿道增设暖火石寮，为过往护商散修备足烈酒与金疮药。",
+          "正道宗门与魔道战修在护城救险时不再互相猜忌，屡见昭阳剑修与赤霄戟客背靠背挡住雪崩与兽潮。"
+        ],
+        "aftermath": "碎锋赴义潮让五域世人亲眼看见魔道炽烈护世的本心，也令寒门边卒与游侠深信铁骨不分贵贱，护住身后一座小城便足堪与断戟共鸣。"
+      }
+    },
+    {
+      "id": "macro.global.guardian_walker_return_rite",
+      "title": "护器古韵圆满归位旧仪",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 2,
+      "summary_compact": "历代护器行走于灵潮渐平或年迈辞任时，自愿赴旧地石坛奉还随行器韵，不立功名碑、不传世袭权，唯留一笔护民实记。",
+      "content_core": "护器行走并非终身爵位，更不可传与子孙徒弟。依九大圣手公证院旧例，当一轮灵潮盛世趋于平缓，或行者自感年迈倦游、心愿已了，便可择一晴明节气亲赴对应古器旧地外围石坛，行「圆满归位旧仪」。仪式极简：不奏鼓乐，不立高碑，不邀大宗观礼，仅由公证院派一名记事执事随行见证。行者在石坛前斟一盏清茶或烈酒洒于青石，平心放开识海与随身兵刃药囊的羁绊，那一缕伴行数十载的器韵便化作轻烟柔光自行飘返古器本体。公证执事只于青玉册上记下此人姓名、起讫年岁与三两件实打实的护民旧事，绝不加封尊号。礼毕之后，昔日行走卸下重担，有的回乡开一间茶馆教童子识字，有的与挚友驾舟泛游东溟，过回自在逍遥的寻常日子。若行者中途心生私念导致器韵提前离去，旧仪则不举，唯劝其静坐修心。",
+      "bind_json": {
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court",
+          "sect.global.four_seas_cloud_post_network"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "护器古韵归位旧仪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "护器行走功成归韵",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "行者心生退意且本心澄明时，随身器韵不再炽盛跃动，转为温和绵长的微暖余息。",
+          "对应古器旧地外围的古石坛会在约定节气清晨自清浮尘，石面露珠凝而不散。",
+          "公证院见证堂架上的对应玉简轻落一层素霜，提示执事备好归韵青册。"
+        ],
+        "phases": [
+          "报备定日阶段：行者自愿递信公证院，自选春分或秋分前后赴旧地外坛，不惊动四方宗门。",
+          "洒茶散韵阶段：行者向山河敬酒或奉茶，默诵护世之约已尽，随行器韵顺势剥离归还古器。",
+          "记册归凡阶段：公证执事简录护民实事封入档案，行者收回寻常佩物，自此不享任何特权。"
+        ],
+        "response": [
+          "九大圣手公证院严守隐名之请，若辞任行者不愿扬名，玉册仅记代号与年份，保障其晚年安宁。",
+          "四海云驿历来敬重辞任行走，却从不以高礼围观打扰，只在对方路过驿站时悄悄免去一壶茶钱。",
+          "各域宗门借归位旧仪教导后辈：手中借来的重器终要归还天地，唯修进骨子里的仁心与本事属于自己。"
+        ],
+        "aftermath": "功成不居、坦然归韵的古风代代相续，杜绝了借护器名义把持权柄的隐患，让每一代三脉行走都始终清爽坦荡。"
+      }
+    },
+    {
+      "id": "macro.global.tianyan_rising_tide_stars",
+      "title": "天衍盛纪灵潮初升与群星实录",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "天衍盛纪初年万年灵脉大潮初升，二十四灵节气更沛，九星连渡渐近，风华榜十星引路并永留空席，四域新锐并起。",
+      "content_core": "百万载长河奔涌至当代天衍盛纪，五域休养生息达于极盛，恰逢万年一遇的灵脉大潮初升。观星司与天机星阵阁实测，近年二十四灵节气运转丰沛温和，春分万灵苏、夏至赤霄燃、秋分澄霄明、冬至岁灯夜的灵息吐纳皆胜前纪三成；东北西南天际的星辉轨迹亦逐年靠拢，显出百年盛景九星连渡将临的前兆。灵潮滋养之下，九处绝世秘境平缓敞开外围、中层、深境三层探境梯次，不再肆意排斥低阶游子；四域万里云舟新辟多条跨海越漠直航，令凡俗商旅与散修往来如织。江湖风气随之焕然一新：《五域风华榜》初版以林霁川、烈红缨、苏辞月、裴景行、苗灵汐、花惜朝、秦镇北、叶雪吟、凤栖梧与敖明珠、寒门陈远舟十席星火引路，明文按山海方位顺列而无甲乙高低，卷末永留素白空席，静候四海散修、中小山门奇才与游历者挥毫入局。老一辈十位宿老坐镇各方撑住晴空，却绝不替小辈包办道路，人间正值自在逍遥的好春风。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_ranges_cloudship_beacons",
+          "loc.global.four_seas_postroad_stele_pavilions"
+        ],
+        "npcs": [
+          "npc.dongcang.lin_jichuan",
+          "npc.xihuang.lie_hongying",
+          "npc.global.chen_yuanzhou",
+          "npc.beihai.ye_xueyin"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          9,
+          15,
+          21
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network",
+          "sect.dongcang.tianji_xingzhen_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "天衍盛纪灵潮初升",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天衍初年群星档案",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "九星连渡前兆实录",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "司天旧案与润脉暗册并卷封存的《万年潮升斜率密录》载明，今次灵潮初升速率比上一次万年大潮略快半成，中天与幽冥一轴两端已各自默默微调灵枢泄压，防地脉过盈反震偏远凡城。星幕哨望同时录得外海极远暗渊处传回三道极弱潮音偏频，现阶段全无袭界之象，唯由太微星阁与青灯小院按季核对「灵潮斜率偏频账」，严禁向四域茶肆散布无端恐慌。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "春分前后，四域凡城古井与官道灵泉水位齐涨半尺，井水甘冽，老农田间早稻抽穗较往年快五日。",
+          "晴朗秋夜里，天穹九颗明珠古星逐年收拢间距，东苍湖面与西荒沙丘均能以肉眼辨出淡淡星链轮廓。",
+          "九大秘境外围灵雾由厚重转为舒朗，四海云驿潮信布告栏连年标注「外围平顺、适宜炼气筑基采风」。",
+          "四海云驿各分栈案头广传《天下风华录》，茶客热议初版十星之外尚有多少隐于草野的高手未登素页。"
+        ],
+        "phases": [
+          "地脉初醒期：四域灵脉与二十四节气同步增润，凡俗农桑丰稔，百艺工坊与药山连年丰收。",
+          "星链渐合期：观星古教与天机星阵阁相继确认九星连渡临近，提前发布十年观星候潮历。",
+          "群星并起期：昆仑问道大典、《五域风华榜》初版与万里云舟新航线相继落地，青年俊杰与寒门游历者跨界结伴游学。",
+          "盛潮长润期：三脉护器古韵微鸣，九秘境温和吐纳，五域步入长达数千载的充沛盛世。"
+        ],
+        "response": [
+          "四海云驿总栈扩建跨域寄宿茶寮与公共剑坪，向寒门游历者提供平价路引、星图与基础护身功法借阅。",
+          "十位当代老辈宿老分守四域宗门与边关，立下「护晴空而不代小辈择路」的默契，放手让年轻一代历练成长。",
+          "天机星阵阁与润脉司巡察各地灵脉交汇口，疏通微堵地眼，确保灵潮抬升惠及凡村而不惊扰民生。",
+          "万妖圣庭与东溟龙宫顺潮加开边界互市与联航护卫，人、妖、龙三脉青年结伴探幽渐成常景。"
+        ],
+        "aftermath": "天衍盛纪彻底走出古史沧桑阴霾，以开放无穷的空席与充沛温和的天地灵气，迎纳五域万灵与四方游历者各自写下新的山海篇章。"
+      }
+    },
+    {
+      "id": "macro.global.nine_stars_flower_rain_anecdotes",
+      "title": "九星连渡与灵潮花雨问心典故",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "每逢百载九星连渡秋夜与翌年春分灵潮花雨，五域剑客琴师应景问心，借星辉琴韵与花光清露化心火、融寒霜，传下无数雅事。",
+      "content_core": "凡人百年难遇万年巨变，却有缘在盛世亲逢两桩前后相衔的百年绝景：秋夜「九星连渡」与翌年春分「灵潮花雨」。每逢百载秋夜九星连作银白星桥横贯天际，四域剑客与琴师便依古俗放下尘务，携剑抱琴临水登高应景问心。东苍千镜水国画舫尽熄俗灯，以一湖静水承接星影，青霄剑客与琴师隔船对和，剑啸应弦而不惊鸥鸟；南蛮九歌歌城以竹笙清歌遥应天穹星光；西荒望星镇高台悬灯齐眺，北海寒梅渡牧人牵雪鹿静立雪原仰望。待翌年春分晴空无云而飘落细碎花光灵雨时，凡民张衣接光则沉疴渐轻、禾苗拔节，修士静坐花雨之中，更可洗去炼气筑基尘垢。历代最动人的典故，莫过于昔年一位枯守西荒沙海、险陷心火灼身的赤霄战修，与一名独坐北海冰崖、几近道心结霜的剑客，都在同一巡灵潮花雨里停戟收剑，重新想起年少师友旧名与檐下温茶，重拾柔和本心。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_immortal_city",
+          "loc.nanman.jiuge_song_city",
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "loc.beihai.hanmei_ancient_plum_grove"
+        ],
+        "npcs": [
+          "npc.dongcang.su_ciyue",
+          "npc.beihai.ye_xueyin"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.beihai.taiwei_plum_ferry_outpost"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九星连渡问心典故",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵潮花雨剑客琴师雅事",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "百年花雨化炽融霜",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "百载秋夜初更，天顶九颗明珠古星依次移位连成银白长桥，桥端隐现万家暖灯虚影，另一端垂入无垠星海。",
+          "深夜三更，四域清静山谷与琴室的丝桐琴弦偶会无风自振一声清音，声落而人心渐静。",
+          "翌年春分卯时，碧空万里无云，天际却飘落细密如杏瓣的温润流光，落肩即化、不湿衣衫。"
+        ],
+        "phases": [
+          "秋夜揽星期：九星连渡持续三夜，东苍扁舟、西荒星台、南蛮竹楼与北海雪原同夜观桥，剑客琴师各演一局问心曲剑。",
+          "冬藏蓄润期：星桥隐去后，四域地脉与灵泉温蓄一冬，各地医馆与宗门提前清点躁郁或孤寒弟子名单。",
+          "春分花雨期：春分当日流光花雨缓降三昼夜，凡民扶老携幼出户接光，修士分坐庭院静调心火与寒霜。",
+          "题诗留谱期：花雨歇后，四域吟社与九歌琴阁汇编当年应景琴谱剑铭，传抄于云驿酒肆。"
+        ],
+        "response": [
+          "九歌琴阁与东苍青溪吟社在九星连渡夜大开水榭山亭，无论门第境界，凡带一琴一剑者皆可入席共听天音。",
+          "赤霄魔殿与太微玄冰宫在灵潮花雨前夕特意暂停严苛闭关，劝导心火过盛或久居冰窟的弟子出关淋一巡春光。",
+          "四域凡人城邑依「百年花雨落一巡，山河十年无大灾」老话，放假三日迎春，孩童提竹篮空手接光嬉戏。"
+        ],
+        "aftermath": "每经历一巡九星连渡与灵潮花雨，五域不仅十年风调雨顺，更有大批陷入执念失衡边缘的正魔修士重回温润正途，留下一代代剑琴相和的问心佳话。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "title": "九星连渡云桥校轨天象",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.guixu_yundu_starbridge_rim",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 3,
+      "summary_compact": "每百载秋夜归墟云渡星桥与下界地脉对齐潮汐，中天观星司借界脉玉衡校轨，星桥倒影横贯天穹并引古琴隔空清鸣。",
+      "content_core": "人间诗人视九星连渡为天仙归乡之桥，而在中天观星司与云渡校轨值守录中，此象实为归墟云渡星海云桥每百载与五域下界地脉对齐潮汐的定例校准。临期之际，中天公器界脉玉衡轻颤校定周天星度，使太微外缘星辉经由云桥澄澈折映至下界夜空，化作东北西南横亘万里的银白星链。此时天地气机格外清透，平素深隐云雾的云桥外缘仅此三夜向下界寻幽者展露淡淡倒影，可供化神以上修士远观体悟星轨律动，却不可贸然强闯渡桥。更奇的是，伴随星潮共振，镇界古器九霄古神琴会在深宵隔空自发响起一声悠长清鸣，音波不伤凡耳，唯悄然掠过四域千山万水，抚平修士灵台积郁。观星司与天机星阵阁借此三夜核对百年误差，校定此后百载的二十四灵节气授时历度。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.guixu_yundu_starbridge_rim",
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.xihuang.guanxing_desert_observatories",
+          "sect.beihai.guanxing_aurora_watch_terrace"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九星连渡云桥校轨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云桥潮汐对齐天象",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "秋分前十日，归墟云渡外缘云海层叠铺展，云缝间透出细碎银蓝星尘，历来紊乱的高空罡风忽趋平缓。",
+          "中天观星司星盘指针齐归零度，界脉玉衡发出如水滴玉盘般的轻响，连响九声而止。",
+          "下界天机星阵阁主坛铜浑仪自转半周，与东海听涛城、西荒望星镇的星表读数分毫不差。"
+        ],
+        "phases": [
+          "潮汐预校期：观星司提前三旬布设外缘避风灯标，清退云渡外围迷航浮木与失散灵雾。",
+          "九星齐列期：连渡三夜星桥倒影最清，界脉玉衡逐刻记下四域地脉与星潮的呼应度数。",
+          "古琴清鸣期：第三夜子时古琴隔空自响一声，余韵顺灵脉沉入四域，校轨大礼随之告成。"
+        ],
+        "response": [
+          "中天观星司与润脉司联署发布《百载校轨简历》，将新定节气时差传予下界天机星阵阁与四海云驿。",
+          "云渡守桥仙官在桥口增挂素灯警示牌，温和劝返企图趁倒影清晰擅登星桥的冒进修士。",
+          "下界观星古教西漠星台与北海极光观台同步拓录星轨变化，留供后辈阵师研习星算。"
+        ],
+        "aftermath": "百年一次的云桥校轨确保了五域四时节气与万里云舟星标百年不偏，古琴那一缕清鸣余韵更留在四域琴修与剑客记忆里久久不散。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.flower_rain_pillar_breath",
+      "title": "灵潮花雨九柱吐纳盛景",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 3,
+      "summary_compact": "九星连渡翌年春分，中天观测到地脉深处九道太古余温完成百载吐纳，凝作晴空灵潮花雨普润五域凡民与修士灵台。",
+      "content_core": "九星连渡之后的翌年春分，太微观候录会记下一桩极为温厚的天地大候：深潜于五域山海地骨与星海灵脉深处的九道太古余温，历百载完成一轮深长吐纳，将纯净柔和的灵息缓送入盛世升腾的灵潮之中，于下界晴空凝作漫天「灵潮花雨」。花光并非实体花瓣，也无刺目灵威，落地即融于泥土井水，落于凡人肩头可舒缓旧疾、助禾苗生芳，落于炼气筑基修士眉心则清涤经脉浮尘。更为难得的是，这巡花雨暗含天地慈悲温意，对处于心火灼身边缘的炽烈魔修、或久困道心结霜的孤寒剑修尤有润泽之功：既不强改其性情执念，只递去一息清凉静水与一缕温煦春风，助当事者自行回神。花雨并非各地均等，中天观星司会提前一旬依地脉走势绘出落势简图，下发四域润脉与驿馆，好让偏远村镇与闭关修士错峰迎雨。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2,
+          3
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "灵潮花雨九柱吐纳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "春分灵潮花雨落势",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "惊蛰过后，太微青灯小院檐下风铃发出低沉绵长的共鸣，与地脉深处九处古老脉息逐一合拍。",
+          "春分前夜，四域天空纤云不生，星月格外澄澈，林间宿鸟早于平日半个时辰齐声试啼。",
+          "拂晓微明时，东海至西漠上空同时泛起一抹淡粉与浅金交融的朝晖，随即细碎流光悠然飘落。"
+        ],
+        "phases": [
+          "九息初动期：太微候息案录得地骨九处温息依次上涌，中天润脉司提前疏导四域主河闸口与灵田沟渠。",
+          "晴空落花期：春分起连降三昼夜流光花雨，白昼清亮如雪絮、夜色温明如萤海，不带风雷寒意。",
+          "地润心平期：花雨溶入土壤与灵泉，持续滋养山川数月，多处久旱泉眼复涌清流。"
+        ],
+        "response": [
+          "中天观星司与润脉司同步记录九息吐纳强弱，比对历代档案以确认五域地骨安稳无恙。",
+          "四域正魔各大宗门敞开山门外坪，邀周边村镇凡民与过路散修共坐坪间同沐花雨，不设尊卑隔断。",
+          "百草药王谷与各地医馆借花雨接取无根清露，炼制平价安神汤剂免费分发给冬日受寒的孤老。"
+        ],
+        "aftermath": "一巡灵潮花雨过后，四域灵植药带普遍增产，凡尘少生瘟疫，更有无数困在心境隘口的修士由此平复心火、融化霜意，坦然迈出下一步修行路。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.tianyan_twenty_four_terms_surge",
+      "title": "天衍初年二十四灵节气盛潮",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.qingxiao_debate_cloud_isle",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "天衍盛纪初年二十四灵节气灵息逐年丰沛，春分夏至秋分冬至四正节气余韵各延三日，带动中天颁历调校与四域农桑丰收。",
+      "content_core": "天衍灵历统御五域四时节律，进入天衍盛纪初年后，中天观星司于历次授时颁历中连续录得二十四灵节气盛潮之象。最直观的变动落在四正大节：春分万灵苏、夏至赤霄燃、秋分澄霄明与冬至岁灯夜的节气清韵不再限于交节当日，而是平稳绵长地延展三昼夜，令四域风候温润而有节。东苍谷雨灵茶芽头更厚，西荒夏至赤砂地火温而不烈，南蛮芒种百草避瘴易采，北海大雪极光映冰愈发澄明。然而灵息丰沛并非全无讲究，若偏远灵田或小宗护山聚灵阵仍照前纪旧刻度全开，反易导致药苗徒长或幼徒吸纳过急。中天青霄诸司遂联手下界天机星阵阁，每逢立春前夕颁行新版《天衍节气调脉简历》，教导宗门与凡间农庄微调聚灵阵眼与耕播农时，让盛潮之利平稳落到每一亩稻田与每一炉灵丹上。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.qingxiao_debate_cloud_isle"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          0,
+          3,
+          9,
+          15,
+          21
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.dongcang.tianji_dongzhu_branch"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "二十四灵节气盛潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天衍初年四正节气延韵",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "立春前后，玉衡授时分度星尺在正午投下的日影清锐无虚边，灵气刻度较前纪抬升两格。",
+          "四域古祠节气香火烟柱笔直舒展，雨水、白露、寒露诸节气露珠蕴含的灵气明显增厚。",
+          "冬至岁灯夜四域灯火映照天云，寒意较往纪轻缓，北海苍雪暖庐柴炭耗用量减省两成。"
+        ],
+        "phases": [
+          "四正延韵期：春、夏、秋、冬四正节气首先显出灵息绵长三日的盛世气象。",
+          "颁历校刻期：中天观星司与天机星阵阁按年修订节气表，发往四域官道驿站与百艺工坊。",
+          "农商顺潮期：各地灵农、药山与茶庄依新历改订采摘火候，四域时令风物品质连年走高。"
+        ],
+        "response": [
+          "中天观星司依授时仪轨按季降颁通历，并附浅白图示，让不识繁复星算的凡人老农也能一眼看懂播收时日。",
+          "天机星阵阁东竹别院派年轻阵师巡访中小山门，免费替其把旧聚灵阵改调为温和缓吸刻度。",
+          "东苍茶商、西荒星驼帮与南蛮药行依新节气周期排定商队发车表，避开灵潮交接时的偶发雷雨。"
+        ],
+        "aftermath": "二十四灵节气盛潮为天衍盛纪奠定了丰衣足食的厚实家底，无论高阶大能还是凡城百姓，都在四季流转中真切尝到了盛世安稳的甜头。"
+      }
+    },
+    {
+      "id": "macro.global.fenghua_list_open_seats_wave",
+      "title": "五域风华榜空席群星并起潮",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "初版《五域风华榜》以十星引路并永留素白空席，激发四域散修、中小山门青年与辞榜真修各展风骨的游历热潮。",
+      "content_core": "初版《五域风华榜》由昆仑问道大典清议、四海云驿采风与百艺大展合凝而成，一经印行便在五域茶楼驿馆掀起群星并起之潮。此榜立有三道明规，彻底别于旧世争强好胜的排名录：其一，暂录正魔、中立、散修、万妖与龙族十位年轻新锐，仅按山海采风方位顺列，绝不排甲乙高下，更不以灵根门第定尊卑；其二，卷末刻意装订成叠素白星页，晓谕天下新锐浩渺无尽，无穷空席敞开留待四域后来者、中小山门奇才与游历者凭实事题名；其三，榜序明言深敬市井草木间淡泊辞榜、默默护民苦修的真修，绝不把入榜视作唯一成色。自空席之规传开后，东苍吟社、西荒武坊、南蛮竹筏药社与北海渔社里，越来越多青年结伴出山行路、切磋百艺，也常有隐名游侠干成大事后笑着婉拒驿卒录名，反成酒肆最津津乐道的佳话。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_seas_postroad_stele_pavilions"
+        ],
+        "npcs": [
+          "npc.global.chen_yuanzhou",
+          "npc.dongcang.lin_jichuan",
+          "npc.xihuang.lie_hongying",
+          "npc.nanman.miao_lingxi"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network",
+          "sect.dongcang.taixu_academy_library_chronicles"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "风华榜空席群星潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "十星引路无穷空席",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "四海云驿分栈木架上新版《天下风华录》一旬便售罄重印，书末素白星页常被少年用来抄录游历见闻。",
+          "四域官道茶摊与渡口画舫里，年轻修士聚谈的话题从门派世仇转向各域风物、剑法巧思与救民新事。",
+          "东苍书坊与西荒驿站收到大批举荐信，举荐者多是受过无名散修或小宗弟子相助的商旅与凡民。"
+        ],
+        "phases": [
+          "十星引路期：初版风华榜十位青年俊杰事迹广传四域，展现正魔妖龙与寒门散修并立的当代风貌。",
+          "素页征风期：四海云驿每季收集四域举荐与实绩核验，不凭战力单论，凡百艺惠民、护城救险皆可入卷。",
+          "辞榜留名期：多位草野奇才与市井老修婉拒登榜，驿报遂增设「无名风骨拾遗」一栏以敬其志。"
+        ],
+        "response": [
+          "四海云驿采风执事恪守实地查证之规，每录一名新锐必访当地凡民与同行对手，严防雇人吹捧刷名。",
+          "初版十星本人亦常自发走入四域，与中小山门青年和游历者切磋饮茶，主动替身边被埋没的同道作荐。",
+          "太虚书院与青溪吟社在风华榜之外另编《草野百艺拾珠》，确保不善斗法的丹医匠人同样被天下看见。"
+        ],
+        "aftermath": "无穷空席的格局彻底激活了天衍盛纪的少年心气，使五域江湖不再围着少数旧名头打转，而成了人人皆可提剑携囊入局的辽阔星海。"
+      }
+    },
+    {
+      "id": "macro.global.nine_realms_gentle_opening_tide",
+      "title": "九大秘境盛世三层温和吐纳潮",
+      "region": "global",
+      "location_id": "secret.global.nine_realms_gradient_charter",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "灵潮初升期九处绝世秘境随节律平缓吐纳，依外围养胸襟、中层历问心、深境听古道三层梯次有序开放，并设巡守救援规约。",
+      "content_core": "五域九处绝世秘境在古史动荡年间曾屡闭禁制，进入天衍盛纪灵潮初升期后，地脉丰沛平缓，九秘境随之呈现温和吐纳之态。依九大秘境三层准入总规，各处秘境在对应节气窗口依次展现明晰边界：外围山谷海礁灵雾清浅，专供炼气、筑基修士采药拓碑、游赏山海以养胸襟；中层阵域与残殿考验道心定力与应变，须金丹、元婴方宜结伴入内历练问心；唯有最深古道与残碑核心保留太古威压，仅向化神以上大能微启一隙以听古道余音。秘境温和并不意味毫无风险，越层硬闯或强挖古碑仍会触发护境排斥，将贪心者温柔却不容抗拒地弹回外坪。每逢吐纳窗口临近，各地巡守宗门与四海云驿都会提前张贴安全行径图、驻扎应急医棚，令寒门游历者也能循序渐进地踏境长见识。",
+      "bind_json": {
+        "locations": [
+          "secret.global.nine_realms_gradient_charter",
+          "secret.global.nine_realms_tide_patrol_code"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          9,
+          15,
+          21
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九秘境三层温和吐纳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "绝世秘境盛世潮窗",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "对应节气前三日，九处秘境入口石碑上的古苔褪去灰暗，泛出清润翠意或温玉微光。",
+          "秘境外围常年盘旋的厚重雾墙向内缩进三里，显出可供步行出入的青石古径。",
+          "周边巡守驿亭升起青、黄、赤三色风旗，分别标示外围、中层、深境的当下准入刻度。"
+        ],
+        "phases": [
+          "潮窗预告期：润脉司与驻境宗门实测雾压与阵纹稳度，提前半月向云驿发布开放通告。",
+          "三层分流期：外围敞开接纳低阶游历者与百艺采风客，中层由有经验的向导或同道组队验牌入内。",
+          "静默收潮期：窗口将闭前三日，境中响起温和归钟或风铃提示，巡守队入外围清点未归人员护送出境。"
+        ],
+        "response": [
+          "各域驻境宗门与四海云驿联合值守入口，免费借出辨向木牌与应急传讯竹哨，严禁大宗包场垄断外围。",
+          "丹穴药师与边关武修在境口搭设临时茶棚与疗伤寮，专治迷雾受寒与灵力透支。",
+          "若遇年轻修士不顾劝阻硬闯深境，巡守执事会先拦阻劝诫，绝不放任其平白涉险。"
+        ],
+        "aftermath": "温和有序的三层吐纳潮让绝世秘境不再是少数高阶强者的生死险地，而成为五域各境界游历者循序磨砺心性、体悟太古山河的鲜活课堂。"
+      }
+    },
+    {
+      "id": "macro.global.cloudship_new_routes_boom",
+      "title": "天衍盛纪万里云舟联航盛潮",
+      "region": "global",
+      "location_id": "loc.global.four_ranges_cloudship_beacons",
+      "faction_id": "sect.global.tianhai_wanbao_guild",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "借灵潮抬升与航标校定，神火百炼坊、天海万宝楼与四海云驿合辟四域万里云舟直航线，凡商与散修旬月即可纵横五域。",
+      "content_core": "天衍盛纪灵脉大潮高涨，高空灵风平稳充沛，大幅降低了大型灵舟长途巡航的灵石耗费。神火百炼坊云舟总坞、天海万宝楼总商号与四海云驿总栈顺势联手，在原有四大天河水运与四圣山河主航标之外，新辟「东苍听涛直抵西荒望星」「南蛮南港北通北海寒梅」等六条跨域万里云舟定班航线。云舟船舱依仙凡互助乡约分设甲板雅厢与平价通铺，既运送东苍书画灵茶、西荒星铁烈酒、南蛮避瘴丹药与北海冻渔明珠，也固定留出三成廉价船票，供寒门散修与凡人货郎随船远游。航线途经四界通天雄关与四圣神山航标台时，皆有守关阵师核验天气并添补清泉热饭。即便如此，云舟仍严守不入凡城内街低飞、不在夜半鸣钟扰民两条旧规，且若遇大暑沧涛或极夜强风便果断停航避险，绝不为了赶期拿乘客性命冒险。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_ranges_cloudship_beacons",
+          "loc.global.four_realm_passes_markets"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.global.tianhai_wanbao_guild",
+          "sect.xihuang.shenhuo_bailian_main",
+          "sect.global.four_seas_cloud_post_network"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "万里云舟联航盛潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天衍四域云舟直航",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "四圣神山总航标台高悬的新制青铜风灯连夜清亮，高空灵风带连续三季平稳无乱流。",
+          "神火百炼坊新下水的十二艘木石灵枢云舟试航成功，耗费中品灵石较旧制缩减三成。",
+          "四域主要关市码头竖起绘有班期与公开票价的巨幅漆木航表，商旅与少年游侠排长队购票。"
+        ],
+        "phases": [
+          "试航定标期：云舟总坞携天机阵师沿四圣山河实地复测高空风眼，补建十二座中途避风小坞。",
+          "定班联航期：六条跨域定班航线按节气准点发船，每船配一名压舱护航武修与一名随船药师。",
+          "四域互润期：偏远凡城首次在半月内吃上东海鲜贝与南蛮新茶，四域青年游学访友成倍增长。"
+        ],
+        "response": [
+          "天海万宝楼与四海云驿公开承诺通铺船票十年不涨价，并允许囊中羞涩的散修以协力守夜或搬货抵扣船资。",
+          "四域魔门护商武坊与正道关城守卫联合担任高空护航，严防流窜恶煞趁云雾劫船。",
+          "东溟龙宫东海分殿为跨越近海段的云舟提供海雾预警，确保水空两条商道互不冲撞。"
+        ],
+        "aftermath": "万里云舟联航盛潮极大拉近了超级巨陆四域之间的距离，昔日跋涉数年的山海远途化作旬月清游，五域烟火与人情从此交织得愈加滚烫。"
+      }
+    },
+    {
+      "id": "macro.global.primordial_sunset_outer_sea_resonance",
+      "title": "太古残阳映星海与外海应潮录",
+      "region": "global",
+      "location_id": "loc.waihai.sunken_godcity_coral_reefs",
+      "faction_id": "sect.waihai.stargazer_exile_elders",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 2,
+      "summary_compact": "数十万载一遇的太古残阳映星海降临时，白昼同现赤金残阳与满天昼星，外海沉没古神城邦浮起钟鸣蜃影，望星孤岛遗族借折影校图祭祖。",
+      "content_core": "「太古残阳映星海」乃五域数十万载方逢一回的史诗大天象，与天河倾雪、青莲开九霄并称天衍三绝象。每当此象临世，极西大漠与无尽太古外海白昼忽悬一轮亘古不落的赤金残阳，湛蓝苍穹却反常显出满天银蓝昼星，万里浪峰与沙海同映金红星辉，连寻常海图从未标注的远古残岛亦在水面浮出清晰蜃影。老船主世代传唱「残阳不沉海，星河照故船」，逢此奇景皆于船头焚香稽首。外海深处应潮异变尤为震撼：沉没古神城邦珊瑚外礁的暗潮豁然退开十里，沉海磐钟古殿隐约传来浑厚钟声，珊瑚石柱泛起温润金纹却不掀狂澜；星路遗族所居望星孤岛则全岛熄去凡火，由长老会与织网老者架起星丝观镜，趁光阴折影校准先祖远渡遗留的异界旧星图，面朝海天遥祭故土归途。外海行船者逢此象须随巡海卫泊入避风湾观景，切忌追逐蜃影孤舟深入迷雾礁区。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.sunken_godcity_coral_reefs",
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.sunken_bell_coral_vault"
+        ],
+        "npcs": [
+          "npc.waihai.wangxing_zhinwangren",
+          "npc.waihai.ao_canglan"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15,
+          16
+        ],
+        "factions": [
+          "sect.waihai.stargazer_exile_elders",
+          "sect.waihai.sunken_stele_vault_keepers",
+          "sect.waihai.dragon_court_sea_patrol"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太古残阳映星海应潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沉没古神城邦应潮钟鸣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "望星孤岛残阳校图",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "每逢白昼残阳与昼星同辉达于极盛的三炷香间，沉海珊瑚古殿最底层的裂隙石台会短暂映出七道异域星航旧刻度，其指向与现行四域星海图略偏二寸。太卫星幕暗渊哨望与望星孤岛极少数守秘织网人各自抄存了这份「残阳偏航古刻」，录得极远天海深处传回微弱却井然有序的节拍潮音，既非现世龙族巡海号角，亦非已知外海妖潮，仅封存作万载跨界观测底档，绝不向寻常海客外传。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "正午时分极西天际悬起一轮赤金残阳，久驻不落，同时高穹浮现密布银蓝昼星。",
+          "无尽太古外海万里波峰齐映碎金星光，海风反趋柔和，海面浮现多层沉没城邦与古帆蜃影。",
+          "沉没古神城邦珊瑚外礁海水骤澄如镜，水下十丈隐约传来每刻三响的远古石钟低鸣。",
+          "望星孤岛屋檐垂挂的星纹丝网无风自亮，岛上潮池倒映出异于寻常夜空的古老星宿连线。"
+        ],
+        "phases": [
+          "昼星初现期：残阳驻空、昼星齐明，外海迷雾界碑礁外层浓雾短暂化作半透金纱。",
+          "沉城钟鸣期：珊瑚外礁退潮露出一角残碑，古殿磐钟隔水低鸣，引动外海百里鱼群静游绕礁。",
+          "孤岛校图期：望星孤岛遗族长老会与织网人趁光阴折影逐星校准旧星图，并举火遥祭先祖归途。",
+          "星影缓收期：历时一昼夜后赤金残阳缓没海平，昼星渐隐，外海潮位温和复归常态，不生海啸恶浪。"
+        ],
+        "response": [
+          "东溟龙宫巡海卫提前三日吹响避潮海螺，引导远洋商船与渔队泊入极海渔灯避风港安全观象。",
+          "望星孤岛遗族长老会婉拒外客在祭礼期间登岛喧哗，但允准友善游历者泊舟外湾遥观星网映海。",
+          "沉海碑库守望社趁退潮浅水期远远拓录礁面新显的古老图纹，严禁敲凿珊瑚殿柱或私掘沉宝。",
+          "极西望星镇与东海听涛城百姓自发登堤焚香，以旧谣互祝远海亲人平安顺遂。"
+        ],
+        "aftermath": "太古残阳映星海留下的新版校验星图能惠及外海航船数千载，沉没城邦的温和钟鸣也让五域生灵再度记起山海之外尚有辽阔星途与悠远古史。"
+      }
+    },
+    {
+      "id": "macro.global.outer_sea_dragon_tide_beacon",
+      "title": "外海百年龙潮与近岛星标会",
+      "region": "global",
+      "location_id": "loc.waihai.dongming_outer_tide_market",
+      "faction_id": "sect.waihai.dongming_four_seas_halls",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 1,
+      "summary_compact": "外海百年龙潮起落之际，东溟龙宫巡海卫与极海渔港、星鸥群岛船帮联手点亮迷雾界碑礁航灯，开百年潮信海市并护佑归帆。",
+      "content_core": "无尽太古外海每逢百载大潮与天衍盛纪星潮交叠，海床暗流便会自东溟深渊平稳抬涌，世称「外海百年龙潮」。大潮期间海雾翻卷极快，暗礁隐现不定，却也会将深海自然脱落的珊瑚珠贝、古海图残片与温润星沙送上近洋浅滩。为防海雾困住过往渔船与采风游舟，东溟龙宫四海分殿与巡海卫提前半月会同极海渔灯避风港、外海近洋群岛船帮，沿外海迷雾界碑礁一线依次点亮百余座青焰定涛灯，合称「近岛星标会」。灯阵既明，潮水虽高却平顺如镜，东溟外海潮信海市随之在礁湾开张三十日：水族商客以深海珠贝、避水胶与海图新注，换取内陆灵茶、诗画与铁器农具，严禁强买强卖或私捕通灵海兽。寻常游历者可在归墟南港或东苍听涛城搭顺风商船入市赶集，唯须恪守听钟归港之约，待第三遍海螺响起即随船队撤回近岸。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market",
+          "loc.waihai.far_sea_lantern_haven",
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "loc.waihai.near_archipelago_star_gull_isles"
+        ],
+        "npcs": [
+          "npc.waihai.ao_canglan",
+          "npc.waihai.ao_mingzhu"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          11,
+          14
+        ],
+        "factions": [
+          "sect.waihai.dongming_four_seas_halls",
+          "sect.waihai.dragon_court_sea_patrol",
+          "sect.nanman.guixu_south_port_shipping_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "外海百年龙潮星标会",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "东溟外海百年潮信海市",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "大暑前后，近洋星鸥群岛白羽星鸥结群绕礁高飞，不再向深海远掠，提示海床大潮将起。",
+          "东溟海面在黄昏时分透出淡青磷光，浪花拍岸不带腥涩，反而浮起细碎温润星沙。",
+          "迷雾界碑礁上百年海苔微亮，巡海卫贝角号声顺风传出三十里，为远帆指明入湾水道。"
+        ],
+        "phases": [
+          "点灯定标期：巡海卫与渔港老舵手逐礁检查定涛航灯，划定清晰安全的入市水路。",
+          "潮信海市期：潮位平稳托起浅滩浮市，人族船帮、东溟水族与近岛海民平价互市三十日。",
+          "鸣螺送帆期：大潮将退前五日连吹三遍海螺，龙宫卫队押后护送全部凡人渔船与商舟平安返港。"
+        ],
+        "response": [
+          "东溟龙宫四海分殿与巡海卫负责镇平暗涌漩涡，并对遇雾迷失的孤舟施以免费引航，不论来客出身。",
+          "归墟南港海贸船行会与听海神宫潮钟分宫实时转播潮汐表，禁止超载客船趁热闹强闯深海。",
+          "极海渔灯避风港敞开修船坞与暖火灶房，向疲惫船工提供热鱼汤与平价补帆帆布。"
+        ],
+        "aftermath": "百年龙潮与星标会一次次印证了东溟龙族与海岸渔民历代相守的默契，新版外海航图随之流通四域，令近洋海贸又享百载平安。"
+      }
+    },
+    {
+      "id": "macro.dongcang.mirror_water_century_tide",
+      "title": "东苍千镜水国百年映星灵潮",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.canglan_immortal_city",
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "每逢百年秋潮叠合九星连渡，东苍千镜水国湖面映星如画，沧澜仙城与听涛城同启千镜剑会与水上灯诗夜，共沐文脉清潮。",
+      "content_core": "东苍地势多水而文脉清雅，每逢百载秋分灵潮叠合九星连渡之际，自沧澜仙城延至千镜水国与听涛城的百里水网便迎来「百年映星灵潮」。潮起七夜，镜水湖面无风自平，天上星辉与两岸灯火落入水中纤毫毕现，连水底青石游鱼都映得清亮澄澈。青霄剑宗外山剑庐、东苍书画剑族与镜水茶商画舫帮顺潮联办百载大庆：白昼于白鹭渡与镜堤开「千镜剑会」，剑客立扁舟借水影观己招式破绽，不论名门散修皆可登舟切磋；入夜则启水上灯诗夜，千盏琉璃荷灯顺流漂过画舫街，凡人书生、云裳倾心阙乐师与路过魔门豪客同船斗茶题诗，江面红灯绵延十里。听涛城海堤上的老渔夫亦借灵潮初夕的海市倒影判断来年东海风候，城中客栈酒肆彻夜备热莲藕羹与明前茶，游历者租一叶乌篷即可畅游星水之间。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_immortal_city",
+          "loc.dongcang.tingtao_port_city",
+          "loc.dongcang.tingtao_gallery_street"
+        ],
+        "npcs": [
+          "npc.dongcang.lin_jichuan",
+          "npc.dongcang.su_ciyue",
+          "npc.dongcang.xie_qingci"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14,
+          15
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.dongcang.jingshui_tea_merchant_guild",
+          "sect.dongcang.dongming_east_branch_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍千镜百年映星潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "千镜水国百年灵潮",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "白露刚过，千镜水国与沧澜仙城内外水渠水位齐平堤阶，水面微泛素银清气，落叶飘过亦不惊起乱纹。",
+          "青霄山麓试剑坪古竹无风自响，竹叶露珠清甜，品茗茶客一尝便知百年秋潮将临。",
+          "东苍听涛城外海潮平如练，海堤石栏晨雾里隐隐映出书画卷轴般的温和海市虚影。"
+        ],
+        "phases": [
+          "净水悬灯期：镜水船帮与青溪吟社沿两岸修整石堤，悬起千盏琉璃风灯，清理航道水草。",
+          "剑会映影期：三日白昼千镜剑会开坪，青年剑修踏舟试剑，借镜水倒影自省锋芒与步法偏差。",
+          "灯诗夜游期：秋分前后连开七夜水上灯诗盛会，仙凡画舫交错并行，斗茶对诗与清笛管弦彻夜不绝。"
+        ],
+        "response": [
+          "青霄剑宗与圣手公证东苍别院维持剑会秩序，坚持点到即止，并把多余灯油船资折价补贴沿岸渔户。",
+          "东溟龙宫东海听涛别殿遣水族乐师在水下轻击玉磬相和，护住听涛海堤七夜无大风浪。",
+          "太虚书院与青溪吟社沿堤设免费笔墨长案，无论修士凡民只要题出真情好句，便可换取一盏荷花灯与热茶。"
+        ],
+        "aftermath": "映星灵潮退去后，千镜水国水质清润十年，次年东苍谷雨灵茶与莲藕皆获丰收，灯诗夜流出的佳句与剑会识得的知己更常成半生佳话。"
+      }
+    },
+    {
+      "id": "macro.xihuang.red_plain_century_fire_tide",
+      "title": "西荒熄火赤原百年星沙灵潮",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_zhen_yeshi",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "西荒百年星沙灵潮叠合夏至赤霄燃，赤原地火温而不暴，昭阳剑阁与赤霄魔殿共护胡杨古渠，望星镇与赤原演武台齐开盛会。",
+      "content_core": "西荒大漠风烈沙赤，每逢百年夏至赤霄燃叠加灵潮初升，熄火赤原与坠星西极漠便迎来「百年星沙灵潮」。往年酷暑沙海灼人，唯在百年星沙灵潮期间，地下赤脉火气转为温醇厚重，砂砾在夜色里隐隐闪烁星铁碎光，既不掀沙暴，反逼出沉埋沙底的天然暖泉。昭阳剑阁与赤霄魔殿依百年旧约联手行动：一方引天池清流注入胡杨古渠灌溉绿洲麦田，一方派战修巡哨断戟峡与赤沙古渡，清扫趁潮惊动的失智荒兽与流窜邪修。白日里，赤原英雄演武台鼓声震天，正魔两道武修、镇岳关将士与游历散修登台放对，打完便在赤霄外坊换盏亭共饮烈酒；入夜后，望星镇星漠夜市燃起万里灯火，烤羊驼肉、大漠烈酒与新锻星铁短刃摆满长街，西荒星驼商帮与炼器世家借此互通奇货，豪迈烟火驱散了大漠孤寂。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "loc.xihuang.chiyuan_yanwu_gaotai",
+          "loc.xihuang.xihuo_chiyuan_shayi"
+        ],
+        "npcs": [
+          "npc.xihuang.lie_hongying",
+          "npc.xihuang.yan_kuanglan",
+          "npc.xihuang.qin_zhenbei"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          8,
+          9
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.xihuang.zhaoyang_tianchi_sword_rites",
+          "sect.xihuang.hanhai_canal_guardian_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "西荒熄火赤原百年灵潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "熄火赤原星沙灵潮",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "芒种末旬，熄火赤原北驿地下温泉水量增涨三成，沙丘背风面在暮色中泛出细密赤金星点。",
+          "丹霞火玉矿集与神火百炼坊地火主炉无需鼓风便自持文火，出炉玄铁少有裂纹。",
+          "望星镇屋顶观星台群铜铎齐鸣，大漠夜风带着暖意而不卷黄沙。"
+        ],
+        "phases": [
+          "护渠引水期：昭阳剑阁与瀚海护渠义社沿胡杨古渠疏浚蓄水，保障绿洲凡民夏耕无缺水之患。",
+          "赤原演武期：夏至前后五日，赤原英雄演武台大开切磋擂，不论正魔与散修，只凭真本事与义气结交。",
+          "星漠夜市期：连开十五夜望星镇大市，烤肉酒香与铸兵炉火交映，天南海北商客与游侠齐聚听歌饮酒。"
+        ],
+        "response": [
+          "赤霄魔殿火种堂与镇岳武院联席巡逻商道，明令严惩趁夜市喧闹讹诈驼商或欺侮边民之徒。",
+          "西荒铸兵古族与神火百炼坊趁温醇地火替边关凡民免费修补铁犁、水车铜件与驼铃。",
+          "断戟老守碑与孤烟客栈掌柜照旧在峡口备下大缸凉茶与烈酒，迎候四域奔赴演武台的少年游侠。"
+        ],
+        "aftermath": "百年星沙灵潮为西荒绿洲蓄足十年甘泉，大批新锻星铁良兵与农器随驼队运往四域，昭阳与赤霄携手护渠的身影更成了西荒孩童口中的铁骨佳话。"
+      }
+    },
+    {
+      "id": "macro.nanman.jianmu_century_blossom_tide",
+      "title": "南蛮建木祖林百年百草灵潮",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_shrine_drum_ground",
+      "faction_id": "sect.nanman.yaoting_five_elders_council",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮百年春分百草灵潮漫过句芒林与丹穴药山，古瘴自退三百里，万妖圣庭、百草药王谷与彩云百族共启百草宴与迎春盛舞。",
+      "content_core": "南蛮草木丰茂，每逢百年春分万灵苏叠加灵潮花雨，句芒林太古建木祖林与丹穴药山便会掀起「百年百草灵潮」。潮至之日，建木巨冠洒下绵绵青翠光雨，林间终年难散的湿热毒瘴自退三百里，千种灵药与寻常山花齐齐绽蕊，彩蝶星萤绕溪翩飞。万妖圣庭趁此良辰敞开万灵生春谷外谷，邀四域少年与百族青年入谷采风识草、结识温良幼妖，严守「采药留根、不惊雏兽」古约。同旬，彩云百族邦与九歌歌城燃起百里火坪，身披翠羽与银鳞的舞者随铜鼓芦笙共舞《龙凤同春》，百草药王谷与织星蛊寨则合办春分万灵百草斗蛊宴：所谓斗蛊斗药，比的并非毒杀害人，而是谁家灵蛊善助授粉驱虫、谁家新丹最能解瘴护农。游历者沿翠江乘竹筏而入，既能尝到百花新蜜与清瘴药膳，也可凭诚意求得一两株罕见灵种。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jumang_shrine_drum_ground",
+          "loc.nanman.caiyun_bonfire_plaza",
+          "loc.nanman.yaoting_outer_council_grove"
+        ],
+        "npcs": [
+          "npc.nanman.huang_jiuge",
+          "npc.nanman.feng_qiwu",
+          "npc.nanman.miao_lingxi"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2,
+          3
+        ],
+        "factions": [
+          "sect.nanman.yaoting_five_elders_council",
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.zhixing_linggu_main",
+          "sect.nanman.caiyun_hundred_tribes_league"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "南蛮建木百年百草潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "句芒林百年百草灵潮",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "惊蛰刚过，句芒山神祠畔古藤一夜抽新蔓三尺，山谷湿瘴化作清甜白雾缓散出林。",
+          "丹穴晒药云台引来成群五彩灵雀筑巢，翠江竹筏总埠江水清澈见底、微带草木清香。",
+          "万妖圣庭议事古林外坪响起清越凤鸣与古象长啸，通知南蛮百族春分大潮已定。"
+        ],
+        "phases": [
+          "瘴退开谷期：春分前五日毒瘴退尽，灵渊青莲宗净瘴灯巡与翠江竹筏社打通十条安全水陆客道。",
+          "迎春共舞期：九歌歌城与彩云百族十部花街连舞三日《龙凤同春》，人妖两脉青年对歌赠花。",
+          "百草斗蛊期：百草药王谷、织星蛊寨与百族药师同坪切磋济世良方与共生灵蛊，优胜方略公开发放凡寨。"
+        ],
+        "response": [
+          "万妖圣庭建木试炼林司派出灵鹿与青鸾巡林，温和引导初入外谷的少年游历者辨识药草、勿踏深林禁界。",
+          "百草药王谷在免诊碑坪连开半月义诊，专替偏远山寨凡民拔除陈年湿寒与瘴气旧病。",
+          "织星蛊寨与彩云织锦世家借潮采集星蝶丝与草木染料，织出轻薄避虫的夏衣平价售予过客。"
+        ],
+        "aftermath": "百年百草灵潮令南蛮药山与果林十载丰茂，人族药师、百族寨民与万妖幼灵在春分盛会里结下深厚情谊，翠江两岸传唱新编的迎春采药谣。"
+      }
+    },
+    {
+      "id": "macro.beihai.aurora_century_thaw_tide",
+      "title": "北海冰原百年极光暖潮节律",
+      "region": "beihai",
+      "location_id": "loc.beihai.beiming_aurora_meadow",
+      "faction_id": "sect.beihai.taiwei_plum_ferry_outpost",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "北海百年星潮叠合大雪极光垂，冰原垂落九重金翠极光，玄冰裂隙泛起温润灵雾，正魔宗门与苍雪古部同赴踏雪论道会。",
+      "content_core": "北海冰原长冬酷寒，每逢百载星潮与大雪极光垂相叠，北冥雪国至玄冰裂谷一线便会迎来珍贵的「百年极光暖潮」。潮期持续半月，极夜苍穹垂落九重金翠交织的极光帷幕，照得万里冰川温润发亮，刺骨朔风反渐歇息，玄冰裂谷底层的古老冰泉上涌温雾，令寒梅渡十里古梅在极光下提前吐蕊。太微玄冰宫、孤星魔宗、沧冥道宗与苍雪古部循例暂放门户之别，齐聚北冥极光踏雪论道冰坪：白昼冰坪演剑切磋、拓读玄武古碑，入夜则在雪歌圣帐与寒梅渡茶寮围炉煮雪茶、听老渔夫讲星鲸巡海旧事。北溟外海的星鲸群亦于此时结队巡游近岸，喷起映着极光的水柱报示平澜，星鲸渔社与寒海采珠坊遂趁暖潮抢收一年丰渔。凡踏雪远道而来的游历者，在雪原石寮与寒梅渡皆可免费讨一碗滚烫姜梅茶暖身，不问出身与正魔。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.beiming_aurora_meadow",
+          "loc.beihai.hanmei_ancient_plum_grove",
+          "loc.beihai.beiming_starwhale_tide_deck"
+        ],
+        "npcs": [
+          "npc.beihai.ye_xueyin",
+          "npc.beihai.gu_hanyi",
+          "npc.beihai.xiao_duming"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          20,
+          21
+        ],
+        "factions": [
+          "sect.beihai.taiwei_plum_ferry_outpost",
+          "sect.beihai.guxing_cliff_haven_ward",
+          "sect.beihai.cangxue_shrine_keepers",
+          "sect.beihai.starwhale_fishing_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北海冰原百年极光暖潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "北冥极光暖潮节律",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "小雪过后，北冥极夜天际极光由寻常单重淡绿转为九重金翠长带，映得冰原雪面如昼。",
+          "玄冰裂谷与寒梅渡冰面缝隙升起温润白雾，岸边古梅提前绽出密匝红梅。",
+          "北溟星鲸观潮台外海传来浑厚悠长的鲸歌，浮冰自发向两侧分开，让出平阔航道。"
+        ],
+        "phases": [
+          "极光初垂期：大雪节气当日九重极光垂落冰原，苍雪古部点亮圣帐火塘，沿雪路挂起驯鹿引路灯。",
+          "踏雪论道期：太微玄冰宫、孤星魔宗与四域来客共登极光冰坪论剑切磋，兼开雪茶诗会与冰灯巧艺展。",
+          "鲸潮丰渔期：星鲸护岸期间海面平澜无暴风，北溟护渔商社与苍雪猎队趁机储备过冬鱼干与冻盐。"
+        ],
+        "response": [
+          "太微玄冰宫守窟轮值与孤星魔宗崖壁收孤寮联手清扫雪崩隐患，在各处驿路石寮补足木炭与药汤。",
+          "沧冥道宗九钟海栈按时敲响定涛钟，协助极海归航渔船与采珠船避开暖潮末期的碎冰回流。",
+          "雪原灯狐与驯鹿驿路游侠社穿梭风雪之间，免费接送迷路的凡人牧民与远来游历者前往暖寮。"
+        ],
+        "aftermath": "百年极光暖潮让北海凡民与孤冷苦修者共享了一段温热明亮的长夜，寒梅渡留下的剑诗与圣帐火塘边结下的正魔情谊，足以暖透之后数十载冰原寒冬。"
+      }
+    },
+    {
+      "id": "macro.global.dujie_stilltide_mirage_and_levee",
+      "title": "渡劫试心寂潮远影与星海守堤规制",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 8,
+      "summary_compact": "渡劫九重天雷散后现极远灰白寂潮幻象，专叩永恒问心；域外退守长堤外，不扰凡尘盛世，由太微轮值静默守望。",
+      "content_core": "天衍盛纪四域凡尘无寂潮降临之祸，寻常修士纵走遍五域山海，亦仅见灵潮花雨与岁灯暖火。唯渡劫境大能熬过九重飞升天雷、踏入第九问永恒关隘时，雷云尽头才会映出一线极远的灰白寂潮幻象。此象不携雷霆也不伤肉身，只在远景处抽离声息与冷暖，逼问渡劫者若长生万古终归孤寂，可仍愿携人间真情继续前行。幻象成败只系本人道心，绝不波及山下凡镇或旁观同门。至于九霄之外的极远星海，自守堤同舟纪击退外患后，太微星穹便立下常年守堤规制：轮值天仙立于外缘星岸静默巡望，细微寒波当场化散，不发告警玉牒，也不向下界宗门征调兵员，免得扰乱盛世四域的从容生计。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          9,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "渡劫寂潮远影与守堤规制",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寂潮试心幻象",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星海守堤防线",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "第九问永恒灰境",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": "太微暗阁封存的「星堤静候秘录」载明，第九问所见灰白远岸非雷阵凭空捏造，乃极远星幕外缘「无温归零潮」透过天地界膜投下的一缕遥远倒影。该潮本相无喜无悲，专令星辰失温、生灵忘却名姓与所爱，与五域重情燃执的本土魔道截然相反。守堤防线实分三重静默刻度：外缘以「太微寒度玉筹」逐季量测星砂温差，中层由轮值天仙持长明青灯分焰护持界膜，内层严守「下界零扰封缄令」，未见跨纪大潮叩关前，严禁将远岸寒讯传入四域书院或市井，免令万民心火先自惊疑。天道推演亦须遵守克制留白尺度，仅于高阶渡劫问心与古史回响中偶露远影，绝不可在盛世凡尘开启灭世灾劫。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "渡劫第九重天雷散尽刹那，云海高处风声骤停，远天尽头浮现一抹淡灰白线，山下灯火在视野里迅速退远。",
+          "渡劫者随身玉简与法衣上的微温骤降三分，往日故人眉目在心念中变淡，耳畔失去潮声与虫鸣。",
+          "太微星穹外缘的星砂灯盏火苗略微收短半寸，灯油未减却无爆花声，属极远星幕常有微息。",
+          "四域凡尘与各宗外门全无异象，坊市夜市、云舟航道与二十四节气灵潮照常运转。"
+        ],
+        "phases": [
+          "远影浮现阶段：仅在渡劫者独对的云巅登仙台显露极远灰岸，外人仰望只见晴空垂光，听不见问心之音。",
+          "静境拷问阶段：灰白远景不施威压，只逐一淡去功名、寿元与法宝光华，留待渡劫者凭真心执念自择去留。",
+          "守堤平息阶段：太微外堤轮值天仙在九霄之外以清辉稳住界膜余波，待渡劫者推门证道或散功还凡，远影即自行消散。"
+        ],
+        "response": [
+          "四域宗门与散修普遍不知星海守堤内情，仅凭古籍残语将渡劫末关视作寻常心魔问心，照例在山下点暖灯候人。",
+          "中天青霄三司仅接太微报安简札，不直接干预渡劫试心，亦不向人间宣示极远星岸的寒度读数。",
+          "太微轮值天仙与巡天微服使知晓防线全貌，职责止于守住九霄外堤与核验底线，绝不越界替渡劫者作答。"
+        ],
+        "aftermath": "渡劫者若守住心底一缕旧情与挂念，灰白远景随之退散，云渡方向亮起万盏暖灯；即便未能登阶而选择留驻尘世，那份见过孤寂后更惜烟火的心境，也常化作护持后辈的温厚定力。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "title": "太微外堤星灯换哨与静默核灯规",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 9,
+      "summary_compact": "太微外堤巡天天仙按期换哨核灯，以灯焰温色辨别星海晴晦，满巡必领敛息星符归乡饮茶，防止久守生倦。",
+      "content_core": "太微星穹外缘是一条缀着青铜灯柱的静谧星堤，并无肃杀军营气派。每逢甲子交替或冬至前后，轮值天仙在此交接哨位，遵循验灯、记晦、换符、归乡四步古礼。交接时，前后两任天仙并立灯柱前，以指尖试探青焰温色，只在素白玉简上记下晴、薄雾或微寒三字，从不渲染危言。若某处灯焰连暗三昼夜，当值者先自调仙灵温养灯芯，再请相邻两位哨位同僚合核，确认无碍便归档封存。规制明定，任何天仙不得连续驻守外堤超过两轮，卸哨后必赴青灯小院吃一碗热茶，领敛息星符下界走一遭集市旧巷，听几声炊烟吆喝，借凡尘暖意化去高处久望星海的清冷倦气。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "seasons": [
+          0,
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微外堤星灯换哨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "静默核灯规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "太微轮值换防",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "外堤值守最忌者非外敌强攻，乃高阶仙人久居极静星岸后道心渐失冷暖感，暗档称为「外堤霜倦候」。守灯古尊早年定下「双灯互映换班律」：接哨天仙必先核对前任眼底是否仍能辨出茶烟苦甘，若见其言语过分淡漠、连故乡旧名都迟疑半息，即刻暂扣巡符，强制令其携「归尘暖步笺」下界探亲或去西荒喝一碗羊汤。太微深知，唯有守堤人自己心里留着人间烟火，星海长堤上的每一盏灯才不会被寂冷暗息悄悄同化。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "太微外堤青铜灯柱的灯焰由青白转作微淡，灯罩外缘结出一层细碎银霜，拂之即化。",
+          "轮值玉筹在冬至夜微微发凉，提示接哨天仙启程赴堤交班。",
+          "青灯小院炉上砂壶水沸却香气偏淡，常是某位久守外堤的老天仙该卸任归乡之兆。"
+        ],
+        "phases": [
+          "双人核灯阶段：前后两任轮值天仙沿堤逐盏查看灯油与焰温，确认星路坐标未偏。",
+          "素简记候阶段：将一巡所见晴晦录于单页玉简，封入太微静室，不抄送四域宗门。",
+          "卸甲归尘阶段：卸哨者入小院饮茶报安，换穿常服并领敛息星符，下界游历破除清冷倦意。"
+        ],
+        "response": [
+          "太微轮值天仙按自愿轮班赴堤，彼此互查心境，不以严刑苛责强留倦怠之人。",
+          "青霄三司负责调配灯油灵药与归乡驿符，不插手外堤具体巡望尺度。",
+          "四域凡俗与中低阶修士无从知晓换哨日期，只偶在冬至茶馆里遇上言谈温厚、爱听市井闲话的青衣老客。"
+        ],
+        "aftermath": "外堤灯火借着一代代轮值者归乡又返岗的温热人情长明不灭，既守住了九霄外缘的安宁，也让天庭高阶修士始终与人间保持血脉相连的实感。"
+      }
+    },
+    {
+      "id": "macro.global.ninth_inquiry_ashlight_threshold",
+      "title": "渡劫九问灰境远眺与护灯送行例",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 8,
+      "summary_compact": "高阶修士迎战九重天雷后独对灰境问心，师友亲朋遵循护灯送行古例，只在山下点灯备茶，绝不闯阵扰心。",
+      "content_core": "五域自古流传渡劫护灯送行俗，无论正道名宿、魔道豪侠还是散修苦士，临近九重天雷时，同门至交、旧友故人多会提前聚在十里外的山坡或渡口。待九道天雷轰鸣止息、云顶陷入短暂静默，山下众人便各自点起寻常油灯或松明火把，安静坐着温一壶老茶，绝不御剑闯入云层，也不高声呼喊。行家都明白，雷停后的那一刻寂静最难熬，渡劫者正独自望着极远无声的灰白虚景，在心里掂量长生与人间孰轻孰重。山下这一点寻常灯火帮不了他挡雷，却能借微弱暖意告诉云上之人：你若飞升，人间有人记挂你；你若散功归来，山坡上热茶正温。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+          "loc.dongcang.tongzui_stele_embankment"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "渡劫灰境远眺与护灯送行",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "山下护灯送行例",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "雷尽灰境试心",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "高境传记未曾明写的是，雷歇后云巅那十数息的「灰境悬钟刻」，实乃渡劫者神识短暂触及极远虚无界壁的回响。若山下有人贸然以强力灵宝破空相助，反而会撕宽界膜微隙、令「失温灰丝」倒卷入渡劫者灵台。唯凡俗松油灯火与不带功利执念的诚挚祝愿，能化作柔韧的「人间回声锚」，既不触动天地雷规，又能稳稳牵住渡劫者的本心记忆，助其辨清孤寂虚影与真情长明之别。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "渡劫峰顶九道紫金雷柱逐一收束，方圆数十里山林瞬间鸦雀无声，连溪水拍石之音也低沉下来。",
+          "渡劫者周身护体灵光退去，衣袂静止不动，面朝天穹极远处出神半刻。",
+          "山下守候的同门老友见雷云转淡却未立刻散开，各自收起佩剑，取出随身油盏引火。"
+        ],
+        "phases": [
+          "山下起灯阶段：师友与曾受其恩惠的凡人乡邻在十里安全界外点亮灯火，各自低声念一句平安话。",
+          "云端静对阶段：渡劫者在无声灰境里直面孤寂试心，回望平生所护山河与所爱之人，自行给出答卷。",
+          "晴空送别阶段：若问心通过，云渡霞光垂落，渡劫者多会低头向山下灯光抱拳一礼，方踏阶登仙。"
+        ],
+        "response": [
+          "正魔大宗均严禁外人借渡劫寻仇或窥探雷阵，违者由四域同道共逐，情节触及底线者招来巡天微服使裁决。",
+          "山下送行者只守十里外山坡，严守不越界、不强唤的规矩，把抉择完完全全留给渡劫本人。",
+          "周边凡人城镇只见远山晚霞明丽、山坡灯火成片，多以为大能喜庆破境，并不知云端暗藏静境考校。"
+        ],
+        "aftermath": "送行茶盏往往留到天明才撤。无论渡劫者登临云渡还是折返尘世，山下那一排沉默亮着的普通油灯，总会成为五域修士口耳相传的佳话。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.guanxing_far_rim_anomaly_ledger",
+      "title": "观星司极远星幕微寒季勘案",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 6,
+      "summary_compact": "中天观星司每季校核极远星幕温差，区分常年星潮起伏与罕见微寒，三复核定后方密呈太微，严禁臆测入历。",
+      "content_core": "中天观星司执掌五域授时与星躔推演，除逐年向四域颁行二十四节气历书外，每逢立春、立夏、立秋、立冬四立之夜，还要对极远星幕外缘做一次季勘。司星仙官借助青铜浑仪与星砂漏刻，记录外星带流光转速与星辉暖度。绝大多数微小波动都源于万年灵脉大潮初升或外海星潮涨落，司官照例批注常候二字即可归档。唯当同一星区连跨两季出现星光发白、漏砂缓滞三分时，才启动三复核查：先对四域天机星阵阁与望星镇的民间观星底本，再查北海与东溟潮信，确认确非节候常变，方封缄呈报太微外堤，绝不在未明缘由前改动人间历书。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.xihuang.wangxing_guanxingtai_qun"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "观星司极远微寒季勘",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星幕微寒季勘案",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "极远星幕核验",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "观星司内库另存一部不入公开历志的「星幕寒差秘簿」，专录近万载极远天幕外侧的细微温降曲线。司星主事与太微暗线互通密契：当连续三季读数低于「守堤基温七刻」，即意味着域外暗渊深处某道缓慢游移的「九霄游移冷息」正掠过九霄极远处。此类过境通常距五域仍有亿万里遥，不至撞击防线，但会提前通知太微加添青灯灯油、令润脉司多留意极北与极西边荒古井水温，全程静水深流，不惊动四域半片花叶。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "观星司青铜浑仪最外圈的星砂细流在四立子夜短暂迟滞，沙粒泛起淡银冷光。",
+          "东苍天机星阵阁与西荒望星镇屋顶星台同步记下外洋星芒略偏清冷，却无云层遮蔽。",
+          "太微九柱呼吸节律依旧平稳，仅最北一柱的星辉尾韵收束稍快半息。"
+        ],
+        "phases": [
+          "初测录数阶段：值夜司星官逐时记录外星带明暗与漏砂流速，标注当日节气与灵潮背景。",
+          "三方对校阶段：调取东苍星阵阁、东溟潮信簿与北海极光志交叉比对，排除寻常星象偏折。",
+          "静默呈报阶段：若确认属极远外缘微寒，则用素蜡封筒直递太微青灯小院，四域历书照旧颁行。"
+        ],
+        "response": [
+          "观星司严守未核不报、已核不喧两条铁规，不因一次微小读数便向宗门发警示。",
+          "东苍天机星阵阁与西荒望星镇星师只知自己在协助校准大历与远海航图，不知读数另作极远星幕对照之用。",
+          "太微外堤接筒后按常例复查灯柱与阵纹，多数情况下只需微调灵枢即恢复如初。"
+        ],
+        "aftermath": "天衍盛纪的历书依旧准时送抵五域城镇茶肆与农家案头，星海极处偶尔掠过的那丝清寒，在观星司几页工整墨字里便被稳稳按在九霄之外。"
+      }
+    },
+    {
+      "id": "macro.global.levee_bell_silent_echo_accord",
+      "title": "星海远堤三钟静报与龙妖合核规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-022",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 5,
+      "summary_compact": "太微、东溟龙宫与万妖圣庭延续守堤旧盟，遇极远外海异常以三声暗钟互核，不响于凡港，避免惊扰航船渔民。",
+      "content_core": "守堤同舟纪落幕后，太微巡天、东溟龙宫与南蛮万妖圣庭在星海与外海交界处留下三钟静报旧约。遇极远外海暗流骤冷或高空星辉无风自暗时，东溟巡海长老、建木林守树大妖与太微轮值星官各自轻叩本脉青铜定海钟三下。此钟音只沿深海灵脉与高天云路传递，凡间渔港、商船与低阶游历者完全听不见分毫。三脉听见回音，便知彼此灯位安好、界缘无虞；若有一处回音迟滞半刻，其余两脉即派一位合体以上长老悄然前去照看，既防孤哨失援，又确保商道渔汛照常安宁。",
+      "bind_json": {
+        "npcs": [
+          "npc.waihai.ao_canglan",
+          "npc.nanman.huang_jiuge"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          15,
+          21
+        ],
+        "factions": [
+          "sect.waihai.dragon_court_sea_patrol",
+          "sect.nanman.yaoting_five_elders_council",
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星海远堤三钟静报",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "龙妖太微合核规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "守堤旧盟暗钟",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "东溟深海珊瑚钟无潮自颤，发出低于常人耳听的沉稳嗡鸣。",
+          "南蛮建木外枝在无风清夜轻轻垂叶，露珠凝而不落。",
+          "外海航标屿上歇脚的白羽星鸥突然整齐转向内港盘旋两圈，随即照旧栖落。"
+        ],
+        "phases": [
+          "暗钟初叩阶段：发现远海寒流的巡哨长老连叩三声闷钟，节奏一长两短，标明仅为查验而非临战。",
+          "三脉回音阶段：太微、龙宫、妖庭三方于一炷香内依次回叩，确认各自辖区灵脉温热如常。",
+          "静默核结阶段：若三方皆安，各记一笔平安档即散；若有孤哨受雾阻隔，便由近邻派灵禽或海舟送去暖灯与药汤。"
+        ],
+        "response": [
+          "东溟龙宫巡海卫负责外海深水段核查，职责止于辨明水脉寒暖与护送迷航船只，绝不擅封近海渔场。",
+          "万妖圣庭长老以建木根系感知南溟地气，遇疑必先与龙宫互证，不轻信单一孤报。",
+          "人族宗门除少数守堤旧盟掌教外多不知三钟细则，只觉四海航路千年稳顺。"
+        ],
+        "aftermath": "三声不入凡耳的暗钟把人、妖、龙三脉的旧日袍泽情分系在日常守望里，让外海风浪再大，也能靠彼此一声回应便心安下来。"
+      }
+    },
+    {
+      "id": "macro.global.heartfire_anchor_against_cold_illusion",
+      "title": "高境渡劫携旧物定温与心火不灭例",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 7,
+      "summary_compact": "大乘与渡劫修士临劫多佩一件凡俗旧物而非重宝，旧物不能挡天雷，却可在寂冷幻象中锚定记忆、守住心火微温。",
+      "content_core": "五域大乘修士临近渡劫时，行囊往往反比年轻游历时更轻。护体法宝与灵丹留在山下交予弟子，怀里却多半贴身揣着一件毫不起眼的旧物：或许是早年师父削坏半齿的桃木梳，或许是道侣缝补过针脚的旧香囊，又或是西荒同醉时崩了口的小粗瓷杯。前辈口传这条规矩时总会把话说透：旧物并无半点灵力，既挡不住九重天雷，也替不了真元耗损。它的用处全在雷歇之后的无声灰境里，当远方寂冷幻象试着抹去修士对人间的牵挂，指腹摩挲到那道熟悉的豁口或针脚，一缕暖热记忆便会顺着掌心回涌，令心火不致被虚无吹熄。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          9,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "渡劫携旧物定温例",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "旧物定温守心火",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "高境渡劫怀旧物",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太虚与太微合校的「渡劫失忆旧案」显示，历代少数在第九问折戟的绝世才俊，修为早已登峰造极，却因早年误信断情绝爱方可无漏，将所有旧物与牵挂尽数舍弃。待面对极远寂潮投下的「无名失温试界」，心中既无具体可念之人与物，道心反而与那片苍白虚无严丝合缝，顷刻便被冷寂同化为「空壳玉身」。反倒那些怀揣半块旧麦芽糖或一封泛黄家书的修士，凭着一点笨拙却滚烫的人间念想，稳稳踏破虚妄登临云渡。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "大乘老祖闭关前忽然下山重访幼年旧居，却不惊动故人，只在老灶台边捡回一片旧瓦或半截竹签。",
+          "渡劫前夜，修士卸下随身通天灵宝托付宗门，独将一只洗得发白的旧布囊系在贴心衣襟内。",
+          "九重天雷退去瞬间，修士灵识里的山水色彩迅速抽淡，唯有怀中旧物的触感仍保持着清晰棱角。"
+        ],
+        "phases": [
+          "轻装怀旧阶段：大乘末期修士整理生平器物，选出一件承载最深真情的寻常旧物随身，不施额外炼制。",
+          "灰境触物阶段：在寂潮试心幻象淡去万象之际，修士凭触觉与旧物气味唤回故人笑语与山河烟火。",
+          "心火复燃阶段：本命心火借真实记忆重放暖光，化开试心寒意，旧物本身多会完好留存，随修士共赴新程。"
+        ],
+        "response": [
+          "正魔两道高阶师长均鼓励弟子珍视平生真情旧物，反对借冷酷绝情强行压抑心境。",
+          "百艺炼器师明确告知求宝者：后天炼制的替身宝器无法替代真实旧物，强行灌注灵纹反会失了凡尘气息。",
+          "游历者若在古迹拾得前辈遗留的渡劫旧物，多半只是普通凡物，唯有细读其上刻字方知背后长情旧事。"
+        ],
+        "aftermath": "这一传统让五域高阶修行始终不离烟火根脚，许多宗门藏经阁深处撇开神兵利器，专供着几只盛过热茶、补过粗线的平凡旧物。"
+      }
+    },
+    {
+      "id": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "title": "断戟峡孤城守夜实录与百年赠酒旧约",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 2,
+      "summary_compact": "守堤同舟纪五脉列阵九霄外，西荒魔道先贤燃心火断赤戟护孤城彻夜不失，战后镇岳与赤霄立百年互赠烈酒旧约。",
+      "content_core": "守堤同舟纪那场大战，主阵远在九霄之外的极远星海。彼时中天巡天天仙镇守前锋，正道剑阵、魔道焰军、中立百艺丹师与龙妖二脉合力布下守堤古阵，硬生生将外患阻在天穹之外。唯有一缕漏网寒波擦过西荒熄火赤原，直扑断戟峡口一座未及撤离的凡人孤城。值守近侧的西荒魔道先贤不及传讯求援，独身横戟抵住城门，将毕生魔道修为与炽烈心火连同手中长戟一并燃尽，硬撑至黎明，护得城中数万老幼一夜安眠。待镇岳武院正道援军破晓赶到，城外唯余一截余温不散的断戟与并肩长眠的无名碑林。战后镇岳武院与赤霄魔殿定下百年烈酒旧约：每逢百年岁末，两宗各派弟子抬百坛西荒淬体烈酒登门互赠，先敬断戟峡无名碑，再共饮三碗，饮罢各归山门，不夸旧功。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.xihuang.zhenyue_guan",
+          "loc.xihuang.chixiao_waifang_huanzhanting",
+          "secret.xihuang.xihuo_ember_stele_array"
+        ],
+        "npcs": [
+          "npc.xihuang.duanji_laoshoubei",
+          "npc.xihuang.yan_kuanglan",
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.lie_hongying"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_stele_vigil_camp",
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "wy-v09-fac-005",
+          "wy-v09-fac-012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断戟峡孤城死战与百年酒约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百年互赠烈酒旧约",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "断戟峡守夜实录",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "镇岳赤霄酒约",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "熄火古原深层残碑与万象录阁「断戟孤夜真卷」共同记下未曾广传的三处实情：其一，当夜扑向孤城的非寻常寒风，乃星海防线初合时被剑阵斩落的一缕「无念冷潮尾息」，若不截于城门之外，全城生灵会在睡梦中忘却呼吸与姓氏；其二，燃戟先贤最后半息并未孤身硬抗，城内数十名不通修行的铁匠与妇人察觉门外火光微弱，自发搬来全城炭盆与棉油隔门相贴，凡俗灶火与魔道赤焰合流才逼退冷息；其三，今世终年独臂拭碑的断戟老守碑，正是当夜在城头替先贤递过最后一碗热酒的幸存少年兵，百年赠酒时他从不入席，只等散席后把余酒沿十万碑脚逐一轻洒。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "每逢百年岁末前夕，断戟峡口赤沙入夜泛起一层柔和暖红阵纹，风沙吹过碑林却不熄灯火。",
+          "镇岳关后厨提前三月开窖启封百年淬体烈酒，赤霄魔殿外坊换盏亭也擦亮百只粗陶大碗。",
+          "断戟老守碑停下手里砂布，把碑林最外侧三座无名石碑的缺角重新抹平，静候两宗酒队。"
+        ],
+        "phases": [
+          "抬酒出关阶段：镇岳武院与赤霄魔殿各选年轻弟子护送百坛烈酒，彼此不带兵刃入对方山门。",
+          "碑林同祭阶段：两宗领队先于断戟峡碑林前并肩斟酒洒沙，同唱西荒边塞壮歌，不问正魔高下。",
+          "换盏共饮阶段：互赠烈酒后于赤霄换盏亭与镇岳关城楼分席痛饮三碗，彼此切磋一招半式点到即止，天明各回本宗。"
+        ],
+        "response": [
+          "镇岳武院与赤霄魔殿皆将百年酒约列为门规首礼，门下纵有寻常道争，遇酒约之年必先收锋赴席。",
+          "西荒边关商旅与镖师多熟悉边塞壮歌，只知那是赞颂正魔先贤同守孤城的大义，鲜少知晓九霄之外尚有星海守堤主战。",
+          "东苍、南蛮、北海游历者途经此地若恰逢酒约，只要守住不喧哗、不挑衅的礼数，也能分得一碗烫嘴的西荒热酒。"
+        ],
+        "aftermath": "百年一赴的烈酒旧约让断戟峡的赤沙至今暖而不燥，西荒年轻一辈如秦镇北与烈红缨，在长辈的酒碗边学会了刀锋可以互试，护持苍生的脊梁却永远站在一处。"
+      }
+    },
+    {
+      "id": "macro.global.star_sea_five_lineage_levee_arrays",
+      "title": "守堤古阵五脉合列与星桥接力旧制",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-022",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 5,
+      "summary_compact": "守堤同舟纪由正魔百艺龙妖五脉于星海合力结成古阵，今世仅存残图与节气合演礼，作护境备策而不扰盛世。",
+      "content_core": "据各宗密传图志，守堤同舟纪挡住外患所依非一人独力，而是五脉罕见无隙配合的星海守堤古阵。其制分作五环相嵌：中天巡天天仙高悬灯标定住方位，正道诸宗以剑幕护住两翼不使阵脚散乱，魔道强手燃旺炽烈心火破开寒滞前锋，中立百艺丹师与阵师于后阵昼夜炼丹补甲、以云舟星桥往返输粮，万妖圣庭与东溟龙宫则沉身托住外海灵脉接口。大战平息后，全套杀伐攻阵早已封入万象录阁不再轻启，唯将其中互护、传焰与修补地脉的温和阵理拆解开来，化作今日西荒、东苍、北海多处正魔合演试心阵与海堤防汛阵的源流。",
+      "bind_json": {
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          21
+        ],
+        "factions": [
+          "wy-v09-fac-022",
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.waihai.dongming_four_seas_halls"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "守堤古阵五脉合列",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星海守堤古阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "五脉星桥接力旧制",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太微与天机阁秘存的「五脉沉堤古阵母图」记录着全阵最核心的一处代价：古阵绝非依靠单纯灵石堆砌，而须五脉主阵者在星桥接力时各自敞开一缕本命心火彼此交融，方能织成抵挡域外冷寂的「温环星幕」。倘若阵中各派互相猜忌、留手防备，温环便会自行断裂。正因亲历过那场生死托付，守堤旧盟诸宗至今虽在日常各有门户之见，却在山门最深处都保留着一枚可与旧盟阵盘咬合的「同舟母榫」。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "昆仑问道大典或百年大比期间，正魔中立三脉阵师偶在旧图上发现彼此门派的阵纹竟能严丝合缝相接。",
+          "东苍镜水、西荒赤原与北海照心冰窟三处合演阵盘在冬至灵潮夜偶发同频微暖。",
+          "万象录阁内封存的星海古图铜轴每逢甲子自鸣一声，提醒司阵仙官复核封蜡完好。"
+        ],
+        "phases": [
+          "古制分环阶段：史载五脉各司其职，剑幕护翼、赤焰破寒、百艺续粮、龙妖镇水，环环紧扣。",
+          "战后化用阶段：盛世到来后拆去攻伐重阵，将护脉、引温、驱雾三项善法融入四域民生护阵。",
+          "岁修传薪阶段：各大宗阵堂弟子在演武试心时学习彼此衔接的旧手法，留住同舟默契而非备战恐慌。"
+        ],
+        "response": [
+          "各大宗门只把古阵残篇当作高阶合阵教学与防汛护城之用，从不在低阶弟子间渲染末世危言。",
+          "东苍天机星阵阁与西荒赤霄、镇岳阵师偶尔互换旧阵注疏，核对地脉接续口径。",
+          "太微星穹与万象录阁保管完整母图，明确非遇跨纪大变不得解封全阵。"
+        ],
+        "aftermath": "昔日悬在九霄之外的守堤大阵，在今日人间化作了挡住海潮台风、稳住冻土冰道、护住药田茶山的温柔阵纹，守着每一季寻常收成。"
+      }
+    },
+    {
+      "id": "macro.xihuang.duanjixia_stele_autumn_sweep",
+      "title": "断戟峡碑林秋霜拭碑与商旅献茶俗",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "sect.xihuang.zhenyue_stele_vigil_camp",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "每逢霜降与冬至，西荒商旅与正魔弟子在断戟峡静默拭碑献茶，禁私斗喧哗，独臂老守碑向星空轻首致意。",
+      "content_core": "不必等到百年酒约，每逢霜降与冬至，西荒断戟峡外的无名碑林总会迎来一批安静的过客。跑赤沙商路的驼队镖师、镇岳武院的新晋枪手、赤霄魔殿下山采买的少年，都会自觉在关坊外下马收刃，提一壶刚熬好的茯砖热茶，领一块粗麻巾走入碑林。碑林规矩简单却无人敢违：扫去碑面红沙，泼一盏热茶润碑脚，不许高声喧哗，不许借旧恨在碑间拔刀，更不许私拓碑纹牟利。碑脚下的赤沙终年透着一点温和暖意，茶水浇下便腾起淡淡白雾。角落里那位独臂老卒擦完最后一通石碑，总是抬头望向苍茫夜空极轻地点一点头，转身回屋添柴，留给来人一炉可烤干手脚的炭火。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.xihuang.xihuo_chiyuan_shayi",
+          "secret.xihuang.xihuo_ember_stele_array"
+        ],
+        "npcs": [
+          "npc.xihuang.duanji_laoshoubei",
+          "archetype.xihuang.cen_wandeng"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          17,
+          21
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_stele_vigil_camp",
+          "sect.xihuang.chixiao_duanji_stele_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断戟峡秋霜拭碑俗",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "碑林商旅献茶俗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "断戟峡霜降祭碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "霜降前后西荒夜风转凉，断戟峡碑林里的赤沙反倒浮出一层温润薄光，驱散贴地寒露。",
+          "断戟峡关坊茶铺提前多备三倍粗碗与茯茶砖，分文不取供入林拭碑的过客使用。",
+          "碑林石道两侧的防沙矮墙完好无损，墙头早早压好了两摞干净麻布。"
+        ],
+        "phases": [
+          "下马卸刃阶段：商旅与正魔修士在碑林石牌前自行收起兵刃与护卫旗号，步入沙道。",
+          "拭沙献茶阶段：众人各自选几通无名石碑拂去浮尘，将温热茶汤缓斟于碑座之前，不念长篇祭文。",
+          "围炉歇脚阶段：拭碑毕，过客可在关坊茶棚喝一碗热茶暖身，互道一声西荒路远珍重便各自赶路。"
+        ],
+        "response": [
+          "镇岳武院熄火前哨与赤霄魔殿先贤堂轮月检修护碑暖阵，确保碑石不致风化燥裂。",
+          "西荒普通商队与游历者多把此俗当成求一路平安、敬边关先烈的厚道礼数，并无沉重压迫感。",
+          "断戟老守碑极少多话，遇上真心静心拭碑的年轻人，偶会递过一块烤热的胡饼或顺口点拨两句枪戟发力窍门。"
+        ],
+        "aftermath": "一代代过路人递出的热茶与麻布，让十万座无名石碑从未真正冷寂，也让外域初来的游历者一眼读懂西荒粗犷风沙底下的柔肠与铁骨。"
+      }
+    },
+    {
+      "id": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "title": "极北冰原残锋暖痕与寒原巡炉旧例",
+      "region": "beihai",
+      "location_id": "secret.beihai.north_iceplain_ember_trench",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 3,
+      "summary_compact": "断戟碎锋落于北海冰原留暖沟，太微玄冰宫与孤星魔宗每冬结伴巡炉定冰，既护古锋余韵，又防冰裂伤及猎户。",
+      "content_core": "守堤同舟纪那夜，燃心断戟主截沉入西荒黄沙，数片炽热碎锋却破空万里落进北海极寒冻土，在万年玄冰下熔出几道终年不冻的赤铁暖沟。每到小寒大寒、极光最盛的深冬，暖沟里偶尔会传出一声短促的金铁清鸣，沟畔积雪随之化出一圈温水。北海正道太微玄冰宫与魔道孤星魔宗为此立下寒原巡炉旧例：两宗各出三位执事，背着星铁小暖炉与定冰木桩结伴巡走冰壕，把因冷热交替松动的冰檐敲实，在雪原岔口插好红穗木标，提醒过路驯鹿雪橇与猎户避开脆冰。巡完冰沟，两宗弟子就在背风雪窟里合煮一锅鹿肉姜汤，不争正魔高下。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.north_iceplain_ember_trench",
+          "loc.beihai.icelantern_vigil_hermitage"
+        ],
+        "npcs": [
+          "npc.beihai.gu_hanyi",
+          "npc.beihai.xiao_duming",
+          "npc.beihai.ye_xueyin"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ],
+        "factions": [
+          "sect.beihai.taiwei_ice_palace_vigil",
+          "sect.beihai.guxing_stargaze_stele_court",
+          "wy-v09-fac-009"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极北残锋暖痕与巡炉旧例",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "北海冰原巡炉旧例",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "残锋暖沟清鸣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "顾寒衣与萧独明各自掌管半卷的「北溟残锋温纹录」载明，极北冰壕里的断戟碎锋实乃极远星海寒度的一面天然寒暑表：凡外海极北冰幕微寒加重一分，沉冰之下的碎锋便会自发升温一分，以赤诚余焰对冲寒意，故才会发出金铁清鸣。两宗巡炉名义上是防冰裂伤民，暗里亦在逐年记录暖沟水雾高度，并在暗中静候某位心火炽烈、不问正魔偏见的年轻游历者行经冰原，看碎锋是否会向其轻鸣认主。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "极北冰原深冬无风之夜，厚冰之下传出三声沉稳铁鸣，沟口白雾升起丈余。",
+          "暖沟石壁渗出微温清泉，冻土边缘竟长出几簇耐寒红苔，吸引雪原灯狐聚来取暖。",
+          "太微玄冰宫守窟弟子与孤星魔宗幽烛碑院同日收到冰道巡标传讯，约期共赴冻原。"
+        ],
+        "phases": [
+          "合巡验冰阶段：太微与孤星执事分走冰壕东西两缘，用寒钢探杖逐段敲验冰壳厚薄。",
+          "插标护路阶段：在融水松软处钉稳红穗路标与冰灯，重修避风石寮门闩，方便牧民猎户避雪。",
+          "并炉饮汤阶段：巡检竣事后，两宗人马在暖沟外缘架起星铁炉共煮热汤，核对水雾记录后各自回山。"
+        ],
+        "response": [
+          "太微玄冰宫严守不得私掘沉冰古锋的古约，只做外围护持与冰雪疏导。",
+          "孤星魔宗以星铁暖炉相助，重点照顾极寒冻原上的独行猎户与迷路散修。",
+          "苍雪古部牧民与冰原商队多只知红穗标下是安全暖路，赞两宗老辈厚道，并不知冰下埋有古战碎锋。"
+        ],
+        "aftermath": "极北冰原的严寒从未冻僵此间人心，几道埋在雪下的残锋暖痕，年复一年把正魔两宗的巡雪灯火引到同一座炭炉旁边。"
+      }
+    },
+    {
+      "id": "macro.global.unbroken_root_oath_stele_vigil",
+      "title": "五域护土立石誓约与岁末巡碑仪",
+      "region": "global",
+      "location_id": "loc.global.four_seas_postroad_stele_pavilions",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 4,
+      "summary_compact": "守堤战后五域众脉刻石立誓，宁碎心火亦绝不割损一寸山河地脉予外邪；今世岁末各宗静默巡碑，守而不骄。",
+      "content_core": "守堤同舟纪尘埃落定之际，五域正道八宗、魔道四擘、中立五宗、万妖圣庭与东溟龙宫共同在四界雄关与昆仑山麓立下素面护土石碑。碑文简朴，没有长篇功德颂辞，只刻着十二字铁骨誓言：宁折剑戟护山河，绝不割损五域一寸地脉灵机予域外虚空。天衍盛纪四海安宁，这道誓约早已不必靠喊杀来维系，而是化作了每逢岁末腊月的一场简素巡碑仪：各宗新晋筑基或金丹弟子随长老行至辖区界碑亭，添一盏防风松油灯、补描一遍风蚀碑字、听长老讲一段旧年正魔并肩守城往事。规矩讲明，护土不是排斥外客，凡真心热爱此间山水的异乡旅人皆可同席饮茶，唯窃损地脉根基者为天下共弃。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_seas_postroad_stele_pavilions",
+          "loc.global.four_realm_passes_markets",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ],
+        "factions": [
+          "wy-v09-fac-022",
+          "wy-v09-fac-027"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "五域护土誓碑巡仪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "岁末护土巡碑仪",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "护土立石誓约",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "腊月朔日，四域雄关与主要驿道界碑亭的铜灯檐由地方守碑人提前清扫完毕。",
+          "各宗入室弟子名册在岁末核对一过，准备安排初次随行巡碑的年轻一辈名单。",
+          "昆仑半山问心亭侧的旧誓石阶晨霜轻覆，阶旁摆出一壶刚沏好的粗叶热茶。"
+        ],
+        "phases": [
+          "净碑描字阶段：年轻弟子以清水洗去界碑苔痕，用朱砂与松烟轻轻补描淡去的誓约刻字。",
+          "讲旧明界阶段：领队长老简述守堤旧事，厘清正当道争与毁脉底线的分寸，不煽动空洞仇恨。",
+          "点灯辞碑阶段：众人于碑亭内留一盏耐风暖灯，向石碑抱拳一礼后便归市集置办年货。"
+        ],
+        "response": [
+          "正魔中立诸宗及龙妖二脉均独立守约，无需外力督促，门规对私损祖脉者一概绝不姑息。",
+          "中天巡天微服使与地府巡夜使只作终极底线兜底，寻常岁末巡碑全由人间各宗自主操持。",
+          "凡俗行商与乡民常在界碑亭里歇脚避雨，见石碑字迹清亮、灯火常暖，便觉官道稳妥心安。"
+        ],
+        "aftermath": "这道立在风雪里的素面誓碑，既把五域不可动摇的立世根骨刻进了每一代弟子的骨血，也保留了人间盛世海纳百川的宽厚气度。"
+      }
+    },
+    {
+      "id": "macro.global.waihai_far_mist_lantern_watch",
+      "title": "太古外海极远寒雾灯夫巡礁录",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": "sect.waihai.dragon_court_sea_patrol",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 3,
+      "summary_compact": "极海渔灯避风港老灯夫常年巡礁辨雾，遇反季薄灰冷雾即挂琥珀引航灯并报龙宫巡海卫，从容护商船绕行。",
+      "content_core": "无尽太古外海雾气终年不散，多数浓雾不过是咸湿海岚与潮汐水汽。守在极海渔灯避风港与外海迷雾界碑礁的老灯夫，靠半辈子听浪辨味攒下一手真本事：寻常海雾带腥咸暖气，沾在铜铃上只结水珠；若极远深海偶有反季薄灰冷雾飘来，雾丝无腥无味，碰上铜铃反而凝成细碎白霜，连海面发光的夜明藻都会暂收萤火。遇此情形，老灯夫绝不慌张敲警锣，而是稳稳升起三盏琥珀色长明鱼油灯，给返港商船与游历云舟指明绕行深水道，同时放一只熟路海鸥飞报东溟巡海卫前来测温。通常不过两三个潮汐，那缕薄雾便会被暖洋海流冲散，港里酒肆依旧热气腾腾。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven",
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "secret.waihai.mist_stele_compass_shoal"
+        ],
+        "npcs": [
+          "archetype.waihai.fang_bianwu"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          17,
+          21
+        ],
+        "factions": [
+          "sect.waihai.dragon_court_sea_patrol"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太古外海寒雾灯夫巡礁",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "外海极远寒雾监测",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "避风港琥珀引航灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "外海迷雾界碑礁铜铃在非隆冬时节凝起一层无盐白霜，敲之音色比平日偏脆。",
+          "避风港外深水带的夜光水母群集体下潜三丈，海面暂失微蓝萤光。",
+          "远洋天际线浮起一条淡灰色无风薄雾带，既不随季风翻涌，也不带雨意。"
+        ],
+        "phases": [
+          "礁石辨雾阶段：老灯夫划小舢板靠礁查验霜痕与水温，确认属反季寒雾而非普通飓风前兆。",
+          "升灯改道阶段：灯塔改挂三盏琥珀绕航灯，港口摆渡船主动迎出五里，引领散修渔舟入港避寒。",
+          "暖流散雾阶段：东溟巡海卫驾水脉灵光沿外礁巡行一圈，辅以定雾阵疏导暖流，两潮后海面复归澄明。"
+        ],
+        "response": [
+          "外海老灯夫熟悉海性，职责在辨雾指路与收留避风船客，不擅自驶入未知深海盲目追查。",
+          "东溟龙宫巡海卫接讯即来核验海脉寒度，必要时将记录转呈四海龙殿备档。",
+          "往来商旅与年轻游历者大多只当赶上了一阵稀奇海寒，在港边酒肆喝碗鱼汤等雾散便继续扬帆。"
+        ],
+        "aftermath": "避风港的琥珀灯光成了外海行船人最踏实的指望，凡在港里躲过一回寒雾的船客，下次出海总不忘给老灯夫捎一坛好酒或两斤新茶。"
+      }
+    },
+    {
+      "id": "macro.zhongtian.runmai_vein_chill_inspection",
+      "title": "润脉司四域灵脉微寒岁检规",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 4,
+      "summary_compact": "中天润脉司岁检四域边陲灵脉微寒，以玉针测井温、植暖根灵草润养地气，低调排患而不误凡人春耕灌田。",
+      "content_core": "中天青霄三司之中，润脉司最常下界走动。除照例疏通受旱涝淤塞的凡脉与灵脉外，每逢惊蛰与霜降两季，润脉司还会派出着青灰布袍的巡脉官，暗访东苍海崖、西荒古井、南蛮寒潭与北海地热眼。巡脉官手执三寸温玉测脉针，插入泉眼或田埂地气交汇处，仔细辨明地温低落究竟是寻常地气轮休，还是极罕见的古战残寒余波。一旦确认某段边荒支脉偏冷，巡脉官便与当地宗门或里正商量，在泉畔补种几垄暖根赤苇、添置两块导温灵石，绝不封锁井口，也不耽误农家浇麦饮畜。待下一季麦苗返青、井水回甘，巡脉官合上册子悄然离去。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+          "loc.xihuang.xihuo_chiyuan_shayi"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          2,
+          17
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "润脉司灵脉微寒岁检",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "温玉针测地脉微寒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "四域灵脉岁检规",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "边陲某处常年温润的古井忽然出霜，井绳提上来时带着一丝异常清冷的石气。",
+          "灵田边缘耐寒草木的抽芽日期比往年推迟五六日，周边灵气却未明显枯竭。",
+          "昆仑山麓青灯茶驿迎来几名背着木箱与温玉探针的素衣行客，向驿卒打听近季水井冷暖。"
+        ],
+        "phases": [
+          "玉针探温阶段：润脉司巡官微服踏勘井眼与山涧，逐日记录子午两时地温变化。",
+          "辨因疏理阶段：对照润脉五域图录排除自然地脉改道与矿脉开采扰动，圈出真正偏寒节点。",
+          "温草回暖阶段：邀当地农人或散修药师共同栽种暖根灵草并埋设导温阵石，半月内使泉眼恢复常暖。"
+        ],
+        "response": [
+          "润脉司恪守云渡不惊雅约，下界巡脉时收敛仙气，支付茶饭工钱，绝不以官威强征民夫。",
+          "地方宗门与药谷接到协助帖后多爽快配合，顺手借机教会年轻弟子辨识地脉寒热。",
+          "凡人乡民大多只以为来了几位精通水利地气的游方老先生，见井水转暖便留客吃顿新米饭。"
+        ],
+        "aftermath": "润脉司不动声色的岁检把许多微小的地脉失温化解在萌芽之初，让四域田畴与药圃在万年灵潮里始终保持温润生机。"
+      }
+    },
+    {
+      "id": "macro.dongcang.east_sea_tide_stele_annual_repair",
+      "title": "东苍海堤古阵岁修与听涛校潮会",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tingtao_port_city",
+      "faction_id": "sect.dongcang.dongming_east_branch_hall",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "深秋东苍听涛城合办海堤古阵岁修，青霄、天机与东溟龙宫共换星玉阵眼、校验驱雾铃，稳护冬潮港市安宁。",
+      "content_core": "东苍濒临东溟，秋分过后海风转劲，听涛城与拂晓浅滩一带的防飓护堤古阵每年寒露至立冬之间都要大修一次。这场岁修由青霄剑宗外山执事、天机星阵阁阵徒与东溟龙宫听涛别殿的水族匠师合办，当地船行与老守堤人也会带着桐油麻绳来搭手。众人沿着十里海堤逐一撬查被海盐侵蚀的星玉阵眼，换上新磨的温海石，再逐座试敲驱雾铜铃，听铃声能否把近岸冷岚震散。校验无误后，堤上还会摆开几桌简单的校潮茶席，各家交换这一年记下的海流冷暖笔记，顺道给初次出海的年轻游历者指明冬航避雾航线。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tingtao_port_city",
+          "loc.dongcang.tingtao_gallery_street"
+        ],
+        "npcs": [
+          "archetype.dongcang.mei_shoudi"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "factions": [
+          "sect.dongcang.dongming_east_branch_hall",
+          "sect.dongcang.tianji_xingzhen_main",
+          "sect.dongcang.qingxiao_thirty_six_peaks"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍海堤古阵岁修",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听涛校潮会",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东苍海堤驱雾铃",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "秋分大潮退去后，听涛城外十里防飓石堤露出被海藻半覆的旧阵槽，几枚星玉棱角略显发白。",
+          "东溟听涛别殿送来新采的温海润石，天机阁弟子提着乌木算筹与罗盘陆续抵港。",
+          "城中老守堤人梅守堤提前三日挂出岁修木牌，告知渡船白日靠西码头上落。"
+        ],
+        "phases": [
+          "清苔查眼阶段：工匠与水族匠师趁低潮刮净石缝贝壳，检查每处阵眼灵纹是否受盐雾阻滞。",
+          "换石试铃阶段：嵌换新温海石并接通潮汐灵流，依次轻敲海堤驱雾铃，核验声波覆盖海域无死角。",
+          "校潮分茶阶段：岁修收尾后于画舫街畔摆起校潮茶席，将修订好的冬航避雾图免费誊送各大船行。"
+        ],
+        "response": [
+          "青霄剑宗弟子负责护持险礁高处作业，避免阵徒失足落入急流，不干预商港日常抽税与行船。",
+          "东溟龙宫听涛别殿提供深海暗流实测数据，确保护堤阵只卸恶浪寒岚，不截断近海鱼群洄游。",
+          "游历者若在岁修期间帮手搬石磨玉，常能从天机阵师口中学到一手实用的海上辨雾小窍门。"
+        ],
+        "aftermath": "修缮一新的海堤古阵在冬浪拍岸时发出沉稳低鸣，听涛城画舫街的灯火映着平缓江水，整个寒冬照常丝竹不断、商船安泊。"
+      }
+    },
+    {
+      "id": "macro.nanman.south_port_mist_chime_calibration",
+      "title": "归墟南港远海雾钟校音与青莲巡津",
+      "region": "nanman",
+      "location_id": "loc.nanman.guixu_south_port",
+      "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 2,
+      "summary_compact": "季风交替前归墟南港校调青铜雾钟，九歌琴师、青莲净瘴灯巡与妖庭长老合辨山瘴与外海冷雾，稳保云舟渡航。",
+      "content_core": "归墟南港是南蛮连通外海的繁华大港，地处山岚海潮交汇处，极易起雾。每逢春夏与秋冬两度季风换向之前，港口的望归人龙碑栈都会举行为期三日的雾钟校音会。九歌琴阁乐师携玉律管校准栈头九口青铜雾钟的音准，灵渊青莲宗净瘴灯巡提着青莲油盏沿江岸巡查湿瘴浓淡，万妖圣庭也派通晓水性的灵禽长老在高崖听风。三方合力的要务，在于教守港人分清三种雾色：草木湿瘴发青绿，靠青莲药烟即可化清；寻常海岚带咸湿热气，摇响三声铜钟便足引船；唯有极罕见的外海无味冷岚，须全栈九钟同鸣清商调，辅以热姜草药茶稳住水手心神，待风向转稳再放云舟离岸。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.nangang_sailor_stele_quay"
+        ],
+        "npcs": [
+          "npc.nanman.huang_jiuge"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15,
+          18
+        ],
+        "factions": [
+          "sect.nanman.qinglian_miasma_lamp_patrol",
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "sect.nanman.yaoting_five_elders_council"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "归墟南港雾钟校音",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青莲巡津辨雾",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "南港青铜雾钟",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "季风换向将至，归墟南港外洋潮水昼夜温差拉大，港栈青铜雾钟余音略显发闷。",
+          "翠江入海口晨岚层次分明，近岸带草木清苦气，远洋边缘偶飘一丝淡白凉雾。",
+          "南港云舟造船坞暂缓远洋试航一日，船老大纷纷将海图送至碑栈候校。"
+        ],
+        "phases": [
+          "律管校钟阶段：九歌乐师逐口轻击青铜雾钟，刮去海盐锈斑，微调钟钮松紧令清音直透十里。",
+          "提灯巡津阶段：青莲灯巡与药师沿着渡口浅滩点亮净瘴灯，区分寻常毒瘴与远海凉岚。",
+          "授图开航阶段：妖庭灵禽试飞外港确认风道平稳后，港口鸣钟三响，候潮商船与云舟依次扬帆。"
+        ],
+        "response": [
+          "九歌琴阁与灵渊青莲宗以乐律与药灯服务四方客旅，不向普通渔舟加收校钟银钱。",
+          "万妖圣庭灵禽只巡至近海三十里航标处，更远深洋仍由东溟巡海卫接力照看。",
+          "南港水手与外域客商习以为常，常趁校音三日在栈前听曲品茶、采购南蛮驱寒香囊。"
+        ],
+        "aftermath": "清越的青铜钟声与青莲灯影在海雾里织出一张温柔航网，让归墟南港千年以来既是远海门户，也是南来北往船客最安心的落脚处。"
+      }
+    },
+    {
+      "id": "macro.global.stargazer_isle_net_drift_record",
+      "title": "望星孤岛织网测寒与星鸥传讯俗",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 4,
+      "summary_compact": "望星孤岛织网人借星丝网察觉远洋微寒，便遣白羽星鸥衔绳结传讯近岛航标，嘱渔舟避雾两潮，从容无惊。",
+      "content_core": "孤悬太古外海深处的望星孤岛上，常年静坐礁头补网的望星孤岛织网人，惯用星光蚕丝与海藤编织细密星网。常人只见他捕捞潮汐灵鱼、替迷航小船指路，少有人察觉那张浸在夜潮里的星网还是一面极灵敏的远洋晴雨仪。每逢高空星潮清暖，网眼沾上的浪花闪着碎金微光；若外海极远边缘偶有失温暗流缓缓掠过，网丝便会无声褪去暖色、变得清冷僵硬。织网人见状从不大声示警，只在三根旧麻绳上打出避雾双结，系在白羽星鸥足踝上放飞。星鸥熟知近洋群岛与避风港航标，衔绳落于灯柱，老灯夫与渔民看懂绳结，便安心在避风湾补网熬汤歇足两潮，等冷流散尽再扬帆出海。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "loc.waihai.near_archipelago_star_gull_isles",
+          "loc.waihai.far_sea_lantern_haven"
+        ],
+        "npcs": [
+          "npc.waihai.wangxing_zhinwangren"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星孤岛织网测寒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星鸥衔结传讯俗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤岛星丝网避雾",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "望星孤岛潮汐湾内，浸在海水中的星丝网忽然失去夜间碎金荧光，触手偏硬微凉。",
+          "三两只白羽星鸥绕着孤岛石灯盘旋低鸣，啄起织网人早已备好的短麻绳。",
+          "外海近洋航标屿的守塔人在晴夜拾得带双结的麻绳，海面风浪却依旧平缓。"
+        ],
+        "phases": [
+          "收网测潮阶段：织网人拎网离水，以指背轻触网结寒暖，估算冷流掠过外洋边缘的大致时长。",
+          "星鸥衔结阶段：依两潮或三潮之期系好麻绳结扣，由白羽星鸥分送外海近洋诸岛与渔灯避风港。",
+          "安港待晴阶段：各岛渔户见结停舟两潮，补网修篷、分酒闲话，待星鸥再度衔来野花即知航道回暖。"
+        ],
+        "response": [
+          "望星孤岛织网人不隶属任何仙宗，仅凭古风厚道护持过往船客，不索回报也不解释远洋异象深层来历。",
+          "外海近洋渔社与星鸥航标屿世代信重麻绳结信，见结必停船避险，极少有人逆令硬闯。",
+          "四域内陆修士多把白羽星鸥衔花领航当成浪漫海疆奇谈，少有人知道那结扣里藏着远洋测寒的细心守护。"
+        ],
+        "aftermath": "一根粗糙麻绳、几只通人性的白羽星鸥，把遥远孤岛与外海千家渔火温柔连在一处，让茫茫沧海也多了几分邻里相照的踏实。"
+      }
+    },
+    {
+      "id": "macro.dongcang.jingshui_frost_thaw_lantern_night",
+      "title": "镜水同醉冬雾传灯与化霜守夜录",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tongzui_stele_embankment",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 1,
+      "summary_compact": "东苍镜水偶起严寒冬雾，青霄正道与云裳红尘等魔道弟子并肩悬灯熬姜汤，护渡船客并助心火受寒游历者化霜。",
+      "content_core": "东苍向来温润多诗雨，唯有每隔十数载大寒前后的罕见冷冬，沧澜镜水畔才会起一场连绵两夜的沉寒冻雾。雾浓时渡船难辨浅滩，偶有独行散修或刚经历失意的小辈在冷雾里心绪沉坠、生出轻微道心结霜之兆。每逢这种冷夜，同醉碑堤上从不分青霄剑宗与魔道红尘各脉的门户：正道剑修御剑沿芦苇岸挂起一排防风船灯，云裳倾心阙与魔道同道则在堤头支起两口大铜锅，熬上姜片乌梅热汤，留给滞留渡口的凡人船夫与过路客免费取暖。若遇上脸色发青、眼神发直的受寒修士，正魔两家往往各出一人陪着坐到炭盆边，递一盏暖灯，聊几句家常菜色与江湖趣闻，不用霸道灵力硬冲经脉，只借人间暖意帮他慢慢化开胸口冷霜。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tongzui_stele_embankment",
+          "secret.dongcang.jingshui_outer_star_shoal"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_qingci",
+          "npc.dongcang.wen_feiyan",
+          "npc.dongcang.lu_xingchen"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.dongcang.yunshang_qingxin_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水冬雾传灯化霜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "同醉碑堤冬雾守夜",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "正魔镜水熬汤护渡",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "大寒夜镜水湖面无风起白雾，芦苇叶缘凝起细碎冰晶，往来摇橹声被厚雾吞去大半。",
+          "同醉碑堤畔百年对剑石碑表面浮出薄霜，附近渡口有两三艘运茶小船停桨抛锚。",
+          "一位独行筑基游历者在雾堤石凳上久坐不动，指尖微凉、呼气成霜，连佩剑出鞘都慢了半拍。"
+        ],
+        "phases": [
+          "沿堤悬灯阶段：青霄巡山弟子与镜水岸边魔道宿客默契分工，每隔十丈挂一盏青铜船灯，标清浅滩与石阶。",
+          "支锅熬汤阶段：堤头茶寮借出炉灶，正魔修士同切老姜、同守火候，先给冻僵手的凡人船夫盛满热汤。",
+          "陪坐化霜阶段：长辈与同辈轮流陪心火偏冷的年轻修士烤火闲谈，分一缕温润灯火照暖灵台，天亮雾散各道珍重。"
+        ],
+        "response": [
+          "青霄剑宗长老与云裳等脉名宿如谢清辞、温绯烟均默许此举，门下弟子严守救寒不问出身的默契。",
+          "同行修士明确分寸：只渡温和灯意与热汤烟火，不趁人道心低谷刺探私隐或强拉入宗。",
+          "凡人船夫与茶客看惯了正魔两家在雾夜同掌一勺热汤的模样，常在东苍茶馆里津津乐道同醉碑的厚道风骨。"
+        ],
+        "aftermath": "翌晨阳光照穿镜水薄雾，堤上船灯熄后还留着淡淡姜茶香气。不少正魔年轻一辈的跨阵营挚友，正是从这样一场并肩守夜的寒雾里结下交情。"
+      }
+    },
+    {
+      "id": "macro.beihai.hanmei_polar_night_shared_hearth",
+      "title": "寒梅渡极夜冰雾正魔并炉守渡",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 2,
+      "summary_compact": "北海寒梅渡极夜白雾封津时，太微玄冰宫与孤星魔宗并炉守渡，共享星铁炭火与热梅茶，不问宗门护商旅过津。",
+      "content_core": "北海寒梅渡寻常冬夜有极光映雪、古梅暗香，是游历者最爱踏雪听剑的胜景。唯每逢极夜最深处偶刮白毛冰雾，十步外不见人影，连不冻冰道上的灯船也容易迷向。此时太微玄冰宫驻守寒梅崖听雪茶寮的弟子，总会和孤星魔宗星铁工坊下山的守炉匠不约而同走出门来。太微弟子以寒冰护障挡住横扫崖坡的烈风，孤星魔修搬出蓄温星铁炭炉架在渡口石阶正中，两家合力挑亮玄冥冰道上的引路冰灯。但凡风雪里踉跄摸进茶寮的脚夫、商客或冻伤元气的年轻修士，进门便有一碗滚烫的干梅姜茶和一块烤得松软的麦饼，谁也不问腰牌来路。待冰雾稍歇、极光重现，两宗人马一起把滞留旅人送上冰橇，各留一句慢行便拍雪回山。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove",
+          "loc.beihai.hanmei_cliff_teahouse",
+          "secret.beihai.zhaoxin_warm_pavilion_gallery"
+        ],
+        "npcs": [
+          "npc.beihai.ye_xueyin",
+          "npc.beihai.xiao_duming",
+          "archetype.beihai.tan_bingdeng"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21,
+          22,
+          23
+        ],
+        "factions": [
+          "sect.beihai.taiwei_plum_ferry_outpost",
+          "sect.beihai.guxing_stargaze_stele_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅渡正魔并炉守渡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒梅渡极夜冰雾救渡",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "太微孤星并炉暖渡",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "寒梅渡极夜天空极光骤淡，北风卷起细密白毛冰雾，瞬间遮没古梅林外侧石碑。",
+          "玄冥寒川不冻冰道上的引路灯船摇响低沉铜铃，提示水雾过浓需改靠崖畔暖渡。",
+          "寒梅崖东半坡听雪茶寮烟囱升起两道浓白炊烟，门前多架起一座刻着星纹的赤铁炭炉。"
+        ],
+        "phases": [
+          "设障并炉阶段：太微玄冰宫起冰壁挡风，孤星魔宗添旺星铁炭炉，在渡口撑出一片温暖无风的停脚处。",
+          "鸣灯引客阶段：两宗弟子分持赤灯与冰灯沿雪堤每隔五十步立桩呼应，接引迷途雪橇与独行客入寮。",
+          "分茶送程阶段：茶寮彻夜续水烤饼，照料冻僵手脚的旅人，雾散后合护商队安全驶入主冰道。"
+        ],
+        "response": [
+          "太微玄冰宫与孤星魔宗虽一正一魔，却同守北海极寒生民，极夜救渡早已写入两宗外坪执事常例。",
+          "茶寮严禁趁风雪哄抬茶饭炭钱，也绝不借施恩强求散修欠下人情债。",
+          "常走北海的商队熟知寒梅渡白雾规矩，进寮后会主动帮手劈柴添水，把暖意留给下一拨进门的过客。"
+        ],
+        "aftermath": "风雪过后，寒梅渡古梅枝头往往绽出新蕾。茶寮木梁上挂满过路客留下的致谢木牌，字迹歪斜却滚烫，成了北海冰原最暖的一处风景。"
+      }
+    },
+    {
+      "id": "macro.global.winter_solstice_four_domains_relay_lamp",
+      "title": "岁灯夜四域驿道接力传灯暖途",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "冬至岁灯夜四域官道雄关每隔十里设暖炉青灯，正魔中立驿站接力续柴，护持夜行凡人信使与寒途年轻游历者。",
+      "content_core": "冬至岁灯夜是五域一年里最长的一夜，也是烟火气最厚重的一夜。除了城镇坊市的万家花灯，东苍、西荒、南蛮、北海的四界雄关与万里驿道之间，还延续着一项不立契约却无人断档的暖途接力：每隔十里荒野茶亭，正道外院、魔道客栈、中立商会与当地村老便会轮流派人把避风石灶烧旺，灶旁留足干柴、糙米姜粥与耐风青铜油灯。赶急件的凡人驿卒、错过宿头的货郎、或是刚出山门不知深浅的低阶游历者，只要顺着灯光走十里，就能烤干鞋袜、喝一碗热粥，再从石灶借一缕火种续亮手头灯笼，稳稳走向下一座十里亭。太微高处观灯的老仙常说，这一条连绵万里的驿道微光，比任何大阵都更照得亮人间长夜。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_realm_passes_markets",
+          "loc.global.four_seas_postroad_stele_pavilions",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "npcs": [
+          "npc.global.chen_yuanzhou"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "岁灯夜驿道接力传灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "四域十里亭暖途接力",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冬至驿道传灯暖途",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "冬至前一日，四域官道十里茶亭的破漏瓦片被附近宗门外徒与乡邻顺手补齐，灶膛清灰待火。",
+          "各关城关市粮铺把陈米、老姜与松油打包成小份，由过路镖车沿途放进十里亭木柜。",
+          "日落时分，四界雄关城楼先后挑起头盏岁灯，驿道远处随即星星点点接连亮起暖光。"
+        ],
+        "phases": [
+          "头灯起驿阶段：申末酉初，关城守卫与驿丞点亮首盏岁灯，第一批值夜乡老与弟子架锅熬粥。",
+          "十里传焰阶段：夜行旅人进亭歇脚添柴，临行前以亭中长明灯引燃自家风灯，把火种带往下一处驿亭。",
+          "清晨交灶阶段：天明时分最后一位值夜人把余灰盖好、将剩粥分予早起清道夫，约定来年冬至再续。"
+        ],
+        "response": [
+          "正魔中立诸派把岁灯夜守亭当作年轻弟子体察人间烟火的寻常历练，不设门户之隔。",
+          "四域凡国驿司与仙门外院各管一程，互不争功，遇风雪暴涨时默契加派灵马巡道。",
+          "游历者途经荒野茶亭时可歇脚听故事、帮手添一把柴，常能撞见藏在普通茶客里的江湖前辈。"
+        ],
+        "aftermath": "岁灯夜过后，万里驿道上留下一串暖意未散的石灶与笑语，让初踏江湖的少年明白，这片辽阔天地纵有风雪夜路，前方十里总有人替你留着热汤与灯。"
+      }
+    },
+    {
+      "id": "macro.global.zhengmo_heartfire_rescue_compact",
+      "title": "正魔游历遇寒互递明灯行规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-022",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 2,
+      "summary_compact": "五域江湖不成文行规：荒野寒夜见修士道心结霜或心火灼身，不论正魔皆可递灯护营至天明，禁趁危夺宝逼站队。",
+      "content_core": "五域正魔两道平日论道切磋常有锋芒，却共认一条流传数千载的江湖行规：在荒山野岭、海岛冷雾或秘境外围，若撞见同道突发道心结霜、眼神失神，或执念过炽引起心火灼身，不论对方腰悬正道玉佩还是魔门赤符，出手拉一把都是分内厚道。救护手法各有讲究：见人结霜发冷，便架起篝火递一盏稳焰灯，煮一碗带烟火气的咸肉热汤，慢慢陪着说话唤回心神；见人灼身躁郁，便用山泉清茶或安神清曲帮其缓下急气。行规同时划清边界：护营只守至天明灵台转稳，严禁趁人虚弱窥探功法、私扣法宝或强迫改投门墙；事了互敬一碗粗茶或烈酒，日后擂台相见照旧凭本事切磋。",
+      "bind_json": {
+        "npcs": [
+          "npc.global.chen_yuanzhou",
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.lie_hongying"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          3,
+          9,
+          15,
+          21
+        ],
+        "factions": [
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "non_recursable",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B23_event_tianmo",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "正魔遇寒互递明灯行规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "荒野传灯化霜行规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "正魔护营递灯俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "event_tianmo",
+      "body_json": {
+        "omens": [
+          "荒野营地篝火明明烧旺，近旁修士却双唇发青、对呼喊反应迟缓，显露道心结霜初兆。",
+          "山涧石坪上有魔道或正道弟子周身真元燥热难收，草木微焦、眉宇紧锁，正处心火灼身关口。",
+          "路过此处的异派同道停步收刃，将佩剑横插三步之外以示无恶意，随后提灯走近。"
+        ],
+        "phases": [
+          "插刃示信阶段：援手者先收起杀伐气机并放远兵刃，口报姓名来意，让失衡者不必疑神疑鬼。",
+          "传灯稳息阶段：依结霜或灼身之别分别以暖灯热汤温养，或以清茶山风退火，绝不用蛮力强镇灵台。",
+          "天明辞别阶段：待受助者心火归于平顺、能自如吐纳，双方拱手道别，互不挟恩图报。"
+        ],
+        "response": [
+          "正道八宗与魔道四擘长老皆默许此规，将趁人道心失衡落井下石视作最失体面的下作行径。",
+          "散修与年轻游历者常凭这条行规在荒野化险为夷，也能借此辨明真名士与伪君子之别。",
+          "若受助者心绪失衡过重超出援手者境界，援手者通常护送其至最近药谷驿站或宗门外坊交托稳妥。"
+        ],
+        "aftermath": "这条不刻石碑却深入人心的江湖行规，让正魔一体、互相照亮的旧日风骨化作日常奔波里的伸手相扶，护住无数游历者平安走过修行低谷。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "macro.beihai.aurora_century_thaw_tide",
+      "dst": "law.beihai.polar_night_ice_resonance",
+      "rel": "manifestation_of",
+      "weight": 0.9,
+      "note": "九重极光暖雾呼应北海极夜星火融寒律"
+    },
+    {
+      "src": "macro.beihai.aurora_century_thaw_tide",
+      "dst": "wy-v08-cal-014",
+      "rel": "elevates_festival",
+      "weight": 0.95,
+      "note": "北海百年极光暖潮护持极光踏雪论道会半月暖夜"
+    },
+    {
+      "src": "macro.beihai.hanmei_polar_night_shared_hearth",
+      "dst": "formation.beihai.xuanming_ice_canal_beacon_array",
+      "rel": "coordinates_with",
+      "weight": 0.9,
+      "note": "联动玄冥不冻冰道灯船接引风雪旅人"
+    },
+    {
+      "src": "macro.beihai.hanmei_polar_night_shared_hearth",
+      "dst": "formation.beihai.zhaoxin_zhengmo_ice_hearth_array",
+      "rel": "echoes",
+      "weight": 0.85,
+      "note": "延续太微与孤星在北海并炉相照的守渡默契"
+    },
+    {
+      "src": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "dst": "npc.beihai.gu_hanyi",
+      "rel": "overseen_by",
+      "weight": 0.85,
+      "note": "太微宫主顾寒衣主理冰原正道巡炉之约"
+    },
+    {
+      "src": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "dst": "npc.beihai.xiao_duming",
+      "rel": "overseen_by",
+      "weight": 0.85,
+      "note": "孤星魔宗萧独明共维北海冰壕暖炉巡守"
+    },
+    {
+      "src": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "dst": "secret.beihai.north_iceplain_ember_trench",
+      "rel": "takes_place_at",
+      "weight": 0.95,
+      "note": "极北冰原余温铁壕即断戟碎锋落处"
+    },
+    {
+      "src": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "dst": "wy-v06-art-010",
+      "rel": "echoes",
+      "weight": 0.9,
+      "note": "北海残锋暖痕呼应西荒断戟炽烈余火"
+    },
+    {
+      "src": "macro.dongcang.east_sea_tide_stele_annual_repair",
+      "dst": "formation.dongcang.dongming_fuxiao_typhoon_breakwater_array",
+      "rel": "maintains",
+      "weight": 0.9,
+      "note": "岁修拂晓浅滩与听涛城防飓护堤古阵"
+    },
+    {
+      "src": "macro.dongcang.jingshui_frost_thaw_lantern_night",
+      "dst": "formation.dongcang.jingshui_zhengmo_sword_heart_array",
+      "rel": "echoes",
+      "weight": 0.85,
+      "note": "承袭镜水同醉正魔互照试心旧风"
+    },
+    {
+      "src": "macro.dongcang.jingshui_frost_thaw_lantern_night",
+      "dst": "heart.global.frost_early_thaw",
+      "rel": "practices",
+      "weight": 0.9,
+      "note": "以船灯热汤与人间烟火化解道心结霜初兆"
+    },
+    {
+      "src": "macro.dongcang.mirror_water_century_tide",
+      "dst": "law.dongcang.mirror_water_refraction",
+      "rel": "manifestation_of",
+      "weight": 0.9,
+      "note": "湖面映星照见招式破绽源于东苍镜水映心灵韵律"
+    },
+    {
+      "src": "macro.dongcang.mirror_water_century_tide",
+      "dst": "wy-v08-cal-011",
+      "rel": "elevates_festival",
+      "weight": 0.95,
+      "note": "东苍百年映星灵潮将千镜剑会与灯诗夜推向百载极盛"
+    },
+    {
+      "src": "macro.global.arts_walker_compassion_trial",
+      "dst": "loc.nanman.baicao_free_clinic_square",
+      "rel": "manifested_at",
+      "weight": 0.9,
+      "note": "免诊碑煎药坪曾现药童开源传灶法引动匣韵之景"
+    },
+    {
+      "src": "macro.global.arts_walker_compassion_trial",
+      "dst": "macro.global.three_guardian_walkers_succession",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "百艺济世共鸣潮属三脉护器行走百艺分支"
+    },
+    {
+      "src": "macro.global.arts_walker_compassion_trial",
+      "dst": "wy-v06-art-009",
+      "rel": "emanates_from",
+      "weight": 1,
+      "note": "济世灵韵析自南蛮镇界古器百草万象匣"
+    },
+    {
+      "src": "macro.global.cloudship_new_routes_boom",
+      "dst": "loc.global.four_ranges_cloudship_beacons",
+      "rel": "navigates_via",
+      "weight": 0.95,
+      "note": "六条跨域直航线依托四圣山河云舟总航标定班飞行"
+    },
+    {
+      "src": "macro.global.dujie_stilltide_mirage_and_levee",
+      "dst": "court.zhongtian.taiwei_outer_void_watch",
+      "rel": "governed_by",
+      "weight": 0.9,
+      "note": "由太卫星幕哨望与静默预警规统筹值守"
+    },
+    {
+      "src": "macro.global.dujie_stilltide_mirage_and_levee",
+      "dst": "realm.global.dujie_silence_tide_heart_mirage",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "衔接渡劫雷尽试心幻象与远堤防线"
+    },
+    {
+      "src": "macro.global.dujie_stilltide_mirage_and_levee",
+      "dst": "wy-v01-cos-011",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写正典寂潮远景留白与星海守堤规制"
+    },
+    {
+      "src": "macro.global.dujie_stilltide_mirage_and_levee",
+      "dst": "wy-v03-cul-012",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "照应渡劫境第九问永恒试心关隘"
+    },
+    {
+      "src": "macro.global.dujie_stilltide_mirage_and_levee",
+      "dst": "wy-v06-art-002",
+      "rel": "anchored_by",
+      "weight": 0.85,
+      "note": "太微守堤灯火承长明青灯温润正焰"
+    },
+    {
+      "src": "macro.global.fenghua_list_open_seats_wave",
+      "dst": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "rel": "amplified_by",
+      "weight": 0.9,
+      "note": "寒门论剑席佳话为风华榜空席热潮树立鲜明榜样"
+    },
+    {
+      "src": "macro.global.guardian_walker_return_rite",
+      "dst": "macro.global.three_guardian_walkers_succession",
+      "rel": "concludes_cycle",
+      "weight": 0.95,
+      "note": "功成归位旧仪为三脉护器行走的终结与还韵流程"
+    },
+    {
+      "src": "macro.global.heartfire_anchor_against_cold_illusion",
+      "dst": "law.global.soul_lamp_resonance_law",
+      "rel": "grounded_in",
+      "weight": 0.85,
+      "note": "依真心传灯与记忆共鸣而稳住心火"
+    },
+    {
+      "src": "macro.global.heartfire_anchor_against_cold_illusion",
+      "dst": "macro.global.dujie_stilltide_mirage_and_levee",
+      "rel": "counters",
+      "weight": 0.85,
+      "note": "以寻常旧物暖忆定住试心灰境孤寂"
+    },
+    {
+      "src": "macro.global.levee_bell_silent_echo_accord",
+      "dst": "wy-v09-fac-022",
+      "rel": "rooted_in",
+      "weight": 0.9,
+      "note": "源自守堤旧盟跨脉互助之约"
+    },
+    {
+      "src": "macro.global.levee_bell_silent_echo_accord",
+      "dst": "wy-v09-fac-023",
+      "rel": "involves",
+      "weight": 0.85,
+      "note": "万妖圣庭借建木地气参与三脉合核"
+    },
+    {
+      "src": "macro.global.levee_bell_silent_echo_accord",
+      "dst": "wy-v09-fac-024",
+      "rel": "involves",
+      "weight": 0.85,
+      "note": "东溟龙宫承担外海深水暗钟回音"
+    },
+    {
+      "src": "macro.global.nine_realms_gentle_opening_tide",
+      "dst": "secret.global.nine_realms_gradient_charter",
+      "rel": "follows_charter",
+      "weight": 0.95,
+      "note": "秘境温和吐纳严格依照三层准入与护行总规运转"
+    },
+    {
+      "src": "macro.global.nine_stars_flower_rain_anecdotes",
+      "dst": "macro.zhongtian.flower_rain_pillar_breath",
+      "rel": "paired_astronomy",
+      "weight": 0.95,
+      "note": "春分花雨化炽融霜典故源于地骨九柱百载吐纳"
+    },
+    {
+      "src": "macro.global.nine_stars_flower_rain_anecdotes",
+      "dst": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "rel": "paired_astronomy",
+      "weight": 0.95,
+      "note": "人间秋夜问心雅事与中天云桥校轨天象互为表里"
+    },
+    {
+      "src": "macro.global.nine_stars_flower_rain_anecdotes",
+      "dst": "wy-v08-cal-002",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写历届九星连渡与灵潮花雨时五域剑客琴师问心雅事"
+    },
+    {
+      "src": "macro.global.ninth_inquiry_ashlight_threshold",
+      "dst": "heart.global.five_lamp_rites",
+      "rel": "related_to",
+      "weight": 0.8,
+      "note": "与五式传灯护道礼法一脉相承"
+    },
+    {
+      "src": "macro.global.ninth_inquiry_ashlight_threshold",
+      "dst": "macro.global.dujie_stilltide_mirage_and_levee",
+      "rel": "complements",
+      "weight": 0.85,
+      "note": "展现渡劫试心幻象时人间师友的守望侧写"
+    },
+    {
+      "src": "macro.global.ninth_inquiry_ashlight_threshold",
+      "dst": "realm.global.dujie_nine_heavens_thunder_and_farewell",
+      "rel": "extends",
+      "weight": 0.9,
+      "note": "承接九重天雷散后山下点灯送行俗"
+    },
+    {
+      "src": "macro.global.outer_sea_dragon_tide_beacon",
+      "dst": "court.zhongtian.runmai_outer_sea_surge_watch",
+      "rel": "monitored_by",
+      "weight": 0.9,
+      "note": "润脉司外海暗流监测与避潮通告协防百年龙潮"
+    },
+    {
+      "src": "macro.global.outer_sea_dragon_tide_beacon",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "opens_market",
+      "weight": 0.95,
+      "note": "百年龙潮与近岛星标会启办三十日外海潮信海市"
+    },
+    {
+      "src": "macro.global.primordial_sunset_outer_sea_resonance",
+      "dst": "loc.waihai.sunken_godcity_coral_reefs",
+      "rel": "manifests_at",
+      "weight": 0.95,
+      "note": "沉没古神城邦珊瑚外礁在残阳潮中退水传钟"
+    },
+    {
+      "src": "macro.global.primordial_sunset_outer_sea_resonance",
+      "dst": "npc.waihai.wangxing_zhinwangren",
+      "rel": "observed_by",
+      "weight": 0.95,
+      "note": "望星孤岛织网人借残阳光阴折影校准先祖旧星图"
+    },
+    {
+      "src": "macro.global.primordial_sunset_outer_sea_resonance",
+      "dst": "wy-v06-art-007",
+      "rel": "resonates_with",
+      "weight": 0.95,
+      "note": "残阳与昼星同辉时星海观宇山河图自展微光"
+    },
+    {
+      "src": "macro.global.primordial_sunset_outer_sea_resonance",
+      "dst": "wy-v08-cal-003",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写太古残阳映星海降临时外海沉没城邦与孤岛应潮异变"
+    },
+    {
+      "src": "macro.global.star_sea_five_lineage_levee_arrays",
+      "dst": "formation.xihuang.chiyuan_zhengmo_ember_trial_array",
+      "rel": "inspires",
+      "weight": 0.8,
+      "note": "古阵合演余韵化作当代赤原试胆阵法"
+    },
+    {
+      "src": "macro.global.star_sea_five_lineage_levee_arrays",
+      "dst": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "rel": "parallel_to",
+      "weight": 0.85,
+      "note": "与西荒断戟峡孤城守夜遥相呼应"
+    },
+    {
+      "src": "macro.global.star_sea_five_lineage_levee_arrays",
+      "dst": "wy-v05-era-012",
+      "rel": "rooted_in",
+      "weight": 0.9,
+      "note": "详述守堤同舟纪星海五脉合阵部署源流"
+    },
+    {
+      "src": "macro.global.stargazer_isle_net_drift_record",
+      "dst": "formation.waihai.star_gull_mist_beacon_array",
+      "rel": "coordinates_with",
+      "weight": 0.85,
+      "note": "白羽星鸥衔绳结传讯近洋航标屿"
+    },
+    {
+      "src": "macro.global.stargazer_isle_net_drift_record",
+      "dst": "npc.waihai.wangxing_zhinwangren",
+      "rel": "performed_by",
+      "weight": 0.95,
+      "note": "望星孤岛织网人以星丝网察觉远洋微寒"
+    },
+    {
+      "src": "macro.global.sword_walker_hearth_trial",
+      "dst": "macro.global.three_guardian_walkers_succession",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "剑道护灯试心潮属三脉护器行走剑道分支"
+    },
+    {
+      "src": "macro.global.sword_walker_hearth_trial",
+      "dst": "npc.dongcang.lin_jichuan",
+      "rel": "resonated_with",
+      "weight": 0.85,
+      "note": "林霁川雨夜劈石护船家时曾引动剑韵轻鸣"
+    },
+    {
+      "src": "macro.global.sword_walker_hearth_trial",
+      "dst": "wy-v06-art-006",
+      "rel": "emanates_from",
+      "weight": 1,
+      "note": "护灯试心剑韵析自极西镇界古器太古开天断剑"
+    },
+    {
+      "src": "macro.global.three_guardian_walkers_succession",
+      "dst": "sect.global.notary_nine_sages_court",
+      "rel": "witnessed_by",
+      "weight": 0.95,
+      "note": "九大圣手公证院见证三脉器韵备案并澄清内定谣传"
+    },
+    {
+      "src": "macro.global.three_guardian_walkers_succession",
+      "dst": "wy-v06-art-011",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写三脉护器行走历代交接简录与开放引路细则"
+    },
+    {
+      "src": "macro.global.tianyan_rising_tide_stars",
+      "dst": "court.zhongtian.guanxing_outer_astronomy_log",
+      "rel": "tracked_by",
+      "weight": 0.9,
+      "note": "中天观星司外海与百年天象预推录持续核测灵潮初升"
+    },
+    {
+      "src": "macro.global.tianyan_rising_tide_stars",
+      "dst": "macro.global.fenghua_list_open_seats_wave",
+      "rel": "sparks_movement",
+      "weight": 0.95,
+      "note": "万年灵潮初升直接催生风华榜空席群星并起之势"
+    },
+    {
+      "src": "macro.global.tianyan_rising_tide_stars",
+      "dst": "wy-v05-era-013",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写天衍盛纪初年万年灵潮初升星象与群星档案"
+    },
+    {
+      "src": "macro.global.unbroken_root_oath_stele_vigil",
+      "dst": "wy-v01-cos-012",
+      "rel": "commemorates",
+      "weight": 0.95,
+      "note": "践行五域永护山河地脉的立世铁律"
+    },
+    {
+      "src": "macro.global.unbroken_root_oath_stele_vigil",
+      "dst": "wy-v09-fac-027",
+      "rel": "enforced_by",
+      "weight": 0.85,
+      "note": "触犯毁脉底线者归巡天微服使与巡夜使终极裁决"
+    },
+    {
+      "src": "macro.global.waihai_far_mist_lantern_watch",
+      "dst": "formation.waihai.far_sea_lantern_mist_harbor_array",
+      "rel": "supported_by",
+      "weight": 0.9,
+      "note": "依托极海渔灯避风港定雾护泊阵指路护航"
+    },
+    {
+      "src": "macro.global.waihai_far_mist_lantern_watch",
+      "dst": "law.global.outer_sea_mist_barrier",
+      "rel": "grounded_in",
+      "weight": 0.85,
+      "note": "遵循四极外海迷障与星标定航常律"
+    },
+    {
+      "src": "macro.global.war_walker_ironbone_trial",
+      "dst": "macro.global.three_guardian_walkers_succession",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "战道碎锋赴义潮属三脉护器行走战道分支"
+    },
+    {
+      "src": "macro.global.war_walker_ironbone_trial",
+      "dst": "npc.xihuang.lie_hongying",
+      "rel": "open_candidate",
+      "weight": 0.85,
+      "note": "烈红缨与边关老兵游侠同等列为战道候补之一"
+    },
+    {
+      "src": "macro.global.war_walker_ironbone_trial",
+      "dst": "wy-v06-art-010",
+      "rel": "emanates_from",
+      "weight": 1,
+      "note": "战道赴义残韵源于镇界古器燃心断戟及北海碎锋余火"
+    },
+    {
+      "src": "macro.global.winter_solstice_four_domains_relay_lamp",
+      "dst": "court.zhongtian.taiwei_suideng_echo_watch",
+      "rel": "watched_by",
+      "weight": 0.85,
+      "note": "太微冬至观灯旧例所见正是此条人间长明火线"
+    },
+    {
+      "src": "macro.global.winter_solstice_four_domains_relay_lamp",
+      "dst": "heart.global.winter_lamp_echo",
+      "rel": "embodies",
+      "weight": 0.9,
+      "note": "以万里驿道十里暖灶映照冬夜人间心火"
+    },
+    {
+      "src": "macro.global.zhengmo_heartfire_rescue_compact",
+      "dst": "heart.global.heartfire_scorch_signs",
+      "rel": "applies",
+      "weight": 0.9,
+      "note": "依结霜与灼身征候分施暖汤或清茶救护"
+    },
+    {
+      "src": "macro.global.zhengmo_heartfire_rescue_compact",
+      "dst": "wy-v01-cos-006",
+      "rel": "grounded_in",
+      "weight": 0.85,
+      "note": "印证正魔执念同归温情、荒野相扶不问门户"
+    },
+    {
+      "src": "macro.nanman.jianmu_century_blossom_tide",
+      "dst": "custom.nanman.term_chunfen",
+      "rel": "aligned_with_term",
+      "weight": 0.9,
+      "note": "百草灵潮随春分万灵苏降临并逼退古瘴三百里"
+    },
+    {
+      "src": "macro.nanman.jianmu_century_blossom_tide",
+      "dst": "wy-v08-cal-013",
+      "rel": "elevates_festival",
+      "weight": 0.95,
+      "note": "南蛮百年百草灵潮催盛春分万灵百草斗蛊宴"
+    },
+    {
+      "src": "macro.nanman.south_port_mist_chime_calibration",
+      "dst": "loc.nanman.guixu_south_port",
+      "rel": "takes_place_at",
+      "weight": 0.9,
+      "note": "于归墟南港望归人龙碑栈岁校青铜雾钟"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "heart.global.zheng_mo_redemption_pact",
+      "rel": "exemplifies",
+      "weight": 0.9,
+      "note": "正魔守城共难与百年赠酒印证同舟情义"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "npc.xihuang.duanji_laoshoubei",
+      "rel": "witnessed_by",
+      "weight": 0.95,
+      "note": "断戟老守碑为当年孤城血战幸存见证人"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "wy-v05-era-012",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写守堤同舟纪断戟峡死战与百年赠酒细则"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "wy-v06-art-010",
+      "rel": "commemorates",
+      "weight": 0.95,
+      "note": "铭记西荒先贤燃心护城留下的断戟丰碑"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "wy-v06-rlm-004",
+      "rel": "takes_place_at",
+      "weight": 0.9,
+      "note": "关联西荒熄火古原战神碑林与夜砂阵纹"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "dst": "wy-v11-prv-003",
+      "rel": "echoed_by",
+      "weight": 0.9,
+      "note": "西荒熄火赤原边塞壮歌代代传唱此夜义举"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_stele_autumn_sweep",
+      "dst": "formation.xihuang.duanjixia_ember_stele_ward_array",
+      "rel": "protected_by",
+      "weight": 0.9,
+      "note": "护碑暖阵保无名碑林不致燥裂"
+    },
+    {
+      "src": "macro.xihuang.duanjixia_stele_autumn_sweep",
+      "dst": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "rel": "commemorates",
+      "weight": 0.9,
+      "note": "将百年大祭化作岁岁霜降冬至的寻常拭碑献茶"
+    },
+    {
+      "src": "macro.xihuang.red_plain_century_fire_tide",
+      "dst": "custom.xihuang.term_xiazhi",
+      "rel": "aligned_with_term",
+      "weight": 0.9,
+      "note": "百年星沙灵潮与夏至赤霄燃节气同频温燃"
+    },
+    {
+      "src": "macro.xihuang.red_plain_century_fire_tide",
+      "dst": "wy-v08-cal-012",
+      "rel": "elevates_festival",
+      "weight": 0.95,
+      "note": "西荒百年星沙灵潮叠合赤原英雄演武与星漠夜市"
+    },
+    {
+      "src": "macro.zhongtian.flower_rain_pillar_breath",
+      "dst": "court.zhongtian.taiwei_pillar_resonance_log",
+      "rel": "logged_by",
+      "weight": 0.95,
+      "note": "太微九柱呼吸节律观候案记录灵潮花雨九息吐纳"
+    },
+    {
+      "src": "macro.zhongtian.guanxing_far_rim_anomaly_ledger",
+      "dst": "court.zhongtian.guanxing_outer_astronomy_log",
+      "rel": "extends",
+      "weight": 0.9,
+      "note": "延续观星司百年天象与远海星潮预推之法"
+    },
+    {
+      "src": "macro.zhongtian.guanxing_far_rim_anomaly_ledger",
+      "dst": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "rel": "reports_to",
+      "weight": 0.85,
+      "note": "三复核定后静默呈报太微外堤值守"
+    },
+    {
+      "src": "macro.zhongtian.guanxing_far_rim_anomaly_ledger",
+      "dst": "sect.dongcang.tianji_xingzhen_main",
+      "rel": "cross_checks_with",
+      "weight": 0.8,
+      "note": "与东苍天机星阵阁星图底本交叉核校"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_cloud_envoy_watch",
+      "dst": "court.zhongtian.star_talisman_attenuation_tiers",
+      "rel": "enforces_rule",
+      "weight": 0.9,
+      "note": "观礼使佩敛息星符压低仙威以守云渡不惊雅约"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_cloud_envoy_watch",
+      "dst": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "rel": "guards_event",
+      "weight": 0.9,
+      "note": "微服观礼使在问道大典期间护场守礼而不干预胜负"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "dst": "loc.zhongtian.wendaoyuan_white_terrace",
+      "rel": "held_at",
+      "weight": 1,
+      "note": "主会场设于昆仑问道原五十年大典白石坛"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "dst": "sect.global.notary_nine_sages_court",
+      "rel": "supervised_by",
+      "weight": 0.95,
+      "note": "九大圣手公证院负责名局评议与夺魁名器封册"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "dst": "wy-v05-era-011",
+      "rel": "inherits_covenant",
+      "weight": 0.95,
+      "note": "大典源于龙妖会盟纪人妖龙三脉万世和平盟约"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "dst": "wy-v06-art-004",
+      "rel": "stabilized_by",
+      "weight": 0.9,
+      "note": "地下镇岳昆仑鼎在大典期间稳固问道原地脉"
+    },
+    {
+      "src": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "dst": "wy-v08-cal-010",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "扩写昆仑问道大典历届名局、三脉礼席与百艺夺魁名器"
+    },
+    {
+      "src": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "dst": "court.zhongtian.cloudbridge_calibration_watch",
+      "rel": "executed_by",
+      "weight": 0.95,
+      "note": "中天云渡星桥校轨值守规主理百年对齐观测"
+    },
+    {
+      "src": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "dst": "wy-v06-art-003",
+      "rel": "resonates_with",
+      "weight": 0.95,
+      "note": "九星连渡星潮引动九霄古神琴隔空自鸣清音"
+    },
+    {
+      "src": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "dst": "wy-v06-art-005",
+      "rel": "calibrated_by",
+      "weight": 0.95,
+      "note": "界脉玉衡在九星连渡夜微鸣校定星桥与地脉度数"
+    },
+    {
+      "src": "macro.zhongtian.runmai_vein_chill_inspection",
+      "dst": "court.zhongtian.runmai_five_domains_patrol",
+      "rel": "extends",
+      "weight": 0.95,
+      "note": "细化润脉司巡察边荒灵脉微寒的温厚手法"
+    },
+    {
+      "src": "macro.zhongtian.runmai_vein_chill_inspection",
+      "dst": "law.global.kunlun_four_bones",
+      "rel": "monitors",
+      "weight": 0.8,
+      "note": "顺带体察四极地骨与支脉温润节律"
+    },
+    {
+      "src": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "dst": "court.zhongtian.taiwei_lantern_courtyard_etiquette",
+      "rel": "takes_place_at",
+      "weight": 0.85,
+      "note": "卸哨天仙必赴太微青灯小院吃茶报安"
+    },
+    {
+      "src": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "dst": "court.zhongtian.taiwei_star_patrol_rotation",
+      "rel": "extends",
+      "weight": 0.9,
+      "note": "细化巡天天仙星海换哨核灯与卸任归乡仪程"
+    },
+    {
+      "src": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "dst": "macro.global.dujie_stilltide_mirage_and_levee",
+      "rel": "implements",
+      "weight": 0.9,
+      "note": "落实极远星海守堤轮值与静默纪律"
+    },
+    {
+      "src": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "dst": "realm.zhongtian.tianxian_taiwei_star_patrol",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "照应天仙轮值巡天与归尘破倦之制"
+    },
+    {
+      "src": "macro.zhongtian.tianyan_twenty_four_terms_surge",
+      "dst": "court.zhongtian.guanxing_calendar_ordinance",
+      "rel": "published_via",
+      "weight": 0.9,
+      "note": "观星司依授时颁历仪轨向四域发布调脉简历"
+    },
+    {
+      "src": "macro.zhongtian.tianyan_twenty_four_terms_surge",
+      "dst": "wy-v08-cal-001",
+      "rel": "modulates_calendar",
+      "weight": 0.95,
+      "note": "盛纪初年灵潮令天衍灵历四正节气余韵各延三日"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_eternal_debate",
+      "dst": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "rel": "part_of_event",
+      "weight": 0.95,
+      "note": "万古玄谈为问道大典中段三十日共辩雅席"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_eternal_debate",
+      "dst": "sect.dongcang.taixu_academy_library_chronicles",
+      "rel": "recorded_by",
+      "weight": 0.9,
+      "note": "太虚书院修史局全程校录并刊印问道玄谈录"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_eternal_debate",
+      "dst": "wy-v05-era-007",
+      "rel": "echoes_era",
+      "weight": 0.9,
+      "note": "石阶辩道承袭问天大世纪三圣和解辩道遗风"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_hundred_arts_exhibition",
+      "dst": "law.global.heaven_earth_resonance_courtesy",
+      "rel": "triggers_law",
+      "weight": 0.9,
+      "note": "宗师临场悟破圣手可引动丹香百禽天地致礼异象"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_hundred_arts_exhibition",
+      "dst": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "rel": "part_of_event",
+      "weight": 0.95,
+      "note": "百艺造化夺魁展为大典后段二十日压轴盛席"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_hundred_arts_exhibition",
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "organized_by",
+      "weight": 0.95,
+      "note": "五域百艺联合评鉴行会主理九大行当夺魁公评"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "dst": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "rel": "part_of_event",
+      "weight": 0.95,
+      "note": "寒门散修论剑席为天骄论剑榜平等通道"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "dst": "npc.global.chen_yuanzhou",
+      "rel": "exemplified_by",
+      "weight": 0.95,
+      "note": "陈远舟持旧剑凭驿栈基础剑诀在此席惊艳四域"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "dst": "sect.global.four_seas_cloud_post_network",
+      "rel": "backed_by",
+      "weight": 0.9,
+      "note": "四海云驿总栈担保散修荐信并置办山麓平价宿寮"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_three_pulse_protocol",
+      "dst": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "rel": "part_of_event",
+      "weight": 0.95,
+      "note": "三脉迎宾仪注构成大典首十五日开篇礼程"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_three_pulse_protocol",
+      "dst": "sect.nanman.yaoting_five_elders_council",
+      "rel": "participated_by",
+      "weight": 0.9,
+      "note": "万妖圣庭五大瑞兽长老率队共赴三脉平席迎宾礼"
+    },
+    {
+      "src": "macro.zhongtian.wendaoyuan_three_pulse_protocol",
+      "dst": "sect.waihai.dongming_four_seas_halls",
+      "rel": "participated_by",
+      "weight": 0.9,
+      "note": "东溟龙宫四海分殿携珊瑚玉简赴问道原换贽共茶"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "万里云舟联航盛潮",
+      "predicate": "惠民票规",
+      "object": "跨域定班航线固定留出三成平价通铺票供寒门散修与凡商搭乘",
+      "entry_id": "macro.global.cloudship_new_routes_boom",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "三脉护器行走",
+      "predicate": "择主与归还铁律",
+      "object": "开放平等绝无内定，古器本体不离旧地，道心生变则器韵自散",
+      "entry_id": "macro.global.three_guardian_walkers_succession",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "三脉护器行走",
+      "predicate": "择主古器范围",
+      "object": "唯太古开天断剑、百草万象匣与燃心断戟三器析韵择伴，余六器守位不择人",
+      "entry_id": "macro.global.three_guardian_walkers_succession",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "东苍千镜水国百年灵潮",
+      "predicate": "代表盛事",
+      "object": "秋分映星七夜同启千镜剑会与十里水上灯诗夜",
+      "entry_id": "macro.dongcang.mirror_water_century_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "东苍海堤古阵岁修",
+      "predicate": "协同方",
+      "object": "每逢深秋由青霄剑宗、天机星阵阁与东溟龙宫听涛别殿合换温海石并校验驱雾铜铃",
+      "entry_id": "macro.dongcang.east_sea_tide_stele_annual_repair",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九大秘境盛世吐纳",
+      "predicate": "三层准入梯次",
+      "object": "依外围养胸襟、中层历问心、深境听古道分阶开放，越层强闯会被弹回",
+      "entry_id": "macro.global.nine_realms_gentle_opening_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九星连渡与灵潮花雨",
+      "predicate": "百年衔接节律",
+      "object": "百载秋夜九星连作银桥，翌年春分晴空降下流光花雨连润三昼夜",
+      "entry_id": "macro.global.nine_stars_flower_rain_anecdotes",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "九星连渡云桥校轨",
+      "predicate": "天象实相",
+      "object": "归墟云渡星桥百载对齐下界地脉，界脉玉衡校轨并引九霄古神琴自鸣",
+      "entry_id": "macro.zhongtian.nine_stars_cloudbridge_alignment",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "五域护土立石誓约",
+      "predicate": "立界底线",
+      "object": "正魔中立及龙妖共誓宁折剑戟亦绝不割损五域一寸地脉灵机予域外虚空",
+      "entry_id": "macro.global.unbroken_root_oath_stele_vigil",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "五域风华榜",
+      "predicate": "三道立榜铁律",
+      "object": "十星按方位顺列无高低、卷末永留无穷空席、亦敬市井辞榜真修",
+      "entry_id": "macro.global.fenghua_list_open_seats_wave",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "剑道护器行走试心潮",
+      "predicate": "核心问心标准",
+      "object": "唯问出剑者是否只斩恶念、守护微末人间灯火",
+      "entry_id": "macro.global.sword_walker_hearth_trial",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "北海冰原百年极光暖潮",
+      "predicate": "代表盛事",
+      "object": "大雪九重金翠极光垂落半月，正魔与苍雪古部共赴踏雪论道会且星鲸巡岸报平澜",
+      "entry_id": "macro.beihai.aurora_century_thaw_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "南蛮建木祖林百年灵潮",
+      "predicate": "代表盛事",
+      "object": "春分古瘴自退三百里，万妖圣庭开外谷并与百族共办迎春舞与百草斗蛊宴",
+      "entry_id": "macro.nanman.jianmu_century_blossom_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "同醉碑堤冬雾守夜",
+      "predicate": "正魔协作",
+      "object": "镜水严寒冻雾夜，青霄正道与云裳等魔道弟子并肩沿堤悬灯熬姜汤，以烟火陪坐助受寒游历者化霜",
+      "entry_id": "macro.dongcang.jingshui_frost_thaw_lantern_night",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "外海百年龙潮与星标会",
+      "predicate": "协同护航机制",
+      "object": "东溟龙宫巡海卫与渔港船帮共点百余定涛航灯，开三十日潮信海市并押后送帆",
+      "entry_id": "macro.global.outer_sea_dragon_tide_beacon",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大典微服观礼使",
+      "predicate": "职守边界",
+      "object": "佩敛息星符护场防外扰，绝不干预当代青年胜负与机缘",
+      "entry_id": "macro.zhongtian.kunlun_cloud_envoy_watch",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "天衍初年四正节气",
+      "predicate": "盛潮变化",
+      "object": "春分、夏至、秋分、冬至四正节气灵息余韵较前纪各延三昼夜",
+      "entry_id": "macro.zhongtian.tianyan_twenty_four_terms_surge",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "天衍盛纪初年灵潮",
+      "predicate": "万年周期特征",
+      "object": "二十四灵节气灵息丰沛温和，伴随九星连渡渐近与九秘境温和吐纳",
+      "entry_id": "macro.global.tianyan_rising_tide_stars",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太古残阳映星海",
+      "predicate": "外海应潮异变",
+      "object": "沉没古神城邦珊瑚礁退水传钟，望星孤岛遗族借折影校准先祖旧星图",
+      "entry_id": "macro.global.primordial_sunset_outer_sea_resonance",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太微外堤星灯换哨",
+      "predicate": "防倦铁律",
+      "object": "轮值天仙不得连守外堤超过两轮，卸哨必赴青灯小院吃茶并领敛息星符归乡破除清冷倦意",
+      "entry_id": "macro.zhongtian.taiwei_levee_lamp_rotation",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太微星海守堤规制",
+      "predicate": "日常值守准则",
+      "object": "由轮值天仙于九霄之外静默巡望核灯，细微寒波当场化散，不向下界征兵或散布恐慌",
+      "entry_id": "macro.global.dujie_stilltide_mirage_and_levee",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "守堤古阵五脉合列",
+      "predicate": "盛世化用",
+      "object": "战后攻伐全阵封存万象录阁，其护脉引温之理化入四域正魔合演试心阵与防汛护堤阵",
+      "entry_id": "macro.global.star_sea_five_lineage_levee_arrays",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "寒梅渡极夜并炉守渡",
+      "predicate": "守渡默契",
+      "object": "白毛冰雾封津时太微玄冰宫起冰壁挡风、孤星魔宗架星铁炭炉，免费施茶烤饼护旅人过津",
+      "entry_id": "macro.beihai.hanmei_polar_night_shared_hearth",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "寒门散修论剑席",
+      "predicate": "比试铁规",
+      "object": "实行同境压器抽签切磋，凭四海云驿荐信免资参试",
+      "entry_id": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "岁灯夜驿道传灯暖途",
+      "predicate": "接力尺度",
+      "object": "冬至夜四域官道每十里茶亭由正魔中立外院与乡邻接力烧灶留灯，供凡人信使与夜行游历者取暖借火",
+      "entry_id": "macro.global.winter_solstice_four_domains_relay_lamp",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "归墟南港雾钟校音会",
+      "predicate": "三雾辨识",
+      "object": "九歌琴师、青莲灯巡与妖庭长老合辨草木湿瘴、寻常海岚与外海无味冷岚，保障云舟渡航",
+      "entry_id": "macro.nanman.south_port_mist_chime_calibration",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "护器古韵归位旧仪",
+      "predicate": "辞任规矩",
+      "object": "功成后于旧地石坛奉还器韵，不立功名碑且绝不世袭",
+      "entry_id": "macro.global.guardian_walker_return_rite",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "断戟峡孤城死战",
+      "predicate": "历史结果",
+      "object": "守堤同舟纪西荒魔道先贤燃尽心火与长戟独抵城门至黎明，护得孤城数万凡人安眠无伤",
+      "entry_id": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "断戟峡碑林拭碑俗",
+      "predicate": "通行礼数",
+      "object": "霜降与冬至入林拭碑献热茶须下马卸刃，严禁高声喧哗、碑间私斗或私拓碑纹牟利",
+      "entry_id": "macro.xihuang.duanjixia_stele_autumn_sweep",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "昆仑问道大典",
+      "predicate": "三大雅席",
+      "object": "分设天骄论剑榜、万古玄谈与百艺造化大展三席",
+      "entry_id": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "昆仑问道大典",
+      "predicate": "举办周期与节气",
+      "object": "每五十载秋分澄霄明于昆仑问道原连办九十日",
+      "entry_id": "macro.zhongtian.kunlun_grand_assembly_chronicle",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星海远堤三钟静报",
+      "predicate": "协同主体",
+      "object": "太微巡天、东溟龙宫与万妖圣庭以不入凡耳的深海云路暗钟三响互核哨位平安",
+      "entry_id": "macro.global.levee_bell_silent_echo_accord",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "望星孤岛织网人",
+      "predicate": "远洋传讯法",
+      "object": "察觉星丝网失暖即系避雾双结麻绳于白羽星鸥足踝，通知近洋渔舟安歇避寒两潮",
+      "entry_id": "macro.global.stargazer_isle_net_drift_record",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "极北冰原残锋暖沟",
+      "predicate": "联合维护",
+      "object": "太微玄冰宫与孤星魔宗每冬结伴巡炉验冰、插立红穗木标，护持牧民雪橇避开脆冰",
+      "entry_id": "macro.beihai.north_iceplain_halberd_shard_echo",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "极海渔灯避风港老灯夫",
+      "predicate": "反季寒雾应对",
+      "object": "见界碑礁铜铃无盐结霜即挂三盏琥珀绕航灯指路，并放海鸥通知东溟巡海卫测温疏流",
+      "entry_id": "macro.global.waihai_far_mist_lantern_watch",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "正魔游历遇寒递灯行规",
+      "predicate": "救护底线",
+      "object": "荒野遇同道结霜或灼身不论正魔皆可递灯护营至天明，严禁趁危窥法夺宝或强逼改投门墙",
+      "entry_id": "macro.global.zhengmo_heartfire_rescue_compact",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "润脉司灵脉微寒岁检",
+      "predicate": "修补方式",
+      "object": "巡脉官微服以温玉针查验边陲井温，补种暖根灵草与导温阵石，绝不封井误农",
+      "entry_id": "macro.zhongtian.runmai_vein_chill_inspection",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "渡劫山下护灯送行例",
+      "predicate": "行为边界",
+      "object": "同门师友仅在十里外山坡点亮凡俗油灯备茶守候，绝不闯入雷阵替渡劫者作答",
+      "entry_id": "macro.global.ninth_inquiry_ashlight_threshold",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "渡劫试心寂潮远影",
+      "predicate": "触发边界",
+      "object": "仅在渡劫境九重天雷散尽后的第九问永恒关隘显露远景，绝不降临扰动盛世凡尘",
+      "entry_id": "macro.global.dujie_stilltide_mirage_and_levee",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "灵潮花雨",
+      "predicate": "对失衡道心的效用",
+      "object": "温润灵露可助心火灼身者得静水、令道心结霜者感春风",
+      "entry_id": "macro.zhongtian.flower_rain_pillar_breath",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "烈红缨",
+      "predicate": "战道护器行走身份边界",
+      "object": "仅属战道潜在候补之一，与镇岳老兵及北海散修全然平等",
+      "entry_id": "macro.global.war_walker_ironbone_trial",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "百艺护器行走共鸣潮",
+      "predicate": "核心感应条件",
+      "object": "不问师承品阶，唯重开源传艺与济世救民而不囤奇居货",
+      "entry_id": "macro.global.arts_walker_compassion_trial",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西荒熄火赤原百年灵潮",
+      "predicate": "代表盛事",
+      "object": "夏至地火温醇，昭阳与赤霄共护胡杨古渠并齐开演武台与星漠夜市",
+      "entry_id": "macro.xihuang.red_plain_century_fire_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "观星司极远星幕季勘",
+      "predicate": "核报流程",
+      "object": "四立之夜测得微寒须经东苍星阵阁与外海潮信三复核定后方密呈太微，未核前不改人间历书",
+      "entry_id": "macro.zhongtian.guanxing_far_rim_anomaly_ledger",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镇岳武院与赤霄魔殿",
+      "predicate": "百年旧约",
+      "object": "每逢百年岁末互赠百坛西荒淬体烈酒，先祭断戟峡无名碑林再共饮三碗，饮罢各归山门不夸旧功",
+      "entry_id": "macro.xihuang.duanjixia_siege_and_century_wine",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "问道原万古玄谈",
+      "predicate": "辩场底线",
+      "object": "不许以修为灵压逼人缄口，严禁轻蔑贬斥他脉道途",
+      "entry_id": "macro.zhongtian.wendaoyuan_eternal_debate",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "问道原三脉迎宾仪注",
+      "predicate": "席次原则",
+      "object": "人族诸宗、万妖圣庭与东溟龙宫行四环错席平礼而不分主从",
+      "entry_id": "macro.zhongtian.wendaoyuan_three_pulse_protocol",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "问道大典百艺造化大展",
+      "predicate": "夺魁拓谱规约",
+      "object": "夺魁名器由公证院封册并公开非秘传工序供四域工坊临摹",
+      "entry_id": "macro.zhongtian.wendaoyuan_hundred_arts_exhibition",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "陈远舟",
+      "predicate": "问道大典名局实绩",
+      "object": "持旧铁剑以四海云驿基础剑诀在白玉台战平名门俊杰",
+      "entry_id": "macro.zhongtian.wendaoyuan_mortal_bone_stage",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "高境渡劫携旧物定温例",
+      "predicate": "效力界限",
+      "object": "寻常凡俗旧物不能抵挡天雷，只用于在寂冷试心幻象中唤回真实记忆、守住心火微温",
+      "entry_id": "macro.global.heartfire_anchor_against_cold_illusion",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

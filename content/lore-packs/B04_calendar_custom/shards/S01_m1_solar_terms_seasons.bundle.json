@@ -1,0 +1,1987 @@
+{
+  "entries": [
+    {
+      "id": "custom.global.term_lichun",
+      "title": "立春灵脉醒",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "天衍灵历春之首气，五域地脉解冻回暖，四域农桑采药、清渠晒物与山门开春试剑俱循土候启岁，历官只授天时不涉凡朝政事。",
+      "content_core": "立春灵脉醒居天衍灵历二十四灵节气之首，自中天观星司岁末颁历昆仑问道原后，五域地脉随此气次第解冻，浅井与灵泉水线回升。四域农桑与时令茶膳各循土候开岁：东苍千镜水国与扶风青原试水开渠，农家剥早笋熬春米粥待邻里；西荒瑶光绿洲道清掏坎儿灵渠淤沙，候雪水南下；南蛮丹穴药谷药农备清茶鲜花敬山后入坡，查验越冬草根萌芽；北海北冥雪国冰层未消，苍雪古部只开窗透气、在暖泉旁试探冰下水势。各域山门多选此日辰时开春试剑，然历法只授农时海汛，绝不插手凡国赋税与乡里政事。若遇倒春寒霜，药农与田户可自行延后七日动土，观星古教星祝只记天象不强催农期。",
+      "content_secret": "观星司历代掌历执事另藏一份立春寅时脉录。此气用玉尺校准五域地骨潮汐时，除记寻常灵压涨落，还暗录自昆仑地心传向四极的极微脉颤。秘卷载明，那记脉颤乃诸根天柱岁首同步吐出的一息初温，若某域回响迟滞逾半刻，润脉司便须悄派人手查验外围旧阵有无淤塞。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "season": 0,
+        "solarTerm": 0,
+        "custom": "四域按土候开岁：东苍试水开渠煮春笋粥，西荒清掏坎儿灵渠，南蛮入坡查验越冬药根，北海探暖泉水势，各宗多于辰时开春试剑。",
+        "etiquette": "颁历星祝只传农时海汛，不涉凡朝政事；乡社开坡只献清茶鲜花，遇倒春寒可自行延后七日动土，历官不强催。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          0
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "立春灵脉醒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "立春",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "开岁颁历",
+          "kind": "alias",
+          "weight": 0.7
+        },
+        {
+          "key": "春笋粥",
+          "kind": "alias",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "custom.dongcang.term_yushui",
+      "title": "雨水润青芽",
+      "category": "calendar_custom",
+      "region": "dongcang",
+      "location_id": "wy-v07-geo-008",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "东苍千镜水国与沧澜大江春雨绵细，镜湖冰消茶萌，农家浸选青莲灵米谷种、取竹槽檐雨烹陈茶，茶园只培土不早摘嫩芽。",
+      "content_core": "雨水润青芽行至东苍千镜水国与景明古朝沿江水乡，湖面残冰尽化，细雨连绵数日，镜水灵茶茶树初吐青芽，农家也在此气浸选青莲灵米谷种。沧澜仙城与水乡坊市盛行取初春檐雨烹旧年陈茶，茶客评此水轻甘不涩；造船坊与渡口船工趁春汛未大，重新刷补楼船船底桐油。茶园农约分明：雨水节气只许松土培肥、修剪枯枝，不许提前掐采嫩芽，早摘一茬会伤茶树灵根，导致谷雨头茶灵气骤减。取雨水烹茶也讲分寸，须待落雨半刻洗净瓦尘后，再用青竹槽接取净水。若浓雾锁江，沧澜大江客船一律泊岸候晴，散修雇舟不可强催船夫冒雾启航。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 0,
+        "solarTerm": 1,
+        "custom": "东苍水乡浸选青莲灵米谷种、给镜水灵茶松土培肥，船工补刷楼船桐油，茶肆接竹槽春雨烹旧年陈茶。",
+        "etiquette": "接檐雨须弃初落半刻挟尘水；雨水节气茶园禁掐嫩芽；浓雾锁江时楼船停泊候晴，旅人不强催开船。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          1
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "雨水润青芽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雨水",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "春雨烹茶",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_jingzhe",
+      "title": "惊蛰青雷动",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "五域初春青雷滚过东南云嶂，蛰伏灵虫与浅层灵脉随之震醒，各宗检修阵眼并停课稳息，凡间炒豆芽称咬惊雷。",
+      "content_core": "惊蛰青雷动之时，五域头几声春雷多自东南青冥云嶂一带滚开，声低而沉，震醒冬眠的灵虫、地蚓与浅层灵脉。四域山门阵堂通常趁此气清查护山小阵与聚灵阵眼，换掉冬日冻裂的散晶碎块，免得灵脉骤涌撑破阵纹；丹房与器坊也检查地火口通气。凡间村镇则架铁锅炒香黄豆与青米芽，分给孩童嚼食，俗称“咬惊雷”，图一年筋骨硬朗。春雷初震的三日里，刚开灵的林间幼兽与炼气初阶小辈容易气息浮躁，各宗执事多半提前敲钟停歇外功切磋，改让弟子静坐吐纳，也不许未筑基者借春雷试炼雷法或硬冲关口，以免引雷反伤经脉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 0,
+        "solarTerm": 2,
+        "custom": "四域山门清查阵眼更换裂石、疏通丹炉地火口；凡间村镇炒黄豆与米芽给孩童嚼食，俗称咬惊雷。",
+        "etiquette": "青雷初动三日内，宗门多停外功比试改静坐稳息，禁炼气小辈借春雷硬试雷法或仓促冲关。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "惊蛰青雷动",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "惊蛰",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "咬惊雷",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.nanman.term_chunfen",
+      "title": "春分万灵苏",
+      "category": "calendar_custom",
+      "region": "nanman",
+      "location_id": "wy-v07-geo-017",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "昼夜平分，南蛮丹穴药谷百草吐蕊，青鸾百药城与彩云百族邦开春分采药与百草宴，严守采叶留根旧约，十年一开深谷外围。",
+      "content_core": "春分万灵苏正值昼夜均分，南蛮丹穴药谷、句芒林与九歌灵渊百草吐蕊，草木灵息绵长温润。青鸾百药城、织星蛊寨与彩云百族邦共启春分采药与万灵百草斗蛊宴，比的是谁家灵草生机更盛、灵蛊更温润活人，绝不作毒斗伤生；村社渡口山神古祠只献山茶新花与清茶，不杀牲也不收香火银钱。每逢十载春分，丹穴药谷深处古药林外围会温和敞开半月，许炼气与筑基采药人入外围采风拓方。采药行规铁板钉钉：须守采叶留根、取果留籽，拔光幼苗者会被百草药王谷与织星灵蛊宗记入灰册，十年内禁领入谷腰牌；若在林中撞见自行挪步避涝的古药树，旅人只可退开三丈遥拜，不得拦路刻剥树皮。",
+      "content_secret": "百草药王谷与万妖圣庭长老私下共管一册十载春分地气簿。深谷外围每逢十载温和敞开半月，实因沉睡丹医圣脉借昼夜均分之机外泄一缕药韵，唤醒树皮暗藏经络纹路的奇木挪步指方；若遇凡村大疫缺药，外谷甚至会在春分子夜提前透出半缕药雾，引仁善采药人寻得救命良草。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "season": 0,
+        "solarTerm": 3,
+        "custom": "南蛮丹穴药谷与九歌歌城办春分百草宴、对歌饮百花回春蜜，药农领腰牌入林采春草，十载春分古药林外围敞开半月。",
+        "etiquette": "古祠只献鲜花清茶不杀牲；采药须采叶留根、取果留籽，违者入灰册十年禁入；遇挪步古药树退避三丈，禁剥树皮。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "春分万灵苏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "春分",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "春分采药",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_qingming",
+      "title": "清明寄青灯",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "五域清风朗日，凡俗与修士往传灯先贤祠、断戟峡无名碑及海员碑拭尘献青松清茶，入夜放水灯默念故人名姓而不焚纸惊林。",
+      "content_core": "清明寄青灯逢天朗气清，五域百姓与各宗修士结伴踏青，顺道清扫各地传灯先贤祠、西荒断戟峡无名碑林及南蛮归墟南港海员纪念碑。与冬至檐下点青灯迎归人不同，清明之灯重在寄念已逝师长、故友与当年护城无名侠士：白日以山泉拭碑、摆青松枝与新茶，入夜折素纸水灯置入溪河任其顺流远去，寄灯者只低声念故人名姓，不作高声哭丧。各处碑林与山祠严禁焚烧纸钱冥箔，以免火星惊扰林间草木山灵，改用柳条、野花与一杯净水致意。过路散修若顺手替无名墓碑抹去风沙，守碑老卒或祠祝通常会赠一包炒青麦或野菊干花相谢。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 0,
+        "solarTerm": 4,
+        "custom": "四域踏青扫碑、向传灯先贤祠与海员纪念碑献青松清茶，入夜折素纸青灯放流溪河追念故人。",
+        "etiquette": "碑林古祠禁烧纸钱惊扰草木，以山泉、青松与新茶致意；放灯时默念故人姓名，不喧哗哭祭。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          4
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "清明寄青灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清明",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "放水灯",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.dongcang.term_guyu",
+      "title": "谷雨灵茶香",
+      "category": "calendar_custom",
+      "region": "dongcang",
+      "location_id": "wy-v07-geo-009",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "东苍青溪书城十里长堤漫开新茶清香，镜水灵茶采摘头茬雨前芽，万里云舟依历自沧澜仙城启春航赴南蛮青鸾百药城。",
+      "content_core": "谷雨灵茶香是东苍春末最富文气的节气。雨润土肥，镜水灵茶正式开园采摘头茬雨前芽，焙茶清香漫过青溪书城十里长堤。太虚书院弟子、景明古朝秀才与过路散修沿堤设竹桌品新茶、对诗句，茶铺备松烟墨与素笺供客随意题咏。同一时辰，天海万宝楼与天机星阵阁合营的万里云舟自沧澜仙城起锚，越过青冥云嶂直航南蛮青鸾百药城，船客多以中品灵石澄石购票。采头茶须守旧法：卯时露珠未干前以竹剪轻摘，绝不用铁剪沾芽，否则茶汤带涩。云舟甲板茶阁只论茶品诗心，不论出身门第，登舟佩剑客须先封鞘挂牌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 0,
+        "solarTerm": 5,
+        "custom": "青溪书城十里长堤采焙头茬镜水灵茶并开谷雨茶会，万里云舟自沧澜仙城启春航越青冥云嶂赴青鸾百药城。",
+        "etiquette": "雨前灵茶须卯时用竹剪采摘忌铁器；云舟甲板茶阁不问门第高低，登舟携兵刃者须封鞘挂牌。"
+      },
+      "bind_json": {
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          5
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "谷雨灵茶香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "谷雨",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "谷雨茶会",
+          "kind": "alias",
+          "weight": 0.7
+        },
+        {
+          "key": "头茬镜水茶",
+          "kind": "alias",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "custom.nanman.term_lixia",
+      "title": "立夏南风暖",
+      "category": "calendar_custom",
+      "region": "nanman",
+      "location_id": "wy-v07-geo-019",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "暖湿南风拂入九歌灵渊与彩云百族邦，竹楼悬艾草香囊、早市蒸五色草木染饭，织星蛊寨轻缫头季织梦灵丝并备避瘴药丸。",
+      "content_core": "立夏南风暖起于南蛮，暖湿山风吹入九歌灵渊与彩云百族邦，竹木吊脚楼檐角齐齐挂起艾草、薄荷与干花缝制的防瘴香囊。九歌歌城山间早市热气腾腾，阿婆以枫叶、黄花与紫蓝草汁浸蒸五色染饭，配鲜菌汤待客；句芒林边的织星蛊寨此时开始轻缫头季织梦灵丝，并给新孵的星蝶灵蛊换铺嫩桑叶。立夏前后低洼河谷常起晨瘴，凡人旅者与炼气小辈进山通常先在渡口药棚领一粒百草药王谷配制的避瘴丸，待午时日头散雾后再涉溪赶路。缫取织梦灵丝也有禁忌，须等灵蚕自行吐完满茧方能温水轻抽，强扯活茧会折损灵丝宁神清梦之效。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 6,
+        "custom": "南蛮竹楼悬驱瘴香囊，早市蒸五色草木染饭待宾，织星蛊寨轻缫头季织梦灵丝并给星蝶灵蛊换新叶。",
+        "etiquette": "低谷起晨瘴时低阶旅人须佩避瘴丸候雾散涉溪；缫取织梦灵丝须待蚕吐满茧，忌强扯活茧伤灵。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          6
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "立夏南风暖",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "立夏",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "五色染饭",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_xiaoman",
+      "title": "小满灵穗盈",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "四域青莲灵米与耐旱灵麦抽穗灌浆，农家检修水车暗渠，坊市备苦丁莲心汤清暑，御器过境修士须避青苗拉高飞线。",
+      "content_core": "小满灵穗盈之际，东苍水田里的青莲灵米与西荒、南蛮坡地上的耐旱灵麦相继抽穗灌浆，籽粒饱满初盈却尚未成熟。景明古朝农夫踩动水力翻车调匀田水，瀚海诸国护渠人逐段查验地下暗渠水闸，防骤旱或积涝伤穗。四域坊市茶肆端出苦丁莲心汤与凉拌嫩苦菜，行商与赶路散修喝上一碗可消初夏心烦；天海万宝楼各分号也在此时核对夏粮预购簿，先付两成散晶定金稳住粮价。此时谷穗极嫩，各地乡约禁放牛羊与开灵幼兽近田；筑基以上修士御剑或乘器掠过农庄时，通常须拉高十丈或绕官道飞行，免得御风罡气吹倒整片青穗。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 7,
+        "custom": "四域农家检修水车暗渠护青苗灌浆，坊市茶肆供应苦丁莲心汤，天海万宝楼登记夏粮预收定金。",
+        "etiquette": "谷穗未熟时禁牧群近田；御剑乘器经过农庄须拉高十丈或绕官道，严防罡风压折青穗。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          7
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "小满灵穗盈",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "小满",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "苦丁莲心汤",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.nanman.term_mangzhong",
+      "title": "芒种药香浓",
+      "category": "calendar_custom",
+      "region": "nanman",
+      "location_id": "wy-v07-geo-017",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮丹穴药谷与横断万药岭药林熟香漫谷，青鸾百药城开灶慢火熬膏，百族割取百花回春蜜换货，采药严分阴阳时辰。",
+      "content_core": "芒种药香浓时，南蛮丹穴药谷与横断万药岭山风一过，满谷皆是当归、青蒿与灵花成熟气息。青鸾百药城百余座药坊齐齐砌灶晒草熬膏，彩云百族邦割取头批百花回春蜜封入青陶罐，候西荒星驼商队翻岭换取陨铁、盐巴与胡杨木器。药农采收严守阴阳时辰：喜阳根茎必在午时日盛摘取，阴湿奇菌须在黎明露重前收筐，错时采摘会令药力折半。煎炼补脉药膏须以山泉柴火慢熬三昼夜，药童轮班扇风不得离灶；若有人图快偷用烈火灵焰急催，药膏焦苦发涩，百草药王谷验货执事尝出一星焦味便会整批退回。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 8,
+        "custom": "青鸾百药城开灶晒草熬膏，彩云百族邦割封头批百花回春蜜，筹备与翻越横断万药岭的商队互市。",
+        "etiquette": "采药严分阳草午采、阴菌晨收；慢火熬膏须守三昼夜，忌用烈火灵焰急催损药性。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          8
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "芒种药香浓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "芒种",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "芒种熬膏",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.xihuang.term_xiazhi",
+      "title": "夏至赤霄燃",
+      "category": "calendar_custom",
+      "region": "xihuang",
+      "location_id": "wy-v07-geo-013",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "白昼最长，西荒熄火赤原地热升腾，神火百炼坊与赤霄魔殿开赤霄大炉锻兵淬骨，午后商旅歇驼避暑，炉坊严防燥火伤神。",
+      "content_core": "夏至赤霄燃为全年昼长之极，西荒熄火赤原地底积热顺赤沙升腾，正午沙面烫足，却恰是西荒锻兵淬骨的头等天时。神火百炼坊与赤霄魔殿借这股天地阳炎连开七日赤霄大炉，以天外陨铁与赤霄神金锻打枪戟重兵；镇岳武院枪修与赤霄战修则选晨昏凉风登台切磋，战罢共饮一坛淬体古酒。盛夏酷热自有规矩：午后两个时辰官道热浪灼人，瀚海诸国商旅一律入绿洲歇驼，喝咸奶茶、吃井镇沙瓜并查验坎儿灵渠蓄水；大炉锻师须常备清凉散与雪茶润肺，若魔修性烈气血躁灼仍硬守正午火口，坊中长老会当场收走铁锤，令其退入阴廊静坐散火。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 9,
+        "custom": "神火百炼坊与赤霄魔殿借地热连开七日大炉锻兵，战修晨昏淬体饮淬体古酒，瀚海商旅正午歇驼吃沙瓜饮咸奶茶。",
+        "etiquette": "午后两个时辰大漠商队避暑歇脚；炉前须备清凉散防燥火攻心，气血躁灼者由长老勒令退廊静坐。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          9
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "夏至赤霄燃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夏至",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "赤霄大炉",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.dongcang.term_xiaoshu",
+      "title": "小暑流萤渡",
+      "category": "calendar_custom",
+      "region": "dongcang",
+      "location_id": "wy-v07-geo-008",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "东苍千镜水国夏夜苇荡流萤成片，景明古朝画舫纳凉食凉菱绿豆汤，散修泛舟湖心避燥养息，稚童赏萤子时前须放归荷塘。",
+      "content_core": "小暑流萤渡时，东苍千镜水国与沧澜大江白昼闷热蝉鸣不绝，入夜后苇荡与白莲池面却浮起成片清冷萤火，水乡百姓唤作“流萤渡”。景明古朝家家搬竹椅坐临水长廊，摇蒲扇吃冰井绿豆汤与凉拌嫩菱角；运河画舫收起喧闹锣鼓，改吹轻笛冷泡镜水陈茶。不少炼气与筑基散修趁夜风凉爽，租一叶扁舟泊在湖心吐纳消暑，防止闷热扰动灵台。水乡护生习俗甚严：孩童捉流萤只许装入透风细竹笼赏玩半夜，子时前必须放回苇塘；夜游画舫不得向莲塘倾倒油污或燃放爆竹，违者会被巡河老渔户扣桨罚扫长堤三日。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 10,
+        "custom": "千镜水国入夜泛舟观萤纳凉，水乡食凉菱角与冰井绿豆汤，画舫改奏轻笛冷泡镜水陈茶。",
+        "etiquette": "稚童竹笼赏萤须于子时前放归苇荡；夜泊画舫禁倾油污与燃爆竹，违者由巡河渔户罚扫长堤。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          10
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "小暑流萤渡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "小暑",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "夜渡观萤",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_dashu",
+      "title": "大暑沧涛涌",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "盛夏四海大潮叠涌，听涛城与归墟南港听海神宫古钟提前三日鸣潮示警，东溟龙宫护渔舟安归，钟鸣期小船禁出海港免泊费。",
+      "content_core": "大暑沧涛涌是四海潮汐最盛的时节，暑气蒸腾海面，东溟苍海、南溟海域与极北海岸相继涌起数丈大潮。东溟海畔听涛城与南蛮归墟南港海崖上的听海神宫祝官日夜盯守玉漏，凡外海飓风巨浪将至，青铜潮汐古钟必提前三日长鸣，廊檐同时点亮海崖引路长灯；东溟龙宫水族也按潮信巡行近海暗礁外缘，护送渔舟稳返港湾。港埠海事规矩分明：古钟鸣警期间，未持远洋船牌的木船与私雇渔舟一律禁出港门，港署免收全部滞港泊费，并向避风渔户平价供应淡水米粮。唯有持急信的筑基以上修士轻舟可在祝官指明潮隙后贴岸潜行，风浪凶险自负。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 1,
+        "solarTerm": 11,
+        "custom": "四海迎盛夏大潮，听海神宫以玉漏测潮、鸣青铜古钟并点海崖长灯，东溟龙宫依潮信护送渔舟归港。",
+        "etiquette": "潮钟示警期小舟禁出港湾，港署免收泊费并平价供水粮；持急信修士贴岸潜行须先听祝官潮隙叮嘱。"
+      },
+      "bind_json": {
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          11
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "大暑沧涛涌",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大暑",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "潮钟护舟",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.dongcang.term_liqiu",
+      "title": "立秋剑风清",
+      "category": "calendar_custom",
+      "region": "dongcang",
+      "location_id": "wy-v07-geo-007",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "东苍青冥剑域暑退风清，白虹城剑修磨剑定意筹备千镜剑会，西荒至北海的万里云舟同日启秋航，城内严守入城落剑旧制。",
+      "content_core": "立秋剑风清拂过东苍青冥剑域，群峰晨雾散尽，山风转为清冽澄净，最利剑修砥砺剑意。白虹城内外剑声清越，青霄剑宗弟子、太虚书院游学剑客与散修纷至沓来，以清鸣剑玉细磨剑锋，为入秋后的千镜剑会与中秋灯诗夜热身；酒肆也开封新酿梨花白待客。按《天衍灵历》航期，自西荒瑶光天池城穿天柱赤脉往北海霜华不夜城的万里云舟也在立秋启秋航。白虹城与各剑庐严守入城落剑、进门卸兵旧制：御剑者须落步城外十里接引坪，城内青石街巷禁拔锋试招。初学剑者若贪追秋风锐势不顾吐纳节奏，易震伤腕脉，剑庐老匠见状多半先令其改练木剑十日稳息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 12,
+        "custom": "东苍青冥剑域与白虹城剑修以清鸣剑玉磨剑定意、筹备千镜剑会，酒肆开封梨花白，跨城万里云舟同日启秋航。",
+        "etiquette": "入城落剑进门卸兵，御空者落步十里接引坪，城巷禁试锋；初学剑者贪锐伤腕时改练木剑定息。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          12
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "立秋剑风清",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "立秋",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "秋风磨剑",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.xihuang.term_chushu",
+      "title": "处暑云天阔",
+      "category": "calendar_custom",
+      "region": "xihuang",
+      "location_id": "wy-v07-geo-012",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "西荒暑气退尽天高云阔，瑶光绿洲道晾晒葡萄干、烤麦饼，星驼商队系紧定风星铁铃启程翻越横断万药岭互通南蛮百货。",
+      "content_core": "处暑云天阔之时，西荒炽日收威，天幕澄高，瑶光绿洲道与赤沙天河两岸胡杨叶梢泛起浅金。瀚海诸国城邦晾晒头茬甜葡萄干，家家烤制厚实耐放的麦饼装入皮囊；西荒星驼商队逐头校准驼颈定风星铁铃，满载大漠火精、淬体古酒与胡杨灵木启程南下，准备翻越横断万药岭赴南蛮换取灵药奇菌与织梦灵丝。行商出关自有老礼：启程前必在绿洲城墙铜风铃下喝干一碗热咸奶茶辞行，并向守关执事报备伙计人数与大致归期。星驼商道重义轻利，沿途遇断水旅人或迷路散修，领队通常会分赠半囊净水并画明下口水井方位，绝不趁危抬价。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 13,
+        "custom": "瀚海诸国晒葡萄干、烤麦饼备干粮，西荒星驼商队整铃启程翻越横断万药岭，运大漠火精与古酒赴南蛮互市。",
+        "etiquette": "出城须于铜风铃下饮咸奶茶辞行并向守关执事报备归期；途中遇断水旅人赠半囊清水指路，不趁危索价。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          13
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "处暑云天阔",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "处暑",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "星驼秋行",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.nanman.term_bailu",
+      "title": "白露凝瑶液",
+      "category": "calendar_custom",
+      "region": "nanman",
+      "location_id": "wy-v07-geo-018",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮句芒林与九歌灵渊秋夜转凉，宽叶幽兰凝结灵露瑶液，织星蛊寨寅卯采露喂蛊配秋茶，每树只取三分之一留润林鸟。",
+      "content_core": "白露凝瑶液入秋转凉，南蛮句芒林古木宽叶与九歌灵渊崖兰花瓣凝满微凉灵露，山民唤作“瑶液”。黎明雾重之时，织星蛊寨采露女提青瓷小壶轻扫叶尖，一分留喂将要蜕翅的星蝶灵蛊，一分送往九歌琴阁与百草药王谷配制润喉清神的白露秋茶；彩云百族邦则收割山坡晚稻，摘野果入坛酿秋酒。采集瑶液卡死时辰与份量：朝阳一出露气即散，须在寅末卯初雾未消前收完，且每株古木最多取外叶三分之一，留余露滋润树根与林间飞鸟。坊市买白露茶须认准药王谷或蛊寨火漆木印，兑井水掺假者一经查实，早市行会立时逐出摊位。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 14,
+        "custom": "织星蛊寨黎明采叶尖瑶液喂养星蝶灵蛊并配白露秋茶，彩云百族邦收晚稻、摘野果酿秋酒。",
+        "etiquette": "采露须在寅末卯初雾未散前完事，每树只取三分之一留润根鸟；秋茶认火漆木印，掺假者由早市行会除名。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "白露凝瑶液",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白露",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "白露秋茶",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.xihuang.term_qiufen",
+      "title": "秋分澄霄明",
+      "category": "calendar_custom",
+      "region": "xihuang",
+      "location_id": "wy-v07-geo-015",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "秋分夜西荒望星镇与千灯丹霞岭星辉低垂，观星古教登台测算授历，沙丘开秋分星漠夜市，亦是五十载昆仑问道大典启幕正期。",
+      "content_core": "秋分澄霄明昼夜复归均平，西荒坠星西极漠与千灯丹霞岭纤云不染，满天星辉低垂明澈。望星镇与丹霞岭的观星古教星祝身披玄青银星长袍，执浑天仪与长灯登台校测星位，白日无偿教大漠子弟识字算历，入夜合奏古雅《星辰迎晓曲》；镇外沙丘燃起胡杨灵木火把开秋分星漠夜市，正魔散修同席换宝谈笑。每逢五十载秋分，中央昆仑问道原钟磬齐鸣，人族各宗、万妖圣庭与东溟龙宫三脉同赴昆仑问道大典。观星台秋分夜向外客敞开低阶观星廊，只禁喧哗与举强火把晃目，不收香油钱；夜市大宗换宝须请天海万宝楼或公证人作保，严禁私斗掀摊。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 15,
+        "custom": "西荒望星镇与千灯丹霞岭观星古教登台校星、奏星辰迎晓曲，沙丘开秋分星漠夜市；五十载秋分昆仑问道原启问道大典。",
+        "etiquette": "观星廊向旅人免费开放，禁喧哗与强火晃眼；夜市大宗交易请万宝楼或公证人作保，场内禁私斗。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "秋分澄霄明",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "秋分",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "秋分观星",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.beihai.term_hanlu",
+      "title": "寒露雁南渡",
+      "category": "calendar_custom",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "北海鲲鹏渡与北溟寒海秋风凛冽、候鸟南迁，苍雪古部赶驯鹿转场暖泉谷并检修地火暖庐，渔港囤干鱼与星鲸骨玉备冬。",
+      "content_core": "寒露雁南渡临至北海，鲲鹏渡与北溟寒海秋风转厉，礁石结出白霜，候鸟成阵南飞，近海漂起初冰。苍雪古部牧人趁大雪未封山路，驱驯鹿与雪狼群转场至背风暖泉谷地，逐座清扫沉降式地火暖庐的烟道、厚裹皮帘；沧冥道宗海岸与渔社收回远洋大网，将晒透的寒海鱼干、海带与星鲸骨玉入窖封存。寒露后近岸海水刺骨，未筑基或未穿御寒厚衣的旅人不宜独涉冰滩。古部转场时会在岔路口插起绑红布的骨杖标出暖泉方位，过路行客借宿暖庐不付灵石，通常帮主家劈一捆松柴或留半包茶叶盐块作答礼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 16,
+        "custom": "苍雪古部赶驯鹿转场暖泉谷、清修地火暖庐烟道，北海渔社收远洋大网，囤鱼干与星鲸骨玉入窖。",
+        "etiquette": "寒露后低阶旅人不独涉冰滩；借宿地火暖庐不收灵石，客多以劈柴或赠茶盐还礼，出门随手掩紧皮帘。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          16
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒露雁南渡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒露",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "暖庐备冬",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_shuangjiang",
+      "title": "霜降秋实敛",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "四域灵稻晚药悉数归仓，商道迎来岁账大结，寻常货殖按四品灵石清偿，重器妙方则于公证人前验火核销人情契。",
+      "content_core": "霜降秋实敛落霜满陌，四域灵稻、耐旱灵麦与晚季灵药尽数归仓封窖，五域农桑收尾，万商道同步迎来年度清账大期。东苍青莲灵米、西荒赤霄神金、南蛮药膏蜜罐与北海寒海明珠在天海万宝楼与坊市集中交割，寻常账目依“散晶买茶、澄石乘舟、蕴华压箱、太髓传家”四品灵石结清；涉及高难丹方、奇金或法宝重铸的旧约，则多在霜降请百草药王谷、天机星阵阁、神火百炼坊或隐世圣手公证人验看核销「人情契」。核销规矩严明：人情契以双方心火微息印入玉简素绢，须契主亲临或持原印信物当面验火，履约后当场焚绢留灰，绝不许转手充作债票买卖；若因闭关远行误期，提前递信公证人即可顺延至来年霜降。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 2,
+        "solarTerm": 17,
+        "custom": "四域灵稻药材归仓封窖，万宝楼与各地坊市以四品灵石结清岁账，大宗丹器旧约请圣手公证人集中核销人情契。",
+        "etiquette": "核销人情契须当面验心火微息，履约即焚绢留灰，严禁转卖作债票；因闭关远行误期可递信公证人顺延一年。"
+      },
+      "bind_json": {
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          17
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜降秋实敛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜降",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "人情契核销",
+          "kind": "alias",
+          "weight": 0.7
+        },
+        {
+          "key": "秋收结账",
+          "kind": "alias",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "custom.beihai.term_lidong",
+      "title": "立冬藏灵息",
+      "category": "calendar_custom",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "北海玄冥寒川封冻，天地灵息转入内敛，雪域宗门缩减外务静养心火，苍雪古部支铜锅酿雪松果酒，远行客须领暖玉路牌。",
+      "content_core": "立冬藏灵息一至，北海玄冥寒川渐次封冻，万里雪原灵气由舒放转为深藏，最利静坐固基、梳理全年修行所得。太微玄冰宫、沧冥道宗与幽烛断崖孤星魔宗多在此气缩减外务，只留轮值弟子照看风雪官道暖亭，余众闭户温养心火；苍雪古部家家支起铜锅，用雪松果与山蜜熬酿滚烫冬酒，围火塘吹骨笛唱先祖踏雪护族之歌。立冬后北海暴雪常封冰道，万里云舟班次减半，急需出城赶路的旅人须在霜华不夜城驿站登记去向并领一枚暖玉路牌，以免失陷风雪。此气修习忌急进强冲，门中长老察觉弟子吐纳浮躁，多半先赐一盏热雪茶令其歇功三日。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 3,
+        "solarTerm": 18,
+        "custom": "北海诸宗闭户敛息静修并留弟子守风雪暖亭，苍雪古部铜锅酿雪松果酒，围火塘吹骨笛吟护族古歌。",
+        "etiquette": "暴雪封道期远行客须于霜华不夜城驿站登记领暖玉路牌；立冬静修忌强冲破境，躁者停功饮热茶三日。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          18
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "立冬藏灵息",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "立冬",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "雪松果酒",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.xihuang.term_xiaoxue",
+      "title": "小雪落银梢",
+      "category": "calendar_custom",
+      "region": "xihuang",
+      "location_id": "wy-v07-geo-014",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "西荒千灯丹霞岭与镇岳关飘落初雪，红岩覆白，边关温酒炙肉扫阶，神火百炼坊借干冷雪风过滤沙砾后为灵器淬锋。",
+      "content_core": "小雪落银梢之际，西荒千灯丹霞岭、神火城与镇岳关外飘下入冬初雪，细雪停在赤红丹霞岩脊与胡杨枯梢上，红白分明。镇岳武院与赤霄魔殿边塞守卒趁雪势未大扫净关隘石阶，入夜燃胡杨炭炙羊肉、温淬体古酒互敬取暖。神火百炼坊的老锻师独爱小雪夜干冽寒风，选新出炉的赤霄神金剑胚引入滤沙风廊急冷淬锋，行内称“落银淬锋”，所得刃口寒韧兼备。西荒初冬干寒多变，正午仍偶起劲风扬沙，行客上路不可贪图日头暖意卸去防风面巾；风廊淬锋必经细阵滤净浮沙，若学徒图省事露天迎风淬刃，细沙嵌进铁胎便会毁掉整把兵坯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 3,
+        "solarTerm": 19,
+        "custom": "西荒边关扫阶炙肉温古酒，神火百炼坊引干冽雪风入滤沙风廊为新锻灵器落银淬锋。",
+        "etiquette": "初冬行漠仍须备防风面巾；落银淬锋须经风廊滤净浮沙，严禁学徒图快露天淬刃毁坯。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          19
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "小雪落银梢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "小雪",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "落银淬锋",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.beihai.term_daxue",
+      "title": "大雪极光垂",
+      "category": "calendar_custom",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "北海北冥雪原夜空垂落斑斓极光，霜华不夜城点亮万盏暖焰冰灯，太微玄冰宫烹极光凝露热茶，启极光踏雪论道会。",
+      "content_core": "大雪极光垂降临北海，北冥雪国千里冰封，夜穹却垂落青紫金绿交织的北冥极光，将玄冥冰城即霜华不夜城的冰雕长街映照得亮如白昼。城中百姓以万年净冰雕出玲珑灯罩、内置长明暖焰，万盏冰灯沿街排开；太微玄冰宫采极光凝露烹热雪茶，苍雪古部在雪场架起松木火塘熬雪松果酒，正魔修士、老牧人与过路散修同席烤火，拉开了极光踏雪论道会序幕。冰灯长街夜间规矩素净：街巷内严禁争斗喧哗，纵有旧日门户芥蒂，入街也须卸兵共饮一盏热茶。极光流彩虽壮阔，炼气与筑基修士长久仰望容易目眩神摇，当地向导通常会嘱咐初来者每隔半刻低头凝视一盏冰灯定神。",
+      "content_secret": "北海老辈守渡人与太微宫高层私下另录一桩冬夜异象：每逢大雪连下三昼夜初停、寒海静极的寅时，鲲鹏渡冰层深处会荡开沉稳如鼓的温厚脉动，冰下鱼群齐齐朝北低伏。寻常渔客只猜是海底热泉翻涌，知情长老却明晓那是盘眠深渊的太古海主正随冬令吐纳，玄冰裂谷最底处那缕红莲暖影亦在极光最盛夜微亮一瞬，消解雪原积寒。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "season": 3,
+        "solarTerm": 20,
+        "custom": "霜华不夜城点亮万盏暖焰冰灯，太微玄冰宫烹极光凝露热茶，苍雪古部支火塘煮雪松果酒，启极光踏雪论道会。",
+        "etiquette": "冰灯长街夜间禁斗禁噪，宿怨至此卸兵共饮热茶；初来低阶修士赏极光须每隔半刻低头看灯定神防眩。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          20
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "大雪极光垂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大雪",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "冰灯长街",
+          "kind": "alias",
+          "weight": 0.7
+        },
+        {
+          "key": "极光凝露茶",
+          "kind": "alias",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_dongzhi",
+      "title": "冬至岁灯夜",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "五域昼最短夜最长、最重温情的岁节，四域家家虚掩大门于檐下点亮青色小灯引归人迎春风，青霄剑宗宗主亦亲为外门弟子添油。",
+      "content_core": "冬至岁灯夜昼短夜长、寒风最紧，却是五域万灵最重人间温情的节气。入夜时分，东苍水乡白墙、西荒绿洲夯土檐角、南蛮竹木吊脚楼与北海雪原冰檐下，家家虚掩大门、于廊檐悬起一盏青色小灯，稚童围炉传唱檐下青灯古谣；青霄剑宗宗主谢清辞纵平日清冷少言，逢冬至亦必亲提长灯，为全宗外门弟子檐下一一添油。四域食俗各具风味：东苍煮汤圆暖粥，西荒炙肉配热奶茶，南蛮分温脉药茶，北海围火塘饮雪松果酒，心意俱在替风雪夜归人留一星辨路暖光。岁灯只用清油或温和灵烛，不燃刺鼻浓香，一夜常明至卯时天亮；凡夜行旅人循灯敲门避寒，主家力所能及多会奉一碗热汤或让半席炉火，不问出身贵贱。",
+      "content_secret": "中天秘阁最古一页历注记下此夜本相：悬青灯绝非后世凡朝拟定的风雅旧俗，而是太初鸿蒙止寂前那缕护生微温在红尘里的年年呼应。星海绝巅那位垂拱煎茶的守灯化身，每逢冬至子夜都会隔空点检五域万家灯影；人间多亮一盏真心等人的檐灯，天地灵脉底层的寒寂便退一寸，千镜水府幽深处的古灯分焰亦会随之轻跳三下。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "season": 3,
+        "solarTerm": 21,
+        "custom": "四域家家虚掩大门在廊檐点亮青色小灯，诵青灯古谣，东苍食汤圆、西荒饮奶茶、南蛮品药茶、北海喝热果酒，青霄剑主亲为弟子添油。",
+        "etiquette": "岁灯须燃清油或温和灵烛通宵至卯时不熄；风雪夜旅人循灯叩门避寒，主家力所能及奉热汤让火塘，不问门第贵贱。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冬至岁灯夜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冬至",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "岁灯夜",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "檐下青灯",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.beihai.term_xiaohan",
+      "title": "小寒幽梅绽",
+      "category": "calendar_custom",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "北海玄冰裂谷口寒梅渡冷梅绽雪、暗香十里，正魔修士与旅人踏雪刻诗烹梅茶，永不熄火暖亭昼夜敞开供客烤火静养心火。",
+      "content_core": "小寒幽梅绽逢严冬酷寒，北海玄冰裂谷谷口寒梅渡悬崖却绽满冷梅，幽香穿透风雪飘散十里。太微玄冰宫门人、过路剑客与散修踏雪登崖，以剑意在冰壁刻诗留墨，轻摘半开梅瓣配融雪慢煮雪梅清茶，借这股清冽冷香静养心火、平抑岁末焦躁。裂谷侧畔的永不熄火暖亭昼夜敞开，无论是正道剑修、魔道独行客或苍雪猎户，皆可径直入亭烤火歇脚。寒梅渡采梅守旧约：只摘半开鲜瓣、绝不折断老枝，每客最多采一握。暖亭内严禁仗修为争座或私下试招，遇神色疲惫躁郁的旅人入亭，守茶弟子只默默添满热茶，绝不多口盘问说教。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 3,
+        "solarTerm": 22,
+        "custom": "寒梅渡悬崖冷梅绽放，修士踏雪以剑刻诗、采梅瓣融雪烹清心茶，玄冰裂谷侧畔永不熄火暖亭昼夜供热茶烤火。",
+        "etiquette": "采梅只摘半开瓣、不动老枝、每客一握为限；暖亭内禁争座试招，守茶弟子只添热茶不盘问说教。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          22
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "小寒幽梅绽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "小寒",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "雪梅清茶",
+          "kind": "alias",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "custom.global.term_dahan",
+      "title": "大寒守春归",
+      "category": "calendar_custom",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "二十四灵节气终章，观星司岁末向昆仑问道原与四域名城颁行新历，家家扫尘换灯守岁，宗门停考放弟子归乡探亲或同享团圆膳。",
+      "content_core": "大寒守春归为天衍灵历岁末终气，冰寒至极而地底春息暗萌。中天观星司校准来年灵脉潮汐后，经昆仑问道原向四域名城颁行新版《天衍灵历》，由观星古教星台与坊市书铺转抄成通俗农时风候历书，分送乡野渡口。五域万家在此气扫屋除尘、更换旧灯罩、酿新米酒并备齐春茶，除夕夜围炉守岁话家常，静候立春灵脉再醒。颁历铁规历万载不易：历使与星祝只传天时节律与避风海汛，严禁借颁历摊派财物或插手凡国政令。大寒后三日，四域宗门通常会暂停严苛考校与比试，允外门弟子归乡探亲，留山者则由执事长老同设团圆灵膳，暖融融收束一岁修行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "season": 3,
+        "solarTerm": 23,
+        "custom": "观星司经昆仑问道原向四域名城颁行来年新历，古教书肆转抄农时历书；家家扫尘换灯备酒守岁，宗门设团圆灵膳。",
+        "etiquette": "颁历使者不摊派财物、不涉凡国政事；大寒后三日宗门多停严苛考校，放外门弟子归乡探亲或留山同宴。"
+      },
+      "bind_json": {
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          23
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B04_calendar_custom",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "大寒守春归",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大寒",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "岁末颁历",
+          "kind": "alias",
+          "weight": 0.7
+        },
+        {
+          "key": "除夕守岁",
+          "kind": "alias",
+          "weight": 0.6
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "custom.global.term_lichun",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "立春灵脉醒为天衍灵历二十四灵节气之首，承接全历颁行与四域农桑开岁总纲。"
+    },
+    {
+      "src": "custom.global.term_lichun",
+      "dst": "wy-v12-lex-009",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "对齐二十四灵节气总典标准定名与观星司颁历制度。"
+    },
+    {
+      "src": "custom.global.term_lichun",
+      "dst": "wy-v11-prv-035",
+      "rel": "echoes",
+      "weight": 0.8,
+      "note": "呼应乡农四时谣“灵脉醒，青芽生”开篇之句。"
+    },
+    {
+      "src": "custom.dongcang.term_yushui",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "雨水润青芽属天衍灵历春之六气第二气，落地东苍水乡农茶细俗。"
+    },
+    {
+      "src": "custom.global.term_jingzhe",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "惊蛰青雷动属天衍灵历春之六气第三气。"
+    },
+    {
+      "src": "custom.nanman.term_chunfen",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "春分万灵苏属天衍灵历春之六气第四气，照应南蛮百草吐蕊。"
+    },
+    {
+      "src": "custom.nanman.term_chunfen",
+      "dst": "wy-v08-cal-013",
+      "rel": "hosts",
+      "weight": 0.95,
+      "note": "春分万灵苏正值南蛮春分万灵百草斗蛊宴启幕节令。"
+    },
+    {
+      "src": "custom.global.term_qingming",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "清明寄青灯属天衍灵历春之六气第五气。"
+    },
+    {
+      "src": "custom.global.term_qingming",
+      "dst": "wy-v08-cal-004",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "清明扫碑寄灯呼应传灯先贤祠与无名战神碑林清雅祭礼。"
+    },
+    {
+      "src": "custom.dongcang.term_guyu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "谷雨灵茶香属天衍灵历春之六气第六气，对应青溪书城茶香。"
+    },
+    {
+      "src": "custom.dongcang.term_guyu",
+      "dst": "wy-v08-cal-008",
+      "rel": "schedules",
+      "weight": 0.9,
+      "note": "谷雨为万里云舟自沧澜仙城赴青鸾百药城的春航启程节期。"
+    },
+    {
+      "src": "custom.nanman.term_lixia",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "立夏南风暖属天衍灵历夏之六气第一气。"
+    },
+    {
+      "src": "custom.global.term_xiaoman",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "小满灵穗盈属天衍灵历夏之六气第二气。"
+    },
+    {
+      "src": "custom.nanman.term_mangzhong",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "芒种药香浓属天衍灵历夏之六气第三气，对应南蛮药林蓬勃。"
+    },
+    {
+      "src": "custom.xihuang.term_xiazhi",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "夏至赤霄燃属天衍灵历夏之六气第四气，对应西荒地热锻兵。"
+    },
+    {
+      "src": "custom.xihuang.term_xiazhi",
+      "dst": "wy-v08-cal-012",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "夏至熄火赤原淬体演武与西荒赤原英雄演武风骨一脉相承。"
+    },
+    {
+      "src": "custom.dongcang.term_xiaoshu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "小暑流萤渡属天衍灵历夏之六气第五气。"
+    },
+    {
+      "src": "custom.global.term_dashu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "大暑沧涛涌属天衍灵历夏之六气第六气，对应东溟潮汐护舟。"
+    },
+    {
+      "src": "custom.global.term_dashu",
+      "dst": "wy-v08-cal-005",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "大暑大潮期由听海神宫青铜潮汐古钟提前三日长鸣示警。"
+    },
+    {
+      "src": "custom.dongcang.term_liqiu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "立秋剑风清属天衍灵历秋之六气第一气，对应青冥剑域砥砺剑意。"
+    },
+    {
+      "src": "custom.dongcang.term_liqiu",
+      "dst": "wy-v08-cal-011",
+      "rel": "precedes",
+      "weight": 0.9,
+      "note": "立秋剑风清为东苍千镜剑会与中秋灯诗夜揭开序幕。"
+    },
+    {
+      "src": "custom.dongcang.term_liqiu",
+      "dst": "wy-v08-cal-008",
+      "rel": "schedules",
+      "weight": 0.85,
+      "note": "立秋为万里云舟自瑶光天池城赴霜华不夜城的秋航启期。"
+    },
+    {
+      "src": "custom.xihuang.term_chushu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "处暑云天阔属天衍灵历秋之六气第二气。"
+    },
+    {
+      "src": "custom.xihuang.term_chushu",
+      "dst": "wy-v08-cal-009",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "处暑后西荒星驼商队整装翻岭互通西荒与南蛮奇珍。"
+    },
+    {
+      "src": "custom.nanman.term_bailu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "白露凝瑶液属天衍灵历秋之六气第三气。"
+    },
+    {
+      "src": "custom.xihuang.term_qiufen",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "秋分澄霄明属天衍灵历秋之六气第四气，对应西荒观星测算。"
+    },
+    {
+      "src": "custom.xihuang.term_qiufen",
+      "dst": "wy-v08-cal-005",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "秋分之夜观星古教星祝于望星镇与丹霞岭登台校星奏乐。"
+    },
+    {
+      "src": "custom.xihuang.term_qiufen",
+      "dst": "wy-v08-cal-010",
+      "rel": "schedules",
+      "weight": 0.9,
+      "note": "每逢五十载秋分澄霄明，昆仑问道原启幕昆仑问道大典。"
+    },
+    {
+      "src": "custom.beihai.term_hanlu",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "寒露雁南渡属天衍灵历秋之六气第五气。"
+    },
+    {
+      "src": "custom.global.term_shuangjiang",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "霜降秋实敛属天衍灵历秋之六气第六气，四域灵稻归仓共庆丰年。"
+    },
+    {
+      "src": "custom.global.term_shuangjiang",
+      "dst": "wy-v12-lex-009",
+      "rel": "extends",
+      "weight": 1,
+      "note": "补全四域秋收农桑细俗、四品灵石岁账结算与人情契验火核销仪轨。"
+    },
+    {
+      "src": "custom.global.term_shuangjiang",
+      "dst": "wy-v08-cal-009",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "对接灵石四品通货与圣手公证人情契年度交割。"
+    },
+    {
+      "src": "custom.beihai.term_lidong",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "立冬藏灵息属天衍灵历冬之六气第一气。"
+    },
+    {
+      "src": "custom.xihuang.term_xiaoxue",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "小雪落银梢属天衍灵历冬之六气第二气。"
+    },
+    {
+      "src": "custom.beihai.term_daxue",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "大雪极光垂属天衍灵历冬之六气第三气，北冥雪原极光垂落。"
+    },
+    {
+      "src": "custom.beihai.term_daxue",
+      "dst": "wy-v08-cal-014",
+      "rel": "hosts",
+      "weight": 0.95,
+      "note": "大雪极光垂开启北海霜华不夜城极光踏雪论道会。"
+    },
+    {
+      "src": "custom.global.term_dongzhi",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "冬至岁灯夜属天衍灵历冬之六气第四气，最重五域人间温情。"
+    },
+    {
+      "src": "custom.global.term_dongzhi",
+      "dst": "wy-v01-cos-002",
+      "rel": "related_to",
+      "weight": 0.95,
+      "note": "冬至四域檐下悬青灯旧俗上承太古留温源流。"
+    },
+    {
+      "src": "custom.global.term_dongzhi",
+      "dst": "wy-v11-prv-001",
+      "rel": "echoes",
+      "weight": 0.9,
+      "note": "呼应冬至檐下青灯谣在四域人家的围炉传唱。"
+    },
+    {
+      "src": "custom.beihai.term_xiaohan",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "小寒幽梅绽属天衍灵历冬之六气第五气，对应寒梅渡冷梅绽雪。"
+    },
+    {
+      "src": "custom.beihai.term_xiaohan",
+      "dst": "wy-v08-cal-014",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "寒梅渡雪崖刻诗烹茶延续北海冬令踏雪论道雅风。"
+    },
+    {
+      "src": "custom.global.term_dahan",
+      "dst": "wy-v08-cal-001",
+      "rel": "part_of",
+      "weight": 1,
+      "note": "大寒守春归属天衍灵历冬之六气第六气，岁末颁行来年新历。"
+    },
+    {
+      "src": "custom.global.term_dahan",
+      "dst": "custom.global.term_lichun",
+      "rel": "precedes",
+      "weight": 0.9,
+      "note": "大寒守岁颁历终结旧岁，衔接来年立春灵脉醒。"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "天衍灵历颁行规矩",
+      "predicate": "治理边界",
+      "object": "观星司与观星古教只授农时海汛与灵脉节律，绝不插手凡国赋税与乡里政事",
+      "entry_id": "custom.global.term_lichun",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "雨水节气东苍茶园",
+      "predicate": "采摘禁令",
+      "object": "只松土培肥修剪枯枝，不提前掐采镜水灵茶嫩芽",
+      "entry_id": "custom.dongcang.term_yushui",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "南蛮春分采药行规",
+      "predicate": "采摘守则",
+      "object": "严守采叶留根、取果留籽，拔光幼苗者入灰册十年禁领入谷腰牌",
+      "entry_id": "custom.nanman.term_chunfen",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "五域清明古祠碑林祭礼",
+      "predicate": "献礼方式",
+      "object": "只献青松枝、山泉、柳条与新茶并放素纸水灯，禁焚纸钱惊扰草木",
+      "entry_id": "custom.global.term_qingming",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "头茬镜水灵茶",
+      "predicate": "采摘时辰与器具",
+      "object": "谷雨卯时露未干前以竹剪轻摘，忌铁剪沾芽",
+      "entry_id": "custom.dongcang.term_guyu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "万里云舟沧澜至青鸾春航",
+      "predicate": "启航节气",
+      "object": "谷雨辰时自沧澜仙城启程，越青冥云嶂直航青鸾百药城",
+      "entry_id": "custom.dongcang.term_guyu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "织梦灵丝缫取规矩",
+      "predicate": "前置条件",
+      "object": "须待灵蚕自行吐完满茧方能温水轻抽，禁强扯活茧",
+      "entry_id": "custom.nanman.term_lixia",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "南蛮芒种采药",
+      "predicate": "时辰区分",
+      "object": "喜阳根茎午时采收，阴湿奇菌黎明露重前收筐",
+      "entry_id": "custom.nanman.term_mangzhong",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西荒赤霄大炉",
+      "predicate": "开炉天时",
+      "object": "夏至借熄火赤原地热连开七日锻兵，午后炉前备清凉散防燥火",
+      "entry_id": "custom.xihuang.term_xiazhi",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大暑听海神宫潮钟示警",
+      "predicate": "港埠规约",
+      "object": "提前三日鸣钟示警，未持远洋船牌小舟禁出港且免收滞港泊费",
+      "entry_id": "custom.global.term_dashu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "白虹城剑修入城礼",
+      "predicate": "行为边界",
+      "object": "御剑者须落步城外十里接引坪，城内青石巷道禁拔锋试招",
+      "entry_id": "custom.dongcang.term_liqiu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "南蛮白露瑶液采集",
+      "predicate": "采收限量",
+      "object": "寅末卯初雾未散前采收，每株古木只取外叶三分之一",
+      "entry_id": "custom.nanman.term_bailu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "昆仑问道大典",
+      "predicate": "启幕节气",
+      "object": "每逢五十载秋分澄霄明于昆仑问道原钟磬齐鸣启幕",
+      "entry_id": "custom.xihuang.term_qiufen",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "人情契霜降核销",
+      "predicate": "核销仪轨",
+      "object": "须契主亲临或持原印信物于圣手公证人前当面验心火，履约即焚绢留灰且严禁转卖",
+      "entry_id": "custom.global.term_shuangjiang",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "霜华不夜城冰灯长街",
+      "predicate": "夜游规矩",
+      "object": "大雪极光垂期间长街夜间禁斗禁噪，宿怨至此卸兵共饮热茶",
+      "entry_id": "custom.beihai.term_daxue",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "冬至岁灯夜檐下青灯",
+      "predicate": "点燃油烛与待客礼",
+      "object": "只燃清油或温和灵烛通宵至卯时，风雪夜旅人循灯叩门主家力所能及奉热汤让火塘",
+      "entry_id": "custom.global.term_dongzhi",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "寒梅渡小寒采梅与暖亭规约",
+      "predicate": "行为边界",
+      "object": "只摘半开梅瓣每客一握不动老枝，暖亭内禁争座试招且守茶弟子不盘问说教",
+      "entry_id": "custom.beihai.term_xiaohan",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

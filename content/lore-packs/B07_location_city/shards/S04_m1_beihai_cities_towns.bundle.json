@@ -1,0 +1,2082 @@
+{
+  "entries": [
+    {
+      "id": "loc.beihai.polar_reindeer_postroad",
+      "title": "苍雪驯鹿冰橇驿道与木灯标廊",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-021",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "贯通北海雪原的驯鹿冰橇驿道与双排木灯标廊，顺应半岁极昼白夜与半岁极光雪季，设公用圆顶冰屋暖房供旅人落脚。",
+      "content_core": "北海自苍龙绝岭与天柱赤脉以北，一年分作半岁极昼白夜与半岁大雪极光季。极昼时雪原融出硬实苔原浅道，车轮陷泥难行；小雪落银梢后冻层封实，方才真正畅通。苍雪古部沿低洼避风谷辟出千里驯鹿冰橇驿道，每隔半里立一对刷朱漆的耐寒松木灯柱，柱顶悬浸过鲸脂的耐风油灯，风雪连天时仍可辨认路向。驿道每三十里建有一座半埋冻土的圆顶冰屋暖房，内壁以冰砖砌缝泼水封严，中挖下沉火坑并留顶部烟孔，只挡朔风不隔远处铃声。过路牧人与散修皆可免费入屋避寒、替驯鹿挂草料，但须守三条旧约：不拆木灯柱烧火，临行前补齐半筐干松柴，遇冰缝塌陷须在道口插折枝系红布警示后来者。雪原灯狐常在白毛风起时绕标廊巡走，偶有替落单旅人领至暖房门前的事，凡人向来不许捕猎灯狐。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪驯鹿冰橇驿道",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "木灯标廊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北海极夜冰屋暖房",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "驿道主干看似避风择谷，实则紧贴冻土深层由玄冥水系分出的细碎温脉。极夜最寒那两月，木灯柱根部常凝出淡青霜环而不裂木芯，正因地肺微温暗托柱基；数处老暖房下沉火坑的石板由昔年北境游历阵师嵌过聚暖地砖，只需三块凡炭便够整夜驱寒，苍雪老牧人多只当祖辈选址眼光独到。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "雪原低谷间蜿蜒千里的冰橇硬道，极昼白雾贴地、极夜紫青极光映照双排朱漆木灯柱。",
+        "landmarks": [
+          "朱漆鲸脂木灯标廊",
+          "半埋冻土圆顶冰屋暖房",
+          "避风谷驯鹿歇脚草棚",
+          "道口折枝红布冰缝警桩"
+        ],
+        "livelihoods": [
+          "苍雪古部驾驯鹿冰橇运送肉脯、熟皮与砖茶",
+          "驿道巡灯牧丁按旬添鲸脂油与修补倒伏灯柱",
+          "行商租借雪橇队转运南疆干药与西荒铁锅"
+        ],
+        "hospitality": "圆顶冰屋暖房向所有过客免费敞开，不问宗门出身；入屋自行生火烘靴，离去时按旧规补留干柴并在门环系草结报平安。"
+      }
+    },
+    {
+      "id": "loc.beihai.xuanming_ice_canal_quay",
+      "title": "玄冥寒川不冻冰道灯船津",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-021",
+      "faction_id": "wy-v09-fac-025",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "玄冥寒川北流穿入雪原的水运主津口，河心冰下暗流温热不冻，破冰灯船彻夜挑暖黄琉璃灯载货北行，津畔设河伯古祠与云驿偏棚。",
+      "content_core": "玄冥寒川自昆仑北麓奔海，入北海雪原后两岸封起厚实蓝冰，唯中泓水下暗流温热，严冬仍留出一道丈余宽的冒雾活水道。灯船津筑在寒川转弯避风处，以黑玄武岩条石叠出三层高低码头，顺应夏融冬冻水位。津口专泊船首包熟铁的破冰灯船，每逢暮色垂落，船头便挑起暖黄琉璃照渡灯，既照河面浮冰，也替十里外雪原行客指明河岸方向。码头北侧立河伯古祠，春献青茶、冬悬长明灯，船工启航前多半先敬一盏滚水清茶；南侧为四海云驿偏棚，管收发跨域木匣信件与借宿烘衣。凡人商船与散修小舟同走一条活水道，规矩是上行重载船让下行顺流船，且严禁在津口冰岸倾倒滚烫炉灰，免得化酥码头冰基。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冥寒川灯船津",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄冥不冻冰道",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "破冰灯船码头",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "两岸白雪厚冰封河，中泓活水蒸腾白雾，暖黄琉璃灯影映碎在墨青河浪里。",
+        "landmarks": [
+          "三层黑石破冰码头",
+          "寒川河伯古祠照渡灯竿",
+          "四海云驿北川偏棚",
+          "铁包撞角修船木坡"
+        ],
+        "livelihoods": [
+          "破冰灯船水手夜航接驳玄冥冰城与鲲鹏渡",
+          "津口冰夫持长钩撑开堵道浮冰",
+          "渡棚茶灶熬煮姜片雪茶与烤咸鱼干"
+        ],
+        "hospitality": "云驿偏棚终年备有免钱热雪茶与草鞋麻绳；过夜铺位只收几枚凡钱或一枚下品散晶抵茶火费，遇风雪困船则准许在祠廊打地铺避寒。"
+      }
+    },
+    {
+      "id": "loc.beihai.foxlight_snow_shelter",
+      "title": "雪原灯狐引归避风石寮",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-021",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "散落北海暴雪腹地的无主石砌避风寮，檐挂铜风铃并设暖石槽；迷途者常随橘尾雪原灯狐至此脱险，习俗留温石干肉致谢。",
+      "content_core": "离开主驿道往北冥雪原深处行去，风势骤烈，常起遮目十步的白毛风。历代苍雪猎人与过境散修在背风岩坳筑起十余座无主石砌避风寮，墙厚三尺、门向东南斜开，门楣悬一只粗铜风铃，风大时叮当声可传半里。石寮外侧齐膝处砌着浅石槽，专放旅人临走前在炉边烘热的鹅卵暖石与小块干肉。北海雪原灯狐通身雪白，唯尾尖生一簇橘红暖毛，常在暴雪迷途人眼前停停走走，将冻僵的行客引至石寮门前便蹲在槽边舔爪。石寮无管事也无锁钥，唯墙上炭笔写着世代相沿的规矩：冻伤者可先取壁龛里的冻疮膏与干柴，不得惊吓或套捕灯狐；痊愈后记着把借走的柴束与两块鹅卵暖石补回石槽。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:service_beasts",
+      "group_priority": 74,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "雪原灯狐石寮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灯狐避风寮",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暖石槽谢狐",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "旷野风雪岩坳间低矮厚实的灰石小屋，檐下粗铜风铃在白毛风中连响，屋前常留一串细小狐狸梅花脚印。",
+        "landmarks": [
+          "斜门防风灰石寮",
+          "门前鹅卵暖石槽",
+          "壁龛冻疮药罐与火折匣",
+          "炭笔留字避险记事墙"
+        ],
+        "livelihoods": [
+          "雪原采药人与猎户途经此地暂避白毛风",
+          "苍雪巡原少年每逢小雪前替石寮补足干柴与盐块",
+          "散修于记事墙抄录冰隙变迁与失智寒兽踪迹"
+        ],
+        "hospitality": "全无门槛与收费，推开厚木门便可生火取暖；临行留两块烤温的鹅卵石与一小条肉干在门外石槽，便是最体面的谢礼。"
+      }
+    },
+    {
+      "id": "loc.beihai.snowguard_canglong_camp",
+      "title": "北海守关雪族北坡巡雪营",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-021",
+      "faction_id": "wy-v09-fac-026",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "镇北冰关北麓苍龙绝岭雪坡上的守关雪族常驻家营，养耐寒雪马与引路犬，冬日替越岭商队备烘靴火塘与清道向导。",
+      "content_core": "镇北冰关北侧下坡十里，苍龙绝岭寒杉林缘坐落着北海守关雪族的常驻家营。雪族先人自沧海定域纪起与东苍剑修轮值镇守冰关，平日不入关墙当值的族人便居于北坡营寨，照看耐寒白毛雪马与巡山雪犬。营地由半木半石的斜顶长屋围成圆阵，屋顶坡度极陡以防积雪压塌；中庭挖着宽大松木火塘，专供越岭入北的南方商队烤干湿靴、换装厚皮护膝。雪族老向导通晓苍龙绝岭北坡每一处暗雪崩槽，凡逢大雪封岭后三日，必带雪犬踏出第一条安全雪径，并在陡坡钉入铁环拉索。族规明言：只收护送重货的公道脚力费，绝不趁暴雪抬价；遇衣衫单薄的寒门散修或迷途凡人，免收向导费并赠两块烤麦饼与一囊热马奶酒。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "守关雪族北坡营",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "北海守关雪族营寨",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "苍龙北坡巡雪营",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "苍龙绝岭北麓垂满冰棱的寒杉林边，一圈陡顶木石长屋环绕冒烟的大火塘，木栅栏里立着呼出白气的白毛雪马。",
+        "landmarks": [
+          "雪族轮值号角木塔",
+          "中庭烘靴松木大火塘",
+          "白毛雪马草料暖棚",
+          "陡坡拉索铁环储具库"
+        ],
+        "livelihoods": [
+          "雪族青壮与东苍剑修按季轮换镇北冰关巡哨",
+          "驯养耐寒雪马与踏雪寻人犬供越岭商队租雇",
+          "妇孺缝制防风驯鹿皮靴与腊制熏羊肉"
+        ],
+        "hospitality": "越岭初抵北海的旅人进营先得一碗热马奶酒；若不熟雪原地形，可请营中老向导指点当日风向与雪崩禁区。"
+      }
+    },
+    {
+      "id": "loc.beihai.shuanghua_hotspring_street",
+      "title": "霜华不夜城地热温泉长廊",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "玄冥冰城即霜华不夜城的中轴地热温泉街市，透明蓝冰拱廊嵌百丈暖玉灯，半数温泉热道让予凡人裘皮药市与老弱暖房。",
+      "content_core": "玄冥冰城筑于玄冥寒川不冻江湾畔，四域商旅惯称霜华不夜城。城墙与主街拱门由千年透明蓝冰配地热暖石砌合，拱顶每隔三丈嵌一枚磨圆的暖玉长明盏，白雾顺着不冻运河浮上石阶，令城内四季温润如暮春，寒冬不落霜冻。中轴地热温泉长廊长逾六里，脚下石板暗通双脉温水沟渠，脚掌踩上去常带微暖。北海各宗恪守仙凡守望之约，明定长廊半数热道划归凡人裘皮药市、粮盐铺面与孤老暖房，修士坊市居于北段，不得以灵石强买南段民用泉眼。市集常见苍雪牧人抬着整张雪狐裘与晒干菌菇来换南蛮茶砖和铁锅，也有剑修驻足挑拣封寒玉盒里的冰莲花瓣。城中严禁私斗惊扰民居，违者由巡城执法队罚去北门扫雪十日。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 92,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜华地热温泉长廊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄冥冰城温泉街市",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "霜华不夜城蓝冰拱门",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "不夜城地底双温泉泉眼交汇处暗埋一面刻有定域古纹的玄玉控温闸，专门节制涌向冰城蓝冰壁垒的暖流分寸，令内街如春而外墙蓝冰永不化水。每逢大寒深夜，护城老阵师会潜入运河石闸下核对闸纹刻度，严防有人钻井私抽温泉损及全城温差平衡。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "透明蓝冰拱顶与暖石青板街交错，不冻运河蒸起乳白轻雾，百丈暖玉灯把整条长廊照得通宵澄明。",
+        "landmarks": [
+          "百丈暖玉灯蓝冰主拱门",
+          "仙凡共分温泉水渠界石",
+          "南段凡人裘皮药市廊棚",
+          "不冻运河暖石听雪桥"
+        ],
+        "livelihoods": [
+          "凡人皮货商与苍雪牧人交易熟皮、奶酪与铁器",
+          "四海商行设号收售玄冰髓、极光凝露与南疆灵药",
+          "石匠与暖灯工坊日夜修补冰拱渗水与擦拭玉盏"
+        ],
+        "hospitality": "凡人客栈与修士清舍沿廊并立，窗台常摆烤红薯与热雪茶；暴雪封城时官市热道开放给无宿牧民铺毡过夜，不收摊位钱。"
+      }
+    },
+    {
+      "id": "loc.beihai.cangxue_winter_hunt_camp",
+      "title": "苍雪古部冬猎营地与雪歌圣帐",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "北冥雪国苍雪古部的冬猎驻牧大营与中庭雪歌圣帐，以双层夹苔厚毡御寒，奉行留母放幼猎约与骨笛围炉雪歌礼俗。",
+      "content_core": "霜华不夜城西北八十里的背风雪坡上，苍雪古部随寒鹿迁徙扎起冬猎大营。百余座圆顶厚毡帐呈半月环抱正中的雪歌圣帐，帐壁用两层雪牦牛毡夹紧晒干苔藓，风雪难透。圣帐中立松木柱，挂满历代老牧人刻字的鹿角木牌与骨笛。古部冬猎恪守老规矩：不围怀孕母兽，幼鹿放归雪林，冰湖凿窟捕鱼见冰面起裂纹即刻收网，绝不贪多。每逢猎队满载归营或冬至长夜，老牧人便在圣帐外燃起松木大火塘，铜锅滚着带骨羊肉与雪松果酒，众人围坐拍膝唱起古谣，歌声苍茫而暖热。寻常外客无须门帖也可进营避寒，唯入圣帐前必在门帘外拍净靴底残雪，双手接过主人递来的头碗滚烫咸奶茶。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 82,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪雪歌圣帐",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "苍雪古部冬猎营地",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "雪松果酒火塘",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "背风雪坡上百余座灰白厚毡圆帐半月排开，正中雪歌圣帐顶悬红蓝羊毛彩带，暮色下松烟伴着羊汤热气漫过雪岭。",
+        "landmarks": [
+          "中庭松木柱雪歌圣帐",
+          "鹿角木牌猎约碑架",
+          "冰湖凿眼冬渔雪棚",
+          "晾晒肉脯与熟皮木架"
+        ],
+        "livelihoods": [
+          "冬猎小队追寻雪鹿与冰湖银鱼储备越冬口粮",
+          "帐内匠人打磨古骨笛、缝补双层夹苔毡帐",
+          "酿酒老妪熬煮驱寒雪松果酒与奶酪干"
+        ],
+        "hospitality": "外客拍净靴雪即可进帐烤火，主人必先奉热咸奶茶与带盐肉干；只要尊重猎约、不惊扰驯鹿群，常能受邀同坐火塘听老牧人吹骨笛唱古谣。"
+      }
+    },
+    {
+      "id": "loc.beihai.ice_marrow_dew_workshop",
+      "title": "万年玄冰髓凝露采收坊",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "北冥雪国冰川谷缘的公营采收坊，专司顺纹静取万年玄冰髓与破晓玉勺承接极光凝露，立轮采保脉章程与封寒交接台。",
+      "content_core": "霜华不夜城东五十里的冰川裂隙与冰莲谷交界处，建有一排灰石木梁的采收公坊，专管北冥雪国两样珍产的采收与封存。万年玄冰髓冷而不伤生，最宜淬剑与赴西荒神火城淬炼赤霄神金，但采掘大忌蛮力爆凿：冰匠须先以骨针探出玄冰天然纹理，用低温润玉凿顺纹轻剥溢出的晶髓，绝不掘穿冰脉中心；每一处冰窍采毕须贴木牌封歇三年。极光凝露则生于极光垂落后的冰莲花蕊，唯破晓前两刻最澄澈，采露女工手执温润白玉勺轻舀花心一滴，绝不掐折花茎，留足花蕊次年续开。公坊外侧设封寒验货台，按批次登记成色、装入嵌隔温符纹的玄木冰匣，交由万里云舟或星驼商队南运。散修欲来打工采露，须先跟老匠学满十日手法并通过轻凿试手，方准进谷。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冰髓凝露采收坊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冰莲采露公坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "封寒验货台",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "幽蓝冰川断壁连着开满冰莲的浅雪谷，灰石公坊屋檐垂着细长冰柱，破晓微光下玉勺碰瓷瓶声清脆可闻。",
+        "landmarks": [
+          "三年轮休冰窍记名木牌墙",
+          "冰莲谷破晓采露白石栈道",
+          "玄木封寒玉匣打包间",
+          "商队验货签印长台"
+        ],
+        "livelihoods": [
+          "冰匠顺纹静剥万年玄冰髓并核验冰脉轮休期",
+          "采露工趁破晓以白玉勺承接极光凝露",
+          "木匠与符师合制耐长途融寒的封寒冰匣"
+        ],
+        "hospitality": "验货台外常备热姜枣茶供候货脚夫暖身；外客可在观摩廊远看顺纹采髓手法，唯未经试手核准不得擅闯冰莲花畦。"
+      }
+    },
+    {
+      "id": "loc.beihai.shuanghua_ice_lantern_alley",
+      "title": "霜华冰灯夜集与暖焰雕坊",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_hotspring_street",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "霜华不夜城西畔的冰灯长街与雕冰匠坊，封暖焰于清冰之中，极光冬夜游人持灯互赠，凡人学徒与冰道散修同台竞工。",
+      "content_core": "顺霜华不夜城中轴往西折入三百步，便是终年清亮如昼的冰灯夜集。街侧二十余家雕冰作坊自玄冥寒川采回无气泡的厚块清冰，由老匠操寒铁圆凿雕作飞鲸、雪梅、驯鹿与橘尾灯狐，再挖空冰腹嵌入一豆封在琉璃胆里的温润暖焰。琉璃胆隔住炙热却透出柔光，一盏灯可亮整个寒冬而不融冰壳。大雪极光垂夜，长街挤满提灯互赠的少年、苍雪牧人与四域游侠，坊间俗称换一盏冰灯便是愿彼此冬夜不寒。雕坊收徒不问灵根有无，凡人巧手学徒与修习水冰道法的散修常在同一张长案上比拼细镂梅枝，评比不看灵气深浅，只看冰壁透光是否匀净、风吹灯焰是否安稳。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:civic_puppet_craft",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜华冰灯夜集",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖焰雕冰坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "不夜城西冰灯街",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "清冰雕成的飞鲸与寒梅立满长街，琉璃胆里的暖黄焰光映透蓝白冰壁，细碎冰屑在灯下亮晶晶地飘落。",
+        "landmarks": [
+          "寒川清冰储窖",
+          "二十四家暖焰雕冰长案",
+          "大雪夜换灯白石圆台",
+          "琉璃灯胆吹制小炉"
+        ],
+        "livelihoods": [
+          "雕冰匠受托定制贺岁冰灯与道侣双梅提灯",
+          "琉璃工吹制隔热透光的耐寒灯胆",
+          "街边摊贩售卖冰糖雪果与防滑毛绒手套"
+        ],
+        "hospitality": "雕坊准许过客租借钝口练习凿亲手刻一盏小冰灯，刻坏的碎冰块直接铲去街口给孩子堆雪狐，老匠多半乐意顺手点拨两刀。"
+      }
+    },
+    {
+      "id": "loc.beihai.shuanghua_warm_bath_alley",
+      "title": "不夜城南坊民用汤池烤鱼棚",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_hotspring_street",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "霜华不夜城南段的平价地热汤池与炭火烤鱼食棚，面向脚夫水手与寒门散修，守不以灵力抢水、自带干巾的市井规矩。",
+      "content_core": "沿着不夜城南段民用温泉热道走到水汽最浓的巷尾，青砖木檐连着六间敞亮汤池与一排炭火烤鱼棚。这里水脉与北段修士玉池同源，却只铺粗凿青石板，专供卸完货的破冰船水手、赶驯鹿橇的脚夫和手头拮据的散修泡泡冻僵的骨头。入池不论修为高低一律收三枚凡铜钱，池壁嵌着整排温石烘衣架，洗完出来棉袄早已烤得松软干燥。池门贴着一条大白话木牌：入水前先在木桶冲净靴泥，绝不许在池里催动灵力抢吸地热或蒸腾水雾呛人。出汤池两步便是烤鱼食棚，红松炭架上滋滋烤着刚从寒川钓上来的肥美银鱼，配一碗放足姜丝的滚烫鱼汤和半张麦饼，最能压下整日奔波雪原的寒气。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 66,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "不夜城南坊汤池",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南坊烤鱼食棚",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒川姜丝鱼汤",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "青砖木檐蒸腾厚厚白雾，巷尾红松炭炉火光映着湿润石阶，烤鱼焦香混着姜丝热汤味飘出半条街。",
+        "landmarks": [
+          "六间青石民用温泉汤池",
+          "池壁温石棉袄烘衣架",
+          "长排红松炭烤银鱼摊",
+          "木牌冲泥入池告示柱"
+        ],
+        "livelihoods": [
+          "汤池堂倌定时刷洗石池、添换干净木桶温水",
+          "烤鱼摊主现剖寒川冰鱼并熬煮大锅姜丝汤",
+          "补衣老妇在食棚暖角替脚夫缝补裂口皮靴"
+        ],
+        "hospitality": "不认衣着贵贱，三枚凡钱就能泡暖身子；水手与散修常并坐长凳拼桌分一条大烤鱼，打听各地雪路通塞最灵通。"
+      }
+    },
+    {
+      "id": "loc.beihai.beiming_aurora_meadow",
+      "title": "北冥极光踏雪论道冰坪",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-022",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 79,
+      "realm_visibility": 0,
+      "summary_compact": "霜华不夜城北三十里的开阔冰湖平坪，每年大雪极光垂期聚正魔修士与苍雪牧人踏雪论道、围塘煮茶，点到即止不毁渔眼。",
+      "content_core": "出霜华不夜城北门行三十里，一片方圆十里的宽阔冰湖在立冬后冻成厚逾两丈的明镜冰原，名曰极光踏雪论道冰坪。平日这里只见苍雪渔户在湖东边凿眼冰钓，到了大雪极光垂夜，天幕青紫红三色极光低垂冰面，此处便成了极光踏雪论道会的主场。湖心以整块白冰筑起三座宽阔论道台，台周支起数十座松木大火塘。白日里太微玄冰宫、沧冥道宗、孤星魔宗弟子与四域寒门散修轮番登台切磋剑意与冰火调息法，严守点到即止、不伤道基、不波及湖东渔眼的公约；入夜后正魔同席围炉，苍雪老牧人分斟热辣雪松果酒，太微女修以极光凝露烹煮热雪茶，论道谈天直至极光淡去。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 79,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北冥踏雪论道冰坪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极光论道冰台",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冰湖雪茶火塘",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "十里冰湖冻如明镜，垂幕极光映亮三座白冰论道台与环湖松木火塘，远处湖东冰钓帐篷透着微黄灯火。",
+        "landmarks": [
+          "湖心三座白冰论道方台",
+          "环台松木火塘雪茶席",
+          "湖东苍雪古部冬渔冰眼区",
+          "刻录历届切磋佳句的冰柱记事廊"
+        ],
+        "livelihoods": [
+          "大雪会期四域游商摆设冰鞋、暖符与古书摊",
+          "苍雪牧人供应现熬雪松果酒与烤羊排",
+          "冰匠负责会前加固冰台并清扫碎冰渣"
+        ],
+        "hospitality": "论道冰坪不设门第槛，凡能安稳站上冰台的修士皆可抱拳请教；不会修行的凡人旅人也可坐外圈火塘喝热雪茶看极光。"
+      }
+    },
+    {
+      "id": "loc.beihai.hanmei_ancient_plum_grove",
+      "title": "寒梅渡古梅林与剑诗渡津",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "玄冰裂谷谷口三百株傲雪古梅林与石阶渡津，小寒花开红映蓝冰，留不设门牌的热雪茶棚、采瓣不折枝梅酿约与剑诗刻壁。",
+      "content_core": "玄冰裂谷长达百里，两侧透明蓝冰悬壁高耸入云，唯有谷口寒梅渡地势微缓，沿着不冻雪溪栽满三百株树干苍劲的傲雪古梅。每逢小寒幽梅绽，猩红花瓣漫天落在蓝冰石阶与溪岸，花香随北风飘散十里。渡口青石坪上搭着一座无门无匾的竹木茶棚，泥炉常沸着太微玄冰宫外门弟子轮班添水的热雪茶，新锐弟子叶雪吟巡谷归来也常顺手替陌生旅人多留一壶。棚后一段光滑蓝冰崖壁专供文士与剑修以剑气或木炭题诗，历代题刻经雪水冲刷淡去后又生新墨。当地梅农与采花妇孺守一条清规：酿造寒梅渡梅花酿只准以竹筛接落瓣或轻拂盛花，绝不攀折活枝；入冬风雪封谷时，渡口木舟改作冰橇绳渡，免费摆渡求医问药的雪民。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅渡古梅林",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒梅渡剑诗壁",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒梅渡梅花酿",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "幽蓝冰峡入口处三百株老梅斜枝探溪，小寒时红梅花瓣铺满白雪青阶，溪面薄雾里隐约传来泥炉沸水声。",
+        "landmarks": [
+          "三百株傲雪古梅林",
+          "无匾热雪茶竹木渡棚",
+          "历代过客剑诗蓝冰崖壁",
+          "不冻雪溪冰橇绳渡石桩"
+        ],
+        "livelihoods": [
+          "梅农与妇孺按小寒花期筛接落瓣酿制寒梅渡梅花酿",
+          "绳渡船工冬日曳冰橇护送越谷行旅",
+          "游方诗剑客与画师停驻临摹崖壁旧诗"
+        ],
+        "hospitality": "渡棚热雪茶任由行客自舀，不必投钱；若想讨一壶刚启封的寒梅酿暖身，帮梅农扫去树根积雪或留下一首小诗便能换得半坛。"
+      }
+    },
+    {
+      "id": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "title": "照心冰窟外不熄暖亭",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "玄冰裂谷深处照心冰窟风口外的无名石砌暖亭，松炭泥炉昼夜不熄、檐搁泥封温酒坛，正魔修士入亭共饮一盏而不拔剑。",
+      "content_core": "沿玄冰裂谷继续北行二十里，冰风骤紧，在照心冰窟外围冰廊入口前的风口背侧，立着一座不挂匾额的六角青石暖亭。亭柱粗厚避风，正中一座半人高粗泥火炉终年燃着噼啪作响的干松炭，檐下木架整齐码着泥封小酒坛与十余只厚陶茶碗。这里既无看守也无酒账，入亭唯守两句刻在炉座边的小字：入亭收锋不拔剑，离亭添上一捧炭。无论正道太微玄冰宫剑修、魔道孤星魔宗武人，抑或心烦意躁的过路散修，皆可在此解下斗篷温一壶酒、听松炭轻响。常有正魔两派修士一前一后避风入亭，隔炉各斟一盏温酒，彼此点头致意便踏雪散去，从不因出身起争执。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 88,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心窟外不熄暖亭",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "裂谷无名暖亭",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暖亭泥封酒坛",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "青石暖亭最初由顾寒衣在风雪夜亲手垒砌，亭底石缝下压着三块她以寒梅微火温养过的导温石胆；而檐架最里排耐烧无烟的黑亮松炭，则多是孤星老祖冬夜途径时悄悄卸下补齐。炭火与石胆暗自相合，纵遇十日暴雪无人添薪也能保炉芯微红不灭，延续着两宗自古至今隔冰相照的无言旧约。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "幽蓝冰峡风口转角处一座厚柱六角青石亭，亭内橘红松炭微光透出风帘，石桌上常落着风卷进来的几片红梅瓣。",
+        "landmarks": [
+          "终年不熄粗泥松炭火炉",
+          "檐下泥封温酒木架",
+          "炉座收锋添炭刻字石",
+          "背风防雪厚毡门帘"
+        ],
+        "livelihoods": [
+          "太微玄冰宫巡谷弟子按旬补齐炭筐与清扫积雪",
+          "过往正魔修士与散修自发留酒添炭",
+          "冰谷旅人在此歇脚待风雪平息再定去留"
+        ],
+        "hospitality": "不问正魔、不收茶酒钱，哪怕只身冻僵倒在风口，只要挪进亭中便有温炭热酒救命；若带了别域好茶，留半包在木架上便算还礼。"
+      }
+    },
+    {
+      "id": "loc.beihai.jiyuan_lotus_view_terrace",
+      "title": "极渊外缘观莲坪与止步冰碑",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "照心冰窟外廊通往深渊前的蓝冰高坪，立太微玄冰宫止步冰碑警示低阶勿闯，坪边远眺深冰偶见一抹不散暖红霞影。",
+      "content_core": "穿过照心冰窟外围可平复心躁的静坐冰廊，再往裂谷纵深行三里，冰道骤然收束成一方悬于幽深冰涧之上的半圆高坪，俗称观莲坪。坪缘立着太微玄冰宫凿刻的丈高白玉止步碑，明文劝诫化神以下修士止步于此，莫因好奇强闯下方寒流涡旋。站在护栏石链前俯望深渊，幽暗厚冰深处每逢极夜静风时，偶尔会渗出一线淡淡的暖红霞影，轮廓细看呈半瓣舒展的莲瓣形，偏又隔着千丈玄冰触摸不及。行旅间对此众说纷纭：有老采冰匠说是地肺火脉折射出的奇景，也有游方道人疑为远古火道大能坐化遗光，至今并无确证。守坪的太微执事从不驱赶静坐观景的来客，只在发现有人气息浮躁、意欲翻越石链时出声拦阻并递上一杯温水。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 77,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极渊外缘观莲坪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "观莲坪止步冰碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "极渊暖红莲影",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "坪下万丈深冰所封并非凡火地热，而是第六尊沉睡真仙当年留下的一瓣千年不冷红莲古印。唯有修至化神以上且心火不再偏激失衡的修士循真道下行时，寒渊涡旋才会悄然分流，容其隔冰参悟一息寒温相生之理；凡心浮气躁强闯者，只会先被温和冰风推回坪上。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "幽蓝深渊边缘挑出的半圆蓝冰高坪，粗铁护链挂满白霜，极夜静风时渊底深冰透出一线微弱暖红光晕。",
+        "landmarks": [
+          "太微玄冰宫白玉止步冰碑",
+          "防滑铁链观渊护栏",
+          "守坪执事避风石亭",
+          "静坐蒲团温石台"
+        ],
+        "livelihoods": [
+          "太微玄冰宫轮值执事看护碑界、劝阻冒进低阶修士",
+          "散修与剑客于温石台静坐平复修行躁气",
+          "画师隔栏描摹极渊蓝冰红晕奇景"
+        ],
+        "hospitality": "观莲坪向安分守规的过客敞开，温石台备有厚羊毛蒲团可供借坐，唯严禁抛掷法器探渊或喧哗惊扰正在静坐调息之人。"
+      }
+    },
+    {
+      "id": "loc.beihai.hanmei_cliff_teahouse",
+      "title": "寒梅崖东半坡听雪茶寮",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "寒梅渡东岸半崖木石茶寮，由守寒小修与梅农合营，专以梅梢净雪烹茶并代管过客怕冻的南疆药材与书画卷轴。",
+      "content_core": "寒梅渡东岸岩坡背风处，几间悬空搭在红松木桩上的暖窗茶寮藏在老梅树影里。茶寮由太微玄冰宫外围守寒小修与本地老梅农合伙照看，不售烈酒，专取大雪初停时落在梅枝尖上的净雪化水，配东苍运来的陈年粗茶慢火煎煮。茶寮后间是一座以地炕恒温的干燥木库，替打算深入玄冰裂谷的远方旅人寄存怕冻裂的南疆灵药瓶、湿墨书画卷轴与娇气琴弦，每日仅收两枚凡铜钱或一枚碎晶押契，遗失照价赔付。窗外就是百里蓝冰峡谷风道，风雪呼啸掠过崖壁时，寮内木窗格却只传来细碎敲雪声，最宜远客卸下重负歇息半日。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 68,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅崖听雪茶寮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梅梢雪水茶寮",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "裂谷寄物地炕库",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "东岸老梅林半坡悬出的红松暖窗木寮，窗纸透出温黄灯影，檐下挂着一串盛接梅梢净雪的青瓷小瓮。",
+        "landmarks": [
+          "青瓷收雪檐瓮排架",
+          "悬崖听雪木窗茶席",
+          "地炕恒温寄物木库",
+          "梅农换茶手写水牌"
+        ],
+        "livelihoods": [
+          "小修与茶妪煎煮梅梢雪水茶配烤松仁小碟",
+          "地炕木库按日代管怕寒药瓶、琴具与书画",
+          "替过谷商旅烘干受潮行囊并修补油布"
+        ],
+        "hospitality": "进寮点一壶雪水粗茶便能坐一下午，寄物给铜牌对号取走；若逢暴雪封路客满，茶寮收起茶桌铺上厚草席供人免费歇脚。"
+      }
+    },
+    {
+      "id": "loc.beihai.icelantern_vigil_hermitage",
+      "title": "冰灯守夜庵雪灯坊",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "寒梅渡西岸守寒小宗冰灯守夜庵所设雪灯坊，长年制耐风雪灯悬于裂谷险坡，并收留暴雪困在谷口的散修与脚夫。",
+      "content_core": "寒梅渡西岸背阴崖脚下，青灰石墙围着一座清净小庵与两排敞轩雪灯坊，乃与太微玄冰宫相呼应的守寒小宗冰灯守夜庵所在。庵中女修不多，连同周边受雇的守灯老妪，终年以厚冰壳套防风铜罩制作耐寒雪灯。每逢入冬前，庵里便派人沿玄冰裂谷险坡与冰溪弯道每隔三里钉挂一盏长明雪灯，并按旬背油囊巡换灯芯，令极夜暴雪里迷路的采冰脚夫与孤身散修总能顺灯找回渡口。雪灯坊亦对外出售手提小雪灯，所得散晶与铜钱全数用来买鲸脂灯油和熬煮济困热粥。庵门虽朴素，却从不拒客，暴雪夜只要敲响门环三下，便有执灯小尼引客进西厢暖炕歇息。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰灯守夜庵雪灯坊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冰灯守夜庵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "裂谷三里引路雪灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "西岸灰石小庵前挂满几十盏试燃中的防风雪灯，橘白微光沿冰崖小径一盏接一盏排向深谷。",
+        "landmarks": [
+          "青灰石墙冰灯守夜庵",
+          "防风铜罩雪灯制坊",
+          "西厢暴雪收容暖炕房",
+          "悬油囊巡灯记程簿"
+        ],
+        "livelihoods": [
+          "庵中女修与老妪制冰壳防风雪灯供行客购用",
+          "巡灯小队按旬维护裂谷险坡三里引路灯",
+          "冬夜熬煮红枣小米热粥施给过路脚夫"
+        ],
+        "hospitality": "暴雪夜叩环即开门留宿暖炕并奉热粥，不索香火钱；旅人临行若愿随手替庵里捎一盏新灯挂去前方断灯的岩钉，便是最受欢喜的回馈。"
+      }
+    },
+    {
+      "id": "loc.beihai.taiwei_cloudcliff_steps",
+      "title": "太微玄冰宫外山冰阶接引坪",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-023",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "玄冰裂谷北壁攀往太微玄冰宫的九百级防滑凿纹蓝冰阶与山腰接引坪，立问心不问出身玉碑，常备热姜茶与免费雪伤药膏。",
+      "content_core": "自寒梅渡北望玄冰裂谷绝壁，九百级宽阔蓝冰石阶顺山势盘旋直上云雾，每一级阶面都凿有细密防滑鱼鳞纹，每隔五十级便筑一面弧形挡风石障。登至半山云线处，是一方平整宽敞的白石接引坪，乃太微玄冰宫接待外客、递交问剑拜帖与寒门拜师考核的门户。坪中矗立白玉碑，镌刻问心不问出身六字，不拦无名散修，也绝不因来客衣着破旧而怠慢。坪东廊棚终年架着铜桶温姜茶与一排小瓷盒冻伤雪盲药膏，附近雪民或采冰脚夫上山求药，值守外门弟子核实伤情后免费施给，分文不取。坪上唯守清静礼数：未获通传不得御剑直闯北壁内宫云雾阵，违者由护山微风轻轻托回坪下重行递帖。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微外山接引坪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九百级防滑蓝冰阶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "问心不问出身玉碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "北壁蓝冰悬崖盘旋九百级鱼鳞凿纹石阶，山腰云雾间敞开一方白石接引坪，廊下铜桶姜茶升起细白热气。",
+        "landmarks": [
+          "九百级鱼鳞防滑蓝冰阶",
+          "问心不问出身白玉碑",
+          "雪伤冻疮免费施药廊棚",
+          "外客问剑拜帖登记石案"
+        ],
+        "livelihoods": [
+          "太微外门弟子轮值扫雪、熬姜茶与登记来客拜帖",
+          "丹房学徒按月补送冻疮膏与明目雪盲散",
+          "四域剑客与寒门少年登阶求教或递帖拜山"
+        ],
+        "hospitality": "登阶歇脚可先饮温姜茶、领免费雪伤药膏；凡递帖求见或论剑者，无论名宿散修皆由执事引至暖厅候复，不令来客在风口干等。"
+      }
+    },
+    {
+      "id": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "title": "幽烛断崖玄石灯柱与星石阶",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-024",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "北海西北幽烛断崖黑玄武岩绝壁上矗立的玄石灯柱阵与星石长阶，冷星火映极光，既为孤星魔宗山门路标亦导寒海夜船。",
+      "content_core": "北海西北濒海极风处，百丈黑玄武岩绝壁被朔风削得陡直凌厉，名曰幽烛断崖，乃魔道孤星魔宗山门所在。沿崖隙蜿蜒而上的星石长阶由粗打黑岩嵌铁钉铆牢，阶外一侧每隔二十步立起一根三丈高的六棱玄石灯柱，柱顶铁盆终年燃着淡蓝偏白的冷星火。每逢极夜青紫极光刺落崖隙，冷星火柱顺山势排开，三十里外寒海上的渔船与猎冰船都能借这排亮光定准归岸方位。灯柱不挡海风却能稳住崖阶视野，孤星门人向来寡言冷峻，对持礼攀阶的过客不加拦阻，唯立铁规：严禁攀爬折毁灯柱铁盆，也绝不准权贵豪强摆排场仗势上山。凡心怀傲骨、愿以武论交的散修，走完星石长阶敲响崖门黑铁钟，便有门内武人迎出切磋。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛断崖玄石灯柱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "断崖星石长阶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤星冷星火灯阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "幽烛断崖黑岩深层横贯刚直金铁地脉与极北星磁暗流，每一根玄石灯柱底座都打入三尺坠海星铁桩作为导磁引针。逢百年暴雪封困苍雪牧场之夜，孤星宗主可借整排灯柱引动星磁，将百里漫天星火化作温润暖流悄然融开牧道，而绝不灼伤熟睡毡帐分毫。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "百丈黑玄武岩海崖凌风峭立，六棱玄石灯柱燃着冷白星火，入夜与垂落崖隙的青紫极光相映如长烛。",
+        "landmarks": [
+          "六棱黑玄武岩星火灯柱排阵",
+          "铆铁防滑星石盘崖长阶",
+          "孤星山门黑铁问武钟",
+          "海崖夜航望火标识石"
+        ],
+        "livelihoods": [
+          "孤星门人轮值巡检铁盆星火与清理长阶覆冰",
+          "北溟寒海夜归渔船借崖上灯排定准航向",
+          "寒门战修登阶敲钟求教或寻觅切磋对手"
+        ],
+        "hospitality": "崖上不设客套迎宾礼，不收叩山财礼；若逢狂风骤雪困在阶上，值守魔修多半一言不发替你指明阶旁三间暖火石屋的方向。"
+      }
+    },
+    {
+      "id": "loc.beihai.guxing_cliff_warm_inn",
+      "title": "孤星崖壁暖火避风客栈",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-024",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 0,
+      "summary_compact": "幽烛断崖星石阶旁背风处敞开的三间厚石暖火屋与收容小栈，免费备足松炭干粮与烧水铁壶，救济冻伤猎户散修而不喜当面道谢。",
+      "content_core": "幽烛断崖星石长阶半坡背风凹处，紧贴黑岩筑着三间厚墙石屋，合称崖壁暖火客栈，实为孤星魔宗长年向雪原敞开的免费避风收容所。石屋窗小墙厚，屋檐悬一枚生锈黑铁风铃，门闩从不落锁。推门入内，石砌大火炕常年烤得温热，墙角码着劈好的干松炭、咸肉干、炒麦面袋与两口擦得发亮的烧水黑铁壶。每当大雪封路，冻伤手脚的凡人猎户、迷途苍雪牧童与负伤散修总能摸着铁铃声推门避命。孤星门人轮流在半夜悄然添满炭筐和干粮，却极不爱听人堵着山门千恩万谢，常把冻暖的人天一亮就干脆利落送下山路。屋梁下只钉一块黑木牌：吃饱烘暖便走，留一壶烧开的雪水给下一位进来的人。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 86,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星崖壁暖火客栈",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "幽烛崖三间暖石屋",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "崖壁黑铁风铃石屋",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "黑玄武岩半崖背风凹壁嵌入三间厚石小屋，烟囱冒出笔直青烟，檐下黑铁风铃随朔风叮当轻响。",
+        "landmarks": [
+          "三间厚墙暖炕石屋",
+          "不落锁黑木避风门",
+          "檐下听声辨位黑铁风铃",
+          "松炭干粮与黑铁水壶木架"
+        ],
+        "livelihoods": [
+          "孤星魔宗外门弟子趁夜补齐松炭、干粮与冻伤药",
+          "北海猎户与散修暴雪夜于此烤火回温",
+          "获救旅人临行自发劈柴、扫净门口积雪"
+        ],
+        "hospitality": "不收一文钱、不问姓名宗派，推门可取炭烧水充饥；唯忌讳大清早堵在山门长阶前磕头道谢，按木牌规矩留下一壶热雪水悄悄离去便是最好礼数。"
+      }
+    },
+    {
+      "id": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "title": "北方冰原断戟旧营与冻土烽台",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-024",
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "幽烛断崖以北千里无人冰原南缘的石垒旧营与残烽台，乃北境武人探查极北暖红冻土异象的落脚点，石墙刻满避险口诀。",
+      "content_core": "越过幽烛断崖往北行三百里，便踏入少有人迹的极北千里冰原。冰原南缘风口一处高坡上，留着半圈黑石垒成的断戟旧营与一座半塌的古旧石烽台。营地早无常驻兵马，唯有孤星魔宗巡雪弟子与慕名探查极北异象的战道散修在此暂歇。极夜无云时，往冰原更北处极目远眺，常有人称看见厚厚冻土下渗出微弱的暖红霞雾，贴近某些积雪浅洼时掌心也能感到几分余温；坊间流传说冰原下埋着上古战神遗兵，也有人猜是地火暗裂，尚无公开确证。旧营背风石壁被历代过客刻满实用记号，详列北行冰裂暗沟走向、狂风起时的辨向法以及严禁单独深入无人冰原超过三日的忠告。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北方冰原断戟旧营",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极北冻土残烽台",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冰原暖红冻土异象",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "旧营以北千里万年冻土深处，散落着昔年魔道先贤燃尽道基护城时崩飞北境的燃心断戟残片。残片铁锋虽离西荒主截万里，寒夜里依然散发不冷战意余温；凡心火刚直无私的战道后辈踏雪接近，胸中血气便会与之轻鸣相和，等待足以托付护世之责的新人。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "苍茫无人冰原南缘高坡上半圈黑石残墙与断顶烽台，远处雪原在深蓝极夜下偶尔泛起一线极淡的暖红地雾。",
+        "landmarks": [
+          "半圈避风黑石旧营残墙",
+          "古旧冻土石烽台基座",
+          "历代探原人刻记的冰隙警壁",
+          "营心藏炭防潮石窖"
+        ],
+        "livelihoods": [
+          "孤星魔宗巡雪小队按季检查营内石窖干柴与伤药",
+          "战道散修与体修在此歇脚磨砺极寒定力",
+          "勘舆游历者拓录石壁冰沟变迁草图"
+        ],
+        "hospitality": "无人看守的荒野旧营，石窖封存着应急干炭与盐块；行规是取用多少日后必托巡雪人补还，且严禁在无人冰原擅自涂改石壁上的避险方位记号。"
+      }
+    },
+    {
+      "id": "loc.beihai.stariron_drift_shore",
+      "title": "幽烛崖下星铁碎砾拾荒滩",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-024",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "幽烛断崖临海浪拍的黑玄武岩碎石滩，冬潮退后常冲上细碎坠海星铁砾，孤星魔宗划外滩半里准凡铁匠与散修自由淘拾。",
+      "content_core": "幽烛断崖西脚直插墨蓝寒海，浪涛万年冲刷出一片长约半里的黑玄武岩碎石弯滩。每逢大寒冬潮落尽，暗流常将海底沉埋的细碎坠海星铁砂砾与耐寒黑藻卷上砾石缝间。这类碎铁质地沉实耐冻，凡人老铁匠掺入凡铁便能打出严寒不断裂的破冰柴刀与冰橇铁掌，散修也可收集几两交去坊市换取下品散晶。孤星魔宗自建山门起便划明界桩：外滩半里归周边雪民铁匠与过路散修自由淘拾，宗门不抽分也不阻拦；唯须守两条硬规矩，一听见崖顶响起三声长潮号角立刻撤上高岩避浪，二绝不准带重锤钢钎撬凿崖脚护岩，免得动摇断崖基石。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 69,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛崖下拾铁滩",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "坠海星铁碎砾滩",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冬潮淘铁外滩",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "墨蓝寒浪反复拍打黑亮玄武岩砾滩，退潮礁石缝间闪着点点银黑星铁细砾，上方崖顶冷星火隐约可见。",
+        "landmarks": [
+          "外滩半里自由淘拾石界桩",
+          "礁坪潮位警示黑铁环",
+          "避浪高岩炭火歇脚洞",
+          "拾铁筛选粗网木槽"
+        ],
+        "livelihoods": [
+          "周边凡人铁匠与散修趁冬潮退尽淘拾星铁碎砾",
+          "海滩妇人收集耐寒黑藻晒干作牲畜冬料",
+          "孤星值哨弟子于崖头吹号角报涨潮时辰"
+        ],
+        "hospitality": "外滩淘拾不收税、先得先收；高岩避浪洞常备干草堆，遇突发风浪时铁匠与魔修多半互相拉一把爬上礁台。"
+      }
+    },
+    {
+      "id": "loc.beihai.polar_watch_starmark_ridge",
+      "title": "断崖西脊刻星观极台",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-024",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "幽烛断崖西侧背风平脊上的古石观星坪，黑岩凿有北极星轨与风季刻度，既供孤星门人候极光吐纳，也替苍雪牧人报风雪期。",
+      "content_core": "幽烛断崖西侧伸出一道地势微平的黑岩山脊，背挡东南碎雪、正对北极天幕，孤星魔宗先辈在此磨平十丈黑石，以细铁条嵌出北极星轨、寒流风向与极光盛衰刻度，称作刻星观极台。入冬后每逢晴朗极夜，孤星炼星武修常在此盘坐观星吐纳，借北极清冷星光平息体魄燥气。这方石台并非深锁禁地，苍雪古部老牧人与过路商队每逢放牧移营前，常派年轻骑手牵马到脊下高喊问天，值台老魔修便会依照当夜星轨明暗与风柱倾角，写一块简明炭木牌抛下，告知未来七日白毛风起落与冰海封冻情形，几百年来少有差池。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 67,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛西脊观极台",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "刻星观极石坪",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "风雪七日炭木牌",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "黑岩西脊平台直面浩阔北极星穹，嵌铁星轨刻度在青紫极光下微亮，脊下拴马桩常系着牧人问天快马。",
+        "landmarks": [
+          "十丈嵌铁北极星轨石盘",
+          "测风倾角黑铁羽标柱",
+          "脊下牧人问天拴马桩",
+          "传讯抛掷炭木牌篮"
+        ],
+        "livelihoods": [
+          "孤星炼星武修值夜记录极光周期与海风变向",
+          "替苍雪古部与冰船商队无偿通报七日风雪候",
+          "星象散修登脊对照星盘校准北行罗盘"
+        ],
+        "hospitality": "脊下问天免费且爽快，唯上台观星须先收声静气、不举明火遮挡星轨；老魔修虽话少，却常顺手多丢一块烤热干饼给顶风跑来的小牧童。"
+      }
+    },
+    {
+      "id": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "title": "鲲鹏渡冰船船坞与寒海良港",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "北海最北良港鲲鹏渡的破冰巨舟船坞与易货栈桥，专以双层寒杉配星铁撞角造破冰船，交易寒海明珠、星鲸骨玉与西荒火精。",
+      "content_core": "玄冥寒川倾入北溟寒海处，两道弧形黑岩岬角天然挡住北极巨浪，围出北海最北的不冻良港鲲鹏渡。港口西半段是声震数里的冰船船坞，老船匠造破冰巨舟讲究三道硬功夫：主骨选长在苍龙北坡的致密百年寒杉，双层船壳间灌填鲸脂麻絮防渗，船首水线以下更以星铁铆钉整片包覆斜刃撞角，乘浪压冰而不崩裂；弯制肋木则借港后小股地热蒸汽窑熏柔，绝不用明火烤焦木性。东半段木石栈桥昼夜车马不绝，北境渔帮以圆润寒海明珠和星鲸骨玉，与远道而来的云舟商行对换西荒大漠火精、南蛮药材与东苍布匹。港口由沧冥道宗执事与本地船行共同维持公平，立规大船进港必降帆缓行、不得挤撞凡人小渔舟，船坞更留有两座公益干坞供贫苦渔船入冬免费补漏。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 92,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "鲲鹏渡冰船船坞",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "鲲鹏渡寒海良港",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "包铁破冰巨舟坞",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "弧形黑岩岬角环抱墨蓝良港，船坞木架林立、锤铆声连天，东栈桥桅杆成林并堆满明珠木箱与大漠火精陶坛。",
+        "landmarks": [
+          "星铁撞角破冰巨舟干坞",
+          "地热蒸汽弯木船材窑",
+          "东港明珠骨玉易货长栈",
+          "渔舟冬修两座公益补漏坞"
+        ],
+        "livelihoods": [
+          "船匠打造包铁破冰巨舟与检修跨域云舟船底",
+          "海商以寒海明珠、星鲸骨玉换购西荒火精与南疆灵药",
+          "纤夫水手协力拉缆清冰并经营热咸鱼粥棚"
+        ],
+        "hospitality": "东栈桥茶肆全天热火不断，海商与渔夫同席拼桌；远方行客若想搭船出近海或沿寒川南返，到船行挂号簿查清船主信誉即可议价登船。"
+      }
+    },
+    {
+      "id": "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+      "title": "观鲸断崖太古玄武碑坪",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏渡西侧观鲸断崖顶风雪黑石大坪，矗立十丈太古玄武碑，准拓印禁刮粉，坪侧青石常坐蓑衣老翁受老渔夫敬酒赠鱼。",
+      "content_core": "鲲鹏渡西行五里攀上濒海高崖，崖顶敞开一片风雪漫卷的黑石大坪，正中屹立十丈高的太古玄武碑。巨碑黑石温厚，正面浮雕着远古巨灵与人族先祖并肩搏龙的雄阔画面，历经万载海风霜雪，刀锋脊线依然分明。沧冥道宗世代护持此坪，立下宽厚规矩：四海修士与书生皆可自带宣纸墨拓观摩碑文，唯绝不准以铁器刮取碑石碎粉，也不许在碑前喧闹斗法。碑坪东南角那块磨得发亮的青石上，常年坐着一位披旧蓑衣、沉默看海的老翁，本地老渔夫唤他听涛古龙叟，每次出海撒网前总习惯敬他一尾活蹦鲜鱼与半碗温米酒，老翁多半微微笑着接过，临别随口提点一句今日潮势。每逢大雪骤停的静夜，老渔户间流传冰层底下会响起沉缓厚重的声响，众说纷纭，大家只默默将半碗温酒洒在雪地祈求海平。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 88,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "观鲸断崖玄武碑坪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "太古玄武碑石坪",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "观鲸崖听涛青石",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太古玄武碑背面风蚀最深处暗藏荒古时期人族与沧溟龙裔共刻的定海古纹，常坐青石的听涛古龙叟实为曾目送远古剑尊踏海出征星路的沧溟龙祖。每逢大雪初霁冰底响起的如雷温柔脉动，正是第八尊沉睡真仙盘踞极北幽渊镇守无尽外海时平稳舒缓的心音回响。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "tiandao_judge",
+          "macro.tiandao",
+          "macro.region",
+          "macro.location"
+        ]
+      },
+      "category": "location_city",
+      "body_json": {
+        "landscape": "海风席卷的崖顶黑石大坪正中矗立十丈玄武巨碑，下方墨蓝北溟寒海波涛拍壁，东南青石上常可见一袭静坐观涛的旧蓑衣。",
+        "landmarks": [
+          "十丈太古玄武搏龙浮雕碑",
+          "避风拓碑青石案台",
+          "东南角听涛观海青石座",
+          "渔民洒酒祈安风灯石龛"
+        ],
+        "livelihoods": [
+          "沧冥道宗弟子定期清扫碑基积雪与抄录残纹",
+          "老渔夫出海前登崖敬鱼洒酒问潮势",
+          "四域文士与体修静候晴日拓印古碑刀意"
+        ],
+        "hospitality": "碑坪四时开放且免收入坪钱；自带拓纸可在石案借用温水砚台，唯须敬重古迹与静坐听海的老翁，不强缠追问身世。"
+      }
+    },
+    {
+      "id": "loc.beihai.beiming_starwhale_tide_deck",
+      "title": "北溟星鲸观潮台与渔社灯塔",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "观鲸断崖东伸入海的石筑观潮长台与星鲸渔社灯塔，春分可观百丈星鲸跃海喷银虹，严守只拾蜕骨不惊鲸群之约。",
+      "content_core": "观鲸断崖向东探出一段四十丈长的黑石海岬，星鲸渔社顺势筑起阶梯式观潮长台与一座七丈高的石垒铜钟灯塔。每年春分冰开风暖，成群百丈星鲸自极北深海循暖潮游过崖下，时常破浪跃起喷出数丈银虹水雾，鲸背星斑在日光下闪亮，引得四域游人与北海孩童屏息仰望。星鲸渔社由世代观星记潮的散修与老渔户组成，与沧冥道宗互相呼应，台畔木屋里存着延续两千年的星鲸迁徙潮历与外海漂流残碑记录。渔社与全港船帮共立铁约：只准在星鲸群游过数日后，沿浅滩拣拾它们自然褪换或寿终漂岸的星鲸骨玉，绝不许放箭惊扰鲸群，更严禁追逼带幼鲸的母鲸，违约船只将被北海全境船坞拒绝靠岸补给。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:service_beasts",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北溟星鲸观潮台",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星鲸渔社灯塔",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "春分星鲸银虹潮",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "探入寒海的黑石阶梯长台尽头矗立高大石灯塔，春分晴日下百丈星鲸跃出墨蓝海面喷起璀璨银虹。",
+        "landmarks": [
+          "四十丈阶梯观鲸石长台",
+          "星鲸渔社七丈铜钟灯塔",
+          "两千年鲸潮迁徙木简录屋",
+          "只拾蜕骨不惊鲸群公约碑"
+        ],
+        "livelihoods": [
+          "星鲸渔社记录星鲸迁徙期、海潮时刻与漂流残碑",
+          "渔户于鲸群过境后循浅湾收集自然褪换的星鲸骨玉",
+          "春分观鲸期摊贩售卖热海带汤与防风油布斗篷"
+        ],
+        "hospitality": "观潮台任由游人免费登临，唯星鲸靠近崖下时全场须放轻脚步、禁敲锣鼓或催动剑气；木屋案头常向诚心问路的船长借阅近海潮历。"
+      }
+    },
+    {
+      "id": "loc.beihai.cangming_sea_listening_ferry",
+      "title": "沧冥听海渡口与九钟海栈",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏渡东畔攀往沧冥道宗山门的听海渡口与九钟长栈，悬九口黄铜定海警钟导船避浪，严冬免费向雪民施赠灵鱼干与暖符。",
+      "content_core": "鲲鹏渡东侧濒海仙山脚下，一条黑石宽阶连着探入深水的木石长栈，名为沧冥听海渡口，既接引登访沧冥道宗山门的客舟，也替整片寒海渔村守夜报汛。栈桥尽头高木架上悬着九口厚壁黄铜警钟，每逢远海恶浪将起或暴雪遮天，守栈道士便依照风力大小敲出不同节奏的钟声：三缓钟示暗流移位，六急钟促小舟收网，九连钟则是大风暴将至、立刻全速归港的信号，声音穿透风雪可传二十里海面。沧冥道宗恪守不干凡政的旧制，唯遇寒潮连月冰封渔路、苍雪古部与海边渔户缺粮时，便在渡口长栈敞开义仓，逐户免费发放晒好的灵鱼干与驱寒凡阶暖符，并由弟子驾阵疏通冰道。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧冥听海渡口",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九钟定海长栈",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "沧冥冬赈灵鱼干栈",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "仙山青石阶下探出厚木长栈，九口铜绿斑驳的黄铜警钟迎风列悬，栈桥尽头燃着高杆防风海灯。",
+        "landmarks": [
+          "九口黄铜定海警钟木架",
+          "沧冥道宗接引客舟石阶",
+          "寒冬济困灵鱼干义仓",
+          "高杆双层琉璃防风海灯"
+        ],
+        "livelihoods": [
+          "守栈道士昼夜观天听潮、鸣钟引导寒海渔船归港",
+          "冬寒断粮时按户发放灵鱼干、盐包与驱寒暖符",
+          "过海客舟在此停靠递帖拜访沧冥道宗"
+        ],
+        "hospitality": "无论渔户还是外域舟船遇险靠栈，值守道士都会先抛救生缆并端出热姜茶；递帖上山者可在听海石廊暂歇，不必惧怕风浪浸衣。"
+      }
+    },
+    {
+      "id": "loc.beihai.frostsea_pearl_drying_cove",
+      "title": "寒海明珠晒贝湾与冻渔盐场",
+      "region": "beihai",
+      "location_id": "wy-v07-geo-025",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏渡东南背风半月浅湾，冷泉礁池盛产寒海明珠，渔户于木棚分拣原珠、风干冻鱼与煮海盐，严守放回幼贝护礁旧约。",
+      "content_core": "自鲲鹏渡沿海岸往东南绕过一道礁梁，便是一处背风的半月浅湾，名曰晒贝湾。湾内海底渗出细微温润冷泉，潮落时显露片片不结硬冰的浅礁池，盛产光泽清冷的寒海明珠。岸坡上错落搭着数十座挡风木棚与炭火烘干架，渔妇盘坐毛毡上轻剖老蚌分拣原珠，老渔汉则将洗净的寒海银鱼挂满木架借干冷海风吹成冻鱼干，东头几口大铁锅终年冒着白烟熬煮粗海盐。外域珠商与爱挑原珠的修士常直接下湾看货，价钱比大港实惠些许，但全湾守着一条绝不松口的乡约：不足三寸的幼贝一律随手放回浅礁池，严禁翻撬珊瑚母礁强挖，若见外客带铁耙毁礁，全湾渔户即刻齐声逐客。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:cuisine_tea_wine",
+      "group_priority": 70,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒海明珠晒贝湾",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "北溟冻渔盐场",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冷泉礁池采珠湾",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "背风半月浅湾里波光清冽，成排木架挂满银亮冻鱼干，防风木棚下珠蚌开合映出柔润微光，东头盐灶白烟袅袅。",
+        "landmarks": [
+          "冷泉不冻采珠浅礁池",
+          "防风木棚明珠分拣案",
+          "百步风干冻银鱼木架",
+          "东湾粗铁锅煮海盐灶"
+        ],
+        "livelihoods": [
+          "渔妇剖选寒海明珠并放归未满三寸幼贝",
+          "渔户趁干冷海风晒制耐储冻鱼干供应雪原牧部",
+          "盐工熬煮粗海盐供腌鱼与换购内陆粮茶"
+        ],
+        "hospitality": "买不买明珠都能在盐灶旁烤烤手，渔户常顺手掰一条刚烘酥的小鱼干递给远客尝鲜；只要不动珊瑚母礁，大可安心逛遍整座浅湾。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "loc.beihai.polar_reindeer_postroad",
+      "dst": "wy-v07-geo-021",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细写北海极昼极夜节律、苍雪驯鹿冰橇驿道与冰屋暖房风俗"
+    },
+    {
+      "src": "loc.beihai.polar_reindeer_postroad",
+      "dst": "law.beihai.polar_night_ice_resonance",
+      "rel": "grounded_in",
+      "weight": 0.85,
+      "note": "驿道极夜行旅依托北海极夜玄冰传音与星火融寒地脉规律"
+    },
+    {
+      "src": "loc.beihai.xuanming_ice_canal_quay",
+      "dst": "wy-v07-geo-004",
+      "rel": "located_along",
+      "weight": 0.95,
+      "note": "玄冥寒川北流穿冰原的不冻主津口，串联雪国与寒海"
+    },
+    {
+      "src": "loc.beihai.xuanming_ice_canal_quay",
+      "dst": "wy-v09-fac-025",
+      "rel": "hosts_branch",
+      "weight": 0.8,
+      "note": "津口南侧设四海云驿偏棚收发跨域信匣"
+    },
+    {
+      "src": "loc.beihai.foxlight_snow_shelter",
+      "dst": "wy-v07-geo-021",
+      "rel": "part_of",
+      "weight": 0.85,
+      "note": "散落北海暴雪腹地的灯狐引归石寮"
+    },
+    {
+      "src": "loc.beihai.snowguard_canglong_camp",
+      "dst": "wy-v09-fac-026",
+      "rel": "base_of",
+      "weight": 0.95,
+      "note": "北海守关雪族轮值镇北冰关时的北坡常驻家营"
+    },
+    {
+      "src": "loc.beihai.shuanghua_hotspring_street",
+      "dst": "wy-v07-geo-022",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细写玄冥冰城即霜华不夜城的地热温泉街市与仙凡共分热道"
+    },
+    {
+      "src": "loc.beihai.shuanghua_hotspring_street",
+      "dst": "economy.beihai.xuanming_ice_city_market",
+      "rel": "hosts_market",
+      "weight": 0.9,
+      "note": "承载霜华不夜城温泉裘市与极光凝露交易"
+    },
+    {
+      "src": "loc.beihai.cangxue_winter_hunt_camp",
+      "dst": "wy-v07-geo-022",
+      "rel": "part_of",
+      "weight": 0.95,
+      "note": "苍雪古部冬猎大营与雪歌圣帐设于北冥雪国"
+    },
+    {
+      "src": "loc.beihai.ice_marrow_dew_workshop",
+      "dst": "economy.beihai.ice_marrow_south_route",
+      "rel": "supplies",
+      "weight": 0.95,
+      "note": "顺纹采收万年玄冰髓并封寒装匣供应南运神火城商路"
+    },
+    {
+      "src": "loc.beihai.shuanghua_ice_lantern_alley",
+      "dst": "loc.beihai.shuanghua_hotspring_street",
+      "rel": "adjacent_to",
+      "weight": 0.85,
+      "note": "自中轴温泉长廊西折即入霜华冰灯夜集"
+    },
+    {
+      "src": "loc.beihai.shuanghua_warm_bath_alley",
+      "dst": "loc.beihai.shuanghua_hotspring_street",
+      "rel": "shares_vein",
+      "weight": 0.8,
+      "note": "与不夜城中轴共享南段民用温泉热道"
+    },
+    {
+      "src": "loc.beihai.beiming_aurora_meadow",
+      "dst": "wy-v08-cal-014",
+      "rel": "hosts_festival",
+      "weight": 0.95,
+      "note": "每年大雪极光垂期承载极光踏雪论道会主场"
+    },
+    {
+      "src": "loc.beihai.hanmei_ancient_plum_grove",
+      "dst": "wy-v07-geo-023",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细写玄冰裂谷谷口寒梅渡古梅林、热雪茶棚与梅花酿约"
+    },
+    {
+      "src": "loc.beihai.hanmei_ancient_plum_grove",
+      "dst": "custom.beihai.folk_plum_ferry_tea",
+      "rel": "hosts_custom",
+      "weight": 0.9,
+      "note": "寒梅渡踏雪奉茶俗的日常落脚渡棚"
+    },
+    {
+      "src": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "dst": "heart.beihai.ice_cave_warm_pavilion",
+      "rel": "embodies",
+      "weight": 0.95,
+      "note": "照心冰窟外雪夜暖亭收锋添炭旧规的实体地标"
+    },
+    {
+      "src": "loc.beihai.jiyuan_lotus_view_terrace",
+      "dst": "wy-v06-rlm-008",
+      "rel": "borders",
+      "weight": 0.9,
+      "note": "位于照心冰窟外围冰廊通往深渊前的止步观景高坪"
+    },
+    {
+      "src": "loc.beihai.icelantern_vigil_hermitage",
+      "dst": "wy-v09-fac-009",
+      "rel": "affiliated_with",
+      "weight": 0.85,
+      "note": "寒梅渡西岸守寒小宗雪灯坊，与太微玄冰宫相呼应"
+    },
+    {
+      "src": "loc.beihai.taiwei_cloudcliff_steps",
+      "dst": "wy-v09-fac-009",
+      "rel": "gateway_of",
+      "weight": 0.95,
+      "note": "攀往太微玄冰宫山门的外山防滑冰阶与施药接引坪"
+    },
+    {
+      "src": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "dst": "wy-v07-geo-024",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细写幽烛断崖玄石灯柱形制、星石长阶与寒海夜航路标"
+    },
+    {
+      "src": "loc.beihai.guxing_cliff_warm_inn",
+      "dst": "heart.beihai.snow_path_melting_mercy",
+      "rel": "echoes",
+      "weight": 0.9,
+      "note": "与孤星魔宗大雪融路义举同属外冷内热的护民风骨"
+    },
+    {
+      "src": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "dst": "wy-v07-geo-024",
+      "rel": "north_of",
+      "weight": 0.9,
+      "note": "幽烛断崖以北千里无人冰原南缘的探原落脚旧营"
+    },
+    {
+      "src": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "dst": "wy-v07-geo-025",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细写鲲鹏渡包铁破冰巨舟造法与海港易货规矩"
+    },
+    {
+      "src": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "dst": "economy.beihai.kunpeng_icebreaker_trade",
+      "rel": "hosts_market",
+      "weight": 0.95,
+      "note": "鲲鹏渡破冰舟坞与明珠骨玉易市的实体港口"
+    },
+    {
+      "src": "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+      "dst": "custom.beihai.folk_whale_cliff_tide",
+      "rel": "hosts_custom",
+      "weight": 0.9,
+      "note": "老渔夫出海前于玄武碑坪敬酒祈安并问潮势"
+    },
+    {
+      "src": "loc.beihai.beiming_starwhale_tide_deck",
+      "dst": "law.beihai.whale_tide_leyline",
+      "rel": "observes",
+      "weight": 0.85,
+      "note": "星鲸渔社依北溟鲸潮地脉周期编录两千年迁徙潮历"
+    },
+    {
+      "src": "loc.beihai.cangming_sea_listening_ferry",
+      "dst": "wy-v09-fac-010",
+      "rel": "gateway_of",
+      "weight": 0.95,
+      "note": "沧冥道宗东畔听海渡口、九钟警汛与寒冬赈鱼义栈"
+    },
+    {
+      "src": "loc.beihai.frostsea_pearl_drying_cove",
+      "dst": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "rel": "supplies",
+      "weight": 0.8,
+      "note": "向鲲鹏渡东港栈桥供应原珠、冻鱼干与粗海盐"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "苍雪驯鹿冰橇驿道",
+      "predicate": "标廊规矩",
+      "object": "不拆木灯柱烧火，离暖房须补留半筐干松柴",
+      "entry_id": "loc.beihai.polar_reindeer_postroad",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "霜华不夜城地热温泉长廊",
+      "predicate": "仙凡分界",
+      "object": "半数地热温泉热道划归凡人裘皮药市与孤老暖房",
+      "entry_id": "loc.beihai.shuanghua_hotspring_street",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "万年玄冰髓凝露采收坊",
+      "predicate": "保脉采法",
+      "object": "顺纹轻剥玄冰髓并封歇三年，破晓以玉勺承接凝露不折冰莲花茎",
+      "entry_id": "loc.beihai.ice_marrow_dew_workshop",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "寒梅渡古梅林",
+      "predicate": "梅酿清规",
+      "object": "只接落瓣不攀折活枝，渡口茶棚长年免费供热雪茶",
+      "entry_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "照心冰窟外不熄暖亭",
+      "predicate": "入亭旧规",
+      "object": "入亭收锋不拔剑，离亭添上一捧炭，正魔皆可共饮温酒",
+      "entry_id": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "极渊外缘观莲坪",
+      "predicate": "准入警示",
+      "object": "白玉止步冰碑明示化神以下勿强闯深渊寒流涡旋",
+      "entry_id": "loc.beihai.jiyuan_lotus_view_terrace",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "孤星崖壁暖火避风客栈",
+      "predicate": "收容习惯",
+      "object": "免费敞门备松炭干粮救济冻伤猎户散修，不喜当面磕头道谢",
+      "entry_id": "loc.beihai.guxing_cliff_warm_inn",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "鲲鹏渡冰船船坞",
+      "predicate": "造舟工艺",
+      "object": "双层寒杉配星铁包撞角破冰，设两座公益干坞供贫苦渔舟冬修",
+      "entry_id": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "观鲸断崖太古玄武碑坪",
+      "predicate": "护碑铁规",
+      "object": "允许四海来客宣纸拓印，严禁刮取碑石碎粉或碑前斗法",
+      "entry_id": "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "北溟星鲸观潮台",
+      "predicate": "护鲸铁约",
+      "object": "只拾星鲸自然褪换旧骨，严禁惊扰鲸群或追逼带幼母鲸",
+      "entry_id": "loc.beihai.beiming_starwhale_tide_deck",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

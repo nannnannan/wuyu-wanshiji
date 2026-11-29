@@ -1,0 +1,3413 @@
+{
+  "entries": [
+    {
+      "id": "ore.global.tianwai_xuanxing_iron",
+      "title": "天外玄星陨铁",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.hundred_arts_evaluation_guild",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 1,
+      "summary_compact": "坠落五域山脊与沙盆的玄黑天外星铁，表层覆带蜂窝熔壳、内芯含暗银星斑，须配助熔媒材锻打，归百艺行会与万宝楼分级鉴估。",
+      "content_core": "天外玄星陨铁自天穹流星雨坠落五域，多散见于西荒陨沙盆、北海冰原高脊与外海孤岛礁滩。新落原矿表层覆带焦黑蜂窝熔壳，敲开断口可见密布暗银星斑，上手沉坠冰手。星铁天然亲近星辰灵气与雷火法意，制成剑胚或云舟龙骨后导灵极快，且耐高空寒风撕扯。但此铁熔点极高，单靠凡炭或筑基丹火难以化液，炼器师通常须借地火主炉，并按三比一掺入引炉融金晶缓火拉锻七日，方能去尽脆渣。五域百艺联合评鉴行会与天海万宝楼定有公估旧例：凡无主荒野拾得者归拾者所有，若坠入民田屋舍或宗门灵脉，则先由当地官坊或山门勘验赔损，绝不准借寻星铁强占田宅。未曾回火退煞的原铁只宜作器骨主料，不宜直接贴身佩戴，以免寒锐金气扰动炼气弟子经脉。",
+      "bind_json": {
+        "factions": [
+          "sect.global.hundred_arts_evaluation_guild",
+          "sect.global.tianhai_wanbao_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "天外玄星陨铁",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄星陨铁",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "天外星铁",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太微监星司密藏的星陨异界碎砂录记有一桩旧异闻：万块坠落星铁之中，极偶有一两枚残芯藏着细若芥子的灰银裂隙晶核。此晶核遇寻常火炼只显顽硬，可一旦天穹远端有静寂暗潮微动，未开刃的器胚便会在深夜自行发出低哑颤声，数息后又归沉寂。各域炼器圣手多将此象误判为炉火退火不匀，唯有钦天观星长老会暗中收储此类异样残铁，用以观测星海边界的细微波动。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "material_ore",
+      "body_json": {
+        "origin": "五域高寒山脊、西荒陨坑与外海礁滩拾得的天外坠落玄黑陨铁，未经灵脉孕生，全凭天穹坠火淬炼成型。",
+        "properties": [
+          "密度极高且导灵迅疾，天然亲近星辉与雷火真元",
+          "耐高空罡风与极寒脆裂，不易因灵压骤变生出暗纹",
+          "生料含锐冷金煞，未退火前不宜贴身长佩"
+        ],
+        "processing": "以冷水淬去表层焦壳后入地火炉，掺引炉融金晶文火慢融，反复折叠锻打并借清油回火七次方成器骨。",
+        "applications": [
+          "锻造灵器、法宝乃至通天灵宝级飞剑与长枪主骨",
+          "浇铸万里云舟抗风龙骨与四关星门承重枢纽",
+          "切磨细片嵌作观星罗盘指针与镇阵压脚"
+        ]
+      }
+    },
+    {
+      "id": "ore.global.liuguang_star_sand",
+      "title": "流光洗星砂",
+      "region": "global",
+      "location_id": "loc.global.four_heavenly_rivers_ferries",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "陨铁碎屑落入四大天河深潭后经百年急流冲磨而成的银青细砂，秋分退水时以磁木筛淘取，专用于器纹导灵与抛光剑脊。",
+      "content_core": "流光洗星砂是天外陨铁碎砾落入沧澜、赤沙、翠江、玄冥四大天河后，经百年激流与河卵石反复冲磨析出的银青细砂。此砂颗粒匀细如黍，迎日泛浅银微光，入水速沉而不浑浊。沿河渡口的老砂工只在秋分退水后的浅滩沙洲持磁木筛淘洗，按行规每户每日限淘三升，筛余的粗砾与河泥须原处回填，不得挖毁堤脚或截断鱼道。洗星砂本身难独成大器，却是五域炼器坊与画符堂的常用精料：掺入青铜或精钢浇铸，可让器身灵纹走气匀顺三成；以湿麻布蘸砂细磨灵器剑脊，能抹去锻痕而不伤刃口灵韵。若误用淡水久泡不晾，砂表易覆一层薄铁锈，须以竹醋漂洗晒干方能复用。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_heavenly_rivers_ferries"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "流光洗星砂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "洗星砂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "天河星砂",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "四大天河中下游深潭与秋分退水沙洲冲积层，由天外陨铁碎屑历百年水磨自然分选而成。",
+        "properties": [
+          "砂粒细匀沉重，表面光洁无棱角，导灵平顺不滞气",
+          "耐水浸但怕久湿闷存，受潮易生薄锈影响成色"
+        ],
+        "processing": "秋分退水后以磁木筛逆流淘选，清水漂尽河泥，晒干后过百目铜筛分级装入防潮陶罐。",
+        "applications": [
+          "掺入灵器与法宝铸液，疏通器身刻纹灵气通路",
+          "蘸麻布细磨飞剑剑脊、丹炉内壁与玉简封口",
+          "混入星象沙盘底座，增强阵纹聚光显影之效"
+        ]
+      }
+    },
+    {
+      "id": "ore.global.baimai_spirit_glue",
+      "title": "百脉合缝灵胶",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.hundred_arts_evaluation_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "五域器坊与云舟坞通行的复合灵胶，以古松自渗树脂、深海藻汁与细石英粉文火慢熬七日成膏，专供嵌石接木与云舟封缝。",
+      "content_core": "百脉合缝灵胶是五域炼器坊、木工铺与万里云舟船坞常年备用的基础灵材，色泽呈半透明琥珀褐，常温下柔韧如软蜡，遇温水隔碗蒸化便成稠滑金浆。正宗合缝灵胶取老松树皮自然渗凝的清脂、浅海漂藻熬出的黏汁与三百目细石英粉，依六二二比例入砂锅文火熬炼七日，绝不以活兽骨血入胶。此胶固化后兼具弹性与防潮耐寒之效，既能把灵石严丝合缝嵌进阵盘凹槽，也能填补云舟船板热胀冷缩生出的细缝，使灵气往来不断线。但它只扛日常寒暑与中低阶阵压，一旦贴近地火炉口或承受元婴级雷法直击便会焦化脱落，故高阶丹炉内膛与主战飞剑刃口概不采用。",
+      "bind_json": {
+        "factions": [
+          "sect.global.hundred_arts_evaluation_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 5,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百脉合缝灵胶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "合缝灵胶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "补舟灵胶",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "五域各大修仙坊市与云舟修造坞按通行古方熬制，原料取自自然松脂、漂岸海藻与洁净石英细粉。",
+        "properties": [
+          "遇温即化、凉透即固，固化后微具弹性且防潮不裂",
+          "透灵不阻气，适合衔接灵石、阵木与器壳细缝",
+          "不耐地火直炙与高阶烈焰冲击"
+        ],
+        "processing": "三料按比例浸露一夜，入宽口陶砂锅文火搅熬七日去泡，倾入涂油竹模晾干切块，油纸包存。",
+        "applications": [
+          "万里云舟船壳拼缝防漏与灵石动力槽减震固定",
+          "凡器、灵器柄鞘粘合及阵盘镶嵌灵石封边",
+          "修补开裂玉简匣、药陶罐与民用引水灵渠石缝"
+        ]
+      }
+    },
+    {
+      "id": "ore.global.fengzhen_white_jade_powder",
+      "title": "封阵素玉粉",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "灵石矿坊加工下脚素玉边料经水飞细研而成的乳白玉粉，性平无属性偏折，常用于填补洞府阵纹沟槽与封蜡丹瓶口。",
+      "content_core": "封阵素玉粉不靠另开新玉脉挖掘，单收五域灵石矿坊切磨灵石、修整玉简时攒下的洁白素玉边料，经石臼碾碎、清泉水飞沉淀、再过三百目蚕丝筛滤出细腻白粉。正因其出自轮休矿坊的合规余料，既不额外惊动地脉，市价也一向平稳亲民，炼气散修花数枚下品灵石即可买足一整陶钵。素玉粉五行性平，不排斥任何灵气，阵法师在青石或木板上刻好阵纹后，以合缝灵胶调和素玉粉填入刻槽，可让聚灵阵、防潮阵与预警阵的灵流走线匀畅且经年不散。丹师亦常用其掺蜂蜡封紧丹瓶瓶口，只留微透气孔而防灵气外泄。需留意的是，若矿坊混入含铁杂石，玉粉呈微灰，填入阵槽容易引起灵压卡顿，购货时多取一撮入清水搅看沉渣辨优劣。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "封阵素玉粉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "素玉粉",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "填阵玉粉",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "五域合规灵石矿坊与玉简作坊切磨灵玉时收集的纯净无杂边角碎料，不另开矿脉。",
+        "properties": [
+          "粉质细滑洁白，五行性平，不与冰火木金灵气相冲",
+          "微含蓄灵余韵，与灵胶或蜂蜡相融极稳"
+        ],
+        "processing": "挑净带铁斑杂碎后入玉臼粗捣，注山泉水飞三次取最细悬浆，阴干碾散封入避潮竹筒。",
+        "applications": [
+          "调胶填充洞府聚灵阵、静音阵与护院阵石刻沟槽",
+          "掺和蜂蜡封存丹药玉瓶与长途寄送的灵茶陶罐",
+          "作初窥至巧手阵师日常练手布阵的平价消耗媒料"
+        ]
+      }
+    },
+    {
+      "id": "ore.global.yinlu_flux_crystal",
+      "title": "引炉融金晶",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.tianhai_wanbao_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 56,
+      "realm_visibility": 1,
+      "summary_compact": "灵脉交汇石壁自然析出的淡琥珀菱形盐晶，本身脆软无锋，却能降伏异种矿铁熔点、去渣化气，是五域器坊必备助熔媒材。",
+      "content_core": "引炉融金晶生于灵脉支岔交错的干爽岩缝间，呈半透明淡琥珀色菱形盐晶，指甲轻划便能留痕，敲碎后带淡淡松烟苦咸味。此晶本身绝不能直接打造成兵器，却是五域炼器师案头最离不得的助熔媒材。凡将玄星陨铁、赤铜、寒铁等性子相冲的矿料同炉熔炼时，炉温稍偏便会分层炸渣；临开火前撒入一把碾碎的引炉融金晶，晶粉遇火速融为清亮火液，能把铁水里的硫砂杂气托浮至液面撇净，并将难熔星铁的软化火候下调两成，令不同矿脉的金属乖乖咬合。各地矿盐滩只许刮取岩壁自然析出的表层晶霜，严禁灌水溶采毁坏岩脉。此外，融金晶入口辛涩伤胃，不可误作食盐或丹药辅料。",
+      "bind_json": {
+        "factions": [
+          "sect.global.tianhai_wanbao_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "引炉融金晶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "融金晶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "炼器助熔晶",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "五域灵脉支岔交汇处的干爽岩壁与盐碱石隙自然析出的表层菱形灵盐晶。",
+        "properties": [
+          "质脆易碎，遇高火瞬融成清亮浮液，善于析渣脱气",
+          "可调和异种灵矿熔点差异，减少器胚分层与暗裂",
+          "辛涩不可食，严禁混入灵膳或内服药散"
+        ],
+        "processing": "以竹刀轻刮岩表晶簇，晒去潮气后入铁钵研粗粉，密封于干燥木匣防潮结块。",
+        "applications": [
+          "辅助熔炼天外玄星陨铁与四域硬矿合铸法宝胚料",
+          "炼器师修补断裂灵器接口时的清渣焊媒",
+          "大型船坞浇铸青铜锚链与铜钟时去除气孔"
+        ]
+      }
+    },
+    {
+      "id": "ore.global.dingmo_ink_cinnabar",
+      "title": "定脉朱砂矿粉",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "五域浅层辰砂矿轮休开采并经清露漂洗去燥后的沉赤朱砂粉，留墨稳、气清正，广泛用于调配符墨、点定阵眼与印泥封契。",
+      "content_core": "定脉朱砂矿粉采自东苍丘陵、南蛮赤岩与西荒浅砂带轮休开放的辰砂矿脉，原矿呈暗红块晶，须经老药工与符墨坊合手炮制方能入市。炮制最重去毒降燥：先以磁铁吸净铁屑，再用清泉反复水飞七遍，最后浸入雨水节气蓄存的竹叶清露静置三日，晒干后色如熟柿，触手细腻不沾油污。以定脉朱砂矿粉配胶调成的灵墨落纸沉实，笔意不断灵气，既供炼气与筑基符师绘制平安符、避雨符与传讯符，也作四海云驿与万宝楼签契盖印的防伪印泥。生矿未经水飞漂露时含有余汞燥气，久嗅令人头晕眼涩，故各坊市严禁向初学符徒售卖未洗生砂。",
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "定脉朱砂矿粉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "定脉朱砂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "水飞灵朱砂",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "五域浅层合规轮休辰砂矿脉所出暗红矿晶，经符墨坊水飞清露炮制而成。",
+        "properties": [
+          "色泽沉赤饱满，锁灵稳而不燥，落纸不易晕染褪色",
+          "经七次水飞去尽余汞浊气，久用不伤符师心神"
+        ],
+        "processing": "原矿去杂研细，磁铁除铁屑，清泉水飞七遍后浸竹叶清露三日，阴干封瓷瓶避光存贮。",
+        "applications": [
+          "调配常用平安符、传讯符与护宅镇煞符灵墨",
+          "阵师勾画中小型聚灵阵眼与器物铭文填色",
+          "商帮、云驿与宗门公证院制防伪契约印泥"
+        ]
+      }
+    },
+    {
+      "id": "ore.zhongtian.yundu_bridge_star_sand",
+      "title": "云渡星桥流砂",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.guixu_yundu_starbridge_rim",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "归墟云渡星桥外缘于连渡潮落时轻坠玉栏台阶的银蓝细砂，仅许木帚扫集自落余砂，严禁凿取桥砖，乃炼制空灵舟舵与传讯星盘珍材。",
+      "content_core": "云渡星桥流砂只现于中天归墟云渡星桥外缘。每逢星桥潮气回落或百年连渡天象余韵渐散，桥畔云气便会凝出极细的银蓝流砂，轻飘飘积在玉栏拐角与石阶凹槽里。此砂迎光带细碎蓝芒，倾于掌心微凉轻滑，天然携有一缕安稳空间波动的余韵。桥司定有铁律：只许值守杂役与持令修士以软木帚轻扫台阶自落之砂，按册登记分拨给云渡仙坊工匠与天庭修桥司；若有人持铁凿敲刮桥栏本体，立时革除入桥资格并逐回下界。炼器宗师将云渡星桥流砂熔入空灵舟舵心、储物法宝内壁或万里传讯星盘，可大幅减轻跨界穿云时的空间震颤。此砂忌沾凡尘油腻与重浊瘴雾，装运须用未上漆的白玉小瓶。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.guixu_yundu_starbridge_rim",
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云渡星桥流砂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星桥流砂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "云渡星砂",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "天庭观潮司星压秘簿另载一条隐情：正常年份扫集的流砂清澈泛蓝，但若某月桥角夹杂出针尖大的云桥暗滞灰粒，触水不沉反凝成细环，便意味着域外静潮曾在云桥外空掠过一丝寒压。此类灰粒从不流入仙坊市肆，由桥司老匠悄悄收封玉匣直送太微内阁，作为推演大势的秘验凭据。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "material_ore",
+      "body_json": {
+        "origin": "中天归墟云渡星桥外缘玉栏与台阶凹槽，随星潮云气自然凝坠，仅收自落余砂。",
+        "properties": [
+          "颗粒轻盈如银蓝雾尘，天然平抑小范围空间震颤",
+          "耐高空仙罡冲刷，忌沾油脂与凡俗浊瘴"
+        ],
+        "processing": "以未漆软木帚轻扫入白玉瓶，风选去尘后直接作熔炼添料或阵纹嵌砂，严禁酸洗强焙。",
+        "applications": [
+          "炼制跨界云舟稳舵核心与储物法宝稳固内衬",
+          "浇铸万里传讯星盘与高阶传送阵台校准刻度",
+          "云渡修桥司日常填补星桥外缘石阶细微风蚀"
+        ]
+      }
+    },
+    {
+      "id": "ore.zhongtian.qingxiao_cloud_crystal",
+      "title": "青霄凝云仙晶",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 5,
+      "summary_compact": "青霄云崖听松境绝壁千年云气凝结的淡青六棱晶柱，清凉透指、纳气澄明，专供元婴以上修士炼制通天灵宝与静心剑穗。",
+      "content_core": "青霄凝云仙晶生于中天青霄仙域云崖听松悟道境的背阴绝壁。崖壁经千年清岚与松风吹拂，岩隙间缓缓析出拇指粗细的淡青六棱晶柱，透光看去内部浮着丝丝白雾般的云絮。青霄旧规只许在每年霜降后采收崖下自然风断跌落的晶枝，或在长老见证下取老晶丛外缘一成侧芽，绝不准动摇母晶根盘。此晶握于掌心清凉澄澈，能平顺化神与炼虚修士真元运转时的细微杂波，最受剑修、琴修与阵法宗师珍视。切磨成剑柄嵌晶或通天灵宝气枢后，出招收势皆多一分轻灵圆转。但它质地脆而畏剧烈震击，雕琢时不可用铁锤硬敲，须以水磨玉轮配合青松露缓磨成型。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+          "loc.zhongtian.qingxiao_debate_cloud_isle"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄凝云仙晶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青霄仙晶",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "凝云仙晶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "中天青霄云崖听松悟道境绝壁云气经千年凝析而成的淡青六棱晶枝，以霜降拾断枝为主。",
+        "properties": [
+          "晶质清透内含云絮，导引真元平顺无杂波",
+          "性微脆而忌硬敲，怕重浊血煞熏染"
+        ],
+        "processing": "以青松露润湿后用水磨玉轮慢切细抛，忌大火猛淬，雕成后以丝绵木匣防震保存。",
+        "applications": [
+          "镶嵌通天灵宝级飞剑剑格、古琴轸徽与云拂尘柄心",
+          "充作化神以上静室调息阵核心聚灵晶柱",
+          "青霄论道云屿炼制留音传道玉简的清音芯料"
+        ]
+      }
+    },
+    {
+      "id": "ore.zhongtian.kunlun_warmsnow_jade_marrow",
+      "title": "昆仑温雪玉髓",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.kunlun_snow_spring_fold",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 4,
+      "summary_compact": "昆仑北麓温雪古涧暖泉漫过寒玉石床自然滴聚的乳白玉膏，离泉三息凝作半软暖玉，冬握不冰、夏触微凉，可炼护心佩与养脉丹炉衬。",
+      "content_core": "昆仑温雪玉髓产于昆仑北麓温雪古涧洞天。洞天谷底寒玉石床常年浸在微温灵泉下，泉水中析出的细润玉乳沿石槽低洼处慢慢淤积，逢冬至与夏至泉势稍缓，守涧道童方能以白瓷薄勺舀起表层自然溢出的乳白玉膏，每季采量严控在三钵以内，确保石床底髓不断。玉髓离泉约三息便自行凝作半软暖玉，质如凝脂、触手自带随人体温调节的奇性：严冬握之温煦护脉，酷暑贴之清润降火。炼器师多将温雪玉髓嵌入养心玉佩、暖手符炉或高阶丹炉内衬，既助修士化解修行心火微澜，也能替凡人老幼祛除沉年寒痹。唯需切记，此玉髓不可接触硫磺烈火，否则温润灵气立失，沦为寻常白石。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.kunlun_snow_spring_fold",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑温雪玉髓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "温雪玉髓",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "昆仑暖玉髓",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "中天昆仑北麓温雪古涧洞天暖泉石槽自然溢积的乳白玉乳，冬夏二至定量舀取。",
+        "properties": [
+          "离泉三息凝作半软暖玉，冬温夏凉，亲和人脉气血",
+          "最忌硫磺烈火与暴晒风干，宜以冷泉润养"
+        ],
+        "processing": "离泉凝形前迅速入温玉模压制，随后浸冷泉三日定性，无须高温焙烧。",
+        "applications": [
+          "制作平抑心火与道心结霜前兆的随身养心玉佩",
+          "涂衬高阶丹炉温养隔层，缓和猛烈药性冲突",
+          "切薄片配制昆仑山麓茶驿赠予远客的祛寒暖玉牌"
+        ]
+      }
+    },
+    {
+      "id": "ore.zhongtian.taiwei_lantern_amber",
+      "title": "太微引灯星珀",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 4,
+      "summary_compact": "太微青灯小院外围古星松枯枝渗凝并经星辉久照而成的金珀，内含细密银点，作长明灯芯托座可省三成灵油且灯焰遇风不摇。",
+      "content_core": "太微引灯星珀出自中天太微星穹青灯小院外围古星松林。老松枯枝在秋风折落后，枝干裂隙渗出的清香树脂落于星石浅凹，经数十载星辉夜夜照润，慢慢化作半透明淡金硬珀，细看内里悬浮着点点银亮星尘。小院扫阶童子只捡风折枯枝与石洼自然成块之珀，严禁划伤活松取脂。星珀本身不燃明火，却极其聚光稳焰：将其车成灯芯托座或灯罩镶边，寻常青灯只需耗费原本七成灵油便可彻夜清亮，即便院外起大风，灯焰也稳稳立直不闪不灭。中天驿馆、忘川清尘茶轩与下界太虚书院藏书阁都爱求购几块镶在夜读案灯上，既护目省油，又添一室清淡松香。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微引灯星珀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "引灯星珀",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "太微星珀",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "中天太微星穹青灯小院外林古星松枯枝自然渗脂，落于星石浅洼经数十年星辉凝成。",
+        "properties": [
+          "透金带银尘，不助燃烧而聚光稳焰，受热散淡雅松香",
+          "硬度适中易车削，忌强酸烈酒长期浸泡"
+        ],
+        "processing": "温水刷去松皮灰屑，以细砂皮配合核桃油手工抛光钻孔，不经猛火烤压。",
+        "applications": [
+          "车制长明青灯芯座与避风灯罩嵌片，省油三成且稳焰护目",
+          "太微书阁与四域书院夜读案灯配饰与镇纸",
+          "镶嵌于远行旅人随身风灯，雨夜山路不易熄灭"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.dongming_tide_silver_sand",
+      "title": "东溟汐银矿砂",
+      "region": "global",
+      "location_id": "loc.waihai.dongming_outer_tide_market",
+      "faction_id": "sect.waihai.dongming_four_seas_halls",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "东溟外海海底冷泉随大潮送上白沙礁滩的银灰矿砂，久浸咸潮不生铜绿，持龙宫海市牌可定量淘洗，最宜铸造远洋海船护甲与避盐器壳。",
+      "content_core": "东溟汐银矿砂源自东溟龙宫外海潮信海市周边海底冷泉喷口。深海矿脉随冷泉涌出细密银灰砂粒，每逢朔望大潮便顺洋流铺满外礁白沙滩。此砂手感细腻沉实，最难得处在于久浸苦咸海水绝不生绿锈，也不会吸附藤壶贝壳。东溟龙宫巡海卫在潮信海市外围立有界标：凡持海市通行木牌的四域商客与海族工匠，皆可在退潮两个时辰内以藤筐淘取定量表层汐银砂，但严禁下潜破坏冷泉泉眼。四域造船坞将汐银矿砂按二成比例掺入船壳铜铁，可让远洋灵舟在恶浪盐雾里航行二十年无需大修；水系修士也常取其炼制避水阵环与随身净盐水囊。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market"
+        ],
+        "factions": [
+          "sect.waihai.dongming_four_seas_halls"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东溟汐银矿砂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "汐银矿砂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东溟汐银砂",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海东溟潮信海市周边海底冷泉涌带析出，朔望大潮退后自白沙礁滩表层限量淘洗。",
+        "properties": [
+          "抗海盐腐蚀极强，久浸咸水不生绿锈、不附藤壶",
+          "亲和水系灵气，与赤铜精铁相融后韧度提升"
+        ],
+        "processing": "退潮藤筐淘洗后以淡水漂三遍晒干，入炉按二成配比掺入船壳青铜或铁水合铸。",
+        "applications": [
+          "浇铸远洋海船防锈龙骨包片、船锚与舵轴",
+          "炼制水修护腕、避水珠托架与近海灯塔防盐器壳",
+          "潮信海市各族匠人以砂换取陆上灵米与药材的常备海货"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.sunken_bell_coral_bronze",
+      "title": "沉海磐钟珊瑚铜",
+      "region": "global",
+      "location_id": "loc.waihai.sunken_godcity_coral_reefs",
+      "faction_id": "sect.waihai.sunken_stele_vault_keepers",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 3,
+      "summary_compact": "沉没古神城邦珊瑚外礁中由古殿残铜与赤白礁石历万年共生而成的灵铜，轻敲带低沉钟韵，仅收风暴冲出禁线的碎块，宜铸护航雾钟与音波法宝。",
+      "content_core": "沉海磐钟珊瑚铜生于外海沉没古神城邦珊瑚外礁碎石带。上古殿宇坍沉海底后，廊柱残铜经万年海流滋养，竟与赤白活珊瑚骨脉长成一体，外呈暗红青斑纹，断面隐现细密枝状孔脉。指节轻叩其表，便会发出绵长低沉的铜钟余音，在浓雾海面可传出十余里而不散。沉海碑库守望社与东溟海族立下共约：古殿本体与内礁一律封护，世人只可拾取夏秋飓风冲刷到外礁浅滩的无主残块，严禁凿毁活珊瑚礁或撬拆古柱。此铜入炉熔炼无需猛火，保留天然孔脉锻打成船首警示钟、安魂铃或音波法宝，能有效震散海雾幻音并稳住船员心神。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.sunken_godcity_coral_reefs",
+          "secret.waihai.dongming_coral_bell_ruins"
+        ],
+        "factions": [
+          "sect.waihai.sunken_stele_vault_keepers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沉海磐钟珊瑚铜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "磐钟珊瑚铜",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "珊瑚灵铜",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "守望社历代大长老口授一则密察：极少数大块原铜在无月静夜的断面上，会出现呼吸般明灭的古礁夜显金纹，其闪动快慢恰好合上早年失传的一段海图暗拍节律。社中前辈曾依此节律在沉雾深处定位过两座半毁古灯塔，却也因此摸清了古神城邦当年沉海前最后发出的避险预警方向。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海沉没古神城邦珊瑚外礁浅滩，由古殿残铜与万年珊瑚骨脉共生而成，仅拾风暴冲出禁线的碎块。",
+        "properties": [
+          "孔脉天然成共鸣腔，敲击钟韵低沉悠远、穿雾不散",
+          "性温厚稳心，不易被海风盐霜侵蚀失音"
+        ],
+        "processing": "温水刷去寄居贝壳，以炭火低温退潮后冷锻整形，忌彻底熔液化渣以免毁去珊瑚孔脉余音。",
+        "applications": [
+          "铸造远洋灵舟船首破雾警示铜钟与港湾报潮钟",
+          "炼制安神定魄的音波法宝、镇魂铃与古琴铜徽",
+          "切嵌于近海航标灯台内壁，逢大浪自鸣示警"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.stargazer_drift_stariron",
+      "title": "孤岛织光漂星铁",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": "sect.waihai.stargazer_exile_elders",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 3,
+      "summary_compact": "望星孤岛外礁随远洋星潮漂至的多孔轻玄铁，入水半浮、遇星辉孔隙微亮，星路遗族常以之换取四域粮药，宜炼轻灵浮舟骨与观星仪。",
+      "content_core": "孤岛织光漂星铁是外海望星孤岛一带独有的浮海奇铁。此铁不由海岛地脉孕生，全靠远洋星潮周期掀涌时，自深海暗流带到孤岛织网秘湾的多孔玄黑铁块。其内部布满蜂巢状密闭气孔，同等体积比寻常铁锭轻上六成，丢入海面竟能半沉半浮，夜里沐浴星辉时孔隙边缘会透出淡银微亮。星路遗族长老会素来珍视海潮馈赠，只在星潮平息后驾独木舟打捞无主漂铁，留足本岛修补望星台所需后，便托归墟南港与东溟海市商船换取稻米、布匹与伤药。漂星铁抗压韧性虽不及实心玄星陨铁，却最适合打造轻盈灵舟肋骨、单人浮水盾与随身袖珍观星仪。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.stargazer_net_star_cove"
+        ],
+        "factions": [
+          "sect.waihai.stargazer_exile_elders"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤岛织光漂星铁",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "织光漂星铁",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "漂星铁",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海望星孤岛与织网秘湾随星潮浮至的多孔轻玄铁块，潮平后驾舟打捞。",
+        "properties": [
+          "内含密闭微气孔，体轻半浮于水，夜遇星光孔隙微亮",
+          "耐咸湿却不耐重锤死砸，受猛压易塌孔失浮性"
+        ],
+        "processing": "淡水漂净盐晶后低温软化压片，保留内部气孔，边口以汐银矿砂熔液封边防渗水。",
+        "applications": [
+          "打造远洋救生浮筏骨架与轻快侦查灵舟肋梁",
+          "精雕袖珍观星罗盘、夜航星尺与望星台标杆",
+          "星路遗族向四域商帮易换粮药布匹的特色海产"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.mist_stele_compass_stone",
+      "title": "雾碑辨向磁礁石",
+      "region": "global",
+      "location_id": "loc.waihai.outer_sea_mist_stele_reef",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "外海迷雾界碑礁退潮浅滩拾得的青黑磁岩碎砾，置入淡水木碗可恒指界碑正位，是海船穿越白雾障壁时保命定航的指路石材。",
+      "content_core": "雾碑辨向磁礁石出产于外海迷雾界碑礁外围浅滩。界碑礁常年笼在浓白海雾里，寻常指南铁针驶近三百里便会乱转失灵，唯独此礁退潮露出的青黑天然磁岩碎砾，置入盛满淡水的木碗并托在浮木片上时，棱尖总能稳稳指向界碑正位，不受白雾幻潮干扰。老舵手行船至此必守一条旧规：只捡浪涛拍碎滚落浅滩的核桃大碎石，绝不敲砸界碑基座主礁，以免扰乱整片海域的定航磁脉。此石入火猛烧即失磁性，炼器师通常只用冷磨法将其琢成米粒大小的磁芯，嵌进远洋罗盘或救生哨顶，成为外海船帮最看重的保命物件。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "secret.waihai.mist_stele_compass_shoal"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "雾碑辨向磁礁石",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "辨向磁礁石",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "雾碑磁石",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海迷雾界碑礁退潮浅滩浪拍碎落的青黑天然磁岩小砾，禁损界碑主礁。",
+        "properties": [
+          "水浮定指界碑正位，抗白雾迷障与外海乱流磁扰",
+          "畏高温火烤与剧烈摔打，过热则磁性永失"
+        ],
+        "processing": "严禁过火，仅用清水湿磨成尖棱小芯，以白蜡封护后装入木质罗盘盒。",
+        "applications": [
+          "配制外海远洋商船与渔船防迷航主罗盘核心",
+          "嵌于水手随身竹筒浮标，落水起雾时辨明归礁方向",
+          "外海探岛阵师测绘潮汐迷障边界的校准标石"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.far_sea_lantern_oilstone",
+      "title": "极海凝光渔灯石",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "极海渔灯避风港浅湾礁壁渗积的淡碧透光软石，白日晒足日光后夜间缓释清光六个时辰，亮度温润而不惊鱼群，乃渔村夜航常备灯材。",
+      "content_core": "极海凝光渔灯石见于外海极海渔灯避风港的背风礁壁。浅湾礁石经长年日光暴晒与提灯水母聚散留下的微磷海沫浸润，石隙表层会慢慢结出一层半透明淡碧软石。此石质地偏软，寻常铁刀就能削成薄片，白日摊在船篷晒足两个时辰日光，入夜后便会散出清润匀和的淡青冷光，一连亮足六个时辰不烫手、无油烟，也绝不惊吓近岸洄游鱼群。避风港渔户定有轮采村规：每处礁湾秋末只采表层自然剥翘的石片，留足石壁母层来年续生。渔灯石虽无斗法威能，却因省油耐雨、跌落水底仍能发亮，深得远洋渔民、暗礁补网匠与凡俗海村喜爱。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 6,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极海凝光渔灯石",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "凝光渔灯石",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "渔灯石",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海极海渔灯避风港背风浅湾礁壁，经日光与提灯水母磷沫浸润结成的淡碧软石片。",
+        "properties": [
+          "昼吸日光、夜释冷青柔光六个时辰，遇水不灭、无烟无烫",
+          "质软易削但不耐磨压，光亮温和不刺鱼眼"
+        ],
+        "processing": "秋末取自然剥翘石片，温水洗去海苔，铁刀削齐边角后装入竹框或铜网护罩。",
+        "applications": [
+          "镶嵌渔船船尾夜灯、暗礁栈桥指路牌与港湾浮标",
+          "潜海补网与采贝水手随身系挂的水下微光照明牌",
+          "近海村落孩童冬夜读书记事的省油床头冷光石"
+        ]
+      }
+    },
+    {
+      "id": "ore.waihai.star_gull_salt_glass",
+      "title": "星鸥礁海盐琉璃",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 58,
+      "realm_visibility": 1,
+      "summary_compact": "外海近洋群岛夏雷击中含灵海盐礁坑后自然熔凝的淡蓝琉璃块，耐盐雾风沙且透光澄澈，常切磨成海船望远镜片与传讯灯罩。",
+      "content_core": "星鸥礁海盐琉璃生于外海近洋群岛与星鸥航标屿的潮上盐坑。每逢盛夏暴雨雷霆劈落含灵海盐与白石英砂混积的浅礁洼地，雷火瞬息便将盐砂熔凝成拳头大小的淡蓝半透明琉璃块，断面光滑澄亮，带一缕极淡的海盐清气。岛上守灯人与过往海商只在雨霁天晴后沿礁坑捡拾新凝琉璃，不扰星鸥筑巢峭壁。这种天然琉璃最大的好处是极耐咸风刮擦，十年海雾吹打也不会像凡间玻璃那样发白起花。近海工坊以细河砂和水轮将其切磨抛光，常用来装配合用望远镜、灯塔聚光罩与传讯水灯镜面；但它终究属脆性琉璃，怕硬铁磕碰，装船运送必垫厚实干海草。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles",
+          "secret.waihai.star_gull_mist_reef_grotto"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 6,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鸥礁海盐琉璃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "海盐琉璃",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星鸥琉璃",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "外海近洋星鸥航标屿潮上盐坑，盛夏雷霆劈中含灵海盐与白石英砂自然熔凝而成。",
+        "properties": [
+          "淡蓝澄澈透光率高，久经海风盐雾刮打不发白起花",
+          "质地较脆畏尖锐硬物磕碰，无耐重击之力"
+        ],
+        "processing": "雨后拾取完整块料，清水泡去表层浮盐，以水磨细砂轮切磨镜片或弯罩，干海草垫箱储运。",
+        "applications": [
+          "磨制远洋灵舟瞭望镜片与星鸥航标灯塔聚光罩",
+          "炼制简易防水传讯镜与海市鉴宝放大镜",
+          "近海器坊作装饰镶片与避潮书窗嵌璃"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.qingming_crane_feather",
+      "title": "青冥蜕鹤羽",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxiao_cloud_cliff_foot",
+      "faction_id": "sect.dongcang.qingxiao_white_rainbow_forge_pact",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "青冥听剑白鹤于立秋换羽期自然飘落崖坪的洁白主飞羽，羽管轻韧且拂风带清越剑鸣，严禁扑捉拔羽，宜制剑穗、风行符笔与轻舟稳舵羽片。",
+      "content_core": "青冥蜕鹤羽出自东苍青霄剑宗山脚云崖坪一带栖息的青冥听剑白鹤。每逢立秋风起，白鹤群进入换羽季，旧飞羽会随晨风自行飘落松枝与青石坪。羽身雪白微泛青晕，羽管细韧中空，持在手里轻挥便有半声清越剑鸣。山门外坊与剑宗守坪弟子共守一条老规矩：拾羽只可在白鹤晨飞离坪后入场，捡完须在松树下置一碗清泉回礼，严禁张网惊鹤或强拔生羽。凡被强拔的活羽不仅失却清越剑鸣，更会沾染躁郁惊气，炼器师一摸羽管便能辨出，坊市一律拒收。合规拾得的蜕鹤羽经松露净洗阴干后，常被剑修编作剑穗稳固出剑风势，符师也会削其羽管配毫毛制风行符笔，轻舟匠人则嵌作小舟侧舵稳风片。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingxiao_cloud_cliff_foot"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          12
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青冥蜕鹤羽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听剑鹤羽",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青冥鹤翎",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍青霄山脚云崖坪，青冥听剑白鹤立秋换羽期自然飘落的洁白主飞羽，拾羽后须留清水谢礼。",
+        "properties": [
+          "羽管中空轻韧，挥动自带清越微鸣，极亲和风行与剑意灵气",
+          "耐山雾潮气不易弯折，强拔之羽会失音变脆"
+        ],
+        "processing": "以晨间松露漂洗羽丝浮尘，置于阴凉竹帘夹平阴干三日，忌烈日暴晒与火烤。",
+        "applications": [
+          "编织剑修佩剑剑穗与轻灵飞舟侧翼稳舵羽片",
+          "削管配毫制作风行符笔与疾风传讯羽箭",
+          "与结缘白鹤赠予的同心信物一并妥存作传音媒材"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.canglong_gibbon_down",
+      "title": "苍松霜猿绒",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.canglong_pine_echo_ravine",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 1,
+      "summary_compact": "苍龙松雪老猿深秋换毛期自然梳落松枝的肩背细绒，轻暖防湿且久穿不板结，旅人常以干果盐块置于谷口石台与猿群互换。",
+      "content_core": "苍松霜猿绒来自东苍苍龙山松雪回音涧的苍龙松雪老猿。深秋寒露至霜降之间，老猿为换新冬毛，会在向阳老松下互相理毛，将褪下的灰白细绒挂满低矮松枝，偶尔也会团成软球放在谷口青石上，与熟识的采药人换取炒松子、红枣干与粗盐块。这种肩背底绒纤维卷曲细密，攥在手里暖烘烘却毫无厚重压迫感，最大的长处是抗山岚湿寒，即便穿进冬雪深山受了融雪浸润，晾干后照旧蓬松柔软，从不结块发硬。山中猎户与东苍北行商旅绝不带弓弩进涧，凡贪心设套惊扰猿群者，老猿便会数载绝迹外涧。霜猿绒经温碱水轻漂去松脂后，最宜絮进护膝、冬靴内衬与老人棉背心。",
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.canglong_pine_echo_ravine"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 6,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍松霜猿绒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜猿绒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "松雪猿绒",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍苍龙松雪回音涧，老猿深秋换毛自然梳落松枝或置石台互换所得的肩背细绒。",
+        "properties": [
+          "绒丝卷曲锁温，遇潮湿雪水晾干后依然蓬松不板结",
+          "自带清淡松针香气，虫蚁不易蛀咬"
+        ],
+        "processing": "以草木灰淡温水轻揉去松脂杂针，清水过净，摊竹匾阴风吹松后纺线或直接絮衣。",
+        "applications": [
+          "缝制北行修士冬靴内衬、护膝垫层与守夜风帽里子",
+          "添入凡俗长者过冬夹袄，缓解老寒腿风湿酸痛",
+          "织成细软保温包裹布，冬日护送娇嫩灵药秧苗"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.qingxi_civet_tailhair",
+      "title": "青溪灵狸尾毫",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxi_book_city",
+      "faction_id": "sect.dongcang.qingxi_wandering_calligraphers",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "扶风衔墨灵狸在清明与霜降换毛季自然落于书案垫布的乌黑尾尖毫毛，蓄墨均匀、回锋有骨，是青溪笔庄与符庐制细笔的上料。",
+      "content_core": "青溪灵狸尾毫出自东苍青溪书城一带与书生相伴的扶风衔墨灵狸。这种通体墨灰的小灵兽爱趴在书斋窗台晒太阳，每逢清明和霜降换毛时，笔庄掌柜与读书人会在案角铺一块素净青布，备上几粒核桃仁和清水，灵狸自会蜷在布上打盹蹭毛，将自然脱落的乌黑尾尖长毫留作谢礼。尾毫细直光滑、锋颖齐整，最妙在于腰身柔韧有弹力，蘸足定脉朱砂或松烟墨后蓄墨饱满不滴漏，落纸转折回锋极有筋骨。青溪书城笔行严禁剪割活狸尾毛，违者会被全城书院与游学雅社除名。一把精扎的灵狸尾毫细笔可助初窥至大家阶符师画细密符纹一气呵成，寻常画师用来勾勒人物眉眼与细竹亦称得手。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingxi_book_city"
+        ],
+        "seasons": [
+          0,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青溪灵狸尾毫",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵狸尾毫",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "衔墨狸毫",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍青溪书城与扶风书斋，衔墨灵狸清明与霜降换毛季自然脱落于案头素布的尾尖毫毛。",
+        "properties": [
+          "毫锋细齐、弹性足，蘸墨蓄水均匀且回锋利落不劈叉",
+          "微亲文气与符墨灵力，经年洗笔不易脆断"
+        ],
+        "processing": "以骨梳剔去短杂绒，米汤轻浸脱脂后按长短齐锋，配青竹管与鱼鳔胶手工扎成笔头。",
+        "applications": [
+          "扎制绘符专用朱砂细笔，提升阵符勾线连贯度",
+          "青溪书院与画坊装造工笔人物画笔与小楷抄经笔",
+          "制细腻清理器纹粉尘的鉴宝除尘小刷"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.canglan_otter_fleece",
+      "title": "沧澜防水獭绒",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.huafang_canal_wharf",
+      "faction_id": "sect.dongcang.jingshui_tea_merchant_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "沧澜引雾水獭春末自然脱落于岸石巢口的密实背绒，滴水不沾、挡江风湿雾，船帮严禁设网捕獭，多以小鱼换绒缝制雨行袖口与护符荷包。",
+      "content_core": "沧澜防水獭绒源自东苍沧澜水系与画舫运河码头沿线栖息的沧澜引雾水獭。春末江水转暖，水獭脱去厚重冬绒，常在岸边芦苇丛与石阶上打滚蹭毛，熟识水性的老船工便在浅滩竹筐里拾起脱落的密实背绒，顺手抛几尾鲜活小鲫鱼入水回赠。这种短绒表层附带天然清润油脂，水珠溅上立刻滚落，完全不渗湿内里，且能隔绝早春江雾刺骨潮气。画舫船帮与水乡渔社早有严约：水獭雨雾天常替迷航小船引路，谁敢下铁夹猎杀取皮，全河码头一律封船断水。经冷水轻漂保留天然护油的防水獭绒，最适合缝在雨行披风的领口袖缘，或作装盛灵符、账册与火折子的避潮小荷包。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.huafang_canal_wharf"
+        ],
+        "seasons": [
+          0,
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 5,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧澜防水獭绒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "防水獭绒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "引雾獭绒",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍画舫运河码头与沧澜江畔，引雾水獭春末换毛自然蹭落于芦滩石阶的密实背绒。",
+        "properties": [
+          "表层带天然拒水护脂，雨雾水珠滴落即滚不渗透",
+          "耐揉搓耐磨，但不可用强碱沸水洗煮以免失掉防水层"
+        ],
+        "processing": "冷水轻漂去泥沙，阴处晾干后与细麻布压毡缝合，切忌皂角沸煮。",
+        "applications": [
+          "镶缝江行蓑衣袖口、船工护腕与雨天行旅靴筒滚边",
+          "制作盛放符纸、传音玉简与干火折子的防潮荷包",
+          "垫衬水乡茶商装运新茶的竹箱内口防霉条"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.jingshui_carp_scale",
+      "title": "星纹旧鲤鳞",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.jingshui_outer_star_shoal",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "镜水衔星锦鲤秋分换鳞季自然蜕落湖底石隙的晶亮鱼鳞，鳞面自带细碎星芒，嵌于水灯或罗盘镜面可破水雾幻影、辨明暗流。",
+      "content_core": "星纹旧鲤鳞是东苍千镜水国镜水星滩中，镜水衔星锦鲤自然蜕换的旧鳞。每到秋分月圆前后，成年锦鲤会在浅水卵石滩轻轻擦石褪去旧鳞，新鳞随之生出，蜕落的旧鳞如指甲盖大小，呈半透明银红或青金两色，对着月光可见细密星点纹路。镜水湖畔茶客与采珠人严守湖规：仅可在秋分后十日内于浅水石隙捞取无主蜕鳞，严禁撒药浑水或捉鲤刮鳞。旧鲤鳞虽薄如蝉翼，却极其耐水泡且微含澄明水灵，镶嵌在船头水灯的灯窗或行船罗盘镜缘，能破开轻度湖雾幻影、映出水下暗礁涡流走向；炼气女修亦爱拣三两片色泽匀净的旧鳞，穿细银丝作晴雨窗铃或耳坠。",
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.jingshui_outer_star_shoal"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星纹旧鲤鳞",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "衔星鲤鳞",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "镜水鲤鳞",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍镜水外星滩浅水卵石隙，衔星锦鲤秋分换鳞季自然擦石蜕落的半透明星纹旧鳞。",
+        "properties": [
+          "薄韧透光带星点折射，入水澄明且能破轻度水雾幻影",
+          "畏高温烘烤，遇明火即卷曲焦化失灵"
+        ],
+        "processing": "山泉漂净水藻，置阴凉竹筛风干，边缘以细铜丝或合缝灵胶镶嵌固定。",
+        "applications": [
+          "镶嵌画舫与渔船水灯灯窗、辨流罗盘镜面边缘",
+          "炼制初窥至巧手水系辨雾小镜与测水清浊签",
+          "穿制东苍水乡晴雨窗铃、发簪与雅致书签"
+        ]
+      }
+    },
+    {
+      "id": "ore.dongcang.youyue_owl_mute_quill",
+      "title": "素月消音翎",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "幽月素羽枭冬末春初换羽期自然落于崖顶茶棚瓦面的边缘飞羽，羽缘细锯齿可打散风声，宜制夜行软靴衬层与书斋静室隔音帘。",
+      "content_core": "素月消音翎产自东苍幽月暗峰外缘栖息的幽月素羽枭。冬末大寒至立春之间，素羽枭于夜雾散尽前换羽，淡银白边缘飞羽常随夜露轻轻落在崖畔茶棚屋瓦与松石小径上。细看此羽前缘，天生排着一列极细软的锯齿羽丝，振风掠过时能将气流打散成无声微澜，因此素羽枭夜飞掠过人头顶也听不见扑棱声。幽月一带无论正道茶客还是魔道侠修，皆知素羽枭性情孤傲重信，拾翎只拣瓦面地上自落之羽，绝不惊巢张网；若有人常在雪夜留一碟清水与熟肉条于石栏，老枭甚至会主动衔一两枚完整新褪飞羽回赠。匠人将消音翎夹缝进夜行软靴鞋底或静室窗帘夹层，只隔尖锐风啸与脚步碎响，不阻寻常传音呼唤。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youyue_dark_peak_rim"
+        ],
+        "seasons": [
+          3,
+          0
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 6,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "素月消音翎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "消音枭翎",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "素羽消音翎",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "东苍幽月暗峰外缘茶棚屋瓦与松石径，幽月素羽枭冬末春初自然蜕落的锯齿缘飞羽。",
+        "properties": [
+          "前缘细锯齿羽丝天然散风减噪，振空无扑翼杂音",
+          "只减尖锐风啸与足音，不隔绝正常人声呼唤"
+        ],
+        "processing": "软刷轻拂灰尘后夹入防蛀檀木板定型，缝制时须顺羽丝方向铺排，切忌折断边缘细齿。",
+        "applications": [
+          "缝制斥候与游历散修夜行软靴底衬与轻衣肩饰",
+          "夹衬静室隔音门帘、病坊避风窗幔与丹房静风屏",
+          "装点低噪传讯飞羽，夜行穿林不惊宿鸟"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.damo_eagle_quill",
+      "title": "赤风金雕翎",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "西荒朔风金雕于处暑至秋分换羽期自然飘落峭壁关坊的主飞羽，硬韧耐烈风灼沙，是制破风箭羽、风行符笔与轻盾骨架的珍材。",
+      "content_core": "赤风金雕翎出自西荒断戟峡碑林关坊及周边风蚀峭壁栖居的西荒朔风金雕。每年处暑至秋分，狂沙初歇，金雕陆续褪换旧主飞羽，赤褐镶金边的长翎便随山风落到关坊石坪与商道背风坡下。此翎羽轴粗直坚韧如细铁丝，羽片紧扣不散，即便在西荒卷石黑风里疾飞也不会翻卷折裂。断戟峡守关军士与驼商敬金雕为护路之友，只许在换羽季沿坡拾取无主落翎，绝不射雕掏巢；关坊还常在风沙大作后将冻僵落单的幼雕救回喂水放飞。经沙土拭净、淡茶水润过的赤风金雕翎，装于破风羽箭可稳行三百步不偏，武修与炼器师也常用数根老羽轴合胶绷作轻盾韧骨或削制硬毫风行符笔。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          13,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤风金雕翎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "朔风雕翎",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "金雕主翎",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒断戟峡碑林关坊与风蚀峭壁，朔风金雕处暑至秋分换羽期自然飘落的主飞羽。",
+        "properties": [
+          "羽轴刚韧耐磨、羽片紧实抗风沙刮扯，在烈风中不易偏折",
+          "耐干燥炙阳，久置阴湿霉窖则羽丝易软塌"
+        ],
+        "processing": "细砂皮轻拭羽轴沙尘，淡温茶水润理羽片后压直阴干，按左右翼对称配对入匣。",
+        "applications": [
+          "粘制边关守军与沙海游侠专用破风羽箭尾羽",
+          "多轴合胶编织轻便抗风盾骨与云舟测风旗杆",
+          "削羽轴配狼毫扎制硬朗风行符笔"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.star_camel_underfleece",
+      "title": "西漠灵驼底绒",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.sanshiliu_chi_tuoshi",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "星驼商道踏沙灵驼春末夏初换毛期顺毛梳落的细软底绒，轻盈锁温又透气挡沙，是西荒缝制越冬大氅与行军帐毡的硬通货。",
+      "content_core": "西漠灵驼底绒产自西荒三十六池驼市与万里星驼商道的踏沙灵驼。每年春末谷雨至立夏转热，灵驼自然褪换厚冬毛，驼工便牵老驼到避风绿洲泉畔，先喂饱甜苜蓿与盐水，再用圆齿胡杨木梳顺着毛路慢慢梳下松动的浅褐底绒。依西荒星驼商帮行规，绝不强剪未松的贴肤护毛，以防灵驼夏夜受凉或被毒蚊叮咬；老驼干不动重活后也会送进三十六池牧场善终养老。这种底绒细滑透暖而不闷汗，白天挡烈日沙尘，夜里锁住大漠零下严寒，单层织毡便胜过三层凡棉。无论凡人行商的越冬大氅、镇岳关军士的行军帐毡，还是远行修士的防沙睡袋，都把西漠灵驼底绒视作实打实的过冬硬通货。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.sanshiliu_chi_tuoshi"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild"
+        ],
+        "seasons": [
+          0,
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "西漠灵驼底绒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵驼底绒",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "踏沙驼绒",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒三十六池驼市与绿洲牧场，踏沙灵驼春末夏初换毛期以圆齿木梳顺毛梳落的松动底绒。",
+        "properties": [
+          "绒质细长轻盈，兼顾大漠昼夜温差下的透气隔热与严寒锁温",
+          "防细沙钻缝且耐磨久用，不扎皮肤"
+        ],
+        "processing": "风扬去沙尘与粗刺外毛，温水轻洗晒松，纺细纱织呢或叠层擀制厚实驼绒帐毡。",
+        "applications": [
+          "缝制西荒仙凡越冬长氅、挡沙披风与行旅睡袋",
+          "擀制商队与边关军士抗沙暴保暖行军大帐毡壁",
+          "纺作耐寒护腰与长途骑乘软垫，减轻沙道颠簸"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.yaoguang_antelope_horn",
+      "title": "瑶光环纹羚角",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yaoguang_tianchi_cheng",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "瑶光饮泉青羚每三年自然蜕落于泉边青石的青灰弯角，角面生细密年轮环纹，性凉解碱毒，可琢测毒水匙或研粉入清暑解瘴散。",
+      "content_core": "瑶光环纹羚角来自西荒瑶光天池城周边荒原泉畔的瑶光饮泉青羚。成年公羚每隔三年在早春饮泉后，会于泉边青石轻蹭褪下旧弯角，新角不出两月便重新长齐。自然蜕落的旧角呈青灰微碧色，角身缠绕十二至十五道匀整环纹，根部断面干洁无血痕，触手清凉润泽。西荒绿洲药铺与昭阳剑阁巡水弟子一律拒收带血生角，凡违约捕杀青羚者不仅被商帮拉入黑簿，还会遭各地医馆拒诊。环纹羚角最实用处在于辨水解毒：将其薄片车成小水匙，浸入含苦碱或腐沙毒的荒泉时匙尖会迅速泛出淡褐水斑；取细屑入石臼研极细粉，配金叶胡杨泪煎服，可缓解西漠旅人误饮苦碱水引发的腹痛昏沉。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yaoguang_tianchi_cheng"
+        ],
+        "seasons": [
+          0
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "瑶光环纹羚角",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "环纹羚角",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青羚蜕角",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒瑶光天池城周边泉边青石，成年瑶光饮泉青羚每三年自然蹭落的干洁无血旧弯角。",
+        "properties": [
+          "角质细密微凉，遇苦碱水与沙毒迅速显淡褐斑痕",
+          "药性凉润平正，但只解常见水碱与轻瘴，难化剧烈奇毒"
+        ],
+        "processing": "清水刷净沙碱后阴干，入药者锉极细粉过绢筛，制器者以细锯水磨成匙片或药杵。",
+        "applications": [
+          "车制西漠旅人随身测水辨碱小匙与滤水嘴芯",
+          "研粉配入绿洲医馆清暑解碱散与安神凉茶",
+          "雕作小巧灵药研钵杵头，磨药不生燥热"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.chisha_sturgeon_scale",
+      "title": "赤沙古鲟旧鳞",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chisha_gudu_fang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "赤沙逆浪铁鳞鲟秋初自然蹭落砾石滩的赤铜菱形旧鳞，耐磨抗砂石刮擦并挡炉火余温，常缀作铁匠护腕衬片与体修护肘鳞甲。",
+      "content_core": "赤沙古鲟旧鳞产于西荒赤沙古渡坊河段激流砾石滩。每年秋初洪水退槽，逆流搏浪的赤沙铁鳞鲟会沿浅滩粗糙红砂岩蹭落陈旧外鳞，方便新甲舒展。这种菱形旧鳞约铜钱大小，色作暗赤古铜，厚实硬韧，落石砸上去只留白印而不碎裂，更能耐受锻炉溅出的火星余温。古渡坊船家与铁匠常在退水浅滩边拾鳞边清理卡住河道的朽木渔网，从不下毒网捕捞老鲟。旧鳞本身不适合铸成整柄大剑，却极适合钻双孔用牛筋或韧藤丝鱼鳞状叠缀：神火城打铁学徒缝成护腕与围裙下摆，防炽热铁渣溅伤；西荒体修与武院弟子则缀作护肘与护胫轻甲，翻岩过沙耐磨且不影响关节弯折。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chisha_gudu_fang"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 5,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤沙古鲟旧鳞",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "铁鳞鲟旧鳞",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "赤沙鲟鳞",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒赤沙古渡坊砾石浅滩，逆浪铁鳞鲟秋初退水时自然蹭落的赤铜色菱形旧鳞。",
+        "properties": [
+          "鳞片厚韧耐磨、抗砂石冲击，且能挡锻炉飞溅火星余温",
+          "钻孔易缀而不脆裂，单鳞偏小只宜拼缀成片"
+        ],
+        "processing": "淡水洗净河沙，碱汤微煮去腥晒干，边缘砂轮磨圆后钻双孔以韧丝叠缀成甲片。",
+        "applications": [
+          "缀制西荒锻器学徒防烫护腕、围裙护边与矿工护膝",
+          "体修与驼队护卫轻便护肘、护胫与盾面耐磨包边",
+          "镶饰沙舟船底易磨擦浅滩的防刮龙骨护片"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.danxia_salamander_molt",
+      "title": "丹霞耐火蜥蜕",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "sect.xihuang.shenhuo_bailian_main",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "丹霞温炉石蜥每季自然褪落的完整半透明蜥皮，柔韧且耐千度炉火余温，是神火百炼坊炼器师护手夹层、控温符底膜与火玉匣衬垫佳材。",
+      "content_core": "丹霞耐火蜥蜕来自西荒神火城百炼坊及丹霞陨铁分坊地火炉台边栖居的丹霞温炉石蜥。这种巴掌大的赤纹小蜥蜴喜贴着温热炉壁打盹，每过一季便会整张褪下一层泛微红光晕的半透明旧蜕，轻轻留在炉台青砖角落。百炼坊的老师傅与学徒视温炉石蜥为炉畔小福星，平素常放半块烤红薯和一碟淡盐水在砖旁，绝不抓蜥试火，石蜥换蜕时便安安心心将完整蜥蜕留给主人。蜥蜕薄如油纸却扯不断，贴近地火炉口千度余温也不卷边起火，更自带匀散燥热的妙效。炼器师将其缝入耐火护手掌心夹层，拎热钳稳妥不烫手；阵符师裁作控温符底膜贴在丹炉外耳，可让火候起伏柔和两成；装盛赤火矿石的木匣垫上一张，长途押运绝不会闷燃自燥。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_bailian_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 7,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹霞耐火蜥蜕",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "耐火蜥蜕",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "温炉蜥蜕",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒神火城百炼坊地火炉台畔，丹霞温炉石蜥每季自然褪落的完整半透明淡红旧蜕。",
+        "properties": [
+          "薄韧耐折，可承受地火炉口千度余温而不焦燃卷曲",
+          "导热匀缓，但不可直接浸入强酸或寒髓冰液"
+        ],
+        "processing": "软布轻扫炉灰，温淡水展平后压于青石板下阴干一日，按需裁剪缝入夹层或贴衬。",
+        "applications": [
+          "缝作炼器师与丹师防烫护手掌心夹层及炉钳绑带",
+          "裁制丹炉与锻炉控温灵符的耐热底膜",
+          "充当运送高热火晶与地火矿石的木匣隔热内衬"
+        ]
+      }
+    },
+    {
+      "id": "ore.xihuang.starfall_tortoise_shell",
+      "title": "磁砂星纹旧甲",
+      "region": "xihuang",
+      "location_id": "secret.xihuang.starfall_outer_iron_sand_basin",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 2,
+      "summary_compact": "西极磁砂星龟每二十载自然蜕落于背风沙坡的外层旧甲，天然隔绝磁暴干扰，是炼制星漠罗盘、避磁云舟舵芯与护身阵盘的核心灵材。",
+      "content_core": "磁砂星纹旧甲出自西荒星落外围铁砂盆地的西极磁砂星龟。成年星龟生性迟缓温和，每隔二十载方会在秋末沙暴过后，寻一处背风沙坡静静蜕去外层厚实旧背甲，随后缓步没入深沙换生新甲。完整旧甲呈深铁灰，表面天然分布七星连珠般的银砂纹路，上手沉厚微温。西极盆地磁流乱涌，凡铁法器靠近常会失灵偏转，唯独磁砂星纹旧甲能自然理顺四周乱磁、隔开磁暴侵袭。西荒观星古教与商帮共立铁律：星龟寿长灵慧，凡见老龟蜕甲只许远远守候，待其自行离去后方能恭敬拾取旧甲，严禁惊扰翻龟或杀龟剥壳。旧甲切磨后既可炼作横穿西极磁漠的定航罗盘底盘与云舟避磁舵芯，整片大甲亦能请阵师刻成护卫商队的镇磁阵盾。",
+      "bind_json": {
+        "locations": [
+          "secret.xihuang.starfall_outer_iron_sand_basin"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "磁砂星纹旧甲",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星纹旧龟甲",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星龟旧甲",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "西荒星落铁砂盆地背风沙坡，成年磁砂星龟每二十年自然蜕落并自行离去后留存的外层旧背甲。",
+        "properties": [
+          "厚韧沉实且自带银砂星纹，天然理顺乱磁、抵御磁暴失向",
+          "耐沙蚀抗重击，雕琢时须避开猛火干烧以免纹路失磁"
+        ],
+        "processing": "以清水配胡杨木灰刷去铁砂，按背甲天然纹路水磨切割，忌高温回炉熔毁纹脉。",
+        "applications": [
+          "炼制穿越西极磁漠专用星漠罗盘与避磁云舟舵芯",
+          "整片刻阵制成商队护行镇磁圆盾与法宝盾胚",
+          "边角碎甲磨制西荒观星台校磁标尺与阵基压石"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.qingluan_spring_plume",
+      "title": "青鸾春羽",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_canopy_skybridge",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 2,
+      "summary_compact": "建木青鸾瑞兽族春分换羽期自然蜕落的青碧长羽，轻韧聚风且自带清气，仅收落于天桥古藤之羽，可炼飞行羽衣、阵旗与传音翎。",
+      "content_core": "青鸾春羽出自南蛮建木树冠天桥一带栖居的建木青鸾瑞兽族。每年春分南风暖透林冠，青鸾依节令自然换羽，一尺多长的青碧尾翎与主飞羽便随山风飘落天桥木栈与青苔石阶。羽身泛翠玉般柔和光泽，羽管轻若无物却极富韧性，对木风双系灵气亲和极佳。南蛮彩云百族与妖庭外林长老共同立约：青鸾高洁护林，春分落羽多由族人清扫登记后，按需赠予护林医者、信使与守信旅人，凡敢偷袭惊鸾者立遭南蛮全境封路逐出。经露水拭净的青鸾春羽不须烈火熔炼，只需以银苔韧藤丝织缀即可成御风轻衣，亦常用来炼制穿林不惊鸟兽的传音翎与稳风阵旗。此羽忌染油烟浊瘴，久放须配干兰叶防虫。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_canopy_skybridge"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 8,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青鸾春羽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "建木青鸾羽",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青鸾蜕羽",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮建木树冠天桥与古藤栈道，建木青鸾瑞兽族春分换羽期自然蜕落的青碧长羽。",
+        "properties": [
+          "轻盈柔韧且聚风亲木，挥动可缓引清风而不起暴躁乱流",
+          "耐林间湿雾但忌烟火油熏，须干兰叶伴存防蛀"
+        ],
+        "processing": "晨露沾软绢轻拭羽丝，阴凉处风干平展，配银苔韧藤丝或织梦灵丝编缀成器，忌猛火淬炼。",
+        "applications": [
+          "织造木风双系修士轻灵飞行羽衣与护肩披帛",
+          "炼制南蛮跨林传音飞翎与净风阵旗主饰",
+          "削制高雅符笔或系作琴修玉箫风流穗"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.jumang_tiger_whisker",
+      "title": "霜纹虎须",
+      "region": "nanman",
+      "location_id": "loc.nanman.yaoting_outer_council_grove",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "句芒白虎护林脉成年白虎秋末自然脱落的硬韧白须，自带庚金锐风微意，仅收巡林石台自落或白虎相赠之须，常穿制预警阵线与剑穗。",
+      "content_core": "霜纹虎须产自南蛮妖庭外林议事坪与句芒古林的句芒白虎护林脉。成年白虎巡山护林时，逢秋末霜风起会自然脱落数根陈旧长须，须身雪白微带淡灰霜纹，粗若琴弦、弯之弹直，指腹轻捋能感到一缕清爽庚金锐风。林中百族与往来散修皆懂白虎脾性：白虎极重磊落情义，绝不许人尾随捡拾或动歪心思惊扰幼虎，真正成束的霜纹虎须多是白虎护林后亲口衔给并肩救火、清理毒瘴的挚友，或留在议事坪公用石案上供寨民换取跌打伤药。单根虎须绷紧拉在营地树干间，一旦有失智荒彘或毒虫越线触碰，须弦立刻发出清亮低颤示警；剑修将其编入剑穗或弓弦芯丝，更能平添一分破瘴清锐之气。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.yaoting_outer_council_grove"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜纹虎须",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白虎蜕须",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "句芒虎须",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮妖庭外林议事坪与句芒古林，成年护林白虎秋末自然脱落或结缘相赠的硬韧白须。",
+        "properties": [
+          "弹性极强且含清正庚金锐风，微震即能传声示警",
+          "耐林间湿气不朽，忌折死弯以免断髓失弹力"
+        ],
+        "processing": "温山泉洗净后抹少许回春蜂蜡润养，顺直收于竹节筒，制阵线时以铜铃扣结两端。",
+        "applications": [
+          "牵设山林露宿与药圃外围的庚金预警警戒阵线",
+          "编织剑穗、猎弓强韧弦芯与破瘴拂尘主丝",
+          "作医修与采药人入深谷辨识暗流毒风的探风签"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.mist_fox_tail_fleece",
+      "title": "云霞狐尾绒",
+      "region": "nanman",
+      "location_id": "loc.nanman.yunshang_ferry_landing",
+      "faction_id": "sect.nanman.herb_brocade_clans",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "九尾云狐书画脉岁末理毛自然梳落的无瑕细绒，轻暖透灵且晕彩如云霞，仅通过书画雅集互赠流通，乃制软毫符笔与轻暖夹袄珍材。",
+      "content_core": "云霞狐尾绒出自南蛮云裳渡一带雅好书画的九尾云狐书画脉。每年岁末寒意渐重，云狐梳顺长尾褪去旧底绒，绒团轻软如云絮，迎光隐约泛出淡粉与浅金两层霞晕，触肤温润而不燥热。九尾云狐书画脉向来文雅自重，坊市从不见血淋淋的狐皮货摊，唯有与云狐在云裳渡诗画雅集论墨投缘的友客，或替山寨织锦世家修复古画卷的巧匠，方会收到云狐亲手装在竹纸荷包里的净绒谢礼。此绒纤维极细且饱含温和木水灵韵，制笔师傅挑长绒掺入羊毫扎成软毫画符笔，落笔蓄灵圆融，最擅绘制疗伤符与安神画卷；余下细绒经南蛮织锦世家与桑蚕丝混纺，缝成的轻薄夹袄冬日披身暖而不重，深受体弱老人与女修喜爱。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.yunshang_ferry_landing"
+        ],
+        "factions": [
+          "sect.nanman.herb_brocade_clans"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 7,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云霞狐尾绒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云狐尾绒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "九尾狐绒",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮云裳渡书画雅集，九尾云狐书画脉岁末理毛自然梳落并以竹纸包赠友的无瑕尾绒。",
+        "properties": [
+          "绒丝纤细轻暖、迎光泛淡霞柔晕，蓄灵圆润且贴肤柔和",
+          "畏明火与强碱皂液，只宜阴干轻拍去尘"
+        ],
+        "processing": "以骨针挑理分层，长绒留作软毫笔锋，短绒与生丝混纺织锦或充作轻暖衣絮。",
+        "applications": [
+          "扎制疗伤符、安神符与山水灵画专用软毫灵笔",
+          "混纺织就南蛮礼衣轻暖内衬与老人过冬护颈围巾",
+          "装填雅致香枕芯，配少许干兰叶助夜眠安稳"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.stone_elephant_ivory_molt",
+      "title": "温玉象牙蜕",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_shrine_drum_ground",
+      "faction_id": "sect.nanman.caiyun_hundred_tribes_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "建木古象开道群换牙期自然脱落或寿终留赠百族的厚重牙材，质似暖黄温玉且安土镇湿，严禁猎象取牙，可雕镇宅阵盘与百草药臼。",
+      "content_core": "温玉象牙蜕来自南蛮句芒神祠鼓坪一带护路开道的建木古象群。古象一生会自然换牙数回，老象寿终回归林葬谷前，也常把伴身多年的旧长牙稳稳搁在句芒神祠鼓坪外缘青石上，留赠历代一同修桥铺路的彩云百族。自然蜕落的牙材呈淡米黄温玉色泽，断面致密油润，握在手里厚重沉稳，天生携有厚土安脉气息，放在潮湿山屋里竟能让四周地砖少生返潮青苔。彩云百族盟寨与南蛮官坊早有重罚铁规：但凡有人私携毒箭窥伺古象群，百族联手拿办绝不姑息。合法获赠的温玉象牙蜕多由百族老木雕师与阵师细心切用，整段可雕成村寨护堤镇宅阵盘，残料车作百草药王谷药臼与碾药杵，磨出的药散绵润不走气。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jumang_shrine_drum_ground"
+        ],
+        "factions": [
+          "sect.nanman.caiyun_hundred_tribes_league"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "温玉象牙蜕",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古象蜕牙",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "建木象牙蜕",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮句芒神祠鼓坪，建木古象群换牙自然脱落或寿终留赠百族盟寨的厚重温玉色旧牙材。",
+        "properties": [
+          "质地致密温润，自带厚土安脉与微弱辟潮除湿之效",
+          "耐重压研磨，久置干燥烈风处易生细纹须涂蜡养护"
+        ],
+        "processing": "清水刷净林泥，阴棚慢干半年定性，涂淡蜂蜡后以细齿锯和水磨砂雕琢成型。",
+        "applications": [
+          "雕刻山寨防塌镇宅阵盘与护桥安土阵基压石",
+          "车制百草药王谷与凡俗医馆耐用药臼、药杵与量药勺",
+          "制百族盟寨议事礼槌与长老记事骨牌"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.spring_deer_antler",
+      "title": "春华鹿茸角",
+      "region": "nanman",
+      "location_id": "loc.nanman.linglu_spring_rest",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "丹穴饮泉灵鹿群春分自然脱落的无血灵角，内含温润木系生机，严禁锯取活鹿生角，是百草药王谷炼制温补续脉丹药与药引的上品。",
+      "content_core": "春华鹿茸角源自南蛮丹穴灵鹿泉歇一带栖居的丹穴饮泉灵鹿群。每年春分过后，成年灵鹿头顶旧角自然松脱，落在饮泉旁的青苔草坪上，角根封口光洁如玉、不带半滴血丝，随后鹿首便会轻快萌出新芽。百草药王谷丹房与丹穴护林舍定有严明药戒：凡入丹之鹿角必须是自然脱落的无血春华角，任何偷锯活鹿生角或下套惊鹿者，不仅丹房永拒收货，青鸾百药城义诊堂亦将其记入违戒名册。自然蜕落的春华鹿茸角木灵醇和、毫无血腥燥火，切片慢煎既可入百草药王谷温补气血、续接损伤经脉的丹方，也可配清泉炖汤给产后妇人及大病初愈的凡人老人滋补元气。不过，体内火旺发高热者不可贸然服用，以免温补过头生口疮。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.linglu_spring_rest"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "春华鹿茸角",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "无血灵鹿角",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "丹穴鹿蜕角",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮丹穴灵鹿泉歇青苔草坪，成年饮泉灵鹿春分自然脱落、角根光洁无血的旧灵角。",
+        "properties": [
+          "蕴含醇和木系生机，无血腥燥烈之弊，极易化入药汤丹液",
+          "性偏温补，实热高烧与心火正炽者忌服"
+        ],
+        "processing": "泉水洗净苔泥，隔蒸笼以米酒微润软化，薄切透明角片阴干封入瓷药坛。",
+        "applications": [
+          "充当百草药王谷炼制温补续脉与固本培元丹药的核心药引",
+          "凡俗医馆配药煎汤，照护大病初愈或产后气虚之人",
+          "老角尖端难切片处可车制温和点穴按摩玉针"
+        ]
+      }
+    },
+    {
+      "id": "ore.nanman.star_butterfly_silk",
+      "title": "织梦灵丝",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "织星灵蝶共生群化羽飞离后自然遗留的空茧灵丝，轻柔透淡蓝星光，严禁沸煮活茧，织成衣衫与枕巾可温润安神、舒缓心火微澜。",
+      "content_core": "织梦灵丝是南蛮织星灵蛊宗山寨与织星灵蝶共生群的标志性温和灵材。星蝶幼虫食星光花叶结茧，化羽成蝶破茧振翅离去后，留在花架竹枝上的洁白空茧经山泉温水轻泡，便能抽出细若发丝、隐泛莹蓝微光的柔韧长丝。织星灵蛊宗将严禁沸煮活茧写进入门第一条戒律：唯有等星蝶自在羽化飞走后再收空茧，抽出的丝线才带安宁柔光；若有人急功近利闷杀活茧，丝质立刻暗哑发脆，全无安神效用。织梦灵丝韧性胜过凡丝三倍，且自带清凉透气的宁神微韵，织成贴身中衣、法袍里衬或安眠枕巾后，能帮多梦易惊的旅人一夜好眠，亦可舒缓修士修炼遇阻时的心火微澜。但此丝只宜安神养心，绝无惑心迷魂功效。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village"
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 9,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织梦灵丝",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星蝶空茧丝",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "织星灵丝",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "南蛮织星寨花架竹枝，织星灵蝶自然化羽破茧离去后留存的无损空茧所抽灵丝。",
+        "properties": [
+          "细韧泛莹蓝微光，贴身轻柔透气且具温润安神之效",
+          "只助定心安眠、缓心火微澜，无任何惑心致幻作用"
+        ],
+        "processing": "待星蝶全数羽化离去后采收空茧，以微温山泉轻泡松胶，手工木车缓抽成线并阴干织缎。",
+        "applications": [
+          "织造修士打坐静心道袍内衬与旅人安眠枕巾、眼罩",
+          "缝制护魂香囊袋身与包裹易损古书画卷的防潮丝套",
+          "配细银线绣制疗伤避瘴锦帕，供南蛮百族与远客互赠"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.beiming_whale_bonejade",
+      "title": "星鲸骨玉",
+      "region": "beihai",
+      "location_id": "loc.beihai.beiming_starwhale_tide_deck",
+      "faction_id": "sect.beihai.starwhale_fishing_society",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 3,
+      "summary_compact": "北溟星鲸百年寿终自然鲸落后由沧冥道宗与星鲸渔社依古礼请回的玉化遗骨，温润抗极寒且聚星辉，严禁捕鲸取骨，乃极北巨舟龙骨与观星仪珍材。",
+      "content_core": "星鲸骨玉是北海北溟星鲸寿终自然鲸落后，遗骨沉于极寒星脉海床经数十年海水矿化而成的乳白玉骨，偶随春潮漂至北溟星鲸观潮台周边浅礁，或由老鲸临终前自行游近浅湾馈赠世代守海的渔民。骨玉断口温润如羊脂白玉，隐现淡银星络，在极北冰风里绝不冷硬脆裂，反自带一丝柔和暖意。沧冥道宗与星鲸渔社立有千年海誓：北溟星鲸是护航旧友，任何船帮若敢持鱼叉猎鲸，北海全境港口立时断火封航、共讨严惩。依古礼敲响九声送海钟请回的星鲸骨玉，大块供破冰云舟镶作抗撞船首骨与观星台标柱，碎料雕成护海平安扣与水手防冻骨哨，吹响后哨音穿透暴风雪仍清晰可闻。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.beiming_starwhale_tide_deck"
+        ],
+        "factions": [
+          "sect.beihai.starwhale_fishing_society"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鲸骨玉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "北溟鲸骨玉",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "鲸落骨玉",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "沧冥九钟海栈密匣珍藏着三枚历代寿终老鲸遗留的耳骨玉芯。每当极北寒泉月夜起潮，将玉芯沉入泉底，水中会缓缓浮现细碎的鲸落旧航星影，并伴随人耳难察的耳骨寒潮远音。沧冥高修借此辨识老鲸当年游经外海深流时留下的天然避礁水路，却严防此秘流落贪利海盗之手。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海北溟浅礁与自然鲸落海床，星鲸百年寿终矿化并由渔社依九钟古礼请回的玉化遗骨。",
+        "properties": [
+          "质润如白玉带银星纹，耐极北严寒重撞而不生冰裂",
+          "聚星辉且导音极远，忌用烈酸与地火猛焙"
+        ],
+        "processing": "依送海古礼净洗阴干三载去盐性，再以寒玉水锯顺星络纹路切片雕琢，余屑亦须妥存不弃。",
+        "applications": [
+          "镶造北海破冰灵舟防撞船首龙骨与观星台校星标柱",
+          "雕制暴雪穿透力极强的守海骨哨与水手护身平安扣",
+          "炼制化神以下水星双系法宝温润器柄与阵盘主框"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.cangxue_reindeer_antler",
+      "title": "霜纹驯鹿角",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_reindeer_postroad",
+      "faction_id": "sect.beihai.snowguard_clan_alliance",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "苍雪霜角驯鹿立春前后自然蜕落于极北雪道的霜纹鹿角，致密抗冻裂且微引冰原灵气，常雕作雪驿辨向牌、药杵与避寒阵桩。",
+      "content_core": "霜纹驯鹿角产自北海极地驯鹿驿道沿线的苍雪霜角驯鹿群。每年立春雪光渐长，成年驯鹿便会在雪道松桩或冰岩旁自然褪下旧鹿角，角枝灰白如冻霜，表面分布细密冰花状浅纹，随后春日萌发新角。北海守关雪族世家盟与驯鹿驿站牧人视鹿群为生死同袍，绝不提前强锯生角，只在雪融前驾雪橇沿驿道逐段拾捡无主蜕角，并在草料棚多添一把干苔藓与暖盐块。此角质地比普通山鹿角致密得多，在滴水成冰的极夜里摔打不裂、握持不粘手，最受雪原旅人与阵师欢迎：驿站木匠雕成刻有里程和风向的雪驿路牌，冰修插作临时营地防雪崩避寒阵桩，凡俗老匠也常用角叉制耐冻针线筒与捣蒜药杵。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_reindeer_postroad"
+        ],
+        "factions": [
+          "sect.beihai.snowguard_clan_alliance"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          0
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜纹驯鹿角",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "苍雪鹿蜕角",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "霜角驯鹿角",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海极地驯鹿驿道雪坡，苍雪霜角驯鹿立春前后自然蜕落的无血霜纹旧鹿角。",
+        "properties": [
+          "角质致密坚韧，极寒低温下摔打不脆裂、手握不粘霜",
+          "耐潮雪腐蚀，易于手工刻字与埋雪立桩"
+        ],
+        "processing": "雪水刷净苔泥后于背风暖屋缓干半月，以利刀或细锯截段打磨，涂少许松脂护表。",
+        "applications": [
+          "雕刻北海雪驿防冻里程辨向牌与雪橇防滑扣件",
+          "削制极北营地临时避寒挡风阵的四隅阵桩",
+          "车制雪族人家耐用药杵、扣纽与防冻工具握柄"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.hanmei_crane_frostplume",
+      "title": "梅香青霜鹤羽",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": "sect.beihai.plumfrost_sword_pavilion",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "寒梅渡踏雪青霜鹤小寒换羽期自然飘落古梅林雪地的清香飞羽，防寒避霜且蕴淡雅梅气，宜制雪原传讯翎、冰系符笔与雅致剑穗。",
+      "content_core": "梅香青霜鹤羽出自北海寒梅古梅林栖居的踏雪青霜鹤。每年小寒梅花初绽，青霜鹤在枝头踏雪理羽，自然褪落的青白长羽轻飘飘落在梅树下的洁净积雪里。因老鹤常年宿于古梅林并啄食含霜梅露，蜕下的羽毛不仅轻韧拒霜、落雪一抖即净，凑近鼻尖还能闻到一缕极清淡的冷梅幽香。寒梅映星剑斋弟子与寒梅渡茶客清晨扫雪时，总把拾得的鹤羽悉数送至渡口梅亭公筐，留给求剑远客或寒窗抄书人按需取一两枚，从不许人入林惊鹤折梅。经暖炉远处缓烘干潮气的梅香青霜鹤羽，插进雪地传讯箭不易结冰偏航，配冰修符墨画清心避寒符也格外顺手，文雅剑客则爱系在冰剑剑柄尾端作伴雪剑穗。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove"
+        ],
+        "factions": [
+          "sect.beihai.plumfrost_sword_pavilion"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          22
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "梅香青霜鹤羽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梅香霜羽",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "青霜鹤羽",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海寒梅渡古梅林雪地，踏雪青霜鹤小寒换羽期自然飘落的青白清香飞羽。",
+        "properties": [
+          "羽丝拒霜不挂冰碴，自带淡雅冷梅幽香，清心提神",
+          "耐极北寒风却忌浓烟熏烤，熏后清香尽失"
+        ],
+        "processing": "抖净积雪，置于距暖炉三尺外阴暖通风处缓干，收进素木长匣防折压。",
+        "applications": [
+          "制北海雪原抗结冰传讯羽箭与冰系清心符笔",
+          "编作寒梅剑修佩剑剑穗与茶客折扇雅饰",
+          "夹入书卷衣柜防潮留香，兼作冬日访友轻礼"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.aurora_moth_cocoon_silk",
+      "title": "冰莲丝空茧",
+      "region": "beihai",
+      "location_id": "secret.beihai.beiming_aurora_ice_lotus_valley",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 2,
+      "summary_compact": "极光冰莲霜羽蛾羽化离去后留存谷壁石隙的冰白空茧，抽丝轻韧抗极寒且微透极光彩晕，严禁摘取活茧，可织雪原护心内衬与阵衣。",
+      "content_core": "冰莲丝空茧产于北海极光冰莲凝露秘坳的背风冰岩浅隙。极光冰莲霜羽蛾幼时吮吸冰莲露气吐丝成茧，待极光夜色最盛时破茧化蛾翩然飞去，留在岩壁上的半透明冰白空茧便成了极北难得的温和织材。采茧人只在破晓霜羽蛾散尽后，以竹镊轻轻夹下已经开口的空茧，绝不触碰尚有活蛹微动的完好新茧。空茧浸入微温雪水可抽成极细的冰莲丝，丝线迎着灯火泛出淡淡青紫极光晕彩，虽轻薄如蝉纱，却奇异地锁温拒寒风，且能缓冲冰系功法反噬时的寒气刺脉。北海针线巧手与玄冥暖炉护道堂常将其织成护心背心内衬、抗寒阵衣丝底，或纺成细线缝补破损冰蚕丝囊，既耐低温又不闷汗。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.beiming_aurora_ice_lotus_valley"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:daily_attire_gear",
+      "group_priority": 7,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰莲丝空茧",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极光冰莲丝",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "霜羽蛾空茧",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海极光冰莲秘坳背风石隙，极光冰莲霜羽蛾自然破茧羽化离去后留存的开口空茧。",
+        "properties": [
+          "抽丝轻薄柔韧，迎光泛青紫极光微晕，抗极寒风透且缓冰脉刺痛",
+          "耐低温不硬化，但忌高温滚水烫煮以免缩丝失韧"
+        ],
+        "processing": "只收开口空茧，温雪水缓浸松胶后手工轻抽纺丝，织缎须用冷浆定型。",
+        "applications": [
+          "织造北海冰修与极原旅人贴身护心抗寒内衬、手套里层",
+          "充当刻画抗寒避风阵纹的轻便阵衣底绸",
+          "纺作耐冻缝线，修补雪原行囊与冰莲采露药囊"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.frostsea_pearl_clam_pearl",
+      "title": "寒海明珠",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostsea_pearl_drying_cove",
+      "faction_id": "sect.beihai.frostsea_pearl_tide_pavilion",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "寒海晒贝灵珠母蛤于春秋分自愿吐落滩槽的成熟灵珠，微温散寒且映雪生光，严禁撬壳杀蛤，常嵌作雪屋常明灯珠与避寒配饰。",
+      "content_core": "寒海明珠产于北海寒海晒贝湾的寒海晒贝灵珠母蛤。老母蛤栖息在向阳浅海暖流交汇处，常年含砂吐气孕育圆珠，每逢春分与秋分退潮晒壳时，便会轻轻张开贝唇，将孕成饱满、留在壳内反而碍事的成熟明珠吐落在浅滩石槽里。霜海采珠定潮阁与寒海渔村共守千年旧约：采珠人只在母蛤自行吐珠合壳后入湾捡拾，并撒下碾碎的海藻饼回馈蛤群，绝不许任何人拿铁钎撬壳取珠。自然吐落的寒海明珠色如新雪泛暖杏微光，掌心握之暖而不烫，寒夜里不用灵石催动也能发出照亮一丈方圆的柔光。北海人家常将其嵌在雪屋窗台作长明夜灯，旅人佩戴一枚于胸前可稳住手脚余温，药师亦取碎珠磨粉调配冻疮膏。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.frostsea_pearl_drying_cove"
+        ],
+        "factions": [
+          "sect.beihai.frostsea_pearl_tide_pavilion"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒海明珠",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒贝寒珠",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "母蛤吐珠",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海寒海晒贝湾浅滩石槽，寒海晒贝灵珠母蛤春秋分晒壳时自愿吐落的成熟暖光明珠。",
+        "properties": [
+          "珠体圆润泛暖杏微光，微温散寒，无需灵石驱动即可夜照丈余",
+          "表层珠晕畏酸醋与尖铁刮擦，宜以软鹿皮拭养"
+        ],
+        "processing": "淡水漂净海砂后软绒布拭亮，整珠直接嵌托使用，唯残缺碎珠方可水飞研粉入药。",
+        "applications": [
+          "镶嵌北海雪屋常明夜灯、冰廊引路灯柱与雪橇头灯",
+          "配细银丝制旅人护胸避寒坠饰与水修储水玉佩",
+          "天然裂损碎珠研细粉，调入渔村外敷护手防冻疮药膏"
+        ]
+      }
+    },
+    {
+      "id": "ore.beihai.drift_ice_terrapin_scute",
+      "title": "载星寒鼋旧甲",
+      "region": "beihai",
+      "location_id": "secret.beihai.cangming_drift_ice_labyrinth",
+      "faction_id": "sect.beihai.cangming_nine_bell_beacon",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 2,
+      "summary_compact": "北溟浮冰载星寒鼋三十年一蜕自然留于冰滩的星纹旧甲片，厚韧抗浮冰撞击且微引北辰星气，严禁伤鼋取甲，是破冰舟首与镇寒盾心珍材。",
+      "content_core": "载星寒鼋旧甲源自北海沧冥浮冰迷宫海域游弋的北溟浮冰载星寒鼋。这种性情沉静的巨鼋背负天然银白星纹硬甲，每隔三十年趁春融冰隙拓宽时，会缓缓爬上背风平冰滩蹭落外层老化旧甲片，随后沉回寒海生养新壳。旧甲片单块大若圆盘，呈深靛蓝底色、嵌银霜星纹，极厚实却不显笨重，既扛得住万吨浮冰挤压撞击，夜里置于舟首又能隐隐感应北辰星位，助舵手在暴雪浮冰阵里稳住正北方位。沧冥道宗九钟海栈严禁任何人趁寒鼋蜕甲时靠近惊扰或伤生夺壳，唯待冰滩空寂后再驾小舟收请旧甲。炼器师将旧甲片镶作破冰船船首护板，可大幅延长船壳寿数；冰水两系修士亦常请巧匠削磨成镇寒护身法盾。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.cangming_drift_ice_labyrinth"
+        ],
+        "factions": [
+          "sect.beihai.cangming_nine_bell_beacon"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 9,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "载星寒鼋旧甲",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒鼋星纹旧甲",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北溟寒鼋甲",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "material_ore",
+      "body_json": {
+        "origin": "北海沧冥浮冰迷宫背风冰滩，北溟浮冰载星寒鼋三十年一蜕自然留存的靛蓝星纹旧甲片。",
+        "properties": [
+          "厚韧抗万吨浮冰挤压，极寒下反增韧性不易崩裂",
+          "背纹微感北辰星位，遇烈火猛烤则星纹暗淡失灵"
+        ],
+        "processing": "冷水刷净冰苔，按甲片天然弧度水磨修边钻孔，以玄星铁钉铆接或低温嵌阵，严禁回炉熔化。",
+        "applications": [
+          "铆装北海破冰云舟与海栈巡逻船的抗撞船首护甲",
+          "炼制冰水系修士法宝级镇寒圆盾与冰原辨北星盘",
+          "沧冥九钟海栈作暴雪引航标灯底座压重护板"
+        ]
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "ore.global.tianwai_xuanxing_iron",
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "stewarded_by",
+      "weight": 1,
+      "note": "五域百艺联合评鉴行会按星斑密实度与含杂率公估天外玄星陨铁成色"
+    },
+    {
+      "src": "ore.global.tianwai_xuanxing_iron",
+      "dst": "sect.global.tianhai_wanbao_guild",
+      "rel": "traded_at",
+      "weight": 0.9,
+      "note": "天海万宝楼按公估旧例收购荒野无主拾得之玄星陨铁"
+    },
+    {
+      "src": "ore.global.tianwai_xuanxing_iron",
+      "dst": "ore.global.yinlu_flux_crystal",
+      "rel": "paired_with",
+      "weight": 0.9,
+      "note": "熔炼玄星陨铁须按配比掺入引炉融金晶以降低软化火候并撇去脆渣"
+    },
+    {
+      "src": "ore.global.liuguang_star_sand",
+      "dst": "loc.global.four_heavenly_rivers_ferries",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "四大天河中下游秋分退水沙洲为流光洗星砂主要淘洗地"
+    },
+    {
+      "src": "ore.global.liuguang_star_sand",
+      "dst": "economy.global.wanbao_appraisal_charter",
+      "rel": "traded_at",
+      "weight": 0.8,
+      "note": "洗星砂按颗粒匀细与无锈程度依万宝楼验货规程分级计价"
+    },
+    {
+      "src": "ore.global.baimai_spirit_glue",
+      "dst": "economy.global.cloudship_schedules_passes",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "百脉合缝灵胶为万里云舟定期修缮船板拼缝与动力槽减震常备耗材"
+    },
+    {
+      "src": "ore.global.baimai_spirit_glue",
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "stewarded_by",
+      "weight": 0.85,
+      "note": "百艺行会公示古方配比，严禁私掺活兽骨血冒充正宗灵胶"
+    },
+    {
+      "src": "ore.global.fengzhen_white_jade_powder",
+      "dst": "economy.global.mine_rotation_levy",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "封阵素玉粉全数源自轮休灵石矿坊边角素玉，不另开新矿伤脉"
+    },
+    {
+      "src": "ore.global.yinlu_flux_crystal",
+      "dst": "sect.global.tianhai_wanbao_guild",
+      "rel": "traded_at",
+      "weight": 0.85,
+      "note": "引炉融金晶由万宝楼与各域器坊常年配额转运，供合铸硬矿助熔"
+    },
+    {
+      "src": "ore.global.dingmo_ink_cinnabar",
+      "dst": "economy.global.cultivator_daily_cost_anchors",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "水飞定脉朱砂矿粉为五域散修日常制符与云驿封契平价基础料"
+    },
+    {
+      "src": "ore.zhongtian.yundu_bridge_star_sand",
+      "dst": "secret.zhongtian.guixu_yundu_starbridge_rim",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "云渡星桥流砂自然凝坠于归墟云渡星桥外缘玉栏凹槽，仅许木帚扫集"
+    },
+    {
+      "src": "ore.zhongtian.yundu_bridge_star_sand",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "traded_at",
+      "weight": 0.85,
+      "note": "桥司清册分拨之合法星桥流砂部分流入云渡仙坊供匠人领用"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_cloud_crystal",
+      "dst": "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "青霄凝云仙晶凝生于青霄云崖听松悟道境背阴绝壁，霜降仅拾风断晶枝"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_cloud_crystal",
+      "dst": "loc.zhongtian.qingxiao_debate_cloud_isle",
+      "rel": "supplies",
+      "weight": 0.85,
+      "note": "青霄论道云屿常以凝云仙晶作留音传道玉简芯料"
+    },
+    {
+      "src": "ore.zhongtian.kunlun_warmsnow_jade_marrow",
+      "dst": "secret.zhongtian.kunlun_snow_spring_fold",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "昆仑温雪玉髓由温雪古涧洞天暖泉石床自然溢积，冬夏二至定量舀取"
+    },
+    {
+      "src": "ore.zhongtian.kunlun_warmsnow_jade_marrow",
+      "dst": "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+      "rel": "supplies",
+      "weight": 0.8,
+      "note": "昆仑山麓青灯茶驿常备薄片温雪玉髓牌赠予远道畏寒旅客"
+    },
+    {
+      "src": "ore.zhongtian.taiwei_lantern_amber",
+      "dst": "loc.zhongtian.taiwei_lantern_courtyard",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "太微引灯星珀拾自太微星穹青灯小院外围星松风折枯枝渗脂"
+    },
+    {
+      "src": "ore.zhongtian.taiwei_lantern_amber",
+      "dst": "beast.zhongtian.taiwei_stardust_deer",
+      "rel": "related_to",
+      "weight": 0.8,
+      "note": "太微衔灯星鹿常于林间轻嗅星珀气味并替小院童子引路拾取落块"
+    },
+    {
+      "src": "ore.waihai.dongming_tide_silver_sand",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "东溟汐银矿砂随朔望大潮铺满东溟外海潮信海市周边白沙礁滩"
+    },
+    {
+      "src": "ore.waihai.dongming_tide_silver_sand",
+      "dst": "sect.waihai.dongming_four_seas_halls",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "东溟龙宫定规持海市通行牌方得限量淘洗，严禁下潜破坏冷泉泉眼"
+    },
+    {
+      "src": "ore.waihai.sunken_bell_coral_bronze",
+      "dst": "loc.waihai.sunken_godcity_coral_reefs",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "沉海磐钟珊瑚铜源自沉没古神城邦珊瑚外礁碎石带，仅拾风暴冲出禁线残块"
+    },
+    {
+      "src": "ore.waihai.sunken_bell_coral_bronze",
+      "dst": "sect.waihai.sunken_stele_vault_keepers",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "沉海碑库守望社护守古殿内礁本体，登记外礁合规散落铜块"
+    },
+    {
+      "src": "ore.waihai.stargazer_drift_stariron",
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "孤岛织光漂星铁随星潮浮至望星孤岛外礁网湾，潮平后由遗族打捞"
+    },
+    {
+      "src": "ore.waihai.stargazer_drift_stariron",
+      "dst": "sect.waihai.stargazer_exile_elders",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "望星孤岛遗族长老会统筹漂星铁储用与向四域换粮药事宜"
+    },
+    {
+      "src": "ore.waihai.mist_stele_compass_stone",
+      "dst": "loc.waihai.outer_sea_mist_stele_reef",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "雾碑辨向磁礁石拾自外海迷雾界碑礁退潮浅滩自然碎砾"
+    },
+    {
+      "src": "ore.waihai.mist_stele_compass_stone",
+      "dst": "law.global.outer_sea_mist_barrier",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "磁礁石水浮定指界碑正位，是船队穿越外海迷障的核心定航物"
+    },
+    {
+      "src": "ore.waihai.far_sea_lantern_oilstone",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "极海凝光渔灯石采自极海渔灯避风港礁壁秋末自然剥翘表层"
+    },
+    {
+      "src": "ore.waihai.far_sea_lantern_oilstone",
+      "dst": "beast.waihai.lantern_haven_firefly_jelly",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "提灯水母常年聚散留下的微磷海沫浸润浅湾礁壁，助长渔灯石冷光特性"
+    },
+    {
+      "src": "ore.waihai.star_gull_salt_glass",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "located_at",
+      "weight": 1,
+      "note": "星鸥礁海盐琉璃由盛夏雷霆劈中外海近洋星鸥航标屿盐坑熔凝而成"
+    },
+    {
+      "src": "ore.waihai.star_gull_salt_glass",
+      "dst": "beast.waihai.near_isle_star_gull",
+      "rel": "related_to",
+      "weight": 0.8,
+      "note": "雨后拾取礁坑琉璃须避开引航星鸥筑巢峭壁，两不相扰"
+    },
+    {
+      "src": "ore.dongcang.qingming_crane_feather",
+      "dst": "beast.dongcang.qingming_sword_crane",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "青冥听剑白鹤立秋换羽期自然飘落崖坪之主飞羽，拾羽留水严禁强拔"
+    },
+    {
+      "src": "ore.dongcang.canglong_gibbon_down",
+      "dst": "beast.dongcang.canglong_pine_gibbon",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "苍龙松雪老猿深秋换毛自然梳落松枝或置石台以干果盐块互换之肩背细绒"
+    },
+    {
+      "src": "ore.dongcang.qingxi_civet_tailhair",
+      "dst": "beast.dongcang.bamboo_ink_civet",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "扶风衔墨灵狸清明与霜降换毛季自然落于书案垫布之乌黑尾尖毫毛"
+    },
+    {
+      "src": "ore.dongcang.canglan_otter_fleece",
+      "dst": "beast.dongcang.canglan_mist_otter",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "沧澜引雾水獭春末自然蹭落芦滩石台之防水背绒，船工抛鱼回赠严禁捕猎"
+    },
+    {
+      "src": "ore.dongcang.jingshui_carp_scale",
+      "dst": "beast.dongcang.jingshui_star_carp",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "镜水衔星锦鲤秋分换鳞季擦石自然蜕落湖底石隙之晶亮星纹旧鳞"
+    },
+    {
+      "src": "ore.dongcang.youyue_owl_mute_quill",
+      "dst": "beast.dongcang.youyue_night_owl",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "幽月素羽枭冬末春初自然脱落茶棚屋瓦或相赠挚友之锯齿消音飞羽"
+    },
+    {
+      "src": "ore.xihuang.damo_eagle_quill",
+      "dst": "beast.xihuang.damo_gold_eagle",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "西荒朔风金雕处暑至秋分换羽期自然落于断戟峡峭壁关坊之主飞羽"
+    },
+    {
+      "src": "ore.xihuang.star_camel_underfleece",
+      "dst": "beast.xihuang.xihuang_star_camel",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "星驼商道踏沙灵驼春末夏初换毛期以木梳顺毛梳落之松动底绒"
+    },
+    {
+      "src": "ore.xihuang.yaoguang_antelope_horn",
+      "dst": "beast.xihuang.yaoguang_jade_antelope",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "瑶光饮泉青羚每三年自然蹭落泉边青石之干洁无血旧弯角"
+    },
+    {
+      "src": "ore.xihuang.chisha_sturgeon_scale",
+      "dst": "beast.xihuang.chisha_river_sturgeon",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "赤沙逆浪铁鳞鲟秋初退水时自然蹭落砾石浅滩之赤铜菱形旧鳞"
+    },
+    {
+      "src": "ore.xihuang.danxia_salamander_molt",
+      "dst": "beast.xihuang.danxia_hearth_salamander",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "丹霞温炉石蜥每季自然褪留于百炼坊炉台砖角之完整耐火旧蜕"
+    },
+    {
+      "src": "ore.xihuang.starfall_tortoise_shell",
+      "dst": "beast.xihuang.starfall_magnet_tortoise",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "西极磁砂星龟每二十载自然蜕落背风沙坡并离去后留存之星纹旧甲"
+    },
+    {
+      "src": "ore.nanman.qingluan_spring_plume",
+      "dst": "beast.nanman.qingluan_plumage_lineage",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "建木青鸾瑞兽族春分换羽期自然蜕落于树冠天桥之青碧长羽"
+    },
+    {
+      "src": "ore.nanman.jumang_tiger_whisker",
+      "dst": "beast.nanman.jumang_white_tiger_guard",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "句芒白虎护林脉成年白虎秋末自然脱落或亲口相赠挚友之霜纹长须"
+    },
+    {
+      "src": "ore.nanman.mist_fox_tail_fleece",
+      "dst": "beast.nanman.nine_tail_mist_fox_clan",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "九尾云狐书画脉岁末理毛梳落并于书画雅集以竹纸荷包赠友之尾绒"
+    },
+    {
+      "src": "ore.nanman.stone_elephant_ivory_molt",
+      "dst": "beast.nanman.ancient_stone_elephant_herd",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "建木古象开道群换牙期自然脱落或寿终留赠句芒神祠鼓坪之旧牙材"
+    },
+    {
+      "src": "ore.nanman.spring_deer_antler",
+      "dst": "beast.nanman.spring_antler_spirit_deer",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "丹穴饮泉灵鹿群春分自然脱落于泉边青苔之无血灵角，严禁锯取生角"
+    },
+    {
+      "src": "ore.nanman.star_butterfly_silk",
+      "dst": "beast.nanman.star_butterfly_symbiote",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "织星灵蝶共生群化羽破茧飞离后自然留存花架之无损空茧所抽灵丝"
+    },
+    {
+      "src": "ore.beihai.beiming_whale_bonejade",
+      "dst": "beast.beihai.beiming_starwhale",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "北溟星鲸百年寿终自然鲸落矿化并由渔社依九钟古礼请回之温润骨玉"
+    },
+    {
+      "src": "ore.beihai.cangxue_reindeer_antler",
+      "dst": "beast.beihai.cangxue_frost_reindeer",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "苍雪霜角驯鹿立春前后自然蜕落极北雪道之霜纹旧鹿角"
+    },
+    {
+      "src": "ore.beihai.hanmei_crane_frostplume",
+      "dst": "beast.beihai.hanmei_snow_crane",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "寒梅渡踏雪青霜鹤小寒换羽期自然飘落古梅林雪地之梅香飞羽"
+    },
+    {
+      "src": "ore.beihai.aurora_moth_cocoon_silk",
+      "dst": "beast.beihai.aurora_ice_moth",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "极光冰莲霜羽蛾自然破茧羽化离去后留存谷壁石隙之冰白空茧"
+    },
+    {
+      "src": "ore.beihai.frostsea_pearl_clam_pearl",
+      "dst": "beast.beihai.frostsea_pearl_clam",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "寒海晒贝灵珠母蛤春秋分晒壳时自愿吐落滩槽之成熟暖光明珠"
+    },
+    {
+      "src": "ore.beihai.drift_ice_terrapin_scute",
+      "dst": "beast.beihai.drift_ice_frost_terrapin",
+      "rel": "yielded_by",
+      "weight": 1,
+      "note": "北溟浮冰载星寒鼋三十年一蜕自然留在冰滩之靛蓝星纹旧甲片"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "天外玄星陨铁",
+      "predicate": "熔炼条件与归属规矩",
+      "object": "须借地火炉掺引炉融金晶缓火拉锻并回火七次方去脆渣，荒野无主拾得归拾者，坠入民田须先赔损",
+      "entry_id": "ore.global.tianwai_xuanxing_iron",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "封阵素玉粉",
+      "predicate": "取材来源约束",
+      "object": "全数收集自合规轮休灵石矿坊加工下脚素玉边料，水飞三百目过筛而成，不另开新矿惊脉",
+      "entry_id": "ore.global.fengzhen_white_jade_powder",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "云渡星桥流砂",
+      "predicate": "采集禁令",
+      "object": "只许以未漆软木帚扫集归墟云渡星桥玉栏台阶自然凝坠之余砂，严禁敲凿桥砖本体",
+      "entry_id": "ore.zhongtian.yundu_bridge_star_sand",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "沉海磐钟珊瑚铜",
+      "predicate": "外海取用边界",
+      "object": "古殿本体与内礁一律封护，仅许拾取夏秋飓风冲刷至外礁浅滩的无主残块，严禁凿毁活珊瑚",
+      "entry_id": "ore.waihai.sunken_bell_coral_bronze",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "雾碑辨向磁礁石",
+      "predicate": "加工禁忌与功用",
+      "object": "水浮恒指外海迷雾界碑正位而不受白雾磁扰，唯严禁过火猛烧，过热则磁性永失",
+      "entry_id": "ore.waihai.mist_stele_compass_stone",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青冥蜕鹤羽",
+      "predicate": "拾羽礼规与辨伪",
+      "object": "只可在立秋白鹤离坪后拾取自然飘落之羽并留清水谢礼，强拔活羽失剑鸣且沾惊气，坊市一律拒收",
+      "entry_id": "ore.dongcang.qingming_crane_feather",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "素月消音翎",
+      "predicate": "隔音功能边界",
+      "object": "羽缘细锯齿只消减尖锐风啸与脚步碎响，不隔绝正常人声呼唤，仅拾自然落羽严禁惊巢",
+      "entry_id": "ore.dongcang.youyue_owl_mute_quill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西漠灵驼底绒",
+      "predicate": "梳绒行规",
+      "object": "春末夏初换毛期以圆齿木梳顺毛轻梳松动底绒，严禁强剪贴肤护毛，老驼须送三十六池牧场善终",
+      "entry_id": "ore.xihuang.star_camel_underfleece",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "丹霞耐火蜥蜕",
+      "predicate": "伴炉共生边界",
+      "object": "百炼坊匠人常备烤薯盐水善待温炉石蜥、绝不拿蜥试炉，每季方获其自然褪留之完整耐火蜥蜕",
+      "entry_id": "ore.xihuang.danxia_salamander_molt",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "磁砂星纹旧甲",
+      "predicate": "蜕甲守候铁律",
+      "object": "成年磁砂星龟每二十载蜕甲一次，须待老龟自行离去后方得拾取背风坡旧甲，严禁翻龟伤生",
+      "entry_id": "ore.xihuang.starfall_tortoise_shell",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "春华鹿茸角",
+      "predicate": "药戒红线",
+      "object": "百草药王谷与青鸾义诊堂只收春分自然脱落、角根光洁无血之蜕角，严禁偷锯活鹿生角",
+      "entry_id": "ore.nanman.spring_deer_antler",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "织梦灵丝",
+      "predicate": "空茧戒律与效用边界",
+      "object": "必须待织星灵蝶自然化羽破茧飞去后方采空茧抽丝，严禁沸煮活茧；仅具温润安神之效而无惑心之力",
+      "entry_id": "ore.nanman.star_butterfly_silk",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星鲸骨玉",
+      "predicate": "北海护鲸海誓",
+      "object": "仅由沧冥道宗与星鲸渔社依九钟古礼请回寿终自然鲸落之矿化遗骨，严禁任何船帮捕鲸取骨",
+      "entry_id": "ore.beihai.beiming_whale_bonejade",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "寒海明珠",
+      "predicate": "拾珠旧约",
+      "object": "只待灵珠母蛤春秋分晒壳自愿吐珠合壳后入湾捡拾并撒海藻饼回馈，严禁持铁钎撬壳杀蛤",
+      "entry_id": "ore.beihai.frostsea_pearl_clam_pearl",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

@@ -1,0 +1,3409 @@
+{
+  "entries": [
+    {
+      "id": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "title": "赤原演武互赠烈酒与星漠夜市奇货志",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chiyuan_yanwu_gaotai",
+      "faction_id": "wy-v09-fac-005",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "西荒赤原英雄演武开锣前赤霄与镇岳互赠十坛淬体古酒并遥祭断戟峡，入夜望星镇亮起琉璃风灯开启星漠夜市交易奇铁火精。",
+      "content_core": "夏至或秋分前后，熄火赤原的赤原英雄演武台与坠星西极漠望星镇联动启幕西荒盛事。白昼开锣前，镇岳武院与赤霄魔殿各抬十坛封泥淬体古酒互赠，燕狂澜与镇岳长辈先斟满粗陶大碗遥洒断戟峡风沙，祭辞只念守堤旧约与袍泽姓名，随后共饮余杯。台上无论枪修、剑客、战修或散修皆按硬碰硬规矩交手，点到为止，胜者必扶起对手敬酒，败者磊落抱拳，不许怀私宿怨。烈红缨、秦镇北常与各地新锐交锋后并肩抱坛痛饮。入夜，望星镇沙丘燃起胡杨灵木火把并挂满琉璃风灯，星漠夜市随驼铃开市。神火百炼坊摆出赤霄神金兵坯，西荒星驼商队与瀚海商旅摊开天外陨铁、大漠火精、星纹沙漏与烤麦饼葡萄酿，正魔散修同席换宝谈笑。凡人商旅与低阶修士可凭定风星铁铃入市寻货，严禁夜市动武强买，违者由两宗巡哨共请出镇。",
+      "content_secret": "演武高台地基与地底古战禁域相连，两宗百载不辍的酒祭实以滚烫心火温抚深层沉眠残锋，免得赤沙戾气上涌扰及绿洲凡郭；而星漠灯市所传古谣亦暗承昔年跨星海迎火种的远征脉络，台下砂纹每逢盛会微亮，正是旧器灵识感应后辈风骨的暗候。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "macro.tiandao"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chiyuan_yanwu_gaotai",
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "wy-v07-geo-013",
+          "wy-v07-geo-015"
+        ],
+        "npcs": [
+          "npc.xihuang.yan_kuanglan",
+          "npc.xihuang.lie_hongying",
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.zhou_tieyi",
+          "npc.xihuang.duan_canglie"
+        ],
+        "factions": [
+          "wy-v09-fac-005",
+          "wy-v09-fac-012",
+          "wy-v09-fac-018"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          9,
+          13,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤原演武赠酒规矩",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤霄镇岳互赠烈酒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星漠夜市奇货志",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "body_json": {
+        "trigger": "夏至或秋分时节行至赤原英雄演武台或望星镇夜市，恰逢两宗抬酒开锣、沙丘燃起胡杨火把，来客可自愿观礼、登台或逛市，无强制入局要求。",
+        "beats": [
+          "赤原高台鼓响三通，镇岳武院与赤霄魔殿抬出二十坛淬体古酒互换封条，长辈齐向断戟峡方向倾碗洒沙，念罢守堤祭辞后大笑干杯。",
+          "白昼演武擂台轮番拆招，秦镇北与烈红缨皆在台下观战喝彩，几名刚下场的正魔年轻修士互扶着去酒架舀冰凉酸枣汤和烈酒。",
+          "日落西斜后人潮沿星驼道涌入望星镇，屋顶星盘映着胡杨火舌，百炼坊赤金兵刃、天外陨铁与烤麦饼香气在风灯下铺开整条沙街。",
+          "巡哨修士拎着铁铃慢行街口，提醒新客莫在摊前催动烈性灵压，免得惊扰试铁听音的老匠与歇脚驼队。"
+        ],
+        "choices": [
+          "领一碗祭礼余酒随众洒向断戟峡，向台前守约老将请教两宗百年赠酒仪轨。",
+          "报名登台打一场三合试锋，收招留劲、无论胜负都与对手在台畔共饮一碗淬体酒。",
+          "趁暮色提前赶往望星镇星漠夜市，向百炼坊与星驼商队打听陨铁与大漠火精市价。",
+          "不去凑擂台热闹，坐在背风沙丘陪瀚海商贩分食烤麦饼葡萄酿，听他们讲西荒旧事。"
+        ],
+        "consequence": "守礼参与演武可赢得两宗弟子与边关散修的尊重，凭诚实交手记名于演武木牌，或在夜市以公道市价换得稀缺矿坯与商道消息；若在擂台下重手伤人或夜市喧闹强买，则会被两宗巡哨当场记名劝离，短期内难获商队与酒坊信任。"
+      }
+    },
+    {
+      "id": "event.xihuang.huanzhanting_first_jar_toast",
+      "title": "换盏亭开坛试锋酒",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "faction_id": "wy-v09-fac-012",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "赤霄外坊换盏亭在演武前夜启封三十年地窖红高粱淬体酒，烈红缨邀四方来客三碗定交并过招留名。",
+      "content_core": "赤霄魔殿外坊的换盏亭建在赤沙高坡风口，凡正魔游侠与过路商旅皆可歇脚。每逢演武前夜或大旱初雨，断戟先贤堂执事便从地窖起出三十年陈酿的赤沙红高粱淬体古酒，泥封敲开时酒香顺着热风飘出半里。少殿主烈红缨惯常扛着重戟倚在红漆廊柱旁，按外坊老例立下三碗试锋规：来客若愿上场拆十招，先喝头碗暖脉，打完不论输赢都可坐下吃炙羊排；能接住十招而不乱步法者，准许用铁锥在旧酒坛肩刻下名号，待明年演武再启同窖。外坊规矩严禁下暗手或挟私寻衅，酒量浅的修士也可换饮甘草红枣热汤，没人会因此起哄讥笑。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chixiao_waifang_huanzhanting"
+        ],
+        "npcs": [
+          "npc.xihuang.lie_hongying",
+          "archetype.xihuang.fei_liechuan",
+          "archetype.xihuang.lan_liezeng"
+        ],
+        "factions": [
+          "wy-v09-fac-012",
+          "sect.xihuang.chixiao_duanji_stele_hall"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          9,
+          12,
+          13
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "换盏亭试锋酒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "开坛试锋",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "换盏亭刻名",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "傍晚途经赤霄外坊换盏亭，闻见新启酒坛的红高粱烈香，廊下挂起三盏赤砂风灯，过客可自行决定入亭饮酒或绕道而行。",
+        "beats": [
+          "蓝烈甑抡起木槌拍开三十年旧坛泥封，浓烈酒气混着烤羊肉的焦香漫过石阶，费烈川把一排粗瓷大碗倒扣在长条石案上。",
+          "烈红缨收起丈二赤霄重戟，改拎一柄未开锋的铁木试戟立在沙场中央，扬声问今夜有哪位远客愿拆十招热热筋骨。",
+          "几名刚从瑶光绿洲赶来的散修笑着应声下场，木戟与长刀撞出闷响，十招一到双方立刻收势抱拳，引来廊下拍桌叫好。"
+        ],
+        "choices": [
+          "接过木兵下场与赤霄弟子拆十招，以稳健守势验一验自己的西荒风沙步法。",
+          "声明不擅兵刃，改与蓝烈甑讨教淬体古酒的温脉火候，帮忙替晚到旅人舀热枣汤。",
+          "带上一壶自带的异域好茶换一碗陈酿，在廊下与烈红缨聊起近期赤原边缘的商道见闻。"
+        ],
+        "consequence": "光明磊落地拆满十招可在陈年酒坛肩刻下名号，赢得赤霄外坊弟子的爽快照应，并记下几处赤原避风宿营点；若换茶对谈或帮忙照料饮客，也能结下实在交情并获赠一小葫芦驱寒红粱酒，无人因拒战或拒酒而为难来客。"
+      }
+    },
+    {
+      "id": "event.xihuang.zhenyue_spear_canopy_sparring",
+      "title": "镇岳关前枪穹问步",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_guan",
+      "faction_id": "wy-v09-fac-005",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "镇岳关校场公开演练玄甲定沙枪阵，秦镇北与周铁衣拆解收枪护肋步法，邀过客下场试三合不问出身。",
+      "content_core": "镇岳关踞于熄火赤原东陲，乃西荒腹地护民重关而非四界雄关。每逢演武前后的朔风晴日，镇岳武院在校场外敞开三面沙障，由军阵教头周铁衣坐镇、守关弟子秦镇北与廉守锋领衔演示玄甲定沙枪。此间公开问步不限正魔散修，只立三条铁律：兵器包麻布枪头，只比下盘踩沙与回枪护肋的分寸，凡收不住势伤及同场者立罚扫关阶三日。周铁衣百余年来盯着新兵收势不放，常说沙场活命全凭抽回半步时还能护住身侧袍泽，单凭一枪狠劲反易送命。过路修士无论用枪、刀或拳掌，皆可报号请教三合。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_guan"
+        ],
+        "npcs": [
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.zhou_tieyi",
+          "archetype.xihuang.lian_shoufeng",
+          "archetype.xihuang.fei_chengyue"
+        ],
+        "factions": [
+          "wy-v09-fac-005",
+          "sect.xihuang.zhenyue_martial_garrison_order"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          9,
+          13,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镇岳枪穹问步",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "镇岳关校场拆招",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "定沙枪步法",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "白昼途经镇岳关外沙场，见玄甲枪林列成半圆、裹白布的长枪正起落有声，观礼石阶向过客敞开，可驻足细看亦可报号问步。",
+        "beats": [
+          "周铁衣敲响一面铜锣叫停队列，指着一名新兵虚浮的后脚跟，让他重踩三遍塌沙沉步，直至靴底在碎砂里稳如钉桩。",
+          "秦镇北提八尺陨铁黑枪裹上厚麻布，缓演一式孤垣撑风枪穹，借风势把飞沙拨向两翼，随后朝观礼台抱拳邀客切磋。",
+          "廉守锋端来两大木桶清凉沙棘茶摆在荫棚下，招呼围观行商与散修先润润喉再细看步位变化。"
+        ],
+        "choices": [
+          "换上裹布木枪与秦镇北拆三合，重点体悟沙地转步与回枪护肋的衔接节奏。",
+          "在场边按周铁衣的口令默默踩沙桩，演罢后上前虚心请教自己步法里的破绽。",
+          "不入校场比划，与荫棚下的费承岳闲聊关外近期兽踪与护商轮值排班。"
+        ],
+        "consequence": "认真拆招或虚心请教可得周铁衣一两句直击要害的收势指点，日后在大漠流沙地形交手更能站稳脚跟；与秦镇北结下同袍般的清爽好感，离关时常获赠一枚镇岳巡哨通行木牌，沿赤原东道过卡省去不少盘查工夫。"
+      }
+    },
+    {
+      "id": "event.xihuang.xingmo_night_market_meteor_auction",
+      "title": "星漠夜市灯下暗标奇铁",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_zhen_yeshi",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "望星镇星漠夜市子时鸣铃开启三盏琉璃灯暗标，以摸纹听音递签的方式公道竞拍天外陨铁原坯与磁砂旧甲。",
+      "content_core": "望星镇星漠夜市最热闹的一刻落在子时三响铜驼铃之后。星驼万里商帮与神火百炼坊联手在沙街中段支起三盏琉璃高灯，摆出近季从西极漠边缘收来的天外陨铁原坯、磁砂星纹旧甲与大漠地火精晶。为免哄抬市价坏了西荒商道名声，夜市沿用百年暗标旧例：买家只能借灯影细看铁皮纹理、以木槌轻敲三下辨清浊，再将出价灵石数写在胡杨木签上投入铜筒，价高且验资足者得货，若两人同价则比谁愿拿一份实缺的边城药材或矿图添彩。暗标明示原坯含杂自担盈亏，绝不以假货充数，若有坊主查出掺砂灌铅，当场砸秤并永久逐出星漠集。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "secret.xihuang.starfall_outer_iron_sand_basin"
+        ],
+        "npcs": [
+          "archetype.xihuang.tong_tuoling",
+          "npc.xihuang.mu_baichui"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild",
+          "wy-v09-fac-018"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          13,
+          15,
+          16,
+          19
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 9
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星漠灯下暗标",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星漠夜市陨铁暗标",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "三盏琉璃灯暗标",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "子时在望星镇星漠夜市听见三响清脆铜驼铃，沙街中段亮起三盏琉璃高灯，凡备有下品或中品灵石的旅人皆可上前看货投签。",
+        "beats": [
+          "童驼铃掀开毡布，露出七件裹着银黑砂壳的奇铁与龟甲，灯影照在铁面隐约透出细密星斑，围观工匠与剑修各自屏息俯身。",
+          "神火百炼坊的穆百锤负手站在秤台旁充当公证人，敲击一块巴掌大的陨铁原坯，余音清长微颤，顺口点出这批料子忌猛火直烧。",
+          "侍从捧着胡杨木签与炭笔绕场一周，几名瀚海商客低声核算路费，没有起哄喊价，只听笔尖沙沙落木。"
+        ],
+        "choices": [
+          "按行规轻敲三下辨听回音，挑一块外皮粗糙却内音清越的陨铁原坯写签暗标。",
+          "不争最抢手的星铁，改以稳妥市价竞标一片磁砂星纹旧甲，留作日后炼制护心镜的辅料。",
+          "暂不出手买货，在秤台边旁观穆百锤验货点评，悄悄记下辨别星铁夹砂的实用门道。"
+        ],
+        "consequence": "眼力与出价得当者可以平实市价收得上佳陨铁或星纹龟甲，若请百炼坊顺手去壳还能看清内里纹路；即便落标也不亏折灵石，还能结识童驼铃与几名老练器师，获知下一批星驼商队抵镇的准信。"
+      }
+    },
+    {
+      "id": "event.xihuang.cuiti_wine_workshop_cellar_seal",
+      "title": "淬体酒坊封泥换新泉",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.cuiti_liejiu_fang",
+      "faction_id": "wy-v09-fac-012",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "天池淬体烈酒坊演武前起坛验酒遇封泥微裂，正魔验酒弟子携手抢换新坛，过客搭手可尝初馏头酒。",
+      "content_core": "天池淬体烈酒坊依托瑶光冷泉与赤沙耐旱红高粱酿酒，供给镇岳武院、赤霄魔殿与过往商队已有数百年。每年演武前十日，两宗各派一名懂曲香的弟子来坊验看互赠之酒的窖温与色泽，规矩是宁可少交两坛也不许掺兑生水。此番秋燥风猛，东窖一批备礼酒坛的黄泥封口裂出细纹，坊主汤醇泉与赤霄蓝烈甑急忙调新泥、汲冷泉准备连夜倒坛重封。正值工手吃紧，若路过的旅人手脚麻利、灵气稳当，帮忙搬坛压石或照看蒸馏灶火，便能亲眼见识淬体古酒冷泉勾调的讲究。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.cuiti_liejiu_fang"
+        ],
+        "npcs": [
+          "archetype.xihuang.tang_chunquan",
+          "archetype.xihuang.lan_liezeng"
+        ],
+        "factions": [
+          "wy-v09-fac-012",
+          "wy-v09-fac-005"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          12,
+          13,
+          14
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "淬体酒坊换新坛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天池酒坊验酒",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "入秋行经天池淬体烈酒坊，见院内灯火通明、泥香与高粱酒气扑鼻，坊主正与两宗弟子商量连夜抢换裂封酒坛。",
+        "beats": [
+          "汤醇泉指着三口渗出微潮的陶坛叹气，若不赶在子夜风起前换坛重封，这几坛演武贺酒便会走掉三分烈香。",
+          "蓝烈甑卷起袖口和好掺了细沙的红胶泥，先舀一瓢天池井水冲净新坛，转头问门外驻足的旅人可否搭把手扶稳酒漏。",
+          "灶房那边初馏头酒正细细淌进铜盆，一名镇岳来的小弟子守着火候，拿木勺仔细撇去浮沫。"
+        ],
+        "choices": [
+          "上前扶稳铜漏与陶坛，帮汤醇泉与蓝烈甑把三坛陈酿稳稳过坛封泥。",
+          "帮着去天池冷泉挑两担清冽井水，顺带记下此地水质甘凉不涩的门道。",
+          "按市价买两小葫芦新酿带走，不耽误灶房抢工，只留下一包防潮油纸相赠。"
+        ],
+        "consequence": "搭手抢工结束后，坊主会斟一盏温热初馏头酒致谢，饮之暖而不燥、能略舒旅途筋骨疲惫，并赠一张演武期间的酒坊折扣竹筹；即便只买酒赠纸，也会收获坊中众人的诚恳谢意。"
+      }
+    },
+    {
+      "id": "event.xihuang.xingmo_market_sandfox_bell_swap",
+      "title": "星漠灯棚沙狐衔铃易宝",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_zhen_yeshi",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "星漠夜市尾巷风灯下，通灵沙狐叼着半枚星铁旧铃铛向旅人以物易物，只换干粮火折不肯白拿。",
+      "content_core": "望星镇夜市最西头的旧货毡棚紧挨戈壁风口，常有久居漠缘的望星听风沙狐入夜后溜到灯影边缘张望。此兽生性机警温顺，不偷摊贩货囊，却懂得拾捡风沙翻出的旧铜铃、碎磁砂或枯胡杨油节，蹲在石墩上拿爪子轻推物件向路过修士换一口烤羊肉干、半块蜜晶红枣或一枚耐风火折。镇上老规矩严禁捕捉或惊吓听风沙狐，因为它们对暗沙坑与旋风来向极为敏锐，有时换走吃食后还会用前爪朝沙地划出避风小道。旅人是否应这场无声交易，全凭兴致。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_zhen_yeshi"
+        ],
+        "npcs": [
+          "archetype.xihuang.dai_guanxing",
+          "npc.xihuang.cang_linfeng"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          16,
+          19,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沙狐衔铃易宝",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望星沙狐换物",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "深秋或冬夜漫步星漠夜市尾巷，看见琉璃风灯影外蹲着一只银灰耳朵的听风沙狐，脚边放着一枚刻满风蚀纹路的半截星铁铃。",
+        "beats": [
+          "沙狐抖了抖尖耳，将那枚发凉的旧铁铃往前推了两寸，抬头盯住旅人腰间的油纸肉干袋，却始终隔着三步远不越界。",
+          "旁侧摊主笑着低声提醒，这小家伙精明得很，给它白扔吃的它多半不肯叼，非得拿自己捡来的旧物跟你一手换一手。",
+          "铁铃内壁隐约残留半截细刻路线，像是早年驼队记下的西极漠偏道暗泉方位。"
+        ],
+        "choices": [
+          "拆开油纸放下一块烤羊干与两颗天池红枣，伸手收下那枚半截星铁铃。",
+          "摸出一枚防风火折与温水囊倒进石凹，让沙狐喝足清水再自行决定留不留铃。",
+          "只隔空朝沙狐点点头不去惊扰，转而向戴观星打听沙狐近日为何频频靠近镇口。"
+        ],
+        "consequence": "完成以物易物可得一枚能略辨磁砂微振的星铁旧铃，铃内残刻经老驼客辨认后可多出一条西极漠避风小路；若赠水结善缘，次日出镇遇风时偶会看见那只沙狐在沙脊高处摇尾示警。"
+      }
+    },
+    {
+      "id": "event.xihuang.shenhuo_unarm_gate_assay",
+      "title": "神火城卸兵问炉试铁",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "wy-v09-fac-018",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "循神火城进门卸兵铁律暂寄随身兵刃入坊，恰逢百炼大炉开匣验火，得穆百锤点拨修补旧械暗裂。",
+      "content_core": "千灯丹霞岭腹地的神火城向来恪守“进门卸兵，问炉不问仇”铁律。无论正道剑修还是魔殿战将，入城门楼前都须把随身兵刃暂寄石阁并领取刻号赤铜筹牌，出城凭牌原物领回，城中严禁私斗。若旅人顺道步入神火百炼坊观炉，恰逢炉工用六阶验器砧查验一批新出炉的赤霄神金枪头，宗师穆百锤常会邀懂行的来客试敲砧畔铜钮，凭回声辨别地火厚薄。倘若来客寄存在门楼的旧兵刃原就有暗裂或灵纹滞涩，亦可依坊规付足工料灵石，请司炉弟子趁余火顺手回炉补缀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang"
+        ],
+        "npcs": [
+          "npc.xihuang.mu_baichui",
+          "archetype.xihuang.dou_lengcui",
+          "archetype.xihuang.lian_tierong"
+        ],
+        "factions": [
+          "wy-v09-fac-018",
+          "sect.xihuang.shenhuo_bailian_main"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          0,
+          6,
+          12,
+          18
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "神火城卸兵问炉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百炼坊试铁",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "进门卸兵铁律",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "首次或携受损法器步入神火城百炼大炉坊，按城规在门楼暂寄兵刃换取赤铜筹牌时，听见坊内六阶验器砧传出沉浑金鸣。",
+        "beats": [
+          "门楼守匠双手接过兵刃入木匣落锁，一眼瞥见刃脊藏着细微沙蚀暗纹，顺口写了一张免费初验条子夹在铜筹下。",
+          "百炼坊内热浪扑面却井然有序，穆百锤用赤铜钎挽着卷发，正带着窦冷淬和廉铁熔比对一块赤霄神金枪坯的霞纹走向。",
+          "验器砧旁立着一块木牌，写明本坊只借地火温脉、绝不凿穿地肺，凡成器必反哺灵息一缕入炉。"
+        ],
+        "choices": [
+          "持初验条子请穆百锤细查旧兵暗裂，商议补材与工期，顺便观摩百炼坊养器炉规制。",
+          "按穆百锤所邀轻叩砧畔三枚试音铜钮，静听地火脉动高低，向司炉弟子请教借火养器法。",
+          "只守规矩逛一圈坊外样品廊，记下凡器、灵器至法宝各档保养价目便领牌出城。"
+        ],
+        "consequence": "守规卸兵且诚恳问炉可获穆百锤高看一眼，随身旧兵暗裂得以稳妥修补并延长温养年限；即便仅是旁观听音，也能掌握一套实用的法器日常护纹常识，日后在风沙域行路少损兵锋。"
+      }
+    },
+    {
+      "id": "event.xihuang.redcopper_hearth_ice_quench",
+      "title": "赤铜大炉引冰淬锋",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "sect.xihuang.shenhuo_bailian_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "百炼坊赤铜大炉以北海运来的冰雪融水淬炼赤霄神金重坯，缺一名稳手司钳帮工，三息提放定刚柔。",
+      "content_core": "西荒千灯丹霞岭地火至刚而易折，神火百炼坊凡以赤霄神金锻造重型法宝坯体，必引千里外北海运来的冰雪融水逐次淬火收锋，刚柔相济方能稳住霞纹不崩。此季一桶由星驼商队护运而来的北溟冰水刚抵赤铜主炉，恰逢窦冷淬一名助手旧伤复发手腕发颤，主炉里烧至赤金透亮的长戟重坯已到出火关头。淬火不拼蛮力，只看入水三息间的提放节奏与灵息承接，早半息则锋口发脆，晚半息则霞纹黯沉。穆百锤向廊下观炉的修士招手，问有谁敢接这把长铁钳。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang"
+        ],
+        "npcs": [
+          "npc.xihuang.mu_baichui",
+          "archetype.xihuang.dou_lengcui"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_bailian_main",
+          "wy-v09-fac-018"
+        ],
+        "seasons": [
+          0,
+          3
+        ],
+        "solarTerms": [
+          0,
+          2,
+          19,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 9
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤铜大炉引冰淬锋",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "神金冰髓合炼",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "赤霄神金淬火",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "筑基及以上修为造访神火城百炼大炉坊，正遇北海冰雪融水开封入槽、赤铜主炉神金坯体将出，坊中急缺稳手扶钳的临时帮工。",
+        "beats": [
+          "两口包铜寒木桶掀开厚毡，白雾贴着滚烫石砖迅疾铺开，窦冷淬拿冰箸测过水温，抬头喊道火候只剩十息。",
+          "赤铜主炉炉门拉起，一截丈许长的赤霄神金坯通体泛出橘红霞光，鼓风司炉木傀齐声停闸，满堂静得只剩炭芯噼啪声。",
+          "穆百锤递来一副缠着耐火蜥蜕的厚铁钳，只交代一句：入水听声，啸音转沉即刻提起。"
+        ],
+        "choices": [
+          "接过铁钳与窦冷淬合力夹出神金坯，凝神听冰水炸响，在啸音转沉那瞬稳稳提坯收锋。",
+          "自知腕力不足以控重坯，主动退至水桶旁帮着按节拍续添冰水、稳住槽内寒温。",
+          "先护住手腕受伤的学徒退到通风廊下递上清火茶，在安全线外记下淬火火候变化。"
+        ],
+        "consequence": "三息提放合拍则神金坯霞纹清润无裂，穆百锤会赠一小块裁下的神金边料或减免一次法宝温养工费；若续水或照料伤徒，也能得坊中实诚谢礼与一套百炼养火心法札记；若提放失手致使坯体偏脆，工坊也不会迁怒责赔，只笑着拆坯回炉重炼。"
+      }
+    },
+    {
+      "id": "event.xihuang.danxia_cloudship_mortise_trial",
+      "title": "丹霞船坞七十二榫校舟",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "faction_id": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "丹霞高台船坞一艘跨漠云舟试放火核前遇舵翼暗榫胀卡，匠师邀旅人协同校榫并随船短途试风。",
+      "content_core": "丹霞云舟高台船坞依百丈红崖而建，由神火灵枢机关榫卯院主理，专造穿行西荒狂沙与跨海长途的灵木云舟。坊中恪守千机暗榫七十二式行规，主梁与舵翼全凭胡杨硅化古木芯与赤铜暗榫咬合，不靠一颗死铁钉，以便高空遇罡风时借木性卸劲。今日一艘即将发往瑶光天池城的商运云舟在点火核前查出右舵三号燕尾榫被干热沙风吹胀半厘，匠师项榫卯与倪素窑正趴在悬崖木架上比对样尺。若有懂机关术或眼明手稳的旅人肯登架帮忙削蜡校榫，试航绕丹霞崖飞一圈的头排风位便留给他。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yunzhou_xihuang_chuanwu"
+        ],
+        "npcs": [
+          "archetype.xihuang.xiang_sunmao",
+          "archetype.xihuang.ni_suyao"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_cloudship_artisan_hall",
+          "wy-v09-fac-018"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ],
+        "solarTerms": [
+          3,
+          6,
+          13,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹霞船坞校榫",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "七十二榫校云舟",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "云舟试风",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "行至丹霞云舟高台船坞候船或参观，见一艘红木商舟停在离崖三丈的石台架上，舵翼下方围着数名拿着木刨与铜尺的匠师。",
+        "beats": [
+          "项榫卯捏着一枚涂满蜂蜡的燕尾木榫直摇头，高空沙风最忌硬敲，敲裂半丝便得整片舵翼拆换，耽误明日商队吉时。",
+          "倪素窑搬来一盏温和地火烘灯替榫槽去湿定形，朝栏边张望的旅人扬声问道，可有人手稳肯替她托住舵板配重。",
+          "待暗榫严丝合缝咬进槽口，船腹云舟火核发出一声低沉嗡鸣，悬崖长风托起船艏红帆。"
+        ],
+        "choices": [
+          "系上护腰麻索登上木架，按千机样尺细刨蜂蜡帮项榫卯把燕尾暗榫严丝咬合。",
+          "稳稳托住舵翼铜配重，配合倪素窑用烘灯微调槽口湿度，免得木芯受热偏斜。",
+          "留在高台石栏边替船坞照看候船商客的行囊，换一张绕丹霞崖试风的免费船票。"
+        ],
+        "consequence": "校榫顺利完成后可免费随船绕丹霞赤崖短途试风，俯瞰万重丹霞与千灯崖景，并获赠一枚灵枢榫卯院颁发的客卿木尺，日后在西荒乘云舟可享平价船票或优先候补舱位。"
+      }
+    },
+    {
+      "id": "event.xihuang.tiezhenpo_anvil_flaw_inscription",
+      "title": "铁砧坡刻缺铭刃记",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhubing_guzu_tiezhenpo",
+      "faction_id": "sect.xihuang.forging_ancient_clans",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "铸兵古族石铁衡出炉赤铜长刀后坚持在刀脊以小楷刻下匠名与一处火候偏软暗瑕，宁减价不肯欺客。",
+      "content_core": "西荒铸兵古族联炉盟聚居在铁砧坡，坡上百口风箱常年与锤声相应。联炉盟少主石铁衡能抡八十斤沉锤，收工后亦写得一手端方小楷，早年当着族老立下誓言：凡自己手中出炉的兵刃，脊背必刻匠名，若有哪怕半分火候不均或暗纹偏软，也要老老实实刻在铭文里，绝不留隐患给沙场搏命的修士。这一日刚出炉的赤铜破风长刀在刀腹偏左半寸略软，随行商贩劝他磨平遮住便能多卖三成灵石，石铁衡却把刻刀按在刀脊不肯退让。过路旅人刚好撞见这场争执。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhubing_guzu_tiezhenpo"
+        ],
+        "npcs": [
+          "npc.xihuang.shi_tieheng",
+          "archetype.xihuang.cheng_tiezhen"
+        ],
+        "factions": [
+          "sect.xihuang.forging_ancient_clans",
+          "sect.xihuang.ironanvil_duel_hall"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          4,
+          7,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "铁砧坡刻缺铭刃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石铁衡刻瑕",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "铸兵古族铭文",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "白昼途经铸兵古族铁砧坡，见大砧旁围着几名行商与学徒，石铁衡手握小铁凿正要往一柄新出炉的赤铜长刀脊背刻字。",
+        "beats": [
+          "订货行商急得搓手，说这刀卖相极好，刻上“腹左半寸微柔”五个字岂不白白折价，石铁衡只回一句：战阵断刀要人命，折价不折良心。",
+          "旁边的成铁砧抱臂站着不偏袒，只拎来一块硬砂试刃桩，提议让过路懂行的修士试劈三下，看看这处微柔究竟伤不伤大用。",
+          "试刃木桩木屑飞溅，刀锋入木三分稳而不断，仅在反手硬磕铁钉时微感柔韧回弹。"
+        ],
+        "choices": [
+          "接刀试劈硬砂桩三下，公道指出此刀虽左腹略柔却更耐崩口，愿按刻缺后的公道价买下自用。",
+          "劝商贩听石铁衡守信，若商贩不愿要，便替石铁衡引荐给需佩备用刀的驼铃护商镖队。",
+          "在一旁细看石铁衡以小楷刻铭，讨教如何从古族铭文里一眼读懂兵刃保养忌讳。"
+        ],
+        "consequence": "认同并维护这份匠人实诚可得石铁衡诚挚结交，若购下刻缺赤铜刀不仅价钱公道，日后刀锋受损还可免费回铁砧坡修刃；若帮着牵线镖队，亦能收获联炉盟的厚道人情与一盒古族护刃油。"
+      }
+    },
+    {
+      "id": "event.xihuang.yuntie_shaping_meteor_appraisal",
+      "title": "陨铁沙坪听锤鉴星坯",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yuntie_shaping_kuangying",
+      "faction_id": "sect.xihuang.danxia_meteor_forge_branch",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "陨铁沙坪矿营新起出七块外裹焦壳的天外星铁，匠师以小铜锤敲音教旅人辨真铁与空心风蚀石。",
+      "content_core": "陨铁沙坪护脉矿营归丹霞陨铁分坊管辖，严守四域护脉采珍契：只采表层坠落星铁与风沙翻出的散矿，绝不深挖震伤地脉。每旬起矿后，分坊匠师汤问鼎与勘矿师臧勘矿会在营口木棚摆出七块尚未去壳的焦黑矿石，既作新徒听音考校，也允许过路旅人按护脉价认购一小块边角料。真星铁外皮虽丑，小铜锤轻叩却清越带绵长颤音；空心风蚀铁砂石外表黑亮，一敲却闷哑短促。矿营明码标价，童叟无欺，绝不设赌石陷阱坑害外客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yuntie_shaping_kuangying"
+        ],
+        "npcs": [
+          "archetype.xihuang.tang_wending",
+          "archetype.xihuang.zang_kankuang"
+        ],
+        "factions": [
+          "sect.xihuang.danxia_meteor_forge_branch"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          2,
+          13,
+          16,
+          20
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "陨铁沙坪鉴星坯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听锤识星铁",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "行经陨铁沙坪护脉矿营，听见木棚下传出叮当清脆的小铜锤敲石声，案上排开七块大小不一的焦黑矿坯。",
+        "beats": [
+          "臧勘矿拿着矿脉图核对采集界桩，叮嘱学徒把靠近灵脉泉眼的两块矿石原样埋回沙坑，不可贪多。",
+          "汤问鼎递给围观旅人一柄三寸小铜锤，笑说这里不玩虚头巴脑的盲赌，谁敲得出哪两块是实心星铁，便按成本价切一两指宽的料角。",
+          "七块矿石逐一轻叩，其中第五块外皮满是灰坑，尾音却清亮悠长，震得指尖发麻。"
+        ],
+        "choices": [
+          "逐块轻敲细辨回音，点出实心星铁并按护脉平价认购一块边角料留作修补兵刃之用。",
+          "不买矿石，只向臧勘矿请教护脉采珍契的勘界规矩，顺便帮忙把多出的碎石回填固沙。",
+          "把随身损坏的马镫或旧护腕交给修械所顺手焊补，喝一碗矿营咸奶茶再上路。"
+        ],
+        "consequence": "辨音准确者能以平实矿价购得纯净陨铁边料，并学到一手实用的听锤辨矿经验；协助固沙或修械亦可得丹霞分坊的好感，日后过丹霞岭矿集可享免收验矿小费的便利。"
+      }
+    },
+    {
+      "id": "event.xihuang.shenhuo_hotspring_smith_tea",
+      "title": "温泉汤街收锤夜茶叙",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_wenquan_tangjie",
+      "faction_id": "wy-v09-fac-018",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "戌时神火城风箱歇声，力工与铁匠在免费温泉汤街泡去烟尘，倚壁共饮热茶闲话炼器与护脉门道。",
+      "content_core": "神火城虽昼夜风箱轰鸣，却在街畔专为力工、矿客与年轻铁匠修了一整条向众人敞开的温泉汤街。地火温润地烘热山泉，泉壁还生着甘凉解燥的神火温泉石花菜。每逢戌时主炉换班，浑身铁灰的匠人收锤下街泡去一身燥热，阶边大铜桶免费盛着粗叶热茶与凉拌石花菜。廉铁熔与穆百锤得闲时也常披件素布外衫坐在汤池石栏上喝茶聊天，不摆宗师架子，旅人若端一碗茶靠在池畔听他们闲扯，往往能听见外头典籍里写不到的法宝养纹诀窍与西荒各处矿集行情。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_wenquan_tangjie"
+        ],
+        "npcs": [
+          "archetype.xihuang.lian_tierong",
+          "npc.xihuang.mu_baichui"
+        ],
+        "factions": [
+          "wy-v09-fac-018"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          5,
+          11,
+          17,
+          22
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "神火温泉夜茶叙",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "力工温泉街茶叙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "戌时步入神火城力工温泉街，热气顺着丹霞青石阶袅袅升起，阶边免费热茶桶旁坐满刚收锤歇息的铁匠与力工。",
+        "beats": [
+          "几名年轻力工把热毛巾搭在额头上长吁一口气，笑着比谁今日拉的风箱更稳，茶水大娘顺手给每人添满一碗热茶。",
+          "廉铁熔晃着陶碗靠在石栏边，聊起前日有外域剑修拿热酒擦剑反而锈了铭纹，顺口说起丹霞火精配石花菜敷刃去躁的土办法。",
+          "穆百锤路过街口，把两包刚烤好的核桃仁丢在石桌上分给众人，自己也舀了碗热茶靠壁吹凉。"
+        ],
+        "choices": [
+          "脱靴在公共汤池边泡脚解乏，盛碗热茶加入闲聊，虚心请教大漠干热气候下保养随身法器的门道。",
+          "买一碟凉拌温泉石花菜分请身旁的力工吃，顺便打听丹霞火玉矿集近期的往来商队。",
+          "安静倚在石壁听完这场收锤闲话，洗净风尘早早回栈歇息养神。"
+        ],
+        "consequence": "温泉涤尘配一盏热茶可尽消连日奔波的燥火与疲态，顺带记下几条贴地气的兵刃保养窍门或矿集熟人门路，在神火城办事更显熟稔从容。"
+      }
+    },
+    {
+      "id": "event.xihuang.xingtuo_caravan_bell_escort",
+      "title": "星驼出关挂铃护航约",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "faction_id": "sect.xihuang.camel_bell_escort_hall",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "星驼商队寒露整备跨漠运送茶砖药材，孟长风挂铃定约招募护航帮手，共防风蚀赤峡失智赤蝎。",
+      "content_core": "星驼商道甘泉补给站是商旅踏入深漠前最后一口活泉。每逢寒露起风，西荒星驼万里商帮便备足茶砖、药材与铁锅启程，由驼铃义勇武坊总镖头孟长风亲手替头驼挂上定风铜铃，立下“人货同归，绝不丢下伤病同行”的出关约。此番商队需穿行熄火赤原外缘的风蚀赤峡，近来残阵溢热惊动了几窝失智赤蝎，镖队人手偏紧，遂在补给站木牌招募顺路修士搭伴护航。按西荒护商老规矩，只求驱赶荒兽护住驼队与水源，不滥杀通灵沙漠生灵，到了下一处绿洲便按契足额结算灵石与干粮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xingtuo_sandao_bujizhan",
+          "loc.xihuang.xihuo_chiyuan_shayi"
+        ],
+        "npcs": [
+          "npc.xihuang.meng_changfeng",
+          "archetype.xihuang.sheng_zhensha",
+          "archetype.xihuang.zhang_shitu",
+          "archetype.xihuang.lei_mingtu"
+        ],
+        "factions": [
+          "sect.xihuang.camel_bell_escort_hall",
+          "sect.xihuang.star_camel_caravan_guild"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          13,
+          16,
+          17,
+          18
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 9
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星驼出关护航约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "驼铃义勇护商",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "风蚀赤峡护驼",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "行抵星驼商道甘泉补给站，见三十峰踏沙灵驼已备妥防陷沙橇与水囊，孟长风正敲响头驼黄铜铃召集护商帮手。",
+        "beats": [
+          "章识途把干草与甘草根喂给头驼，抬头指明前路三处风口与两口暗泉，嘱咐若遇沙阵起雾切记紧跟驼铃声走。",
+          "商队行至赤峡背阴处，沙面忽窜出十余只受残阵噪热影响的失智赤蝎，孟长风横刀断后、雷鸣途立刻拉拢沙橇围成半圆护住凡人驼客。",
+          "众人力齐将赤蝎驱散回岩缝，未伤一峰灵驼，傍晚抵站时盛镇沙当场点清灵石并架起大锅炖肉犒劳。"
+        ],
+        "choices": [
+          "签下护航短契随队穿峡，遇失智赤蝎时守住侧翼水车，配合孟长风稳妥驱兽脱险。",
+          "不擅硬拼，主动替老弱驼客牵绳稳住受惊灵驼，用清心安神诀或草药替伤员解去蝎毒余热。",
+          "只向章识途讨教一份近期安全沙道图便先行独往，不卷入商队行程。"
+        ],
+        "consequence": "顺利护送商队入绿洲可获足额灵石酬劳、一囊甘泉与星驼商帮的熟客荐牌，日后搭顺风驼队横穿西荒免付脚钱；即便仅作短时照应，也能从孟长风处学到一手实用的大漠辨风护粮经验。"
+      }
+    },
+    {
+      "id": "event.xihuang.guyan_inn_sandstorm_shelter",
+      "title": "孤烟客栈黑风闭门夜",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.guyan_damo_kezhan",
+      "faction_id": "sect.xihuang.guyan_lantern_escort_gate",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "黄昏黑风卷沙突袭戈壁，孤烟大漠客栈落栓避风，正魔散修与商客围坐炭盆分酒画井图共度长夜。",
+      "content_core": "孤烟大漠客栈孤悬于沙海十字古道，屋脊挂着孤烟驼铃引风灯，百丈外便能在风沙里辨清暖光。西荒大漠昼夜温差极剧，一旦黄昏天际滚来遮天黑风，客栈便按古道老规矩落下三道胡杨厚木门栓，只要能在封门前拍门喊一声“借屋避风”，无论宗门正魔、瀚海牧人或失散独行客，掌柜滕漠川都会敞门让进大堂通铺，炭火与热姜汤一律平价不趁危涨钱。大堂内禁止拔兵寻仇，常驻客栈的云驿散修梁随风与红岩赤刃营少营主戚断沙向来各据一角却同护店规，黑风夜里大家围着炭盆分食风干羊肉与烈酒，互换暗井方位与风眼消息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.guyan_damo_kezhan"
+        ],
+        "npcs": [
+          "npc.xihuang.liang_suifeng",
+          "npc.xihuang.qi_duansha",
+          "archetype.xihuang.teng_mochuan",
+          "archetype.xihuang.teng_fuan"
+        ],
+        "factions": [
+          "sect.xihuang.guyan_lantern_escort_gate",
+          "sect.xihuang.redrock_sandblade_camp",
+          "sect.global.four_seas_cloud_post_network"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          2,
+          16,
+          18,
+          22
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤烟客栈黑风夜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "孤烟客栈避风",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "大漠客栈分酒",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "黄昏行经大漠十字古道遇黑风骤起，孤烟大漠客栈檐下引风灯透出橙红微光，掌柜正呼唤门外旅人赶在落栓前入屋。",
+        "beats": [
+          "三道胡杨门栓轰然落定，狂沙拍打木窗发出密实闷响，滕漠川把两大壶滚烫红糖姜汤端上木桌，大堂里挤满拍打衣袍尘土的旅人。",
+          "梁随风摊开一张磨损羊皮卷，拿炭条补画风后可能被掩埋的三口西漠暗井；对面席上的戚断沙解下腰间大酒葫芦抛过来，让众人各自抿一口驱寒。",
+          "后半夜风声略歇，窗外传来一声焦急敲门声与驼铃轻响，是两名落单迷路的采药凡商循着引风灯摸到檐下。"
+        ],
+        "choices": [
+          "与戚断沙、滕扶鞍一起顶风拉开门缝把迷路药商拉进屋，替他们烤干衣袖并分半块干饼。",
+          "坐到炭盆边帮梁随风核对暗井沙道，顺便分享自己沿途所见的风蚀地形变化。",
+          "安静守着火盆听众人聊大漠奇闻，天亮风平后付清房钱便独自启程。"
+        ],
+        "consequence": "顶风援手迷路商客可获全堂江湖客的由衷敬重，次日药商愿赠一包上好沙坡甘草防暑润喉；与梁随风、戚断沙核图对饮，则会记下几口救命暗井位置，日后穿行西荒深漠多一重稳妥保障。"
+      }
+    },
+    {
+      "id": "event.xihuang.xijimo_stonecamp_windbreak_tea",
+      "title": "西极石营避风煮砖茶",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xijimo_xingfeng_shiying",
+      "faction_id": "sect.xihuang.starfall_wild_spear_band",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "沙暴初歇后西极漠石营积沙齐膝，云驿行脚与狂沙枪社汉子合铲营门积沙并共煮半块青砖茶。",
+      "content_core": "西极漠避沙星风石营以黑青风蚀巨岩垒成矮圆石堡，背风无窗，专供深入坠星西极漠的采铁人与驿使暂避狂风。大风过境后，营门外常常堆起齐膝厚的银黑积沙，旧驼道指路石堆也会被吹散移位。云驿行脚席望泉与狂沙落星枪社的滕烈驰本属一正一魔，却因常年同走这条荒线早已处出默契：风一停便各自抄起木锹合铲门前沙堆，铲通出口后再把怀里攒的最后半块青砖茶丢进铜壶，融些清泉煮开分给营里所有人。旅人若恰巧滞留石营，搭把手便能换一碗暖胃砖茶与重校后的沙海路标。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xijimo_xingfeng_shiying"
+        ],
+        "npcs": [
+          "archetype.xihuang.xi_wangquan",
+          "archetype.xihuang.teng_liechi"
+        ],
+        "factions": [
+          "sect.xihuang.starfall_wild_spear_band",
+          "sect.global.four_seas_cloud_post_network"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          16,
+          17,
+          19,
+          20
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "西极石营煮砖茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "避沙石营铲沙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "风沙平息的清晨停留在西极漠避沙星风石营，矮石门外已被银黑细沙堵住半截，营内两人正拿木锹商议清门重立路标。",
+        "beats": [
+          "席望泉清点着剩余清水，把一块拍碎的青砖茶放进熏黑铜壶；滕烈驰卸下铁骨短枪，拎起两把包铁木锹递出一把。",
+          "门外银黑细沙在晨光下闪着冷亮磁粒，铲开通道后，原本指引望星镇方向的玛尼石堆已塌了一半。",
+          "铜壶煮出滚烫苦香，三人蹲在石壁背阴处一人一锡杯，慢慢聊起极西沙脊下潜藏流沙坑的辨认口诀。"
+        ],
+        "choices": [
+          "接过木锹一起铲开石营门道，并帮着把塌倒的指路石堆重新垒高绑上红布条。",
+          "取出自带的红枣或盐巴丢进铜壶替大家添点滋味，请教风后西极漠重辨方向的窍门。",
+          "喝过一杯热茶留下两枚下品灵石作柴水费，趁晨沙尚实抓紧赶回望星镇。"
+        ],
+        "consequence": "合力清沙重立路标不仅令后来的旅人免于迷路，还能赢得狂沙枪社与四海云驿两边的实在情谊，获赠一枚防风藏踪符或一份标明最新流沙边界的简图。"
+      }
+    },
+    {
+      "id": "event.xihuang.damo_bonfire_song_drinking",
+      "title": "背风沙丘篝火分羊汤",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.sanshiliu_chi_tuoshi",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "三十六池驼市散场后，背风沙丘燃起胡杨篝火，行商与游侠儿共分大锅羊肉汤、敲碗高唱西荒沙海古调。",
+      "content_core": "三十六池驼铃大集傍晚散场后，白日喧嚣落尽，大漠寒意顺着余晖涌上来。西荒商旅与过路游侠习惯在驼市南侧的背风沙丘拢起一堆耐烧的胡杨干枝篝火，支起一口黑沉铁锅慢炖带骨灵羊肉，抓一把望星沙葱与瀚海青晶盐提鲜。只要往火堆添两根干柴或放半块干饼，谁都可以端粗陶碗分一勺滚烫羊汤。等热汤暖透胸腹，常有铸兵古族出身的老汉敲着酒碗边缘起调，低沉苍凉的西荒沙海古歌便在赤沙与星幕间荡开。席间不问宗门高低，只叙山河见闻，把孤寂西荒烘出一番滚烫人间暖意。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.sanshiliu_chi_tuoshi",
+          "wy-v07-geo-011"
+        ],
+        "npcs": [
+          "archetype.xihuang.tong_tuoling",
+          "npc.xihuang.meng_changfeng"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild",
+          "sect.xihuang.forging_ancient_clans"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          13,
+          15,
+          17,
+          19
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沙丘篝火分羊汤",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "敲碗唱沙海古调",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "三十六池夜篝火",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "傍晚离开三十六池驼铃大集，看见背风沙丘升起温暖胡杨篝火，大铁锅冒出浓厚羊肉汤香与敲碗歌声。",
+        "beats": [
+          "童驼铃掀开木锅盖搅动奶白羊汤，招呼走近的旅人自带木碗或用棚里备好的粗瓷碗盛汤，顺手撒上一撮切碎的望星沙葱。",
+          "一名满手老茧的铸兵老铁匠盘腿坐在毛毡上，拿竹箸敲出慢板节拍，哑着嗓子唱起远行护驼与归家点灯的沙海古调，四周商客纷纷和声。",
+          "孟长风掰开一只烤透的沙蜜灵瓜和热馕传给新来的过客，问大家从哪一域行脚而来、路上可曾遇着什么新鲜风物。"
+        ],
+        "choices": [
+          "添上两捆胡杨干枝并拿自带好酒入席，陪众人喝汤听歌、讲一段自己走过他域的见闻。",
+          "跟着铸兵老铁匠的碗拍学唱两句西荒沙海古调，再请教他西荒铸器行里的老讲究。",
+          "静静喝完一碗热羊汤暖透身子，留下几枚碎灵石贴补肉资后趁月色回客栈休息。"
+        ],
+        "consequence": "在篝火席间真诚相交可打听到西荒各条商道的最新货价、绿洲节庆与秘境外围风声；喝足暖汤也能平复旅途疲累，若与老铁匠或孟长风投缘，临散场常获赠一袋风干羊肉条或几包青砖茶。"
+      }
+    },
+    {
+      "id": "event.xihuang.huyang_ancient_canal_stele_trace",
+      "title": "胡杨金林古渠寻残碑",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": "sect.xihuang.huyang_canal_spear_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "秋分胡杨林一片金黄，古渠清淤时在老树盘根下露出刻有分水图与护渠人姓名的残碑，正魔两家联手拓印。",
+      "content_core": "每逢秋分澄霄明，瑶光绿洲道沿线胡杨古渠镇的千里胡杨林一夜染成金海。此时正值秋水回落，胡杨古渠护水武堂堂主傅映渠与胡杨孤灯堡大刀客厉长戈照例暂放门户之见，各自带队下渠清淤。这一年在镇北三里一株千年老胡杨盘根之下，铁锹挖出一通半截没沙的青石古碑，碑阳刻着早已失传的暗渠支流分水图，碑阴密密麻麻记着历代修渠守水的凡人石匠与散修姓名。危清渠急需人手清理碑缝细砂并抢在暮风前拓下碑文，以免流沙再掩旧迹，旅人恰逢其会可决定是否援手。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.huyang_guqu_zhen",
+          "secret.xihuang.huyang_ancient_well_sanctuary"
+        ],
+        "npcs": [
+          "npc.xihuang.fu_yingqu",
+          "npc.xihuang.li_changge",
+          "archetype.xihuang.wei_qingqu",
+          "archetype.xihuang.bi_huqu"
+        ],
+        "factions": [
+          "sect.xihuang.huyang_canal_spear_hall",
+          "sect.xihuang.hanhai_lone_lantern_pavilion",
+          "sect.xihuang.hanhai_canal_guardian_guild"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14,
+          15,
+          16
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "胡杨林古渠残碑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "胡杨金海拓残碑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "古渠分水图碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "秋分前后漫步胡杨古渠镇外金色胡杨林，见正魔两派护渠修士正围在一株老树盘根旁细心拂去一通古青石碑上的湿砂。",
+        "beats": [
+          "傅映渠拔下发间胡杨乌木簪探了探树根渗水深浅，轻声说碑面分水线正指着三里外一口早已干涸的旧暗渠入口。",
+          "厉长戈将镇沙炉搁在渠岸挡住侧风，右手稳稳托着宣纸与墨拓包，叮嘱众人下手别太重，省得碰碎风化多年的凡人匠名。",
+          "金色胡杨叶随风扑簌簌落在渠水里，毕护渠与危清渠把刚拓出的首张碑影摊在干石上晾晒，一条隐蔽水脉轮廓逐渐清晰。"
+        ],
+        "choices": [
+          "拿软毛刷细细清理碑阴名字缝里的细砂，帮傅映渠与厉长戈完整拓下两份分水碑文。",
+          "依碑阳古图随毕护渠去三里外踏勘干涸支渠，探查地底甘泉眼是否仍有疏通可能。",
+          "只摘几片金黄胡杨叶夹进游记，向危清渠买一囊瑶光金籽沙棘汁便继续赶路。"
+        ],
+        "consequence": "细心拓碑或踏勘暗渠能助古渠镇救活一条濒枯支流，收获护水武堂与孤灯堡两家罕见的共同谢意，并获赠一幅古渠暗水拓片与一截防潮胡杨木牌，在瀚海绿洲诸镇通行备受礼遇。"
+      }
+    },
+    {
+      "id": "event.xihuang.yaoguang_tianchi_dawn_silt_clear",
+      "title": "瑶光天池清晓清沙掬泉",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yaoguang_tianchi_cheng",
+      "faction_id": "wy-v09-fac-006",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "天未亮透，唐明昭领昭阳剑阁巡沙弟子绕瑶光天池浅滩清出昨夜落沙，让早行牧童与商队舀到清甜甘泉。",
+      "content_core": "瑶光天池城依翡翠般的碧蓝天池而筑，池底暗通宝脉水火灵眼，纵遇大旱亦不枯竭。昭阳剑阁驻城执剑弟子守着一条绵延数百年的清晨旧例：每天天色刚泛鱼肚白，无论昨夜风沙大小，巡沙弟子必绕池浅滩走上一圈，以天池清沙引渠法轻拢漂浮粗砂与枯枝，确保日出时早起的牧童、妇孺和赶路星驼商队随手就能舀到一瓢不带砂砾的清甜甘泉。大师姐唐明昭发束赤红铜铃皮带，常亲自带倪映波巡水。路过池畔的旅人若愿搭手轻引清流，清晨的天池风露总让人神清气爽。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yaoguang_tianchi_cheng",
+          "wy-v07-geo-012"
+        ],
+        "npcs": [
+          "npc.xihuang.tang_mingzhao",
+          "archetype.xihuang.ni_yingbo"
+        ],
+        "factions": [
+          "wy-v09-fac-006",
+          "sect.xihuang.zhaoyang_tianchi_sword_rites"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ],
+        "solarTerms": [
+          3,
+          6,
+          9,
+          13,
+          15
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "瑶光天池清沙",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天池清晓掬泉",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "破晓微光洒在瑶光天池翡翠湖面时途经水岸，见昭阳剑阁巡沙弟子正用柔和灵气与竹耙清拢昨夜刮入浅滩的粗砂。",
+        "beats": [
+          "唐明昭赤红铜铃皮带在晨风里发出细碎清音，她压低剑气柔劲，把一片浮沙稳稳拨向泄沙沟，池水片刻复归澄澈见底。",
+          "岸坡上已有瀚海牧童牵着青羚提木桶走来，倪映波笑着先替小童盛满两桶净水，又往他兜里塞了几颗天池蜜晶红枣。",
+          "朝阳跃出沙丘时湖面映出金绿碎光，唐明昭收剑抹去额角细汗，朝水边驻足的旅人颔首示意。"
+        ],
+        "choices": [
+          "取一把岸边竹耙或放出一缕柔和灵气帮着清拢西侧浅滩落沙，体验清沙引渠法的控力巧劲。",
+          "帮早行商客把水囊逐个灌满甘泉，顺便向唐明昭打听前往金阳峰或胡杨镇的近路。",
+          "在池畔静静掬一捧甘泉洗去脸尘，赏完天池日出便自行入城逛早市。"
+        ],
+        "consequence": "清晨搭手清沙可体会到昭阳剑阁刚柔并济的控气法门，获唐明昭赠一小袋天池蜜晶红枣，彼此添一份清朗好感；即便只在岸边掬泉观日，亦觉神思澄明、燥气尽散。"
+      }
+    },
+    {
+      "id": "event.xihuang.chisha_gudu_ferry_sturgeon_tide",
+      "title": "赤沙古渡逆浪借舟行",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chisha_gudu_fang",
+      "faction_id": "wy-v09-fac-025",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "处暑赤沙天河汛涨，铁鳞鲟逆浪跃水，老船工守古渡旧规停桨三息避鱼群，邀渡客共稳缆绳安全过河。",
+      "content_core": "赤沙天河自昆仑西麓奔涌入荒，赤沙天河古渡坊是往来中天与西荒绿洲的水陆咽喉。每逢处暑水汛高涨，河底栖居的赤沙逆浪铁鳞鲟会成群贴着浪脊溯游产卵，鳞甲撞浪时水声轰鸣。老渡工郝济川守着古渡祖训：凡见铁鳞鲟亮背跃浪，渡船必停桨让道三息，绝不持叉捕捞或催舟硬撞，以免激怒鱼群掀翻凡人渡筏。散修刁长风常在渡口帮着拉稳红柳缆绳，等鱼群安稳游过后再撑篙放渡。过河旅人若肯搭手拉一把缆索，往往能在泥滩边缘拾得一枚自然褪落的铁鳞鲟旧鳞。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chisha_gudu_fang",
+          "wy-v07-geo-004"
+        ],
+        "npcs": [
+          "archetype.xihuang.hao_jichuan",
+          "archetype.xihuang.diao_changfeng"
+        ],
+        "factions": [
+          "wy-v09-fac-025"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤沙古渡避鲟潮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "铁鳞鲟逆浪过渡",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "夏末秋初抵赤沙天河古渡坊候渡，见赤浑河水忽翻白浪，数十尾铁青巨鲟顺流心逆跃，渡工高喊停桨避让。",
+        "beats": [
+          "郝济川横起红柳长篙抵住沙坝木桩，高声提醒船头候渡客莫抛石子莫放灵压，让鱼群顺当过去便风平浪静。",
+          "河浪拍打渡筏摇晃不止，刁长风一把攥住浸水的麻缆绳，冲身旁修士点头示意搭把劲稳住船尾。",
+          "三息之后铁鳞鲟群贴浪远去，水势顿平，几片自然脱落的铁青旧鳞被回潮冲上岸边红柳丛。"
+        ],
+        "choices": [
+          "上前与刁长风合力拉稳渡筏麻缆，护住船上几箱怕湿的茶砖与药包安全渡河。",
+          "站在高堤静赏铁鳞鲟逆浪奇景，待水落后再去红柳滩细寻一片自然褪落的旧鲟鳞。",
+          "向郝济川付足船资，请教赤沙天河四季水汛涨落与古渡旧年传说。"
+        ],
+        "consequence": "守规护船渡河免去船资，还能从红柳滩拾得一枚质地坚韧的赤沙古鲟旧鳞，可交神火百炼坊或修械匠人嵌作护腕小片；同时也记下古渡汛期行船的避险规矩。"
+      }
+    },
+    {
+      "id": "event.xihuang.wangxing_rooftop_star_vigil",
+      "title": "望星镇平顶守夜校星盘",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_guanxingtai_qun",
+      "faction_id": "sect.xihuang.guanxing_desert_observatories",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "朗夜无云时登望星镇青石平顶观星台，同观星古教与昭阳巡哨校黄铜星盘辨流沙、听“天外落剑石”古谣。",
+      "content_core": "坠星西极漠边缘的望星镇屋舍皆以粗粝青石砌成平顶，户户屋檐架着黄铜星盘，入夜整座小镇便连成一片低垂星穹下的观星台群。极西流沙常随夜风移道，若不逐旬校星定方，次日商队极易偏入磁砂深洼。观星古教西漠星台执事与昭阳剑阁望星镇巡哨戴观星、费明沙每逢晴夜都在最高一座石台守夜煮茶，一边比对星位校正铜盘刻度，一边记录落向漠西的微弱流星轨迹。石台面向远客敞开，只要不踩坏铜盘准星、轻步上梯，便能围炉喝一杯热姜枣茶，听镇上老人慢唱“天外落剑石，古人曾挽银河归”的旧谣。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "wy-v07-geo-015"
+        ],
+        "npcs": [
+          "archetype.xihuang.dai_guanxing",
+          "archetype.xihuang.fei_mingsha"
+        ],
+        "factions": [
+          "sect.xihuang.guanxing_desert_observatories",
+          "sect.xihuang.zhaoyang_wangxing_watch_post"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          16,
+          19,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星平顶校星盘",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望星镇守夜观星",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "天外落剑石古谣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "朗夜无云时行至望星镇，见屋顶星台盏盏铜灯依次亮起，有人轻敲星盘铜环呼唤同好登台校星饮茶。",
+        "beats": [
+          "攀上青石木梯，整条银河压在西极漠沙脊上方，星辉把银黑砂砾照得清亮分明，山下星漠夜市的琉璃风灯缩成一串暖黄星带。",
+          "戴观星俯身拨动黄铜星盘游标，报出今夜北斗斗柄与流沙偏移度数；费明沙在泥炉上翻烤几片沙葱饼，替来客倒满滚烫姜枣茶。",
+          "隔壁屋顶传来苍老胡琴声，一名守台老者哑声唱起“天外落剑石，古人曾挽银河归”，音落处正有一颗银白陨星划过漠西夜空。"
+        ],
+        "choices": [
+          "借过黄铜星盘亲手校对一次西极漠夜行方位，跟戴观星学一套不靠法器也能观星辨沙的口诀。",
+          "端茶靠在石垛边细听隔壁屋顶的古谣，请费明沙讲讲镇口古碑的来历与西漠禁忌边界。",
+          "帮守夜巡哨值半个时辰的星轨记录，记下今夜坠星方向换一份最新西极漠安全沙图。"
+        ],
+        "consequence": "学会基础观星辨沙法后，夜行西极漠不易迷失方向；帮忙值守记录则可拿到一份标注最新流沙带与陨铁散落区的实用沙图，并与望星镇巡哨建立长久交情。"
+      }
+    },
+    {
+      "id": "event.xihuang.xiyuan_watchtower_meteor_glimpse",
+      "title": "星渊哨塔遥望残陆星辉",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xiyuan_shoulan_shaota",
+      "faction_id": "wy-v09-fac-006",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 2,
+      "summary_compact": "秋分晴夜登星渊外缘守望哨塔，远观高天悬陆冷星辉洒遍沙脊，金雕游侠苍凛风提酒相告极西涉险分寸。",
+      "content_core": "星渊外缘守望哨塔立在坠星西极漠最西端的黑岩高岗，由昭阳剑阁外哨与游侠轮流守望，防备磁砂风暴与迷途采铁客误闯极西禁区。每逢秋分澄霄明、长空一丝浮云皆无之夜，登塔西望，偶能隔着数百里寒风瞥见高天静悬的坠星古界残陆轮廓，冷银星辉洒满蜿蜒沙脊，气势孤峭澄明。栖身哨塔的金雕化形游侠苍凛风常倚在石檐喝两口烈酒，值哨弟子窦望渊则点燃三支定风香测风眼。两人皆重分寸：远观存敬可涤去心中浮躁，但修为未至金丹或无星桥令符者，绝不劝其贸然闯入极西磁砂险地。",
+      "content_secret": "极渊最深处的冷罡暗流在秋分午夜会短促凝止三息，隐约透出一缕守望沧溟的孤枪余韵，与悬陆高桥间盛放的异域冷花脉动相契，此乃万古孤守者在替世间挡开星海余寒。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "macro.tiandao"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xiyuan_shoulan_shaota",
+          "secret.xihuang.starfall_bridge_flora_steles"
+        ],
+        "npcs": [
+          "npc.xihuang.cang_linfeng",
+          "archetype.xihuang.dou_wangyuan"
+        ],
+        "factions": [
+          "wy-v09-fac-006"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14,
+          15,
+          16
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星渊哨塔望星辉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "哨塔遥观残陆",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "苍凛风观风眼",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "金丹及以上修为于秋分朗夜抵星渊外缘守望哨塔，夜风清冽无尘，西极天幕隐现冷银星辉。",
+        "beats": [
+          "窦望渊把三支定风香插进塔顶石槽，烟线笔直冲向高天，说明今夜极西磁砂风眼罕见平息。",
+          "苍凛风自黑岩檐角纵身落到垛口，抛给来客一只烫热的皮酒囊，伸手指向西极高天那一抹静悬冷辉，声音低沉克制。",
+          "寒风掠过哨塔铁铃，塔下磁砂洼里泛起零星淡银微光，却无半点暴烈杀机，只让人觉出天地辽阔与自身渺小。"
+        ],
+        "choices": [
+          "举皮酒囊敬西极星辉一杯，向苍凛风请教探辨磁砂风眼与极西悬崖采药的保命窍门。",
+          "盘膝坐在背风塔阶静观冷星辉落满沙脊，借清冽夜气收束心神、化去近期修行躁意。",
+          "替窦望渊记下今夜风香偏度与星辉起落时辰，留待明日捎回望星镇星台归档。"
+        ],
+        "consequence": "静心观星可令心境沉稳清朗，短期内修习剑道或观星术更易入静；若得苍凛风赏识或帮哨塔捎信归档，可获赠一枚金雕翎羽风哨，日后在西极漠遇暴风时吹响可召苍凛风指点避风崖洞。"
+      }
+    },
+    {
+      "id": "event.xihuang.qiufen_mirage_ancient_weapon_intent",
+      "title": "秋分大漠蜃楼感古兵意",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xihuo_chiyuan_shayi",
+      "faction_id": "wy-v09-fac-005",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 1,
+      "summary_compact": "秋分黄昏热砂骤冷，熄火赤原远方沙脊浮现守堤长阵蜃楼与低沉兵鸣，静心感应可悟刀枪刚意。",
+      "content_core": "熄火赤原北驿扼守进入赤原荒野的驿道。每至秋分时节，白日晒透的赤磁铁砂在落日时分骤然降温，冷热气流贴着沙海交叠，远方赤沙脊线上偶会浮起一幅苍茫大漠蜃楼：苍穹之下，无数玄甲长枪与赤焰重戟并肩而立，在黄沙漫卷中稳守一道无形长堤，风过时隐约夹带低沉金铁鸣响。镇岳驿官章知候与常驻北驿的赤霄游侠路孤烟皆叮嘱过客，这蜃楼兵意重在守土护生的刚正风骨，心浮气躁强行以神识冲撞只会震得耳鸣气浮，唯有静立沙坡、顺其呼吸节奏体悟，方能捉住一缕纯粹刀枪意韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xihuo_chiyuan_shayi",
+          "secret.xihuang.xihuo_ember_stele_array"
+        ],
+        "npcs": [
+          "archetype.xihuang.zhang_zhihou",
+          "archetype.xihuang.lu_guyan"
+        ],
+        "factions": [
+          "wy-v09-fac-005",
+          "wy-v09-fac-012"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14,
+          15,
+          16
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "秋分蜃楼感兵意",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤原大漠蜃楼",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "古兵意感应",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "筑基及以上修为在秋分黄昏停驻熄火赤原北驿，见落日压沙、热砂骤凉，远方赤沙脊线升起持枪执戟的苍茫蜃影。",
+        "beats": [
+          "驿站马厩里的战马齐齐低嘶收蹄，章知候立刻敲响木梆示意驿内旅人莫要策马冲向蜃楼，以免误陷流沙。",
+          "路孤烟抱着断鞘重刀站上土垣，朝蜃影抱拳行了一礼，低声道这景三五年才见一回，看的是先贤背脊相托的站姿。",
+          "暮风吹过赤磁砂铁，隐约带起一声沉厚兵鸣，蜃楼在最后一缕赤霞沉落后慢慢散进暮色，沙面只留微温。"
+        ],
+        "choices": [
+          "收束呼吸在土垣边静观蜃楼队列起势与收势，借低沉风鸣体悟枪戟合一的刚正发力。",
+          "提笔在驿站旧簿上临摹蜃影里的长堤阵形，过后与章知候、路孤烟对照探讨西荒守阵渊源。",
+          "不去强求参悟兵意，只帮着驿卒安抚受惊驼马并稳住驿门风灯，等天黑安心用晚饭。"
+        ],
+        "consequence": "心静观影者可对枪戟刀剑的沉稳发力多添一层扎实感悟，不靠奇遇速通却能磨平一处旧日招式浮气；若躁进强引神识冲撞，则会头晕耳鸣半日，须饮北驿温甘草汤静养方愈。"
+      }
+    },
+    {
+      "id": "event.xihuang.duanjixia_wine_libation_vigil",
+      "title": "断戟峡碑林洒酒敬无名",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "暮风掠过断戟峡十万无名战碑，独臂老守碑擦去赤沙、正魔同洒烈酒祭英烈，敬不求留名的守土风骨。",
+      "content_core": "熄火赤原腹地的断戟峡两壁赤岩如劈，峡谷平沙间静立十万座无名战神墓碑。无论是清明寄青灯还是寻常秋暮，枯瘦独臂的断戟老守碑总会提着粗麻水桶与磨平铜牌，一座座拂去碑肩积沙，沙哑低哼苍凉边塞旧歌。赤霄魔殿断戟先贤堂执事段苍烈与镇岳守碑营董沉沙常于此时携双葫芦烈酒前来同祭，规矩简朴庄重：入碑林先卸斗笠、步轻不喧，掬半碗清酒洒在碑前赤沙上，敬当年护下绿洲凡郭却未留姓名的正魔英烈。此地不设考校、不卖机缘，唯凭一份敬意与赤诚入林。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "wy-v07-geo-013"
+        ],
+        "npcs": [
+          "npc.xihuang.duanji_laoshoubei",
+          "npc.xihuang.duan_canglie",
+          "archetype.xihuang.dong_chensha",
+          "archetype.xihuang.bi_chenji"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.xihuang.zhenyue_stele_vigil_camp"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          4,
+          12,
+          15,
+          17,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断戟峡洒酒敬无名",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "断戟老守碑拭碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "十万无名碑林祭酒",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "暮色漫进断戟峡碑林关坊，听见风口处传来粗布擦石的沙沙声与低哑边塞歌谣，两宗守碑人正提酒入林。",
+        "beats": [
+          "断戟老守碑单手拧干浸水的粗麻布，慢慢拭净一通斜插沙里的残碑，动作不紧不慢，每擦完一排便抬头看一眼日头西沉。",
+          "段苍烈解下右腰葫芦替每排头碑洒下一线烈酒，左腰那只清甜枣酒则留给碑林角落几座矮小的少年伙夫碑；董沉沙提着铁铲替风吹松动的碑基培紧赤土。",
+          "暮风卷起余烬青石的微凉土气，老守碑擦完最后一块碑，坐上石阶歇气，顺手把水桶推向身旁递水的后辈。"
+        ],
+        "choices": [
+          "接过一块干净粗布，不声不响帮断戟老守碑把迎风那排积沙最厚的无名碑仔细掸净。",
+          "向段苍烈借一碗淬体古酒，按古礼向碑林肃立洒沙致敬，静听西荒守堤同舟的旧事。",
+          "随董沉沙给风蚀松斜的几座残碑培实赤土，并在离林前于关坊火塘留下一坛好酒供守碑人驱寒。"
+        ],
+        "consequence": "真诚拭碑培土或洒酒怀古虽无功利重赏，却能让断戟老守碑记住你的面孔，偶尔开口指点一句最朴素的站姿或心火收敛之理；同时深得段苍烈与镇岳守碑营的看重，在熄火赤原各处哨所皆被视作可托后背的同行人。"
+      }
+    },
+    {
+      "id": "event.xihuang.chiyan_outpost_joint_patrol_wine",
+      "title": "赤岩石堡双宗夜哨分酒",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chiyan_xunshao_shibao",
+      "faction_id": "sect.xihuang.zhenyue_stele_vigil_camp",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "赤岩双宗巡哨石堡深夜换班，封铁垣与段苍烈垛口分酒烤饼共巡赤原兽踪，过路修士可助燃烽火换平安帖。",
+      "content_core": "赤岩双宗巡哨石堡嵌在熄火赤原与绿洲凡城的交界赤崖上，由镇岳武院熄火前哨与赤霄魔殿断戟先贤堂轮值合守，凡失智荒兽靠近绿洲，头一个亮起警灯的必是这座石堡。深夜子丑之交换班时，身披五爪旧痕玄铁甲的封铁垣常提炭炉烤热几张胡麻干饼，等段苍烈巡完西坡回来，两人坐在垛口一人一口温酒，顺带给守堡的赤霄巡沙火獒丢一块熟羊骨。正魔平日虽在演武场上较劲，在这座高崖石堡里却只认护民平安四个字。若有过路修士在夜风里借宿避险，只要肯轮值一炷香望风或帮检烽火柴垛，热饼与温酒绝不吝啬。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chiyan_xunshao_shibao"
+        ],
+        "npcs": [
+          "npc.xihuang.feng_tieyuan",
+          "npc.xihuang.duan_canglie",
+          "archetype.xihuang.cen_zhaoyan",
+          "archetype.xihuang.lei_zhenge"
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_stele_vigil_camp",
+          "sect.xihuang.chixiao_duanji_stele_hall"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          2,
+          16,
+          18,
+          22
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤岩石堡夜哨分酒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "双宗石堡合守",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "封铁垣段苍烈夜巡",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "寒夜赶路借宿赤岩双宗巡哨石堡，见垛口炭炉烘着焦香胡麻饼，镇岳与赤霄两宗守将正准备子夜换哨。",
+        "beats": [
+          "赤霄巡沙火獒忽然竖耳朝南坡低吠两声，封铁垣搁下酒碗按枪望去，见沙沟里有三两只被残阵噪热惊扰的赤蝎正朝牧民羊圈爬行。",
+          "段苍烈抓起一把浸油干草点亮半截警示小烽火，顺手让岑照岩敲响铜梆通知南坡外哨拦截驱离，动作配合得滴水不漏。",
+          "虚惊解除后火獒摇尾回窝，两人重新坐回垛口把烤酥的胡麻饼掰开，分递一半给守在阶旁的旅人。"
+        ],
+        "choices": [
+          "主动随岑照岩下南坡助驱失智赤蝎，护住山下牧民羊圈不损一羊再回堡烤火。",
+          "替两位守将多值一炷香夜哨，顺便帮雷振戈检查箭垛避风油布与信号木鸢弦线。",
+          "在垛口分食半块胡麻饼与一口温酒，听封铁垣与段苍烈闲谈当年同守绿洲的旧年趣事。"
+        ],
+        "consequence": "下坡驱兽或替值夜哨可获赤岩石堡颁发的双宗合印平安木帖，持帖穿行熄火赤原南北各处卡口畅通无阻，遇风沙危难时两宗外哨皆会优先驰援。"
+      }
+    },
+    {
+      "id": "event.xihuang.luojian_stele_night_tea_encounter",
+      "title": "落剑古碑夜茶亭论孤刃",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.luojian_gubei_chating",
+      "faction_id": "sect.global.four_domains_mo_post_network",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "夜半孤灯摇曳于落剑古碑夜茶亭，独行魔修袁赤沙拭刀添热茶，向避风旅人指点大漠劫匪常伏哑口。",
+      "content_core": "落剑古碑夜茶亭立在西荒荒道分岔处，三面敞风只借一块半埋沙里的无字古剑碑挡住北风。亭里常年备着一口不熄炭泥炉与半罐粗叶砖茶，供夜行旅人自取自添柴。元婴魔道独行侠袁赤沙不入任何大宗，平生最恨劫掠凡商与落难孤徒的马匪，隔三差五便靠着碑背擦拭沾沙佩刀歇脚。他话不多、眉眼冷峻，却有个古道热肠的习惯：凡见深夜孤身钻进亭里躲风的年轻修士，总顺手往对方粗陶碗里续满热茶，再拿刀鞘在沙地划出前方三处匪徒爱埋伏的哑口和绕行干沟，说完便自顾闭目养神，不求回报。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.luojian_gubei_chating"
+        ],
+        "npcs": [
+          "npc.xihuang.yuan_chisha"
+        ],
+        "factions": [
+          "sect.global.four_domains_mo_post_network"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "solarTerms": [
+          4,
+          10,
+          16,
+          22
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "落剑碑茶亭论孤刃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "袁赤沙夜茶指路",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "深夜独行西荒荒道入落剑古碑夜茶亭避风，见碑背孤灯下坐着一名正在慢拭长刀的暗衣魔修，泥炉茶壶正冒热气。",
+        "beats": [
+          "袁赤沙连眼皮都没抬，先拿铁夹给炭炉添了两块胡杨碳，把一只洗净的粗陶碗推到亭桌另一头。",
+          "他抹净刀身最后一点赤沙还刀入鞘，拿鞘尾在沙地划出三条折线，言简意赅点出明日西行三十里外那处红沙哑口近日有流匪出没。",
+          "风声掠过古碑顶端的剑痕凹槽发出细长轻啸，袁赤沙仰头喝完最后一口苦茶，问旅人敢不敢走正道绕沟，还是手痒想替商队拔掉那颗钉子。"
+        ],
+        "choices": [
+          "诚恳道谢并记下三条绕行干沟，往亭边柴筐添满干胡杨枝，请教他几句大漠独行护身法门。",
+          "拿出自带的一壶烈酒敬袁赤沙一碗，若明日行路撞见流匪劫商愿助他分担侧翼。",
+          "安安静静喝完热茶暖过手脚，不多打探对方来历，黎明前便拱手辞行。"
+        ],
+        "consequence": "得袁赤沙点明哑口地形后，次日穿行西荒荒道可稳妥避开流匪伏击；若敬酒结下磊落交情，往后在荒野遇劫商恶徒时偶会听见破风刀鸣掠阵相助，这位独行魔修认理不认门派。"
+      }
+    },
+    {
+      "id": "event.xihuang.qiandeng_cliff_oil_refill_errand",
+      "title": "千灯石窟攀梯添护油",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "黄昏千灯石窟老石匠腿伤难攀高崖，宋书远在守灯旧巷寻手稳旅人背油壶上崖添油剪花，回赠火髓石榴。",
+      "content_core": "千灯丹霞岭绝壁上开凿着成千上万石龛，供奉着历代守关战将、凡俗老铁匠与铸兵宗师留下的心火长明灯。石阶被代代凡人石匠与老铁匠磨得温滑，专司黄昏攀梯添油剪芯。这一日落霞如锦，常年负责最高三层崖龛的凡人老石匠因旧年寒湿犯了腿痛，拄着拐杖在守灯旧巷发愁。千灯守崖清修院执灯师兄宋书远指尖满是剪灯花旧烫痕，正忙着照料东崖受风损的几盏古灯，遂托岑晚灯在巷口寻一位手稳心静的过路旅人搭手背青铜油壶上西崖添油。规矩只求轻手轻脚、不以暴烈灵气惊动灯芯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qiandeng_shiku_shoudengxiang",
+          "wy-v07-geo-014"
+        ],
+        "npcs": [
+          "npc.xihuang.song_shuyuan",
+          "archetype.xihuang.cen_wandeng"
+        ],
+        "factions": [
+          "sect.xihuang.qiandeng_cliff_watch_hermitage"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          4,
+          15,
+          19,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "千灯石窟攀梯添油",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "守灯旧巷添护油",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "千灯剪芯护焰",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "黄昏丹霞绝壁被晚霞染红时步入千灯石窟守灯旧巷，见老石匠扶膝叹气，宋书远与岑晚灯正分装清澄护灯油。",
+        "beats": [
+          "宋书远先替老石匠敷上一贴温热草药膏，把背负青铜油壶与小铜剪的诀窍细细示范一遍：添油至八分满即可，太满风吹溢油，太浅过夜易熄。",
+          "沿温滑丹霞石阶攀上西崖高龛，晚风吹得衣袂猎猎作响，每盏石龛灯焰都稳稳吐着暖金火舌，几只千灯引焰素蛾绕着微光轻飞。",
+          "剪去焦黑灯花后灯焰骤亮半分，崖下万重丹霞与神火城烟火尽收眼底，满身躁气在暖光里渐渐平复。"
+        ],
+        "choices": [
+          "接过背带与小铜剪稳步攀上最高三层西崖，替老石匠把三十六盏长明灯逐一添油剪芯。",
+          "请宋书远指点千灯护焰安神诀的吐纳节奏，一边添油一边细读石龛旁刻着的凡俗匠人寄语。",
+          "帮着将老石匠扶回巷口暖炕歇息，顺手替岑晚灯把余下灯油担到崖脚备油石屋。"
+        ],
+        "consequence": "细心完成攀崖添油可得宋书远诚挚道谢，获赠一匣清甜多汁的丹霞火髓石榴与一盏小巧防风温火匣，长期修行易生的心火浮躁亦会明显平缓；老石匠还会把一颗亲手磨圆的丹霞红石子塞进你掌心讨个平安彩头。"
+      }
+    },
+    {
+      "id": "event.xihuang.ember_nursery_winter_grain_escort",
+      "title": "火种堂筹运边关过冬粮",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "faction_id": "sect.xihuang.chixiao_ember_nursery_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "小雪前赤霄魔殿火种堂筹运边关遗孤冬粮棉被，殷照野缺修车轴铁钉与短程帮手，事成请吃滚烫羊杂面。",
+      "content_core": "世人听闻赤霄魔殿多先想到烈酒重戟，却少知魔殿外坊换盏亭后院藏着一处极温暖的火种堂。女掌灯殷照野梳着粗麻花辫、系褪色赤布条，长年收养战乱与沙暴留下的边关遗孤，教他们识字谋生、自选凡俗手艺或修行路，从不强逼入魔门。每到小雪落银梢前，殷照野便与郝暖穗、谈赤烬筹备过冬的红高粱米、新弹棉被与羊油灯，分送周边三处风口小村。今年临出发前，头辆大车车轴磨损裂了铁箍，人手又抽调去照看风寒孩童，殷照野正站在院门前对着账册犯愁。旅人若肯帮着寻铁钉修轴或顺路押运一程，火种堂热气腾腾的灶房定留着你的碗筷。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chixiao_waifang_huanzhanting",
+          "loc.xihuang.chisha_gudu_fang"
+        ],
+        "npcs": [
+          "npc.xihuang.yin_zhaoye",
+          "archetype.xihuang.hao_nuansui",
+          "archetype.xihuang.tan_chijin"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_ember_nursery_hall",
+          "wy-v09-fac-012"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          17,
+          18,
+          19,
+          20
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "火种堂运过冬粮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "殷照野筹冬粮",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "边关育孤冬粮车",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "初冬寒意初起时经过赤霄外坊换盏亭后巷，见三辆装满高粱麻袋与新棉被的驼车停在火种堂门前，几名孩童正踮脚帮着捆麻绳。",
+        "beats": [
+          "殷照野捏着算盘核完最后一笔油盐账，俯身摸了摸头车裂开的铁轴箍，叹气说再耽搁半日，西风口雪粒子就要封坡了。",
+          "郝暖穗端出一竹篮刚缝好的虎头棉耳罩分给押车孩子，谈赤烬正拿碎布裹紧几坛防冻羊油。",
+          "修稳车轴后三辆粮车缓缓驶出外坊，村口老人远远迎出半里接过棉被，归程时灶房大锅里滚烫羊杂面正冒着厚厚白气。"
+        ],
+        "choices": [
+          "去附近铁匠摊买来厚铁箍与长钉，亲手帮谈赤烬把头车车轴加固牢实再随行押运一程。",
+          "解囊添购两袋天池蜜晶红枣和二十副厚手套放进车厢，留下来帮郝暖穗照看院里感冒的小童。",
+          "护送粮车平安翻过风口斜坡交割完毕，回堂里坐矮板凳吃一大碗热辣滚烫的羊杂面。"
+        ],
+        "consequence": "帮火种堂运妥过冬粮可亲眼见识赤霄魔殿铁血之外的温柔底色，赢得殷照野与火种堂上下的真心信赖，获赠一双针脚细密的驼绒护手与一封换盏亭熟客手信，日后在赤霄地界办事平添几分真情照拂。"
+      }
+    },
+    {
+      "id": "event.xihuang.dune_ridge_meteor_watch_moment",
+      "title": "沙脊并肩数坠星",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_zhen_yeshi",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "星漠夜市散去大半后，同行故人拎壶温热葡萄酿邀你坐上暖沙脊同看低垂银河，偶有陨星划夜，安静慢热。",
+      "content_core": "望星镇星漠夜市过子时后，喧闹逐渐沉进远处驼铃声里，唯有镇外被白日晒透的背风沙脊还留着一掌深浅的余温。若旅人在此地有熟识的西荒同行者，如烈红缨、唐明昭、秦镇北或同路知己，对方偶会顺手拎一壶温过的瀚海葡萄酿和两张刚出炉的焦脆烤麦饼，不经意地提议走出琉璃灯棚透透气。两人并肩坐在沙脊上，抬头便是低垂辽阔的西极星穹，不谈宗门胜负也不问明日去向，只数每隔片刻划破夜幕的银白坠星。这份长夜里的默契从不急着挑明什么，去留亲疏全由旅人自己把握。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "loc.xihuang.wangxing_guanxingtai_qun"
+        ],
+        "npcs": [
+          "npc.xihuang.lie_hongying",
+          "npc.xihuang.tang_mingzhao",
+          "npc.xihuang.qin_zhenbei"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          9,
+          13,
+          15,
+          16
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沙脊并肩数坠星",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望星沙脊观银河",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星漠夜饮葡萄酿",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "子时后与熟识同行人在望星镇星漠夜市闲步，灯影渐稀、夜空无云，对方拎起温热葡萄酿与烤麦饼邀你去镇外沙脊吹风看星。",
+        "beats": [
+          "沙粒被脚靴踩出细碎轻响，坐下时沙脊尚带着白日晒暖的干爽温度，山下望星镇灯火连成一排温柔光点。",
+          "同行人把掰好的半张焦脆麦饼递过来，又先替你斟满小银杯，举杯时恰有一道清亮银白陨星斜划过西极沙海。",
+          "夜风拂过衣角带起淡淡酒香与青草气，两人闲闲聊起各自最早离开家门远游那年的傻事，笑声轻得刚好被彼此听见。"
+        ],
+        "choices": [
+          "接过半张烤麦饼与对方碰杯，顺着刚才陨星落下的方向轻声许个不急不躁的远行心愿。",
+          "把外套一角铺在身旁沙地让对方坐得更妥帖些，安静听对方讲完那段平日很少向人提起的往事。",
+          "笑着谢过好酒，约好改日同走一段绿洲商道，趁夜露未重先并肩走回镇中灯街。"
+        ],
+        "consequence": "这一夜没有喧嚣承诺，却在平淡分食与低垂星光里把两人距离拉近半分；往后再于西荒重逢时，对方总记得你爱喝甜酿还是烈酒，也会自然留出并肩同行的位置。"
+      }
+    },
+    {
+      "id": "event.xihuang.windbreak_cloak_sand_shelter",
+      "title": "暮沙借披风共抵朔风",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yaoguang_nancheng_jiyin",
+      "faction_id": "wy-v09-fac-006",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "暮色行经绿洲南土城赤戟古垣忽起尖啸旋风，同行人解下厚驼绒披风替你兜头挡沙，背风并肩等风歇。",
+      "content_core": "瑶光绿洲道南端的凡人土城外立着一道留有昔年护城赤戟印的古垣，垣石常年带着一丝温和余暖。西荒暮色里常起无端旋风，一息前还是晴空红霞，转眼便黄沙扑面、眯得睁不开眼。若旅人正与唐明昭、秦镇北或烈红缨等熟悉同伴结伴巡沙归城，恰巧在赤戟古垣旁撞上急风，对方多半二话不说先扯下自己那件沾着松烟、铜铃或微淡铁锈味的西漠灵驼底绒大披风，替衣衫单薄的你兜头拢住风口，再拉着你贴进古垣背风石凹里暂避。两人挤在半丈窄凹里等风声渐小，近得能听清彼此稳重的呼吸与披风拍打的轻响。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yaoguang_nancheng_jiyin",
+          "loc.xihuang.yaoguang_tianchi_cheng"
+        ],
+        "npcs": [
+          "npc.xihuang.tang_mingzhao",
+          "npc.xihuang.qin_zhenbei",
+          "npc.xihuang.lie_hongying"
+        ],
+        "factions": [
+          "wy-v09-fac-006",
+          "wy-v09-fac-012"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ],
+        "solarTerms": [
+          2,
+          13,
+          16,
+          19
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 10
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "暮沙借披风挡风",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤戟古垣避暮风",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "驼绒披风共避沙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "日暮与熟悉同伴沿绿洲南土城赤戟古垣归程时忽起尖啸黄沙旋风，视线骤暗，古垣背风处成了眼下最近的避风石凹。",
+        "beats": [
+          "风沙兜脸扑来的一瞬，一件厚实暖和的灵驼绒披风已经顺手罩过你肩头，对方另一只手扶住你腕骨，稳稳把人带进古垣石凹。",
+          "石凹不宽，两人肩挨着肩抵住微温土墙，墙上那道数百年前燕狂澜护城留下的半枚赤戟印就在头顶三尺处挡开大半寒风。",
+          "约莫半盏茶后旋风过境，天边重露紫红暮云，对方低头替你拂去领口细砂，却发现自己眉梢发尾反倒落了一层黄灰。"
+        ],
+        "choices": [
+          "伸手把宽大的驼绒披风扯开一半罩回对方肩上，两人共披一件并肩挨过这阵风头。",
+          "待风停后先拿干净手帕替对方拂去眉梢沙尘，笑着递过水囊漱去口中砂气。",
+          "郑重道谢并把披风抖净细沙叠好归还，与对方顺着暮色并步走回天池城喝碗热汤。"
+        ],
+        "consequence": "这一场猝不及防的风沙避雨式贴近让彼此卸下几分客套防备，添了细腻妥帖的牵挂感；若日后你想回礼，去三十六池驼市挑一条防风素帕或新铜铃相赠，对方定会好好收进贴身行囊。"
+      }
+    },
+    {
+      "id": "event.xihuang.hearth_roast_lamb_longnight_talk",
+      "title": "火塘共烤灵羊长夜话",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.hanhai_yueya_wangcheng",
+      "faction_id": "sect.xihuang.hanhai_canal_guardian_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "小雪寒夜瀚海月牙王城土屋燃起红柳火塘，故交亲手穿串烤灵羊、递来第一串吹凉里脊，暖烘边城长夜。",
+      "content_core": "小雪落银梢时，瀚海月牙王城外沙丘覆着一层薄霜，城集尾巷的暖土屋便成了最妥帖的避寒去处。屋中红柳木火塘炭火烧得通红，毫无呛人浓烟，反带着红柳枝清润木香。常驻王城的娄镇疆，或是结伴游历至此的傅映渠、孟长风等故交，常会在风雪初降之夜买回半扇鲜嫩沙地灵羊里脊，削尖赤沙红柳枝亲手穿串，边翻烤边刷上瑶光胡杨蜜与瀚海青晶盐。油星滋滋滴进暗红炭芯，满屋飘起暖融香气，第一串烤至外酥里嫩、吹散烫气的肉串总先递到你手里，围炉慢聊直至更深，把边城寒夜熬出绵长暖意。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.hanhai_yueya_wangcheng",
+          "wy-v07-geo-012"
+        ],
+        "npcs": [
+          "archetype.xihuang.lou_zhenjiang",
+          "npc.xihuang.fu_yingqu",
+          "npc.xihuang.meng_changfeng"
+        ],
+        "factions": [
+          "sect.xihuang.hanhai_canal_guardian_guild"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          18,
+          19,
+          20,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 9
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "火塘共烤灵羊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红柳火塘长夜话",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "月牙王城冬夜烤羊",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "trigger": "小雪或冬至寒夜留宿瀚海月牙王城暖土屋，窗外微雪拍窗，屋内红柳火塘炭芯正旺，同行故交提着鲜灵羊肉与青晶盐推门而入。",
+        "beats": [
+          "削去青皮的赤沙红柳枝串起肥瘦相间的灵羊肉块，架在火塘铁撑上慢慢炙烤，油花滴落炭火发出细密轻响。",
+          "对方仔细刷上一薄层金黄胡杨蜜与碾碎沙葱籽，拿起第一串最嫩的里脊轻轻吹了两口热气，稳稳递进你手里的粗陶碟。",
+          "泥壶里温着甜润天池枣茶，屋檐外雪风轻叩木窗，两人就着暖融炭火从眼下冬粮收成聊到开春想去看看的远山湖海。"
+        ],
+        "choices": [
+          "接过第一串烤肉趁热尝鲜，顺手接过小盐罐替对方翻烤下一把肉串，聊起明年开春同游西荒的打算。",
+          "替对方斟满一碗温热天池枣茶，拿炭钩拨亮火塘底炭，安静享受这段不赶路也不必设防的边城长夜。",
+          "把随身珍藏的一小罐他域灵茶拿出来配烤肉解腻，约定来年小雪若还在西荒便再同守一次火塘。"
+        ],
+        "consequence": "这一场红柳火塘夜话既驱散西荒冬夜寒湿，也让彼此间多出一份笃定长情的相伴念想；次日启程时，故交往往会用油纸包好几根烤透的冷肉串与一撮青晶盐塞进你行囊。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "wy-v08-cal-012",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "细化西荒盛事赤霄镇岳互赠烈酒演武规矩与星漠夜市奇货交易细则。"
+    },
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "loc.xihuang.chiyuan_yanwu_gaotai",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "白昼互赠十坛淬体古酒与公开演武举行于赤原英雄演武台。"
+    },
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "入夜胡杨火把与琉璃风灯点亮望星镇星漠夜市。"
+    },
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "wy-v09-fac-005",
+      "rel": "hosted_by",
+      "weight": 1,
+      "note": "镇岳武院为赤原演武百年赠酒正道主办宗门。"
+    },
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "wy-v09-fac-012",
+      "rel": "hosted_by",
+      "weight": 1,
+      "note": "赤霄魔殿为赤原演武百年赠酒魔道主办宗门。"
+    },
+    {
+      "src": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "dst": "npc.xihuang.yan_kuanglan",
+      "rel": "involves_npc",
+      "weight": 0.9,
+      "note": "赤霄殿主燕狂澜开锣前亲洒烈酒遥祭断戟峡先烈。"
+    },
+    {
+      "src": "event.xihuang.huanzhanting_first_jar_toast",
+      "dst": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "赤霄外坊换盏亭启封三十年陈酿淬体古酒邀客试锋。"
+    },
+    {
+      "src": "event.xihuang.huanzhanting_first_jar_toast",
+      "dst": "npc.xihuang.lie_hongying",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "烈红缨以未开锋铁木试戟与四方过客拆招定交。"
+    },
+    {
+      "src": "event.xihuang.zhenyue_spear_canopy_sparring",
+      "dst": "loc.xihuang.zhenyue_guan",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "镇岳关校场敞开沙障演练定沙枪阵步法。"
+    },
+    {
+      "src": "event.xihuang.zhenyue_spear_canopy_sparring",
+      "dst": "npc.xihuang.qin_zhenbei",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "秦镇北与周铁衣同场拆解回枪护肋与塌沙步。"
+    },
+    {
+      "src": "event.xihuang.xingmo_night_market_meteor_auction",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "子时三响铜驼铃开启望星镇星漠夜市琉璃灯暗标。"
+    },
+    {
+      "src": "event.xihuang.xingmo_night_market_meteor_auction",
+      "dst": "wy-v09-fac-018",
+      "rel": "verified_by",
+      "weight": 0.9,
+      "note": "神火百炼坊炼器师到秤台公证天外陨铁真伪。"
+    },
+    {
+      "src": "event.xihuang.cuiti_wine_workshop_cellar_seal",
+      "dst": "loc.xihuang.cuiti_liejiu_fang",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "演武前十日于天池淬体烈酒坊抢换裂封贺酒。"
+    },
+    {
+      "src": "event.xihuang.cuiti_wine_workshop_cellar_seal",
+      "dst": "herb.xihuang.hongsha_gaoliang",
+      "rel": "uses_material",
+      "weight": 0.85,
+      "note": "淬体古酒以赤沙耐旱红高粱配天池冷泉酿制。"
+    },
+    {
+      "src": "event.xihuang.xingmo_market_sandfox_bell_swap",
+      "dst": "beast.xihuang.wangxing_sand_fox",
+      "rel": "features_beast",
+      "weight": 1,
+      "note": "通灵望星听风沙狐在夜市尾巷以旧星铁铃易粮。"
+    },
+    {
+      "src": "event.xihuang.xingmo_market_sandfox_bell_swap",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "交易发生于望星镇夜市西头旧货毡棚外。"
+    },
+    {
+      "src": "event.xihuang.shenhuo_unarm_gate_assay",
+      "dst": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "进门卸兵暂寄随身兵刃后入百炼大炉坊问炉。"
+    },
+    {
+      "src": "event.xihuang.shenhuo_unarm_gate_assay",
+      "dst": "npc.xihuang.mu_baichui",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "穆百锤携验器砧查验赤霄神金枪坯与旧械暗裂。"
+    },
+    {
+      "src": "event.xihuang.redcopper_hearth_ice_quench",
+      "dst": "ore.xihuang.chixiao_divine_gold",
+      "rel": "uses_material",
+      "weight": 1,
+      "note": "以北海冰雪融水逐次淬炼赤霄神金重坯收锋。"
+    },
+    {
+      "src": "event.xihuang.redcopper_hearth_ice_quench",
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "hosted_by",
+      "weight": 1,
+      "note": "由神火百炼坊地火主炉主持三息提放淬火。"
+    },
+    {
+      "src": "event.xihuang.danxia_cloudship_mortise_trial",
+      "dst": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "在丹霞云舟高台船坞登架校准受风胀卡的燕尾暗榫。"
+    },
+    {
+      "src": "event.xihuang.danxia_cloudship_mortise_trial",
+      "dst": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "rel": "hosted_by",
+      "weight": 1,
+      "note": "神火灵枢机关榫卯院循千机暗榫行规整备跨漠云舟。"
+    },
+    {
+      "src": "event.xihuang.tiezhenpo_anvil_flaw_inscription",
+      "dst": "loc.xihuang.zhubing_guzu_tiezhenpo",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "发生于西荒铸兵古族铁砧坡大砧试刃场。"
+    },
+    {
+      "src": "event.xihuang.tiezhenpo_anvil_flaw_inscription",
+      "dst": "npc.xihuang.shi_tieheng",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "石铁衡坚持以小楷在刀脊刻明匠名与火候偏软之处。"
+    },
+    {
+      "src": "event.xihuang.yuntie_shaping_meteor_appraisal",
+      "dst": "loc.xihuang.yuntie_shaping_kuangying",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "于陨铁沙坪护脉矿营敲音分辨实心星铁与风蚀石。"
+    },
+    {
+      "src": "event.xihuang.yuntie_shaping_meteor_appraisal",
+      "dst": "ore.xihuang.vein_ore_genesis_charter",
+      "rel": "follows_rule",
+      "weight": 0.9,
+      "note": "矿营严守四域护脉采珍契只采表层散矿。"
+    },
+    {
+      "src": "event.xihuang.shenhuo_hotspring_smith_tea",
+      "dst": "loc.xihuang.shenhuo_wenquan_tangjie",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "神火城力工温泉街戌时供收锤匠人泡汤喝免费热茶。"
+    },
+    {
+      "src": "event.xihuang.shenhuo_hotspring_smith_tea",
+      "dst": "herb.xihuang.shenhuo_wenquan_moss",
+      "rel": "features_local_produce",
+      "weight": 0.85,
+      "note": "汤街阶边常备凉拌神火温泉石花菜解炉火燥气。"
+    },
+    {
+      "src": "event.xihuang.xingtuo_caravan_bell_escort",
+      "dst": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "商队在星驼商道甘泉补给站替头驼挂铃整队。"
+    },
+    {
+      "src": "event.xihuang.xingtuo_caravan_bell_escort",
+      "dst": "npc.xihuang.meng_changfeng",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "总镖头孟长风按人货同归字号统领护商短契。"
+    },
+    {
+      "src": "event.xihuang.xingtuo_caravan_bell_escort",
+      "dst": "beast.xihuang.xihuang_star_camel",
+      "rel": "features_beast",
+      "weight": 0.9,
+      "note": "三十峰踏沙灵驼拉载防陷沙橇与清水穿行赤峡。"
+    },
+    {
+      "src": "event.xihuang.guyan_inn_sandstorm_shelter",
+      "dst": "loc.xihuang.guyan_damo_kezhan",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "黄昏黑风卷沙时于孤烟大漠客栈落三道胡杨门栓避险。"
+    },
+    {
+      "src": "event.xihuang.guyan_inn_sandstorm_shelter",
+      "dst": "npc.xihuang.liang_suifeng",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "梁随风于大堂炭盆边补画西漠暗井水路图。"
+    },
+    {
+      "src": "event.xihuang.xijimo_stonecamp_windbreak_tea",
+      "dst": "loc.xihuang.xijimo_xingfeng_shiying",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "沙暴歇后于西极漠避沙星风石营合铲积沙共煮砖茶。"
+    },
+    {
+      "src": "event.xihuang.xijimo_stonecamp_windbreak_tea",
+      "dst": "sect.xihuang.starfall_wild_spear_band",
+      "rel": "involves_faction",
+      "weight": 0.85,
+      "note": "狂沙落星枪社与云驿行脚共护极西荒道石堆路标。"
+    },
+    {
+      "src": "event.xihuang.damo_bonfire_song_drinking",
+      "dst": "loc.xihuang.sanshiliu_chi_tuoshi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "三十六池驼铃大集南侧背风沙丘夜燃胡杨篝火。"
+    },
+    {
+      "src": "event.xihuang.damo_bonfire_song_drinking",
+      "dst": "wy-v07-geo-011",
+      "rel": "reflects_region",
+      "weight": 0.9,
+      "note": "呈现西荒总志大漠篝火分食羊汤敲碗高歌的滚烫风骨。"
+    },
+    {
+      "src": "event.xihuang.huyang_ancient_canal_stele_trace",
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "秋分胡杨古渠镇清淤时于老树盘根下现分水残碑。"
+    },
+    {
+      "src": "event.xihuang.huyang_ancient_canal_stele_trace",
+      "dst": "npc.xihuang.fu_yingqu",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "傅映渠勘定树根渗水并与魔门守渠人合力拓碑。"
+    },
+    {
+      "src": "event.xihuang.huyang_ancient_canal_stele_trace",
+      "dst": "npc.xihuang.li_changge",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "厉长戈持镇沙炉挡风协助护住风化古碑匠名。"
+    },
+    {
+      "src": "event.xihuang.yaoguang_tianchi_dawn_silt_clear",
+      "dst": "loc.xihuang.yaoguang_tianchi_cheng",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "破晓巡护瑶光天池浅滩清出昨夜落沙供人舀泉。"
+    },
+    {
+      "src": "event.xihuang.yaoguang_tianchi_dawn_silt_clear",
+      "dst": "npc.xihuang.tang_mingzhao",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "唐明昭领昭阳剑阁巡沙弟子每日清晓绕池清沙。"
+    },
+    {
+      "src": "event.xihuang.chisha_gudu_ferry_sturgeon_tide",
+      "dst": "loc.xihuang.chisha_gudu_fang",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "处暑汛期于赤沙天河古渡坊停桨三息避让鱼群。"
+    },
+    {
+      "src": "event.xihuang.chisha_gudu_ferry_sturgeon_tide",
+      "dst": "beast.xihuang.chisha_river_sturgeon",
+      "rel": "features_beast",
+      "weight": 1,
+      "note": "赤沙逆浪铁鳞鲟汛期逆游跃浪，古渡恪守不捕不惊旧规。"
+    },
+    {
+      "src": "event.xihuang.wangxing_rooftop_star_vigil",
+      "dst": "loc.xihuang.wangxing_guanxingtai_qun",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "晴夜登望星镇屋顶观星台群校正黄铜星盘辨沙。"
+    },
+    {
+      "src": "event.xihuang.wangxing_rooftop_star_vigil",
+      "dst": "wy-v07-geo-015",
+      "rel": "reflects_region",
+      "weight": 0.9,
+      "note": "承接坠星西极漠望星镇屋顶星盘与天外落剑石古谣风貌。"
+    },
+    {
+      "src": "event.xihuang.xiyuan_watchtower_meteor_glimpse",
+      "dst": "loc.xihuang.xiyuan_shoulan_shaota",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "秋分朗夜于星渊外缘守望哨塔远眺极西高天冷星辉。"
+    },
+    {
+      "src": "event.xihuang.xiyuan_watchtower_meteor_glimpse",
+      "dst": "npc.xihuang.cang_linfeng",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "金雕化形游侠苍凛风坐镇塔檐观风眼并告诫涉险分寸。"
+    },
+    {
+      "src": "event.xihuang.qiufen_mirage_ancient_weapon_intent",
+      "dst": "loc.xihuang.xihuo_chiyuan_shayi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "秋分黄昏在熄火赤原北驿远观大漠守堤长阵蜃影。"
+    },
+    {
+      "src": "event.xihuang.qiufen_mirage_ancient_weapon_intent",
+      "dst": "custom.xihuang.term_qiufen",
+      "rel": "bound_to_term",
+      "weight": 0.9,
+      "note": "热砂骤冷生出古兵意蜃楼多见于秋分澄霄明时节。"
+    },
+    {
+      "src": "event.xihuang.duanjixia_wine_libation_vigil",
+      "dst": "loc.xihuang.duanjixia_beilin_guanfang",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "于断戟峡碑林关坊拂去十万无名战碑赤沙并洒酒致敬。"
+    },
+    {
+      "src": "event.xihuang.duanjixia_wine_libation_vigil",
+      "dst": "npc.xihuang.duanji_laoshoubei",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "断戟老守碑独臂擦碑哼歌，为碑林常年守望者。"
+    },
+    {
+      "src": "event.xihuang.duanjixia_wine_libation_vigil",
+      "dst": "custom.xihuang.folk_duanji_stele_wine",
+      "rel": "echoes_custom",
+      "weight": 0.95,
+      "note": "呼应断戟峡碑林洒酒祭仪的正魔同祭旧俗。"
+    },
+    {
+      "src": "event.xihuang.chiyan_outpost_joint_patrol_wine",
+      "dst": "loc.xihuang.chiyan_xunshao_shibao",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "赤岩双宗巡哨石堡深夜换班烤饼分酒共巡荒兽。"
+    },
+    {
+      "src": "event.xihuang.chiyan_outpost_joint_patrol_wine",
+      "dst": "npc.xihuang.feng_tieyuan",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "镇岳战将封铁垣与赤霄段苍烈同守绿洲外哨。"
+    },
+    {
+      "src": "event.xihuang.luojian_stele_night_tea_encounter",
+      "dst": "loc.xihuang.luojian_gubei_chating",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "夜半避风于落剑古碑夜茶亭得孤侠指点荒道哑口。"
+    },
+    {
+      "src": "event.xihuang.luojian_stele_night_tea_encounter",
+      "dst": "npc.xihuang.yuan_chisha",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "独行魔修袁赤沙拭刀添热茶并划出绕匪干沟。"
+    },
+    {
+      "src": "event.xihuang.qiandeng_cliff_oil_refill_errand",
+      "dst": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "于千灯石窟守灯旧巷代伤腿老石匠背油壶登崖添油。"
+    },
+    {
+      "src": "event.xihuang.qiandeng_cliff_oil_refill_errand",
+      "dst": "npc.xihuang.song_shuyuan",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "执灯师兄宋书远传授添油剪芯分寸并赠丹霞火髓石榴。"
+    },
+    {
+      "src": "event.xihuang.ember_nursery_winter_grain_escort",
+      "dst": "sect.xihuang.chixiao_ember_nursery_hall",
+      "rel": "hosted_by",
+      "weight": 1,
+      "note": "赤霄魔殿火种堂小雪前筹运边关遗孤冬粮棉被。"
+    },
+    {
+      "src": "event.xihuang.ember_nursery_winter_grain_escort",
+      "dst": "npc.xihuang.yin_zhaoye",
+      "rel": "involves_npc",
+      "weight": 1,
+      "note": "火种堂女掌灯殷照野主持筹粮押车并留吃羊杂面。"
+    },
+    {
+      "src": "event.xihuang.dune_ridge_meteor_watch_moment",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "望星镇星漠夜市散场后步出灯棚于暖沙脊共看坠星。"
+    },
+    {
+      "src": "event.xihuang.windbreak_cloak_sand_shelter",
+      "dst": "loc.xihuang.yaoguang_nancheng_jiyin",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "绿洲南土城赤戟古垣背风处共披灵驼绒披风躲避暮沙旋风。"
+    },
+    {
+      "src": "event.xihuang.hearth_roast_lamb_longnight_talk",
+      "dst": "loc.xihuang.hanhai_yueya_wangcheng",
+      "rel": "occurs_at",
+      "weight": 1,
+      "note": "小雪寒夜在瀚海月牙王城暖土屋围红柳火塘烤灵羊长谈。"
+    },
+    {
+      "src": "event.xihuang.hearth_roast_lamb_longnight_talk",
+      "dst": "herb.xihuang.chisha_hongliu_twig",
+      "rel": "uses_material",
+      "weight": 0.85,
+      "note": "以赤沙天河红柳枝生火穿串炙烤灵羊清香无呛烟。"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "赤原英雄演武",
+      "predicate": "开锣赠酒旧规",
+      "object": "镇岳武院与赤霄魔殿互赠十坛淬体古酒并遥洒断戟峡祭英烈",
+      "entry_id": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤原英雄演武",
+      "predicate": "交手古风",
+      "object": "胜则扶起敬酒，败亦磊落抱拳，严禁怀私宿怨",
+      "entry_id": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星漠夜市",
+      "predicate": "集市铁律",
+      "object": "凭定风星铁铃寻货交易，严禁夜市动武强买",
+      "entry_id": "event.xihuang.chixiao_zhenyue_wine_exchange",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤霄外坊换盏亭",
+      "predicate": "试锋酒规",
+      "object": "以未开锋铁木兵拆十招，稳步接下者可在陈酿酒坛肩刻名留念",
+      "entry_id": "event.xihuang.huanzhanting_first_jar_toast",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镇岳关公开问步",
+      "predicate": "校场纪律",
+      "object": "枪头裹麻布只验步法与回枪护肋分寸，收势失手伤人罚扫关阶三日",
+      "entry_id": "event.xihuang.zhenyue_spear_canopy_sparring",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "星漠夜市琉璃灯暗标",
+      "predicate": "竞拍方式",
+      "object": "子时三响铜驼铃开市，凭摸纹听音写胡杨木签暗标且严禁掺假哄抬",
+      "entry_id": "event.xihuang.xingmo_night_market_meteor_auction",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "天池淬体烈酒坊",
+      "predicate": "验酒规矩",
+      "object": "演武前十日由镇岳与赤霄各派弟子同验窖温曲香，绝不掺兑生水",
+      "entry_id": "event.xihuang.cuiti_wine_workshop_cellar_seal",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "望星听风沙狐",
+      "predicate": "夜市习性",
+      "object": "入夜蹲守夜市尾巷以捡拾旧铁铃等物向旅人换粮，镇规严禁惊捕",
+      "entry_id": "event.xihuang.xingmo_market_sandfox_bell_swap",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "神火城",
+      "predicate": "入城铁律",
+      "object": "进门卸兵，问炉不问仇，凭赤铜筹牌暂寄随身兵刃且城中严禁私斗",
+      "entry_id": "event.xihuang.shenhuo_unarm_gate_assay",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤霄神金重坯淬火",
+      "predicate": "刚柔法门",
+      "object": "须引北海运来冰雪融水逐次淬火收锋，入水听啸音转沉即提坯",
+      "entry_id": "event.xihuang.redcopper_hearth_ice_quench",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "丹霞云舟高台船坞",
+      "predicate": "造舟行规",
+      "object": "主梁与舵翼遵千机暗榫七十二式咬合，不靠死铁钉以借木性卸罡风",
+      "entry_id": "event.xihuang.danxia_cloudship_mortise_trial",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "石铁衡",
+      "predicate": "出炉铭刃誓言",
+      "object": "每件兵刃脊背必以小楷刻明匠名与火候偏软暗瑕，宁减价不留隐患",
+      "entry_id": "event.xihuang.tiezhenpo_anvil_flaw_inscription",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "陨铁沙坪护脉矿营",
+      "predicate": "采矿原则",
+      "object": "严守四域护脉采珍契，只采表层坠落星铁与散矿而不深挖震伤地脉",
+      "entry_id": "event.xihuang.yuntie_shaping_meteor_appraisal",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "神火城力工温泉街",
+      "predicate": "街坊习俗",
+      "object": "戌时收锤后免费向力工与铁匠敞开汤池与热茶桶洗涤铁灰燥气",
+      "entry_id": "event.xihuang.shenhuo_hotspring_smith_tea",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "驼铃义勇武坊",
+      "predicate": "护商出关约",
+      "object": "人货同归且绝不丢下伤病同行，驱离荒兽护驼而不滥杀通灵生灵",
+      "entry_id": "event.xihuang.xingtuo_caravan_bell_escort",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "孤烟大漠客栈",
+      "predicate": "黑风夜规矩",
+      "object": "落三道胡杨门栓前喊借屋避风皆可入堂，平价供炭火姜汤且大堂禁斗",
+      "entry_id": "event.xihuang.guyan_inn_sandstorm_shelter",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西极漠避沙星风石营",
+      "predicate": "风后默契",
+      "object": "正魔行脚合铲营门积沙、共煮砖茶并重垒被风刮塌的驼道石堆",
+      "entry_id": "event.xihuang.xijimo_stonecamp_windbreak_tea",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "三十六池驼铃大集",
+      "predicate": "背风沙丘篝火俗",
+      "object": "傍晚添柴分食大锅羊肉汤，铸兵老汉敲酒碗起调共唱西荒沙海古歌",
+      "entry_id": "event.xihuang.damo_bonfire_song_drinking",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "胡杨古渠镇",
+      "predicate": "秋分清淤协作",
+      "object": "护水武堂傅映渠与孤灯堡厉长戈每逢秋分暂放门户联手清渠护水",
+      "entry_id": "event.xihuang.huyang_ancient_canal_stele_trace",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "昭阳剑阁巡沙弟子",
+      "predicate": "天池晨例",
+      "object": "每日破晓绕瑶光天池清拢昨夜落沙，让早行牧童与商队随时舀到甘泉",
+      "entry_id": "event.xihuang.yaoguang_tianchi_dawn_silt_clear",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤沙天河古渡坊",
+      "predicate": "汛期行船祖训",
+      "object": "遇赤沙逆浪铁鳞鲟溯游跃浪必停桨让道三息，绝不捕捞或硬撞鱼群",
+      "entry_id": "event.xihuang.chisha_gudu_ferry_sturgeon_tide",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "望星镇屋顶观星台群",
+      "predicate": "守夜实用功用",
+      "object": "户户青石平顶架黄铜星盘，晴夜逐旬校星定方以免商队偏入移道流沙",
+      "entry_id": "event.xihuang.wangxing_rooftop_star_vigil",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星渊外缘守望哨塔",
+      "predicate": "极西观星分寸",
+      "object": "秋分晴夜远观悬陆冷星辉存敬即可，无足修为与令符不劝贸然深入磁砂禁地",
+      "entry_id": "event.xihuang.xiyuan_watchtower_meteor_glimpse",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "熄火赤原秋分蜃楼",
+      "predicate": "感应条件",
+      "object": "热砂骤冷现守堤长阵蜃影与古兵鸣，须心静顺势体悟而忌神识躁进冲撞",
+      "entry_id": "event.xihuang.qiufen_mirage_ancient_weapon_intent",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "断戟峡十万无名碑林",
+      "predicate": "祭碑旧礼",
+      "object": "入林卸笠轻步，正魔同洒烈酒祭无名守土先烈，老守碑终年独臂掸沙",
+      "entry_id": "event.xihuang.duanjixia_wine_libation_vigil",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤岩双宗巡哨石堡",
+      "predicate": "守堤合防制度",
+      "object": "镇岳熄火前哨与赤霄断戟先贤堂轮值合守，联护绿洲凡城抵御失智荒兽",
+      "entry_id": "event.xihuang.chiyan_outpost_joint_patrol_wine",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "袁赤沙",
+      "predicate": "夜茶亭行事习惯",
+      "object": "常靠落剑古碑拭刀并替夜行孤客添热茶，划沙指明流匪常伏哑口与绕沟",
+      "entry_id": "event.xihuang.luojian_stele_night_tea_encounter",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "千灯石窟守灯旧巷",
+      "predicate": "攀崖添油规矩",
+      "object": "黄昏沿温滑石阶背青铜油壶添护油至八分满并轻剪灯花，不以烈气惊焰",
+      "entry_id": "event.xihuang.qiandeng_cliff_oil_refill_errand",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤霄魔殿火种堂",
+      "predicate": "边关育孤规矩",
+      "object": "收养战乱与沙暴遗孤并筹备冬粮棉被，允许自选凡俗手艺或修行路不强逼入魔",
+      "entry_id": "event.xihuang.ember_nursery_winter_grain_escort",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "绿洲南土城赤戟古垣",
+      "predicate": "遗迹来历",
+      "object": "土墙尚存数百年前燕狂澜孤身血战三昼夜护城留下的微温赤戟印",
+      "entry_id": "event.xihuang.windbreak_cloak_sand_shelter",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

@@ -1,0 +1,3675 @@
+{
+  "entries": [
+    {
+      "id": "event.nanman.shengchun_equinox_gu_banquet",
+      "title": "生春谷外谷采风与百草斗蛊品评雅规",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "secret.nanman.shengchun_equinox_market",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "十年春分万灵生春谷外谷敞开半月，百草药王谷与织星灵蛊宗共立采风名录与三项斗蛊雅规，比拼草木生机与活人医道。",
+      "content_core": "每逢十年一度春分万灵苏，南蛮丹穴药谷深处的万灵生春谷外谷青雾退开半月，百草药王谷、织星灵蛊宗联手九歌琴阁、灵渊青莲宗、彩云百族邦与万妖圣庭，在青鸾百药城、生春谷外谷草庐与外谷药市共启采风与百草斗蛊宴。外谷地脉温润，只容炼气与筑基修士游历养基，入谷前须在青茶老树灵下奉一盏山泉粗茶、领留根竹牌。斗蛊屏绝外道毒斗，只评三事：一比枯枝催荣与灵药长势，二比星蝶灵蛊温润探伤、悄吸陈年湿寒的灵犀，三比活人煎药与温脉药茶的实效。采风名录细记当届外谷露芽、玉髓药菌与挪步古药树避洪路径，严禁折损树枝或连根挖绝；品评不设彩头赌局，优胜者通常只换灵种、炮制手札与长老亲煎的青露茶，初来凡人药农亦可旁观领茶。",
+      "content_secret": "生春外谷北坡几株岁数极老的挪步古药树，背阴老皮里藏着温脉年轮残刻。此纹平日被青苔掩尽，唯有在斗蛊席间替重伤陌生人试汤、不争评台名次的仁善来客驻足树下时，树身暖气才悄然烘开半行青皮旧谱，供其记下早年医家散佚的顺气药引；若有人刻意寻刻拓印，枝叶便垂落障目，只剩寻常木纹。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "tiandao_judge"
+        ]
+      },
+      "body_json": {
+        "trigger": "十年一度的春分万灵苏晨露初降时，行至万灵生春谷外谷药市或生春谷外谷草庐，在青茶老树灵下奉茶领得留根竹牌即可参与，未领牌者可留在青鸾百药城外坛观礼。",
+        "beats": [
+          "青雾向群峰两侧退开，外谷草庐前排起长队，采药山民、百草丹徒与万妖化形幼灵依次接过竹牌，老茶树枝头落下新芽落进陶壶。",
+          "青鸾百药城花坛鸣鼓开评，沈百草戴破竹笠蹲案验草，苗灵汐轻扬指尖唤出成片星蝶绕伤客腕脉盘旋，湿寒化作细白雾气散去。",
+          "午后采风队分三路入谷辨认生春青茶露芽与丹穴玉髓药菌，沿途遇挪步古药树缓步移根，领队执事敲木鱼提醒众人止步让道。",
+          "傍晚品评揭榜，凰九歌与九歌琴阁乐师合奏收场，评台按生机与济世实效互换灵种与炮制手札，顺手给山脚挑夫各塞一包温脉药茶。"
+        ],
+        "choices": [
+          "领留根竹牌随采风队进外谷辨草，照采风名录记下药性微差并补齐一处残漏记录。",
+          "登青鸾百药城品评台呈上一味自备山草或疗伤良方，请沈百草与苗灵汐当场点破火候。",
+          "不登评台，留在棚下替过路带伤散修端汤试温，顺带观察星蝶如何随脉息起伏聚散。",
+          "向守谷老药农打听挪步古药树的避洪旧路，以寻常灵石或手抄杂记换一捧耐湿花种。"
+        ],
+        "consequence": "守规采风者可按留根约带回少量外谷嫩芽与手札抄本，并在百草药王谷及织星灵蛊宗留得清誉；若有人在谷中强掘幼根或以暴烈毒虫搅局，当场收回竹牌并请出外谷，但仍给一碗压燥凉茶。"
+      },
+      "bind_json": {
+        "locations": [
+          "secret.nanman.shengchun_equinox_market",
+          "loc.nanman.shengchun_outer_cottages",
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "npcs": [
+          "npc.nanman.miao_lingxi",
+          "npc.nanman.shen_baicao",
+          "npc.nanman.huang_jiuge",
+          "npc.nanman.qingcha_laoshuling"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ],
+        "factions": [
+          "wy-v09-fac-016",
+          "wy-v09-fac-020",
+          "wy-v09-fac-008",
+          "wy-v09-fac-023"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 6,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 4
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "生春谷外谷采风",
+          "kind": "primary",
+          "weight": 1.5
+        },
+        {
+          "key": "百草斗蛊品评雅规",
+          "kind": "alias",
+          "weight": 1.3
+        },
+        {
+          "key": "外谷采风名录",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "留根竹牌",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.old_tea_tree_morning_cup",
+      "title": "生春草庐奉茶领牌记",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.shengchun_outer_cottages",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "春分前夕生春谷外谷草庐晨雾未散，候谷旅人在青茶老树灵根畔以泥炉煎茶，习认留根采药手势并领入谷竹牌。",
+      "content_core": "惊蛰过后、春分将至的几个清晨，南蛮生春谷外谷草庐院坝总聚满背篓候谷的采药客与医徒。青茶老树灵根畔的小泥炉炭火终夜不熄，守谷执事计灵露与翠微种药庐的康植青摆开十二只粗陶盏，按旧约检视来客手里的药铲与竹篓。凡欲进外谷者不必交灵石，只须亲手舀一瓢岩缝甘泉、拣三片老树晨间自落的青叶入壶煮沸，再在草席上当众演示一次留三成幼须的起根手势。老树灵借茶香与步履察看来客心气：浮躁催火者茶汤偏涩，常被执事劝去草庐后廊静坐半日再试；手稳心静者茶面浮起细白回甘沫，树枝会顺风垂下一枚淡青露芽作为吉兆。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "惊蛰至春分清晨抵达生春谷外谷草庐，见泥炉烟起且执事正在核发留根竹牌时自然开启，旁观饮茶亦可不领牌。",
+        "beats": [
+          "山坳雾气沾湿蓑衣，计灵露敲开竹筒倒出山泉，康植青把几株带泥的常见山草摊在青石板上作考题。",
+          "一名急着凑灵药的散修连掀三回壶盖催沸，壶口冒出焦苦烟气，老树灵枝冠微斜，几片干叶正巧落在他衣领里。",
+          "轮到草席试铲时，康植青用竹刀轻划土块，指出斜入三寸、留主须不断才是保住来年药脉的分寸。"
+        ],
+        "choices": [
+          "静候瓦壶文火起蟹眼泡，照老规矩奉茶给树根与执事，按步演示留根铲法领牌。",
+          "先帮那名性急散修稳住炭火、换清泉重煎，顺便向他打听外域来的药材行情。",
+          "暂不进谷，留在草庐廊下向计灵露请教青茶落叶与节气润脉的炮制门道。"
+        ],
+        "consequence": "通过奉茶试铲者领得当季留根竹牌并获赠一撮新落茶芽；帮人稳火者会结识一名熟门熟路的山野药客，留在廊下听讲则能记下几条分辨春露药草嫩老的实用口诀。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.shengchun_outer_cottages"
+        ],
+        "npcs": [
+          "npc.nanman.qingcha_laoshuling",
+          "archetype.nanman.ji_linglu",
+          "archetype.nanman.kang_zhiqing"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2,
+          3
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.cuiwei_herb_planting_cottage"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "生春草庐奉茶领牌",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "泥炉煎落叶茶",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "留根起铲试礼",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.star_butterfly_lantern_dance",
+      "title": "织星寨春分星蝶试灯舞",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "春分夜织星灵蛊寨点亮透风银藤灯，苗灵汐与颜青络试排星蝶探伤舞阵，以共生微光替外客辨察经脉旧寒。",
+      "content_core": "春分与清明之间夜色微凉，句芒林北麓的织星灵蛊寨星蝶织丝坊挑起一排敞口银藤灯，织星灵蛊宗门人为百草斗蛊宴试排星蝶舞阵。外域旅人常误把南蛮蛊术想成阴森虫瓮，此处却截然相反：木楼里飘着月纹桑叶与山花蜜的清香，苗灵汐踩着银铃节拍轻唤群蝶，颜青络与康拂蝶在旁核对每只星蝶翼光的明暗。群蝶只在活物气息平和时才肯靠近，落于旅人腕脉后，若察觉经脉深处滞留旧伤寒气，翅尖荧光便由青转暖白，帮人把淤滞一点点温散，绝不噬血伤魂。凡携烈性杀伐气息或强抓灵蝶者，灯影一暗群蝶立散，寨女只会礼貌递杯花露水请其歇气。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分至清明入夜造访织星灵蛊寨星蝶织丝坊，见木楼悬起敞口银藤灯且闻蜜香时可驻足观阵，绝不强留。",
+        "beats": [
+          "木楼二层拉起细密银藤帘，数百只星蝶从月纹桑枝头先后起飞，绕着灯芯排成起伏流转的青色光带。",
+          "苗灵汐笑着示意廊下观客伸出左手，一只指尖大的星蝶轻落于一名老镖师腕间，翅尖很快泛出暖白微光。",
+          "颜青络递上一小盅温热花蜜水，轻声报出老镖师右肩当年淋过冰雨的旧灶位置，叮嘱他回客栈用艾草热敷三日。"
+        ],
+        "choices": [
+          "敛去锋芒气息伸腕试脉，让星蝶辨一辨身上是否有自己未察觉的暗伤或寒淤。",
+          "取一勺新鲜山蜜摆在灯台旁助阵，向颜青络请教星蝶共生院不借毒草养蛊的门道。",
+          "站在楼下石阶静看光影与银铃步法，随手替寨女扶稳被晚风吹晃的银藤灯架。"
+        ],
+        "consequence": "试脉者能得知自身隐藏的暗伤或灵气滞涩处并获赠温脉蜜糖；请教者能消解对织星灵蛊宗的偏见，学会在雨林里用花露辨识友善灵虫的土法。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village"
+        ],
+        "npcs": [
+          "npc.nanman.miao_lingxi",
+          "npc.nanman.yan_qingluo",
+          "archetype.nanman.kang_fudie"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3,
+          4
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main",
+          "wy-v09-fac-020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_weight": 100,
+      "group_override": 0,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星寨星蝶试灯舞",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "星蝶探脉识旧寒",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "敞口银藤灯阵",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.silver_vine_empty_cocoon_night",
+      "title": "银藤坳白露拾空茧",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "secret.nanman.star_butterfly_cocoon_hollow",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 1,
+      "summary_compact": "白露凝瑶液夜里，织星灵蛊宗带守约筑基来客入星蝶栖茧银藤坳，候幼蝶破茧离去后以骨针轻取空茧抽织梦灵丝。",
+      "content_core": "每到白露凝瑶液前后的十余个清夜，南蛮句芒林西侧的星蝶栖茧银藤坳垂满银苔帘幕，林海星蝶成群返坳吐丝蜕变。织星灵蛊宗虽将此坳视作共生圣隅，仍准守约的筑基以上修士同行观礼：来客须在织星灵蛊寨口换一瓶鲜花露点在袖口，脱下响动大的金属配饰，放轻呼吸随颜青络与织丝女茅织锦、齐织月入坳。坳内铁规极清，只能静候幼蝶破茧振翅离去，待茧壳彻底空透，方可用骨针挑下空茧收进竹盒，归寨后以稳张木织机纺成安神助眠的织梦灵丝。若有人伸手强摘尚有微温的活茧，满坳星蝶会瞬间敛光散开，寨中当夜封径谢客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "白露节气前后夜晚在织星灵蛊寨口备好鲜花露且修为达筑基以上，可随织丝女同行入星蝶栖茧银藤坳。",
+        "beats": [
+          "穿过垂地银苔帘，潮润岩壁上点缀着数百枚泛萤蓝微光的细茧，林风只从崖顶掠过，坳底静得能听见露珠坠叶声。",
+          "子时刚过，第一批新蝶咬开茧顶舒展湿翅，绕着石壁上的星蝶银露兰缓飞两圈后相继升入夜空。",
+          "茅织锦抬手示意众人取出细骨针，演示如何顺藤纹轻挑空壳，避免扯断仍在生长的银苔藤芽。"
+        ],
+        "choices": [
+          "耐心等到后半夜新蝶飞尽，用骨针小心挑取三两枚空茧，回坊换一截安神织梦灵丝。",
+          "不取茧壳，只替齐织月托稳收集露水的竹盏，细观星蝶破茧时的灵气波动悟静心法。",
+          "察觉身旁外客误把一枚微温活茧当成空壳，低声抬袖拦住并指明辨别冷暖的窍门。"
+        ],
+        "consequence": "守规拾茧者可得少量织梦灵丝或安神丝帕，能稳夜间浅眠之扰；出手护住活茧者会赢得颜青络与寨女的长久信赖，日后往来句芒林多一处落脚茶舍。"
+      },
+      "bind_json": {
+        "locations": [
+          "secret.nanman.star_butterfly_cocoon_hollow",
+          "loc.nanman.zhixing_gu_village"
+        ],
+        "npcs": [
+          "npc.nanman.yan_qingluo",
+          "archetype.nanman.mao_zhijin",
+          "archetype.nanman.qi_zhiyue"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          14
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main",
+          "wy-v09-fac-020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "白露拾星蝶空茧",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "骨针挑空茧",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "星蝶破茧夜",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.baicao_root_seed_barter",
+      "title": "生春药市灵种换方摊",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "secret.nanman.shengchun_equinox_market",
+      "faction_id": "sect.nanman.cuiwei_herb_planting_cottage",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "万灵生春谷外谷药市以灵种、炮制手札与山蜜平抵换药，沈百草混在草席摊间点拨寒门药徒改方代药。",
+      "content_core": "万灵生春谷十年春分外谷药市不设高台拍卖，只在溪畔草坡铺开一溜竹席，百草药王谷与翠微种药庐的弟子轮值看摊。摊规直白：外谷所得灵草不哄抬奇价，交易多用别域耐种灵籽、实测有效的炮制手札或山野粗蜜以物易物，灵石只作零头找补。医圣沈百草常戴那顶磨毛边的宽檐竹笠蹲在皮识草与齐露白摊旁挑拣种子，不摆宗主架子。这日一名远道而来的寒门药童攥着半张残方发愁，方里缺一味外海难求的润肺草，沈百草捏起两撮本地灵鹿甘蕨草配陈皮老茶砖，三言两语拆解君臣佐使，教他用南山寻常草木平替七分药效。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分至清明外谷药市开集期间走过溪畔竹席摊，见戴破竹笠的老药农蹲地拨弄灵种时可上前搭话。",
+        "beats": [
+          "竹席上摆着油纸包好的花籽、竹筒装的新蜜与墨迹泛黄的晒药手记，往来摊主彼此抓一把闻香便能成交。",
+          "寒门药童把残方摊在膝上，急得鼻尖冒汗，齐露白翻遍背篓也没凑齐那味罕见海草。",
+          "蹲在一旁的沈百草顺手扯过一枝甘蕨草塞进药童手里，用树枝在泥地上画下焙干火候与煎煮时辰。"
+        ],
+        "choices": [
+          "拿出自己游历别域收集的耐寒草籽或杂记，按市规换一包生春青茶露芽或解瘴药粉。",
+          "帮药童抄录泥地上的替方细则并多塞两块干粮，顺道听沈百草讲半炷香辨草诀窍。",
+          "向皮识草借一只青囊辨草药蚕验一验行囊里的旧草药，付一小罐山蜜作酬劳。"
+        ],
+        "consequence": "守规易物者能换到品相纯正的南蛮灵种与炮制笔记；细心抄方助人者可得一张实用的平价润肺代方，若未刻意巴结显摆，沈百草临走还会多扔一把朱心参须。"
+      },
+      "bind_json": {
+        "locations": [
+          "secret.nanman.shengchun_equinox_market",
+          "loc.nanman.danxue_herb_drying_terrace"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "archetype.nanman.pi_shicao",
+          "archetype.nanman.qi_lubai"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3,
+          4
+        ],
+        "factions": [
+          "sect.nanman.cuiwei_herb_planting_cottage",
+          "wy-v09-fac-016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 3
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "生春药市灵种换方",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "竹席以物易药",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "甘蕨草替方",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.qingluan_herb_appraisal_bell",
+      "title": "百药城风铃验药会",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.qingluan_baiyao_city",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "芒种药香浓时青鸾百药城设露天验药案，药师与青囊辨草药蚕同台核验药草成色，剔除催熟次货并教山民防潮存药。",
+      "content_core": "清明过后至芒种药香浓时节，南蛮青鸾百药城中街悬起一串铜药铃，百草药王谷与南蛮采药织锦诗礼世家合办露天验药会。山民与过境药商挑来满筐鲜采的赤皮药姜、朱心参与苦根，按顺序摆上青石长案。验药不只靠老药师眼力，还会请出青囊辨草药蚕沿草茎爬行嗅气：药性醇厚、未用烈肥催熟的良草，药蚕会卷尾安卧；一旦混入硫熏陈货或未到年份的嫩根，药蚕便立刻扭身退开。四海云驿分馆的盛青囊在案尾记账签印，通过核验的药筐贴上木犀香封条，发往别域时绝少被药行压价，也能让初入南蛮的行客摸清本地草药真伪门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清明至芒种白日行经青鸾百药城中街，听见铜药铃连响、见长案前排起药筐队伍时触发，可自由围观或递药受验。",
+        "beats": [
+          "街口药香混着石琴木犀清瘴安神香散开，伍裁云正把几块染过药汁的防潮麻布分给山民垫筐底。",
+          "一名生面孔行商挑来一担品相极肥的朱心参，青囊辨草药蚕刚爬上参须便猛地缩回竹匣，惹得围观药农议论纷纷。",
+          "验药长老折断半截参须尝汁，直言此货是外地暖棚急催而成、虚浮无实气，劝行商改作普通汤料低价售卖，不可冒充十年丹穴参。"
+        ],
+        "choices": [
+          "把自己行囊中采来的山草摆上长案请药蚕核验，顺便讨一张防潮封条方便长途携带。",
+          "留步向盛青囊请教百药城寄送贵重灵草去东苍、西荒的云驿脚价与封装规矩。",
+          "帮那名受骗买错催熟参的行商把好坏参分拣开，顺手低价收几根普通汤料作路上煲汤用。"
+        ],
+        "consequence": "验出真货者可拿到百药城木犀封条，在四域商行更易换得公道价钱；帮行商分拣次货虽无奇珍回报，却能套出几条外域商路近来的断货风声。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qingluan_baiyao_city",
+          "loc.nanman.qingluan_cloud_post_hall"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "archetype.nanman.wu_caiyun",
+          "archetype.nanman.sheng_qingnang"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          4,
+          5,
+          8
+        ],
+        "factions": [
+          "wy-v09-fac-016",
+          "sect.nanman.herb_brocade_clans"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百药城露天验药",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "辨草药蚕验真伪",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "木犀封条验药",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.jiuge_stairway_newmoon_qin",
+      "title": "听琴云梯朔望试弦夜",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "faction_id": "wy-v09-fac-008",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "九歌听琴云梯逢朔望夜点亮十二听风亭，九歌琴阁弟子露台试弦奏《九歌归春七弦曲》，凡俗与修者同坐静听平燥。",
+      "content_core": "南蛮九歌歌城北坊通往九歌琴阁外院的千级青石长梯，沿途错落建着十二座听风亭。每逢春分、白露、秋分前后的朔望之夜，亭角风灯逐级亮起，琴阁采风琴师虞听涧常携于静萱、乐桐声在第七亭露台拂拭听瀑灵桐琴，试弹《九歌归春七弦曲》与《晴川映月寄友琴碑》旧调。云梯向来不设门禁，山脚渔户、过路商旅与身怀心火的修者皆可脱鞋或静坐石阶旁听，唯一规矩是曲中不喧哗、不佩露刃兵刃。琴音借山涧回声逐级沉降，能把奔波积攒的焦躁慢慢化开；曲罢露台放一只竹盘，愿请教指法者折一枝水韵木犀搁进盘中即可排队问弦。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分或秋月朔望夜登九歌听琴云梯，见十二亭风灯次第点亮、露台传出试弦清音时开启，随时可留步或下梯离去。",
+        "beats": [
+          "石阶两侧木犀落花铺满苔痕，虞听涧宽袖月白麻衫被晚风掀起一角，指尖先拨散音定准山风回响。",
+          "七弦齐振，几只九歌枫露蝉灵停在亭檐木梁上随律轻鸣，阶下赶夜路的挑夫放下扁担靠石栏闭目喘匀气息。",
+          "一曲终了，乐桐声把竹盘搁在案角，笑着迎上两名犹豫不前的年轻散修，当场替他们听出运功躁急的弦外之病。"
+        ],
+        "choices": [
+          "选一处背风石阶静坐听完三阕，顺着琴声起伏调匀自身内息与连日心火。",
+          "折一枝水韵木犀放进竹盘，待人散些后向虞听涧请教以音律稳心或识谱的法门。",
+          "自带竹笛或随身乐器在露台旁征得应允后轻声合拍一段，借此结识琴阁乐师。"
+        ],
+        "consequence": "静坐听曲者可舒缓奔波疲态与心火燥气；执礼问弦者能得虞听涧一句直指要害的听心指点，合奏投契者偶会获赠一页手抄的安神短谱。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_qin_pavilion_stairs",
+          "loc.nanman.jiuge_song_city"
+        ],
+        "npcs": [
+          "npc.nanman.yu_tingjian",
+          "archetype.nanman.yu_jingxuan",
+          "archetype.nanman.yue_tongsheng"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          14,
+          15
+        ],
+        "factions": [
+          "wy-v09-fac-008",
+          "sect.nanman.jiuge_qin_pavilion_rites"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "听琴云梯朔望试弦",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "十二听风亭夜琴",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "木犀问弦礼",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.dragon_phoenix_spring_bonfire",
+      "title": "龙凤同春潭畔百族祭舞",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_bonfire_plaza",
+      "faction_id": "sect.nanman.caiyun_hundred_tribes_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "春分夜龙凤同春潭畔火坪松明通明，彩云百族、九歌琴阁与万妖圣庭青鸾宾客合舞古木祭舞《龙凤同春》，共斟百花回春蜜。",
+      "content_core": "春分入夜，九歌歌城临水的龙凤同春潭畔火坪燃起丈高松明，中央木雕龙凤火柱映得水面通红。这是南蛮难得的人妖百族同席盛夜：九歌琴阁乐师卫羽声带弟子在东侧石台抚琴吹笛，炽火芦笙社的乐燃笙领着彩云十部儿女吹响暖焰芦笙，万妖圣庭青鸾长老凰九歌亦敛去妖圣威压、披素青披帛坐于临水席间，见证昔年人妖共定曲谱的旧谊。舞阵起于古木祭拍，由缓入畅，合称《龙凤同春》；席间陶缸盛满微甜温润的百花回春蜜，连林边饮水的灵鹿与溪鹤也俯首共饮。外客不必懂全套舞步，只要脱去兵器、跟着身旁寨民踩三步踏歌，便算入席受邀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分当夜来到龙凤同春潭畔火坪，见松明火柱燃起、百族银饰叮咚列队时可自由入圈同舞或坐岸观席。",
+        "beats": [
+          "七弦琴声掠过潭面，芦笙接拍而起，彩云十部男女甩动彩绣衣袖围火柱踏出古木祭步，脚步震落岸边几瓣春花。",
+          "凰九歌在临水青石席微叩茶盏打拍，两只五音溪鹤落到她肩侧轻唳应和，潭边饮蜜的灵鹿丝毫不惧火光。",
+          "舞至中段，乐燃笙吹出一段炽烈变调邀外客接步，卫羽声顺势放慢竹笛节奏，好让初来者也能稳稳跟上。"
+        ],
+        "choices": [
+          "解下随身兵刃交给岸边看席老人，拉住身旁寨民衣袖加入《龙凤同春》舞圈踏歌一曲。",
+          "端一碗百花回春蜜走到临水席旁，向凰九歌或卫羽声执晚辈礼，请听一段曲谱背后的跨族往事。",
+          "帮炽火芦笙社照看火坪边缘的银背香艾熏盆，驱散潭边水蚊并和年轻乐手闲话南蛮各寨风俗。"
+        ],
+        "consequence": "入圈同舞者会被寨民系上一条五色祝福丝绳，赢得彩云百族好感；席间听讲者能记清人妖边界互信的礼数，避免日后误闯万妖圣庭忌讳。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.caiyun_bonfire_plaza",
+          "loc.nanman.jiuge_song_city"
+        ],
+        "npcs": [
+          "npc.nanman.huang_jiuge",
+          "npc.nanman.wei_yusheng",
+          "archetype.nanman.yue_ransheng"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ],
+        "factions": [
+          "sect.nanman.caiyun_hundred_tribes_league",
+          "wy-v09-fac-008",
+          "wy-v09-fac-023",
+          "sect.nanman.bonfire_flute_wanderers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 5,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 4
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "龙凤同春古木祭舞",
+          "kind": "primary",
+          "weight": 1.5
+        },
+        {
+          "key": "潭畔火坪百族同席",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "百花回春蜜夜宴",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.yunshang_ferry_tea_incense",
+      "title": "云裳渡口桃雾试香会",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.yunshang_ferry_landing",
+      "faction_id": "wy-v09-fac-019",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "立夏南风起时云裳倾心阙渡口茶亭悬起柔灯，邀卸兵守礼的过客闻香辨花、煮醒梦桃雾茶，抚平奔波焦躁与失友怅惘。",
+      "content_core": "灵渊翠江支流折往青冥云嶂暖谷的云裳倾心阙渡口，每逢立夏南风暖与秋分澄霄明前后，上游云裳醒梦桃雾小境便有粉瓣顺溪漂出。云裳倾心阙常在此间临水茶亭悬起柔灯，摆开三只素瓷香炉与青泥炭钵，举办不收重金的桃雾试香小会。外界偶有流言把云裳倾心阙误想成迷魂声色之地，渡口茶亭却规矩清朗：踏上竹桥须解兵交存亭吏，衣冠整洁、不携醉态，亭中所燃幽兰与醒梦桃雾花香只安神定气、绝不惑人心智。九歌琴阁的虞听涧与灵渊青莲宗的楚念荷偶也顺舟来此歇脚品香，与远行失友或心火偏燥的旅人闲话半盏茶工夫；若遇轻佻喧闹之辈，花雾自合溪口，温和送客离桥。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏或秋分傍晚舟抵云裳倾心阙渡口，见溪面漂来粉瓣且临水茶亭柔灯初亮时可按礼卸兵登亭。",
+        "beats": [
+          "竹桥头垂着一盏素纱灯，亭吏接过长剑系上木牌，递来温热的桂花净手帕。",
+          "素瓷炉中青烟细直，先是清冽山泉木犀气，随后透出一缕极淡的醒梦桃雾花香，坐久了双肩紧绷自然松弛。",
+          "临窗席上，一名刚送别亡友的东苍剑修捧着温心茶沉默良久，虞听涧未多劝慰，只慢拨三声散弦陪他听溪水拍岸。"
+        ],
+        "choices": [
+          "依礼卸兵入亭试闻三炉花香，辨出幽兰、木犀与桃雾花的主次气韵，换一包安神香囊。",
+          "坐到临窗处给那名沉默剑修续上半杯热茶，不追问隐私，只静坐片刻或轻聊别域风物。",
+          "向亭中执事打听上游醒梦桃雾小境的入谷禁忌，约定他日心境沉定时再撑舟拜访。"
+        ],
+        "consequence": "守礼试香者能带走一小袋安神花茶或香囊，夜宿雨林不易被湿闷搅梦；以分寸善意相伴者会留得云裳倾心阙渡口的一枚素竹茶筹，日后来南蛮可随时借亭歇脚避雨。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.yunshang_ferry_landing",
+          "secret.nanman.yunshang_peach_mist_garden"
+        ],
+        "npcs": [
+          "npc.nanman.yu_tingjian",
+          "npc.nanman.chu_nianhe"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          6,
+          15
+        ],
+        "factions": [
+          "wy-v09-fac-019",
+          "wy-v09-fac-008"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云裳渡口桃雾试香",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "卸兵登亭试香会",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "醒梦桃雾花茶",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.waterwheel_stone_chime_tuning",
+      "title": "九曲石琴廊听瀑校律",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "雨季溪流涨落令九曲水声石琴廊微走音，虞听涧与斫桐匠借水车轰鸣校准石磬与灵桐琴弦，邀行客助调水楔。",
+      "content_core": "小满雨多与白露溪清之际，南蛮九曲水声石琴廊的九座木水车转速随之改易，冲刷岸边天然石磬发出的五音也会偏高或偏沉半度。九歌琴阁的虞听涧、时清涧与歌城斫桐匠项斫桐会趁晨间游客稀少时下到溪滩，对照听瀑五音石罅里的水声回响逐一校正石磬垫楔，并顺手试调新斫的灵桐琴面。此处不限音修涉足：哪怕不通乐理，只要耳朵稳、手劲匀，替匠人扶住浸水的杉木楔或记下水轮每转一圈的滴水节拍，便能听懂水流与石隙如何彼此呼应。廊畔石琴木犀正值花期，校律歇息时众人常采几朵鲜花泡进凉茶同饮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满或白露清晨经过九曲水声石琴廊，听见石磬声偶有微哑且见琴师与木匠卷裤脚踏在溪滩时触发。",
+        "beats": [
+          "水车木斗翻起碎沫，第三块青石磬发出的商音略显发闷，时清涧皱眉敲响怀里的校音玉槌。",
+          "项斫桐从工具囊掏出涂满桐油的杉木薄楔，蹲在湿滑卵石上微调石磬底部受水角度。",
+          "随着最后一记轻敲落定，九曲水声骤然合拍，两只栖在廊顶的五音溪鹤抖开羽翼顺水滑翔而过。"
+        ],
+        "choices": [
+          "卷起裤脚下溪帮项斫桐扶稳浸水木楔，借水声震动体会沉稳发力的分寸。",
+          "站在廊下替虞听涧报出每块石磬偏高偏低的听感，顺势学一两句听瀑校弦的基础口诀。",
+          "趁众人忙活时去廊侧采一捧干净的水韵木犀，烧一壶热茶等他们上岸祛除溪寒。"
+        ],
+        "consequence": "下溪搭手者会获赠一小块阴干的听瀑灵桐边角料，可刻护身小牌；静心听音或献茶者能听项斫桐讲几段挑木辨纹的实打实手艺。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_nine_bend_waterwheels",
+          "secret.nanman.jiuge_echo_waterfall_cleft"
+        ],
+        "npcs": [
+          "npc.nanman.yu_tingjian",
+          "archetype.nanman.shi_qingjian",
+          "archetype.nanman.xiang_zhuotong"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          7,
+          14
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "sect.nanman.jiuge_song_city_music_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "石琴廊听瀑校律",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "九曲水车校石磬",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "听瀑灵桐调弦",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.song_city_children_flute_lesson",
+      "title": "九歌歌城竹韵授笛课",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_song_city",
+      "faction_id": "sect.nanman.jiuge_song_city_music_hall",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "卫羽声在九歌歌城外院槐荫下免费教凡童削竹校笛、记彩云渔歌小调，过客可搭手削竹簧或以异域民谣换灵竹。",
+      "content_core": "谷雨与立夏的午后风暖而不燥，九歌歌城外院那棵老槐树下摆着十余只矮竹凳。九歌琴阁金丹乐师卫羽声指腹带着常年压弦的厚茧，正和皮承律、卞竹音一起教渔村与山寨来的凡人孩童削竹开孔、吹奏彩云百族流传的渔歌小调。这堂露天竹笛课分文不取，也不问孩童有无灵根，只要求手上的小刻刀用完收进竹筒、不拿笛子互相敲打。树荫外常有停步买零嘴的旅人探头旁听：若懂些木工手艺，坐下帮孩子修平毛刺即可融进人群；若是走过四域的游侠，哼一段东苍渔号或西荒牧歌，卫羽声多半会欣喜记谱，顺手回赠一截阴干透气的青冥萤节灵竹。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "谷雨至立夏午后行经九歌歌城习乐外院老槐树下，听见参差不齐的嫩竹笛声与笑闹声时自然遇见。",
+        "beats": [
+          "七八个垂髫孩童鼓着腮帮吹响青竹短笛，跑调处引得槐枝上的雀儿扑棱棱换了根树杈。",
+          "卫羽声蹲在一个总吹不响低音孔的小丫头面前，拿竹片量了量孔距，轻笑说这不是手笨，是吹口削得偏厚了半分。",
+          "皮承律把几张墨迹未干的渔歌工尺谱压在石镇下，朝树荫外驻足的旅人招手问要不要尝口院里冰镇的酸梅水。"
+        ],
+        "choices": [
+          "接过小刻刀帮孩童打磨吹口毛刺，顺便向卞竹音学几招挑老竹辩韧性的手艺。",
+          "唱或吹一段别域听来的小调供卫羽声采录，换一截晒透的青冥萤节灵竹留作路上雕玩。",
+          "买两包街口甜米糕分给练得满头汗的孩童，坐在一旁听完他们合奏一段磕磕绊绊的渔歌。"
+        ],
+        "consequence": "搭手削竹或献曲者可获赠灵竹段与卫羽声手写的歌城茶铺推荐笺；分糕陪听者会听孩童七嘴八舌报出城里哪家竹筒饭最香、哪条水巷傍晚最易看见萤火。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_song_city",
+          "loc.nanman.jiuge_qin_pavilion_stairs"
+        ],
+        "npcs": [
+          "npc.nanman.wei_yusheng",
+          "archetype.nanman.pi_chenglv",
+          "archetype.nanman.bian_zhuyin"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          5,
+          6
+        ],
+        "factions": [
+          "sect.nanman.jiuge_song_city_music_hall",
+          "sect.nanman.jiuge_jade_flute_lane"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "歌城竹韵授笛课",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "槐荫削竹教凡童",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "采录异域渔歌",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.jumang_shrine_flower_drum_rite",
+      "title": "句芒古祠花鼓祈林仪",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_shrine_drum_ground",
+      "faction_id": "sect.nanman.caiyun_hundred_tribes_league",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "惊蛰至春分句芒山神祠花鼓坪击鼓献茶敬青帝句芒，万妖圣庭鹿青折与凤栖梧亦来观礼，与山民共系祈林红绸。",
+      "content_core": "南蛮句芒山神祠花鼓坪立着一株数人合抱的花鼓古榕，惊蛰青雷动至春分万灵苏期间，彩云百族山民沿古礼挑来新焙山茶与青果，在祠前击双面竹鼓、诵四时香火赞辞，祈愿来年山不滑坡、林不枯苗。万妖圣庭并不排斥凡民此祭：青木脉长老鹿青折常额戴玉白鹿茸枝缓步现身坪角，审视人妖边界古林新苗长势；青鸾游子凤栖梧则爱混在鼓队旁翻看人族风物手记，偶尔兴起便帮孩童把祈安红绸系上寻常人够不着的高枝。祭仪不收供金，严禁携荤腥或火器入祠，过客只需奉一盏清茶、随鼓点轻叩竹板便算同礼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "惊蛰至春分白日行至句芒山神祠花鼓坪，闻竹鼓连响且古榕垂满祈林红绸时触发，可驻足奉茶或旁观。",
+        "beats": [
+          "古榕气根随春风轻摆，寨老捧起陶碗将第一盏山茶洒向青苔石座，百余面竹鼓应声齐鸣。",
+          "坪角林影里，额生玉白鹿茸的鹿青折伸手扶正一株被风刮歪的幼榕苗，几只林间山雉绕他足畔安稳踱步。",
+          "凤栖梧接过一名小童手里系不上去的红绸，足尖轻点树干便将绸带稳稳缠上高枝，落回坪地时朝围观行客爽朗一笑。"
+        ],
+        "choices": [
+          "依寨规捧一盏山茶敬古祠，再拿一条红绸写下愿林木平安的短句系在低枝上。",
+          "走向坪角向鹿青折拱手致意，顺便请教出入句芒林外围不误扰古象与灵兽栖地的路标。",
+          "找凤栖梧聊一聊他手记里记下的别域奇闻，拿自己见过的风土趣事换一份南蛮山路标注。"
+        ],
+        "consequence": "奉茶系绸者得寨老赠两颗甘脆的花鼓古榕青果；向鹿青折或凤栖梧执礼问路者，能拿到几处雨林避开猛兽与塌方的踏实指引。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jumang_shrine_drum_ground",
+          "loc.nanman.yaoting_outer_council_grove"
+        ],
+        "npcs": [
+          "npc.nanman.lu_qingzhe",
+          "npc.nanman.feng_qiwu",
+          "archetype.nanman.jia_zhiyun"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2,
+          3
+        ],
+        "factions": [
+          "sect.nanman.caiyun_hundred_tribes_league",
+          "wy-v09-fac-023"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "句芒古祠花鼓祈林",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "古榕系祈林红绸",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "山神祠竹鼓献茶",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.mianzhen_square_clinic_kettle",
+      "title": "免诊碑前大锅煎药日",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "sect.nanman.baiyao_free_clinic_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "暑湿重时青鸾百药城免诊碑煎药坪支起大铜锅免费施避瘴苦根汤，病愈山民只留平安话，旅人可搭手称药送汤。",
+      "content_core": "芒种过后直至大暑，南蛮山谷湿热交蒸，青鸾百药城南门内的免诊碑煎药坪从寅时便燃起青柴。沈百草亲题的免诊石碑立在坪中，药王义诊堂的卞温脉、屈定盘与路济生支起三口大铜锅，成捆投入免诊清暑苦根、青姜与陈皮，替城外山民和过路苦力免费诊脉施汤。此坪立有一条铁打的温情规矩：看诊不收铜钱灵石，哪怕有富商欲捐厚金插队，也会被义诊弟子笑着请回队尾；病愈之人只须在碑前石凳坐歇片刻，或给案头薄册留一句“脚底轻快了”“娃儿退热了”的平安话，便算结清药缘。沈百草闲来常背着手巡锅尝汤，见火候略老便顺手添两勺清泉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种至大暑白日步入免诊碑煎药坪，闻见满坪苦根药香且大铜锅白汽蒸腾时开启，可顺路领汤或搭手帮忙。",
+        "beats": [
+          "青石坪排起两道井然有序的长队，屈定盘手起称准，分药包时顺口叮嘱老汉饭后温服、莫贪凉水。",
+          "一名背着发烧幼童的伐木汉急得眼眶发红，排在前面的几位菜农二话不说侧身让出空位，卞温脉立刻掀帘搭脉施针。",
+          "午时日头渐毒，两筐切好的苦根刚见底，路济生擦着汗朝围观人群喊了声谁手脚利落来帮洗两把鲜草。"
+        ],
+        "choices": [
+          "挽起袖子帮洗苦根、看铜锅文火，顺便听卞温脉讲几句辨识暑瘴初兆的诊脉常识。",
+          "替刚领完药却拄拐不便的山婆拎一罐温汤送回巷口，顺路熟悉百药城南坊街巷。",
+          "按队排上一碗免费清暑苦根汤驱除连日湿乏，饮完在碑前木册工整留下一句平安话。"
+        ],
+        "consequence": "搭手干活者会得义诊堂赠一纸防暑避瘴常备小方，若沈百草恰在巡锅，偶会随口提点一句调息护脾胃的要领；送汤扶老者则易从街坊口中听来近来山谷草药丰歉的实在消息。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "archetype.nanman.bian_wenmai",
+          "archetype.nanman.qu_dingpan",
+          "archetype.nanman.lu_jisheng"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          8,
+          10,
+          11
+        ],
+        "factions": [
+          "sect.nanman.baiyao_free_clinic_hall",
+          "wy-v09-fac-016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "免诊碑大锅煎药",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "清暑苦根义诊汤",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "碑前留平安话",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.danxue_drying_terrace_rain_rush",
+      "title": "丹穴晒药云台抢收阵雨",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮午后阵雨骤至，丹穴晒药云台满坡朱心参与嫩药叶须在半刻内分筐收仓，旅人搭手卷帘护药能学辨潮炮制门道。",
+      "content_core": "芒种与夏至交接之际，丹穴晒药云台向阳石阶上铺满数百领竹匾，摊晒着青鸾朱心参、嫩茶芽与刚切片的药姜。平日有丹穴晒药翻帘木童按时辰匀速翻动，可南蛮山谷的过云阵雨向来说来就来：半刻前尚是晴空，转眼云头翻灰、山风卷着凉土气扑上石坪。不同药材怕潮程度各异，朱心参淋不得半滴生水，苦根却只须盖油布即可。郭采薇与皮识草急忙敲响云台木梆招呼众人抢收，木童臂短一时忙不过来；若过客顺手帮着按品性分筐卷帘，便能在忙乱里亲眼见识百草药王谷炮制晾晒的细密规矩。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种至夏至午后行经丹穴晒药云台，见西南云头骤暗、木梆急响且满坡竹匾待收时触发。",
+        "beats": [
+          "豆大雨点尚未砸下，山风先掀翻了坡脚两领竹匾，几只翻帘木童咯吱转腰忙着合拢竹盖。",
+          "郭采薇高声提醒先抱东坡最怕淋水的青鸾朱心参入干燥石窑，再给西坡粗根盖上桐油篷布。",
+          "沈百草拎着宽檐竹笠站在窑门口接筐，顺手把一撮被风吹混的嫩芽挑出归类，连眼皮都没抬。"
+        ],
+        "choices": [
+          "抢抱最娇贵的朱心参竹匾快步送进石窑，注意护住参须不被衣袖刮断。",
+          "帮皮识草扯开桐油篷布压紧四角石块，护住西坡几十匾普通解瘴山草。",
+          "借法力或身法替行动迟缓的翻帘木童理顺卡住的竹轨，加快全坡收帘进度。"
+        ],
+        "consequence": "雨停后云台重现晴光，搭手护药者会分得一碗热腾腾的姜枣压惊茶与少量品相完好的晒干药片，还能记下朱心参“见风返潮即失三成温气”的实用保存法。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao",
+          "archetype.nanman.guo_caiwei",
+          "archetype.nanman.pi_shicao"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          8,
+          9
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "wy-v09-fac-016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹穴云台抢收阵雨",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "翻帘木童收药匾",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "朱心参避雨入窑",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.cuijiang_medicine_raft_rapids",
+      "title": "翠江竹筏急药顺流渡",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "faction_id": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "上游汛雨初起，姜疏竹掌竹筏押清暑急药过三道暗礁，魔道散修谭照河撑乌木单筏前导探水，正魔并肩不争风头。",
+      "content_core": "小满至芒种江水渐涨，灵渊翠江由峡入阔的翠江竹筏总埠晨雾未散，一筏送往下游避瘴渔村的清暑药包须在午时涨潮前越过三道暗礁急滩。翠江净瘴竹筏门元婴长老姜疏竹光脚穿棕绳草鞋，扛起铜箍斑竹长篙稳坐尾舵，凭江水拍石的闷响辨暗礁深浅；前面半箭之地，翠江独行魔道散修谭照河撑一叶乌木单筏替药船探流引路，嘴里虽仍吆喝得野气，竹篙每次点礁都精准替后筏错开漩涡。安泊舟与蓝渡竹忙着给药捆加贴轻筏顺流符与避潮油纸，总埠不拦顺路借渡的客商，只叮嘱上筏莫乱移重心，遇急弯低身扶紧竹栏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满至芒种清晨在翠江竹筏总埠候船，见姜疏竹与谭照河正准备发筏押运下游急药时可搭船同行。",
+        "beats": [
+          "解缆离埠不过三里，峡口江声陡然变浑，谭照河在前头高举乌木篙斜指左岸，喊了一声“暗石冒尖，靠右三尺”。",
+          "姜疏竹稳踩竹排不动声色，铜箍斑竹篙轻点浪脊借力一折，整排药筏贴着回水稳稳滑过漩涡边缘。",
+          "过完第三道险滩，江面豁然开阔，两岸苇丛飞起两只巡堤玉獭，谭照河抛过一壶烈姜酒给后筏祛湿，掉头又去迎下一趟客货。"
+        ],
+        "choices": [
+          "蹲稳筏中帮蓝渡竹拽紧药捆麻绳、及时压住被浪花掀角的防潮油纸。",
+          "向姜疏竹请教听江声辨暗礁的诀窍，顺便记下翠江汛期各埠的停航暗记。",
+          "在下游靠岸卸药时替谭照河垫付两碗码头热面，听这位魔道散修吐槽几句江上趣事。"
+        ],
+        "consequence": "搭筏顺渡者可免去大半水路船资并直抵下游水镇或渔埠；与姜疏竹、谭照河并肩过滩后，日后在翠江沿线叫筏托运药材，筏工多半愿留头班空位。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_bamboo_raft_pier",
+          "loc.nanman.qinglian_water_town"
+        ],
+        "npcs": [
+          "npc.nanman.jiang_shuzhu",
+          "npc.nanman.tan_zhaohe",
+          "archetype.nanman.an_bozhou",
+          "archetype.nanman.lan_duzhu"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          7,
+          8
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_bamboo_raft_sect",
+          "sect.nanman.cuijiang_bamboo_raft_wanderers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江竹筏急药顺渡",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "乌木单筏探暗礁",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "听江声辨险滩",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.cuijiang_flame_raft_flood_rescue",
+      "title": "翠江梯田燃篙夜护堤",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_terraced_waterlanes",
+      "faction_id": "sect.nanman.cuijiang_flame_raft_guild",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 1,
+      "summary_compact": "暴雨冲松灵渊翠江梯田水巷竹闸，翠江燃篙帮大当家龚撑涛率众撑火筏逆流清倒木、修竹傀，护住沿岸稻田与百姓。",
+      "content_core": "小暑与大暑连日暴雨时，灵渊翠江水位骤涨，翠江梯田水巷的连筒提水竹傀易被上游冲下的断木卡死，一旦水闸溃口，整片青香米梯田都将遭淹。危急夜色里，最先出动的往往是魔道帮派翠江燃篙帮：大当家龚撑涛腰系靛蓝短褂，拄一根燃起赤暖火光的炭黑灵竹长篙，带时暖滩与于撑峰撑火筏逆流顶进水巷。燃篙烈焰不烧民舍竹篱，专烤干湿滑水藻、照亮浑浊水下卡死的断枝。正道竹筏门的常润田与本地木匠娄巧木也披蓑衣在堤上抛绳接应。过客若路过水巷避雨，可借手头器械或身法助清倒木，亲见南蛮魔道帮派护民守土的炽烈义气。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑至大暑暴雨夜留宿翠江梯田水巷，听见上游竹梆连敲示警、赤色火筏逆水冲进水巷时触发。",
+        "beats": [
+          "浑黄洪峰拍打竹闸发出闷响，三架连筒提水竹傀被一截带枝老杉卡住齿轮，堤岸青香米田开始漫水。",
+          "龚撑涛大喝一声横篙顶住火筏船头，炭黑灵竹冒出稳稳赤火驱开雨雾，时暖滩翻身下水把麻绳套上断木。",
+          "堤上娄巧木趁空隙楔入新竹销，随着堤上众农与帮众合力拉绳，卡死的断杉终于顺渠滑走，水闸重归畅通。"
+        ],
+        "choices": [
+          "抓起堤边粗麻绳与水巷农人齐力拽出卡闸断杉，再帮娄巧木抢修受损的提水竹傀。",
+          "跃上火筏替龚撑涛撑伞挡住横扫雨帘，以灵力帮稳船尾重心好让他腾手点篙分流。",
+          "留在高坡替几户临水老弱搬移米缸与鸡笼，烧起一灶热姜汤等抢险众人上岸驱寒。"
+        ],
+        "consequence": "雨歇天明后，梯田稻苗得以保住，龚撑涛虽嘴硬不爱听谢词，仍会塞给搭手者一包烤透的江鱼干与燃篙帮的水路照应木牌；帮搬家什者则会收到农家新舂的翠江青香米。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_terraced_waterlanes",
+          "loc.nanman.cuijiang_bamboo_raft_pier"
+        ],
+        "npcs": [
+          "npc.nanman.gong_chengtao",
+          "archetype.nanman.chang_runtian",
+          "archetype.nanman.shi_nuantan",
+          "archetype.nanman.lou_qiaomu"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          10,
+          11
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_flame_raft_guild",
+          "sect.nanman.cuijiang_bamboo_raft_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江梯田燃篙护堤",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "暴雨清闸修竹傀",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "炭黑火筏逆流抢险",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.honey_orchard_smokeless_harvest",
+      "title": "百花蜜林坞无烟摇灵蜜",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_honey_orchard",
+      "faction_id": "sect.nanman.danxue_amber_apiary_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "百花回春蜜林坞严禁烟熏明火，薛怀枝携七只陶泥试蜜勺与蜂农用花露轻抚灵蜂只取满脾余蜜，试调平价温蜜解瘴膏。",
+      "content_core": "谷雨与立夏之间，丹穴药谷东侧的百花回春蜜林坞满山回春蜜藤花齐放，温顺的丹穴百花灵蜂嗡嗡往来木箱。此坞立有一条雷打不动的护蜂规矩：入谷严禁携带明火、艾烟或浓烈酒气，取蜜绝不烟熏逼蜂。丹穴百花酿蜜院首席药农薛怀枝腰别七只大小各异的陶泥试蜜勺，与庞分蜜、卞采蜜、余栖花以清水花露轻洒蜂脾，待灵蜂自行退让半寸，方用竹刀割下封蜡满格的多余蜜脾，恒常留足四成越夏蜂粮。割蜜罢，薛怀枝常在凉棚支起温水石钵，试调给凡人孩童也能咽得下的不苦温蜜解瘴膏，行客路过常被招呼尝上一勺新蜜评味。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "谷雨至立夏晴日走进百花回春蜜林坞，先在坞口清水池洗净手腕烟火气后，见凉棚正割新蜜即可上前搭话。",
+        "beats": [
+          "几只百花灵蜂绕着来客衣袖轻嗅两圈，确认无酒气烟味后便折回花藤，满坡只余低沉安稳的振翅声。",
+          "薛怀枝解下腰间陶泥勺逐箱挑出半滴琥珀新蜜，眉头轻皱，嘀咕这批苦根花蜜带三分涩底、怕村里娃儿喝着撇嘴。",
+          "庞分蜜搬来新研的陈皮粉与青莲露，邀旁观旅人一起尝味，看添几分回春蜜藤花浆才压得住药苦又不泄解瘴效用。"
+        ],
+        "choices": [
+          "接过干净竹片帮试七味新蜜的苦甜层次，给薛怀枝出主意微调平价温蜜解瘴膏配比。",
+          "帮卞采蜜和余栖花把割好的蜜脾稳稳装进双层避蚁陶罐，顺手换一葫芦新摇的百花回春蜜。",
+          "随蜂农巡查花谷西坡一趟，修补被山鼠啃松的木蜂箱底板，学一学如何看蜂群动向判晴雨。"
+        ],
+        "consequence": "帮试药膏配比者会获赠两盒刚定型的温蜜解瘴膏，走南蛮湿林极合用；修箱换蜜者则能带走一葫芦纯正灵蜜，并学会雨林里辨认灵蜂饮水寻清泉的小窍门。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_honey_orchard"
+        ],
+        "npcs": [
+          "npc.nanman.xue_huaizhi",
+          "archetype.nanman.bian_caimi",
+          "archetype.nanman.pang_fenmi",
+          "archetype.nanman.yu_qihua"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          5,
+          6
+        ],
+        "factions": [
+          "sect.nanman.danxue_amber_apiary_sect",
+          "sect.nanman.danxue_honey_herb_lodge"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "蜜林坞无烟摇灵蜜",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "七只陶泥试蜜勺",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "温蜜解瘴膏试味",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.walking_medicine_trees_night_migration",
+      "title": "生春挪步古药树夜迁道",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.shengchun_outer_cottages",
+      "faction_id": "wy-v09-fac-023",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 1,
+      "summary_compact": "大暑暴涝前夕数株生春挪步古药树拔根缓步移往高坡避洪，鹿青折领灵鹿清道，劝行旅熄火让路并扶正界石。",
+      "content_core": "大暑沧涛涌至立秋之间，南蛮深谷偶发闷雷山洪。雨势未坠前两夜，栖于丹穴药谷与生春谷外谷草庐低洼处的几株生春挪步古药树便会提前察觉地脉潮涌，缓缓抽出深扎湿泥的老根，借微弱月色沿坡缓步迁往干爽高台。古树行进缓慢沉稳，树冠每抖一次便洒下细碎药香与旧皮。万妖圣庭青木脉长老鹿青折与灵鹿饮泉亭的刁润枝会提前在山道挂起青布示警旗，驱引丹穴饮泉灵鹿群在前衔草探路。规矩明晰：凡遇药树夜迁，行旅须立时熄灭明火、退入坡侧草丛静候半个时辰，绝不可趁机砍折树枝或捡抢尚带泥汁的新根；待树群安稳扎根高坡，留守者方可拾起自然脱落的避洪药树老皮，并顺手扶正被树根顶歪的山径路碑。",
+      "content_secret": "挪步古药树每次拔根夜迁后留下的旧土窝底，三刻内会渗出一滴极淡的迁窝木脉清液。万妖圣庭灵鹿脉专借此液气味校准南蛮百里山洪暗脉的细微改道，并在鹿脉测洪暗记木简上重新划定来年山民建屋与采药的安全高线；此事从不向逐利商行明言，只防有人掘坑争抢反毁山脉水眼。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "tiandao_judge"
+        ]
+      },
+      "body_json": {
+        "trigger": "大暑至立秋闷热无风之夜行经生春谷外谷草庐至灵鹿饮泉亭山径，见路口挂青布旗且泥土发出低沉舒展声时触发。",
+        "beats": [
+          "鹿青折轻敲手杖示意夜行商客收起火把，三头角挂露珠的灵鹿从雾里走出，低头轻嗅前方湿泥试探承重。",
+          "五株合抱古药树迈开纠结老根缓步上坡，药叶摩挲沙沙作响，青茶老树灵在谷口远远垂枝遥相呼应。",
+          "一株年幼药树跨过溪沟石阶时根须打滑压歪了指路界碑，刁润枝急忙取来麻垫垫住尖石免刮伤树皮。"
+        ],
+        "choices": [
+          "熄灭火折退到坡侧静观古树全数登高，待林风恢复平静后再上前扶正倾倒的山径界石。",
+          "帮刁润枝抱来干草与柔藤铺在湿滑石阶上，替那株打滑的幼药树稳住落脚处。",
+          "待树群安稳扎根后，征得鹿青折点头才俯身拾取两片自然抖落的避洪药树老皮作护身药材。"
+        ],
+        "consequence": "守礼让道并护树扶碑者，次日山洪暴发时能提前得到灵鹿引路绕开滑坡险段；经允许拾得的避洪药树老皮可煎汤辟湿毒，亦可送交青鸾百药城换取公道诊金。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.shengchun_outer_cottages",
+          "loc.nanman.danxue_herb_drying_terrace",
+          "loc.nanman.linglu_spring_rest"
+        ],
+        "npcs": [
+          "npc.nanman.lu_qingzhe",
+          "npc.nanman.qingcha_laoshuling",
+          "archetype.nanman.diao_runzhi"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          11,
+          12
+        ],
+        "factions": [
+          "wy-v09-fac-023",
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 5,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 3
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "挪步古药树夜迁道",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "熄火让道避洪树",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "灵鹿夜引古药树",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.jianmu_canopy_basket_patrol",
+      "title": "建木云驿绞盘巡林信",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_canopy_skybridge",
+      "faction_id": "sect.nanman.jianmu_trial_grove_office",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 2,
+      "summary_compact": "处暑白露山风起于太古建木树冠层，鹤鸣秋验检绞盘渡篮与人妖边界林契，行客助稳索道护住跨族乐谱草笺。",
+      "content_core": "太古建木树冠层吊桥云驿悬于句芒林百丈高空，全靠建木树冠吊桥绞盘渡篮机巧上下转运人妖互市书信与轻便物产。处暑与白露交替时高空横风骤烈，万妖圣庭灵禽脉元婴大妖鹤鸣秋清傲守时，正按例核验本月九歌琴阁与万妖圣庭互换的乐谱抄件及境界契文。一股突如其来的峡谷乱流斜扑吊桥，将半空升至中段的藤编渡篮吹得剧烈摇晃，绳索眼看要在铜轮槽口脱位。凤栖梧及时掠空扶住外侧缆绳，桥上行客若搭手压紧绞盘木闸、护住散出的宣纸草笺，便能见识建木树冠百鸟迎风归巢的壮阔景象，也令素来严苛守时的鹤鸣秋另眼相看。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "处暑至白露风起时登临太古建木树冠层吊桥云驿，见藤编渡篮在横风中剧烈摆荡、绞盘铜轮发出尖鸣时触发。",
+        "beats": [
+          "百丈高空云絮横飞，绞盘渡篮斜撞在建木粗杈上，一只防潮漆筒卡在篮边摇摇欲坠，里头装着凰九歌与琴阁往来手稿。",
+          "鹤鸣秋沉声喝令桥头守卒莫松主索，双袖蓄力稳住风压，凤栖梧展袖凌空托住渡篮底架。",
+          "狂风只持续十余息便转作清朗秋气，数十只彩羽山禽顺气流掠过吊桥，漆筒丝毫无损地递回桥台。"
+        ],
+        "choices": [
+          "果断压紧绞盘止退木闸并配合守卒匀速回拉副索，稳稳把渡篮拽回桥台。",
+          "疾步抄起藤网接住从篮隙滑出的一页乐谱草笺，双手交还鹤鸣秋而不擅自翻阅。",
+          "待风歇后帮检查磨损的藤索接口，顺便向凤栖梧请教高空辨风向的飞遁心法。"
+        ],
+        "consequence": "稳索护筒者可得鹤鸣秋亲签的一枚云驿通行羽筹，免去下回登建木云驿候审的繁琐流程；克己交还手稿者更会赢得灵禽脉敬重，获准在观云台远眺整片句芒林海。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_canopy_skybridge",
+          "secret.nanman.jianmu_elder_trial_grove"
+        ],
+        "npcs": [
+          "npc.nanman.he_mingqiu",
+          "npc.nanman.feng_qiwu",
+          "npc.nanman.huang_jiuge"
+        ],
+        "seasons": [
+          2
+        ],
+        "solarTerms": [
+          13,
+          14
+        ],
+        "factions": [
+          "sect.nanman.jianmu_trial_grove_office",
+          "wy-v09-fac-023"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木云驿绞盘巡林",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "横风稳索护渡篮",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "人妖云驿书信契",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.redcliff_tavern_tide_feast",
+      "title": "赤崖酒肆潮舞烤鱼宴",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.honglian_redcliff_tavern",
+      "faction_id": "wy-v09-fac-015",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "红莲无羁谷赤崖酒肆晚潮拍壁，夏折浪赤足系铃与远海船长烤鱼碰碗，比刀只削鱼鳞不伤人，不欺寒门渔汉。",
+      "content_core": "夏至与处暑海风炽爽的傍晚，归墟南港东侧红莲赤崖半腰的敞篷石壁酒肆炭火通红。红莲无羁谷南港船契堂女执事夏折浪赤足系铜铃、斜插红珊瑚簪，正与伍炽崖、余归帆及刚卸完货的远海船长围火翻烤海鱼、痛饮赤崖烈米酒。石壁上挂满手绘暗礁水文图与外海凶寇木牌，席间魔道气息炽烈自在，规矩却极讲究分寸：想较量刀法只准在礁石空地比谁削鱼鳞更快更净、或谁稳踩浪头不泼洒碗中酒，绝不借酒欺压岸边寒门渔汉，也不强拉不饮烈酒的过客拼杯。臧五音抱芦笙吹起粗犷海谣，外客投一枚寻常灵石添盘烤贝，便能凑进火堆旁听满耳朵南洋航路奇闻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至或处暑傍晚登临红莲无羁谷赤崖酒肆，听见海浪拍崖混着烤鱼焦香与芦笙调时可自由落座。",
+        "beats": [
+          "伍炽崖翻转铁叉洒上一把南港粗海盐与赤皮药姜末，滚烫油脂滴进炭盆激起一阵欢呼。",
+          "夏折浪足踝铜铃清响，拔出赤崖潮舞红莲刀在半空挽出一道细巧刀花，三息间把一条海鲈的鳞片刮得干干净净，鱼肉丝毫未破。",
+          "老渔汉指着石壁水文图说起外海一处新冒出的浅滩暗礁，余归帆立刻取炭笔当众补记进公用航图。"
+        ],
+        "choices": [
+          "应夏折浪兴致下场比一比削鱼鳞或端酒踏浪的巧劲，以技会友不论输赢。",
+          "端一碗热茶或半碗烈米酒坐到水文图旁，请老船长讲南洋航线避开海寇与怪流的实招。",
+          "买两串烤海鱼分给在酒肆外修补渔网的寒门渔童，再向臧五音讨教两句南溟渔歌。"
+        ],
+        "consequence": "刀巧或步稳者能博得红莲弟子满堂喝彩，换得一枚红莲船契堂减免护航费的赤铜信牌；细听水文图者可抄下几处避礁暗记，日后出海省去不少绕路风险。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.honglian_redcliff_tavern",
+          "loc.nanman.guixu_south_port"
+        ],
+        "npcs": [
+          "npc.nanman.xia_zhelang",
+          "archetype.nanman.wu_chiya",
+          "archetype.nanman.yu_guifan",
+          "archetype.nanman.zang_wuyin"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          9,
+          13
+        ],
+        "factions": [
+          "wy-v09-fac-015",
+          "sect.nanman.honglian_port_escort_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤崖酒肆潮舞烤鱼",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "红莲削鳞比巧刀",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "石壁暗礁水文图",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.guixu_south_port_sea_lantern_song",
+      "title": "归墟南港归航放海灯",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_sailor_stele_quay",
+      "faction_id": "sect.nanman.honglian_port_escort_court",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "远洋云舟归泊南港望归人龙碑栈之夜，水手与南溟唱潮贝灵共唱水歌、放流竹编星蝶海灯，告慰守航故人与海龙。",
+      "content_core": "秋分澄霄明与冬至岁灯夜前后，南蛮终年不冻的归墟南港迎来远洋大船归航。此处是灵渊翠江入南溟暖海的新月海港，与中天星桥归墟云渡毫无干系。每当船队平安泊靠南港望归人龙碑栈，水手家属、红莲船契堂的夏折浪、董船契与赤珊长鞭水寨的安挽涛都会齐聚石碑前，在竹编星蝶海灯内点上耐风海脂烛，逐盏放流暖海。浪尖浮起几群温顺的南溟唱潮贝灵与暖潮白豚，顺着水手低沉悠长的水歌拍击潮声，共同祭谢当年风暴里并肩救护船队的海龙与未归船工。海灯只寄平安与思念，严禁借机抛掷杂物，行客可在栈口免费领一盏素灯寄念远方亲友。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋分或冬至夜漫步南港望归人龙碑栈，见满港云舟卸帆亮灯、栈口摆放竹编星蝶海灯时自然加入。",
+        "beats": [
+          "人龙共名石碑前摆着新剥的暖潮丹荔与清酒，安挽涛挨个擦净碑面上被海盐蚀糊的旧名字。",
+          "第一排海灯顺退潮滑入碧黑海面，几只南溟唱潮贝灵开合珠壳和出清越海声，水手们跟着起调唱起《归帆歌》。",
+          "远处海面跃起两头暖潮白豚，轻轻用吻部把一盏险些被暗浪打翻的小海灯顶回稳水带。"
+        ],
+        "choices": [
+          "在栈口领一盏竹编星蝶海灯写下惦念之人的平安愿，顺着暖潮轻轻放入海面。",
+          "帮董船契与水手家属搬运清酒果盘，细读人龙共名碑上刻着的人族与海龙合力渡风往事。",
+          "坐上石栈台阶跟着老水手轻哼归航水歌，顺便与返港船工打听南溟外海各岛近况。"
+        ],
+        "consequence": "放灯寄愿者心里积郁的乡愁或挂念渐趋安稳，栈口阿婆多半会塞来一串甘甜的暖潮丹荔；细听水手闲谈则能收获一两条关于南溟商岛风向与集市日期的鲜活情报。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nangang_sailor_stele_quay",
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.nanming_sea_altar"
+        ],
+        "npcs": [
+          "npc.nanman.xia_zhelang",
+          "archetype.nanman.an_wantao",
+          "archetype.nanman.dong_chuanqi"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          15,
+          21
+        ],
+        "factions": [
+          "sect.nanman.honglian_port_escort_court",
+          "sect.nanman.redcoral_whip_fleet"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "归墟南港放海灯水歌",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "人龙共名碑归航夜",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "暖海星蝶灯会",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.south_port_nanyang_cargo_fair",
+      "title": "南港云舟坞外海奇货市",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.guixu_south_port",
+      "faction_id": "sect.nanman.guixu_south_port_shipping_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "南洋远航云舟靠泊归墟南港卸下海贝、沉木与丹荔，与南蛮百药、织梦灵丝公平过秤验契，行客可淘外海海图或观造船。",
+      "content_core": "谷雨南风稳与寒露海面清的两个航季，归墟南港与南港云舟造船坞白日里人声鼎沸。远航南洋的商舟降下帆索，归墟南港赤崖悬臂吊货木机吱呀转动，成箱避瘴暖眼海灵藻、外海珠贝与温润沉木被吊上石埠，换装南蛮本地的青鸾百药、竹编灯与织梦灵丝。归墟南港海贸船行会的齐稳龙在坞边查验云舟龙骨防蛀漆，红莲船契堂的董船契与邬破浪则公正核对货单秤码：本港严禁强买强卖与夹带劣货，散客哪怕只买半斤晒干海灵藻或一卷拓印旧海图，也能与大商行享同价公平过秤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "谷雨或寒露白日行至归墟南港码头或南港云舟造船坞，见悬臂吊货木机连转、外海奇货摊位摆开时开启。",
+        "beats": [
+          "水手喊着南洋号子推下成筐红皮丹荔，空气里咸腥海风混着晒药干香与桐油漆味。",
+          "齐稳龙敲着一艘刚返航云舟的船底龙骨，指着一处被暖海螺虫咬出的浅坑教年轻船匠调配避虫药漆。",
+          "码头西头旧货摊上，一名退船的老舵手摆出几只温润珊瑚杯和半卷字迹泛黄的外海潮汐手抄本。"
+        ],
+        "choices": [
+          "在公平货市用灵石或随身山产换一批外海干货、海灵藻或那半卷实用潮汐手抄本。",
+          "留步观看齐稳龙修补云舟龙骨，帮递桐油刷子并顺势打听定做或搭乘远海云舟的行规。",
+          "帮董船契核对两笔语言不通的外海客商账目，赚一顿丰盛的码头海鲜粉与一份船行引荐信。"
+        ],
+        "consequence": "淘得潮汐手抄本或学懂造船避虫漆者，日后乘船走南溟航路不易误触浅礁与潮汛；帮核账目结识船行会后，寄运跨海行李可获稳妥仓位。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.guixu_shipyard_docks"
+        ],
+        "npcs": [
+          "archetype.nanman.qi_wenlong",
+          "archetype.nanman.wu_polang",
+          "archetype.nanman.dong_chuanqi"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          5,
+          16
+        ],
+        "factions": [
+          "sect.nanman.guixu_south_port_shipping_guild",
+          "sect.nanman.honglian_port_escort_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "南港云舟坞外海奇货",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "悬臂吊货公平市",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "南洋海图淘货",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.bizhang_wharf_prestorm_muster",
+      "title": "避瘴渔埠飓前收帆令",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.bizhang_fishing_wharf",
+      "faction_id": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 1,
+      "summary_compact": "飓风将临前，避瘴守涛剑亭亭主贺浪平对照右臂潮汐刻度尺吹响收帆螺号，率众迎回漏水渔船并在风雨中分姜汤。",
+      "content_core": "大暑与处暑之间海面易生急飓。每当西南海天压起铅灰低云、海鸟贴水急飞，南蛮避瘴渔埠的避瘴守涛剑亭元婴亭主贺浪平便会撸起袖子，对照右臂刻画的潮汐刻度尺测算浪峰时辰，亲手吹响三长两短的收帆海螺号。听见号声，不论正道剑亭弟子乐望潮，还是平日爱逞强的魔道散修渔汉强逐浪，全都放下门户之见冲向木栈：修为高者驾舟迎出防波堤拖回搁浅或漏水的小舢板，留在岸上的人则给渔屋门楣加贴青莲避瘴清息符、用粗棕绳把空船绑牢石桩。风头最紧那两个时辰，剑亭檐下支起大锅滚着热姜鱼汤，凡入埠避风者人人有份。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑至处暑白日身在避瘴渔埠，忽见海面沉闷起黑云、避瘴守涛剑亭吹响三长两短海螺号时触发。",
+        "beats": [
+          "贺浪平按住腰间避瘴守涛青浪剑纵身跃上引水快艇，高喊“外湾还有两只收网小舢板未归，会水的随我出堤”。",
+          "强逐浪骂了声这老风来得真刁，一把扯过粗缆跳进浅水，帮一名瘸腿渔翁把盛满活鱼的木舟推上高坡。",
+          "急雨砸落木栈时，最后一艘漏水舢板在青浪剑气劈开的窄波道里稳稳靠岸，檐下姜汤香气正扑面而来。"
+        ],
+        "choices": [
+          "随贺浪平驾艇出防波堤接应外湾渔船，在浪涌里抛缆稳舵护人平安回埠。",
+          "留在岸上帮强逐浪与乐望潮加固渔船缆绳、抢挂避瘴清息符并安置湿透的老小。",
+          "帮忙照看避风棚里的炭火姜汤锅，替刚上岸浑身发抖的渔民舀热汤、拧干湿衣。"
+        ],
+        "consequence": "无论出海迎船还是岸上护民，风雨停后渔埠众人皆念情分：贺浪平会传授两招观云识海飓的扎实经验，渔民常悄悄送来一篓刚晒好的咸鱼干或贝壳挂饰。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.bizhang_fishing_wharf"
+        ],
+        "npcs": [
+          "npc.nanman.he_langping",
+          "archetype.nanman.yue_wangchao",
+          "archetype.nanman.qiang_zhulang"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          11,
+          13
+        ],
+        "factions": [
+          "sect.nanman.bizhang_fisher_watch_pavilion",
+          "sect.nanman.qinglian_miasma_lamp_patrol"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "避瘴渔埠飓前收帆",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "三长两短收帆螺号",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "潮汐刻度尺测飓",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.warm_current_cave_lowtide_dive",
+      "title": "暖眼珊瑚窟退潮三闪规",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "secret.nanman.nangang_warm_current_sea_cave",
+      "faction_id": "wy-v09-fac-015",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 3,
+      "summary_compact": "大暑朔望大潮退至最低线的半个时辰，南港暖眼珊瑚海窟显露拱门，红莲弟子守铜灯标立铁规：连闪三下必返航。",
+      "content_core": "归墟南港外三十里珊瑚礁盘之下卧着南港暖眼珊瑚海窟，平日整座海窟沉于碧波三十丈以下，唯有大暑沧涛涌与朔望大潮退至最低线的半个时辰里，外礁裂缝方露出可容元婴修士御水潜入的天然拱门。窟内深海泉眼不断涌出暖流，岩顶倒挂赤红暖珊瑚与避寒明珠，砂床偶嵌远海漂来的沉木与避瘴暖眼海灵藻。红莲无羁谷并不独霸窟产，夏折浪与邬破浪、安挽涛在礁口立下耐浪红铜灯标，只申一条救命铁规：潮线回涨前两刻灯标会连闪三下，届时不论手头还剩几枝奇珍都必须立刻出窟；贪恋深窟暖眼硬扛回潮者，极易被暗涌卷进深渊。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑朔望最低潮时乘舟抵南港暖眼珊瑚海窟外礁，修为达元婴或有熟水性同行者接应、愿守红铜灯标三闪铁规即可下潜。",
+        "beats": [
+          "潮水退尽露出湿滑黑礁，暖眼泉水顺拱门渗出淡淡热雾，夏折浪敲响铜标重申“见三闪即退，莫拿命换珊瑚”。",
+          "潜入窟内暖流温润清澈，成簇赤红暖珊瑚映亮岩壁，几条无害彩鳞海鱼穿梭在避瘴暖眼海灵藻间。",
+          "半个时辰将尽，窟口耐浪红铜灯标准时连闪三道明红光束，一名外域寻宝客仍在深砂里硬抠沉木，暗涌已开始在拱门打旋。"
+        ],
+        "choices": [
+          "见灯标首闪便果断收手，只带走顺手采得的暖眼海灵藻与一小枝断落赤珊瑚安稳出窟。",
+          "顺路拉住那名贪恋沉木险些错失返程的寻宝客，合力顶着初起回潮脱出拱门。",
+          "不下深窟，留在外礁舟上帮邬破浪盯紧潮位木尺与灯标油芯，接应潜水上浮的众人。"
+        ],
+        "consequence": "知止守规者每次都能安稳带回少量暖海灵材与好名声；救下贪心寻宝客者常得对方羞愧致谢并分赠半块避寒沉木，守舟盯尺者则赢得红莲护航堂的实在交情。"
+      },
+      "bind_json": {
+        "locations": [
+          "secret.nanman.nangang_warm_current_sea_cave",
+          "loc.nanman.guixu_south_port"
+        ],
+        "npcs": [
+          "npc.nanman.xia_zhelang",
+          "archetype.nanman.wu_polang",
+          "archetype.nanman.an_wantao"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          11
+        ],
+        "factions": [
+          "wy-v09-fac-015",
+          "sect.nanman.redcoral_whip_fleet"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownSeasons": 2
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "暖眼珊瑚窟三闪规",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "大暑退潮入海窟",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "红铜灯标催返航",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.qingluan_pass_caravan_tea_swap",
+      "title": "青鸾渡关东市药商拼船",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.qingluan_pass_market",
+      "faction_id": "sect.nanman.herb_brocade_clans",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "寒露连阴雨令山道泥泞，北地药商、四海云驿司书与翠江筏客在青鸾渡关东市拼船改走水路，顺路押契可赚茶资与见闻。",
+      "content_core": "寒露雁南渡至立冬前后，南蛮北缘偶有缠绵秋雨，青鸾渡关东市的石板驿道湿滑难行，北地来的药商车队满载陈皮老茶砖、青鸾岭赤皮药姜与药染布匹，一时卡在关市走不了陆路。四海云驿分馆的盛青囊拿算盘把三家小商货单并作一处，请来熟水路的魔道独行筏客谭照河与青鸾渡船夫拼出一条联排大货筏，改走翠江水道顺行南下。南蛮商路讲究契纸明晰：顺路同行或愿意搭手守夜防潮的散修，只须在茶馆签一页押运短契，既不用交船钱，抵埠后还能领一笔公道茶资与几块越冬暖胃的老茶砖。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "寒露至立冬阴雨天路过青鸾渡关东市茶肆，听见北地药商正与盛青囊、谭照河商议陆改水拼船时触发。",
+        "beats": [
+          "茶馆檐水滴成珠帘，盛青囊拨动算珠算清各家吨位，叮嘱最怕返潮的陈皮老茶砖必须垫双层竹篾架高。",
+          "谭照河叼着半截甘草根扫一眼货捆，直言走水路快三日，唯独夜泊江弯时得多留双醒目眼睛防野狸子偷咬油纸包。",
+          "一名东苍小药商笑呵呵给同桌每人添上热姜茶，说起今年东苍与西荒药市上南蛮药姜卖得紧俏。"
+        ],
+        "choices": [
+          "签一页押运短契随联排货筏顺流南下，夜泊时轮值照看防潮油布赚一程船资与茶砖。",
+          "不跟船南下，只在关市茶桌以本地山路见闻换取北地商客口中东苍、西荒的近季消息。",
+          "帮小药商挑拣几块发潮起斑的姜片单独晾开，避免一篓次货捂坏整舱药材。"
+        ],
+        "consequence": "随筏押契抵达下游埠头者可稳收公道茶资与陈皮老茶砖；留桌闲聊或帮拣湿姜者虽无重酬，却能顺手结下四海云驿分馆与外域行商的善缘。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qingluan_pass_market",
+          "loc.nanman.qingluan_cloud_post_hall"
+        ],
+        "npcs": [
+          "archetype.nanman.sheng_qingnang",
+          "npc.nanman.tan_zhaohe"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          16,
+          18
+        ],
+        "factions": [
+          "sect.nanman.herb_brocade_clans",
+          "sect.global.four_seas_cloud_post_network",
+          "sect.nanman.cuijiang_bamboo_raft_wanderers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青鸾关东市药商拼船",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "雨季陆改水押茶契",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "陈皮老茶砖水运",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.qingming_bamboo_loft_rain_tea",
+      "title": "青冥竹楼听雨煮雾茶",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.qingming_shanshen_col",
+      "faction_id": "sect.nanman.qingming_windbell_hermitage",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "急雨突降青冥云嶂竹海古祠坳，避雨旅人在竹楼檐下听风铃、烘断云岭雾崖茶，与楚念荷隔茶烟慢话家常待雨歇。",
+      "content_core": "清明至立夏之间，青冥云嶂竹海古祠坳午后常落急雨，山雾顷刻吞没竹径。古祠旁供过客歇脚的悬脚竹楼素来敞门不锁，青冥风铃护林庵的于听岚与伏青风在炉膛留着未熄的竹炭，墙角码着一罐断云岭雾崖茶与几件干净麻布披肩。刚巡完上游灯柱的灵渊青莲宗巡使楚念荷时常恰巧在此避雨：她解下发尾湿透的青莲子穗放在火边轻烘，指节沾着雨气却从容安静。檐下青冥听风竹风铃被急雨撞得叮当乱响，楼里只余炭火噼啪与水壶初沸声。不必急着赶路，也无须客套寒暄，两人隔着一炉清冽茶烟分一碟烤笋干，静等雨势转小、听窗外新笋拔节。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清明至立夏午后行经青冥云嶂竹海古祠坳突遇急雨，登悬脚竹楼避雨时自然相遇，独行或携伴皆宜。",
+        "beats": [
+          "大雨砸在千亩竹叶上响成一片沙沙海潮，楚念荷推开半扇竹窗接了半壶新鲜檐水，回头朝淋湿肩头的来客递过一块干净粗布巾。",
+          "铁壶在竹炭上冒出白气，断云岭雾崖茶入水舒展，于听岚在楼下敲了敲风铃架提醒大家雨要下半个时辰、莫急着冒险滑下湿坡。",
+          "雨点渐疏时，湿润竹林透出几缕斜阳，楚念荷重新系好烘干的青莲子穗，指着窗外一根冒尖的嫩竹笑说这截刚好能给山下阿婆带回去炖汤。"
+        ],
+        "choices": [
+          "接过布巾烤干衣角，替炭炉添两根干竹节，隔着茶烟与楚念荷聊一聊各自走过的山水与平生小愿。",
+          "帮于听岚把被风吹斜的竹风铃绳扣重新系牢，再回炉边静听雨打竹海放空心神。",
+          "取出行囊里带的点心或干果摆上小竹几共享，约定雨歇后顺路结伴走完这段湿滑竹阶。"
+        ],
+        "consequence": "这场不紧不慢的竹楼避雨不带功利盘算，能让疲惫心绪彻底松弛；与同行人或楚念荷多了一段轻暖默契，临别时护林庵常赠一撮烘透的雾崖茶留作路上泡饮。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qingming_shanshen_col",
+          "loc.nanman.duanyun_windbell_post"
+        ],
+        "npcs": [
+          "npc.nanman.chu_nianhe",
+          "archetype.nanman.yu_tinglan",
+          "archetype.nanman.fu_qingfeng"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          4,
+          5,
+          6
+        ],
+        "factions": [
+          "sect.nanman.qingming_windbell_hermitage",
+          "sect.nanman.qinglian_miasma_lamp_patrol"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青冥竹楼听雨煮茶",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "檐下风铃烘雾茶",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "竹海避雨慢话家常",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.ten_tribes_silver_alley_stroll",
+      "title": "十部花街灯下试银饰",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_ten_tribes_street",
+      "faction_id": "sect.nanman.caiyun_hundred_tribes_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "彩云十部花街傍晚暖灯渐亮，旅人与同行者并肩在银铺与药染锦坊挑选草木纹银饰香囊，偶遇街角芦笙对歌笑罚米酒。",
+      "content_core": "春分花盛与秋分风爽的傍晚，九歌歌城中层绵延三里的彩云百族邦十部花街次第点亮五色染布灯笼。银匠康映银的小铺叮当敲出细巧的兰草纹银项圈与耳坠，隔壁采药织锦诗礼世家传人陶锦书正与贾织云整理刚晒好的药染锦帕，把避瘴草药按图腾纹样织进素雅布边。街头飘着五色染饭草蒸熟的竹筒糯米香，拐角处年轻男女吹起芦笙隔街对歌，本地习俗明朗俏皮：对歌赢了博一阵喝彩，输了也不尴尬，只罚喝半碗微甜糯米酒。与心仪同行者或知己并肩走过灯影，替对方挑一枚贴合衣色的银发簪或防潮药囊，是南蛮最熨帖人心的尘世光景。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分或秋分傍晚走入彩云百族邦十部花街，见十部灯笼全亮、银匠锤声与芦笙对歌相和时自然开启。",
+        "beats": [
+          "康映银举起一枚刚打磨妥帖的星蝶纹细银镯对着灯光细看，笑问两位要不要试戴比一比腕围，合手还可当场刻两个小字。",
+          "陶锦书从药染锦坊捧出新裁的青莲色防潮香囊，指着布纹解释哪几道暗线藏着驱蚊香艾、哪几道适合走湿林。",
+          "街口芦笙声忽地转亮，几位彩云青年打趣着抛来一句短山歌邀路过旅人接唱，输赢皆端来温甜米酒相敬。"
+        ],
+        "choices": [
+          "在康映银铺前慢慢挑一对草木纹银饰或护身银扣，亲手替同行人系上或留作互赠信物。",
+          "去陶锦书坊里买两只药染避瘴香囊，顺便听她讲解彩云十部把草药图腾织进衣料的巧思。",
+          "爽快应下街角芦笙对歌，哪怕接得磕磕绊绊也笑着饮下半碗甜米酒，再买两筒五色糯米饭边走边分。"
+        ],
+        "consequence": "灯下试饰与同饮甜酒不带半点催促，往往最能拉近同行彼此心距；带在身旁的药染香囊与银扣既实用驱湿蚊，也是南蛮花街留给旅人的温软念想。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.caiyun_ten_tribes_street",
+          "loc.nanman.jiuge_song_city"
+        ],
+        "npcs": [
+          "npc.nanman.tao_jinshu",
+          "archetype.nanman.kang_yingyin",
+          "archetype.nanman.jia_zhiyun"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          3,
+          15
+        ],
+        "factions": [
+          "sect.nanman.caiyun_hundred_tribes_league",
+          "sect.nanman.herb_brocade_clans"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "花街灯下试银饰",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "药染锦坊选避瘴香囊",
+          "kind": "alias",
+          "weight": 1.1
+        },
+        {
+          "key": "花街芦笙对歌罚米酒",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.qinglian_post_miasma_sunrise",
+      "title": "青莲水镇瘴散初晴步",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.qinglian_water_town",
+      "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "晨雾与湿瘴在最后一盏青莲净瘴灯熄灭前缓缓退去，初晴石桥上巡使卸灯歇息，与早起旅人分饮莲叶清瘴茶闲谈半辰。",
+      "content_core": "雨水与清明之间，灵渊青莲宗治下的青莲水镇夜里常起薄瘴，岸边沿线亮起一排青莲净瘴灯守住河道。待卯时天色透青、最后一缕湿瘴被青莲洗瘴水莲吸尽散开，守夜的灵渊青莲宗巡使楚念荷与邬青挽、常疏荷便会逐盏收熄灯芯。恰逢初晴日头跃出水面，青石拱桥被照得暖融融，早起的莲农摇着乌篷小舟卖露水新摘的莲蓬，岸边茶摊刚沏好第一壶莲叶清瘴茶。此时水镇最清静干净，早起散步的旅人在桥头撞见刚卸下灯笼的守夜巡使，递上一块热炊饼或共饮半盏温热莲露，闲聊几句水色晨光，往往比刻意拜访更添亲近。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雨水或清明卯时初晴漫步青莲水镇河岸石桥，见净瘴灯火逐盏收熄、晨雾退尽露出满池青莲时偶遇。",
+        "beats": [
+          "最后一盏青莲灯芯悄然熄灭，桥面残留的湿气在朝阳里化作极薄的暖烟，水面跃起两尾银鳞小鱼。",
+          "守了一夜河道的楚念荷轻揉眉心，把灯笼挂回竹架，常疏荷从岸边茶摊拎来一只青瓷壶给同门倒上莲叶清瘴茶。",
+          "乌篷船娘摇桨穿过桥洞，随手往桥栏上抛了两只沾露鲜莲蓬，笑着招呼岸上年轻人趁鲜剥着吃。"
+        ],
+        "choices": [
+          "顺手买两块街口刚出笼的米糕递给守夜刚毕的巡使，同倚青石桥栏喝茶看晨舟过桥。",
+          "帮邬青挽把收拢的净瘴灯笼码进避潮木箱，听她讲一讲青莲灯芯与洗瘴水莲互相温养的巧法。",
+          "剥一颗鲜莲蓬独自沿着开满水莲的河岸慢走半里，静享南蛮瘴散初晴的清朗晨风。"
+        ],
+        "consequence": "桥头分糕共茶者会与水镇巡使结下自然熟稔的情分，离开前多半能收到一包干制莲叶清瘴茶；帮收灯笼者则可记下翠江沿线每处净瘴灯亭的夜宿落脚点。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qinglian_water_town",
+          "secret.nanman.qinglian_mist_lotus_pool"
+        ],
+        "npcs": [
+          "npc.nanman.chu_nianhe",
+          "archetype.nanman.wu_qingwan",
+          "archetype.nanman.chang_shuhe"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          1,
+          4
+        ],
+        "factions": [
+          "sect.nanman.qinglian_miasma_lamp_patrol",
+          "wy-v09-fac-007"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲水镇瘴散初晴",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "卯时收熄净瘴灯",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "初晴石桥分莲蓬",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.jumang_vine_bridge_morning_dew",
+      "title": "句芒藤桥晨市共担药篓",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_vine_market",
+      "faction_id": "sect.nanman.crimson_vine_blade_hamlet",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "句芒银苔藤桥早市露气未干，阿星赤脚提蜜罐换银苔芽，纪开岚刚劈开谷口残瘴，众人顺手帮山民重绑断绳药篓。",
+      "content_core": "惊蛰至谷雨清早，句芒银苔藤桥早市上露珠尚挂在古藤叶尖，山民们背着满篓嫩银苔藤芽与鲜山菌赶来换盐米。织星灵蛊宗的苗灵汐赤着脚丫提两罐新蜜在摊前挑选鲜芽喂星蝶，发梢银铃脆响；绛藤斩瘴寨的魔道寨主纪开岚与常劈岚刚扛着弯刀从谷口劈散前夜滞留的残瘴归来，右臂紫藤还带着湿露，却不忘顺手替过桥老人托一把沉篓。行至藤桥中段，山农梅寻露的背篓肩绳突然被湿气泡烂崩断，草药滚了半桥；这一瞬没人多讲客套，阿星弯腰捡药，纪开岚直接扯下腰间备用的韧藤帮结活扣，晨光透树叶洒满吊桥，满是踏实暖意。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "惊蛰至谷雨清晨走过句芒银苔藤桥早市，见背篓肩绳崩断、鲜草滚落桥板时自然遇见。",
+        "beats": [
+          "藤桥微微轻晃，十几捆刚采的银苔藤芽滚向桥边，苗灵汐唤出两只星蝶轻扇微光替梅寻露照出卡进缝隙的小药包。",
+          "纪开岚收刀入鞘，从腰侧抽出浸泡过药汁的紫藤索，三下五除二在篓耳打出一个愈背愈紧的耐磨结。",
+          "梅寻露连声道谢，从怀里掏出还温热的竹叶糯米团硬塞给帮忙的几人，苗灵汐踮脚笑着回递了一小勺山蜜蘸团子。"
+        ],
+        "choices": [
+          "俯身帮梅寻露收拢散落草药并分担半筐走到桥头，顺道向他讨教雨林藤索打结的巧法。",
+          "帮苗灵汐提住装满山蜜的陶罐好让她腾手扶稳药篓，趁早市热闹一起尝一碗桥头米线。",
+          "向纪开岚拱手致意，顺便打听今早谷口哪些山径已劈净残瘴、哪些低洼处仍须绕行。"
+        ],
+        "consequence": "顺手搭把手者能尝到温热蘸蜜糯米团，拿到纪开岚随口报出的当日安全山路图景；与苗灵汐结伴吃过桥头早点后，日后造访织星灵蛊寨也更添熟稔笑语。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jumang_vine_market",
+          "loc.nanman.zhixing_gu_village"
+        ],
+        "npcs": [
+          "npc.nanman.ji_kailan",
+          "npc.nanman.miao_lingxi",
+          "archetype.nanman.mei_xunlu",
+          "archetype.nanman.chang_pilan"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          2,
+          5
+        ],
+        "factions": [
+          "sect.nanman.crimson_vine_blade_hamlet",
+          "wy-v09-fac-020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "句芒藤桥共担药篓",
+          "kind": "primary",
+          "weight": 1.3
+        },
+        {
+          "key": "银苔早市紫藤修绳",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "晨市蘸蜜糯米团",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.linglu_spring_twilight_fireflies",
+      "title": "灵鹿饮泉亭暮色看流萤",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.linglu_spring_rest",
+      "faction_id": "sect.nanman.cuijiang_bamboo_raft_wanderers",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "小暑至白露黄昏灵鹿群赴泉饮水，翠江渡夜萤灵虫顺溪飞起成片星河，旅人与挚友或意中人在亭中轻语分甘蕨米糕。",
+      "content_core": "小暑流萤渡至白露凝瑶液的黄昏，丹穴药谷通往句芒林的灵鹿饮泉亭最为安宁。亭旁青石泉眼清冽甘甜，石栏刻着两句旧嘱：暮色鹿来不惊蹄，亭中轻语莫举火。日落余晖刚褪，成群丹穴饮泉灵鹿便轻踏甘蕨草走下山坡低头饮泉，紧接着成百上千只翠江渡夜萤灵虫从溪苇间缓缓升起，沿着水面飘散成流动的淡青星带。薛怀枝采完晚露常顺道在此歇脚，卫羽声偶也坐于暗处低吹一截极轻的安眠竹笛，刁润枝则在亭角放好一碟温软甘蕨米糕招待守静的旅人。与意中人或知己并肩靠着凉润石栏轻声说话，看流萤停落袖口而不惊飞，满身尘劳皆随晚风散去。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑至白露黄昏行至灵鹿饮泉亭，熄去亮灯轻步入亭静候时触发，尤宜携挚友或心仪同伴同行。",
+        "beats": [
+          "头鹿在泉边警觉嗅了嗅晚风，见亭中人影安静无躁气，便带领三两幼鹿俯首啜饮清泉，水面荡开细碎倒影。",
+          "溪苇丛里先亮起三五点萤火，转眼漫成绵延溪湾的淡青光带，两只温顺流萤轻落在石栏与衣袖边缘缓缓闪灭。",
+          "卫羽声在远处柳荫下吹起极轻的竹韵清露小调，音色低过溪声，既不惊走灵鹿，又衬得暮色格外悠长。"
+        ],
+        "choices": [
+          "与同行同伴并肩倚栏分食甘蕨米糕，借着漫天流萤轻声说起平时藏在心底的一桩心事或约定。",
+          "静手接住一只停在掌心的渡夜萤灵虫，待它歇够自行振翅飞回溪面，顺势调匀呼吸养一夜好眠。",
+          "轻手轻脚给亭角泉槽清理两片落叶，待灵鹿饮毕离去后再向薛怀枝或刁润枝致意道别。"
+        ],
+        "consequence": "静守暮色流萤的旅人可得整夜清澄心境，不生心火焦躁；与意中人在此亭轻声定下的小约，常成为两人日后长途同行时反复念起的温柔念头。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.linglu_spring_rest",
+          "secret.nanman.jumang_ancient_root_spring"
+        ],
+        "npcs": [
+          "npc.nanman.xue_huaizhi",
+          "npc.nanman.wei_yusheng",
+          "archetype.nanman.diao_runzhi"
+        ],
+        "seasons": [
+          1,
+          2
+        ],
+        "solarTerms": [
+          10,
+          14
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_bamboo_raft_wanderers",
+          "sect.nanman.jiuge_song_city_music_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 8
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "灵鹿饮泉暮色流萤",
+          "kind": "primary",
+          "weight": 1.4
+        },
+        {
+          "key": "暮色鹿来莫举火",
+          "kind": "alias",
+          "weight": 1
+        },
+        {
+          "key": "溪亭轻语分甘蕨糕",
+          "kind": "alias",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "wy-v08-cal-013",
+      "rel": "expands",
+      "weight": 1.5,
+      "note": "承接正典春分万灵百草斗蛊宴与十年外谷采风雅规"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "wy-v06-rlm-006",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "依托万灵生春谷十年春分外谷敞开窗口"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "secret.nanman.shengchun_equinox_market",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "外谷药市与采风名录核验主场地"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "npc.nanman.miao_lingxi",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "苗灵汐于品评席演星蝶共生探伤阵"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "npc.nanman.shen_baicao",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "沈百草主持百草药性品评与赠茶"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "npc.nanman.huang_jiuge",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "凰九歌同定宴尾琴舞收场曲谱"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "custom.nanman.term_chunfen",
+      "rel": "echoes_custom",
+      "weight": 1.1,
+      "note": "应春分万灵苏节气而启"
+    },
+    {
+      "src": "event.nanman.shengchun_equinox_gu_banquet",
+      "dst": "custom.nanman.folk_herb_gathering_oath",
+      "rel": "echoes_custom",
+      "weight": 1.1,
+      "note": "入谷必遵丹穴采药留根约"
+    },
+    {
+      "src": "event.nanman.old_tea_tree_morning_cup",
+      "dst": "loc.nanman.shengchun_outer_cottages",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "候谷草庐晨间泥炉奉茶领牌"
+    },
+    {
+      "src": "event.nanman.old_tea_tree_morning_cup",
+      "dst": "npc.nanman.qingcha_laoshuling",
+      "rel": "involves_npc",
+      "weight": 1.3,
+      "note": "青茶老树灵以茶气察来客心性"
+    },
+    {
+      "src": "event.nanman.old_tea_tree_morning_cup",
+      "dst": "herb.nanman.shengchun_tea_dew_bud",
+      "rel": "features_herb",
+      "weight": 1,
+      "note": "心静领牌者偶得老树垂落青茶露芽"
+    },
+    {
+      "src": "event.nanman.star_butterfly_lantern_dance",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "织星灵蛊寨星蝶织丝坊夜试灯舞"
+    },
+    {
+      "src": "event.nanman.star_butterfly_lantern_dance",
+      "dst": "npc.nanman.miao_lingxi",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "苗灵汐引星蝶为过客探察旧寒"
+    },
+    {
+      "src": "event.nanman.star_butterfly_lantern_dance",
+      "dst": "npc.nanman.yan_qingluo",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "颜青络核验星蝶翼光辩伤势"
+    },
+    {
+      "src": "event.nanman.star_butterfly_lantern_dance",
+      "dst": "beast.nanman.star_butterfly_symbiote",
+      "rel": "features_beast",
+      "weight": 1.2,
+      "note": "织星灵蝶共生群温和辨伤不噬血"
+    },
+    {
+      "src": "event.nanman.star_butterfly_lantern_dance",
+      "dst": "craft.nanman.xingdie_pulse_healing_gu",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "演练星蝶探脉共生蛊清雅正法"
+    },
+    {
+      "src": "event.nanman.silver_vine_empty_cocoon_night",
+      "dst": "secret.nanman.star_butterfly_cocoon_hollow",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "星蝶栖茧银藤坳白露夜拾空茧"
+    },
+    {
+      "src": "event.nanman.silver_vine_empty_cocoon_night",
+      "dst": "custom.nanman.term_bailu",
+      "rel": "echoes_custom",
+      "weight": 1.1,
+      "note": "白露凝瑶液前后星蝶返坳蜕变"
+    },
+    {
+      "src": "event.nanman.silver_vine_empty_cocoon_night",
+      "dst": "craft.nanman.star_butterfly_silk_loom",
+      "rel": "features_craft",
+      "weight": 1,
+      "note": "空茧归寨后上柔丝稳张木织机纺丝"
+    },
+    {
+      "src": "event.nanman.baicao_root_seed_barter",
+      "dst": "secret.nanman.shengchun_equinox_market",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "生春外谷药市竹席以物易药"
+    },
+    {
+      "src": "event.nanman.baicao_root_seed_barter",
+      "dst": "npc.nanman.shen_baicao",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "沈百草蹲摊点拨寒门药童甘蕨替方"
+    },
+    {
+      "src": "event.nanman.baicao_root_seed_barter",
+      "dst": "herb.nanman.linglu_sweet_fern",
+      "rel": "features_herb",
+      "weight": 1,
+      "note": "以灵鹿甘蕨草平替稀缺润肺海草"
+    },
+    {
+      "src": "event.nanman.qingluan_herb_appraisal_bell",
+      "dst": "loc.nanman.qingluan_baiyao_city",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "青鸾百药城中街铜铃露天验药"
+    },
+    {
+      "src": "event.nanman.qingluan_herb_appraisal_bell",
+      "dst": "craft.nanman.yaocan_herb_sorting_gu",
+      "rel": "features_craft",
+      "weight": 1.2,
+      "note": "青囊辨草药蚕登案辨识催熟次货"
+    },
+    {
+      "src": "event.nanman.qingluan_herb_appraisal_bell",
+      "dst": "custom.nanman.term_mangzhong",
+      "rel": "echoes_custom",
+      "weight": 1,
+      "note": "应芒种药香浓节气设露天验药案"
+    },
+    {
+      "src": "event.nanman.jiuge_stairway_newmoon_qin",
+      "dst": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "九歌听琴云梯十二听风亭朔望试弦"
+    },
+    {
+      "src": "event.nanman.jiuge_stairway_newmoon_qin",
+      "dst": "npc.nanman.yu_tingjian",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "虞听涧露台试弦替行客平燥"
+    },
+    {
+      "src": "event.nanman.jiuge_stairway_newmoon_qin",
+      "dst": "art.nanman.jiuge_guichun_zither_tune",
+      "rel": "features_art",
+      "weight": 1.1,
+      "note": "朔望常奏九歌归春七弦曲"
+    },
+    {
+      "src": "event.nanman.jiuge_stairway_newmoon_qin",
+      "dst": "beast.nanman.moonlight_cicada_musicians",
+      "rel": "features_beast",
+      "weight": 1,
+      "note": "九歌枫露蝉灵停檐随律轻鸣"
+    },
+    {
+      "src": "event.nanman.dragon_phoenix_spring_bonfire",
+      "dst": "loc.nanman.caiyun_bonfire_plaza",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "龙凤同春潭畔火坪松明夜舞"
+    },
+    {
+      "src": "event.nanman.dragon_phoenix_spring_bonfire",
+      "dst": "wy-v08-cal-013",
+      "rel": "echoes_custom",
+      "weight": 1.2,
+      "note": "呼应春分万灵百草斗蛊宴入夜合舞"
+    },
+    {
+      "src": "event.nanman.dragon_phoenix_spring_bonfire",
+      "dst": "npc.nanman.huang_jiuge",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "凰九歌敛妖威坐临水席听拍"
+    },
+    {
+      "src": "event.nanman.dragon_phoenix_spring_bonfire",
+      "dst": "npc.nanman.wei_yusheng",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "卫羽声放缓笛拍带初来者踏舞"
+    },
+    {
+      "src": "event.nanman.dragon_phoenix_spring_bonfire",
+      "dst": "art.nanman.caiyun_reed_pipe_harmony",
+      "rel": "features_art",
+      "weight": 1,
+      "note": "火坪合奏彩云芦笙百族和调"
+    },
+    {
+      "src": "event.nanman.yunshang_ferry_tea_incense",
+      "dst": "loc.nanman.yunshang_ferry_landing",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "云裳倾心阙渡口临水茶亭悬柔灯试香"
+    },
+    {
+      "src": "event.nanman.yunshang_ferry_tea_incense",
+      "dst": "secret.nanman.yunshang_peach_mist_garden",
+      "rel": "near_realm",
+      "weight": 1.2,
+      "note": "上游云裳醒梦桃雾小境漂出粉瓣"
+    },
+    {
+      "src": "event.nanman.yunshang_ferry_tea_incense",
+      "dst": "wy-v09-fac-019",
+      "rel": "hosted_by",
+      "weight": 1.2,
+      "note": "云裳倾心阙立卸兵守礼清雅试香规"
+    },
+    {
+      "src": "event.nanman.yunshang_ferry_tea_incense",
+      "dst": "herb.nanman.yunshang_peach_mist_blossom",
+      "rel": "features_herb",
+      "weight": 1.1,
+      "note": "以醒梦桃雾花配幽兰煮茶焚香"
+    },
+    {
+      "src": "event.nanman.waterwheel_stone_chime_tuning",
+      "dst": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "九曲水声石琴廊雨季校石磬"
+    },
+    {
+      "src": "event.nanman.waterwheel_stone_chime_tuning",
+      "dst": "secret.nanman.jiuge_echo_waterfall_cleft",
+      "rel": "near_realm",
+      "weight": 1.1,
+      "note": "借听瀑五音石罅回响校准五音"
+    },
+    {
+      "src": "event.nanman.waterwheel_stone_chime_tuning",
+      "dst": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "演练九曲水声石琴定音法"
+    },
+    {
+      "src": "event.nanman.song_city_children_flute_lesson",
+      "dst": "loc.nanman.jiuge_song_city",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "九歌歌城外院老槐树下免费授笛"
+    },
+    {
+      "src": "event.nanman.song_city_children_flute_lesson",
+      "dst": "npc.nanman.wei_yusheng",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "卫羽声教凡童削竹校笛记渔歌"
+    },
+    {
+      "src": "event.nanman.song_city_children_flute_lesson",
+      "dst": "craft.nanman.jiuge_bamboo_flute_carving_craft",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "传授歌城削竹校笛安神艺"
+    },
+    {
+      "src": "event.nanman.jumang_shrine_flower_drum_rite",
+      "dst": "loc.nanman.jumang_shrine_drum_ground",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "句芒山神祠花鼓坪击鼓祈林"
+    },
+    {
+      "src": "event.nanman.jumang_shrine_flower_drum_rite",
+      "dst": "custom.nanman.folk_jumang_shrine_dance",
+      "rel": "echoes_custom",
+      "weight": 1.2,
+      "note": "承接句芒山神祠春分花鼓祭古俗"
+    },
+    {
+      "src": "event.nanman.jumang_shrine_flower_drum_rite",
+      "dst": "npc.nanman.lu_qingzhe",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "鹿青折现身坪角照看古林幼苗"
+    },
+    {
+      "src": "event.nanman.jumang_shrine_flower_drum_rite",
+      "dst": "npc.nanman.feng_qiwu",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "凤栖梧助孩童系祈林红绸上高枝"
+    },
+    {
+      "src": "event.nanman.mianzhen_square_clinic_kettle",
+      "dst": "loc.nanman.baicao_free_clinic_square",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "免诊碑煎药坪大铜锅免费施清暑汤"
+    },
+    {
+      "src": "event.nanman.mianzhen_square_clinic_kettle",
+      "dst": "npc.nanman.shen_baicao",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "沈百草巡锅尝汤守免诊立碑初衷"
+    },
+    {
+      "src": "event.nanman.mianzhen_square_clinic_kettle",
+      "dst": "herb.nanman.mianzhen_bitter_root",
+      "rel": "features_herb",
+      "weight": 1.1,
+      "note": "铜锅主药免诊清暑苦根"
+    },
+    {
+      "src": "event.nanman.danxue_drying_terrace_rain_rush",
+      "dst": "loc.nanman.danxue_herb_drying_terrace",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "丹穴晒药云台午后阵雨抢收药匾"
+    },
+    {
+      "src": "event.nanman.danxue_drying_terrace_rain_rush",
+      "dst": "craft.nanman.danxue_herb_sunning_turner",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "翻帘木童协作合盖收药"
+    },
+    {
+      "src": "event.nanman.danxue_drying_terrace_rain_rush",
+      "dst": "herb.nanman.qingluan_red_core_ginseng",
+      "rel": "features_herb",
+      "weight": 1.1,
+      "note": "青鸾朱心参忌淋生水须优先入窑"
+    },
+    {
+      "src": "event.nanman.cuijiang_medicine_raft_rapids",
+      "dst": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "翠江竹筏总埠发筏押运急药过险滩"
+    },
+    {
+      "src": "event.nanman.cuijiang_medicine_raft_rapids",
+      "dst": "npc.nanman.jiang_shuzhu",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "姜疏竹听江声辨暗礁掌正舵"
+    },
+    {
+      "src": "event.nanman.cuijiang_medicine_raft_rapids",
+      "dst": "npc.nanman.tan_zhaohe",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "谭照河撑乌木单筏前导探急流"
+    },
+    {
+      "src": "event.nanman.cuijiang_flame_raft_flood_rescue",
+      "dst": "loc.nanman.cuijiang_terraced_waterlanes",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "翠江梯田水巷暴雨夜护堤清闸"
+    },
+    {
+      "src": "event.nanman.cuijiang_flame_raft_flood_rescue",
+      "dst": "npc.nanman.gong_chengtao",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "龚撑涛撑炭黑火筏逆流排险"
+    },
+    {
+      "src": "event.nanman.cuijiang_flame_raft_flood_rescue",
+      "dst": "craft.nanman.cuijiang_bamboo_terraced_lifter",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "抢修被倒木卡死的连筒提水竹傀"
+    },
+    {
+      "src": "event.nanman.honey_orchard_smokeless_harvest",
+      "dst": "loc.nanman.danxue_honey_orchard",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "百花回春蜜林坞禁烟无火摇灵蜜"
+    },
+    {
+      "src": "event.nanman.honey_orchard_smokeless_harvest",
+      "dst": "npc.nanman.xue_huaizhi",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "薛怀枝携七只陶泥勺试蜜调解瘴膏"
+    },
+    {
+      "src": "event.nanman.honey_orchard_smokeless_harvest",
+      "dst": "beast.nanman.spring_blossom_spirit_bees",
+      "rel": "features_beast",
+      "weight": 1.1,
+      "note": "与温顺丹穴百花灵蜂群共生留粮"
+    },
+    {
+      "src": "event.nanman.walking_medicine_trees_night_migration",
+      "dst": "beast.nanman.walking_medicine_trees",
+      "rel": "features_beast",
+      "weight": 1.3,
+      "note": "生春挪步古药树灵暴涝前夜迁高坡"
+    },
+    {
+      "src": "event.nanman.walking_medicine_trees_night_migration",
+      "dst": "npc.nanman.lu_qingzhe",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "鹿青折携灵鹿群前导清道护树"
+    },
+    {
+      "src": "event.nanman.walking_medicine_trees_night_migration",
+      "dst": "herb.nanman.danxue_walking_tree_bark",
+      "rel": "features_herb",
+      "weight": 1.1,
+      "note": "树群扎根后可拾自然脱落避洪药树老皮"
+    },
+    {
+      "src": "event.nanman.jianmu_canopy_basket_patrol",
+      "dst": "loc.nanman.jianmu_canopy_skybridge",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "太古建木树冠层吊桥云驿高空稳索"
+    },
+    {
+      "src": "event.nanman.jianmu_canopy_basket_patrol",
+      "dst": "npc.nanman.he_mingqiu",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "鹤鸣秋守时核验人妖书信与林契"
+    },
+    {
+      "src": "event.nanman.jianmu_canopy_basket_patrol",
+      "dst": "craft.nanman.jianmu_canopy_pulley_basket",
+      "rel": "features_craft",
+      "weight": 1.1,
+      "note": "横风中保住建木树冠绞盘渡篮"
+    },
+    {
+      "src": "event.nanman.redcliff_tavern_tide_feast",
+      "dst": "loc.nanman.honglian_redcliff_tavern",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "红莲无羁谷赤崖酒肆晚潮烤鱼酒会"
+    },
+    {
+      "src": "event.nanman.redcliff_tavern_tide_feast",
+      "dst": "npc.nanman.xia_zhelang",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "夏折浪以削鱼鳞巧刀会友"
+    },
+    {
+      "src": "event.nanman.redcliff_tavern_tide_feast",
+      "dst": "treasure.nanman.honglian_tide_dance_sabre",
+      "rel": "features_treasure",
+      "weight": 1,
+      "note": "席间舞赤崖潮舞红莲刀削鳞不伤肉"
+    },
+    {
+      "src": "event.nanman.guixu_south_port_sea_lantern_song",
+      "dst": "loc.nanman.nangang_sailor_stele_quay",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "南港望归人龙碑栈归航放海灯"
+    },
+    {
+      "src": "event.nanman.guixu_south_port_sea_lantern_song",
+      "dst": "custom.nanman.folk_nangang_sailor_stele",
+      "rel": "echoes_custom",
+      "weight": 1.2,
+      "note": "承接归墟南港人龙共名碑祭俗"
+    },
+    {
+      "src": "event.nanman.guixu_south_port_sea_lantern_song",
+      "dst": "custom.nanman.folk_bamboo_suideng",
+      "rel": "echoes_custom",
+      "weight": 1.1,
+      "note": "以南蛮竹编星蝶灯寄托航海平安"
+    },
+    {
+      "src": "event.nanman.guixu_south_port_sea_lantern_song",
+      "dst": "beast.nanman.guixu_coral_shell_spirits",
+      "rel": "features_beast",
+      "weight": 1,
+      "note": "南溟唱潮贝灵开壳和唱归航水歌"
+    },
+    {
+      "src": "event.nanman.south_port_nanyang_cargo_fair",
+      "dst": "loc.nanman.guixu_south_port",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "归墟南港南洋航船公平贸易奇货市"
+    },
+    {
+      "src": "event.nanman.south_port_nanyang_cargo_fair",
+      "dst": "loc.nanman.guixu_shipyard_docks",
+      "rel": "occurs_at",
+      "weight": 1.1,
+      "note": "南港云舟造船坞查验龙骨防蛀漆"
+    },
+    {
+      "src": "event.nanman.south_port_nanyang_cargo_fair",
+      "dst": "craft.nanman.honglian_port_cargo_crane",
+      "rel": "features_craft",
+      "weight": 1,
+      "note": "悬臂吊货木机卸运外海奇货"
+    },
+    {
+      "src": "event.nanman.bizhang_wharf_prestorm_muster",
+      "dst": "loc.nanman.bizhang_fishing_wharf",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "避瘴渔埠飓风前夕吹螺收帆"
+    },
+    {
+      "src": "event.nanman.bizhang_wharf_prestorm_muster",
+      "dst": "npc.nanman.he_langping",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "贺浪平对照潮汐刻度尺迎护渔船"
+    },
+    {
+      "src": "event.nanman.bizhang_wharf_prestorm_muster",
+      "dst": "craft.nanman.qinglian_miasma_ward_seal",
+      "rel": "features_craft",
+      "weight": 1,
+      "note": "风暴前于渔屋门楣抢挂避瘴清息符"
+    },
+    {
+      "src": "event.nanman.warm_current_cave_lowtide_dive",
+      "dst": "secret.nanman.nangang_warm_current_sea_cave",
+      "rel": "occurs_at",
+      "weight": 1.3,
+      "note": "大暑退潮半个时辰潜入暖眼珊瑚海窟"
+    },
+    {
+      "src": "event.nanman.warm_current_cave_lowtide_dive",
+      "dst": "npc.nanman.xia_zhelang",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "夏折浪守红铜灯标申三闪返航铁规"
+    },
+    {
+      "src": "event.nanman.qingluan_pass_caravan_tea_swap",
+      "dst": "loc.nanman.qingluan_pass_market",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "青鸾渡关东市雨季药商陆改水拼船"
+    },
+    {
+      "src": "event.nanman.qingluan_pass_caravan_tea_swap",
+      "dst": "herb.nanman.qingluan_post_amber_tea",
+      "rel": "features_herb",
+      "weight": 1,
+      "note": "货筏主运防潮架高的百药陈皮老茶砖"
+    },
+    {
+      "src": "event.nanman.qingming_bamboo_loft_rain_tea",
+      "dst": "loc.nanman.qingming_shanshen_col",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "青冥云嶂竹海古祠坳悬脚竹楼避雨煮茶"
+    },
+    {
+      "src": "event.nanman.qingming_bamboo_loft_rain_tea",
+      "dst": "npc.nanman.chu_nianhe",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "楚念荷烘青莲子穗隔茶烟慢话家常"
+    },
+    {
+      "src": "event.nanman.qingming_bamboo_loft_rain_tea",
+      "dst": "herb.nanman.duanyun_windbell_oolong",
+      "rel": "features_herb",
+      "weight": 1,
+      "note": "竹炭铁壶煮断云岭雾崖茶祛湿寒"
+    },
+    {
+      "src": "event.nanman.ten_tribes_silver_alley_stroll",
+      "dst": "loc.nanman.caiyun_ten_tribes_street",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "彩云百族邦十部花街傍晚灯下试银饰"
+    },
+    {
+      "src": "event.nanman.ten_tribes_silver_alley_stroll",
+      "dst": "npc.nanman.tao_jinshu",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "陶锦书介绍药染避瘴香囊图腾巧思"
+    },
+    {
+      "src": "event.nanman.ten_tribes_silver_alley_stroll",
+      "dst": "custom.nanman.folk_antiphonal_betrothal",
+      "rel": "echoes_custom",
+      "weight": 1.1,
+      "note": "呼应彩云芦笙对歌定情俗笑罚米酒"
+    },
+    {
+      "src": "event.nanman.qinglian_post_miasma_sunrise",
+      "dst": "loc.nanman.qinglian_water_town",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "青莲水镇卯时瘴散初晴石桥偶遇"
+    },
+    {
+      "src": "event.nanman.qinglian_post_miasma_sunrise",
+      "dst": "npc.nanman.chu_nianhe",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "楚念荷守夜收灯后桥头饮莲叶清瘴茶"
+    },
+    {
+      "src": "event.nanman.qinglian_post_miasma_sunrise",
+      "dst": "herb.nanman.qinglian_eave_dew_tea",
+      "rel": "features_herb",
+      "weight": 1,
+      "note": "河岸茶摊清晨现沏莲叶清瘴茶"
+    },
+    {
+      "src": "event.nanman.jumang_vine_bridge_morning_dew",
+      "dst": "loc.nanman.jumang_vine_market",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "句芒银苔藤桥早市共担断绳药篓"
+    },
+    {
+      "src": "event.nanman.jumang_vine_bridge_morning_dew",
+      "dst": "npc.nanman.ji_kailan",
+      "rel": "involves_npc",
+      "weight": 1.2,
+      "note": "纪开岚扯药浸紫藤索替山民结活扣"
+    },
+    {
+      "src": "event.nanman.jumang_vine_bridge_morning_dew",
+      "dst": "npc.nanman.miao_lingxi",
+      "rel": "involves_npc",
+      "weight": 1.1,
+      "note": "苗灵汐唤星蝶照缝捡草药并分山蜜"
+    },
+    {
+      "src": "event.nanman.linglu_spring_twilight_fireflies",
+      "dst": "loc.nanman.linglu_spring_rest",
+      "rel": "occurs_at",
+      "weight": 1.2,
+      "note": "灵鹿饮泉亭暮色守静观鹿赏流萤"
+    },
+    {
+      "src": "event.nanman.linglu_spring_twilight_fireflies",
+      "dst": "beast.nanman.spring_antler_spirit_deer",
+      "rel": "features_beast",
+      "weight": 1.1,
+      "note": "丹穴饮泉灵鹿群暮色赴泉饮水"
+    },
+    {
+      "src": "event.nanman.linglu_spring_twilight_fireflies",
+      "dst": "beast.nanman.firefly_lantern_beetles",
+      "rel": "features_beast",
+      "weight": 1.1,
+      "note": "翠江渡夜萤灵虫顺溪汇成光带"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "万灵生春谷十年春分外谷采风",
+      "predicate": "入谷礼约",
+      "object": "须在青茶老树灵下奉一盏山泉粗茶并领留根竹牌，外谷只容炼气与筑基修士游历养基",
+      "entry_id": "event.nanman.shengchun_equinox_gu_banquet",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "百草斗蛊品评雅规",
+      "predicate": "三项品评准则",
+      "object": "屏绝外道阴毒血斗，专评枯枝催荣长势、星蝶温润探伤灵犀与活人药茶实效，优胜只换灵种手札",
+      "entry_id": "event.nanman.shengchun_equinox_gu_banquet",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "生春谷外谷草庐奉茶礼",
+      "predicate": "试铲标准",
+      "object": "入谷前须演示斜入三寸、保留三成幼须的留根起铲手势，不必缴纳灵石",
+      "entry_id": "event.nanman.old_tea_tree_morning_cup",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "织星灵蛊寨星蝶试灯舞",
+      "predicate": "探伤机理",
+      "object": "星蝶仅在气息平和时落腕，察觉经脉旧寒便转暖白微光温散淤滞，绝不噬血伤魂",
+      "entry_id": "event.nanman.star_butterfly_lantern_dance",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星蝶栖茧银藤坳拾茧铁规",
+      "predicate": "取丝边界",
+      "object": "筑基以上守约外客须待白露夜幼蝶破茧离去后方可用骨针轻挑空茧，禁摘微温活茧",
+      "entry_id": "event.nanman.silver_vine_empty_cocoon_night",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "生春外谷药市换药规矩",
+      "predicate": "交易方式",
+      "object": "不设高台拍卖、不哄抬奇价，多以别域灵种、炮制手札与山蜜平抵互换",
+      "entry_id": "event.nanman.baicao_root_seed_barter",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青鸾百药城风铃验药会",
+      "predicate": "核验凭据",
+      "object": "老药师与青囊辨草药蚕同台验草，剔除硫熏与暖棚催熟次货，良品加贴木犀香封条",
+      "entry_id": "event.nanman.qingluan_herb_appraisal_bell",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九歌听琴云梯朔望试弦",
+      "predicate": "听琴礼数",
+      "object": "十二听风亭向凡俗与修者敞开，不收束脩，唯禁曲中喧哗与佩露刃兵刃，问弦可献水韵木犀",
+      "entry_id": "event.nanman.jiuge_stairway_newmoon_qin",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "龙凤同春潭畔百族祭舞",
+      "predicate": "跨族旧约",
+      "object": "春分夜彩云百族、九歌琴阁与万妖圣庭青鸾宾客同席共舞龙凤同春，斟百花回春蜜，卸兵即可踏歌入席",
+      "entry_id": "event.nanman.dragon_phoenix_spring_bonfire",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "云裳倾心阙渡口试香会",
+      "predicate": "登亭规矩",
+      "object": "过竹桥须解兵交存亭吏且衣冠整洁不携醉态，桃雾与幽兰香只安神平燥绝不惑乱神智",
+      "entry_id": "event.nanman.yunshang_ferry_tea_incense",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "九曲水声石琴廊校律",
+      "predicate": "节气维护",
+      "object": "小满与白露溪水涨落时，琴师与斫桐匠借听瀑五音石罅回响调垫杉木楔以校准石磬",
+      "entry_id": "event.nanman.waterwheel_stone_chime_tuning",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九歌歌城槐荫竹笛课",
+      "predicate": "收徒界限",
+      "object": "卫羽声于歌城外院免费教凡童削竹校笛记渔歌，不问有无灵根，以异域民谣可换青冥萤节灵竹",
+      "entry_id": "event.nanman.song_city_children_flute_lesson",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "句芒山神祠花鼓祈林仪",
+      "predicate": "献祭禁忌",
+      "object": "惊蛰至春分击竹鼓献山茶祈林木平安，严禁携荤腥火器入祠，万妖圣庭灵鹿青鸾亦来观礼",
+      "entry_id": "event.nanman.jumang_shrine_flower_drum_rite",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青鸾百药城免诊碑煎药坪",
+      "predicate": "施药规矩",
+      "object": "暑季大铜锅免费煎施清暑苦根汤，禁富商捐金插队，病愈者只需在碑前木册留一句平安话",
+      "entry_id": "event.nanman.mianzhen_square_clinic_kettle",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "丹穴晒药云台护药分寸",
+      "predicate": "防潮次序",
+      "object": "阵雨骤至时青鸾朱心参忌淋生水须最先入干燥石窑，普通苦根盖桐油篷布即可",
+      "entry_id": "event.nanman.danxue_drying_terrace_rain_rush",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "翠江竹筏急药顺流渡",
+      "predicate": "正魔协作",
+      "object": "汛雨急药过险滩时，正道姜疏竹听江声掌尾舵，魔道散修谭照河撑乌木单筏前导探暗礁",
+      "entry_id": "event.nanman.cuijiang_medicine_raft_rapids",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "翠江燃篙帮暴雨夜护堤",
+      "predicate": "魔道义举",
+      "object": "汛期倒木卡死梯田提水竹傀时，燃篙帮撑炭黑火筏逆流排险，烈焰不烧民舍竹篱",
+      "entry_id": "event.nanman.cuijiang_flame_raft_flood_rescue",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "百花回春蜜林坞采蜜铁规",
+      "predicate": "护蜂底线",
+      "object": "入谷严禁明火烟熏与浓烈酒气，蜂农仅以花露抚蜂割取封蜡满格余蜜，恒留四成越夏蜂粮",
+      "entry_id": "event.nanman.honey_orchard_smokeless_harvest",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "生春挪步古药树夜迁道",
+      "predicate": "避洪让路礼",
+      "object": "大暑暴涝前夕古药树拔根迁往高坡，行旅须熄火退避静候，树定后经许可方可拾自然脱落老皮",
+      "entry_id": "event.nanman.walking_medicine_trees_night_migration",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太古建木云驿绞盘渡篮",
+      "predicate": "巡林书信",
+      "object": "处暑白露横风期鹤鸣秋守时核验九歌琴阁与万妖圣庭互换乐谱与林契，严禁外人擅阅过驿手稿",
+      "entry_id": "event.nanman.jianmu_canopy_basket_patrol",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "红莲无羁谷赤崖酒肆比刀俗",
+      "predicate": "饮宴底线",
+      "object": "席间较技只比削鱼鳞快净或踏浪稳酒碗，绝不借酒欺压寒门渔汉，亦不强拉过客拼烈酒",
+      "entry_id": "event.nanman.redcliff_tavern_tide_feast",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "归墟南港归航放海灯",
+      "predicate": "地名分界与海祭",
+      "object": "归墟南港系灵渊翠江入南溟暖海港湾而非中天星桥归墟云渡，归航夜放竹编星蝶海灯祭谢海龙故人",
+      "entry_id": "event.nanman.guixu_south_port_sea_lantern_song",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "南港云舟坞外海奇货市",
+      "predicate": "交易公允",
+      "object": "悬臂吊货木机卸运南洋海灵藻与沉木，散客小购与大商行享同价过秤验契，禁强买强卖",
+      "entry_id": "event.nanman.south_port_nanyang_cargo_fair",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "避瘴渔埠飓前收帆令",
+      "predicate": "示警信号",
+      "object": "贺浪平对照右臂潮汐刻度尺吹响三长两短海螺号，正魔渔修共护漏水舢板入埠避风分姜汤",
+      "entry_id": "event.nanman.bizhang_wharf_prestorm_muster",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "南港暖眼珊瑚海窟探窟铁规",
+      "predicate": "退潮窗口",
+      "object": "大暑朔望最低潮仅开半个时辰拱门，红莲耐浪红铜灯标连闪三下须即刻出窟，忌贪恋深砂硬扛回潮",
+      "entry_id": "event.nanman.warm_current_cave_lowtide_dive",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "青鸾渡关东市雨季拼船",
+      "predicate": "货筏押契",
+      "object": "寒露秋雨陆道泥泞时药商与云驿并船改走翠江水路，陈皮老茶砖须垫双层竹篾防潮",
+      "entry_id": "event.nanman.qingluan_pass_caravan_tea_swap",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青冥竹海悬脚竹楼避雨俗",
+      "predicate": "待客常例",
+      "object": "古祠旁竹楼敞门不锁、长留竹炭与断云岭雾崖茶，供骤雨旅人与过路巡使烤衣歇脚听雨",
+      "entry_id": "event.nanman.qingming_bamboo_loft_rain_tea",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "彩云十部花街傍晚风俗",
+      "predicate": "对歌规矩",
+      "object": "十部花街设银饰铺与药染锦坊，街角芦笙对歌落败不难为人，只罚饮半碗温甜糯米酒",
+      "entry_id": "event.nanman.ten_tribes_silver_alley_stroll",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青莲水镇卯时收灯景",
+      "predicate": "净瘴节律",
+      "object": "雨水清明晨间湿瘴被青莲洗瘴水莲吸尽后，巡使收熄沿河净瘴灯，水岸初晴可饮莲叶清瘴茶",
+      "entry_id": "event.nanman.qinglian_post_miasma_sunrise",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "句芒银苔藤桥晨市烟火",
+      "predicate": "山民互助",
+      "object": "绛藤斩瘴寨清晨劈净谷口残瘴，与织星灵蛊寨门人常在早市顺手帮山民修补背篓藤绳",
+      "entry_id": "event.nanman.jumang_vine_bridge_morning_dew",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "灵鹿饮泉亭暮色守静约",
+      "predicate": "观鹿赏萤戒律",
+      "object": "小暑至白露黄昏灵鹿赴泉且渡夜萤飞起，石栏刻约熄灯轻语莫惊鹿蹄，亭角备甘蕨米糕待守静客",
+      "entry_id": "event.nanman.linglu_spring_twilight_fireflies",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

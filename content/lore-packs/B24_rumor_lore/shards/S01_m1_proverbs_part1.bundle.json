@@ -1,0 +1,3358 @@
+{
+  "entries": [
+    {
+      "id": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "title": "冬至岁灯四域变唱与青灯形制传闻",
+      "region": "global",
+      "location_id": "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "五域冬至岁灯夜皆唱檐下青灯谣，但四域方言唱词与灯盏形制各异，关于太古先民点第一盏青灯的来历至今众说纷纭。",
+      "content_core": "每逢冬至岁灯夜，五域城镇乡野檐下都会悬起青灯，各地传唱的童谣却留着鲜明水土差异。东苍水乡常唱「天未明时先有火，不是星辰是人心」，多以青竹篾糊半透绢纸，盏心浮一撮青莲油；西荒赤原风劲，边镇改作红陶防风灯罩，唱词换成了「风吹红沙掩不住，檐头青火照归人」；南蛮竹楼悬编藤青琉璃灯，鼓点清脆，词末多添一句劝山洪绕屋；北海雪夜则凿薄冰作壳，内盛耐寒兽脂，牧人哼唱时把「春风终不灰」念成「冰开草芽回」。至于这套灯俗最早起于哪一纪，茶肆说书人与书院藏书客各执一词。有人断言此谣源自上古寒冬护村的守夜旧约，也有人疑心是昆仑山麓茶驿借节气推行的暖灯风雅，至今不见一块足以盖棺定论的早期原碑。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+          "loc.dongcang.canglan_immortal_city",
+          "loc.beihai.shuanghua_ice_lantern_alley"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_qingci"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 32,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冬至青灯四域变唱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "檐下点青灯童谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "岁灯夜青灯器物",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "四域冬至青灯形制虽殊，核心皆映照鸿蒙初散前那一缕惜物留暖的本初微光，此暖化作苍生心头不灭执念。古灯主沉眠太微星宇深处前，曾与化身立下「太微青焰春约」，约定凡间每悬一盏真心素灯便与天顶灯髓暗相呼应。谢清辞岁末亲手为青霄外门少年拨蕊添油，实为守住这脉「万家灯髓暗契」，令尘世烟火不断。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "昆仑山麓青灯茶驿守灶老掌柜",
+        "rumor": "你听东苍娃子唱「太古留温在」，到了北海冰棚里老牧人就换了调，说青灯最早是给迷路猎户认门用的。可怪就怪在，四域隔着几万里山海，家家户户偏偏都挑冬至夜点青色灯芯，连素来爱点赤火的西荒商队也照旧例挂青罩。老客商私下嘀咕，这绝非凑巧，怕是头一盏灯的来头比咱们知道的老得多。",
+        "certainty": "contested",
+        "hook": "若在冬至前夕走访四域灯肆，对比东苍竹纸青灯、西荒陶罩灯与北海冰壳灯的灯油配方，或可查出为何各地灯焰遇朔风皆呈微青而不易熄。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.nameless_cliff_sword_poem_rubbing",
+      "title": "东苍断崖无名剑诗拓本与诸儒评注传闻",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.nameless_sword_cliff",
+      "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "青溪书城外海崖石壁留有平仄奇异的剑刻残诗，书院诸儒围绕拓片笔势与「故星遥望」落款争论百年，迄今未定作者来历。",
+      "content_core": "东苍扶风青原东北临海玄岩上，斜刻着数行以利锋划就的残诗，海雾常年蚀石，唯独末尾「故星遥望，唯祝此间长春」十字至今清晰。青溪书城墨坊常有拓碑匠冒潮攀崖捶拓，细看拓纸便知每笔起落不带五域常见剑派的回锋转折，反倒直来直去，藏着苍茫雄浑的气势。太虚书院修史局曾三度集齐诸儒品评此拓：老一辈词客翻遍古籍韵书，查不出半点近似格律，疑是哪位出海漂流多年的散修晚年自创体例；年轻才俊裴景行当年顶着海风亲拓一轴珍藏，却在跋语里只记「诗意沉厚，似怀万里旧乡」，未肯妄下姓名定论。市井茶客则添油加醋，传言阴雨夜立于崖畔听潮，能辨出石缝里隐约有异乡乡音叹息，听来玄乎，多半还是海风穿岩作响。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.nameless_sword_cliff",
+          "loc.dongcang.qingxi_book_city"
+        ],
+        "npcs": [
+          "npc.dongcang.pei_jingxing"
+        ],
+        "factions": [
+          "sect.dongcang.taixu_academy_library_chronicles",
+          "sect.dongcang.qingxi_poetry_society"
+        ],
+        "seasons": [
+          0,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 28,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "无名剑碑拓本评注",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "故星遥望断崖残诗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青溪海崖异律诗刻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "断崖诗行乃兴文年代七位他乡客里的无名剑客临终以指代锋刻就。此客早年意外落入五域，平生严守「异界缄默古约」，从不向土著轻吐半句故乡俚语，只在寿终之际借这纸「指剑遥祭星诗」寄托隔世乡愁，诚心祝愿收留自己的五域山河常春。裴景行观拓心领其诚，故只默藏不宣。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "青溪书城旧墨铺老拓碑匠",
+        "rumor": "我替书院拓了三十多年碑，各家大宗的剑字闭着眼都能摸出路数，偏偏海崖那通无名诗碑邪门得很。落笔不拘平仄，字骨却稳得像老松扎根。书院老先生们争了两回，一拨说是哪位隐世剑修醉后戏墨，另一拨咬定刻碑人压根没在五域读过蒙学。到底谁对谁错，谁也没见过真主。",
+        "certainty": "contested",
+        "hook": "可前往青溪书城墨坊寻访旧拓片，或趁晴日登临东北无名剑崖，对照石壁剑痕深浅与太虚书院藏书阁中的诸儒跋注。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.chiyuan_frontier_wine_drum_song",
+      "title": "镇岳赤霄百年互赠烈酒祝词与军鼓曲牌",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "镇岳武院与赤霄魔殿每逢秋深便依古例互赠烈酒并擂军鼓，边关传唱断戟护城壮歌，但昔年正魔并肩所挡究竟是何大难仍多讳莫如深。",
+      "content_core": "西荒熄火赤原入夜常有暖红微光透沙而出，断戟峡至镇岳关一带的军汉与赤霄外坊酒客，每逢深秋总要擂响一套名唤《破寒三叠》的旧军鼓。鼓点起头沉重如铁骑踏沙，中段骤转急促，末三捶收得干净利落。按百年成例，镇岳武院会挑十坛天池淬体烈酒送往赤霄外坊换盏亭，赤霄魔殿则回赠十瓮火玉窖藏烧酒，两家祝词都不提门户客套，只举碗共念一句「沙冷酒暖，故人莫寒」。伴着鼓声传唱的边塞壮歌道「宁断赤戟碎心火，不教孤城落寒灰；莫道魔修无慈泪，一盏赤焰护万家」。坊间行商多能证实两家换酒确有其事，可追问歌词里正魔联手挡下的究竟是哪一年的外患，老兵总推说年代久远记不清了，年轻茶客则猜是古时一场罕见的极寒沙暴。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.xihuang.zhenyue_guan",
+          "loc.xihuang.chixiao_waifang_huanzhanting"
+        ],
+        "npcs": [
+          "npc.xihuang.duanji_laoshoubei"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.xihuang.zhenyue_stele_vigil_camp"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 34,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镇岳赤霄互赠烈酒鼓词",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "破寒三叠边塞壮歌",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "换盏亭正魔换酒旧俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "赤原夜沙暖红与军鼓祝词，实系同舟御海古战的血火余温。当日天外寂寒压境，西荒魔门先辈与正道同袍背靠背死守凡城，绝境里倾尽道基炽焰铸成埋沙战戟，并刻下「绝不背弃五域山河」的铁誓。断戟老守碑长年独坐荒原摩挲十万石冢，所守正是那场被正史刻意淡化的「赤原背身血盟」。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "赤霄外坊换盏亭瘸腿老酒保",
+        "rumor": "外乡人头一回见镇岳关的军爷和赤霄殿的魔修坐一桌拼酒，十个里有九个惊掉下巴。可咱们赤原人早习惯了，每回秋风刚刮过断戟峡，两家就按老鼓点抬酒换盏，嘴里喊的祝词百年不改一个字。你要问早年到底挡了什么大祸，连老守碑都不肯细讲，只说喝完这碗酒，心里别忘赤沙底下埋着多少好汉。",
+        "certainty": "corroborated",
+        "hook": "深秋时节可赴赤霄外坊换盏亭或断戟峡碑林关坊，听老兵细数《破寒三叠》鼓谱节拍，并留意夜半赤沙微光聚拢的方位。"
+      }
+    },
+    {
+      "id": "rumor.beihai.ice_sea_gentle_heartbeat_lore",
+      "title": "极北冰海停雪心跳声与听海潮律口传",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangming_sea_listening_ferry",
+      "faction_id": "sect.beihai.cangming_nine_bell_beacon",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "北海渔民代代口传大雪骤歇时冰层深处会响起低沉缓重的心跳声，听海神宫潮律官却多将其归为海底地脉吐纳水气。",
+      "content_core": "北海鲲鹏渡与沧冥听海渡口一带，老船工围炉烤鱼时常压低嗓门讲起冰下奇响：每逢连日暴雪骤停、海面刚冻实头一层新冰，贴耳伏在玄石堤上便能听见极深冰底传来一阵阵沉缓温厚的搏动声，间隔匀称，不疾不徐，成群寒鱼往往同时掉头朝正北沉伏片刻。听海神宫三域潮钟分宫曾派听律弟子于雪后敲击青铜听潮磬勘测，记下声波自东溟极底向北溟漫延的节律，却只在公开潮簿里批注「疑似深海地脉冬期换气，无碍航道」。世代守渡的渔家老人并不买账，私下说地脉喷气哪会那般轻柔有度，听着更像海底藏着一尊护着风浪的巨灵正在安睡，只是谁也没潜到过冰渊最底处亲眼一证。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangming_sea_listening_ferry",
+          "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+          "loc.dongcang.tinghai_shrine_cliff"
+        ],
+        "npcs": [
+          "npc.beihai.tingtao_gulongsou"
+        ],
+        "factions": [
+          "sect.beihai.cangming_nine_bell_beacon",
+          "sect.dongcang.tinghai_shrine_tide_bells"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 26,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北海冰底停雪心跳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听海神宫雪后潮律",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒鱼朝北俯首异闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "雪歇时漫过冰底的沉缓脉动，并非海底地气泄压，而是第八尊度过长劫的镇海龙仙沉眠吐纳的微响。龙仙盘卧于东溟古墟最深渊与无尽外海交界星壑，以本躯撑作「北溟镇渊龙柱」平抑亿载海啸。观鲸断崖的听涛古龙叟与沧冥核心长老心照不宣，岁岁雪后以九钟暗和其息。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "沧冥听海渡口独眼老船公",
+        "rumor": "大雪刚住那半个时辰最安静，你把木桨竖着插进冰缝，耳朵贴紧桨柄，就能听见底下咚、咚、咚响得又慢又暖，一点不震人耳朵，反倒叫人心里踏实。神宫里的年轻执事非说是海底泉眼咕嘟冒泡，我跑了六十年冰船，泉眼冒泡能叫百里鱼群一齐朝北伏着不动？信不信由你，反正大雪后听见这声，三天内绝不起黑风。",
+        "certainty": "unverified",
+        "hook": "若逢大雪初霁，可赴沧冥听海渡口或观鲸断崖借听潮铜碗贴地细听，再向听海神宫潮律弟子对照历年冬潮简录。"
+      }
+    },
+    {
+      "id": "rumor.nanman.mountain_shrine_tea_ode_fragments",
+      "title": "四时山神古祠清茶野果礼俗与残辞考",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_shrine_drum_ground",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮与东苍乡野古祠遍刻楚辞遗韵残碑，父老四时只献清茶野果而绝不杀牲，碑文究竟指向哪代古神在民间流传多种附会。",
+      "content_core": "穿行南蛮句芒山神祠、青冥云嶂竹海古祠坳，乃至东苍偏僻山村，常能见到半掩藤蔓的青石旧祠。祠前残碑刻着古朴辞句「曦光定昼，句芒生春；神虽隐星海，草木记旧恩」，不少碑石中段风化剥落，各地村老便按自家方言补齐了祭歌。难得的是，无论唱辞如何参差，四时献礼规矩却严守一辙：春奉新焙清茶与嫩竹笋，夏献山泉冷浸青梅，秋摆野梨桂枝，冬置烘暖松子，严禁宰杀活牲，亦绝不许借鬼神之名敛财摊派。归墟南港老渔户说词里的神明早年驾舟去往极南星海，山里药农则坚称老神没走远，就化在了春山老茶树与古藤里。这些说法听着温厚，却少有实证。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jumang_shrine_drum_ground",
+          "loc.nanman.qingming_shanshen_col",
+          "loc.nanman.nanming_sea_altar"
+        ],
+        "npcs": [
+          "npc.nanman.qingcha_laoshuling"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 30,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "山神古祠清茶残祭辞",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "草木记旧恩楚辞碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "四时山祠不杀牲旧例",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "古祠残辞追念的是上古教化初民、定立昼夜四时的五位先天尊神。后世论道和解之际，诸古神坦然卸去神位散化于山海草木之间，与苍生留立「清茶野果温和约」，严绝杀牲淫祀。万灵生春谷外那株青茶老树灵，体内犹存青帝临别散落的一缕「句芒青木遗缕」，每逢春分仍暗护周边村寨免遭霜冻。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "青冥云嶂竹海古祠守香老阿婆",
+        "rumor": "咱们这老祠堂少说站了上万年，石像早磨平了眉眼，可祖辈传下的规矩半条不能改：来拜山神只能拎一壶新茶、抓一把山果，谁要是提着活鸡活羊进门槛，村里狗都要冲他叫唤。老人们念的那几句古辞，隔着两道山梁字眼就不一样，有人说是赞日神，有人说是谢木神，管他哪位老神呢，保佑春茶不冻就是好神。",
+        "certainty": "corroborated",
+        "hook": "四时节气交替时可走访句芒山神祠或青冥云嶂古祠坳，收集不同村寨补全的楚辞残篇，并留意生春谷外古茶树在春分夜的异象。"
+      }
+    },
+    {
+      "id": "rumor.nanman.walking_medicine_tree_bark_map",
+      "title": "生春谷挪步古药树经络纹拓图传闻",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮药农口耳相传生春谷深林藏着能自行挪步避洪的万年古药树，树皮刻着奇特脉络，究竟是活木通灵还是山雾幻视仍无定论。",
+      "content_core": "丹穴晒药云台与青鸾百药城药市里，常有背篓采药老农谈起生春谷深处那株来去无踪的古药树。据称每逢暴雨欲起山洪前夕，这株合抱粗的老树会慢腾腾拔起浅根，挪往地势干爽的岩坪避水，粗裂树皮上自然生出一道道弯折细纹，有人用宣纸蘸松烟拓下几片，越看越像人身气脉走向与百草君臣配伍的简图。采药行里另有一条春分吉兆规约：若在谷中偶遇这树，只许借它树荫歇脚或采拾落叶旁伴生的解毒草，绝不可拿柴刀剥皮截枝，否则次年进山必迷雾绕路。灵渊青莲宗与百草药王谷的年轻丹徒曾三番入谷寻访，大多只见空洼泥印，未曾撞见老树挪步真容，故医药行会只将其录作未证实的药谷奇闻。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace",
+          "loc.nanman.shengchun_outer_cottages",
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "npcs": [
+          "npc.nanman.shen_baicao"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.qinglian_lotus_terrace_rites"
+        ],
+        "seasons": [
+          0,
+          1
+        ],
+        "solarTerms": [
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 28,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "生春谷挪步古药树",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "树皮百草经络拓图",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "丹穴春分遇树吉兆",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "此活木实为七位他乡客中的医者与神农丹医古仙合以生机药韵点化的「活木百草经络典」。当年异界医客带入精微经脉配伍之学，恐纸帛易腐便寄法于古树皮纹，遇心怀仁厚、急需救疫草药的采药人时，古树便会主动「挪根示方避洪」，令真草顺藤现身。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "青鸾百药城老药农",
+        "rumor": "我二十岁那年进生春谷遇上连天暴雨，躲进一处高坡岩棚，天亮睁眼就见棚外多出一棵从来没见过的老药树，根须上还沾着底下溪滩的湿泥。树皮上全是弯弯绕绕的细沟，跟药王谷挂在堂上的经脉挂图一般无二，树脚还长着一丛救了我娘热病的青叶草。后来带儿子去找了五回，再没见着影儿，人家都笑我淋雨发烧看花了眼。",
+        "certainty": "unverified",
+        "hook": "春分采药季可前往生春谷外谷草庐或丹穴晒药云台，打听老药农珍藏的树皮松烟拓片，留意暴雨前夕谷中泥土迁移的新痕。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.mirror_lake_duel_poem_anthology",
+      "title": "镜水同醉碑留墨诗笺与夜湖双鸣传闻",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tongzui_stele_embankment",
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "千镜湖心同醉碑刻有青霄与幽月百年同醉之句，沧澜书肆编有历代剑主阁主留墨诗笺，两脉昔年究竟因何分途却各家说法不一。",
+      "content_core": "沧澜仙城千镜湖心岛立着一通青石碑，碑面刻着「一剑青霄一剑月，百年同醉不分家」十四个大字。每到秋夜画舫过堤，船客常说湖风擦过芦苇与石碑缝隙时，会带出两道一清一冷的剑鸣轻响。沧澜旧书肆里流传着一册抄本，汇集了历代青霄剑主与幽月阁主在同醉碑堤留下的唱和诗笺，字句里偶有酒渍与梅花墨印，语气亲近得全不像外人想象的正魔殊途。至于两家祖师当年为何同饮一湖却又各立山门，东苍茶客众说纷纭：有人猜是当年为一柄名剑归属分了家，也有说书人编成一对道侣赌气另起炉灶，唯独知晓两宗旧档的老修士每每听见便摇头一笑，绝不接茬。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tongzui_stele_embankment",
+          "loc.dongcang.canglan_immortal_city"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_qingci",
+          "npc.dongcang.lu_xingchen",
+          "npc.dongcang.su_ciyue"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "sect.dongcang.youyue_darkpeak_oath_court"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 33,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水同醉碑留墨诗笺",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "一剑青霄一剑月传闻",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "千镜湖夜风双剑鸣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "青霄剑脉与幽月古阁的两位开山祖师原是亲厚师兄妹，于心火分脉之际分走炼执守正与燃执破障两条险途，特立「镜水百载双锋酒约」，以防后世门人相互仇杀。当代谢清辞与陆星沉依约百载准时赴湖共酌，借拆招对饮查验两宗「正魔互证心灯」是否偏斜，苏辞月追索旧案的源头亦藏于早期诗笺夹页之中。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "沧澜仙城画舫运河埠摇橹船娘",
+        "rumor": "城里年轻客商总把正魔两字念得剑拔弩张，那是他们没在秋夜坐过千镜湖的夜船。上回百年期满，我阿爷亲眼瞧见一青一玄两道身影坐在同醉碑下分喝两坛陈酿，临走还在石栏上各划了半句诗。坊间话本把两宗祖师编成了负气分家的冤家，可听青霄外山小道童漏过嘴，人家祖师分明是一脉相承的自家兄妹呢，真假我就说不准了。",
+        "certainty": "corroborated",
+        "hook": "秋夜可雇画舫绕行同醉碑堤细听湖风石韵，或到沧澜仙城书肆寻购《镜水留墨抄本》，比对其中几首笔锋骤变的残诗。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.taixu_plaque_commentary_lore",
+      "title": "太虚书院古匾注疏与问道碑拓本考",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.mofang_academy_quarter",
+      "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "太虚书院正殿古匾铭刻烟火长生残句，历代山长注疏与昆仑问道碑拓本对照极多，学子对匾文最初反驳的是哪家冷寂旧说至今争辩不休。",
+      "content_core": "青溪书城太虚书院正殿高悬一方乌木旧匾，刻着「若忘人间烟火暖，长生万载亦成灰」，照壁另凿「山河为契，日月同温」八字。书院藏书阁存有历代山长留下的数十卷释义注疏，每逢新学子入学，先生总要把古匾拓本与中央昆仑问道碑残拓并摊在长案上对照讲解。学子间争论最烈的，在于匾文为何单单强调烟火暖意。考据派翻查散佚笔记，推测上古曾有主张断绝一切喜怒哀乐的冷枯法门盛行一时，古匾正是立言驳之；游学派却认为此句并无特定靶子，不过是历代山长劝诫少年修道莫忘父母乡邻与山河草木的寻常家训。因上古辩论原档早已封存无迹，两派学子在墨坊茶馆里年年辩得面红耳赤。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.mofang_academy_quarter",
+          "loc.dongcang.qingxi_book_city",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "factions": [
+          "sect.dongcang.taixu_academy_library_chronicles"
+        ],
+        "seasons": [
+          0,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 25,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太虚古匾烟火注疏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "长生万载亦成灰残句",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "太虚问道碑拓本考",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太虚古匾与照壁辞句，直指第六大世昆仑绝顶历时数千载的「三圣问天辩难」。当时断情绝念与唯尊蛮力两派思潮几欲主导世风，昆仑三圣力陈骨肉、师友、苍生、山河九脉厚情之重，终由问天剑仙挥锋斩开冷枯迷雾、引青莲现于九霄。书院悬匾正是为后学留住「九脉厚情长生根」的实证。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "太虚书院墨坊抄书老秀才",
+        "rumor": "外头人读太虚书院正殿那句「长生万载亦成灰」，多半只当是劝修仙人别太冷清的雅句。可我帮藏书阁补装过三代山长的批注稿，头几页总被虫蛀得只剩半行，隐约提到古早时候昆仑山上吵过一场几千年的大架，吵完才定下今世修心的规矩。可惜残稿缺头少尾，先生们也不许咱们瞎猜。",
+        "certainty": "contested",
+        "hook": "游历者可赴墨坊书院坊借阅历代山长匾文注疏抄本，或携拓纸北上昆仑半山问心亭石刻坪比对古字刀法。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.tingtao_autumn_drum_dragon_painting",
+      "title": "听涛城秋祭鼓词与青袍客求画巷陌逸事",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tingtao_port_city",
+      "faction_id": "sect.dongcang.dongming_east_branch_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "听涛城渔港秋祭必唱水君拂浪鼓词，画舫街又流传青袍贵客以十日晴光换寒门烟火长卷的逸事，街坊多笑作画铺招徕噱头。",
+      "content_core": "东苍听涛城临近东溟近海，每逢秋汛开海前夕，渔户都会在码头搭台敲起牛皮大鼓，齐唱世代相传的祭海鼓词「水君衣袂拂白浪，借我一帆稳归乡」，词尾常配海螺长鸣祈求风平浪静。与庄重祭歌并行的，则是听涛画舫街茶余饭后的轻快笑谈：「龙君观画不兴风，好墨能换十日晴。」老画工们言之凿凿，说隔些年便有一位气度温雅、袖口隐带海盐清气的青袍文士登岸逛巷，从不挑名家金碧山水，偏爱在寒门老画师摊前买一幅描摹炊烟渔市、孩童放纸鸢的市井长卷，买完次日海面多半连晴十日。外地客商听罢只当是画舫街吹捧自家手艺的巧话，真正信以为真去蹲守青袍客的，多半只能买回几幅沾着墨香的寻常年画。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tingtao_port_city",
+          "loc.dongcang.tingtao_gallery_street"
+        ],
+        "npcs": [
+          "npc.waihai.ao_canglan"
+        ],
+        "factions": [
+          "sect.dongcang.dongming_east_branch_hall"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 35,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "听涛秋祭鼓词与龙君求画",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "好墨能换十日晴逸事",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "水君衣袂拂白浪渔谣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "渔鼓头句源自古神沧溟水君息澜旧德，而画巷里「青袍客换十日晴」的笑谈竟是实事：掌管东溟万里碧波的当代龙君敖沧澜厌倦海底金玉森严，常敛去龙威化作布衣文士踏岸寻访寒门画师，只为收藏一幅热气腾腾的「东溟尘烟手卷」，归海途中顺手平澜放晴以酬画意。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "听涛画舫街裱画铺老板",
+        "rumor": "街坊都拿「好墨换十日晴」当笑话听，可前年秋祭刚过，城南卖炭画的周老伯真碰上个青衫主顾，一不还价二不挑纸，单夸老伯画的码头早茶摊冒热气，搁下一颗温润海珠就走了。巧得邪门，那年原本该刮秋台风，结果一连十天海面平得像镜子。你说那位主顾真从东溟龙宫上来？反正我不敢乱认。",
+        "certainty": "contested",
+        "hook": "秋汛开海前后可逛听涛画舫街老画摊，打听近年哪位寒门画师收过无瑕海珠，再赴码头旁观渔社秋祭鼓词。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.wangxing_watchman_star_sword_records",
+      "title": "望星镇守夜人星剑共鸣志与陨铁采录规",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_zhen_yeshi",
+      "faction_id": "sect.xihuang.zhaoyang_wangxing_watch_post",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "望星镇大漠驿站传唱天外落剑谣，守夜人簿册记有晴秋夜佩剑齐鸣西指之异，当地并有极西陨铁采录规约，但陨陆深处古剑真假难测。",
+      "content_core": "西荒坠星西极漠边缘的望星镇，驿站伙计和驼队脚夫逢晴夜常哼老谣：「天外落剑石，古人曾挽银河归。」昭阳剑阁驻镇巡哨的守夜人案头，厚厚一摞更漏簿里记着不少相似见闻：每当深秋澄霄无云、西天星河格外低垂之时，镇上客栈剑客挂在床头的铁剑灵刃常无风轻颤，剑尖隐隐偏向极西茫茫大漠深处的悬空陨陆。镇民借地利拾拣风沙冲出的碎陨铁，久而久之立下采录规约：只准在外围磁砂洼地拾取无主坠屑，凡带古铭刻痕或触手生寒鸣的铁块，一律先交由昭阳巡哨与铸兵行会登记验看，禁绝私熔。有人坚信极西陨陆里插着远古大能留下的神兵，也有铁匠嗤笑那是西漠磁矿成片引动铁器发颤，至今无定论。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "loc.xihuang.luojian_gubei_chating",
+          "secret.xihuang.starfall_bridge_flora_steles"
+        ],
+        "factions": [
+          "sect.xihuang.zhaoyang_wangxing_watch_post"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 30,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星镇星剑共鸣志",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天外落剑石边漠古谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西极漠陨铁采录规约",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "晴秋佩剑齐鸣西指绝非寻常磁石作祟，乃远古星路征伐年间五域剑尊劈开虚空绝壁、替将熄弱界接回生机火种后遗落的「陨陆开天主剑」偶发剑息回潮。主剑静立于坠星残陆最深处，盛世里每隔一甲子微鸣一次，暗暗感知尘世是否有诚挚剑客可堪托付护器同行。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "望星镇更鼓楼老守夜人",
+        "rumor": "我在这沙镇敲了四十年竹梆，晴秋夜里客栈屋顶嗡嗡响成一片的事见过七八回，连灶房挂着的切菜铁刀有时都跟着打颤。铁匠铺那帮汉子嘴硬，咬定是西边磁砂脉涨潮惹的祸；可前些年有位东苍来的老剑客听了半宿，酒碗往桌上一放，说那分明是远古剑意在问候后来人。到底哪头是真，怕得走进西极深漠才晓得。",
+        "certainty": "contested",
+        "hook": "晴秋之夜可登望星镇屋顶观星台群携剑静候，若佩刃微颤，可循落剑古碑夜茶亭打听坠星残陆外围采录路引。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.hengduan_caravan_boundary_ballad",
+      "title": "横断万药岭商队歇脚谣与昆仑定海碑考",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qingluan_duguan_xifang",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "往来西荒与南蛮的行商翻越横断万药岭时传唱分界歇脚谣，昆仑牧童又歌腹底玄鼎定沧海，四圣山河脉成因在民间各有一套掌故。",
+      "content_core": "横断万药岭横亘西荒与南蛮之间，青鸾渡关西坊与东市常年挤满歇脚的星驼商队和南蛮药帮。脚夫们翻过岭脊解下水囊，总要扯嗓子喊几句歇脚谣：「横断一岭分两界，西望红沙东看花；莫问神山谁堆起，赶路且饮半碗茶。」岭上几处古风蚀石碑依稀残存「定海」「稳陆」字样，常有好古游士拿软纸拓印带去关市请老先生辨认。往北到了昆仑山麓，牧羊童子嘴里另有一段顺口溜，唱的是「昆仑腹底藏玄鼎，镇住沧海不作浪」。两地民谚虽隔千里，却都被说书人串到一块，说成上古巨神拿扁担挑山填海留下的痕迹；勘舆先生听罢连连摇头，只言大川隆起另有天地巨变，至于昆仑山腹底下究竟有没有大鼎，谁也没本事钻进万丈山骨里去瞧。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qingluan_duguan_xifang",
+          "loc.nanman.qingluan_pass_market",
+          "loc.global.four_sacred_mountains_cloud_passes",
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 27,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "横断万药岭行商分界谣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "昆仑腹底藏玄鼎牧谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "四圣山河定海碑拓考",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "民谣背后指向沧海定域古变时席卷万载的「天河倾雪陆隆变」。当年超级古陆剧震隆起横断、青冥与苍龙、天柱四脉神山并劈出四条入海天河，自此红沙翠岭一山隔界；昆仑极深地心确镇有「地心镇陆昆仑鼎」，默默锁住五域山脉根基，使沧海万世不覆巨陆。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "青鸾渡关西坊星驼商帮老押队",
+        "rumor": "你站到青鸾渡关最高的石阶上往两头瞧，左手边热风滚红沙，右手边绿雾飘药香，一道山梁就把天地劈成两半，奇不奇？商帮里老辈说这是上古大洪水退潮那会儿山脉自己拱起来的，还有人拿昆仑山脚牧童唱的玄鼎歌来凑趣，说底下压着一口比城池还大的黑鼎。咱们赶驼的哪管地底压着什么，山不晃、路不塌，生意能做就成。",
+        "certainty": "contested",
+        "hook": "可沿青鸾渡关石阶寻访风化的「定海」古碑残石，对照四圣神山古祠云道上的行商刻记与昆仑山麓牧童歌谣。"
+      }
+    },
+    {
+      "id": "rumor.beihai.xuanwu_jianmu_dragon_carving_debate",
+      "title": "玄武碑与建木壁搏龙刻画异同考辩",
+      "region": "beihai",
+      "location_id": "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+      "faction_id": "sect.beihai.cangming_xuanwu_stele_order",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "北海观鲸断崖玄武碑与南蛮句芒林岩壁均刻有先祖搏苍龙奇画，两地拓师就画中人物是在厮杀还是较艺争论多年。",
+      "content_core": "北海观鲸断崖太古玄武碑坪的玄石面上，凿刻着一幅极粗犷的古画：魁梧巨灵与披兽皮的人族先祖并肩迎向盘空苍龙，石旁留铭「血气如虹，筋骨似山；不借天威，敢挽苍龙」。奇的是，万里之外的南蛮句芒林古木岩壁上，竟也留着构图极近似的刻画。沧冥道宗研碑社与南蛮游学画师曾把两地拓片拼在一起细查，发觉北海碑刻线条刚硬、偏重肩背筋肉张力，南蛮岩画则在龙须与先祖衣带间多出几缕云纹草叶。围绕画中本意，两派学者吵得不可开交：一派见爪牙相抵，断定画的是洪荒时期人妖龙三族血战夺地；另一派却指着画角一只被众人忽视的粗石酒尊，认为画中人眉眼皆带畅笑，多半是远古豪杰试力角抵，并非你死我活。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+          "loc.nanman.jianmu_canopy_skybridge"
+        ],
+        "factions": [
+          "sect.beihai.cangming_xuanwu_stele_order",
+          "sect.nanman.yaoting_five_elders_council"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 24,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄武建木搏龙画考辩",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "不借天威敢挽苍龙碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "南北双壁巨灵搏龙拓",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "南北双壁古画记述的正是荒古武世的「三族筋骨试力欢宴」。彼时今世心火九阶尚未开创，人族体修、南蛮巨灵与太古龙族凭血脉筋骨堂堂较劲，画角那只大石尊非是附笔，而是三族豪杰较艺畅快后并肩大笑、共舀大川畅饮的真景，亦埋下后世龙妖人万世和盟的爽朗伏因。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "寒海拓碑诗礼世家老拓师",
+        "rumor": "头一回把北海玄武碑和南蛮句芒岩的拓纸并排挂在墙上，满屋子人都愣住了。隔着整整一座大陆，两幅画连苍龙甩尾的角度都差不离，只是一边刻得像冰斧劈的，一边圆润得像藤蔓缠的。大伙争了一宿，有人说古时候人龙打得昏天黑地，可我拿放大晶镜照了半天，那苍龙眼神哪有杀气？倒像跟人摔跤摔痛快了。",
+        "certainty": "contested",
+        "hook": "可前往观鲸断崖玄武碑坪细辨碑角是否确有石尊酒纹，或携北海拓片南下句芒林比对太古碑林岩画的草木细节。"
+      }
+    },
+    {
+      "id": "rumor.nanman.south_port_redlotus_lantern_signals",
+      "title": "归墟南港船家水灯祝词与红莲护航灯号",
+      "region": "nanman",
+      "location_id": "loc.nanman.guixu_south_port",
+      "faction_id": "sect.nanman.honglian_port_escort_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "归墟南港水手夜泊必唱红莲海灯船歌并放祈安水灯，坊间流传红莲无羁谷赤崖灯号谱，但外海风暴中疾驰救船的赤火灯舟来去极快，常令人疑真似幻。",
+      "content_core": "南蛮归墟南港码头入夜灯火连岸，凡跑南溟外海的商船出港前，船老大总要率水手往海面放几盏莲瓣纸水灯，口中念着「浪缓星明，红莲照航，满载人安，莫滞归帆」的旧祝词。行船靠泊赤崖之下，水手们又爱齐哼船歌：「海风吹赤崖，红莲舞长天；莫惧外海恶，船过红莲安。」海贸行会私下流传一份红莲谷护航灯号谱：崖顶挑两盏赤灯并晃意指近洋暗礁潮涌，三盏连排急闪则示外海有寇船出没，遇险商舟只要朝崖面连发两发赤焰响箭，黑浪里常能见到几叶燃着暖红火光的快舟破浪驰援，把落水船客捞上岸便转身离去，从不留姓讨赏。外域初来客商往往不敢轻信魔道山门竟肯分文不取护送凡船，直待亲历一回风浪才肯服气。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.nanming_sea_altar",
+          "loc.nanman.honglian_redcliff_tavern"
+        ],
+        "factions": [
+          "sect.nanman.honglian_port_escort_court",
+          "sect.nanman.guixu_south_port_shipping_guild"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 34,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "南港水灯祝词红莲灯号",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "船过红莲安南海船歌",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "赤崖快舟无偿救船闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "南溟神祭坛水下基岩暗镌神佑古纪留存的「外海星潮平安刻」，红莲无羁谷世代接手赤崖海望之职，借古坛潮标预判远洋恶浪与海寇踪迹。谷中魔修秉持「救舟不索一文钱」门风，轮班驾赤火舟清剿海盗、护持凡商，唯愿尘世航客心火舒展安宁。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "归墟南港望归人龙碑栈老舵手",
+        "rumor": "东苍和西荒刚来的客商一听红莲谷是魔道，船还没靠赤崖就吓得紧捂货箱。我每次都笑他们没见识：三年前飓风掀翻两艘运药木船，正经大商号的护卫船都缩在港里不敢动，偏偏赤崖顶上三盏红灯一闪，五条赤火快舟冒浪冲出去把二十几个水手全拎回码头，烤干衣服连碗姜茶钱都没收。灯号谱咱们跑海的人人都背得熟，错不了。",
+        "certainty": "corroborated",
+        "hook": "夜泊归墟南港时可到红莲无羁谷赤崖酒肆向船行打听最新护航灯号谱，顺道查访南溟神祭坛退潮时露出的古老水线刻痕。"
+      }
+    },
+    {
+      "id": "rumor.beihai.cangxue_morin_khuur_warm_hut_lore",
+      "title": "苍雪冬帐马头琴调与幽烛暖屋守炉记事",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangxue_winter_hunt_camp",
+      "faction_id": "sect.beihai.guxing_stargaze_stele_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "苍雪古部冬帐牧人常拉马头琴伴唱星火融路谣，幽烛断崖下三间暖屋长年备足炭粮，坊间对那场暴雪夜融路星火究竟出自哪位高人议论不休。",
+      "content_core": "北海苍雪古部冬猎大帐每逢连绵白毛风封山，火塘边总有老牧民抱起马头琴，拉出低回厚重的古调《星流暖雪》，众人跟着低唱：「幽烛崖上冷星亮，雪封山路莫慌张；漫天星火融春流，天明送尔回暖帐。」牧民们都晓得幽烛断崖背风坡建着三间石砌暖屋，屋里常年堆满干燥松炭、肉干与炒青稞，门闩从不上锁，只贴着一块无字黑铁牌，风雪迷途者推门烤火吃饱即可离开，从不收一文钱。许多被困雪原的驯鹿商队确实见过暴雪夜高崖上洒下漫天暖星，将齐腰深的雪道融出一条湿润平路。问起善举出自谁手，有人猜是苍雪守祠长老暗布暖阵，也有人小声提起孤星魔宗那位脾气冷硬的老祖，只是孤星门人向来绷着脸一口否认，留下一段暖意洋洋的雪原悬案。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangxue_winter_hunt_camp",
+          "loc.beihai.guxing_cliff_warm_inn",
+          "loc.beihai.youzhu_basalt_lantern_pillars"
+        ],
+        "npcs": [
+          "npc.beihai.xiao_duming"
+        ],
+        "factions": [
+          "sect.beihai.guxing_stargaze_stele_court",
+          "sect.beihai.cangxue_shrine_keepers"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 32,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪马头琴调与幽烛暖屋",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "漫天星火融春流雪谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "幽烛崖下三间炭粮屋",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "暴雪夜融通百里冻途的星流火雨与三间长备炭粮的无名石屋，全由孤星老祖萧独明一人默然维系。此老生平绝不向高门折腰，却最见不得雪原牧民老幼冻毙荒途，每逢极寒封山便施「孤星寒夜融途诀」清道添炭，事后即敛息隐回崖顶，从不肯留下半字名姓受谢。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "苍雪古部冬帐老马头琴手",
+        "rumor": "大雪封谷那年，我带着孙女赶鹿走错垭口，眼看要冻僵在半坡，头顶幽烛崖忽然飘下满天细星，落在身上一点不烫手，倒把前头雪堆化开一道能走鹿车的干路，尽头就是那三间热烘烘的炭屋。后来我拿最好的奶酒放门槛上致谢，隔天酒壶原封不动退到驿站，里头反倒多塞了两块冻肉。旁人猜是孤星老祖干的，可人家从来不认账。",
+        "certainty": "corroborated",
+        "hook": "冬雪深重时可经驯鹿冰橇驿道探访幽烛断崖下暖屋，留意屋角无字黑铁牌的星纹打磨手法，并与苍雪冬帐琴手核对《星流暖雪》唱词。"
+      }
+    },
+    {
+      "id": "rumor.zhongtian.wendaoyuan_steps_mute_sweeper_lore",
+      "title": "问道原九万九千阶铭刻与哑道人扫阶闻",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.qinglian_ancient_steps_slope",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 79,
+      "realm_visibility": 0,
+      "summary_compact": "昆仑问道原长阶古碑刻有脊撑五域铭文，香客间盛传终日扫阶的哑道人深不可测，但众口所传皆为惊鸿一瞥的猜测。",
+      "content_core": "自昆仑半山问心亭沿古阶一路登往青莲台，民间俗称九万九千阶，沿途隔数百级便立有一通半埋苔雪的石铭，其中最知名者刻着「脊撑五域，根贯九泉；上接星海，下照银川」。赶赴问道大典或平日进香的游历者，嘴边常哼一段轻快山谣：「昆仑雪未老，问道石阶长；莫问扫阶客，一帚拂星霜。」谣中所指，正是常年在青莲古阶外坡慢悠悠扫雪落叶的那名素袍哑道人。有人说他一柄旧竹帚扫过冰阶时，连积冰都会自己化作清露退到石缝；也有人说大典前夜曾见多位宗门宿老在石阶拐角向他深揖执礼，哑道人只笑眯眯摆手递去一捧干松果。可细问这位扫阶老人究竟出身哪脉、活了多少春秋，茶驿掌柜与公证院文书均摇头称不知。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.qinglian_ancient_steps_slope",
+          "loc.zhongtian.wendaoyuan_white_terrace",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "npcs": [
+          "npc.zhongtian.kunlun_saojie_yadaoren"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 26,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "问道原石阶铭与扫阶哑道人",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "脊撑五域根贯九泉铭",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "一帚拂星霜昆仑香客谣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "石阶铭文暗点三界贯通纵轴：昆仑天墟上接云渡星桥通达仙穹三境，下贯银江地府维系天地灵脉中枢。每日以旧竹帚拂雪的哑道人实乃存世六位活史诗之一，号称「青阶拂星古旧圣」，历经数纪兴衰，遍知九尊沉眠真仙与极西开天断剑全部因果，平日缄口只为不惊扰后生自主问心。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "昆仑半山问心亭卖热梨汤的挑夫",
+        "rumor": "我天天挑担子上问心亭，遇见过哑道人少说几百回。他衣裳洗得发白，背着把快秃了的竹帚，走路轻得踩雪都不出声。上届大典我亲眼瞅见一位白胡子剑宗长老路过石阶，连忙收了佩剑弯腰作揖，哑道人笑呵呵递给他两颗烤松子，连句客套话都没比划。茶客们猜他是当年建石阶的老石匠成精了，也有人猜是隐世老仙，咱小老百姓哪猜得透。",
+        "certainty": "unverified",
+        "hook": "黎明雪后登行青莲古阶外坡，可留意石阶铭文磨损处的古体字形，若巧遇扫阶哑道人，不妨奉一盏热茶静观其举止。"
+      }
+    },
+    {
+      "id": "rumor.global.stargazing_isle_calendar_chart_lore",
+      "title": "外海孤岛月圆异调与残片星图海域传闻",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": "sect.waihai.stargazer_exile_elders",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "无尽太古外海深处孤岛居民历俗与四域迥异，远洋海商偶闻崖头织网老叟月圆夜唱陌生古调并藏异域残星图，但海雾难觅其踪。",
+      "content_core": "跑过极远外海的胆大海商与东溟巡海舟队之间，流传着一桩语焉不详的孤岛奇闻。据称越过迷雾界碑礁再往星潮深处航行多日，偶能撞见一座不在四域任何官修海图上的孤岩小岛。岛民穿宽袖素麻短衫，纪年不用五域干支节气，另有一套依星月错位推算的奇特历俗。每逢满月升海，岛人便聚在西崖燃起淡香木屑朝西遥拜，崖头坐着一位满头银霜的老叟，手里慢条斯理编补微光银丝渔网，哼唱着谁也听不懂的苍凉古调。几张漂流回东溟外海海市的兽皮残图，据传便绘有那片孤岛周边暗礁与奇异星斗方位，只是海雾常年移位，除极少数亲抵过岸边的远航客外，外人多疑那是迷航水手听海啸生出的臆想。",
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.stargazer_net_star_cove"
+        ],
+        "npcs": [
+          "npc.waihai.wangxing_zhinwangren",
+          "npc.waihai.ao_mingzhu"
+        ],
+        "factions": [
+          "sect.waihai.stargazer_exile_elders",
+          "sect.waihai.dongming_four_seas_halls"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": 22,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星孤岛织网异调",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "外海孤岛陌生星象历",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "外海残片星图传闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "孤岛居民乃星路远征年间，破界战仙与诸剑尊替濒寂异界断后救回的「星路遗民火种」。崖畔那位望星孤岛织网人正是存世六位活史诗之一，其所编银网暗藏故乡界域残破星图坐标与「异乡归航残历」，正待东溟龙族少君敖明珠等热忱行海之辈前来对勘海图、续接诸天旧谊。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "东溟外海潮信海市老海图贩子",
+        "rumor": "你别嫌我摊上这块发霉兽皮要价高，上头画的星斗连观星古教的弟子看了都直挠头！卖给我这皮子的老船长发毒誓，说那年船被星潮卷出迷雾礁，真靠过一座怪岛，岛上人人说的话像风刮碎冰，月圆夜全跪在西崖冲着海尽头焚香，还有个老头一边补银丝网一边哼小曲。可他后来带人照原路找了三趟，除了白茫茫海雾啥也没找着。",
+        "certainty": "unverified",
+        "hook": "可在东溟外海潮信海市打听无名兽皮星图残片，或结识东溟龙宫远航舟队，趁月圆星潮平稳时探寻迷雾界碑礁以西海域。"
+      }
+    },
+    {
+      "id": "rumor.global.nine_pillars_vein_names_variants",
+      "title": "九极承天九柱古名与五域老辈口传变体",
+      "region": "global",
+      "location_id": "loc.global.four_seas_postroad_stele_pavilions",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 81,
+      "realm_visibility": 0,
+      "summary_compact": "五域老辈修士间流传「九星悬绝顶，九柱定山河」古谣，各地附会出的九处灵脉节点古名互相抵牾，隐士被问及九柱所指往往笑而不答。",
+      "content_core": "在五域深居简出的老辈散修与古宗守阁人之间，偶会听见一段四句短谣：「九星悬绝顶，九柱定山河；仙踪已杳然，烟火自长歌。」四海云驿搜集到的各地口传变体多达七八种，尤其对「九柱」对应的灵脉大节点古名分歧极大：东苍老书生好把扶桑沉海与青莲古脉算进前两柱，西荒老剑客则坚称坠星陨陆与熄火赤脉才配称极柱，南蛮药老数出建木与生春，北海渔长老则念叨北溟星渊与玄冰极渊。偏偏无论哪一域的版本，数到「九」字便戛然而止，谁也不敢凭空多添一柱。若年轻游历者追问九柱究竟是山脉地眼，还是古人留下的镇地大阵，老辈多半抿一口清茶笑而不语，只道灵气不断便说明天柱安稳。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_seas_postroad_stele_pavilions",
+          "loc.zhongtian.wendaoyuan_white_terrace"
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 7
+      },
+      "flavor_prob": 20,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九柱定山河灵脉口传",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九星悬绝顶隐士古谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "五域九大灵脉古名考",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "民谣所谓九柱并非寻常地脉石眼，而是万古以来唯九位超脱光阴麻木大劫的沉睡真仙本尊。燃灯、执契、破界、问天、神农、红莲、青鸾、沧溟、观宇九尊各自沉眠于星海深处与五域地脉极底，化作「九仙无形撑天柱」，恒久涵养五域生机，万世封顶唯九而绝无续增。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "四海云驿总栈编校杂闻的老驿丞",
+        "rumor": "驿站收过各地寄来的十来份旧笔记，都抄着「九柱定山河」那四句，可底下注的九个地名没有两份完全对得上号。东苍人往东海填，西荒人往大漠填，凑来凑去反正都卡死在九个数目上。我曾拿去请教一位渡劫隐士，老爷子瞅了一眼便合上册子，只说「能数清九柱的时候，你早不在意那几个地名了」，弄得我一头雾水。",
+        "certainty": "unverified",
+        "hook": "游历四域时可留心各处古驿界碑与隐士茶话，将听闻的灵脉古名逐一比对，或能拼出为何五域皆守「九数封顶」的暗律。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.west_desert_spear_stele_stariron_lore",
+      "title": "极西十字残碑星铁考与战枪共鸣记",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xijimo_xingfeng_shiying",
+      "faction_id": "sect.xihuang.starfall_wild_spear_band",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "西极漠黄沙深处斜插半截玄石残碑，铭刻提枪十字，矿匠与枪客对其星铁成分与枪意共鸣各有揣测，尚未查清刻碑前贤姓名。",
+      "content_core": "西荒坠星西极漠边缘往陨陆通道行去，风蚀沙坡上斜插着半截漆黑玄石碑，历经风沙磨洗仍留十字深痕：「提枪问星海，不负万里灯。」狂沙落星枪社与陨铁沙坪矿营的铸兵师曾悄悄刮下石碑底座剥落的微末碎屑试火，发觉石中混有罕见的星陨冷铁，入炉难熔，敲击时自带金戈长吟。不少散修枪客专程背枪来此静立三日，有人回来喜滋滋说在风声里悟透一招直刺破沙的枪势，也有人站足七天只吹了满嘴黄沙，连半点异感也没摸到。大漠老客猜测这是早年镇守西漠的一位枪道宗师战死后所立衣冠冢，神火百炼坊的铸师却疑心整块残碑本来就是天外坠落的古星石，文字乃后人顺石纹刻上去的，两说相持不下。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xijimo_xingfeng_shiying",
+          "loc.xihuang.yuntie_shaping_kuangying",
+          "secret.xihuang.starfall_outer_iron_sand_basin"
+        ],
+        "factions": [
+          "sect.xihuang.starfall_wild_spear_band"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 26,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极西十字残碑战枪共鸣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "提枪问星海玄石碑",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西极漠玄石星铁考",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "西漠斜插玄碑非寻常宗师冢碑，系第三尊沉睡真仙星海破界战仙归途所遗枪印。战仙当年单骑远征诸天、断后接引濒寂弱界残民归来，临近故乡时遥望孤儿檐下一缕炊烟微灯，顿破万载麻木长劫，终枕断枪眠于极西陨陆尽头，留下一脉「破界枕枪护归魂」长照西疆。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "狂沙落星枪社独臂老枪师",
+        "rumor": "我年轻时也去西极漠那块半截黑碑前站过三天三夜。头两天风沙刮得眼睛都睁不开，心想准是给茶馆说书的骗了；到第三天黎明，手里铁枪杆莫名一抖，耳边真听见一声拉长了的枪啸。同行的两个师弟站在边上却说啥也没听见，反笑我熬夜熬迷糊了。那十字刻痕深得诡异，反正绝不是普通金丹修士刻得动的。",
+        "certainty": "contested",
+        "hook": "可自西极漠避沙星风石营出发，携铁枪探访黄沙十字残碑，并向陨铁沙坪矿营匠师查验碑石碎屑的星铁试火记录。"
+      }
+    },
+    {
+      "id": "rumor.beihai.zhaoxin_ice_wall_lotus_wine_lore",
+      "title": "照心冰窟极渊红莲影与正魔温酒旧礼",
+      "region": "beihai",
+      "location_id": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "faction_id": "sect.beihai.taiwei_ice_palace_vigil",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "北海照心冰窟雪坡常现不掩暖香的粗陶空酒坛，极渊深壁偶映不冷艳红莲影，守窟弟子与游历者对其现影节律与旧酒礼来历众说纷纭。",
+      "content_core": "北海玄冰裂谷照心冰窟外围雪坡上，积雪深时偶会露出一只半埋冻土的千年粗陶空酒坛，任凭极夜寒风刮过，坛口总散出淡淡暖酒沉香，雪花落近三寸便自行化开。太微玄冰宫守窟轮值弟子与冰廊茶客私下流传，若遇极寒深冬地气微转之时立在观莲坪远眺极渊冰壁，极深冰层里偶尔会浮出一瓣艳红莲影，映在冰面上竟带几分暖色。太微与孤星两脉老辈之间还留着一项极低调的温酒旧礼：每逢大寒，两家各自派一名弟子在不熄暖亭温一壶烈火酒倾洒雪坡，却从不向新入门弟子解释敬的是何方前辈。外域游历者听说后议论纷纷，有人疑是冰窟底下藏着罕见地火灵莲，也有人猜那空酒坛只是古人遗落的储酒法器，真相始终藏在厚冰之下。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.zhaoxin_everwarm_pavilion",
+          "loc.beihai.jiyuan_lotus_view_terrace",
+          "secret.beihai.zhaoxin_warm_pavilion_gallery"
+        ],
+        "factions": [
+          "sect.beihai.taiwei_ice_palace_vigil",
+          "sect.beihai.guxing_stargaze_stele_court"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          23
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 25,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心冰窟红莲影与温酒礼",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雪坡千年暖香空酒坛",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "观莲坪极渊红莲现影",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "极渊冰层不冷红莲实为第六尊沉睡真仙燃心红莲魔仙之本命余辉。魔仙生于心火分脉年代，一生爱憎炽热而严守不伤无辜之戒，其正道至交岁岁大寒在冰坡温一坛「暖坡解寂红莲酒」替其消解漫长岁月的孤寒。魔仙超脱后独眠冰渊与赤脉暗通之隙，以暖莲余韵默默平抚后来者的炽烈偏执与冻僵道心。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "照心冰窟不熄暖亭烧雪茶的老执事",
+        "rumor": "大寒那天你若留在暖亭躲雪，兴许能撞见太微和孤星两家的弟子前后脚过来，谁也不跟谁搭话，只把各自温热的酒倒在雪坡东头那半截旧陶坛旁就走。我守亭二十年，见过三回冰壁里透出红莲影子，红得鲜亮，偏偏一探灵识过去又什么都摸不着。问长老，长老只说莫乱闯止步冰碑，那是老一辈留下的交情。",
+        "certainty": "unverified",
+        "hook": "大寒节气前后可赴照心冰窟外不熄暖亭品雪茶，留心两脉弟子温酒洒坡的朝向，并于止步冰碑外静候极渊冰壁色泽变化。"
+      }
+    },
+    {
+      "id": "rumor.nanman.dragon_phoenix_nine_step_dance_lore",
+      "title": "《龙凤同春》九段古舞歌诀与建木避火闻",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_bonfire_plaza",
+      "faction_id": "sect.nanman.yaoting_five_elders_council",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮句芒林野火每近太古建木祖林便见青辉自熄，九歌歌城与彩云百族佳节共舞九段《龙凤同春》，但古舞最早纪念哪场盛会众口传法略有出入。",
+      "content_core": "南蛮彩云百族邦与九歌歌城每逢开春盛节，潭畔火坪都会点起高大篝火，各族男女与化形妖灵手拉手跳起九段古舞《龙凤同春》。老舞师口传的步法歌诀讲究起势如青鸾展翼轻盈旋身，中段踏地如游龙破浪铿锵有力，收势则众人合掌向东海与建木两方致礼。与此同时，句芒林护林人与采药客皆亲眼见过一桩奇事：干季山火偶有蔓延至太古建木祖林外缘，林冠高处便会漫开一层温润青辉，烈焰未触老树干便悄然熄灭，不伤林中一禽一兽。问起《龙凤同春》的由来，九歌乐师说是纪念古时龙宫水师协助南蛮抗旱，万妖圣庭外坪年轻妖修却说是歌颂太古妖主与东海龙祖化干戈为玉帛，各族歌诀里留着细微出入，唯有欢庆三族和睦的底色始终不变。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.caiyun_bonfire_plaza",
+          "loc.nanman.jianmu_canopy_skybridge",
+          "loc.nanman.jiuge_song_city"
+        ],
+        "factions": [
+          "sect.nanman.yaoting_five_elders_council",
+          "sect.nanman.caiyun_hundred_tribes_league"
+        ],
+        "seasons": [
+          0
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 33,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "龙凤同春九段古舞歌诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "建木祖林青辉避野火",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "彩云火坪南蛮古木祭仪",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "建木林冠避火青辉源于第七尊沉睡真仙太古青鸾妖仙沉眠树髓的恒久庇佑。此仙乃万妖圣庭开基先祖，曾于龙妖会盟大世凭无私高洁化解百年积疑，亲促人妖龙三脉共立「万世和平青鸾盟」。超脱后妖仙化青羽灵光长护南蛮草木，那套九段同春古舞步法实为那场「三脉同盟大祭舞」的礼乐遗存。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "彩云百族邦十部花街老芦笙手",
+        "rumor": "你别看《龙凤同春》跳起来热热闹闹像寻常丰收舞，九段步法一段都不能乱！第三段抬袖敬南山，第六段转身朝东海作揖，老辈说那是给当年放下兵刃坐下来喝同一坛酒的大人物留的记号。至于建木老林不怕山火，我亲眼见过两回：火苗蹿到三丈外，树顶刚亮起一层青羽似的光，风头立刻转了，烧不进去半步。",
+        "certainty": "corroborated",
+        "hook": "开春盛节可赴龙凤同春潭畔火坪观摩九段古舞步法，并向句芒林护林长老请教干季青辉熄火的亲历见闻。"
+      }
+    },
+    {
+      "id": "rumor.global.guanyu_ink_colophons_starboat_log",
+      "title": "《观宇遗墨》残页题跋集与云海星舟目击录",
+      "region": "global",
+      "location_id": "loc.global.four_ranges_cloudship_beacons",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "四域高天云海偶有无舵木舟剪影掠过星幕，旧书摊又散见水火不毁的《观宇遗墨》残页，散修界对作者是古仙还是奇才书生议论不休。",
+      "content_core": "万里云舟航线上的老舵手与四海云驿驿使，合编过一本在散修茶馆颇抢手的《云海异影杂录》，里头记着数百年间十余起高天目击：晴夜飞越云层极高处时，偶见一叶未挂帆、无人掌舵的素木小舟贴着星幕滑过，舟尾不带灵石阵光，转瞬隐入云海。与之常被一并提起的，则是四域旧书摊偶尔冒出的几张《观宇遗墨》残纸。残纸质地寻常，滴水不浸、近火不焦，上面墨迹潇洒，最出名的一页仅写着「人间千里路，恰似初晨风」十字，其余数页多见后世寒门散修与青溪书城藏家添上的题跋。有书商吹嘘残纸出自某位无宗无派的绝世散修，也有鉴定行家泼冷水，说那不过是古纸坊用特殊灵浆抄造的防潮试纸，木舟影更是云气折光幻影，谁也拿不出真凭实据。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_ranges_cloudship_beacons",
+          "loc.dongcang.qingxi_book_city"
+        ],
+        "npcs": [
+          "npc.global.chen_yuanzhou"
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network"
+        ],
+        "seasons": [
+          0,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 27,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "观宇遗墨残页与云海星舟",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "人间千里路恰似初晨风",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "高天无人木舟目击年表",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "高空无舵木舟剪影与水火不毁墨页，皆系第九尊沉睡真仙观宇逍遥古真仙所遗。此仙是万古唯一出身寒门白身散修、不依大宗而踏遍红尘星海大自在超脱的传奇人物，昔年亲笔点染那幅观宇山河古卷留白，超脱后独眠九霄无垠星舟残影中，散落「观宇散修白身残纸」以励陈远舟等寒门后学。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "四海云驿跑过四域航线的老书商",
+        "rumor": "我跑书市三十年，就亲眼摸过一回真假难辨的《观宇遗墨》残页。纸边磨得起毛，摊主拿火折子凑上去烤，烟都不冒一缕，上头那行字写得跟风吹过似的。有人出五百中品灵石要收，摊主偏卖给了一个背旧铁剑的穷散修，说字里有缘。至于天上那条无人木舟，云舟水手们酒后都说自己见过，可画出来的船样每回都差着十万八千里。",
+        "certainty": "unverified",
+        "hook": "可逛青溪书城旧肆或四海云驿问道社茶摊，打听近年《观宇遗墨》残页题跋流向，乘高空云舟夜航时不妨留意星幕异影。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.jiashe_old_farmer_plow_proverbs",
+      "title": "稼穑老翁泥塑供奉俗与四域稻麦固沙农诀",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qinglian_rice_polders",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "景明古朝与西荒绿洲农社偏位皆供无名草帽泥塑稼穑老翁，各地传唱疏沟轮作农诀并供奉旧木犁，但老翁真名与年代在乡间早成谜团。",
+      "content_core": "东苍景明古朝青莲灵米圩田旁的乡野农社，偏位案上常供着一尊戴破草帽、挽裤脚的泥塑像，乡人统称「稼穑老翁」。每逢春耕插秧开犁，老农必携一柄打磨光亮的旧木犁置于案前，齐声念诵农诀：「莫忘疏沟蓄春水，留得地力养来年；稻熟不抢青苗气，田头常留三分闲。」令人称奇的是，远隔万里的西荒胡杨古渠镇绿洲农乡，引水灌麦时也有极相近的顺口溜，讲究草方格固沙、豆麦轮作休耕，同样把功劳归于一位不留姓名的草帽老农。景明王城的老秀才考据过地方县志古档，始终找不出这位老农出身何朝、何以能同时熟稔水乡青莲稻与大漠固沙法，农人们却摆手笑道，管他是仙师还是老把式，照着诀子种地年年不断粮便是大恩。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qinglian_rice_polders",
+          "loc.dongcang.jingming_royal_capital",
+          "loc.xihuang.huyang_guqu_zhen"
+        ],
+        "factions": [
+          "sect.xihuang.hanhai_canal_guardian_guild"
+        ],
+        "seasons": [
+          0,
+          2
+        ],
+        "solarTerms": [
+          5
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 34,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "稼穑老翁泥塑与固沙农诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "疏沟蓄春水养来年农谚",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "农祠木犁供奉旧俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "两地农社供奉的草帽老翁乃百艺兴文年代七位异界奇客之三「稼穑老农」。其身无显赫战法，独携异乡精耕轮作与水土涵养之术融入五域灵气农法，亲助东苍驯成青莲灵米、教西漠绿洲开渠固沙，终身隐姓田埂而留「七贤精耕养地脉」遗泽，使万千凡人灶烟安稳相续。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "青莲灵米圩田老田把式",
+        "rumor": "你瞧祠堂偏位那尊泥老头，脸上连漆都没刷全，可春耕头一天，全村人准得先把擦亮的旧木犁摆他跟前拜三拜。我去年跟着商队跑过一趟西荒胡杨镇，听见那头种麦的老汉也念「留得地力养来年」，还说早年有个戴草帽的老头教他们拿干苇杆压住流沙。我回来跟村里老秀才学舌，秀才直拍大腿说怪事，一个凡人老农哪能走遍水乡大漠？",
+        "certainty": "corroborated",
+        "hook": "清明春耕前后可走访青莲灵米圩田农社与西荒胡杨古渠镇，比对两地木犁形制与口传水土轮作诀的异同。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.cloudship_grid_mortise_craft_lore",
+      "title": "万里云舟航图方格秘符与百炼坊暗榫谱",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "云舟老舵手世戒不得擦拭旧航图边角方格弧线，神火百炼坊又守无钉千机暗榫古法，匠师界对其源出同一派还是两脉巧合颇多争论。",
+      "content_core": "跑五域跨洲航线的万里云舟老舵手代代传下一条硬行规：无论航图用得再旧、批注改过多少遍，图角那些细密难懂的方格与交叉弧线一笔也擦不得，若是照抄新图必须原样拓齐，否则遇到高空乱流便容易偏航。西荒神火城百炼大炉坊与灵枢机关榫卯院里，木铁巧匠造舟炼器时则奉一套名为「千机暗榫」的无钉咬合古谱，不用一颗铁铆钉，仅凭木铁阴阳契槽便能承受云罡重压，老师傅常赞其严丝合缝，契合星宿转度。行会茶席上常有人争辩：航图方格秘符和无钉暗榫究竟是早年同一位机关阵法大宗师留下的手艺，还是东苍天机星阵阁与西荒神火坊各自摸索出来的巧合？天机阁少主墨子渊据闻藏有一册与航图方格相呼应的旧残谱，却素来严锁书匣，令坊间揣测更盛。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang",
+          "loc.xihuang.yunzhou_xihuang_chuanwu"
+        ],
+        "npcs": [
+          "npc.dongcang.mo_ziyuan"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_cloudship_artisan_hall",
+          "sect.dongcang.tianji_xingzhen_main"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 29,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云舟航图方格与千机暗榫",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百炼坊无钉榫卯谱",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "船图边角弧线世戒",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "航图方格弧线与千机暗榫确实分出两位异界奇客却彼此呼应：前者是七贤「算天先生」早年依界脉玉衡推演灵历与云舟高空星轨留下的「算天星轨投影格」，墨子渊掌持的半卷残谱正源于此；后者则是七贤「千机巧圣」改制万里云舟船骨、并协同合造百草药匣暗锁的「无钉工道暗锁术」。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "丹霞云舟高台船坞老木匠头领",
+        "rumor": "新来的学徒总嫌航图角落那些小格子占地方，顺手拿湿布去擦，被老舵手一烟杆敲肿了手背。那些细格子看着没写一个字，可按格子转舵，飞过西荒风眼愣是不晃。咱们神火坊里这套千机暗榫也一样怪，图纸传了几万年，拆开看每一块木铁都平平无奇，咬死之后连元婴修士硬掰都纹丝不动。大伙都猜当年画方格和造暗榫的准是两位拜把子兄弟，可惜谁也没见着古账。",
+        "certainty": "contested",
+        "hook": "可前往丹霞云舟高台船坞观察老舵手临摹航图边角方格的手法，或向神火灵枢机关榫卯院讨教无钉暗榫模型。"
+      }
+    },
+    {
+      "id": "rumor.nanman.jiuge_clear_string_centennial_note",
+      "title": "九歌残谱清弦遗韵与百年连渡听琴传闻",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "九歌琴阁与云裳倾心阙藏谱边角均注「清弦遗韵」，坊间传闻百年九星连渡深宵高天偶落清商弦音，琴师们对残谱律制与天外弦声争执多年。",
+      "content_core": "南蛮九歌歌城听琴云梯与东苍南蛮交界的云裳倾心阙，各自珍藏着几卷年代久远的残缺琴谱，纸页边角不约而同用小楷批注着「清弦遗韵」四字。两宗乐师曾数度借谱对校，发觉残谱定弦法度异于五域常见五声七音，中间多出几处极细微的半音转折，按谱试弹时虽常因缺页断续，却能让久练剑阵心浮气躁的听客渐觉胸臆平顺。与之相伴流传的，是一桩在五域观星客间口耳相传的听琴旧闻：每逢百年九星连渡深宵、星芒垂落山谷之际，极高夜空总隔空荡下一声清越透彻的清商弦音，无形无迹，闻者焦躁顿消。歌城茶楼里的老琴师们对此争论不休：一派坚称那声弦音是星风穿过高崖石罅自然啸响，残谱边注不过是前代乐师采风拟音所记；另一派却咬定高天之上必有古琴自鸣，两宗残谱正是依那一声百年弦韵推演出的遗音，可惜百年仅得一闻，始终难以当场对证。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_qin_pavilion_stairs",
+          "loc.nanman.jiuge_song_city",
+          "loc.nanman.yunshang_ferry_landing"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "sect.dongcang.yunshang_qingxin_main"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 28,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "清弦遗韵与百年听琴闻",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九星连渡深宵清商弦音",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "九歌云裳残谱律制之争",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "百载连渡之夜隔空落向尘世的那声清商孤音，实系神佑古器九霄古神琴感应九星潮汐而自行拨响的「神琴星潮自鸣韵」。至于南蛮琴阁与倾心古阙旧谱页边的清弦遗韵，乃是百艺兴文年代七贤「清弦客」借神琴余音合编《清心十二律》的「十二律平火秘注」，融汇心魂情道音律，专司抚平心火灼身、照见灵台安宁。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "九歌歌城竹韵小院修琴老乐师",
+        "rumor": "我给九歌琴阁和倾心阙都修过古琴，两家藏的旧残谱页边都写着「清弦遗韵」，定弦的徽位偏偏差着半厘古怪分寸，寻常琴师弹三句就卡手。上一回九星连渡那宿，我正巧在山顶晒琴弦，半夜天顶真落下一声清商音，手边七张没上弦的琴胚跟着嗡嗡和鸣。可跟城里乐官讲起，人家非说是我半夜听瀑布风声听岔了耳。",
+        "certainty": "contested",
+        "hook": "可登九歌听琴云梯旁听两宗乐师校音，并往云裳倾心阙渡口寻访抄录「清弦遗韵」残页的琴客，留意其中反常的徽位记号。"
+      }
+    },
+    {
+      "id": "rumor.global.three_relics_stirring_trials_rumor",
+      "title": "三器近世异动风声与护器试心传闻汇总",
+      "region": "global",
+      "location_id": "loc.beihai.stariron_drift_shore",
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "北海拾暖铁、南蛮药匣微启、西极古剑轻颤三桩异闻近年接连传开，江湖茶肆纷纷揣测有古器欲择有缘伴行，但试心门槛说法极杂。",
+      "content_core": "近年五域茶肆与四海云驿告示板下，接连汇总起三桩隔着万里却暗暗呼应的异动风声：先是北海幽烛断崖下的拾荒滩上，有打铁少年在极夜冰隙拾得几块触手微温、久冻不冷的暗红碎铁；接着南蛮万灵生春谷传出消息，某位冒雨背伤民寻药的年轻药童误入旧棚，竟见案上一只陈年灵木旧匣自行微启一缝，散出满室回春草香；再往西荒坠星古界外缘，落剑古碑茶亭的剑客也接连听闻高天悬空古剑伴随盛世灵潮风声轻颤不止。九大圣手公证院对此仅贴出一纸简告，劝戒四方修士切莫盲目抢夺或听信私售「试心秘诀」的骗局。市井传言越传越神，有人断言这三处异动皆是古器择伴的征兆，且只看本心诚挚、不论门第高低；也有老修士泼冷水，说盛世灵潮涨旺，古地铁石木器偶生共鸣实属常情，未必真要现世择人。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.stariron_drift_shore",
+          "loc.nanman.shengchun_outer_cottages",
+          "loc.xihuang.luojian_gubei_chating",
+          "loc.beihai.north_iceplain_broken_halberd_camp"
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court"
+        ],
+        "seasons": [
+          0,
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 24,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "北海暖铁药匣古剑异动",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "三器择主风声汇总",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "盛世古器试心传闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "三地风声确非灵潮偶振：九件镇界古器中，仅断剑、药匣与含北海残锋的赤戟此三件古器于盛世感应护世旧誓，面向天下所有诚挚修者平等开放「三器并竞试心路」。其余六器各镇天地原位绝不挪移择人；此三脉择选护器行走严禁任何大宗内定私相授受，唯验来者心火清正与否。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "四海云驿总栈茶座游方说书人",
+        "rumor": "诸位听真了，这十年里头，北边冰缝捡出烫手暗铁，南边药谷传闻旧木匣自己掀了条缝，西边大漠剑碑又夜夜嗡嗡颤个没完。三件怪事凑在同一个节骨眼上，可不是茶客瞎编的！外头有人卖什么「三器试心通关诀」，开价五十中品灵石，依我看纯属骗银子：真要是护世古器挑人，哪会认你手里买来的假诀？",
+        "certainty": "unverified",
+        "hook": "可分别探访幽烛崖下星铁碎砾拾荒滩、生春谷外谷草庐与落剑古碑夜茶亭，核对三地近期亲历者口供，并留意公证院正式公告。"
+      }
+    },
+    {
+      "id": "rumor.global.nine_star_cloudbridge_watching_customs",
+      "title": "百年九星连渡望云台观星俗与望云谣",
+      "region": "global",
+      "location_id": "loc.xihuang.wangxing_guanxingtai_qun",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "每逢百年九星连渡星桥横天，四域望云台观星饮茶并唱望云归客谣，但天幕云桥究竟能否让渡劫先贤归返故里，民间看法两极。",
+      "content_core": "每逢百年「九星连渡」奇景降临，星辉在五域夜幕铺出一条横贯天际的淡银光桥。当夜东苍千镜水国湖堤、西荒望星镇屋顶观星台群与昆仑星符驿坪皆人影攒动，家家搬出藤椅热茶共赏天象，茶楼稚子拍手传唱望云谣：「一面人间烟火暖，一面苍茫星海寒；云桥通万古，归人去客两相安。」各地望云台观星风俗各有雅趣：东苍人喜放映星花灯与天河相照，西荒驼城则击铜盆庆贺星桥澄明，老辈还会朝银桥方向举碗敬一杯暖茶，祝早年渡劫远去的宗门前辈一路安好。至于谣中「归人去客两相安」一句，说书人多半讲得半信半疑，不少凡人仍以为成仙便与尘世隔绝难再相见，偶有听闻旧友归乡的逸事，也多疑是话本编出来安慰生者的好词。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "loc.dongcang.canglan_immortal_city",
+          "loc.zhongtian.kunlun_star_talisman_post",
+          "secret.zhongtian.guixu_yundu_starbridge_rim"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 5
+      },
+      "flavor_prob": 30,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九星连渡望云台观星俗",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "归人去客两相安望云谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "百年星桥横天茶楼俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "百年夜幕倒映的银色星桥绝非虚幻霞影，正是中天外缘第九秘境归墟云渡接通下界与三层仙穹的「三界往返真星关」。五域渡劫登仙绝非断绝亲旧、老死不相往来：凡推开云渡仙门者，皆可依三约往返红尘故里，既揽星海苍茫，亦常归故土檐下温茶叙旧。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "望星镇屋顶观星台老茶博士",
+        "rumor": "上回九星连渡那夜，我还是个给客官续水的小伙计。天上那道银桥亮得连沙坡上的骆驼刺都照出影子，满楼娃儿齐唱「归人去客两相安」。我当时偷偷问掌柜，渡劫上去的神仙真还能顺着桥回来喝口家乡茶？掌柜摸着胡子笑说谁知道呢，反正百年才亮一回，大伙宁可信那座桥两头都通人情。",
+        "certainty": "corroborated",
+        "hook": "可前往望星镇观星台群或沧澜仙城千镜湖堤翻阅历届九星连渡观星纪事，留意昆仑星符驿坪在连渡前后陡增的青衣远客。"
+      }
+    },
+    {
+      "id": "rumor.zhongtian.yundu_three_oaths_returning_guest_lore",
+      "title": "云渡三约残碑与敛息青衣回乡逸闻",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "五域老巷茶肆流传「归来敛仙骨，不惊少年锋」残碑句与太微题壁句，坊间常传有敛息青衣远客回乡喝茶而不露威势，但真假极难辨认。",
+      "content_core": "昆仑星符驿坪与四域古镇老茶肆的壁上，常能见到游人抄录的两段旧句：一段出自传说中的云渡三约碑残文，言道「归来敛仙骨，不惊少年锋」；另一段署名太微茶客，写着「星海千万丈，不如檐下一炉茶」。坊间茶余饭后由此生出不少耐人寻味的回乡逸闻：沧澜老巷的馄饨摊主说，某年冬夜来了位衣袖极素、谈吐温润的青衣老客，熟门熟路点了一碗不放葱花的虾仁馄饨，临走多留了两枚百年前早已停铸的旧铜钱；也有山镇铁匠言称曾见一位毫无灵压的过路青衣客在比武台外静静看小辈切磋半晌，见一方失手落剑仅轻轻鼓掌，绝不出声指点半句。众人私下猜测这些过客是云端归乡的前贤，还附会出一套领符入尘的仪制，可当事人从来不认，外人自然无从核实。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street",
+          "loc.zhongtian.kunlun_star_talisman_post",
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.dongcang.canglan_immortal_city"
+        ],
+        "seasons": [
+          0,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 25,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云渡三约与青衣回乡客",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "归来敛仙骨不惊少年锋",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星海千万丈檐下一炉茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "民间揣测竟暗合仙界铁制：立序开法之世，驻守太微的青灯古尊亲颁「云渡不惊下界雅约」，允许人仙至天仙于云渡仙坊申领「敛息星符返乡帖」回归故土探亲喝茶、借红尘百味化解光阴麻木大劫；唯有一条不可逾越的严律，凡敛息返乡者绝不得插手干预下界后生比试历练。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "昆仑山麓青灯茶驿老跑堂",
+        "rumor": "老巷子里头常有人把气质斯文、出手大方又爱怀旧的青衣远客猜成「领了星符回乡的神仙」。前年真有一位青衣老先生在驿站坐了两天，对着门前那棵歪脖子老槐树发愣，还精准说出三百年前这儿摆过一家卖麦芽糖的铺子。可你凑上去套近乎，人家只笑说自己祖上留了本地方志。神仙哪会挂个牌子告诉你他是神仙？",
+        "certainty": "unverified",
+        "hook": "游历四域老镇茶肆或昆仑星符驿坪时，可留意壁上抄录的「云渡三约」残句，遇谈吐极熟稔旧年巷事却毫无修为压迫的青衣客，不妨以一盏素茶相交。"
+      }
+    },
+    {
+      "id": "rumor.zhongtian.wangchuan_ten_stations_tea_lore",
+      "title": "忘川十驿灯名考与不喝断情茶渡口谣",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "faction_id": null,
+      "alignment": "difu",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "五域古渡舟子夜唱「地府不喝断情茶」，民间流传忘川十座渡魂驿馆灯名与清尘茶风物考，但阴司实情究竟如何生者难亲见。",
+      "content_core": "五域江河古渡的夜航舟子摇着长桨，常低声哼起一段平缓温厚的渡口谣：「地府不喝断情茶，唯收真心作灯油；清尘涤旧痛，照心见本真。」相比前古话本里动辄渲染油锅刀山的骇人鬼谈，今世民间丧祭送别之礼反倒多添了几分坦然释怀，家家户户送行时改备一盏清油素灯与一撮嫩茶，祝故人过江一路暖亮。好收集奇闻的文士曾整理出一份「十座渡魂驿馆灯名考」，记下青露、归帆、晚晴、听雪等十盏素灯名号，并传言驿馆备有一种名为「清尘茶」的淡香热饮，喝下只去生前沉疴怨戾，并不洗掉与亲友道侣相伴的真挚记忆。不过生人极难亲入幽冥核验，这份灯名考在书肆里也有三种不同排序，是前贤梦游所记还是善意慰藉，无人能打包票。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_qingchen_teahouse",
+          "loc.zhongtian.wangchuan_first_ferry_station",
+          "loc.zhongtian.youming_zhaoxin_mirror_lake",
+          "loc.global.river_watercourt_lantern_fords"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 29,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "十座渡魂驿馆与清尘茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "地府不喝断情茶渡口谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "清尘涤旧痛民间送行俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "夜渡歌谣并非空穴来风：第二尊沉睡真仙幽冥执契真仙于立序开法之世留执笔素衣化身司命提灯镇守昆仑地府，彻底废除了旧世血海严苛刑罚。亡魂渡忘川银江、过十座渡魂驿馆时，确饮「涤痛留情清尘茶」洗尽病苦戾气而珍存至爱记忆；负有重愆者则立于照心镜前共情自悟，以真实悔悟赎罪。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "沧澜玄冥古水府灯津老摆渡人",
+        "rumor": "早几百年外头戏班子爱演什么阴森苛罚的鬼戏，吓得娃儿夜里不敢出门。可咱们摇渡船的祖辈从来唱「地府不喝断情茶」，说真把一辈子疼你爱你的人都喝忘了，那算哪门子慈悲？书摊上那本十驿灯名录卖得挺火，有人信有人撇嘴，我倒愿意信那碗清尘茶是真的：只把病痛怨气洗干净，好念想留着下辈子带路。",
+        "certainty": "contested",
+        "hook": "可向江河古渡老摆渡人打听十座渡魂驿馆灯名口传异本，并在民间中元放灯夜细察水府灯津的清茶供奉旧礼。"
+      }
+    },
+    {
+      "id": "rumor.zhongtian.sansheng_bell_lamp_oil_lore",
+      "title": "三生渡铃铭无风铃响与寻缘灯油传闻",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_sansheng_ferry_terrace",
+      "faction_id": null,
+      "alignment": "difu",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "东苍沧澜与南蛮九歌古渡碑阴皆铸有铃铭，民间盛传深情辞别时偶闻无风铃响与暖油灯香，关于寻缘灯油代价与今生重许信物却各有臆测。",
+      "content_core": "东苍白鹭古渡与南蛮九歌水驿的旧石碑背面，都铸着几行被游人摸得温润发亮的铃铭：「前尘作灯火，照君入今生；重许须心愿，不以旧恩绳。」凡尘戏文与茶馆奇谈里，常把这四句同古渡偶发的「无风铃响」连在一块儿讲：据说至亲、师徒或相守半生的道侣面临死别而意犹未尽时，江岸无风却会轻荡一声清越铜铃，伴随一缕极淡的暖油灯香。市井由此传出「寻缘灯油」之说，猜测欲求来世再逢故人须付出极沉重的无形代价，甚至有说书人细列出福缘折损、灵脉封缄等五花八门的代价等阶，还编出凭残玉、断簪重认旧人的故事。但铭文后两句说得极明白，无论前世如何深情，今生皆须彼此心甘情愿重新应诺，绝无强求之理。这些跨世奇闻动人至深，却从未有人拿得出可供查证的铁契。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_sansheng_ferry_terrace",
+          "loc.dongcang.bailu_ferry_crossing",
+          "loc.nanman.jiuge_song_city",
+          "loc.zhongtian.wangchuan_first_ferry_station"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 26,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "三生渡铃铭与寻缘灯油",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "重许须心愿不以旧恩绳",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "古渡无风铃响暖灯香",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "江岸无风铜铃实乃悬于幽冥三生渡口的镇界古器「三生渡魂古铃」分影感应尘世深念所发。立下跨世《三生轮回契》确须以自身来世福缘或百载苦修道行凝作「前尘福泽凝油」，换取茫茫人海辨认旧魂之机；然天道铁律「重诺不胁旧恩规」严禁借前尘恩情强迫对方，唯待故人于今生再一次真心情愿点头方成正果。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "白鹭古渡口卖莲子茶的老妪",
+        "rumor": "我守这渡口五十年，亲耳听见过两回无风铃响。有一回是一位白发老剑客送故交骨灰入江，江风明明停了，碑后头忽然叮铃轻响一声，飘来一阵像上好菜油灯刚挑亮时的暖香。后来话本先生把这事越写越玄，说什么拿半辈子修为就能换张来世婚书，净瞎扯！碑上刻得清清楚楚，不以旧恩绳人，这辈子人家愿不愿意再牵手，还得重新问过真心才算数。",
+        "certainty": "unverified",
+        "hook": "可前往白鹭古渡或九歌水驿摩挲碑阴铸铭，向渡口老茶摊打听历年无风铃响的时辰与今生重许信物逸事。"
+      }
+    },
+    {
+      "id": "rumor.global.nightwatch_lantern_star_ash_rumor",
+      "title": "四域打更巡夜暗谣与星纹素烬传闻",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 79,
+      "realm_visibility": 0,
+      "summary_compact": "五域凡人城镇打更人夜行暗传清光正古今之谣，荒僻山野偶见巨恶无声伏诛而唯余星纹素烬，坊间对素灯巡夜客的来历始终讳莫如深。",
+      "content_core": "无论东苍景明王城深巷、西荒瀚海月牙王城土街，还是南蛮青鸾百药城石板夜路，老打更人敲完三更竹梆后，嘴里常含糊念叨四句旧谣：「人间自有公道在，莫欺暗室无神明；夜风若过无灯处，自有清光正古今。」各地打更词句随乡音略有流变，西荒添了「风沙掩不住恶账」，南蛮添了「深林莫藏伤人刃」，归根结底都指向同一桩令宵小胆寒的暗闻：隔些年头，荒山破庙或偏僻矿洞里偶有隐秘作恶、残害凡民而侥幸逃脱大宗追捕的悍匪邪修，一夜之间便被无声制伏带走，现场既无惨烈斗法碎痕，也不见半滴溅血，只在青石板上留下一撮泛着微弱星纹的淡白素灰。更有走夜路的脚夫赌咒说曾远远瞥见提着无字素纸灯笼的身影一闪而逝。官府捕头与地方宗门执事对此均闭口不谈，只叮嘱百姓守法安居，莫去深究素烬来处。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_realm_passes_markets",
+          "loc.dongcang.jingming_royal_capital",
+          "loc.xihuang.hanhai_yueya_wangcheng",
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "seasons": [
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 6
+      },
+      "flavor_prob": 23,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "打更巡夜暗谣与星纹素烬",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夜风若过无灯处巡夜谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "荒野巨恶伏诛素灰闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "凡尘各地平日全由人间诸宗自治守礼、绝不插手凡俗朝纲，唯当极少数藏匿荒野的邪修公然触犯残害无辜生灵、强行采夺他修根基、拘锁残魂或图谋背叛五域山河四道死线，且地方宗门难以及时截断时，中天「巡天微服素灯使」与幽冥「地府提灯巡夜使」方才悄然现身，以「星纹素灰镇魂封」将其无声擒拿，径押镜湖前赎罪。",
+      "secret_gate": {
+        "profiles": [
+          "tiandao_judge",
+          "probe.undercurrent",
+          "macro.tiandao",
+          "macro.region",
+          "council.world"
+        ]
+      },
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "景明王城西市老打更人",
+        "rumor": "我爹打了一辈子更，临交竹梆前嘱咐我两件事：头一件，三更天走过没挂灯的死胡同别瞎回头；第二件，要是瞧见地上有一撮带亮晶晶星纹的白灰，赶紧绕道走，心里念声平安就成。前年北郊荒窑藏了伙偷抓流民炼邪药的贼人，官兵还没摸到门，里头人全没了影，灶台上就剩那么一撮素灰。大伙心里都明白，这世道暗处有双不偏不倚的眼睛盯着呢。",
+        "certainty": "unverified",
+        "hook": "深夜行经四域古城深巷或荒僻古窑时，可向老打更人请教各地三更巡夜变词，若见石面残留星纹素烬，切记莫以灵力强行触探。"
+      }
+    },
+    {
+      "id": "rumor.dongcang.baihong_rain_forge_rhyme",
+      "title": "白虹东街梅雨试炉童谣与外山借炭旧闻",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_east_forge_lane",
+      "faction_id": "sect.dongcang.qingxiao_white_rainbow_forge_pact",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "白虹城东街铁匠巷每逢梅雨夜便有孩童传唱试炉打铁谣，街坊对青霄外山剑师昔年雨夜借炉修刃的掌故真假各执一词。",
+      "content_core": "东苍白虹城东街百炼坊一带炉火昼夜不熄，每到江南梅雨连绵、湿气沉重得压住炭火的夜晚，巷口孩童总爱蹲在屋檐下拍手哼唱试炉谣：「铁锤落雨三声脆，青火不焦好剑坯；外山护坊借炭暖，莫笑寒铁未成锋。」老铁匠们说，梅雨天湿度大，普通凡铁入炉极易淬裂，唯有听锤声清脆连响三下不发闷，才算火候稳当。至于后两句提到的「外山借炭」，街坊茶座里流传两套说法：铸铁老铺的掌柜言之凿凿，说百年前青霄剑宗外山有位少年剑修冒雨护送商队折了佩剑，连夜在东街小炉借炭重锻，此后才结下外山护坊试锋之约；隔壁茶叶铺老板却打趣说，这词十有八九是铁匠行会编出来安抚穷散修、招徕修刃生意的顺口溜。两说虽无旧契作证，梅雨夜听着清脆锤声与童谣，倒让过客格外安心。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_east_forge_lane",
+          "loc.dongcang.baihong_city"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_white_rainbow_forge_pact"
+        ],
+        "seasons": [
+          1
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 4
+      },
+      "flavor_prob": 38,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "白虹梅雨试炉童谣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "铁锤落雨三声脆打铁谣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "白虹东街借炭修刃闻",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "白虹东街百炼坊拉风箱的老铁匠",
+        "rumor": "梅雨天打铁最怕水汽闷炭，学徒一慌就把好铁料敲出暗纹。我们这儿哄娃儿的试炉谣，其实藏着老辈听锤辨火的笨法子。至于后半段唱外山剑师雨夜借炭的事，有人说是真有其人，还有人说那把重锻的寒铁剑后来刻了白虹印，可我翻遍行会旧账本也没见着名字，权当给雨夜添点热乎气吧。",
+        "certainty": "contested",
+        "hook": "梅雨夜路过白虹东街百炼坊时，可驻足细听锻炉三声试锤节拍，并向老铁匠打听外山试锋约的平价修剑门道。"
+      }
+    },
+    {
+      "id": "rumor.xihuang.camel_bell_three_stops_proverb",
+      "title": "星驼商道驼铃三歇谚与枯枝挂水旧俗",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 63,
+      "realm_visibility": 0,
+      "summary_compact": "西荒星驼商道老驼头世代传念驼铃三歇沙路古谚，行商离井必挂半壶清水于枯胡杨枝，但此俗起于魔门侠客还是商帮互助至今说法不一。",
+      "content_core": "纵横西荒大漠的星驼商帮里，凡新收的学徒脚夫头一次跟队出关，老驼头必逼着他背熟四句沙路古谚：「一歇听沙响，二歇看驼耳，三歇留半壶清水挂枯枝，莫教夜客干破喉。」前两句是实打实的避风经验：大漠黑风起前，沙面会先发细碎摩擦声，星驼双耳则会紧贴颈侧不动，见此二象须立刻背风扎营。耐人寻味的是第三句「枯枝挂水」旧俗：凡商队在甘泉补给站灌满皮囊启程，离去前总要挑一处显眼枯胡杨枝，挂上半壶干净凉水供后来迷途或水尽的生人取用，用过者到下一处水站再照数补回。老驼头闲聊时常把这规矩归功于百年前一位替断水商队劈石引泉的赤袍魔修，年轻伙计却笑说那是商帮各家为了出门在外互留退路自发约成的厚道行规，两说在孤烟客栈酒桌上常被翻来覆去当佐酒话资。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xingtuo_sandao_bujizhan",
+          "loc.xihuang.guyan_damo_kezhan"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild",
+          "sect.xihuang.guyan_lantern_escort_gate"
+        ],
+        "seasons": [
+          1,
+          2
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 4
+      },
+      "flavor_prob": 40,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星驼商道驼铃三歇谚",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "枯胡杨枝挂半壶清水俗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西荒辨风看驼耳古谚",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "孤烟大漠客栈系驼绳的老驼头",
+        "rumor": "头回进西荒的书生瞧见枯树杈上晃荡着半囊凉水，还以为哪支马虎商队忘带了，急着要追上去还。我赶紧拉住他：那是留给断水过路人的救命水！我师父说这规矩是一位满身酒气的魔门好汉定下的，可对门客栈老板非说早八百年老驼帮就这么干了。谁立的规矩打紧吗？你在沙海里渴得冒烟时摸着那半壶水，自然晓得它的好。",
+        "certainty": "corroborated",
+        "hook": "穿越星驼商道甘泉补给站时，可留心路旁枯胡杨枝悬挂的水囊标记，并在孤烟大漠客栈向老驼头请教辨沙避风口诀。"
+      }
+    },
+    {
+      "id": "rumor.global.four_rivers_ferry_tea_proverb",
+      "title": "四大天河渡口留半盏谚与行旅暗口传闻",
+      "region": "global",
+      "location_id": "loc.global.four_heavenly_rivers_ferries",
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "五域四大天河主渡灵舟水手与云驿茶棚通行「船过三湾莫急收篙，茶留半盏待风定」古谚，坊间对其究竟是船帮行话还是散修暗口众说纷纭。",
+      "content_core": "奔流四域的四大天河主渡码头上，南来北往的灵舟水手与四海云驿茶寮伙计都熟稔一句行旅古谚：「船过三湾莫急收篙，茶留半盏待风定；东岸问潮西岸问沙，四海灯火皆一家。」旅人登岸进茶棚歇脚，若是遇上生面孔却想打听前路风浪水情，往往先给对座添茶至七分，自己杯底特意留着半盏温茶不喝尽，老舟子瞧见便知来人是懂水路规矩的远客，多半肯多指点两句暗礁与歇脚驿站。关于这套留茶问路的讲究从何而来，码头说书人与跑船老把式说法大相径庭：有人称这是四海云驿初创那会儿，为调和东苍画舫帮与西荒赤沙渡船夫口角而立的通用和气话；也有老散修神秘一笑，称这原是无门无派的寒门行脚客在四域渡口互认同道、互通平价宿处的旧暗口。究竟孰是孰非早已无从考证，但留半盏茶待风定的温厚规矩，至今仍是五域水陆旅途最管用的敲门砖。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_heavenly_rivers_ferries",
+          "loc.global.four_seas_postroad_stele_pavilions"
+        ],
+        "factions": [
+          "sect.global.four_seas_cloud_post_network"
+        ],
+        "seasons": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "cooldownTurns": 4
+      },
+      "flavor_prob": 42,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B24_rumor_lore",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "四大天河渡口留半盏谚",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "茶留半盏待风定船谚",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "四海渡口留茶问路俗",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "rumor_lore",
+      "body_json": {
+        "teller": "四大天河主渡灵舟老撑篙手",
+        "rumor": "你出远门坐灵舟，上岸进了渡口茶棚，别一口把茶闷完就急着问路。杯底留半盏温茶搁桌沿，老船公一看就晓得你不是毛躁愣头青，前头哪段河道暗涡多、哪家驿棚不宰生客，自然会顺嘴提点。有人说这是早年散修对暗号用的，也有人说是船帮和事佬编的顺口溜，反正照着做，跑遍五域码头没吃过亏。",
+        "certainty": "contested",
+        "hook": "在四大天河主渡茶寮歇脚时，不妨效仿留半盏温茶的旧礼与老舟子攀谈，或许能打听到当季水路捷径或沿途奇闻。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "dst": "wy-v11-prv-001",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记四域冬至岁灯方言变唱与各地青灯形制差异"
+    },
+    {
+      "src": "rumor.dongcang.nameless_cliff_sword_poem_rubbing",
+      "dst": "wy-v11-prv-002",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记断崖剑诗石刻拓片笔势与太虚书院诸儒评注分歧"
+    },
+    {
+      "src": "rumor.xihuang.chiyuan_frontier_wine_drum_song",
+      "dst": "wy-v11-prv-003",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记镇岳武院与赤霄魔殿深秋互赠烈酒祝词与军鼓曲牌"
+    },
+    {
+      "src": "rumor.beihai.ice_sea_gentle_heartbeat_lore",
+      "dst": "wy-v11-prv-004",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记北海停雪冰下搏动口传与听海神宫潮律勘录分歧"
+    },
+    {
+      "src": "rumor.nanman.mountain_shrine_tea_ode_fragments",
+      "dst": "wy-v11-prv-005",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记四时山神古祠清茶野果礼俗与各地残辞补唱"
+    },
+    {
+      "src": "rumor.nanman.walking_medicine_tree_bark_map",
+      "dst": "wy-v11-prv-006",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记生春谷古药树皮脉络松烟拓片与春分采药吉兆规约"
+    },
+    {
+      "src": "rumor.dongcang.mirror_lake_duel_poem_anthology",
+      "dst": "wy-v11-prv-007",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记沧澜书肆抄传的历代青霄与幽月镜水留墨诗笺"
+    },
+    {
+      "src": "rumor.dongcang.taixu_plaque_commentary_lore",
+      "dst": "wy-v11-prv-008",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记太虚书院历代山长古匾注疏与问道碑拓本对照争鸣"
+    },
+    {
+      "src": "rumor.dongcang.tingtao_autumn_drum_dragon_painting",
+      "dst": "wy-v11-prv-009",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记听涛城秋祭海神鼓词与画舫街青袍客求画巷陌笑谈"
+    },
+    {
+      "src": "rumor.xihuang.wangxing_watchman_star_sword_records",
+      "dst": "wy-v11-prv-010",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记望星镇守夜人星剑共鸣更漏簿与极西陨铁采录规约"
+    },
+    {
+      "src": "rumor.xihuang.hengduan_caravan_boundary_ballad",
+      "dst": "wy-v11-prv-011",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记横断万药岭行商歇脚谣、定海古碑残拓与昆仑牧谣"
+    },
+    {
+      "src": "rumor.beihai.xuanwu_jianmu_dragon_carving_debate",
+      "dst": "wy-v11-prv-012",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记北海玄武碑与南蛮句芒岩画搏龙刻纹的南北考辩"
+    },
+    {
+      "src": "rumor.nanman.south_port_redlotus_lantern_signals",
+      "dst": "wy-v11-prv-013",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记归墟南港放灯祝词与红莲无羁谷赤崖护航灯号谱"
+    },
+    {
+      "src": "rumor.beihai.cangxue_morin_khuur_warm_hut_lore",
+      "dst": "wy-v11-prv-014",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记苍雪冬帐马头琴古调与幽烛断崖三间无锁炭屋见闻"
+    },
+    {
+      "src": "rumor.zhongtian.wendaoyuan_steps_mute_sweeper_lore",
+      "dst": "wy-v11-prv-015",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记问道原长阶古铭与香客偶遇扫阶哑道人的市井传闻"
+    },
+    {
+      "src": "rumor.global.stargazing_isle_calendar_chart_lore",
+      "dst": "wy-v11-prv-016",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记外海孤岛异俗星历、崖头银网古调与残片海图流闻"
+    },
+    {
+      "src": "rumor.global.nine_pillars_vein_names_variants",
+      "dst": "wy-v11-prv-017",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记五域隐士口传九柱灵脉古名变体与九数封顶之谜"
+    },
+    {
+      "src": "rumor.xihuang.west_desert_spear_stele_stariron_lore",
+      "dst": "wy-v11-prv-018",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记西极漠十字残碑星铁试火记录与枪客碑前听啸传闻"
+    },
+    {
+      "src": "rumor.beihai.zhaoxin_ice_wall_lotus_wine_lore",
+      "dst": "wy-v11-prv-019",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记照心冰窟雪坡暖坛、冰壁红莲现影与大寒温酒旧礼"
+    },
+    {
+      "src": "rumor.nanman.dragon_phoenix_nine_step_dance_lore",
+      "dst": "wy-v11-prv-020",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记《龙凤同春》九段步法歌诀与建木祖林青辉避火闻"
+    },
+    {
+      "src": "rumor.global.guanyu_ink_colophons_starboat_log",
+      "dst": "wy-v11-prv-021",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记《观宇遗墨》残页题跋流闻与高天无舵木舟目击杂录"
+    },
+    {
+      "src": "rumor.dongcang.jiashe_old_farmer_plow_proverbs",
+      "dst": "wy-v11-prv-022",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记东苍圩田与西荒绿洲共传的稼穑农诀与木犁供奉旧俗"
+    },
+    {
+      "src": "rumor.xihuang.cloudship_grid_mortise_craft_lore",
+      "dst": "wy-v11-prv-023",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记云舟航图方格世戒与神火百炼坊无钉暗榫古谱之辩"
+    },
+    {
+      "src": "rumor.nanman.jiuge_clear_string_centennial_note",
+      "dst": "wy-v11-prv-024",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记两宗残谱清弦遗韵定弦之争与百年九星连渡听琴传闻"
+    },
+    {
+      "src": "rumor.global.three_relics_stirring_trials_rumor",
+      "dst": "wy-v11-prv-025",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记北海暖铁、南蛮旧匣与西极颤剑三地近世异动风声"
+    },
+    {
+      "src": "rumor.global.nine_star_cloudbridge_watching_customs",
+      "dst": "wy-v11-prv-026",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记四域百年九星连渡望云台观星茶俗与望云谣争议"
+    },
+    {
+      "src": "rumor.zhongtian.yundu_three_oaths_returning_guest_lore",
+      "dst": "wy-v11-prv-027",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记老巷抄传云渡三约碑句与青衣远客归乡喝茶逸闻"
+    },
+    {
+      "src": "rumor.zhongtian.wangchuan_ten_stations_tea_lore",
+      "dst": "wy-v11-prv-028",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记十座渡魂驿馆灯名考异本与民间不喝断情茶送行俗"
+    },
+    {
+      "src": "rumor.zhongtian.sansheng_bell_lamp_oil_lore",
+      "dst": "wy-v11-prv-029",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记古渡碑阴铃铭、无风铃响暖香与寻缘灯油民间揣测"
+    },
+    {
+      "src": "rumor.global.nightwatch_lantern_star_ash_rumor",
+      "dst": "wy-v11-prv-030",
+      "rel": "expands_lore",
+      "weight": 0.95,
+      "note": "补记四域打更巡夜暗谣流变与荒野星纹素烬坊间奇闻"
+    },
+    {
+      "src": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "dst": "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+      "rel": "circulates_at",
+      "weight": 0.85,
+      "note": "昆仑山麓青灯茶驿冬至夜常聚四域茶客对唱灯谣"
+    },
+    {
+      "src": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "dst": "npc.dongcang.xie_qingci",
+      "rel": "echoes_custom_of",
+      "weight": 0.8,
+      "note": "坊间偶闻青霄剑主冬至亲手为外门弟子拨灯添油"
+    },
+    {
+      "src": "rumor.dongcang.nameless_cliff_sword_poem_rubbing",
+      "dst": "loc.dongcang.nameless_sword_cliff",
+      "rel": "grounded_at",
+      "weight": 0.9,
+      "note": "断崖残诗刻于东苍东北临海玄岩之上"
+    },
+    {
+      "src": "rumor.dongcang.nameless_cliff_sword_poem_rubbing",
+      "dst": "npc.dongcang.pei_jingxing",
+      "rel": "studied_by",
+      "weight": 0.85,
+      "note": "太虚书院才俊裴景行曾亲赴海崖捶拓残诗珍藏"
+    },
+    {
+      "src": "rumor.xihuang.chiyuan_frontier_wine_drum_song",
+      "dst": "sect.xihuang.chixiao_duanji_stele_hall",
+      "rel": "practiced_by",
+      "weight": 0.9,
+      "note": "赤霄魔殿断戟先贤堂依古例与镇岳武院秋深换酒"
+    },
+    {
+      "src": "rumor.xihuang.chiyuan_frontier_wine_drum_song",
+      "dst": "npc.xihuang.duanji_laoshoubei",
+      "rel": "associated_with",
+      "weight": 0.85,
+      "note": "断戟老守碑久居赤原，熟悉壮歌旧调却寡言往事"
+    },
+    {
+      "src": "rumor.beihai.ice_sea_gentle_heartbeat_lore",
+      "dst": "sect.dongcang.tinghai_shrine_tide_bells",
+      "rel": "monitored_by",
+      "weight": 0.85,
+      "note": "听海神宫潮钟分宫曾以听潮磬记录雪后海底低响"
+    },
+    {
+      "src": "rumor.beihai.ice_sea_gentle_heartbeat_lore",
+      "dst": "npc.beihai.tingtao_gulongsou",
+      "rel": "associated_with",
+      "weight": 0.8,
+      "note": "观鲸断崖听涛古龙叟常年静听寒海冬潮律动"
+    },
+    {
+      "src": "rumor.nanman.mountain_shrine_tea_ode_fragments",
+      "dst": "npc.nanman.qingcha_laoshuling",
+      "rel": "rumored_kin_of",
+      "weight": 0.8,
+      "note": "山民常将古祠残辞与生春谷外青茶老树灵并谈"
+    },
+    {
+      "src": "rumor.nanman.walking_medicine_tree_bark_map",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "investigated_by",
+      "weight": 0.85,
+      "note": "百草药王谷丹徒屡入生春谷寻访古药树树皮脉络图"
+    },
+    {
+      "src": "rumor.dongcang.mirror_lake_duel_poem_anthology",
+      "dst": "loc.dongcang.tongzui_stele_embankment",
+      "rel": "grounded_at",
+      "weight": 0.9,
+      "note": "同醉碑堤留有青霄与幽月历代赴约诗碑痕迹"
+    },
+    {
+      "src": "rumor.dongcang.mirror_lake_duel_poem_anthology",
+      "dst": "npc.dongcang.lu_xingchen",
+      "rel": "associated_with",
+      "weight": 0.85,
+      "note": "幽月阁主陆星沉依百年旧例过千镜湖赴对剑之约"
+    },
+    {
+      "src": "rumor.dongcang.taixu_plaque_commentary_lore",
+      "dst": "sect.dongcang.taixu_academy_library_chronicles",
+      "rel": "preserved_by",
+      "weight": 0.9,
+      "note": "太虚书院藏书阁保存历代山长对正殿古匾的注疏抄本"
+    },
+    {
+      "src": "rumor.dongcang.tingtao_autumn_drum_dragon_painting",
+      "dst": "npc.waihai.ao_canglan",
+      "rel": "rumored_about",
+      "weight": 0.85,
+      "note": "画舫街青袍客求画换晴逸事常被坊间影射至东溟龙君"
+    },
+    {
+      "src": "rumor.xihuang.wangxing_watchman_star_sword_records",
+      "dst": "sect.xihuang.zhaoyang_wangxing_watch_post",
+      "rel": "recorded_by",
+      "weight": 0.9,
+      "note": "昭阳剑阁望星镇巡哨旧志收录历年晴秋佩剑微鸣见闻"
+    },
+    {
+      "src": "rumor.xihuang.hengduan_caravan_boundary_ballad",
+      "dst": "sect.xihuang.star_camel_caravan_guild",
+      "rel": "sung_by",
+      "weight": 0.85,
+      "note": "西荒星驼万里商帮翻越青鸾渡关时常唱此歇脚谣"
+    },
+    {
+      "src": "rumor.beihai.xuanwu_jianmu_dragon_carving_debate",
+      "dst": "sect.beihai.cangming_xuanwu_stele_order",
+      "rel": "debated_by",
+      "weight": 0.9,
+      "note": "沧冥道宗玄武碑研读社常年比对南北搏龙石刻拓片"
+    },
+    {
+      "src": "rumor.nanman.south_port_redlotus_lantern_signals",
+      "dst": "sect.nanman.honglian_port_escort_court",
+      "rel": "operated_by",
+      "weight": 0.9,
+      "note": "红莲无羁谷赤崖灯号与快舟护航皆由南港船契堂统筹"
+    },
+    {
+      "src": "rumor.beihai.cangxue_morin_khuur_warm_hut_lore",
+      "dst": "npc.beihai.xiao_duming",
+      "rel": "rumored_about",
+      "weight": 0.85,
+      "note": "牧民私下猜测幽烛崖暴雪融路星火出自孤星老祖之手"
+    },
+    {
+      "src": "rumor.zhongtian.wendaoyuan_steps_mute_sweeper_lore",
+      "dst": "npc.zhongtian.kunlun_saojie_yadaoren",
+      "rel": "rumored_about",
+      "weight": 0.9,
+      "note": "昆仑香客歌谣里拂雪扫阶的老人即青莲古阶哑道人"
+    },
+    {
+      "src": "rumor.global.stargazing_isle_calendar_chart_lore",
+      "dst": "npc.waihai.wangxing_zhinwangren",
+      "rel": "rumored_about",
+      "weight": 0.9,
+      "note": "远洋海商偶见于孤岛崖头补银网哼异调的银发老叟"
+    },
+    {
+      "src": "rumor.global.stargazing_isle_calendar_chart_lore",
+      "dst": "npc.waihai.ao_mingzhu",
+      "rel": "sought_by",
+      "weight": 0.8,
+      "note": "东溟少君敖明珠对外海无名星图与孤岛航路兴致颇深"
+    },
+    {
+      "src": "rumor.global.nine_pillars_vein_names_variants",
+      "dst": "sect.global.four_seas_cloud_post_network",
+      "rel": "collected_by",
+      "weight": 0.85,
+      "note": "四海云驿杂闻簿汇集各地老辈口传九柱灵脉变体"
+    },
+    {
+      "src": "rumor.xihuang.west_desert_spear_stele_stariron_lore",
+      "dst": "sect.xihuang.starfall_wild_spear_band",
+      "rel": "visited_by",
+      "weight": 0.9,
+      "note": "狂沙落星枪社枪客常赴极西十字残碑前静立参悟枪势"
+    },
+    {
+      "src": "rumor.beihai.zhaoxin_ice_wall_lotus_wine_lore",
+      "dst": "sect.beihai.taiwei_ice_palace_vigil",
+      "rel": "observed_by",
+      "weight": 0.9,
+      "note": "太微玄冰宫守窟轮值弟子在大寒循旧礼温酒洒坡"
+    },
+    {
+      "src": "rumor.nanman.dragon_phoenix_nine_step_dance_lore",
+      "dst": "sect.nanman.yaoting_five_elders_council",
+      "rel": "celebrated_with",
+      "weight": 0.85,
+      "note": "彩云百族与万妖圣庭于开春共舞九段《龙凤同春》"
+    },
+    {
+      "src": "rumor.global.guanyu_ink_colophons_starboat_log",
+      "dst": "npc.global.chen_yuanzhou",
+      "rel": "inspires",
+      "weight": 0.8,
+      "note": "寒门散修陈远舟等游历者常引《观宇遗墨》残句自勉"
+    },
+    {
+      "src": "rumor.dongcang.jiashe_old_farmer_plow_proverbs",
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "shared_with",
+      "weight": 0.85,
+      "note": "胡杨古渠镇绿洲农乡亦传唱与景明农社相通的固沙农诀"
+    },
+    {
+      "src": "rumor.xihuang.cloudship_grid_mortise_craft_lore",
+      "dst": "npc.dongcang.mo_ziyuan",
+      "rel": "associated_with",
+      "weight": 0.85,
+      "note": "坊间传闻天机星阵阁墨子渊藏有与云舟航图方格呼应的残谱"
+    },
+    {
+      "src": "rumor.nanman.jiuge_clear_string_centennial_note",
+      "dst": "sect.nanman.jiuge_qin_pavilion_rites",
+      "rel": "preserved_by",
+      "weight": 0.9,
+      "note": "九歌琴阁珍藏边注清弦遗韵的古残谱并与云裳倾心阙对校"
+    },
+    {
+      "src": "rumor.nanman.jiuge_clear_string_centennial_note",
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "preserved_by",
+      "weight": 0.85,
+      "note": "云裳倾心阙礼乐院亦存清弦遗韵残页并参与律制讨论"
+    },
+    {
+      "src": "rumor.global.three_relics_stirring_trials_rumor",
+      "dst": "sect.global.notary_nine_sages_court",
+      "rel": "clarified_by",
+      "weight": 0.85,
+      "note": "九大圣手公证院就三地异动风声贴告示提醒莫信私售假诀"
+    },
+    {
+      "src": "rumor.global.nine_star_cloudbridge_watching_customs",
+      "dst": "secret.zhongtian.guixu_yundu_starbridge_rim",
+      "rel": "views",
+      "weight": 0.9,
+      "note": "四域望云台在百年九星连渡夜所观银桥即归墟云渡天象"
+    },
+    {
+      "src": "rumor.zhongtian.yundu_three_oaths_returning_guest_lore",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "circulates_at",
+      "weight": 0.85,
+      "note": "云渡迎新茶街与昆仑驿坪常抄传云渡三约碑残句"
+    },
+    {
+      "src": "rumor.zhongtian.wangchuan_ten_stations_tea_lore",
+      "dst": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "rel": "rumored_about",
+      "weight": 0.85,
+      "note": "民间传抄的十座渡魂驿馆灯名考将清尘茶轩列作温歇之所"
+    },
+    {
+      "src": "rumor.zhongtian.sansheng_bell_lamp_oil_lore",
+      "dst": "loc.dongcang.bailu_ferry_crossing",
+      "rel": "inscribed_at",
+      "weight": 0.85,
+      "note": "东苍白鹭古渡石碑背面可见温润磨亮的铃铭旧刻"
+    },
+    {
+      "src": "rumor.global.nightwatch_lantern_star_ash_rumor",
+      "dst": "loc.dongcang.jingming_royal_capital",
+      "rel": "circulates_at",
+      "weight": 0.8,
+      "note": "景明王城老打更人三更敲梆时暗传清光正古今巡夜谣"
+    },
+    {
+      "src": "rumor.dongcang.baihong_rain_forge_rhyme",
+      "dst": "sect.dongcang.qingxiao_white_rainbow_forge_pact",
+      "rel": "echoes_pact_of",
+      "weight": 0.85,
+      "note": "梅雨试炉童谣与青霄外山护坊试锋约在白虹街巷互为印证"
+    },
+    {
+      "src": "rumor.xihuang.camel_bell_three_stops_proverb",
+      "dst": "sect.xihuang.star_camel_caravan_guild",
+      "rel": "practiced_by",
+      "weight": 0.9,
+      "note": "西荒星驼万里商帮将驼铃三歇与枯枝挂水列作学徒必背行规"
+    },
+    {
+      "src": "rumor.global.four_rivers_ferry_tea_proverb",
+      "dst": "loc.global.four_heavenly_rivers_ferries",
+      "rel": "circulates_at",
+      "weight": 0.9,
+      "note": "四大天河主渡灵舟码头茶棚通行留半盏温茶问水路旧俗"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "冬至岁灯四域变唱",
+      "predicate": "各地器物形制差异",
+      "object": "东苍糊竹纸浮青莲油、西荒用红陶防风罩、南蛮悬编藤琉璃灯、北海凿薄冰盛兽脂",
+      "entry_id": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "冬至岁灯四域变唱",
+      "predicate": "民间起源状态",
+      "object": "各地灯俗虽统一点青焰，但童谣最初起于何代在茶肆与书院间仍无实碑定论",
+      "entry_id": "rumor.global.solstice_eaves_azure_lamp_rhyme",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "东苍断崖无名剑碑残诗",
+      "predicate": "公开可辨末款",
+      "object": "海风蚀石后仍清晰可辨「故星遥望，唯祝此间长春」十字，平仄异于五域旧韵",
+      "entry_id": "rumor.dongcang.nameless_cliff_sword_poem_rubbing",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镇岳赤霄百年互赠烈酒",
+      "predicate": "深秋旧礼与祝词",
+      "object": "两家秋深依《破寒三叠》鼓牌在换盏亭互赠十坛烈酒，共念「沙冷酒暖，故人莫寒」",
+      "entry_id": "rumor.xihuang.chiyuan_frontier_wine_drum_song",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "北海冰海停雪心跳奇响",
+      "predicate": "听海神宫公开定性",
+      "object": "潮律簿暂录作海底地脉冬期换气，但老船工多疑其节律过稳而非寻常泉气",
+      "entry_id": "rumor.beihai.ice_sea_gentle_heartbeat_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "乡野山神古祠献礼规矩",
+      "predicate": "四时供品边界",
+      "object": "春茶、夏梅、秋梨、冬松子四时轮奉，严禁宰牲杀生与借祠敛财",
+      "entry_id": "rumor.nanman.mountain_shrine_tea_ode_fragments",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "生春谷挪步古药树传闻",
+      "predicate": "春分采药行规",
+      "object": "遇树只许借荫歇脚或采旁侧落叶伴生草，严禁剥皮截枝，目前尚未获药行实证",
+      "entry_id": "rumor.nanman.walking_medicine_tree_bark_map",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镜水同醉碑留墨诗笺",
+      "predicate": "沧澜书肆抄本特征",
+      "object": "汇编历代青霄剑主与幽月阁主唱和诗笺，两宗分途缘由在茶客话本里仍存多说",
+      "entry_id": "rumor.dongcang.mirror_lake_duel_poem_anthology",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "太虚书院正殿乌木古匾",
+      "predicate": "学子考据分歧",
+      "object": "考据派疑匾文驳斥上古冷枯法门，游学派则视其为劝诫后生勿忘烟火的常训",
+      "entry_id": "rumor.dongcang.taixu_plaque_commentary_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "听涛城秋祭与求画逸事",
+      "predicate": "画舫街坊间态度",
+      "object": "秋祭海神鼓词岁岁照行，青袍客以好墨换十日晴的巷陌逸事则多被外商笑作招徕噱头",
+      "entry_id": "rumor.dongcang.tingtao_autumn_drum_dragon_painting",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "望星镇极西陨铁采录规约",
+      "predicate": "拾铁登记边界",
+      "object": "只准于外围磁砂洼地拾取无主坠屑，带古铭或触手微鸣者须交昭阳巡哨登记禁私熔",
+      "entry_id": "rumor.xihuang.wangxing_watchman_star_sword_records",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "横断万药岭商队歇脚谣",
+      "predicate": "岭脊地貌与民间附会",
+      "object": "青鸾渡关一岭隔开西荒红沙与南蛮翠谷，关上风化古碑残存定海稳陆字样而由来莫衷一是",
+      "entry_id": "rumor.xihuang.hengduan_caravan_boundary_ballad",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "玄武碑与建木壁搏龙刻画",
+      "predicate": "南北拓师考辩焦点",
+      "object": "两地构图相近而北海刚硬、南蛮添草木纹，画中究竟系仇杀还是较艺至今争辩不休",
+      "entry_id": "rumor.beihai.xuanwu_jianmu_dragon_carving_debate",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "归墟南港红莲护航灯号谱",
+      "predicate": "赤崖灯号含义",
+      "object": "两盏赤灯并晃示近洋暗礁潮涌，三盏急闪示外海寇踪，两发赤焰响箭可呼赤火快舟驰援",
+      "entry_id": "rumor.nanman.south_port_redlotus_lantern_signals",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "幽烛断崖三间无锁石屋",
+      "predicate": "风雪避难规矩",
+      "object": "屋内常年备干燥松炭、肉干与炒青稞且门不上锁，迷途旅人可自取烤火不收分文",
+      "entry_id": "rumor.beihai.cangxue_morin_khuur_warm_hut_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "昆仑青莲古阶扫阶哑道人",
+      "predicate": "香客传闻边界",
+      "object": "常年在石阶外坡以旧竹帚拂雪落叶并偶赠松果，坊间虽传其深不可测却无人知其出身",
+      "entry_id": "rumor.zhongtian.wendaoyuan_steps_mute_sweeper_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "外海望星孤岛异调传闻",
+      "predicate": "海市流闻可信度",
+      "object": "海商传称岛民依星月错位纪年、月圆焚香遥拜并有老叟补银网，但海雾移位极难复寻",
+      "entry_id": "rumor.global.stargazing_isle_calendar_chart_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九极承天定山河古谣",
+      "predicate": "五域变体共同点",
+      "object": "四域老辈附会的九处灵脉古名互相抵牾，但各版本皆止步于九数而绝不多添一柱",
+      "entry_id": "rumor.global.nine_pillars_vein_names_variants",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西极漠十字玄石残碑",
+      "predicate": "矿匠试火与枪客异闻",
+      "object": "碑石含难熔星陨冷铁，有散修枪客称立碑三日听得枪啸，亦有同行站七日毫无所获",
+      "entry_id": "rumor.xihuang.west_desert_spear_stele_stariron_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "照心冰窟雪坡温酒旧礼",
+      "predicate": "大寒两脉举止",
+      "object": "每逢大寒太微与孤星各派弟子于暖亭温酒倾洒东坡旧陶坛旁，均不向新徒解说原委",
+      "entry_id": "rumor.beihai.zhaoxin_ice_wall_lotus_wine_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "《龙凤同春》九段古舞",
+      "predicate": "步法礼意与传承状态",
+      "object": "起势仿青鸾展翼、中段踏浪、收势合掌敬东海与建木，各族口传起源略有出入而同庆和睦",
+      "entry_id": "rumor.nanman.dragon_phoenix_nine_step_dance_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "《观宇遗墨》残页传闻",
+      "predicate": "书市真伪争议",
+      "object": "残纸水火不毁且字迹洒脱，有藏家尊为绝世散修手笔，鉴定行家则疑系防潮灵浆古试纸",
+      "entry_id": "rumor.global.guanyu_ink_colophons_starboat_log",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "稼穑老翁泥塑供奉俗",
+      "predicate": "跨地域农诀共通处",
+      "object": "东苍青莲圩田与西荒胡杨绿洲皆供草帽泥塑并颂养地力轮作农诀，老翁身世无志可考",
+      "entry_id": "rumor.dongcang.jiashe_old_farmer_plow_proverbs",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "万里云舟航图边角方格",
+      "predicate": "老舵手世代行规",
+      "object": "无论航图如何翻抄修补均不得擦去角落方格弧线，匠界对其与无钉暗榫是否同源争执未休",
+      "entry_id": "rumor.xihuang.cloudship_grid_mortise_craft_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九歌云裳残谱清弦遗韵",
+      "predicate": "乐师律制与听琴争议",
+      "object": "两宗残谱边角同注清弦遗韵且徽位奇异，百年九星连渡夜高天清商声是石罅风啸还是古琴自鸣尚无定论",
+      "entry_id": "rumor.nanman.jiuge_clear_string_centennial_note",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "北海暖铁南蛮药匣西极古剑异动",
+      "predicate": "公证院公开提醒",
+      "object": "九大圣手公证院仅发简告劝戒莫信私售试心秘诀，江湖对三地异象是否古器择伴看法分歧",
+      "entry_id": "rumor.global.three_relics_stirring_trials_rumor",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "百年九星连渡望云台俗",
+      "predicate": "四域观星旧习",
+      "object": "东苍放星灯、西荒击铜盆举茶敬远贤，民间对渡劫先贤能否借星桥归乡仍抱半信半疑",
+      "entry_id": "rumor.global.nine_star_cloudbridge_watching_customs",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "云渡三约碑残句与青衣客逸闻",
+      "predicate": "市井辨认局限",
+      "object": "老巷虽传青衣远客归乡喝茶且不干预小辈比试，但当事人从不自认身份，外人无从核实",
+      "entry_id": "rumor.zhongtian.yundu_three_oaths_returning_guest_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "忘川十座渡魂驿馆灯名考",
+      "predicate": "书肆传本现状",
+      "object": "传闻记十盏素灯名号与去痛留念热茶，因生者难入幽冥亲验，书肆流传至少三种排序异本",
+      "entry_id": "rumor.zhongtian.wangchuan_ten_stations_tea_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "三生渡口碑阴铃铭",
+      "predicate": "铭文明示底线",
+      "object": "碑阴明刻「重许须心愿，不以旧恩绳」，民间虽揣测寻缘灯油代价却公认今生重逢须双向自愿",
+      "entry_id": "rumor.zhongtian.sansheng_bell_lamp_oil_lore",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "四域打更巡夜暗谣与星纹素烬",
+      "predicate": "坊间处置共识",
+      "object": "荒野巨恶无声伏诛后偶余带星纹淡白素灰，官府与地方宗门皆讳莫如深，老更夫嘱人绕行勿探",
+      "entry_id": "rumor.global.nightwatch_lantern_star_ash_rumor",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "白虹东街梅雨试炉童谣",
+      "predicate": "铁匠辨火实用法",
+      "object": "梅雨湿重时锤击铁坯连响三声清脆不闷方为火候稳当，外山借炭修剑典故则真伪难考",
+      "entry_id": "rumor.dongcang.baihong_rain_forge_rhyme",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "星驼商道驼铃三歇谚",
+      "predicate": "枯枝挂水互助行规",
+      "object": "商队离甘泉水站必挂半壶清水于枯胡杨枝供断水生人取用，用者于下站补还，起源众说纷纭",
+      "entry_id": "rumor.xihuang.camel_bell_three_stops_proverb",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "四大天河渡口留半盏谚",
+      "predicate": "水路茶棚问路礼节",
+      "object": "远客进渡口茶棚给对座添茶七分、自留半盏温茶不饮尽，老舟子见状多肯提点前路水情暗礁",
+      "entry_id": "rumor.global.four_rivers_ferry_tea_proverb",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

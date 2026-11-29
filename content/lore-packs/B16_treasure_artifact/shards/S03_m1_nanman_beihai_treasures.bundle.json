@@ -1,0 +1,2687 @@
+{
+  "entries": [
+    {
+      "id": "treasure.nanman.qinglian_miasma_sword_lamp",
+      "title": "灵渊青莲剑盏",
+      "region": "nanman",
+      "location_id": "loc.nanman.qinglian_water_town",
+      "faction_id": "wy-v09-fac-007",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 3,
+      "summary_compact": "灵渊青莲宗镇宗通天灵宝，平素作青玉莲盏悬于船头照散翠江毒瘴，遇险时灯芯可凝三尺清莲剑气护渡，器灵性温而拒滥杀。",
+      "content_core": "灵渊青莲剑盏为南蛮灵渊青莲宗高阶长老与巡江执事所持的通天灵宝，以灵渊净瘴青莲玉雕出九瓣莲台，盏心浸青莲净瘴水莲的千年花露。此器兼具明灯与利剑两相，平素挂在翠江渡舟船头或水镇石坊檐下，灯焰青白柔和，能照散三十丈内湿热毒瘴与迷魂水雾，却不灼伤停靠灯罩的夜蛾水鸟。遇凶险妖邪劫渡或剧毒瘴潮涌岸时，持器者以心火轻催，盏心清焰即化三尺青莲剑气出鞘护人，剑势重守拙解厄，斩断瘴毒而不伤舟桥木石。剑盏可纳入丹田温养，器灵初醒时常显为一缕绕指青荷清气，性情沉静护短，若持有者逞凶欺凌弱小，灯焰便自行转暗，剑气凝滞难出。凡借盏渡江者，归还前须在青莲水镇渡口掬三捧清泉拭净盏沿水垢。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qinglian_water_town",
+          "loc.nanman.cuijiang_bamboo_raft_pier",
+          "secret.nanman.qinglian_mist_lotus_pool"
+        ],
+        "factions": [
+          "wy-v09-fac-007",
+          "sect.nanman.qinglian_miasma_lamp_patrol"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "灵渊青莲剑盏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青莲剑盏",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "净瘴剑灯",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": "此盏底座外人难见的凹处刻有一道旧盲印，源自数百年前青莲老掌门为双目失明的小师妹留下的归渡记号。每当浓雾彻底遮蔽翠江星月、法目亦难穿透时，持盏人只需以指腹轻摩那道盲印，莲芯便会向最近有人烟炊火的岸口微微偏斜半寸，引渡舟安然靠岸。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "灵渊净瘴青莲玉",
+          "青莲净瘴水莲花露",
+          "翠江沉水乌铁木芯"
+        ],
+        "care": "每日晨昏须添一滴青莲洗瘴池清露，忌沾油腻荤腥与暴烈煞火；入丹田温养时以平和心火徐徐烘照，不可急催猛榨。",
+        "effect": "日常照散三十丈湿瘴与水雾，危急时灯芯化三尺清莲剑气破毒护渡，兼可抚平渡客受瘴气引发的心烦昏沉。"
+      }
+    },
+    {
+      "id": "treasure.nanman.qinglian_dew_jade_sword",
+      "title": "青莲洗瘴佩剑",
+      "region": "nanman",
+      "location_id": "secret.nanman.qinglian_mist_lotus_pool",
+      "faction_id": "sect.nanman.qinglian_lotus_terrace_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 2,
+      "summary_compact": "十里青莲坪金丹弟子常佩的本命玉脊法宝，剑槽纳洗瘴池晨露，斩开丛林毒雾时只散瘴不伤草木根脉。",
+      "content_core": "青莲洗瘴佩剑是南蛮灵渊青莲宗十里青莲坪金丹弟子的常用法宝，剑身以百炼精钢为骨，双侧镶嵌灵渊净瘴青莲玉细条，剑柄取翠江沉水乌铁木芯旋制，久握不滑。剑脊开有两道极细的储露凹槽，弟子多在卯时前赴洗瘴雾池汲露润刃，临阵挥剑时露珠化作清凉薄雾随锋散开，可劈裂毒瘴与腐骨雾团，且剑气收放克制，不烧枯沿途灵草幼苗。此剑纳于丹田温养逾甲子，多半会生出微弱灵性，遇到藏在草丛里的毒蛇暗刺会于鞘中轻振三声示警。其局限在于剑锋偏轻灵，正面硬撼西荒重斧或巨兽厚甲易震伤玉条，须靠身法绕隙拆招。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.qinglian_mist_lotus_pool",
+          "loc.nanman.qinglian_water_town"
+        ],
+        "factions": [
+          "sect.nanman.qinglian_lotus_terrace_rites",
+          "wy-v09-fac-007"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲洗瘴佩剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "洗瘴玉剑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "灵渊净瘴青莲玉",
+          "翠江沉水乌铁木芯",
+          "莲叶清瘴露"
+        ],
+        "care": "每逢雨季出林后须以细棉布蘸山泉擦净剑槽残留瘴垢，切忌以烈火直接烘烤玉脊。",
+        "effect": "斩散丛林毒雾与腐蚀瘴气，兼可在鞘中轻颤预警近身毒虫暗袭，不擅硬撼沉重刚猛兵刃。"
+      }
+    },
+    {
+      "id": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "title": "九歌听瀑灵桐琴",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "faction_id": "wy-v09-fac-008",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "九歌琴阁传世通天灵宝古琴，取听瀑老桐与五音磬石合制，七弦能随山风瀑声自校音律，弹之安抚失衡心火并结清音护障。",
+      "content_core": "九歌听瀑灵桐琴为南蛮九歌琴阁高阶琴师本命所修的通天灵宝，面板精选九歌听瀑灵桐历经雷劈不枯的向阳老材，底板嵌九歌五音磬石作十三徽，七弦则以织梦灵丝揉合水蚕精胶绞成。此琴最奇之处在于不必频频调轸，置于飞瀑或林风之间，琴膛自能循天地水声微调弦张力，令宫商清越而不刺耳。抚琴成曲时，琴音可平息修士躁动的心火灼身，驱散幻阵惑神之音，亦能在周身十丈凝起柔韧的回声屏障阻挡箭雨法术。若遇无理挑衅、心怀怨毒者强行按弦，七弦便闷哑如击湿木，不发半点清响。琴灵多显青衫浅影，最喜在秋雨夜替熟睡琴主轻拢微潮琴衣。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_qin_pavilion_stairs",
+          "loc.nanman.jiuge_song_city",
+          "secret.nanman.jiuge_echo_waterfall_cleft"
+        ],
+        "factions": [
+          "wy-v09-fac-008",
+          "sect.nanman.jiuge_qin_pavilion_rites"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九歌听瀑灵桐琴",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听瀑灵桐琴",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "九歌灵琴",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "琴膛龙池内壁的生漆底层藏有三行极淡的朱砂旧辞，乃开派老琴师临终前写给流落远方故友的寻人笺。仅当持琴人在山雨夜发自本心为素昧平生的旅人抚完一曲彻夜安魂慢调，木胎余温才会把那三行旧墨透映在琴尾。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "九歌听瀑灵桐",
+          "九歌五音磬石",
+          "织梦灵丝"
+        ],
+        "care": "忌曝烈日与干裂朔风，行旅时须裹两层素苎琴囊，每月以石琴廊水韵木犀蒸露轻拭弦丝一次。",
+        "effect": "以清音抚平失衡心火、破除惑神幻声，并可借山瀑回响布设十丈守御音障，不擅近身硬格。"
+      }
+    },
+    {
+      "id": "treasure.nanman.jiuge_five_tone_jade_flute",
+      "title": "九曲五音石韵笛",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "faction_id": "sect.nanman.jiuge_jade_flute_lane",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "九歌竹韵小院弟子所佩竹石合制法宝，借九曲水车回声传讯十里、安抚受惊山兽，耗灵甚少但不擅强攻。",
+      "content_core": "九曲五音石韵笛出自南蛮九歌竹韵小院，笛身截自青冥萤节灵竹中段，吹口与六孔镶嵌磨薄的九歌五音磬石环片。炼气后期至筑基弟子即可吹响，纳入丹田温养至金丹期后可化本命音器。笛声清润悠远，顺着九曲石琴廊水车或山谷溪流传开，能将约定的平安讯号送至十里之外，也可安抚误闯村寨的受惊山鹿与野象，令其安静退回深林。此笛专为传信、探雾与凝神所设，吹奏耗损灵息极低，却缺乏震碎金石的锐利音刃，遇凶猛高阶妖兽袭来时，只能扰乱其瞬息听觉以争取脱身之机。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_nine_bend_waterwheels",
+          "loc.nanman.jiuge_song_city"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_jade_flute_lane",
+          "sect.nanman.jiuge_song_city_music_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九曲五音石韵笛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "五音石韵笛",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "九歌五音磬石",
+          "青冥萤节灵竹"
+        ],
+        "care": "每次雨雾中吹毕须甩净管内水汽，以细竹签裹软纱通擦内膛，防竹节受潮走音。",
+        "effect": "借水谷回声传讯十里、安抚受惊山兽并探明浓雾障碍，不具直接破甲杀伤之能。"
+      }
+    },
+    {
+      "id": "treasure.nanman.five_class_natal_spirit_records",
+      "title": "五类本命器灵苏醒形态与共渡雷劫谱",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_song_city",
+      "faction_id": "wy-v09-fac-008",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 2,
+      "summary_compact": "九歌琴阁与百草药王谷合编的玉简灵谱，详录剑琴灯图鼎五大类本命器灵苏醒微韵、性情差异及与挚友共渡雷劫实录。",
+      "content_core": "五类本命器灵苏醒形态与共渡雷劫谱为南蛮九歌琴阁、百草药王谷与四域游方器师合辑的通天灵宝级记事玉册，以建木坠枝老芯作轴、星鲸骨玉与青莲玉切片成简，本身已育出爱翻旧页的温和书灵。册中按「心火孕灵」正法详录剑、琴、灯、图、鼎五大类本命器灵的初醒形貌与共劫旧事：剑灵初醒多为剑穗自拂雪尘或鞘中清鸣，性直护短，曾有南蛮老剑修渡大乘天劫时，剑灵化素衣影硬抗第三重紫雷，刃裂细纹仍守在肩侧；琴灵初醒如溪风绕指、弦丝无风自震，善察人心中郁结，九歌一位合体琴师遇心魔幻音扰神，琴灵现青衫童子按弦稳住七音清韵；灯灵初醒似豆大暖焰伏掌不烫，最耐长夜孤守，北海老灯修渡劫神识将散时，灯灵化纸窗暖影护其元神归位；图灵初醒常呈卷角墨云轻舒，记性极好，老画师灵力竭尽之际，图灵展卷纳半片劫云入墨海分担雷势；鼎灵初醒如炉膛低嗡、药香自敛，沉稳念旧，百草丹师遇劫火倒灌，鼎灵凝厚铜虚影叩地定脉保住丹心。谱首明言，器灵与修士平等相伴，绝非上下主从关系，严禁强捉外魂塞入器胎；修士坐化后，圆满器灵可自由择路游历山河。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_song_city",
+          "loc.nanman.qingluan_baiyao_city",
+          "loc.beihai.icelantern_vigil_hermitage"
+        ],
+        "factions": [
+          "wy-v09-fac-008",
+          "wy-v09-fac-016",
+          "wy-v09-fac-007"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "五类本命器灵苏醒形态与共渡雷劫谱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "本命器灵共渡雷劫",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "剑琴灯图鼎器灵谱",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "content_secret": "玉册尾简夹层封存着一则未向市井传抄的残卷，记述千年前曾有散修大能渡九重天雷时，其伴生灯灵舍身替挡尾劫而灵光骤散。四域七位旧交不忍灵性永寂，齐聚青鸾药庐以微弱心火轮流温养断芯整整一甲子，才令那缕灯魂重拾初醒微芒，可见残灵复明别无奇巧捷径，全凭多年真忱守候。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "建木坠枝老芯",
+          "灵渊净瘴青莲玉",
+          "九歌五音磬石",
+          "星鲸骨玉",
+          "万年玄冰髓"
+        ],
+        "care": "翻阅前须净手收起焦躁杂念，切勿以神识强探书灵旧忆；寻常置放于通气干爽的木案上即可自续灵气。",
+        "effect": "映现剑、琴、灯、图、鼎五大类本命器灵的苏醒征兆与温养法度，可供筑基圆满至大乘修士参校心火孕灵火候，并辨识器胎是否遭邪法强塞外魂。"
+      }
+    },
+    {
+      "id": "treasure.nanman.bizhang_wave_watch_blade",
+      "title": "避瘴守涛青浪剑",
+      "region": "nanman",
+      "location_id": "loc.nanman.bizhang_fishing_wharf",
+      "faction_id": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 2,
+      "summary_compact": "避瘴守涛剑亭与青浪对锋剑庐合铸的护海法宝，耐咸湿百年不锈，借潮汛劈浪护渔船归港，离水百里锋芒减三成。",
+      "content_core": "避瘴守涛青浪剑由南蛮避瘴守涛剑亭与青浪对锋剑庐联合锻制，专供金丹期沿海巡守剑修佩戴。剑刃以精钢夹锻灵渊净瘴青莲玉粉，剑鞘取翠江沉水乌铁木芯掏空髹漆，终年受海盐雾气浸润不生半点锈斑。每逢台风前夕或南溟暗潮翻涌，剑修立于避瘴渔埠堤坝挥剑分波，剑气借海水势头劈开数丈白浪，为返航渔船开出平缓水道。剑身可入丹田温养，初醒剑灵听见渔号声便微微轻嗡。此剑极依赖水汽呼应，一旦深入无水干原超过百里，剑锋锐度与分浪灵纹便会减弱三成，因此少有剑修携它远行大漠。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.bizhang_fishing_wharf",
+          "loc.nanman.guixu_south_port"
+        ],
+        "factions": [
+          "sect.nanman.bizhang_fisher_watch_pavilion",
+          "sect.nanman.lotus_tide_sword_cottage"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "避瘴守涛青浪剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "守涛青浪剑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "灵渊净瘴青莲玉",
+          "翠江沉水乌铁木芯",
+          "精炼海沙钢"
+        ],
+        "care": "出海归来须以淡水冲净剑格缝隙盐晶，再擦薄层清桐油封护鞘口。",
+        "effect": "借潮汐水汽劈波护船、驱散海面毒雾，离海百里之外灵威衰减三成。"
+      }
+    },
+    {
+      "id": "treasure.nanman.cuijiang_raft_lantern_pole",
+      "title": "翠江净瘴引渡竹篙",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "faction_id": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 56,
+      "realm_visibility": 0,
+      "summary_compact": "翠江净瘴竹筏门弟子与渡工通用灵器竹篙，篙头嵌萤节竹胆，点水散三丈湿瘴并探暗礁深浅，损坏可凭旧节换新。",
+      "content_core": "翠江净瘴引渡竹篙是南蛮翠江净瘴竹筏门为炼气期弟子及老渡工统一配发的实用灵器。篙身选用生长逾二十年的青冥萤节灵竹整根炙直，底端包覆一尺翠江沉水乌铁木芯作铁头，顶节镂空嵌入一枚净瘴莲籽。夜间撑筏过雾峡时，只需渡入微薄灵息，篙尖即发青白微光，推开水面三丈湿瘴，点水触底更能顺竿传回暗礁软泥的轻重手感。此篙不能收入丹田，多靠在船篷边顺手取用，且只挡水雾蛇虫、难承筑基以上法术硬击。总埠立有老规矩，竹篙若因救人拦木折断，持断节回埠即可免费换领一根新篙。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_bamboo_raft_pier",
+          "loc.nanman.cuijiang_terraced_waterlanes"
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_bamboo_raft_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江净瘴引渡竹篙",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "净瘴引渡篙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "青冥萤节灵竹",
+          "翠江沉水乌铁木芯",
+          "青莲净瘴水莲籽"
+        ],
+        "care": "停筏后斜架通风处晾干，勿久泡死水淤泥，每年清明由埠头竹匠重紧一次底箍。",
+        "effect": "照散水面三丈湿瘴、探测江底暗礁深浅，并能拨开近船毒水蛇，无高阶斗法攻伐之力。"
+      }
+    },
+    {
+      "id": "treasure.nanman.danxue_honey_amber_gourd",
+      "title": "丹穴百花温蜜葫芦",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_honey_orchard",
+      "faction_id": "sect.nanman.danxue_amber_apiary_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 54,
+      "realm_visibility": 0,
+      "summary_compact": "丹穴百花酿蜜院赐予初入门弟子的凡器药葫芦，内涂青木灵珀薄蜡，盛放灵蜜暑茶经夏不馊，轻敲三下可请灵蜂避让。",
+      "content_core": "丹穴百花温蜜葫芦是南蛮丹穴百花酿蜜院与采蜜护林舍发给凡人学徒及炼气新人的凡器级随身器具。选霜降前采摘的厚皮老藤葫芦晒干掏瓤，内壁趁热匀刷一层融化的句芒古林青木灵珀与回春蜜藤花蜡，外栓削成蜜蜂尾纹的香樟木塞。此葫芦不刻聚灵大阵，胜在隔湿保温极稳，夏日进山采药时灌满清暑苦根茶或百花灵蜜，走上十天半月也不酸败变味。采药人在蜜林坞遇成群灵蜂巡飞，只需指节轻敲葫芦腹三声，蜡层散出的熟识花香便能安抚蜂群绕行，但对未受驯养的野生赤胡蜂无效。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_honey_orchard",
+          "loc.nanman.danxue_herb_drying_terrace"
+        ],
+        "factions": [
+          "sect.nanman.danxue_amber_apiary_sect",
+          "sect.nanman.danxue_honey_herb_lodge"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹穴百花温蜜葫芦",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百花温蜜葫芦",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fanqi",
+        "natal": false,
+        "materials": [
+          "句芒古林青木灵珀",
+          "回春蜜藤花蜡",
+          "山野老藤厚皮葫芦"
+        ],
+        "care": "忌盛滚沸滚油或辛辣烈酒，用毕以温山泉涮净倒扣阴干，勿近明火以免内蜡融脱。",
+        "effect": "长久保鲜灵蜜与解暑汤药，轻敲葫芦腹可凭熟识花香安抚丹穴灵蜂绕开衣袖。"
+      }
+    },
+    {
+      "id": "treasure.nanman.baicao_cinnabar_medicine_cauldron",
+      "title": "百草温脉紫铜药鼎",
+      "region": "nanman",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 5,
+      "summary_compact": "百草药王谷准仙器级传承药鼎，熔入丹穴朱砂晶铸胎，煎药成丹自留三分生机，若欲炼伤生剧毒则鼎耳自行泄火停炉。",
+      "content_core": "百草温脉紫铜药鼎为南蛮百草药王谷丹房代代守护的准仙器，鼎高三尺六寸，三足铸作古象踏莲之形，鼎身以百炼紫铜熔入丹穴温脉朱砂晶，双耳嵌温玉象牙蜕，鼎盖顶雕建木坠枝老芯纹样。此鼎虽位列仙器准阶，却毫无凛冽杀伐威压，常年停驻在免诊碑煎药坪侧厢供丹师开炉。炼制济世丹药时，鼎壁朱砂晶能自动匀平火势、锁住草木生机，使成丹药性温润不伤虚弱肺腑；每逢谷中免诊日，丹师借炼丹后的余温投入清暑草药，一炉即可煎出百碗免费汤剂赠予过路樵夫与穷苦药农。鼎灵性情厚重念旧，立有极硬底线：任何人若图用此鼎熬炼阴损毒蛊或夺寿邪丸，双耳气孔立即自行大开泄尽炉火，纵以大乘灵力强压亦不成丹。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.qingluan_baiyao_city",
+          "loc.nanman.shengchun_outer_cottages"
+        ],
+        "factions": [
+          "wy-v09-fac-016",
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.baiyao_free_clinic_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百草温脉紫铜药鼎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百草药鼎",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "温脉紫铜鼎",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "鼎腹贴近炉底的铜壁处留着一道浅淡指印，系早年南蛮大疫流行时，历代谷主之一连守煎炉七昼夜未合眼，手掌按鼎稳压地火反噬烫出的旧痕。此事未刻入免诊碑文，唯有执掌药房钥匙的长老在深夜独守义诊炉火时，会舀一勺温甘茶轻润那处铜痕。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "xianqi",
+        "natal": true,
+        "materials": [
+          "丹穴温脉朱砂晶",
+          "温玉象牙蜕",
+          "建木坠枝老芯",
+          "南蛮百炼紫铜"
+        ],
+        "care": "每次封炉冷却须用生春谷青茶露芽熬水轻洗内壁药垢，禁以铁铲硬刮铜胎，每年春分须留空炉歇息三日。",
+        "effect": "匀火锁脉、护持高阶济世丹药三分生机，余温可大批煎煮民用救疫汤剂；若炼制害人剧毒则自动泄火拒炉。"
+      }
+    },
+    {
+      "id": "treasure.nanman.zhixing_silver_butterfly_cage",
+      "title": "织星银丝灵蝶笼",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "wy-v09-fac-020",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 3,
+      "summary_compact": "织星灵蛊宗共生雅宗代表通天灵宝，镂空软银编笼而门闩永不上锁，专为星蝶遮风织梦，摇动可凝星露护幕安神解障。",
+      "content_core": "织星银丝灵蝶笼为南蛮织星灵蛊宗高阶弟子与星蝶共生相伴的通天灵宝，常被人误作囚虫之具，实则恰恰相反。笼骨以百炼秘银抽丝编出星辰菱纹，内衬一层云霞狐尾绒与织梦灵丝织成的软垫，底碟常插新鲜的星蝶银露兰。此笼最醒目的规矩在于笼门只设半扣竹钩、永不落死锁，全凭星蝶自愿飞入避雨歇翅。遇到毒瘴侵袭、幻境迷神或同行道友心神受惊时，修士轻晃银笼，笼丝便与星蝶鳞粉共鸣，洒开方圆五丈的银蓝细幕，滤清毒气并稳住慌乱识海，兼能轻柔托住受惊跌落的凡人孩童。若持笼者违背共生之约强行关锁或苛待灵虫，银丝会当场发黑变脆，灵幕彻底失效。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village",
+          "secret.nanman.star_butterfly_cocoon_hollow"
+        ],
+        "factions": [
+          "wy-v09-fac-020",
+          "sect.nanman.zhixing_linggu_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星银丝灵蝶笼",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "织星银笼",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "星蝶银笼",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "每盏出自星蝶织丝坊祖师手笔的旧银笼，在笼顶挂环夹缝中都绕着三根取自建木树冠风露的青丝，专为星蝶寿尽归茧前指引返回银藤坳的归路。此事向来只在银笼传予下代时口耳相授，从未见诸南蛮百族商市图录。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "织梦灵丝",
+          "云霞狐尾绒",
+          "星蝶银露兰",
+          "南蛮百炼软银"
+        ],
+        "care": "每三日换一次新鲜银露兰与晨露，雨夜须以干布擦拭银丝水珠，切忌熏染刺鼻硫磺烟气。",
+        "effect": "为共生星蝶提供避风歇息之所，共鸣时展开五丈星露软幕滤瘴安神、化解幻术，并柔和承托坠落伤员。"
+      }
+    },
+    {
+      "id": "treasure.nanman.honglian_redcliff_fire_skiff",
+      "title": "红莲赤崖踏浪火舟",
+      "region": "nanman",
+      "location_id": "loc.nanman.guixu_shipyard_docks",
+      "faction_id": "wy-v09-fac-015",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "红莲无羁谷镇谷护港通天灵宝，平时缩作赤铜莲舟佩于腰间，入海化三丈火舟破浪抢渡遇险渔商，唯拒刻薄黑商登舷。",
+      "content_core": "红莲赤崖踏浪火舟为南蛮魔道红莲无羁谷的镇谷行海重器，由南港云舟造船坞老匠与谷中器师合力铸成，以翠江沉水乌铁木芯为龙骨，通体包裹锤锻七七四十九日的赤崖红莲地脉铜。平日可缩成巴掌大的赤铜莲瓣小舟挂在腰际，掷入海涛便展开为三丈长的双桅快舟，船首九瓣铜莲燃起炽烈而不伤舟身的红莲地脉火，顶着飓风劈开暗礁涌浪，常在暴雨夜冲出归墟南港拖救断帆失控的渔船。舟灵性子如南蛮魔修一般爽辣分明，遇到平素克扣水手粮饷、见死不救的奸滑海商讨要搭船，舟舷铜莲便自行喷起滚烫浪花逼其下船，绝不卖半点情面。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.guixu_shipyard_docks",
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.honglian_redcliff_tavern"
+        ],
+        "factions": [
+          "wy-v09-fac-015",
+          "sect.nanman.honglian_port_escort_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "红莲赤崖踏浪火舟",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红莲火舟",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "赤崖踏浪舟",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "火舟龙骨暗匣里铆着半块烧焦的旧铜海图，系红莲初代谷主当年与南港老船头联手测绘的避风秘礁坐标。此礁平时淹在潮下七尺，唯逢十年一遇的大飓风夜才会借低潮露出一湾平水，历代掌舟人只在救回整队商渔船无处可避时才悄然驶入。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "赤崖红莲地脉铜",
+          "翠江沉水乌铁木芯",
+          "火鹗落羽油蜡"
+        ],
+        "care": "远航归坞后须刮净船底藤壶，以温热荔枝木灰轻擦铜莲护层，禁在无水枯潭强行催动地脉火。",
+        "effect": "入海展作三丈快舟破浪避礁、拖救遇险渔商，船首红莲烈焰可逼退深海凶兽并融散寒海迷雾。"
+      }
+    },
+    {
+      "id": "treasure.nanman.honglian_tide_dance_sabre",
+      "title": "赤崖潮舞红莲刀",
+      "region": "nanman",
+      "location_id": "loc.nanman.honglian_redcliff_tavern",
+      "faction_id": "sect.nanman.honglian_port_escort_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "红莲无羁谷护契堂修士所修本命炽刀，背嵌地脉铜、柄缠霜纹虎须，出鞘挟咸风火芒斩恶干脆，收鞘余温可于酒肆暖酒。",
+      "content_core": "赤崖潮舞红莲刀是南蛮红莲无羁谷南港船契堂护航修士钟爱的本命法宝，刀身微弯如新月，厚背镶入赤崖红莲地脉铜条，刀环垂三缕霜纹虎须以稳杀势。金丹修士以炽烈心火日夜温养后，拔刀即卷起咸润海风与灼热红莲弧芒，一刀斩断劫船海妖触手或邪阵锁链毫不拖泥带水。与寻常凶兵不同，此刀讲究快意有度：凡拔刀护弱或击退劫匪后，刀身滚烫煞火会自然敛回赤铜槽内，只留掌心微暖的余温，酒肆里不少红莲侠客习惯把归鞘佩刀横在案头烘暖南港荔枝烧酒。若持刀者心火失控迁怒无辜，刀柄会反烫虎口迫其撒手冷静。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.honglian_redcliff_tavern",
+          "loc.nanman.guixu_south_port"
+        ],
+        "factions": [
+          "sect.nanman.honglian_port_escort_court",
+          "wy-v09-fac-015"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤崖潮舞红莲刀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红莲炽刀",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "赤崖红莲地脉铜",
+          "霜纹虎须",
+          "南港百炼刃钢"
+        ],
+        "care": "斩过毒血腥秽后须趁热以粗麻布蘸烈酒拭净刀槽，切忌冷水骤激炽刃以免铜槽崩裂。",
+        "effect": "挥出炽热红莲火芒破甲断链、震慑海妖，归鞘后余温可驱海风湿寒，心火暴走时会反烫掌心示警。"
+      }
+    },
+    {
+      "id": "treasure.nanman.redcoral_whip_fleet_lash",
+      "title": "赤珊分潮软鳞鞭",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_sailor_stele_quay",
+      "faction_id": "sect.nanman.redcoral_whip_fleet",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 2,
+      "summary_compact": "赤珊长鞭水寨头领所修软兵法宝，赤铜环串接珊瑚骨节，既能凌空卷稳失控商船桅缆，又能甩出烈火弧鞭逼退海盗。",
+      "content_core": "赤珊分潮软鳞鞭为南蛮赤珊长鞭水寨金丹头领常修的本命软兵，全长一丈八尺，由赤崖红莲地脉铜环与经海潮磨圆的坚硬赤珊骨节交替扣连，内芯穿织梦灵丝三股为筋，兼顾柔韧与骤张之力。日常盘缠于水手腰带间不碍攀桅掌舵，遇险抖腕甩出时，既能卷住被巨浪打断的商船主缆借力拉回，也可催动铜环火星抽碎来犯水贼的火油罐。水寨立有铁律，此鞭只打礁妖、海盗与赖账恶霸的船舷木桩，绝不准朝落水凡人挥动；软鞭久随老水手出海，遇到暗礁激流前鞭梢铜环会自行撞出急促叮当声。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nangang_sailor_stele_quay",
+          "loc.nanman.guixu_south_port"
+        ],
+        "factions": [
+          "sect.nanman.redcoral_whip_fleet"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤珊分潮软鳞鞭",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤珊软鞭",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "赤崖红莲地脉铜",
+          "织梦灵丝",
+          "深海硬骨赤珊"
+        ],
+        "care": "每次泡海归岸须解开逐节涂抹鱼膏油护住丝芯，防海盐结块卡死铜环转轴。",
+        "effect": "远距卷缆救船、抽裂海盗船具并激出灼热火弧逼退水妖，不擅硬劈厚重盾阵。"
+      }
+    },
+    {
+      "id": "treasure.nanman.crimson_vine_miasma_cleaver",
+      "title": "绛藤斩瘴弯刀",
+      "region": "nanman",
+      "location_id": "loc.nanman.duanyun_windbell_post",
+      "faction_id": "sect.nanman.crimson_vine_blade_hamlet",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "绛藤斩瘴寨魔修开路护商的实用灵器弯刀，刃口烧淬青木灵珀薄釉，一刀劈散闷瘴与棘藤，深受断云关商队雇佣护卫喜爱。",
+      "content_core": "绛藤斩瘴弯刀出自南蛮绛藤斩瘴寨，专为筑基初期及以下魔道游侠在深山密林开路护商所铸。刀身前宽后窄，重心前倾，以赤崖红莲地脉铜掺钢锻打，刃口趁热蘸裹句芒古林青木灵珀薄釉，柄缠吸汗耐腐的老红藤皮。走过断云关雨林瘴道时，握刀疾劈能借微焰灵纹烧散贴地毒瘴、削断碗口粗的倒刺毒藤，砍伐一整日刃口亦不卷不粘树胶。此刀属不可入丹田的灵器，价格公道且易修补，只要不劈向生铁巨石，一柄刀足可陪护商魔修跑完十年茶马药道。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.duanyun_windbell_post",
+          "loc.nanman.qingluan_pass_market"
+        ],
+        "factions": [
+          "sect.nanman.crimson_vine_blade_hamlet"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "绛藤斩瘴弯刀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "斩瘴弯刀",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "赤崖红莲地脉铜",
+          "句芒古林青木灵珀",
+          "南蛮老红藤皮"
+        ],
+        "care": "每日宿营以油石顺釉纹轻磨三下即可恢复锋利，切忌用粗砂轮硬磨掉刃口灵珀釉层。",
+        "effect": "劈散密林湿毒瘴气、迅速斩断坚韧毒藤荆棘，兼可防身击退失智荒彘。"
+      }
+    },
+    {
+      "id": "treasure.nanman.cuijiang_flame_raft_oar",
+      "title": "翠江燃篙烈焰桨",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_terraced_waterlanes",
+      "faction_id": "sect.nanman.cuijiang_flame_raft_guild",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "翠江燃篙帮水手闯急滩所用的灵器火桨，入水不熄反激暖橙推力，夜雨行船可兼烘湿衣，但连催过久桨柄发烫须浸水降温。",
+      "content_core": "翠江燃篙烈焰桨是南蛮翠江燃篙帮炼气水手闯险滩、抢急货的招牌灵器。桨板取整块翠江沉水乌铁木芯削薄，边缘镶嵌一圈赤崖红莲地脉铜片并刻初阶引火纹。划桨入江后渡入一缕灵气，铜片激出的微焰遇水不灭，反而借蒸汽反推木筏逆流疾行，速度比寻常竹筏快出倍余；寒雨夜停泊梯田水巷时，把桨板斜支在篷口还能替浑身湿透的船客烘干蓑衣。此桨弱点颇为直白：若连续猛催超过半个时辰，热量会倒窜至桨柄烫得难以握持，水手必须将整支桨按入江水晾凉数息后再划。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_terraced_waterlanes",
+          "loc.nanman.cuijiang_bamboo_raft_pier"
+        ],
+        "factions": [
+          "sect.nanman.cuijiang_flame_raft_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江燃篙烈焰桨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "燃篙火桨",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "翠江沉水乌铁木芯",
+          "赤崖红莲地脉铜"
+        ],
+        "care": "行船歇脚须检查铜片铆钉有无松动，连催发烫后浸江降温即可，勿以斧锤敲击铜边。",
+        "effect": "入水生暖焰推筏逆闯急滩，停舟时兼可烘衣驱湿寒，不适用于陆地远战。"
+      }
+    },
+    {
+      "id": "treasure.nanman.bonfire_flute_ember_pipes",
+      "title": "炽火芦笙暖焰管",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_bonfire_plaza",
+      "faction_id": "sect.nanman.bonfire_flute_wanderers",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 54,
+      "realm_visibility": 0,
+      "summary_compact": "炽火芦笙社魔道游侠在潭畔火坪斗乐助兴的凡器芦笙，笙斗彩绘五色矿釉，吹至酣处管口跃出暖火星驱湿避蚊而不伤人。",
+      "content_core": "炽火芦笙暖焰管为南蛮彩云百族邦炽火芦笙社的招牌凡器乐具，常现身于龙凤同春潭畔火坪的篝火夜会。六根竹管截自青冥萤节灵竹，笙斗用老杉木掏空，外壁彩绘彩云五色矿彩石磨制的耐热颜料，吹口簧片掺入极微量的地脉赤铜屑。寻常凡人亦可吹响，而炼气以上魔修随歌鼓气吹至兴起时，竹管顶端会跳出豆粒大小的暖红火星，随乐声在半空盘旋散落，触到衣衫只觉微暖不留焦洞，专能驱散南蛮夏夜湿露与毒蚊。此器纯作欢聚助兴与夜行取暖之用，全无克敌致伤之效，正魔同席共饮时皆乐见其声。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.caiyun_bonfire_plaza",
+          "loc.nanman.caiyun_ten_tribes_street"
+        ],
+        "factions": [
+          "sect.nanman.bonfire_flute_wanderers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "炽火芦笙暖焰管",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "炽火芦笙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fanqi",
+        "natal": false,
+        "materials": [
+          "彩云五色矿彩石",
+          "青冥萤节灵竹",
+          "赤崖红莲地脉铜屑"
+        ],
+        "care": "吹毕须倒置沥出管内水汽，避免重压折断铜簧，隔年于火坪乐匠处调一次音准即可。",
+        "effect": "吹奏明快篝火乐调并在管口生出不灼衣物的暖火星，可驱夜露寒湿与丛林毒蚊。"
+      }
+    },
+    {
+      "id": "treasure.beihai.taiwei_xuanbing_sword",
+      "title": "太微玄冰剑",
+      "region": "beihai",
+      "location_id": "loc.beihai.taiwei_cloudcliff_steps",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 5,
+      "summary_compact": "太微玄冰宫准仙器级镇脉本命剑，万年玄冰髓铸刃而内蕴护心暖脉，斩浪压火不令持剑者道心结霜，极光夜剑脊映冷梅影。",
+      "content_core": "太微玄冰剑乃北海正道太微玄冰宫历代合体至大乘亲传所持的准仙器，剑锋以万年玄冰髓慢淬成胎，剑脊嵌寒梅渡霜纹秘银丝，剑格雕素雅冰莲。剑身通透澄澈，寒威之盛足以瞬息冰封百丈汹涌恶浪、压灭走火入魔者的燥烈邪焰；然而剑柄深处特意留有一缕护心暖脉，握持久战非但不侵蚀修士血气，反能防备极寒反噬导致的道心结霜。每逢北冥极光垂落冰阶，剑脊银丝会自映疏朗暗梅冷影，剑灵性情清冷守诺，极少主动出声，却常在主人生死力竭之际默默替其震开周身冰屑。若有人借此剑行恃强冻杀凡俗之举，剑胎便会自我结冰封鞘七日。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.taiwei_cloudcliff_steps",
+          "loc.beihai.zhaoxin_everwarm_pavilion",
+          "loc.beihai.hanmei_ancient_plum_grove"
+        ],
+        "factions": [
+          "wy-v09-fac-009",
+          "sect.beihai.taiwei_ice_palace_vigil"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微玄冰剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄冰宫镇脉剑",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "content_secret": "太微冰宫藏书冰壁记有一段不传外客的淬剑旧仪：每柄太微玄冰剑在封胎定形前七日，须由照心暖亭值守长老亲手烹一盏热雪茶徐徐浇过剑柄。外人总猜玄冰越冷越强，却不知正是那盏热茶去尽绝情死寒，才令剑刃守得住护民温骨。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "xianqi",
+        "natal": true,
+        "materials": [
+          "万年玄冰髓",
+          "寒梅渡霜纹秘银",
+          "照心冷香雪兰露"
+        ],
+        "care": "忌与暴烈硫火硬碰，归宫后宜悬于照心冰廊静室吸收清寒灵气，以柔雪白绸轻拭剑脊。",
+        "effect": "冰封百丈狂澜与失控邪焰，护持持剑者灵台清明不至道心结霜，可伴大乘修士共抗天雷。"
+      }
+    },
+    {
+      "id": "treasure.beihai.hanmei_plum_frost_sword",
+      "title": "寒梅映雪霜银剑",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": "sect.beihai.plumfrost_sword_pavilion",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 2,
+      "summary_compact": "寒梅映星剑斋金丹弟子本命霜剑，剑格雕五瓣古梅，挥剑伴清冷梅香专克躁焰，冬日归鞘可替雪行旅人化开衣襟冰碴。",
+      "content_core": "寒梅映雪霜银剑为北海寒梅渡外坪与寒梅映星剑斋金丹修士常修的本命法宝，剑身以寒梅渡霜纹秘银为主材精锻，剑穗系三片自然脱落的梅香青霜鹤羽。剑锋轻窄灵动，舞起剑花时漫散清冽古梅幽香，能有效压制燥热火毒与扰心邪烟；归鞘负于身后，剑格内藏的细微霜纹反可吸纳周身刺骨湿气，替同行雪原旅人化去睫毛与斗篷领口的硬冰碴。此剑纳入丹田温养多年，剑灵多带几分爱洁净的性子，若沾满污泥血渍不及时擦拭，再次出鞘便会轻抖剑身抗议。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove",
+          "loc.beihai.hanmei_cliff_teahouse",
+          "secret.beihai.hanmei_frost_plum_fold"
+        ],
+        "factions": [
+          "sect.beihai.plumfrost_sword_pavilion",
+          "sect.beihai.taiwei_plum_ferry_outpost"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅映雪霜银剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜银梅剑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "寒梅渡霜纹秘银",
+          "梅香青霜鹤羽",
+          "寒梅渡雪瓣古梅木鞘"
+        ],
+        "care": "战后须即刻以洁净新雪或梅露擦净剑锋，忌久置潮闷盐仓致使秘银发乌。",
+        "effect": "清冷剑气克制燥热毒焰与邪雾，归鞘时可吸除近身湿冷冰霜，兼擅极光问剑切磋。"
+      }
+    },
+    {
+      "id": "treasure.beihai.cangming_stargaze_sea_compass",
+      "title": "沧冥观星定涛海盘",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangming_sea_listening_ferry",
+      "faction_id": "wy-v09-fac-010",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "沧冥道宗镇宗航海通天灵宝，星鲸骨玉刻二十八宿、响铜围边，极夜暴雪中定准百里航向，催动可平三十丈恶浪护船。",
+      "content_core": "沧冥观星定涛海盘为北海沧冥道宗执掌寒海航路的通天灵宝，盘面以温润星鲸骨玉精磨成尺径圆盘，内圈细刻北溟二十八宿星轨，外缘镶一圈沧冥定涛响铜，托底选用自然蜕落的载星寒鼋旧甲。每逢极夜浓雾漫海、凡俗罗盘悉数失灵之际，元婴以上修士托盘引星息，骨玉指针自会顺北溟星鲸迁徙的深海暖流定准百里内安全航道。遇海底暗冰崩裂或巨涛拍船，轻叩响铜盘边即可放出一圈浑厚镇涛波纹，抚平三十丈内翻涌狂浪，护住渔社与破冰商队平安归渡。此盘不主攻伐，专司定航、破迷雾与平波护舟，极受北溟往来海客敬重。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangming_sea_listening_ferry",
+          "loc.beihai.beiming_starwhale_tide_deck",
+          "secret.beihai.cangming_drift_ice_labyrinth"
+        ],
+        "factions": [
+          "wy-v09-fac-010",
+          "sect.beihai.cangming_nine_bell_beacon"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧冥观星定涛海盘",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沧冥观星海盘",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "定涛海盘",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "海盘底面老鼋甲的暗榫内嵌着半粒褪色老海珠，系昔年沧冥开山祖师与东溟巡海老蛟共订寒海互救旧盟时交换的信物。若遇人力难抗的北溟深渊暗漩，此珠会无声震荡水脉，引来近海星鲸群贴舷托船脱离险涡。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "星鲸骨玉",
+          "沧冥定涛响铜",
+          "载星寒鼋旧甲"
+        ],
+        "care": "航行归港须以淡雪水洗去盘边海盐，切勿靠近强磁陨铁堆，每年冬至由道宗星官对准玄武碑校准一次星针。",
+        "effect": "极夜暴雪中锁定百里寒海安全航道与冰缝暗礁，轻叩铜缘可荡平三十丈恶浪护佑船队。"
+      }
+    },
+    {
+      "id": "treasure.beihai.cangming_nine_bell_handbell",
+      "title": "九钟定涛青铜手铃",
+      "region": "beihai",
+      "location_id": "loc.beihai.kunpeng_icebreaker_shipyard",
+      "faction_id": "sect.beihai.cangming_nine_bell_beacon",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 2,
+      "summary_compact": "沧冥九钟海栈领航修士常备的响铜手铃，摇响可与岸上九钟远距共振十余里，助破冰船队夜间穿雾避开暗流冰山。",
+      "content_core": "九钟定涛青铜手铃由北海沧冥道宗九钟海栈统一铸造，配发给鲲鹏渡破冰船队领航修士。铃身以沧冥定涛响铜浇铸，铃舌坠一颗打磨光滑的鲲鹏渡破冰沉铁丸，握柄缠厚实防滑鹿皮。冰海大雾伸手不见五指时，领航员站在船艏轻摇手铃，清沉铃声可与听海渡口岸上的九座镇涛巨钟隔雾共振，穿行十余里不散，船老大凭回声快慢即可听出前方冰山距离与暗流走向。此铃专重导引与震醒受冻昏睡的水手，并无伤敌锐劲，若在无雾晴日胡乱猛摇惊扰渔群，海栈执事会按渡规罚其清扫冰阶三日。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.kunpeng_icebreaker_shipyard",
+          "loc.beihai.cangming_sea_listening_ferry"
+        ],
+        "factions": [
+          "sect.beihai.cangming_nine_bell_beacon",
+          "wy-v09-fac-010"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九钟定涛青铜手铃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九钟手铃",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": false,
+        "materials": [
+          "沧冥定涛响铜",
+          "鲲鹏渡破冰沉铁",
+          "海鹿厚皮"
+        ],
+        "care": "遇冻雨结冰须先在怀里捂化铃舌霜壳再摇，切勿用铁锤敲击铃口以免走调。",
+        "effect": "与听海渡口九座巨钟隔雾共振传声十余里，判别冰山方位并唤回失温水手神智。"
+      }
+    },
+    {
+      "id": "treasure.beihai.icelantern_vigil_warm_lamp",
+      "title": "冰灯守夜长温盏",
+      "region": "beihai",
+      "location_id": "loc.beihai.icelantern_vigil_hermitage",
+      "faction_id": "sect.beihai.icelantern_vigil_hermitage_sect",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 3,
+      "summary_compact": "冰灯守夜庵世代相承的守夜通天灵宝，冰晶作罩而永不融化，内托暖脉玉燃雪灯凝脂，十级雪暴不熄，照暖十丈雪地护迷途客。",
+      "content_core": "冰灯守夜长温盏是北海冰灯守夜庵最负盛名的镇庵暖灯，外罩以整块霜华雕灯冰晶石镂雕八角雪纹，灯托嵌玄冥地热暖脉玉，盏内常年盛满雪灯凝脂灌木熬成的清亮灯膏。此盏奇在冰火相安：冰罩触手清凉且纵遇炭炉也不融半滴，内里灯芯却透出如炉边初阳般的温和暖意，在北冥十级暴雪中提行百里不熄不晃。凡雪原迷途猎户、受冻商队或心寒意冷的修士坐于灯下十丈之内，衣上硬冰渐化，惊悸疲惫随之舒缓。灯灵温厚静默，从不主动伤人，哪怕遇魔道伤客敲门借火，长温盏亦照亮门阶不吝半分暖光。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.icelantern_vigil_hermitage",
+          "loc.beihai.shuanghua_ice_lantern_alley",
+          "loc.beihai.foxlight_snow_shelter"
+        ],
+        "factions": [
+          "sect.beihai.icelantern_vigil_hermitage_sect",
+          "sect.beihai.xuanming_warm_hearth_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰灯守夜长温盏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冰灯守夜暖灯",
+          "kind": "alias",
+          "weight": 0.92
+        },
+        {
+          "key": "守夜长温盏",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "暖脉玉灯座底层密密麻麻阴刻着一百零八个乳名，全系历代极夜雪暴中凭此灯火找回生路的雪族孤童与迷路旅人。守庵人从不向外人夸耀此事，唯有当提灯者在寒夜里真心为素不相识的失途客拨亮灯芯，冰罩内壁才会悄然浮起一圈极细的暖金旧名。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "霜华雕灯冰晶石",
+          "玄冥地热暖脉玉",
+          "雪灯凝脂"
+        ],
+        "care": "每逢朔望剪一次灯花并添一匙新鲜雪灯凝脂，忌以腥膻兽油混充，灯罩蒙尘只需雪水轻涮。",
+        "effect": "暴雪极夜中恒燃不熄，照暖方圆十丈冻土、融解衣甲霜冰并抚平迷途者心寒惊悸，无主动杀伐之力。"
+      }
+    },
+    {
+      "id": "treasure.beihai.xuanming_warm_hearth_censer",
+      "title": "玄冥暖脉手炉",
+      "region": "beihai",
+      "location_id": "loc.beihai.xuanming_ice_canal_quay",
+      "faction_id": "sect.beihai.xuanming_warm_hearth_order",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "玄冥暖炉护道堂沿不冻川渡口配发的灵器手炉，内置暖脉玉片无炭恒温半月，护低阶修士经脉免受寒毒亦可焙手暖茶。",
+      "content_core": "玄冥暖脉手炉出自北海玄冥暖炉护道堂，炉壳以苍雪火塘耐火滑石掏圆，镂雕云纹铜盖，内胆嵌两枚指甲厚的玄冥地热暖脉玉薄片。筑基以下修士渡入一丝灵息即可激活玉胆，不燃炭火便能持续散发匀和暖意长达半月，最宜揣在袖中护住心肺经脉免受极夜寒毒侵袭。不冻川灯船津的渡口义棚常备数十只此类手炉，凡冻僵手指的渡客与凡人挑夫均可凭号牌免费借用一夜，炉盖平展处还能稳稳坐上一只粗陶茶杯温热姜汤。其暖力只护贴身三尺，无法抵御高阶冰系术法正面轰击。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.xuanming_ice_canal_quay",
+          "secret.beihai.xuanming_thermal_jade_cavern"
+        ],
+        "factions": [
+          "sect.beihai.xuanming_warm_hearth_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冥暖脉手炉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖脉手炉",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "玄冥地热暖脉玉",
+          "苍雪火塘耐火滑石",
+          "北溟黄铜盖"
+        ],
+        "care": "忌从高处摔磕震裂滑石外壳，暖玉灵息耗尽后放回霜华地热泉眼旁温浸半日即可复暖。",
+        "effect": "无炭恒温半月以防寒毒入脉，可供雪夜渡客暖手焙茶，仅护贴身三尺而不挡斗法重击。"
+      }
+    },
+    {
+      "id": "treasure.beihai.foxlight_snow_guiding_bell",
+      "title": "狐灯引雪琥珀铃",
+      "region": "beihai",
+      "location_id": "loc.beihai.foxlight_snow_shelter",
+      "faction_id": "sect.beihai.foxlight_snow_watch_order",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "狐灯引雪清修社仿灯狐微光炼制的引路灵铃，雪崩前兆或暴雪迷途时自发橙光细鸣，可唤附近雪原引路灯狐前来带路。",
+      "content_core": "狐灯引雪琥珀铃由北海狐灯引雪清修社制成，供初入雪原的炼气弟子与寻药旅人系在冰橇辕头或斗篷领扣。铃体如胡桃大小，取极光凝露晶雕成透亮空心球，内封三粒晒干的灯狐引路赤霜果籽。平时行走静默无声，一旦前方百步出现暗雪窟、雪崩前兆或寒雾迷失方向，果籽便震响清脆细音并透出柔和橙红微光。这声响恰好合雪原引路灯狐的呼唤频率，附近若有灯狐巡过，多半会顺着铃声现身，一路将旅人引往最近的避风石寮。铃声无法驱赶凶猛冰熊，遇兽群仍须自行防备。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.foxlight_snow_shelter",
+          "secret.beihai.foxlight_snow_hollow"
+        ],
+        "factions": [
+          "sect.beihai.foxlight_snow_watch_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "狐灯引雪琥珀铃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "引雪狐灯铃",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "极光凝露晶",
+          "灯狐引路赤霜果籽",
+          "驯鹿筋绳"
+        ],
+        "care": "忌大力晃荡空摇戏弄灯狐，久用系绳磨毛时须及时更换，防风雪中脱落遗失。",
+        "effect": "预警前方暗雪窟与雪崩异动，透出柔和橙光与细鸣唤来附近雪原引路灯狐带路归寮。"
+      }
+    },
+    {
+      "id": "treasure.beihai.frostsea_pearl_tide_mirror",
+      "title": "霜海采珠定潮镜",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostsea_pearl_drying_cove",
+      "faction_id": "sect.beihai.frostsea_pearl_tide_pavilion",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 54,
+      "realm_visibility": 0,
+      "summary_compact": "霜海采珠定潮阁与星鲸渔社合用的凡器圆镜，镜缘嵌寒海明珠母壳，照向冰面可辨三丈下暗冰厚薄与海兽动静。",
+      "content_core": "霜海采珠定潮镜是北海霜海采珠定潮阁传给凡人采珠汉子与炼气小徒的凡器级实用圆镜。镜面以沧冥定涛响铜磨至亮洁，镜框镶一圈寒海明珠母贝壳，背面拴粗麻防滑腕带。踏冰出海前，采珠人俯身以镜光斜照冰层，母贝珠光映透三丈冰水，冰下若有薄裂暗缝或潜伏寒鱼群，镜面影纹便会明暗分界，帮渔户避开一脚踏空坠海的险境。此镜全靠良材巧工而非聚灵大阵，阴雨极夜无光时须配合冰灯同照才看得清冰纹，亦不可充作护身法镜挡剑。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.frostsea_pearl_drying_cove",
+          "loc.beihai.beiming_starwhale_tide_deck"
+        ],
+        "factions": [
+          "sect.beihai.frostsea_pearl_tide_pavilion",
+          "sect.beihai.starwhale_fishing_society"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜海采珠定潮镜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "采珠定潮镜",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fanqi",
+        "natal": false,
+        "materials": [
+          "寒海明珠母贝壳",
+          "沧冥定涛响铜",
+          "麻绳腕带"
+        ],
+        "care": "出海归来以细软海豹皮擦干铜面盐渍，忌用砂砾硬擦以免刮花映影铜光。",
+        "effect": "斜照冰层可辨清三丈下暗冰厚薄裂隙与海兽游影，阴夜须配冰灯借光使用。"
+      }
+    },
+    {
+      "id": "treasure.beihai.shuanghua_carved_ice_lantern",
+      "title": "霜华暖焰雕冰灯",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_ice_lantern_alley",
+      "faction_id": "sect.beihai.xuanming_ice_lantern_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "霜华冰灯工匠行会所制民用兼修士日常灵器冰灯，雕梅鹤星鲸镂纹并嵌暖玉胆，挂于温泉长廊可亮满整冬，亦作北海赠友暖礼。",
+      "content_core": "霜华暖焰雕冰灯是北海霜华不夜城冰灯工匠行会的看家灵器，不论凡人商铺还是远道而来的四域散修都常购置。匠人先将霜华雕灯冰晶石手工雕出寒梅、雪鹤、星鲸或渔舟等吉祥镂纹，再于中心嵌一块指甲大的玄冥地热暖脉玉胆与初阶聚温灵纹。点亮后透出淡金暖光，挂在地热温泉长廊或烤鱼棚檐下可整冬不化不灭，既能照亮冰街踏雪归路，又能烘暖屋檐下一小片寒风。行会恪守薄利平价之约，凡冬日寒潮加紧，城南凡民汤池棚换灯只收工本银钱。此灯纯属民用照明暖器，无攻守斗法之力。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_ice_lantern_alley",
+          "loc.beihai.shuanghua_hotspring_street",
+          "loc.beihai.shuanghua_warm_bath_alley"
+        ],
+        "factions": [
+          "sect.beihai.xuanming_ice_lantern_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜华暖焰雕冰灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜华雕冰灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "霜华雕灯冰晶石",
+          "玄冥地热暖脉玉"
+        ],
+        "care": "开春暖风起时须收进寒窖保存以免雕纹边缘微化，换季再送雕坊免费复修一次暖玉扣。",
+        "effect": "整冬恒亮驱散檐下寒意，常用于霜华不夜城夜集照明及馈赠远行故人。"
+      }
+    },
+    {
+      "id": "treasure.beihai.cangxue_reindeer_star_sleigh",
+      "title": "苍雪霜角载星冰橇",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_reindeer_postroad",
+      "faction_id": "sect.beihai.polar_reindeer_post_brotherhood",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "极夜驯鹿驿路游侠社与苍雪古部共造的长途冰原载具法宝，橇底包破冰沉铁、厢内设滑石暖座，极夜送药转运伤员轻滑百里。",
+      "content_core": "苍雪霜角载星冰橇是北海极夜驯鹿驿路游侠社与苍雪古部匠师联合打造的行路法宝，平日可收折为半人高木匣背负，展开后足可并坐四人及三担药箱。橇底滑板包覆鲲鹏渡破冰沉铁，辕头对称镶嵌苍雪驯鹿自然脱落的霜纹驯鹿角，前端挂一盏星鲸骨玉小灯标明雾中行迹，车厢底板则铺苍雪火塘耐火滑石暖座。驱使此橇不必猛耗高阶灵力，既可由苍雪霜角驯鹿拉行，也可由筑基以上修士以微风灵息推动，在齐膝深雪与薄冰面上平稳滑出百里不陷，专用于在极夜暴雪间为孤立营地急送寒伤药材与转运老弱旅人。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_reindeer_postroad",
+          "loc.beihai.cangxue_winter_hunt_camp"
+        ],
+        "factions": [
+          "sect.beihai.polar_reindeer_post_brotherhood",
+          "sect.beihai.cangxue_shrine_keepers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪霜角载星冰橇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "载星冰橇",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": false,
+        "materials": [
+          "霜纹驯鹿角",
+          "鲲鹏渡破冰沉铁",
+          "星鲸骨玉",
+          "苍雪火塘耐火滑石"
+        ],
+        "care": "每跑完五百里驿道须检查沉铁滑板有无石磕毛刺并涂一层冷松脂，忌在无雪碎石坡强行拖行。",
+        "effect": "深雪薄冰上平稳疾行百里，厢内自带暖座防寒，专司极夜雪原急送药材与护送伤员。"
+      }
+    },
+    {
+      "id": "treasure.beihai.guxing_coldiron_star_blade",
+      "title": "孤星寒铁星刃",
+      "region": "beihai",
+      "location_id": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "faction_id": "wy-v09-fac-014",
+      "alignment": "mo",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "孤星魔宗星铁工坊锻就的代表本命通天灵宝，漆黑细刃嵌碎星寒铁，无声裂风专断妖邪恶霸，极夜巡崖常插雪地标路护孤。",
+      "content_core": "孤星寒铁星刃乃北海魔道孤星魔宗崖壁星铁工坊出品的通天灵宝，多为元婴以上核心门人自筑基期便开始温养的本命狭刀。刃身漆黑修长，以冻土断戟寒钢矿千锤百炼，脊线细嵌幽烛玄岩灯石碎屑与极光凝露晶微粒，出鞘无声却带凛冽裂风之势，挥斩时拉出一线冷银星弧，专破极北失智冰兽坚甲与阴损障壁。外人常忌惮孤星魔修言辞冷硬，实则此刃恪守魔宗铁诫，从不对寒原无依孤寡出鞘；极夜风雪封崖时，巡山魔修反倒常把星刃倒插在陡坡雪坎上，借刀脊隐隐星光替赶往崖壁收孤寮避风的孤儿指明落脚石阶。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.youzhu_basalt_lantern_pillars",
+          "loc.beihai.guxing_cliff_warm_inn",
+          "loc.beihai.stariron_drift_shore"
+        ],
+        "factions": [
+          "wy-v09-fac-014",
+          "sect.beihai.guxing_cliff_haven_ward"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星寒铁星刃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒铁星刃",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤星魔刃",
+          "kind": "alias",
+          "weight": 0.82
+        }
+      ],
+      "content_secret": "每柄孤星寒铁星刃的缠布刀柄下方都隐刻着一道细微融雪槽，承自宗内融雪旧司不向外宣的秘法。每当持刃魔修在收孤寮替冻僵孩童生火熬粥、缝补厚靴，那道暗槽便会汲取一缕微温人间烟火，令刀脊冷星芒反倒增添半分柔润韧性，护住主人在冰原久战不至道心僵硬。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.region",
+          "council.region"
+        ]
+      },
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "tongtian",
+        "natal": true,
+        "materials": [
+          "冻土断戟寒钢矿",
+          "幽烛玄岩灯石",
+          "极光凝露晶"
+        ],
+        "care": "每逢极夜新月须置于幽烛断崖风口吸纳星辉半宿，忌在污浊血池淬刃，鞘内需垫干燥寒松皮。",
+        "effect": "无声裂风破甲、斩杀极北失智冰兽与欺弱恶徒，倒插雪地可散微星冷光为迷途旅人指路。"
+      }
+    },
+    {
+      "id": "treasure.beihai.guxing_basalt_stargaze_mirror",
+      "title": "幽烛玄岩映星盘",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_watch_starmark_ridge",
+      "faction_id": "sect.beihai.guxing_stargaze_stele_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 3,
+      "summary_compact": "孤星魔宗幽烛观星碑院研星预警法宝，黑玄岩磨作八角薄盘，极夜引极光辨认百里外寒潮与失智冰兽动向，不具大范围杀力。",
+      "content_core": "幽烛玄岩映星盘为北海孤星魔宗幽烛观星碑院弟子常修的本命法宝，取整块幽烛玄岩灯石磨成八角薄盘，盘心镶嵌三粒细碎极光凝露晶作星目。元婴或金丹修士在断崖西脊刻星观极台夜观天象时，将玄岩盘平举过顶，即可接引高空极光与北天孤星微辉，在漆黑盘面上映出方圆百里内的异常暴风雪眼与成群失智冰兽迁徙路线，以便提前通知崖下客栈与雪族牧营避祸。此盘性静重察，盘缘虽可凝出一层薄石盾挡下冷箭，却没有大范围攻杀威能，在白昼浓云密布时映星清晰度也会大打折扣。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_watch_starmark_ridge",
+          "secret.beihai.youzhu_star_basalt_cleft"
+        ],
+        "factions": [
+          "sect.beihai.guxing_stargaze_stele_court",
+          "wy-v09-fac-014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛玄岩映星盘",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄岩映星盘",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "幽烛玄岩灯石",
+          "极光凝露晶"
+        ],
+        "care": "忌沾油脂与烟灰遮蔽玄岩微孔，观星毕须用干软黑毡裹收，防寒露结冰撑裂星目晶粒。",
+        "effect": "极夜引星辉极光映察百里外异常寒潮与失智冰兽行踪，可兼作贴身轻盾护胸，白昼厚云时效用减半。"
+      }
+    },
+    {
+      "id": "treasure.beihai.frostiron_cold_spear",
+      "title": "冻土寒钢破风枪",
+      "region": "beihai",
+      "location_id": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "faction_id": "sect.beihai.frostiron_spear_brotherhood",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 2,
+      "summary_compact": "冻土寒枪会巡防极北冰原的本命长枪，沉重扎手顶凛风刺出不偏半寸，专破失智冰熊厚甲，红绒枪缨风雪中百步可辨袍泽。",
+      "content_core": "冻土寒钢破风枪出自北海魔道游侠结社冻土寒枪会，由北方冰原断戟旧营铁炉锻造。枪尖用冻土断戟寒钢矿打成三棱破甲锥，枪杆取鲲鹏渡破冰沉铁抽空锻实，重达七十二斤，颈部扎一束染过赤霜果汁的耐寒红绒缨。极北冰原常刮能掀翻冰橇的十级白毛风，寻常轻剑难以定准轨迹，唯独此枪沉稳扎手，金丹修士顶风挺刺分毫不偏，专破失智玄铁背熊的厚实皮甲与巨冰障。枪缨醒目如一点红炭，风雪交加时百步开外也能让掉队袍泽一眼认清同伴方位。缺点在于枪身沉重，不适狭窄屋舍近斗。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.north_iceplain_broken_halberd_camp",
+          "secret.beihai.north_iceplain_ember_trench"
+        ],
+        "factions": [
+          "sect.beihai.frostiron_spear_brotherhood"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "冻土寒钢破风枪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冻土破风枪",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "fabao",
+        "natal": true,
+        "materials": [
+          "冻土断戟寒钢矿",
+          "鲲鹏渡破冰沉铁",
+          "赤霜果染绒枪缨"
+        ],
+        "care": "巡原归营须抹净三棱血槽并薄涂熊脂防冻锈，枪缨结冰后置于火塘旁慢烤化雪，勿硬扯。",
+        "effect": "顶凛冽暴风稳定破甲刺击、克制极北巨型失智冰兽，红缨兼作风雪百步联络标记，狭室难展。"
+      }
+    },
+    {
+      "id": "treasure.beihai.aurora_crimson_vigil_lamp",
+      "title": "极夜赤灯破雾提灯",
+      "region": "beihai",
+      "location_id": "loc.beihai.guxing_cliff_warm_inn",
+      "faction_id": "sect.beihai.aurora_shadow_lamp_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "极夜赤灯门魔修夜行寒原所提灵灯，冰莲丝空茧作罩而透暗红远光，可灼散阴寒冰瘴，挂在崖壁客栈门外亦作停战共饮信物。",
+      "content_core": "极夜赤灯破雾提灯是北海极夜赤灯门魔修走雪夜、探冰渊的必备灵器。灯架由幽烛玄岩灯石削出细棱，四壁绷覆韧性极佳的冰莲丝空茧薄纱，灯芯浸入玄岩温脂后燃出暗红而不刺眼的稳火。白雪浓雾常会吞没白光，唯有这缕暗红灯色能穿透三百步暴雪迷雾，顺带灼散紧贴地面的阴寒冰瘴。在孤星崖壁暖火避风客栈与北方商道，此灯还承载一条正魔公认的默契：只要门廊挑起两盏极夜赤灯，无论屋里坐的是玄冰宫弟子还是魔门游侠，今夜一律罢兵收锋、先烤鱼暖酒度过雪暴。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.guxing_cliff_warm_inn",
+          "loc.beihai.youzhu_basalt_lantern_pillars"
+        ],
+        "factions": [
+          "sect.beihai.aurora_shadow_lamp_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极夜赤灯破雾提灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极夜赤灯",
+          "kind": "alias",
+          "weight": 0.88
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "幽烛玄岩灯石",
+          "冰莲丝空茧",
+          "玄岩温脂"
+        ],
+        "care": "行经尖锐冰棱区须护好茧纱灯壁防刮破，每夜添脂前先清去灯芯炭渣。",
+        "effect": "暗红远光穿透三百步暴雪浓雾并灼散贴地冰瘴，挂于客栈廊下兼作正魔停战避风信号。"
+      }
+    },
+    {
+      "id": "treasure.beihai.stariron_shore_smith_hammer",
+      "title": "拾星赤岩锻星小锤",
+      "region": "beihai",
+      "location_id": "loc.beihai.stariron_drift_shore",
+      "faction_id": "sect.beihai.stariron_shore_smith_clan",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "拾星赤岩坞魔道铁匠在拾荒滩锤炼星铁碎砾的灵器锻锤，导热均匀去渣留骨，亦可随手敲冰开道、砸碎突袭冰锥。",
+      "content_core": "拾星赤岩锻星小锤为北海拾星赤岩坞魔道匠人随身佩挂的实用灵器，长尺许、重九斤，锤头以冻土断戟寒钢矿精锻，背面嵌一层苍雪火塘耐火滑石隔热垫，木柄绑厚实海豹皮防震。赤岩坞匠人在幽烛崖下拾荒滩捡回零散星铁碎砾后，正是用此小锤借炉火细敲千百次，震脱脆裂杂渣、留住内里柔韧星纹铁骨，供孤星崖工坊进一步铸刃。炼气与筑基匠人外出采矿遇路阻时，挥锤能利落敲碎封路厚冰或砸断袭来冰锥，但受限于柄短势近，不擅与长兵法剑硬拼。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.stariron_drift_shore",
+          "loc.beihai.guxing_cliff_warm_inn"
+        ],
+        "factions": [
+          "sect.beihai.stariron_shore_smith_clan",
+          "sect.beihai.guxing_cliff_haven_ward"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 3,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B16_treasure_artifact",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "拾星赤岩锻星小锤",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "锻星小锤",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "treasure_artifact",
+      "body_json": {
+        "grade": "lingqi",
+        "natal": false,
+        "materials": [
+          "冻土断戟寒钢矿",
+          "苍雪火塘耐火滑石",
+          "寒松硬木柄"
+        ],
+        "care": "锻打收工须趁温擦净锤面星铁屑并检查木楔紧度，切忌空锤猛砸玄铁巨岩。",
+        "effect": "匀力捶打提纯星铁碎砾去渣留骨，野外兼可破冰开道、近身砸断突袭冰锥。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "treasure.nanman.qinglian_miasma_sword_lamp",
+      "dst": "ore.nanman.qinglian_miasma_jade",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "灵渊青莲剑盏以灵渊净瘴青莲玉雕成九瓣莲台"
+    },
+    {
+      "src": "treasure.nanman.qinglian_miasma_sword_lamp",
+      "dst": "herb.nanman.qinglian_miasma_lotus",
+      "rel": "infused_with",
+      "weight": 0.9,
+      "note": "盏心浸润青莲净瘴水莲花露以照散翠江毒瘴"
+    },
+    {
+      "src": "treasure.nanman.qinglian_miasma_sword_lamp",
+      "dst": "wy-v09-fac-007",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "灵渊青莲宗高阶长老与巡江执事所持镇宗剑盏"
+    },
+    {
+      "src": "treasure.nanman.qinglian_dew_jade_sword",
+      "dst": "ore.nanman.qinglian_miasma_jade",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "剑脊双侧镶嵌灵渊净瘴青莲玉细条"
+    },
+    {
+      "src": "treasure.nanman.qinglian_dew_jade_sword",
+      "dst": "sect.nanman.qinglian_lotus_terrace_rites",
+      "rel": "stewarded_by",
+      "weight": 0.88,
+      "note": "十里青莲坪金丹弟子佩用之本命玉脊剑"
+    },
+    {
+      "src": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "dst": "herb.nanman.jiuge_echo_paulownia",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "琴面精选九歌听瀑灵桐雷劈不枯之老材"
+    },
+    {
+      "src": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "dst": "ore.nanman.jiuge_five_tone_resonance_stone",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "琴徽镶嵌九歌五音磬石借瀑风自校宫商"
+    },
+    {
+      "src": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "dst": "wy-v09-fac-008",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "九歌琴阁传世本命灵琴"
+    },
+    {
+      "src": "treasure.nanman.jiuge_five_tone_jade_flute",
+      "dst": "ore.nanman.jiuge_five_tone_resonance_stone",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "笛孔镶嵌磨薄之九歌五音磬石环片"
+    },
+    {
+      "src": "treasure.nanman.jiuge_five_tone_jade_flute",
+      "dst": "herb.nanman.qingming_lantern_bamboo",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "笛管截自青冥萤节灵竹中段"
+    },
+    {
+      "src": "treasure.nanman.five_class_natal_spirit_records",
+      "dst": "wy-v04-pat-013",
+      "rel": "expands_canon",
+      "weight": 1,
+      "note": "详录剑琴灯图鼎五大类本命器灵初醒形貌与共渡雷劫实例"
+    },
+    {
+      "src": "treasure.nanman.five_class_natal_spirit_records",
+      "dst": "wy-v04-pat-012",
+      "rel": "related_to",
+      "weight": 0.88,
+      "note": "参校法宝六阶心火温养与器胎灵性增长规度"
+    },
+    {
+      "src": "treasure.nanman.five_class_natal_spirit_records",
+      "dst": "ore.nanman.jianmu_fallen_heartwood",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "玉简灵谱以建木坠枝老芯作轴"
+    },
+    {
+      "src": "treasure.nanman.five_class_natal_spirit_records",
+      "dst": "ore.beihai.beiming_whale_bonejade",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "灵谱简片合用北海星鲸骨玉与南蛮青莲玉"
+    },
+    {
+      "src": "treasure.nanman.bizhang_wave_watch_blade",
+      "dst": "ore.nanman.cuijiang_waterproof_ironwood",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "剑鞘取翠江沉水乌铁木芯耐海盐湿雾"
+    },
+    {
+      "src": "treasure.nanman.cuijiang_raft_lantern_pole",
+      "dst": "herb.nanman.qingming_lantern_bamboo",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "引渡竹篙以整根青冥萤节灵竹炙直制成"
+    },
+    {
+      "src": "treasure.nanman.danxue_honey_amber_gourd",
+      "dst": "ore.nanman.jumang_verdant_amber",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "葫芦内壁刷涂句芒古林青木灵珀薄蜡保鲜"
+    },
+    {
+      "src": "treasure.nanman.baicao_cinnabar_medicine_cauldron",
+      "dst": "ore.nanman.danxue_cinnabar_marrow",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "紫铜药鼎熔入丹穴温脉朱砂晶匀火锁脉"
+    },
+    {
+      "src": "treasure.nanman.baicao_cinnabar_medicine_cauldron",
+      "dst": "ore.nanman.stone_elephant_ivory_molt",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "药鼎双耳镶嵌温玉象牙蜕"
+    },
+    {
+      "src": "treasure.nanman.baicao_cinnabar_medicine_cauldron",
+      "dst": "wy-v09-fac-016",
+      "rel": "stewarded_by",
+      "weight": 0.98,
+      "note": "百草药王谷丹房传承准仙器级药鼎"
+    },
+    {
+      "src": "treasure.nanman.zhixing_silver_butterfly_cage",
+      "dst": "ore.nanman.star_butterfly_silk",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "银笼内衬织梦灵丝软垫供星蝶避雨歇翅"
+    },
+    {
+      "src": "treasure.nanman.zhixing_silver_butterfly_cage",
+      "dst": "ore.nanman.mist_fox_tail_fleece",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "笼底软垫糅合云霞狐尾绒保暖安神"
+    },
+    {
+      "src": "treasure.nanman.zhixing_silver_butterfly_cage",
+      "dst": "wy-v09-fac-020",
+      "rel": "stewarded_by",
+      "weight": 0.96,
+      "note": "织星灵蛊宗共生雅宗代表器物"
+    },
+    {
+      "src": "treasure.nanman.honglian_redcliff_fire_skiff",
+      "dst": "ore.nanman.honglian_volcanic_copper",
+      "rel": "forged_from",
+      "weight": 0.96,
+      "note": "踏浪火舟通体包覆赤崖红莲地脉铜"
+    },
+    {
+      "src": "treasure.nanman.honglian_redcliff_fire_skiff",
+      "dst": "ore.nanman.cuijiang_waterproof_ironwood",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "火舟龙骨取材翠江沉水乌铁木芯"
+    },
+    {
+      "src": "treasure.nanman.honglian_redcliff_fire_skiff",
+      "dst": "wy-v09-fac-015",
+      "rel": "stewarded_by",
+      "weight": 0.96,
+      "note": "红莲无羁谷镇谷护港重器"
+    },
+    {
+      "src": "treasure.nanman.honglian_tide_dance_sabre",
+      "dst": "ore.nanman.honglian_volcanic_copper",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "刀背镶嵌赤崖红莲地脉铜条蓄热敛锋"
+    },
+    {
+      "src": "treasure.nanman.honglian_tide_dance_sabre",
+      "dst": "ore.nanman.jumang_tiger_whisker",
+      "rel": "forged_from",
+      "weight": 0.86,
+      "note": "刀环垂系三缕霜纹虎须稳固杀势"
+    },
+    {
+      "src": "treasure.nanman.redcoral_whip_fleet_lash",
+      "dst": "ore.nanman.star_butterfly_silk",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "软鳞鞭内芯穿三股织梦灵丝为筋"
+    },
+    {
+      "src": "treasure.nanman.crimson_vine_miasma_cleaver",
+      "dst": "ore.nanman.jumang_verdant_amber",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "弯刀刃口淬涂句芒古林青木灵珀薄釉"
+    },
+    {
+      "src": "treasure.nanman.cuijiang_flame_raft_oar",
+      "dst": "ore.nanman.cuijiang_waterproof_ironwood",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "烈焰桨板取整块翠江沉水乌铁木芯削制"
+    },
+    {
+      "src": "treasure.nanman.bonfire_flute_ember_pipes",
+      "dst": "ore.nanman.caiyun_five_hue_mineral_pigment",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "芦笙斗壁彩绘彩云五色矿彩石耐热颜料"
+    },
+    {
+      "src": "treasure.beihai.taiwei_xuanbing_sword",
+      "dst": "ore.beihai.wannian_ice_marrow",
+      "rel": "forged_from",
+      "weight": 0.98,
+      "note": "太微玄冰剑以万年玄冰髓慢淬成胎"
+    },
+    {
+      "src": "treasure.beihai.taiwei_xuanbing_sword",
+      "dst": "ore.beihai.hanmei_frost_silver_ore",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "剑脊嵌寒梅渡霜纹秘银丝映现极光梅影"
+    },
+    {
+      "src": "treasure.beihai.taiwei_xuanbing_sword",
+      "dst": "wy-v09-fac-009",
+      "rel": "stewarded_by",
+      "weight": 0.98,
+      "note": "太微玄冰宫历代亲传镇脉准仙器"
+    },
+    {
+      "src": "treasure.beihai.hanmei_plum_frost_sword",
+      "dst": "ore.beihai.hanmei_frost_silver_ore",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "霜银剑以寒梅渡霜纹秘银为主材精锻"
+    },
+    {
+      "src": "treasure.beihai.hanmei_plum_frost_sword",
+      "dst": "ore.beihai.hanmei_crane_frostplume",
+      "rel": "forged_from",
+      "weight": 0.86,
+      "note": "剑穗系梅香青霜鹤自然脱落之羽"
+    },
+    {
+      "src": "treasure.beihai.cangming_stargaze_sea_compass",
+      "dst": "ore.beihai.beiming_whale_bonejade",
+      "rel": "forged_from",
+      "weight": 0.96,
+      "note": "定涛海盘盘面以星鲸骨玉精磨成尺径圆盘"
+    },
+    {
+      "src": "treasure.beihai.cangming_stargaze_sea_compass",
+      "dst": "ore.beihai.cangming_tide_bell_bronze",
+      "rel": "forged_from",
+      "weight": 0.94,
+      "note": "盘缘镶嵌沧冥定涛响铜平息恶浪"
+    },
+    {
+      "src": "treasure.beihai.cangming_stargaze_sea_compass",
+      "dst": "ore.beihai.drift_ice_terrapin_scute",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "海盘底托选用载星寒鼋旧甲"
+    },
+    {
+      "src": "treasure.beihai.cangming_stargaze_sea_compass",
+      "dst": "wy-v09-fac-010",
+      "rel": "stewarded_by",
+      "weight": 0.98,
+      "note": "沧冥道宗镇宗导航定涛重宝"
+    },
+    {
+      "src": "treasure.beihai.cangming_nine_bell_handbell",
+      "dst": "ore.beihai.cangming_tide_bell_bronze",
+      "rel": "forged_from",
+      "weight": 0.94,
+      "note": "青铜手铃由沧冥定涛响铜浇铸而成"
+    },
+    {
+      "src": "treasure.beihai.icelantern_vigil_warm_lamp",
+      "dst": "ore.beihai.shuanghua_glaze_ice_crystal",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "守夜暖灯外罩以霜华雕灯冰晶石镂雕雪纹"
+    },
+    {
+      "src": "treasure.beihai.icelantern_vigil_warm_lamp",
+      "dst": "ore.beihai.xuanming_thermal_warm_jade",
+      "rel": "forged_from",
+      "weight": 0.95,
+      "note": "灯托嵌玄冥地热暖脉玉恒护暖焰不熄"
+    },
+    {
+      "src": "treasure.beihai.icelantern_vigil_warm_lamp",
+      "dst": "herb.beihai.icelantern_wax_shrub",
+      "rel": "infused_with",
+      "weight": 0.9,
+      "note": "盏内常燃雪灯凝脂灌木所熬清亮灯膏"
+    },
+    {
+      "src": "treasure.beihai.xuanming_warm_hearth_censer",
+      "dst": "ore.beihai.xuanming_thermal_warm_jade",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "手炉内胆嵌玄冥地热暖脉玉薄片"
+    },
+    {
+      "src": "treasure.beihai.foxlight_snow_guiding_bell",
+      "dst": "ore.beihai.aurora_condensation_dew_crystal",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "琥珀铃壳以极光凝露晶雕成透亮空心球"
+    },
+    {
+      "src": "treasure.beihai.foxlight_snow_guiding_bell",
+      "dst": "beast.beihai.snowfield_lantern_fox",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "细鸣频率可唤附近雪原引路灯狐现身带路"
+    },
+    {
+      "src": "treasure.beihai.frostsea_pearl_tide_mirror",
+      "dst": "ore.beihai.frostsea_pearl_clam_pearl",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "圆镜外框镶嵌寒海明珠母贝壳映透冰纹"
+    },
+    {
+      "src": "treasure.beihai.shuanghua_carved_ice_lantern",
+      "dst": "ore.beihai.shuanghua_glaze_ice_crystal",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "霜华冰灯工匠以雕灯冰晶石镂刻吉祥冰纹"
+    },
+    {
+      "src": "treasure.beihai.cangxue_reindeer_star_sleigh",
+      "dst": "ore.beihai.cangxue_reindeer_antler",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "冰橇辕头镶嵌自然脱落的霜纹驯鹿角"
+    },
+    {
+      "src": "treasure.beihai.cangxue_reindeer_star_sleigh",
+      "dst": "ore.beihai.kunpeng_icebreaker_iron",
+      "rel": "forged_from",
+      "weight": 0.9,
+      "note": "橇底滑板包覆鲲鹏渡破冰沉铁耐磨破雪"
+    },
+    {
+      "src": "treasure.beihai.guxing_coldiron_star_blade",
+      "dst": "ore.beihai.north_iceplain_cold_steel",
+      "rel": "forged_from",
+      "weight": 0.96,
+      "note": "孤星寒铁星刃由冻土断戟寒钢矿千锤锻就"
+    },
+    {
+      "src": "treasure.beihai.guxing_coldiron_star_blade",
+      "dst": "ore.beihai.youzhu_basalt_lantern_stone",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "刀脊细嵌幽烛玄岩灯石碎屑夜发星辉"
+    },
+    {
+      "src": "treasure.beihai.guxing_coldiron_star_blade",
+      "dst": "wy-v09-fac-014",
+      "rel": "stewarded_by",
+      "weight": 0.98,
+      "note": "孤星魔宗星铁工坊锻制之代表本命重刃"
+    },
+    {
+      "src": "treasure.beihai.guxing_basalt_stargaze_mirror",
+      "dst": "ore.beihai.youzhu_basalt_lantern_stone",
+      "rel": "forged_from",
+      "weight": 0.94,
+      "note": "八角映星盘取整块幽烛玄岩灯石磨制"
+    },
+    {
+      "src": "treasure.beihai.frostiron_cold_spear",
+      "dst": "ore.beihai.north_iceplain_cold_steel",
+      "rel": "forged_from",
+      "weight": 0.94,
+      "note": "三棱破甲枪尖由冻土断戟寒钢矿打成"
+    },
+    {
+      "src": "treasure.beihai.aurora_crimson_vigil_lamp",
+      "dst": "ore.beihai.aurora_moth_cocoon_silk",
+      "rel": "forged_from",
+      "weight": 0.92,
+      "note": "提灯四壁绷覆冰莲丝空茧透出暗红远光"
+    },
+    {
+      "src": "treasure.beihai.stariron_shore_smith_hammer",
+      "dst": "ore.beihai.cangxue_hearth_soapstone",
+      "rel": "forged_from",
+      "weight": 0.88,
+      "note": "锻星小锤背面嵌苍雪火塘耐火滑石隔热"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "五类本命器灵苏醒形态与共渡雷劫谱",
+      "predicate": "器灵伴生法度",
+      "object": "剑琴灯图鼎五大类本命器灵皆由心火久伴孕生，与修士平等相托且共渡天劫，严禁强捉外魂塞入器胎，修士坐化后圆满器灵可自由择路",
+      "entry_id": "treasure.nanman.five_class_natal_spirit_records",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "灵渊青莲剑盏",
+      "predicate": "双相用度与忌讳",
+      "object": "日常作灯照散三十丈湿瘴不伤飞鸟，危急时灯芯化三尺清莲剑气护渡，若持盏者欺凌弱小则焰晦剑滞",
+      "entry_id": "treasure.nanman.qinglian_miasma_sword_lamp",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "九歌听瀑灵桐琴",
+      "predicate": "自校音律与抚心之效",
+      "object": "以听瀑老桐与五音磬石合制，七弦可随山风瀑声自校宫商，弹之平息失衡心火并结十丈音障，怀怨强按则闷哑无声",
+      "entry_id": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "百草温脉紫铜药鼎",
+      "predicate": "济世与拒毒底线",
+      "object": "熔入丹穴朱砂晶锁脉匀火，免诊日余温可煎百碗救疫汤剂，若炼制害人剧毒则鼎耳自行泄火停炉",
+      "entry_id": "treasure.nanman.baicao_cinnabar_medicine_cauldron",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "织星银丝灵蝶笼",
+      "predicate": "共生不锁之规",
+      "object": "笼门永不落死锁专供星蝶自愿避雨歇翅，违约强关或苛待灵虫则银丝发黑变脆、护幕失效",
+      "entry_id": "treasure.nanman.zhixing_silver_butterfly_cage",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "红莲赤崖踏浪火舟",
+      "predicate": "护港抢渡与择客脾性",
+      "object": "平素缩作赤铜莲舟佩腰，入海展作三丈快舟破浪救船，唯拒克扣船工血汗的黑商登舷",
+      "entry_id": "treasure.nanman.honglian_redcliff_fire_skiff",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "太微玄冰剑",
+      "predicate": "寒威护脉并存",
+      "object": "万年玄冰髓铸刃可封百丈狂澜与邪焰，剑柄内蕴护心暖脉防道心结霜，若持之冻杀凡俗则自行封鞘七日",
+      "entry_id": "treasure.beihai.taiwei_xuanbing_sword",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "沧冥观星定涛海盘",
+      "predicate": "寒海定航与平波效用",
+      "object": "星鲸骨玉刻北溟二十八宿配定涛响铜，极夜暴雪中定准百里安全航向，叩边可荡平三十丈恶浪护船",
+      "entry_id": "treasure.beihai.cangming_stargaze_sea_compass",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "冰灯守夜长温盏",
+      "predicate": "冰火相安护客规度",
+      "object": "冰晶外罩永不融化而内托暖脉玉燃雪灯凝脂，十级雪暴不熄并照暖十丈雪地，无论正魔迷途伤客敲门皆予暖光",
+      "entry_id": "treasure.beihai.icelantern_vigil_warm_lamp",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "孤星寒铁星刃",
+      "predicate": "魔宗持刃铁诫",
+      "object": "冻土寒钢配幽烛玄岩碎屑铸成，只断极北失智冰兽与欺弱恶霸，极夜巡崖常倒插雪坎借微星光为孤儿标路",
+      "entry_id": "treasure.beihai.guxing_coldiron_star_blade",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

@@ -1,0 +1,3272 @@
+{
+  "entries": [
+    {
+      "id": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "title": "算天九宫星躔推演阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-017",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 2,
+      "summary_compact": "承自算天残谱的九宫星躔推演古阵，以乌木算筹与弦矩刻度将星移脉偏化作可验算式，兼用于中天校历、星阵阁课业与远海云舟定盘。",
+      "content_core": "算天九宫星躔推演阵脱胎于他山奇客算天先生所留半卷算天残谱，为五域星算阵道总纲。昔日阵师布阵多凭灵觉揣度，地脉稍移便生滞涩；算天先生改以九宫方圆、乌木算筹与三百六十五度弦矩推步，将周天星移与四域脉络曲折写成可核验的数理条例。百艺兴文纪中叶，算天先生曾登中天青霄观星司，偕司中仙师借此阵理细校界脉玉衡，补平沧海定域纪以来的微厘历差，使天衍灵历二十四节气自春分至岁灯夜皆能准时应候。东苍天机星阵阁将其拆为入门课业，外门学徒须先排净九宫空盘、核对三夜星影，方准领受星观石青阵砂描刻实阵；万里云舟舵师亦依其简式校对海图方格弧线。此阵只推星候、潮汐与地脉偏角，不占个人吉凶，亦不能强行改易天时；灵脉剧烈震荡或星盘受磁砂干扰时，推步会逐旬累计误差，须回校基准星位。",
+      "content_secret": "天机阁老墨子渊私藏的算天残谱夹页记有九宫空位暗码，唯有在冬至子夜以无灵气的凡铁筹逆排三圈，方能在沙盘边缘浮出一段非五域历法的折光坐标。观星司主事翻检旧簿后确认，那组坐标指向无尽极海之外某条早年合拢的星穹古渡，残谱留笔并无重开之意，只叮嘱后世阵圣每逢百年连渡前夜核对一次光差，以防外海潮势过早惊动近岸商路。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak",
+          "loc.dongcang.dongzhu_branch_courtyard",
+          "wy-v07-geo-002"
+        ],
+        "factions": [
+          "wy-v09-fac-017",
+          "sect.dongcang.tianji_xingzhen_main"
+        ],
+        "solarTerms": [
+          0,
+          3,
+          9,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "算天九宫星躔推演阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "算天残谱推演阵",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "九宫星躔推步",
+          "kind": "alias",
+          "weight": 0.9
+        }
+      ],
+      "body_json": {
+        "grade": "xianfa",
+        "materials": [
+          "星观石青阵砂",
+          "流光洗星砂",
+          "封阵素玉粉",
+          "百年乌木算筹"
+        ],
+        "anchor": "中宫嵌置一枚经观星司子午定刻的玉衡分度盘，外围按九宫排布九枚乌木主筹，借星光与灵石细流同步驱动推演刻度。",
+        "exit": "阵局无困杀禁制，生门常开于正南离位石阶；研算未毕而离席者须先摘除中宫主筹，免得余脉乱走打乱同席星图。",
+        "effect": "可将周天三百六十五度星躔、二十四节气灵潮盈亏与四域地脉微偏化作沙盘光轨，供观星司校历、天机星阵阁教学与万里云舟定盘，但不预测修士私命吉凶。",
+        "failure": "若中宫分度盘受磁砂污染或算筹缺损三枚以上，星轨光点会按旬偏斜半度，强行依偏图起航易误入暗流礁带，须以流光洗星砂清盘重校。"
+      }
+    },
+    {
+      "id": "formation.waihai.star_gull_mist_beacon_array",
+      "title": "星鸥迷雾听钟引航阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 2,
+      "summary_compact": "布于外海近洋星鸥航标屿与迷雾界碑礁的引航古阵，借海雾折射青光与三短一长钟韵替迷航云舟辨位，雾散自敛且不阻任何和平商船。",
+      "content_core": "星鸥迷雾听钟引航阵由东溟龙宫外海巡使与早年远航老舵师合筑，散落在外海近洋群岛的星鸥航标屿与迷雾界碑礁高崖上。外海浓雾起时，寻常罗盘指针常随暗潮摇摆，阵坛便自动吸纳盐雾水气，令星鸥礁海盐琉璃折射出穿透十里的淡青光柱，并配合浪涌敲出三短一长的低沉石钟声。过往海舟只需按钟声间隔校对算天残谱简式星盘，便可绕开浅滩刃礁安全泊岸。此阵立有海客共约：只指航向、不驱浓雾，也不筛查船主正魔出身；唯独船舱挟带失控浊气或撞损界碑者，阵光会转为急促黄芒示警。白日晴朗雾散后，阵坛自动蛰伏蓄能，岛上星鸥常栖于琉璃柱顶理羽，成为老水手辨认航道的活记号。",
+      "content_secret": "迷雾界碑礁水下十丈的基座刻有第五纪星路旧锚纹，平时被海藻掩盖。每逢百年连渡前三年，阵坛发出的第四声余响会比常年拉长半息，东溟巡海卫据此暗中记录外海秘潮偏流幅度，却不向寻常商船张扬，以免引来轻率涉险的探宝客。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles",
+          "loc.waihai.outer_sea_mist_stele_reef",
+          "wy-v07-geo-027"
+        ],
+        "factions": [
+          "sect.waihai.dragon_court_sea_patrol",
+          "wy-v09-fac-024"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鸥迷雾听钟引航阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "外海迷雾引航阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星鸥航标阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "雾碑辨向磁礁石",
+          "星鸥礁海盐琉璃",
+          "极海凝光渔灯石",
+          "东溟汐银矿砂"
+        ],
+        "anchor": "礁顶六棱磁礁石柱内嵌一枚渔灯石母核，下连潮汐水斗，凭涨落海压自然击发石钟与琉璃折光。",
+        "exit": "此阵为敞开式航标阵，无封锁困域；靠近礁盘的海舟须保持三百丈外顺青光右舷绕行，即为安全水道生门。",
+        "effect": "在浓雾或暗夜海潮中穿透十里迷障，发出淡青光束与三短一长钟声校准航向，且不干扰岛上星鸥栖息，晴日自动休眠。",
+        "failure": "若飓浪掀翻潮汐水斗或海盐琉璃积垢过厚，钟声会失节、青光缩至二里内，过往船队须即刻转靠星鸥鸣声与手执磁针慢行，待巡海卫次月清垢重校。"
+      }
+    },
+    {
+      "id": "formation.waihai.coral_bell_tide_guard_array",
+      "title": "沉海珊瑚磐钟稳潮阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.sunken_godcity_coral_reefs",
+      "faction_id": "sect.waihai.sunken_stele_vault_keepers",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 3,
+      "summary_compact": "护持外海沉没古神城邦珊瑚外礁的防潮稳水大阵，以沉海磐钟珊瑚铜卸去海底狂澜，保全沉海古碑与珊瑚灵族栖地不遭海蚀。",
+      "content_core": "沉海珊瑚磐钟稳潮阵环绕外海沉没古神城邦的珊瑚外礁而建，由东溟龙宫巡海卫与沉海碑库守望社轮值维护。古神城邦自沧海定域纪沉入深水后，外围常受数丈暗涌与礁底咸流冲刷；龙宫阵师便顺着天然珊瑚拱门埋设十二口沉海磐钟珊瑚铜钟胚，借暗流冲击自身化作绵长缓震的磐钟清音，将狂暴水压层层拆散。阵域之内海水澄静微温，既护住刻有太古铭文的沉海古碑免遭沙砾磨蚀，也让栖居其间的沉海珊瑚磐钟灵族安稳繁衍。凡入礁拓碑或潜海采珍的修士，只要提前向守望社领一枚汐银听潮牌、不折活体红珊瑚，便可畅行阵内；若有人祭出烈火雷法强轰礁壁，铜钟会齐鸣震水，将闯入者平稳推回外海浅水区而不下杀手。",
+      "content_secret": "十二口铜钟之中，最深处背向陆地的第十二口刻着龙宫极渊密印。它除了卸潮，还暗中监听极渊深水传来的缓慢脉搏律动；一旦海底沉眠巨灵吐纳节奏出现轻微起伏，这口钟便会在大潮退尽的瞬间发出外人难察的次声颤音，专供东溟龙宫长老抄录备查。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.sunken_godcity_coral_reefs",
+          "secret.waihai.sunken_bell_coral_vault",
+          "wy-v07-geo-027"
+        ],
+        "factions": [
+          "sect.waihai.sunken_stele_vault_keepers",
+          "sect.waihai.dongming_four_seas_halls",
+          "wy-v09-fac-024"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沉海珊瑚磐钟稳潮阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "珊瑚防潮阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "古神城邦稳潮阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "沉海磐钟珊瑚铜",
+          "东溟汐银矿砂",
+          "百脉合缝灵胶",
+          "雾碑辨向磁礁石"
+        ],
+        "anchor": "古神城邦残殿正北三根天然活珊瑚主柱各悬一口磐钟铜胚，以汐银细索相连成环，借潮汐暗涌自转蓄力。",
+        "exit": "西南礁口设有无钟缓流通道，佩戴守望社汐银听潮牌或随珊瑚灵族引路游出，即可无阻离阵。",
+        "effect": "拆解海底狂澜与强盐蚀暗流，在方圆五里珊瑚礁群内维持澄静缓水层，护持沉海古碑与珊瑚栖地，且对误闯凡船只推不伤。",
+        "failure": "若主柱珊瑚枯死或三口以上铜钟被巨兽撞裂，缓水层会在半个时辰内塌散，海底泥沙卷起掩埋古碑，须由巡海卫以百脉合缝灵胶修补钟壁并重新引种活珊。"
+      }
+    },
+    {
+      "id": "formation.waihai.exile_isle_starweb_fog_array",
+      "title": "望星孤岛织光校时避雾阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": "sect.waihai.stargazer_exile_elders",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 3,
+      "summary_compact": "星路遗族望星孤岛沿崖铺设的异界星算防潮避雾阵，以漂星铁丝织就星网校对古历、拨开毒岚，并替携茶礼来访的和平海船留出登岸泊口。",
+      "content_core": "望星孤岛织光校时避雾阵立于无尽外海的星路遗族望星孤岛，由岛上遗族长老会承袭故土星算古法、结合五域阵砂改铸而成。遗族故界毁于第五纪星路旧劫，先民感念五域战仙护送火种安居此岛，便以孤岛织光漂星铁抽丝，沿礁崖架设七层悬空星网。白日星网收拢海风潮气、挡住咸雾侵蚀异界奇花药圃，入夜则映照双星历法刻度替族人授时记岁。此阵对过往海客极守礼数：凡海舟按岛俗在三里外挂起白布茶旗、收起兵器，东南泊口的星网便会自动分帘亮灯，引船平稳避开旋涡暗礁；唯有强闯花圃或私拓禁碑的船只，阵网才垂落迷光令其绕回原航线，绝不借雾害命。",
+      "content_secret": "七层悬空星网最顶端的织结留有长生守望者亲手编入的三寸异星丝，平日混在渔灯微光里无从辨认。每当域外极远星穹浮现异界残光回波，那三寸细丝便会轻轻震颤出故土童谣的拍子，岛上老织网人据此记录诸天余烬的去向，绝不外泄给寻常访客。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.stargazer_net_star_cove",
+          "wy-v07-geo-027"
+        ],
+        "factions": [
+          "sect.waihai.stargazer_exile_elders"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星孤岛织光校时避雾阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "遗族孤岛星网阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "织光避雾阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "孤岛织光漂星铁",
+          "极海凝光渔灯石",
+          "星鸥礁海盐琉璃",
+          "百脉合缝灵胶"
+        ],
+        "anchor": "孤岛西崖石台竖立三根漂星铁桅杆，以渔灯石压脚，牵引七层星丝织网覆盖全岛高崖与药圃。",
+        "exit": "东南避风泊口为常设生门，来船挂白布茶旗或由遗族长老拨动铜梭，星网即刻分帘放行。",
+        "effect": "过滤高盐海雾与风暴湿气以护持异界奇花，入夜投射遗族古历星刻校时，并替守礼海舟指明无礁泊口；不主动困杀闯入者。",
+        "failure": "若台风扯断两根以上主桅铁丝，星网避雾效用骤降，药圃易遭咸潮倒灌，且双星历刻停摆，须趁无风夜由族中织手逐节重编漂星铁丝。"
+      }
+    },
+    {
+      "id": "formation.zhongtian.guanxing_solar_term_calibration_array",
+      "title": "观星司二十四节气授时校历阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.qingxiao_debate_cloud_isle",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 85,
+      "realm_visibility": 6,
+      "summary_compact": "青霄观星司主坛用以校准天衍灵历二十四节气与归墟云渡星桥轨偏的仙法大阵，借流砂玉衡分度向四域星台同步历候而不扰红尘。",
+      "content_core": "观星司二十四节气授时校历阵建于中天青霄仙域论道云屿北侧的观星坛上，由自愿轮值的星算仙师主持，与润脉司共参镇界古器界脉玉衡的微芒刻度。每逢二十四灵节气交接前三日，值守仙师便向坛心注入青霄凝云仙晶清气，令坛周二十四根星柱依序亮起，对照算天先生当年留下的三百六十五度弦矩条例，细查四域灵脉涨落与归墟云渡星桥的轨偏。校定无误后，大阵只向苍穹垂落一缕肉眼难辨的清和气机，东苍天机星阵阁、西荒望星镇星台与北海极光观台的高阶浑天仪便能感而自鸣，据以颁定农时与海潮通告。大阵严守清雅协理旧规，只授天时节候、预警极端天象，绝不借历法向凡尘皇朝或下界宗门下达政令。",
+      "content_secret": "观星坛地砖之下另嵌一条暗槽，专记百载连星盛景前夕云桥主梁的弹性余量。历代主事只在交接密册时口传一则旧例：若某年大雪至冬至间暗槽流砂停顿超过七息，意味着极远星海屏障正承受暗流挤压，须密知太微巡天天仙加派一班哨值，而下界颁历文本照旧保持从容安详。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.qingxiao_debate_cloud_isle",
+          "wy-v06-rlm-010",
+          "wy-v07-geo-002"
+        ],
+        "solarTerms": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          18,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "观星司二十四节气授时校历阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "观星司授时校历阵",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "青霄校历阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xianfa",
+        "materials": [
+          "云渡星桥流砂",
+          "青霄凝云仙晶",
+          "太微引灯星珀",
+          "昆仑温雪玉髓"
+        ],
+        "anchor": "坛心八角白玉晷盘承接界脉玉衡垂落星芒，周匝二十四根凝云仙晶柱分主二十四灵节气刻度。",
+        "exit": "坛周无困敌禁制，四向白玉云阶皆为生门；唯授时三日内非轮值仙师须止步阶下，免得灵息扰动流砂称重。",
+        "effect": "校核天衍灵历二十四节气交接时辰、归墟云渡星桥轨偏及百年盛景天象，并向四域观星高台同步无声气机信号，不干政、不改命。",
+        "failure": "若仙晶柱灵息断续或流砂受浊气沾染，下界浑天仪会在该节气前后产生半个时辰滞鸣，轮值仙师须停颁该旬密报，以昆仑温雪玉髓洗槽重校。"
+      }
+    },
+    {
+      "id": "formation.zhongtian.kunlun_wenxin_stele_trial_array",
+      "title": "昆仑问心亭石刻试心演法阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 2,
+      "summary_compact": "依附昆仑半山问心亭石刻坪的温和试心演法阵，借温雪玉髓映出登阶修士当下执念本相，助人自照心火与霜气，绝不强行篡改道心。",
+      "content_core": "昆仑问心亭石刻试心演法阵刻在昆仑半山问心亭外石刻坪的青白地砖中，每逢五十年问道大典或游历者独自登阶问心时皆可自行踏入。此阵不设外力威压，亦不考较杀伐高下，只凭昆仑温雪玉髓与定脉朱砂引动亭柱古铭微光，将入阵者当下藏得最深的一念牵挂化作雪雾清影映于眼前。正道修士若道心微僵、生出清高疏离之气，雪影会重现其初入山门时受人一碗热汤的旧景；魔道修士若心火偏炽、急于凭刃决断，石阶则会托出故人临别嘱托的余声。阵法只作明镜映照，绝不强定对错或逼人改途，修士可在亭中静坐品茗一盏，想通与否皆凭己愿离坪。境界在炼气至合体之间者多半有感，已成真仙或无心自照者踏入则如常人歇脚。",
+      "content_secret": "石刻坪东角一块看似被风雪磨平的旧砖下，封着太古诸圣于绝顶辩道后留下的半缕试音残纹。若有背负跨界孤寂或将临道心结霜的渡劫大能于霜降夜独坐东角，残纹会轻震三下，把尘世远处某处灶火饭香与孩童笑声远远送进其神识，替将倦之人留一口温热人间气。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+          "loc.zhongtian.wendaoyuan_white_terrace",
+          "wy-v07-geo-002"
+        ],
+        "solarTerms": [
+          17,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑问心亭石刻试心演法阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问心亭试心阵",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "昆仑石刻试心阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "昆仑温雪玉髓",
+          "定脉朱砂矿粉",
+          "封阵素玉粉",
+          "青霄凝云仙晶"
+        ],
+        "anchor": "问心亭中央一方刻有九问古铭的温雪玉石案，与坪周十二方铺地青砖暗槽相连，受修士脚步心息自然触发。",
+        "exit": "亭南下山青石道始终为生门，修士只要起身拂袖跨出亭檐三步，雪雾清影便立即散去，绝不挽留或反噬。",
+        "effect": "映照入阵者当下执念本色、心火偏炽或道心微霜的症结，供正魔修士静心演法，不施幻术折磨，亦不记录隐私。",
+        "failure": "若同时涌入逾三十名心绪剧烈波动的修士，雪影会彼此串叠模糊，值守童子须暂停石案供玉半个时辰，待雾散后逐批放行。"
+      }
+    },
+    {
+      "id": "formation.zhongtian.wanxiang_archive_jade_seal_array",
+      "title": "万象录阁星灯护卷藏典阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.qingxiao_debate_cloud_isle",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 7,
+      "summary_compact": "中天青霄万象录阁用以封存十二纪真史卷轴与山河古图的护典藏书阵，恒温避尘且按来者足迹印证分层启封，严禁强搜强窥。",
+      "content_core": "万象录阁星灯护卷藏典阵遍布中天青霄万象录阁九层玉架，是五域规格最高的洞府藏典护卷大阵。录阁收藏自太初纪至天衍盛纪的无数古碑拓片、纪元密录与山河图卷线索，最忌灵气骤冷骤热或强行神识扫掠。阵法以青霄凝云仙晶稳住阁内燥湿，又悬太微引灯星珀作千盏星灯，借柔光锁住墨迹与古纸纤维，使其历十万载不脆不褪。调阅卷宗恪守藏真不喧古规：来访仙师须先在门口青玉案递上亲身游历或考据所得的印证手札，对应层级的星灯才会转暖启锁；若有人仗修为强探未授权秘格，灯焰立时合拢化作云壁遮蔽卷面，仅将探查神识温和弹回，既护古史真本，也不伤求学同道。",
+      "content_secret": "第九层最深处供奉山河残卷线索的玉匣之外，叠着一重无火冷灯阵纹，专防卷中星海古意自行外溢扰乱低阶史官神智。唯有两位以上轮值史官同时出示各自抄录的百年四域风物志，冷灯才会暂缓半刻钟，供其核对山河变迁旧账。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.qingxiao_debate_cloud_isle",
+          "wy-v07-geo-002"
+        ],
+        "factions": [
+          "wy-v09-fac-004"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "万象录阁星灯护卷藏典阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "万象录阁藏典阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星灯护卷阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xianfa",
+        "materials": [
+          "太微引灯星珀",
+          "青霄凝云仙晶",
+          "昆仑温雪玉髓",
+          "封阵素玉粉"
+        ],
+        "anchor": "录阁中庭悬挂一盏九瓣星珀母灯，分出细丝灵脉接通九层玉架每一格锁扣，并受门口青玉验案节制。",
+        "exit": "阁门南侧回廊为常开生门；借阅完毕将玉简归位，星灯复明即自动解开书案禁制，持空手离阁无阻。",
+        "effect": "长年维持典阁恒温无尘、护持古墨竹帛十万载不朽，并按调阅者的实证手札分层开启书格，温和挡回越权神识窥探。",
+        "failure": "若母灯星珀因强行拆锁出现裂纹，整层书架会转入全封闭静默态以保卷轴无损，须由三名以上录阁轮值仙师合力更换星珀方能重开。"
+      }
+    },
+    {
+      "id": "formation.dongcang.tianji_armillary_star_reckon_array",
+      "title": "星观云峰九仪星躔推步阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.xingguan_cloud_peak",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 83,
+      "realm_visibility": 1,
+      "summary_compact": "东苍天机星阵阁星观云峰主坛的九座铜铸浑天仪联动推演阵，接应中天观星司节气气机，专算四域晴雨洪旱与大阵校勘数据。",
+      "content_core": "星观云峰九仪星躔推步阵设在东苍青冥剑域与千镜水国交界的星观云峰峰顶，是天机星阵阁星观主坛的核心推演大阵。峰顶九座铜铸浑天仪以白虹寒青铜铸环、星观石青阵砂填刻刻度，昼夜随天河星影自行微转，彼此借地底苍龙青脉镇基石传息联动。此阵不专供高阶修士参悟虚玄天机，平日最忙的活计是接应中天观星司垂落的二十四节气气机，合算东苍圩田汛期、西荒大漠风季与南蛮瘴潮进退，提前三旬将晴雨简报发往四海云驿与凡人农官。来客登峰请阵师校勘宗门护山阵图或云舟星盘时，须先遵阁中进门卸兵守礼铁律，将刀剑寄在山门木架，违者浑天仪会自行锁止环轨，拒绝启算。",
+      "content_secret": "九座浑天仪里排行第九的隐仪平日看似锈迹斑斑、转动迟缓，实则暗刻着算天先生手订的东海极远海潮差表。每当无尽外海某处未绘礁屿发生地脉沉浮，隐仪的铜环便会在丑时轻弹三响，天机阁老墨子渊只悄悄记在棋谱边角，不轻易惊动下山游历的年轻弟子。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak",
+          "loc.dongcang.canglan_immortal_city",
+          "wy-v07-geo-008"
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main",
+          "wy-v09-fac-017"
+        ],
+        "solarTerms": [
+          0,
+          3,
+          9,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星观云峰九仪星躔推步阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九仪星躔阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星观云峰推步阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "白虹寒青铜",
+          "星观石青阵砂",
+          "苍龙青脉镇基石",
+          "流光洗星砂"
+        ],
+        "anchor": "九座铜铸浑天仪按北斗七星加辅弼二星落位，以中枢星观石柱直贯山腹宝脉星辉灵眼。",
+        "exit": "峰顶东南卸兵牌坊为常设生门；主坛本身无迷幻困锁，但携兵强入者会触发铜仪停转与清风送客禁制。",
+        "effect": "同步中天二十四节气气机，推演四域三旬至一年的晴雨灵潮、农时洪旱预警，并校勘各宗护山大阵与万里云舟星盘偏角。",
+        "failure": "若雷雨夜有金属法宝未卸便逼近铜仪十丈内，感应磁乱会导致九仪齿轮错咬半刻，须停算一日并以流光洗星砂重新拭刻校准。"
+      }
+    },
+    {
+      "id": "formation.dongcang.tianji_abacus_apprentice_array",
+      "title": "天机星阵阁乌木算筹试演阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.xingguan_cloud_peak",
+      "faction_id": "wy-v09-fac-017",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "天机星阵阁供炼气、筑基学徒习练算天残谱基础数理的沙盘演阵台，错摆阵眼只冒青烟不伤人，让寒门学子敢放手试错。",
+      "content_core": "天机星阵阁乌木算筹试演阵摆在星观云峰半山讲经坪的三十六张石桌上，专供炼气与筑基期外门学徒及各地前来旁听的散修演练入门阵理。依阁中规矩，学徒在动用昂贵灵玉之前，必须先在石桌青砂盘里用乌木算筹推演九宫分位与灵流回路，再以低品灵石通入微弱试脉光。若回路布得圆融，砂盘上会浮起淡青星线并响起一声清脆竹磬；若阵眼漏气或回路倒冲，盘底埋设的泄压素玉粉会立刻把多余灵气导散成一小团带着松香的淡白烟雾，既不炸盘也不灼伤指尖。天机阁老墨子渊常说，好阵师都是摆坏过三百盘沙才出师的，因此此阵也准许无宗无派的游历者花五枚下品灵石租桌半日，自己带图来验算。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak",
+          "loc.dongcang.dongzhu_branch_courtyard"
+        ],
+        "factions": [
+          "wy-v09-fac-017",
+          "sect.dongcang.tianji_xingzhen_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "天机星阵阁乌木算筹试演阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "乌木算筹试演阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星阵阁入门试演盘",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "星观石青阵砂",
+          "封阵素玉粉",
+          "扶风阴沉松珀芯",
+          "乌木算筹"
+        ],
+        "anchor": "石桌四角嵌有四枚素玉泄压扣，桌心为一方三尺见方的青砂托盘，通入下品灵石即可起算。",
+        "exit": "属案头推演微阵，不罩人身；伸手拨开桌边青铜截流栓即可即时断气收盘。",
+        "effect": "以极低灵石耗损直观呈现阵纹回路通塞与节点受力，错阵只生松香白烟而不致炸裂反噬，适合初学者与散修校图试错。",
+        "failure": "若连续逾二十次爆烟未更换盘底素玉粉，泄压通道会结块发涩，再试阵时沙粒易溅起迷眼，须清盘换粉后再用。"
+      }
+    },
+    {
+      "id": "formation.dongcang.dongzhu_chess_ephemeris_array",
+      "title": "东竹别院棋枰借星推候阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.dongzhu_branch_courtyard",
+      "faction_id": "sect.dongcang.tianji_dongzhu_branch",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "天机星阵阁青溪东竹别院将围棋十九道与星躔推演合一的雅阵，对弈落子间即可顺手校核扶风青原节气风候与文脉清气。",
+      "content_core": "东竹别院棋枰借星推候阵藏在青溪书城东侧竹林的石亭棋桌里，为天机阁老墨子渊小驻别院与书城老棋手手谈时所设。石亭青玉棋枰表面与寻常十九道围棋盘无异，内里却以镜水澄琉晶与星观石青阵砂暗嵌四时星位。凡人老叟与修者对弈落子，每落一粒黑白石子，便在不觉间替阵盘补足一枚星象变数；一局手谈终了，亭顶竹影投在石砖上的细微偏移，就会把未来半月扶风青原的雨水多少、青莲圩田早晚温差一一显露给懂行的阵师。此阵严禁以修为强压棋局，谁若暗运灵力作弊悔棋，棋子会轻轻滑回手边，惹得满院竹叶哗哗作响；凡人棋手落子反倒最为灵验，往往一盘残局便替阵师省去三日枯算。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.dongzhu_branch_courtyard",
+          "loc.dongcang.qingxi_book_city",
+          "loc.dongcang.qinglian_rice_polders"
+        ],
+        "factions": [
+          "sect.dongcang.tianji_dongzhu_branch",
+          "wy-v09-fac-017"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "东竹别院棋枰借星推候阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "棋枰推候阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东竹棋星阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "镜水澄琉晶",
+          "星观石青阵砂",
+          "扶风阴沉松珀芯",
+          "悟道古墨与青溪砚石"
+        ],
+        "anchor": "棋枰天元位下方嵌有一枚寸许澄琉晶，连通竹亭四根石柱底部的松珀镇木。",
+        "exit": "石亭四面通风无墙，属开放雅阵；对弈终局收子入笥，星影推候便自然停息。",
+        "effect": "借凡人或修者自然手谈落子触发星位微算，推演扶风青原半月晴雨与灵稻农时，且不泄露对弈者私密心念。",
+        "failure": "若有人暗运高阶灵力强压棋盘或损毁天元澄琉晶，棋盘会自行熄灭推演灵光，仅余一张普通石桌，须待新月夜由别院阵师重埋晶核。"
+      }
+    },
+    {
+      "id": "formation.dongcang.jingshui_zhengmo_sword_heart_array",
+      "title": "镜水同醉正魔合演试心阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tongzui_stele_embankment",
+      "faction_id": "wy-v09-fac-003",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 81,
+      "realm_visibility": 2,
+      "summary_compact": "青霄剑宗与幽月魔阁于千镜水国同醉碑堤合设的试心演剑阵，湖面镜波承剑意而不伤堤岸草木，专供正魔门人以剑相照、拂去执滞。",
+      "content_core": "镜水同醉正魔合演试心阵布在东苍千镜水国同醉碑堤外三里湖面，由青霄剑宗与幽月魔阁两宗阵师每隔三十年共同修缮一次。两宗祖师昔年同源分流，于镜水沉星渊畔立下百年对剑饮酒之约；后世弟子虽平日各守文火温养与烈焰随心之道，每逢春秋剑会却常相约踏入此阵演剑。大阵以镜水澄琉晶与幽月玄青岩分镇湖底阴阳二位，入阵双剑相撞时，狂烈剑气会被湖面水幕导成万点清辉散入云端，既不惊动堤外芦苇渔船，也不伤及彼此根基。更为奇特的是，阵水会映出双方出剑时的心火色泽：若青霄弟子剑意过拘，湖影便显霜纹提醒其松手；若幽月弟子剑势偏躁，水波则会托起沉稳回音助其收锋。两宗明文立约，阵内只论剑心高下，战罢须在碑堤同饮一盏镜水茶或桂花酿，不许带怒下堤。",
+      "content_secret": "湖底阴阳双阵眼之间连着一条极细的旧盟金丝，并非当代所设，而是第九纪两位祖师初分山门时亲手埋下的同脉信物。倘若东苍遇劫、两宗被迫分头迎敌，任何一方掌门只要将本命剑意注入碑堤石座，湖底金丝便会跨越百里向另一宗主峰传去一声无阻清鸣，作为绝不迟到的守堤急信。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tongzui_stele_embankment",
+          "wy-v06-rlm-002",
+          "wy-v07-geo-008"
+        ],
+        "factions": [
+          "wy-v09-fac-003",
+          "wy-v09-fac-013",
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水同醉正魔合演试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "镜水试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "同醉碑堤合演阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "镜水澄琉晶",
+          "幽月玄青岩",
+          "清鸣剑玉",
+          "星纹旧鲤鳞"
+        ],
+        "anchor": "湖底东侧沉青霄清鸣剑玉柱、西侧沉幽月玄青岩柱，须两宗各执一枚同醉木牌同时投入湖心方启全阵。",
+        "exit": "同醉碑堤石阶即为生门；任一方收剑入鞘或轻叩腰间酒壶三声，水幕即分出干燥莲叶步桥送二人登岸。",
+        "effect": "承接并化散筑基至化神境正魔双剑交锋余波，护住湖岸渔船草木，同时以水光映照出剑者的霜气与燥火，助彼此修正心法偏差。",
+        "failure": "若化神以上大能未压境界强行全力出剑，湖底澄琉晶会裂纹停光、水幕提前撤散，余波直泄高空而不波及堤下民居，两宗阵师须停阵三个月换玉重调。"
+      }
+    },
+    {
+      "id": "formation.dongcang.qingxiao_thirty_six_peak_sparring_array",
+      "title": "青霄试剑坪九问演武阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxiao_cloud_cliff_foot",
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "青霄剑宗山麓试剑坪用以考核外门与客卿剑修的演武护身阵，以清鸣剑玉稳住剑台、自动卸去致命一击，且准许散修挂名借台切磋。",
+      "content_core": "青霄试剑坪九问演武阵铺在青霄云崖山麓阶旁的百丈青石剑坪上，是青霄剑宗三十六剑峰日常比剑与新人入门试锋的常设阵法。坪周立有九根刻着问心剑铭的苍龙青脉石柱，柱顶各嵌一枚清鸣剑玉，演武起阵后便在坪外张开一层通透青幕，将飞溅剑气尽数收在台内。与寻常擂台阵不同，此阵内藏护生卸锋机巧：每当台上一剑失手逼近对手咽喉或丹田三寸，柱顶剑玉便清鸣一声，引地脉青气横向托偏剑脊，宁可判输也不留残废旧怨。每逢月初三日，剑坪对外敞开半日，东苍散修与白虹城铸剑学徒只需在坪口簿册签下名字、不带淬毒暗器，皆可登台与剑宗弟子以剑会友。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingxiao_cloud_cliff_foot",
+          "loc.dongcang.baihong_city"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks",
+          "wy-v09-fac-003"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄试剑坪九问演武阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青霄九问演武阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "试剑坪护生阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "清鸣剑玉",
+          "苍龙青脉镇基石",
+          "白虹寒青铜",
+          "封阵素玉粉"
+        ],
+        "anchor": "九根剑铭石柱分守坪周九向，坪心青铜剑徽下埋设镇基石母座，由执事长老敲响坪边木梆启闭。",
+        "exit": "坪南青石阶为常开生门，任一方双脚退过白线或抱拳言止，护幕立即在南阶分帘放行。",
+        "effect": "隔绝剑气外泄护持观战众人，遇致命失手剑招时以清鸣剑玉引气横向托偏锋刃，适用于炼气至金丹境公开切磋。",
+        "failure": "若同时有元婴以上修士未降压登台硬拼，剑玉泄压不及会发出哑裂声并自动全坪撤幕，坪上长老须即刻叫停比试并更换裂玉。"
+      }
+    },
+    {
+      "id": "formation.dongcang.youyue_darkpeak_oath_mirror_array",
+      "title": "幽月暗峰月影照诺试心阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 1,
+      "summary_compact": "东苍幽月魔阁暗峰月会所设的试心立诺阵，借幽月玄青岩与素月消音翎隔绝外嘈、映出立誓者的真忱与退路，只验诺言不迫死誓。",
+      "content_core": "幽月暗峰月影照诺试心阵建于东苍幽月暗峰外缘的月会石坪，由幽月魔阁重诺契堂执事看管。魔门门风最重一言既出、护短重诺，却绝不鼓励弟子一时意气发下自毁根基的毒誓。每逢新人入阁或同门结伴外出护友前，常在月夜踏入此阵：阵周幽月玄青岩吸尽山风噪杂，素月消音翎将外声隔绝，坪心石池只映一轮清朗月影。立诺者对着月影说清所求与底线，若心口一致、气机坦荡，月影边缘便泛起一层温润银晕；若言辞虚浮或暗藏怨毒算计，池面会起碎纹示警，契堂长老便劝其回房睡足三日再来。阵法严守边界，只照当下诚意，绝不给立誓者种下任何束缚神魂的契印，事后若因时势大变需改诺，当众说清原委即可解约。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youyue_dark_peak_rim",
+          "loc.dongcang.tongzui_stele_embankment"
+        ],
+        "factions": [
+          "sect.dongcang.youyue_darkpeak_oath_court",
+          "wy-v09-fac-013"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽月暗峰月影照诺试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "月影照诺阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暗峰试心阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "幽月玄青岩",
+          "素月消音翎",
+          "镜水澄琉晶",
+          "定脉朱砂矿粉"
+        ],
+        "anchor": "月会石坪中央一泓三尺见方的玄青岩映月池，池底铺澄琉晶碎粒，四角插素月消音翎旗。",
+        "exit": "石坪西侧月门常开为生门；任何人不愿立诺或中途改意，转身踏出月门即可，阵法不设滞留之力。",
+        "effect": "隔绝山风人声，借池月波纹直观映照立诺者的心气坦荡与否，不留神魂烙印、不施加惩罚，专助魔门弟子厘清真心与一时血勇。",
+        "failure": "若阴雨无月之夜未以银灯补光，或池水沾染浓重血腥煞气，映月波纹会滞顿失准，须换山泉洗池、待晴夜重开。"
+      }
+    },
+    {
+      "id": "formation.dongcang.taixu_library_dew_seal_array",
+      "title": "太虚书院分科藏书防蠹润墨阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.mofang_academy_quarter",
+      "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "东苍太虚书院藏书楼用以护持山海史志、农书与诗剑孤本的文脉藏书阵，驱湿避虫且微润旧墨，凡人寒门学子持借书木牌亦可入内抄录。",
+      "content_core": "太虚书院分科藏书防蠹润墨阵布在青溪书城墨坊书院坊的七栋藏书楼内，由太虚书院祭酒与山海修史局弟子共同维护。扶风青原水网密布、梅雨漫长，普通竹简宣纸不出十年便易受潮生蠹；书院阵师便以青莲澄泥灵瓷土烧制空心书格地砖，下埋扶风阴沉松珀芯与青溪砚石残片，令楼内终年保持干爽微凉的墨香气流。大阵另有一处贴心细节：凡人寒门学子或散修只要领到外院借书木牌、洗净双手不带明火，即可步入前五栋楼自由翻抄农书、地理志与百艺杂记，阵光还会在阴天自动垂落柔白灯晕照亮桌案；唯独擅撕书页或夹带孤本出楼者，门框会悄然垂下清风帘拦步，请书吏当面核验而不加羞辱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.mofang_academy_quarter",
+          "loc.dongcang.qingxi_book_city"
+        ],
+        "factions": [
+          "sect.dongcang.taixu_academy_library_chronicles",
+          "wy-v09-fac-004"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太虚书院分科藏书防蠹润墨阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "太虚藏书防蠹阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "防蠹润墨阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "青莲澄泥灵瓷土",
+          "扶风阴沉松珀芯",
+          "悟道古墨与青溪砚石",
+          "封阵素玉粉"
+        ],
+        "anchor": "每栋藏书楼底层正中埋一方青溪旧砚母石，连结楼板夹层里的松珀导气槽，按经史农艺四科分控温湿。",
+        "exit": "藏书楼正门青木门槛即为生门；借阅者归还木牌或经书吏核记抄本后，清风帘自动收起放行。",
+        "effect": "长年防潮避虫、稳固古墨字迹免于晕散，并在阴雨天替案头生出护眼柔光，兼容无灵根凡人学子入楼苦读。",
+        "failure": "若梅雨季夹层松珀吸湿饱和而未及时以微火烘换，书楼北墙会返出淡青水雾，清风帘随之失效，须停馆两日开窗换芯。"
+      }
+    },
+    {
+      "id": "formation.dongcang.qingxi_cave_scroll_vault_array",
+      "title": "青溪书城散修洞府避潮藏卷阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxi_book_city",
+      "faction_id": "sect.dongcang.qingxi_wandering_calligraphers",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 56,
+      "realm_visibility": 0,
+      "summary_compact": "东苍散修与文人画客最常购置的小型洞府藏书阵，只需四块瓷砖与一袋阵砂即可封护一间书斋，离家远游数月仍保字画丹方不霉不散。",
+      "content_core": "青溪书城散修洞府避潮藏卷阵在东苍青溪书城与沧澜仙城坊市极为流行，由青溪墨客游学雅社的阵师改良自太虚书院大阵，专供炼气、筑基散修布置自家小洞府或赁居书斋。整套阵材不过四块烧好纹路的青莲澄泥灵瓷砖、半斤星观石青阵砂与一枚竹制开合印，市价不过二十余枚下品灵石，寻常画客卖两幅扇面便买得起。散修出门游历数月前，只需将瓷砖压在书柜四角、以竹印轻敲三下，阵法便在柜周结出一层半寸厚的干爽薄幕，隔绝梅雨、白蚁与邻舍灶烟，且遇寻常小贼摸门时会发出一声清脆铃响惊动街坊巡值。此阵耗灵极少，一块中品灵石足可稳撑三年，但无力抵挡筑基以上修士强攻，只作防潮防鼠与看家报信之用。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingxi_book_city",
+          "loc.dongcang.qingzhu_paper_town"
+        ],
+        "factions": [
+          "sect.dongcang.qingxi_wandering_calligraphers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青溪书城散修洞府避潮藏卷阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "散修洞府藏卷阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "避潮藏卷阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "青莲澄泥灵瓷土",
+          "星观石青阵砂",
+          "百脉合缝灵胶"
+        ],
+        "anchor": "书柜底脚四块刻纹灵瓷砖互为犄角，主砖凹槽内嵌入一块中品灵石供电。",
+        "exit": "持配套青竹开合印轻点柜门铜环即可散幕取书；若遗失竹印，主人以自身灵力顺瓷砖刻纹逆抹三圈亦能和平撤阵。",
+        "effect": "在三丈见方书斋或单具书柜外结成避潮防蠹薄幕，护持字画、符纸与抄本三年不霉，外人硬撬则鸣清铃示警，但不具备斗法防御力。",
+        "failure": "若灵石耗竭或瓷砖遭重物移位逾三寸，薄幕会自行溃散成细灰，柜内书画重受水气，须重铺阵砂复位。"
+      }
+    },
+    {
+      "id": "formation.dongcang.yunshang_courtyard_sincerity_array",
+      "title": "云裳倾心阙花影鉴诚试心阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.canglan_immortal_city",
+      "faction_id": "sect.dongcang.yunshang_qingxin_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "红尘雅宗云裳倾心阙设于回廊花庭的试心雅阵，借花影微香映照来客是否两情相悦、敬重彼此边界，对强求攀附者径直闭廊谢客。",
+      "content_core": "云裳倾心阙花影鉴诚试心阵铺在沧澜仙城外缘红尘礼乐院的九曲花廊之间，是云裳倾心阙考核入室弟子与接待求证情道宾客的常设阵法。世人偶有误解红尘情道为魅惑取巧之术，倾心阙便将此阵堂堂正正立在迎客首廊：凡单身来访或相伴共行的修士踏过青石花径，阵中镜水澄琉晶与云霞花露便会感应来者心念温度。若二人彼此敬重、愿以平等相待，廊畔花影便静静绽放并送出淡雅荷茶香气；若一方心怀轻慢玩弄、或试图以修为家世强迫他人低头，石径两侧花枝会瞬间合拢成柔韧绿篱，将失礼者平稳引回院外石桥，绝不留难也不施媚惑。此阵亦常为年轻道侣借作定心见证，花开不强求一生，只证此刻真心不掺虚伪。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_immortal_city",
+          "loc.dongcang.huafang_canal_wharf"
+        ],
+        "factions": [
+          "sect.dongcang.yunshang_qingxin_main",
+          "wy-v09-fac-019"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云裳倾心阙花影鉴诚试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "花影鉴诚试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "倾心阙试心花廊",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "镜水澄琉晶",
+          "星纹旧鲤鳞",
+          "封阵素玉粉",
+          "百脉合缝灵胶"
+        ],
+        "anchor": "九曲花廊中段水榭檐下悬一枚八瓣澄琉晶花灯，连结廊砖下九处聚香石槽，随来客步履自发感应。",
+        "exit": "院外石桥与水榭后竹门皆为生门；宾客无论是否通过鉴诚，转身步出花廊即可脱阵，绝无迷魂滞留。",
+        "effect": "感应来客是否怀有平等诚意，以花开静香迎客、以柔韧绿篱礼送强求轻慢之徒，绝不主动干扰神智或伪造情愫。",
+        "failure": "若深冬严寒导致聚香石槽冻结或澄琉晶蒙尘，花影感应会变得迟钝，礼乐院执事会暂闭花廊，改请来客于暖阁煮茶面谈。"
+      }
+    },
+    {
+      "id": "formation.dongcang.tinghai_tide_calendar_bell_array",
+      "title": "听海神宫潮信星晷校历阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tinghai_shrine_cliff",
+      "faction_id": "sect.dongcang.tinghai_shrine_tide_bells",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "东苍听海神宫悬崖分宫用以把天衍灵历节气折算为逐日海潮涨落时刻的星晷阵，供沿岸渔民、盐场与近海商船免费看晷定航。",
+      "content_core": "听海神宫潮信星晷校历阵刻在听涛城外听海神宫悬崖平台的青石地面上，由听海神宫三域潮钟分宫司祝按月核校。东苍东海沿岸雾重礁多，渔民与近海货船最怕摸不准大汛小汛的错峰时刻；神宫阵师便借天机星阵阁传出的二十四节气星表，以听涛海雾方解玉雕成十二层阶梯水晷，引海水潮气浸润玉槽。每当星月移过对应刻度，玉槽内便依次亮起水色刻痕，标明当日早晚两次涨潮高程与可出港的安全时辰，并牵动悬崖潮钟按辰报时。此阵完全敞开供凡人渔户与修士共观，不收香火钱，亦不借潮信神道敛财；唯独遇外海突发异常回涌时，玉槽全数泛白，潮钟连鸣五声催促近海小舟即刻返港。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tinghai_shrine_cliff",
+          "loc.dongcang.tingtao_port_city",
+          "loc.dongcang.fuxiao_shell_shoal"
+        ],
+        "factions": [
+          "sect.dongcang.tinghai_shrine_tide_bells"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "听海神宫潮信星晷校历阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "潮信星晷阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "听海校历阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "听涛海雾方解玉",
+          "白虹寒青铜",
+          "东溟汐银矿砂"
+        ],
+        "anchor": "悬崖石台中央十二阶方解玉水晷盘，下接直通海面的石缝引潮孔，凭日月星辉与潮压共校刻痕。",
+        "exit": "开放式观潮石台，三面环石栏、东面石阶常通听涛城大路，无任何困锁禁制。",
+        "effect": "将二十四灵节气折算为东苍东海逐日潮汐时刻与安全出港窗口，兼作异常外海回涌预警，凡人肉眼即可读懂刻痕。",
+        "failure": "若海啸泥沙堵死石缝引潮孔，玉槽刻痕会停在旧潮位不动，司祝须悬红布暂停报钟并清淤重校。"
+      }
+    },
+    {
+      "id": "formation.xihuang.chiyuan_zhengmo_ember_trial_array",
+      "title": "赤原断戟正魔合演试胆阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "wy-v09-fac-005",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 81,
+      "realm_visibility": 2,
+      "summary_compact": "镇岳武院与赤霄魔殿在断戟峡碑林外合建的守堤旧盟试胆演武阵，重现古战余烬风沙以淬炼袍泽默契，严禁真伤同道，战罢须共饮一碗烈酒。",
+      "content_core": "赤原断戟正魔合演试胆阵建于西荒熄火赤原断戟峡碑林关坊外，由镇岳武院与赤霄魔殿两宗长老依守堤同舟旧盟共同执掌。当年两宗先贤与凡人边军在熄火古原背靠背死守七昼夜，后世子弟每逢秋高演武或结队巡守西极漠前，便常两两结组踏入此阵试胆。阵法以断戟峡余烬青石与赤霄熔岩黑曜晶作基，起阵后扬起三丈温热赤沙、吹出古战号角回声，专考二人背靠背应对四面沙影突袭时的信任与节奏，不考谁抢头功。只要有一方试图抛下搭档独自突围，或故意用阴招波及旁侧凡人碑林，沙影便瞬间凝成一道厚重石墙拦住去路、直接判负。阵内严守互护底线，沙影冲击只震麻筋骨不破内腑，走完三柱香后两宗弟子照例去碑林旁互敬一碗天池烈酒，把平日嘴上的互呛全化在酒里。",
+      "content_secret": "碑林关坊正北第七块无字青石下，压着当年两宗守城阵师留下的应急转战阵图。此试胆阵平日虽只作三丈演武沙盘，若西荒边关真遇大规模失智异兽潮涌，只需由镇岳院长与赤霄殿主联手以真元震碎无字青石，阵纹便会沿峡口展开三十里阻兽火墙，为后方关市百姓争取一整日撤离时辰。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.xihuang.zhenyue_guan",
+          "wy-v07-geo-013"
+        ],
+        "factions": [
+          "wy-v09-fac-005",
+          "wy-v09-fac-012",
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤原断戟正魔合演试胆阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "断戟峡合演试胆阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "正魔试胆阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "断戟峡余烬青石",
+          "赤霄熔岩黑曜晶",
+          "熄火赤原赤磁砂铁",
+          "大漠地火精晶"
+        ],
+        "anchor": "关坊沙场南北各竖一根余烬青石镇柱，须镇岳武院与赤霄魔殿各派一名执事投入火晶方能联启。",
+        "exit": "沙场东侧先贤碑廊为生门；试胆满三柱香或任一方将兵刃插地认输，风沙立即归沉，碑廊亮灯引二人出阵。",
+        "effect": "在方圆百丈演武场内模拟古战风沙与多向沙影突袭，检验正魔搭档背靠背协同默契与临危胆魄，外力只震麻筋骨不伤脏腑。",
+        "failure": "若大漠黑风暴正面掠过峡口导致赤磁砂铁过载，沙影会失序乱撞，执事须即刻拔出北柱火晶强制散阵并清扫积砂。"
+      }
+    },
+    {
+      "id": "formation.xihuang.wangxing_rooftop_ephemeris_array",
+      "title": "望星镇屋顶星台校准历候阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.wangxing_guanxingtai_qun",
+      "faction_id": "sect.xihuang.guanxing_desert_observatories",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "西荒望星镇屋顶观星台群共联的西漠校历定风阵，借大漠澄净夜空校核天衍灵历秋分冬至误差，并提前向星驼商队预告沙暴与绿洲井水消长。",
+      "content_core": "望星镇屋顶星台校准历候阵串连起望星镇一百零八座土坯屋顶观星台，由观星古教西漠星台与望星镇老匠人代代共修。坠星西极漠雨水稀少、夜空干澈，是五域最便于肉眼校测微弱星移的所在。各家屋顶的胡杨木架嵌着磁砂星纹旧甲与千灯石窟金云母片，入夜后无需消耗多少灵石，单凭星光折射便连成一片微光星网，与东苍星观云峰遥遥互验天衍灵历二十四节气。对望星镇烟火人家而言，此阵最实在的用处是看风候与水脉：商队出漠前花两枚散晶请星台老头核一遍星网偏角，便可知晓未来七日星驼商道何处起风、哪口古井涨水。星台不拒异客，外域散修若肯帮屋主添一壶热胡杨酒，常能被请上屋顶同看一夜流霜星河。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.wangxing_guanxingtai_qun",
+          "loc.xihuang.wangxing_zhen_yeshi",
+          "wy-v07-geo-015"
+        ],
+        "factions": [
+          "sect.xihuang.guanxing_desert_observatories",
+          "sect.xihuang.star_camel_caravan_guild"
+        ],
+        "solarTerms": [
+          9,
+          15,
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星镇屋顶星台校准历候阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望星镇校历阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西漠屋顶星台阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "磁砂星纹旧甲",
+          "千灯石窟金云母片",
+          "胡杨硅化古木芯",
+          "流光洗星砂"
+        ],
+        "anchor": "镇中最高的观星古教主台立一根胡杨硅化古木表柱，串联周边一百零七座民居屋顶云母镜片。",
+        "exit": "属露天高台联动观象阵，不设封闭结界；观星完毕顺屋侧木梯下院即可。",
+        "effect": "借助西漠晴朗夜空校核天衍灵历节气差数，并提前七日推算星驼商道风沙走向与绿洲水位消长，供商队与游历者免费或微资查问。",
+        "failure": "若连绵浮尘覆满云母镜片或有逾十座屋顶翻修断链，星网校差会偏失半日，须由古教司星携细刷逐户拭镜补连。"
+      }
+    },
+    {
+      "id": "formation.xihuang.chiyuan_hero_arena_force_array",
+      "title": "赤原英雄演武台卸煞定锋阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chiyuan_yanwu_gaotai",
+      "faction_id": "sect.xihuang.zhenyue_martial_garrison_order",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 1,
+      "summary_compact": "西荒赤原英雄演武台常设的大型比武卸力阵，以赤磁砂铁与火玉吸纳重兵器暴烈余震，让各路豪杰尽兴拼招而不波及观战妇孺与周边坊市。",
+      "content_core": "赤原英雄演武台卸煞定锋阵埋在西荒赤原英雄演武台三层夯土巨台之下，由镇岳武院军阵执事与铸兵古族铁砧坡大匠合筑。西荒盛事赤原英雄演武素来刀枪并举、势大力沉，单靠寻常石台经不住金丹与元婴境体修连番对撼。阵法在台基下铺设九层交错的熄火赤原赤磁砂铁网，四角立丹霞赤纹火玉镇桩，起阵后将拳脚兵刃砸落的大半震波垂直引入深地散去，只留一缕清爽风声掠过看台。此阵专设双段护身机括：凡兵器脱手飞向看台，铁网磁力立即凌空吸住坠地；若台上武者煞气上冲、招式失控，火玉桩会发出浑厚鼓鸣震醒神思。无论正魔散修或凡尘大将，只要愿守胜不辱人、败不暗算的赤原老规矩，皆可上台畅打。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chiyuan_yanwu_gaotai",
+          "loc.xihuang.zhenyue_guan",
+          "wy-v07-geo-013"
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_martial_garrison_order",
+          "wy-v09-fac-005"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤原英雄演武台卸煞定锋阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤原演武卸煞阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "英雄演武定锋阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "熄火赤原赤磁砂铁",
+          "丹霞赤纹火玉",
+          "金阳烈日赤铜",
+          "百脉合缝灵胶"
+        ],
+        "anchor": "巨台正中地窖悬一只赤铜定震钟，四周辐射九层磁铁砂网，连结台角四根火玉镇桩。",
+        "exit": "演武台东西两侧石阶为开放生门；比武分出胜负或执事敲响铜锣，磁网立即回落休眠。",
+        "effect": "垂直导散高阶体修与重兵器交锋震波，凌空拦截脱手兵刃飞入人群，并以火玉鼓鸣提醒失控武者收锋。",
+        "failure": "若连续十日高强度演武未给地窖定震钟放热，火玉镇桩会泛赤发烫、吸震效用减半，须泼入天池冷水降温歇台一日。"
+      }
+    },
+    {
+      "id": "formation.xihuang.zhaoyang_tianchi_sword_echo_array",
+      "title": "昭阳天池映剑试心演武阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.jinyang_feng_jianping",
+      "faction_id": "sect.xihuang.zhaoyang_tianchi_sword_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 1,
+      "summary_compact": "西荒昭阳剑阁在金阳峰迎客剑坪所设的晨光试心演武阵，引天池水汽映出剑影破绽与心气虚实，助剑修借朝阳洗去漠风戾气。",
+      "content_core": "昭阳天池映剑试心演武阵刻在西荒金阳峰迎客剑坪的浅水石槽之间，由昭阳剑阁主持天池映剑礼的剑师执掌。金阳峰面迎大漠初阳，每逢辰时天光初照，剑坪石槽引来一指深的瑶光天池活水，配合槽底铺设的瑶光天池羊脂暖玉与金阳烈日赤铜镜片，将登坪演剑者的每一招影迹清晰折映在峰壁赤岩上。此阵不设幻象惑心，专门把出剑时的迟疑、浮躁与过度求狠毫厘不差地放大在岩壁倒影里：心气浮者剑影拖尾发虚，意念偏戾者水镜生出焦烟。昭阳剑阁素来好客，凡来瑶光天池城游历的年轻剑修，只要递上一帖拜山名刺，皆可在辰时借坪试演一套剑法，由剑阁师兄在旁泡一壶枣茶指点破绽，不收润资。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.jinyang_feng_jianping",
+          "loc.xihuang.yaoguang_tianchi_cheng",
+          "secret.xihuang.jinyang_sunflare_sword_cliff"
+        ],
+        "factions": [
+          "sect.xihuang.zhaoyang_tianchi_sword_rites",
+          "wy-v09-fac-006"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昭阳天池映剑试心演武阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天池映剑试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "金阳峰试剑阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "瑶光天池羊脂暖玉",
+          "金阳烈日赤铜",
+          "瀚海青晶盐石",
+          "定脉朱砂矿粉"
+        ],
+        "anchor": "剑坪东沿嵌十二面赤铜折光镜，槽底压一方天池羊脂暖玉母盘，借辰时日光与活水共启。",
+        "exit": "剑坪南口松门为生门；演剑者收剑归鞘踏出浅水石槽，岩壁剑影即随之淡去。",
+        "effect": "在辰时至巳时间将演剑者身法破绽与心火燥气投影于赤岩壁，助人照心修剑，无困敌与杀伤功用。",
+        "failure": "若遇沙尘遮日或天池暗渠断水，水镜折光无法成形，阵法自动停歇，待天晴通水后无需大修即可复用。"
+      }
+    },
+    {
+      "id": "formation.xihuang.chixiao_furnace_temper_sparring_array",
+      "title": "赤霄外坊熔砂淬心试锋阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "赤霄魔殿外坊换盏亭旁用以磨砺魔门少年心火承受力的热砂试锋阵，借温控地火逼出浮火浊气，逾界即自动泄温护脉。",
+      "content_core": "赤霄外坊熔砂淬心试锋阵建于西荒赤霄外坊换盏亭西侧的红岩校场，由赤霄魔殿断戟先贤堂执事看护。魔道修行以炽烈执念为源，年轻弟子火候未稳时最易心火灼身、伤己误人；赤霄长老便引大漠浅层地火入校场，以赤霄熔岩黑曜晶与丹霞耐火蜥蜕衬底，制成一座可调温的淬心热砂阵。入阵弟子须在滚烫红砂里演练三十六式重戟或空手拳架，热浪专逼经脉中积存的焦躁虚火，逼得人不得不沉下丹田吐纳稳气。校场四角各立一根天池冰水槽，一旦阵中弟子心脉跳动逼近灼伤线，黑曜晶眼立即翻转泄热，清水顺槽漫过红砂瞬间降温，绝不效仿古邪派逼死学徒。外域体修若想练胆淬骨，提两坛烈酒到换盏亭打声招呼，赤霄汉子多半爽快放行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.chixiao_waifang_huanzhanting",
+          "secret.xihuang.chixiao_redflame_temper_gorge"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "wy-v09-fac-012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤霄外坊熔砂淬心试锋阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "熔砂淬心试锋阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "赤霄热砂演武阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "赤霄熔岩黑曜晶",
+          "丹霞耐火蜥蜕",
+          "大漠地火精晶",
+          "熄火赤原赤磁砂铁"
+        ],
+        "anchor": "校场地下三尺埋设九块黑曜晶控温板，接通浅层地火支管，由亭边赤铁拉杆分三档调温。",
+        "exit": "换盏亭东侧红岩石阶为生门，拉杆归零或踏过石槛即可瞬间脱离热砂区。",
+        "effect": "以可控红砂热浪淬炼筑基至金丹境体修筋骨与心火定力，迫出浮躁虚火，并在触及心脉警戒线时自动漫水泄温。",
+        "failure": "若地火支管受砂砾堵塞导致局部温差失衡，某处红砂会骤冷骤热，执事须即刻关闸清管、更换烤焦的耐火蜥蜕衬层。"
+      }
+    },
+    {
+      "id": "formation.xihuang.qiandeng_grotto_blueprint_vault_array",
+      "title": "千灯石窟洞府防沙藏图阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 59,
+      "realm_visibility": 0,
+      "summary_compact": "西荒千灯石窟守灯旧巷与匠作洞府常用的防沙隔热藏书阵，借金云母片与硅化胡杨木隔绝大漠细沙与昼夜骤温，护住古炉图谱与经卷。",
+      "content_core": "千灯石窟洞府防沙藏图阵流行于西荒千灯石窟守灯旧巷与丹霞矿集周边，由千灯守崖清修院与神火百炼坊退隐老匠共同定式。西荒大漠白日炙热、入夜骤寒，细如面粉的碱沙无孔不入，寻常木箱装的铸器图谱、边关舆图与经卷不出三载便会干裂脆化。此阵在石窟洞壁嵌满千灯石窟金云母片反射地热，门口暗槽埋一圈胡杨硅化古木芯与定脉朱砂，通入少量灵力后在窟口形成一层逆向微风幕：人手与茶盏可顺滑穿过，极细的干碱沙粒却会被风幕轻轻弹落门槛之外，窟内温差亦被压在三度以内。该阵维护极简，凡人匠师只需每月用湿布拭净云母片并添换一块下品灵石即可长年运转。",
+      "content_secret": "千灯旧巷最北端三号古窟的藏图阵背壁夹层里，用金云母双层叠光封着几卷守堤同舟纪边军阵亡匠户的族谱与未竟云舟草图。清修院历代院主立约，只要后世有持同款铸印的匠户后人来此寻根，阵壁便会借烛火折射显出夹层缝隙，让无名工匠的姓氏不致埋没黄沙。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qiandeng_shiku_shoudengxiang",
+          "secret.xihuang.qiandeng_cliff_ember_grotto"
+        ],
+        "factions": [
+          "sect.xihuang.qiandeng_cliff_watch_hermitage",
+          "wy-v09-fac-018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "千灯石窟洞府防沙藏图阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "千灯洞府藏图阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "防沙藏图阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "千灯石窟金云母片",
+          "胡杨硅化古木芯",
+          "定脉朱砂矿粉",
+          "封阵素玉粉"
+        ],
+        "anchor": "石窟门楣嵌一方刻有稳风纹的硅化胡杨木栓，洞壁呈龟甲纹密贴金云母隔热层。",
+        "exit": "石窟拱门常通为生门；逆风幕只挡浮沙与燥风，行人进出不受阻滞。",
+        "effect": "阻隔西荒细碱沙侵入洞府书室，将昼夜剧烈温差平抑至三度以内，护持纸质炉图、皮卷与古籍不脆不裂。",
+        "failure": "若连续遭遇沙暴且月余未拭云母尘垢，逆风幕风压减弱，门槛内会积出碱沙带，须停阵清尘并补换门楣灵石。"
+      }
+    },
+    {
+      "id": "formation.xihuang.starfall_magnet_compass_array",
+      "title": "坠星西极漠磁砂定星校盘阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xijimo_xingfeng_shiying",
+      "faction_id": "sect.xihuang.star_camel_caravan_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "布于西极漠避沙星风石营的便携星算校盘阵，用以抵消坠星残陆外缘混乱磁砂对商队罗盘的干扰，替驼队与游历者校回正北星向。",
+      "content_core": "坠星西极漠磁砂定星校盘阵铺在西极漠避沙星风石营中央的矮圆石坛上，由西荒星驼万里商帮出资请天机星阵阁外派阵师设计。坠星西极漠邻近坠星古界残陆，地下散落大量天外陨铁碎砂，商队行至漠心时寻常司南与低阶法器星盘往往原地打转。老驼客便在沿途石营筑起三丈石坛，以磁砂星纹旧甲作屏蔽底盘、流光洗星砂填刻算天残谱简式方位环。驼队夜宿石营时，把车上罗盘与随身玉简星盘摆入坛心半刻钟，阵法便会借头顶北辰星光洗去残余杂磁，并标明通往下一处甘泉补给站的准确偏角。此阵免费供往来凡人驼队与散修使用，唯独严禁把大块未封存的陨铁原矿直接堆在坛心，以免磁力反冲坏了屏蔽龟甲。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xijimo_xingfeng_shiying",
+          "loc.xihuang.xingtuo_sandao_bujizhan",
+          "wy-v06-rlm-005"
+        ],
+        "factions": [
+          "sect.xihuang.star_camel_caravan_guild",
+          "sect.xihuang.guanxing_desert_observatories"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "坠星西极漠磁砂定星校盘阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "磁砂定星校盘阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星风石营校盘阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "磁砂星纹旧甲",
+          "流光洗星砂",
+          "瀚海青晶盐石",
+          "百脉合缝灵胶"
+        ],
+        "anchor": "石营中央三丈圆坛底嵌三片星纹旧甲，坛面以流光洗星砂填成八方星刻环。",
+        "exit": "露天石坛无结界遮挡，取回校准后的罗盘步下石阶即可。",
+        "effect": "屏蔽坠星漠外缘紊乱地磁，在半刻钟内洗去商队罗盘与星盘的磁偏误差，并对照北辰星光校正去往甘泉驿的方位角。",
+        "failure": "若有人误将大块裸露陨铁矿压在坛心，旧甲屏蔽层会磁化失效，导致坛面星环偏指三度以上，须挖出旧甲埋入盐石消磁三日。"
+      }
+    },
+    {
+      "id": "formation.nanman.qinglian_honglian_miasma_trial_array",
+      "title": "翠江青红双莲合演试心阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "faction_id": "wy-v09-fac-007",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 1,
+      "summary_compact": "灵渊青莲宗与红莲无羁谷于翠江竹筏总埠江心洲合设的正魔试心演法阵，以净瘴青莲玉与地脉赤铜映出护生定力与血性分寸。",
+      "content_core": "翠江青红双莲合演试心阵立在南蛮翠江竹筏总埠下游的青石江心洲上，由灵渊青莲宗与红莲无羁谷每隔两年轮值主持。两宗虽分属正魔，却数千载并肩巡护翠江水道、清瘴护船，平日弟子在渡口酒肆互相打趣，动真格时最重配合默契。双莲阵以灵渊净瘴青莲玉铺东岸、赤崖红莲地脉铜铺西岸，入阵正魔修士须各撑一具乌铁木竹筏，在阵法化出的彩雾急滩里合力护送一盏燃着普通油芯的凡人竹灯顺流过三湾。谁若只顾炫技斗法导致急浪泼灭油灯，或彼此猜忌抢夺撑篙主导，双莲玉铜便同鸣判败；唯有一稳水势、一破暗礁，灯焰安然抵岸方算过关。春分过后，许多初识的正魔散修也会结伴来洲上试筏，往往过完三湾便成了共饮赤崖米酒的熟人。",
+      "content_secret": "江心洲水下两丈暗藏一条贯通水镇与赤崖两端的预警灵脉线。每当翠江上游十万大山深处出现罕见毒瘴暴涨或暗河改道，青莲玉与地脉铜会在夜半同时浮出一圈淡金色水晕，通知两宗执事提前疏散沿岸采药竹筏，外人只当那是春汛磷火。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_bamboo_raft_pier",
+          "loc.nanman.qinglian_water_town",
+          "loc.nanman.honglian_redcliff_tavern"
+        ],
+        "factions": [
+          "wy-v09-fac-007",
+          "wy-v09-fac-015",
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江青红双莲合演试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青红双莲试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "翠江双莲合演阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "灵渊净瘴青莲玉",
+          "赤崖红莲地脉铜",
+          "翠江沉水乌铁木芯",
+          "丹穴温脉朱砂晶"
+        ],
+        "anchor": "江心洲首尾分埋青莲玉柱与红莲铜桩，借翠江天然水流驱动三湾急滩雾幕。",
+        "exit": "下游第三湾木栈埠头为生门；中途翻筏落水者会被江底青莲浮幕即刻托出水面送回岸边，绝无溺险。",
+        "effect": "以护送凡人竹灯过急滩的合演场景考较正魔同伴协作与护生分寸，兼作筑基至金丹境水战身法演练。",
+        "failure": "若夏汛山洪冲移江心铜桩，三湾水势会失去约束变成普通急流，两宗执事须悬黄旗停阵，待水落复位后再开。"
+      }
+    },
+    {
+      "id": "formation.nanman.jiuge_five_tone_heart_array",
+      "title": "九歌石琴廊五音问心试演阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 71,
+      "realm_visibility": 1,
+      "summary_compact": "南蛮九歌琴阁依九曲水声石琴廊所筑的以音问心试演阵，借水轮激石成宫商五音，听出奏者心火郁结与躁气，兼可温润抚平轻度心魔扰动。",
+      "content_core": "九歌石琴廊五音问心试演阵顺着南蛮九歌歌城外的九曲水声石琴廊铺展，由九歌琴阁主持以音问心礼的乐师照看。廊下九架竹木水轮引山泉击打九歌五音磬石，无需灵力催动便常年流淌清越泉音；当有修士携琴、笛、芦笙或剑入廊试演时，廊柱内嵌的建木坠枝老芯与朱砂晶便会感应来者气息，将水声调作与来者心律呼应的和声。若试演者心绪郁结、怀有难言委屈，石磬余韵会转作低沉羽音顺势导泄胸中闷气；若其心火偏急、运劲失衡，水轮便放缓拍子以温润角音助其缓息。此阵不判音律高低，也不强迫外客改学琴阁正调，彩云百族少年吹着山野芦笙入廊试心，照样能得满廊清泉应和。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_nine_bend_waterwheels",
+          "loc.nanman.jiuge_song_city",
+          "loc.nanman.jiuge_qin_pavilion_stairs"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "wy-v09-fac-008"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九歌石琴廊五音问心试演阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "五音问心试演阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "石琴廊试心阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "九歌五音磬石",
+          "建木坠枝老芯",
+          "丹穴温脉朱砂晶",
+          "翠江沉水乌铁木芯"
+        ],
+        "anchor": "廊中九架水轮各对应一组五音磬石，廊顶建木老芯横梁收拢回声并感应入廊者心律。",
+        "exit": "石琴廊南北两头竹门皆为常开生门，试演者收乐迈出门槛，水声立即回复平日山泉清响。",
+        "effect": "借水声磬音应和试演者心律，疏导胸中郁气与轻度心火浮躁，适用于乐修、剑修与凡尘乐手自照心境。",
+        "failure": "若暴雨挟带碎石卡住两架以上水轮，五音会失律走调、反令人听之心烦，执事须即刻闸断引泉槽清石重调磬位。"
+      }
+    },
+    {
+      "id": "formation.nanman.zhixing_butterfly_sincerity_array",
+      "title": "织星蛊寨星蝶辨诚试心阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 1,
+      "summary_compact": "南蛮织星灵蛊宗设于蛊寨迎客吊脚楼外的平等试心阵，以织梦灵丝牵引共生星蝶辨认来客是否敬重草木生灵，绝不施毒或控魂。",
+      "content_core": "织星蛊寨星蝶辨诚试心阵悬在南蛮句芒林织星灵蛊寨迎客竹桥之上，由织星灵蛊宗星蝶共生院执事照管。外域旅人初入句芒林，往往对蛊术怀有旧日成见；织星灵蛊宗便将此阵设为入寨第一道公开礼门。桥檐垂落百缕织梦灵丝，丝间嵌着句芒古林青木灵珀，平时只散出淡淡桂花露香。外来修士或药商过桥时，栖在桥栏上的共生星蝶会循着灵丝微光飞落其肩头或袖口：若来者心怀坦诚、善待生灵，星蝶羽翼便亮起细碎银星，桥头寨民随即端出热甜米酿迎客；若来者暗藏窃蛊伤林或轻侮伴生灵虫之念，星蝶会齐齐振翅退回檐下，灵丝轻垂挡住桥口，请对方留在桥外茶棚说清来意。阵法恪守平等共生铁规，绝不向来客散播毒粉，也不强留任何过客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village",
+          "loc.nanman.jumang_vine_market",
+          "wy-v07-geo-018"
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main",
+          "wy-v09-fac-020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星蛊寨星蝶辨诚试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星蝶辨诚试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "蛊寨竹桥试心阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "织梦灵丝",
+          "句芒古林青木灵珀",
+          "建木坠枝老芯",
+          "青鸾春羽"
+        ],
+        "anchor": "迎客竹桥中段雕花木亭顶悬一枚青木灵珀蜂巢核，牵引百缕织梦灵丝供共生星蝶栖息感应。",
+        "exit": "桥西茶棚石阶为常开生门；即便未获星蝶落肩，转身退回茶棚亦不受丝幕阻拦。",
+        "effect": "借共生星蝶与灵丝共鸣辨认入寨来客对生灵草木的诚意，拦止窃蛊伤林之徒，全程无毒无控魂副作用。",
+        "failure": "若深秋寒霜突降令星蝶提前入蛰，灵丝会失去活体共鸣，寨中执事便收起灵丝幕改由长老亲自奉茶迎客。"
+      }
+    },
+    {
+      "id": "formation.nanman.baicao_prescription_vault_array",
+      "title": "百草药王谷避湿藏方书阁阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮百草药王谷护持神农残方、万灵本草图鉴与义诊医案的洞府藏书阵，既除山谷重湿霉气又保留药纸天然药香，便于医修随时翻检。",
+      "content_core": "百草药王谷避湿藏方书阁阵设在丹穴晒药云台后崖的藏方岩阁内，由百草药王谷丹房与神农残方院医修共同打理。南蛮丹穴山谷云雾蒸腾、湿气极重，阁中却存放着数万册手绘本草图鉴、历代瘟疫救治医案与神农残方拓本，其中不少纸页本身夹压着干草标本。若用寻常烈火烘烤法除湿，标本药性会迅速散尽；药王谷阵师便改以丹穴温脉朱砂晶配灵渊净瘴青莲玉与句芒青木灵珀，在书阁内引出一股温和干燥的微旋山风，只抽离多余水汽与瘴露，却把药草清香稳稳锁在书格里。凡来青鸾百药城求方救人的正魔医修与赤脚郎中，只要在阁口免诊簿写明病症缘由，即可获准进阁免费抄录常用救命方，阵法绝不设宗门门槛。",
+      "content_secret": "藏方岩阁最里侧一格看似只摆着陈年草鞋与褪色脉案的旧木架后，暗藏一层青木灵珀隔空阵壁，封存着青囊客早年救治南蛮古疫时手绘的七幅罕见变异瘴脉图。历代谷主只在五域出现未知时疫时才启封对照，以免寻常医修误把极罕古疫当成日常风寒乱开重药。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace",
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.baiyao_free_clinic_hall",
+          "wy-v09-fac-016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百草药王谷避湿藏方书阁阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "药王谷藏方书阁阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "避湿藏方阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "丹穴温脉朱砂晶",
+          "灵渊净瘴青莲玉",
+          "句芒古林青木灵珀",
+          "封阵素玉粉"
+        ],
+        "anchor": "岩阁顶壁嵌一枚温脉朱砂晶核，地面八方风槽埋青莲玉与青木灵珀交替排湿锁香。",
+        "exit": "阁口晒药台石阶为常开生门；借抄医案者核对名录即可带走抄本，擅携原版干草图册出阁时门框微风会轻托衣袖示警。",
+        "effect": "精准抽除南蛮山谷重湿霉气与瘴露，同时保全夹压本草标本的天然药性与纸页墨迹，支持外客登记抄录救命医方。",
+        "failure": "若雨季连续月余山雾倒灌且排湿玉槽积满水珠，阁内角落会微返潮气，值守药童须轮换烘干青莲玉芯。"
+      }
+    },
+    {
+      "id": "formation.nanman.jianmu_canopy_sparring_array",
+      "title": "建木试炼林踏枝演武测灵阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_canopy_skybridge",
+      "faction_id": "sect.nanman.jianmu_trial_grove_office",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 71,
+      "realm_visibility": 2,
+      "summary_compact": "万妖圣庭在太古建木树冠层吊桥云驿旁所设的人妖同场演武阵，以藤风柔网承接坠落、护住建木嫩枝，专炼轻身步法与多族配合。",
+      "content_core": "建木试炼林踏枝演武测灵阵悬在南蛮太古建木树冠层吊桥云驿的百丈高枝之间，由万妖圣庭建木试炼林司与人族客卿长老共同拟定。太古建木枝干粗如城道，树冠间常有妖族新锐与来访人修切磋身法；为防斗法剑气火法灼伤古木嫩芽，也避免低阶修士踏空坠落百丈深谷，林司阵师便以建木坠枝老芯配青鸾春羽、织梦灵丝织就多层凌空阵网。入阵切磋者脚踏枯枝腾挪交手，阵法会自动将溢散的锐气导化作微风吹散，绝不伤及活树半片新叶；若有人失足跌落枝干，下方灵丝风网会在十丈处柔柔托住送回吊桥云驿，只算输招不伤筋骨。此阵亦兼测化形小妖与人修灵契默契，常有少年在枝头打完一场便坐在云驿分吃一篮蜜果。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_canopy_skybridge",
+          "loc.nanman.yaoting_outer_council_grove",
+          "wy-v07-geo-018"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_trial_grove_office",
+          "wy-v09-fac-023"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木试炼林踏枝演武测灵阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "建木踏枝演武阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "树冠演武测灵阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "建木坠枝老芯",
+          "青鸾春羽",
+          "织梦灵丝",
+          "句芒古林青木灵珀"
+        ],
+        "anchor": "围绕吊桥云驿六根天然枯枝各悬一枚青木灵珀风铃，牵引三层半透明灵丝托风网。",
+        "exit": "吊桥云驿木亭即为生门；演武者足踏云驿木板或被托风网送回亭栏即告离阵。",
+        "effect": "吸收树冠层高空切磋的逸散锐气以护持太古建木枝叶，并凌空承接失足坠落者，适用于筑基至元婴境人妖同场身法演武。",
+        "failure": "若有人违规动用大范围烈焰法宝烧断灵丝主绳，托风网会当场报警收拢并由巡林长老强行终止比试，须停阵三日重织主丝。"
+      }
+    },
+    {
+      "id": "formation.nanman.guixu_south_port_tide_ephemeris_array",
+      "title": "归墟南港星潮验历测航阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.nanming_sea_altar",
+      "faction_id": "sect.nanman.guixu_south_port_shipping_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 61,
+      "realm_visibility": 0,
+      "summary_compact": "建于归墟南港南溟神祭坛外坪的远洋验历测航阵，替出航外海的云舟与货船校对算天星盘偏角，并核报南溟季节风信与暗潮日期。",
+      "content_core": "归墟南港星潮验历测航阵刻在南蛮归墟南港南溟神祭坛外的扇形石坪上，由归墟南港海贸船行会、红莲无羁谷南港船契堂与东溟龙宫驻港使节共同校值。归墟南港是五域通往无尽外海近洋群岛最繁忙的港口，每日都有满载药材、丝绸与茶砖的海舟等候顺风出港。阵坛仿照算天残谱简式方位环，以翠江沉水乌铁木芯为针座、东溟汐银矿砂填刻星潮刻度，并在潮汐交汇的卯酉两时自行转针，标定当日近海季风风向、外海暗流强弱以及万里云舟星盘所需的微调格数。凡挂港籍的凡人商船与散修小舟皆可免费派舵手来石坪抄录当日潮表；唯独台风飓潮将临前两日，石坪中央潮灯会连闪赤光，船行会据此封港止航，宁失货期不拿水手性命赌险。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nanming_sea_altar",
+          "loc.nanman.guixu_south_port",
+          "loc.nanman.guixu_shipyard_docks",
+          "wy-v07-geo-020"
+        ],
+        "factions": [
+          "sect.nanman.guixu_south_port_shipping_guild",
+          "sect.nanman.honglian_port_escort_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "归墟南港星潮验历测航阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南港星潮测航阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "南溟验历阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "东溟汐银矿砂",
+          "翠江沉水乌铁木芯",
+          "雾碑辨向磁礁石",
+          "流光洗星砂"
+        ],
+        "anchor": "扇形石坪圆心立一根乌铁木磁针柱，底座嵌雾碑磁礁石与汐银刻度盘，卯酉两时感应星潮自转。",
+        "exit": "石坪北通南港主街、南连望归人龙碑栈，全程开放无封锁结界。",
+        "effect": "逐日核校南溟季节风信、远洋暗潮窗口及云舟星盘偏角，并在飓潮前两日亮赤光预警封港。",
+        "failure": "若强台风海水倒灌冲散汐银刻度砂，针柱偏角会失准逾半格，船行会须悬黑旗暂停出港校盘并重填阵砂。"
+      }
+    },
+    {
+      "id": "formation.nanman.caiyun_herb_clan_book_grotto_array",
+      "title": "彩云锦墨世家洞府护谱藏书阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_ten_tribes_street",
+      "faction_id": "sect.nanman.herb_brocade_clans",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮采药织锦诗礼世家与百族染坊常用的轻巧护谱阵，以彩云矿彩石与灵丝封护染方、织锦纹样与家传药谱，防潮防蛀且便于后辈传抄。",
+      "content_core": "彩云锦墨世家洞府护谱藏书阵常见于彩云百族邦十部花街的世家书房与阁楼暗室，由南蛮采药织锦诗礼世家历代巧手摸索定型。南蛮十部最珍贵的家当除了药方，便是世代相传的织锦彩谱、天然矿物染方与山歌乐记，这些布帛纸卷最怕白蚁蛀咬、回南潮气与彩粉褪色。世家便用彩云五色矿彩石碾粉绘于樟木书匣四壁，再以温玉象牙蜕雕成锁扣，布下这套入门凡法小阵。只要在锁扣凹槽放一粒黄豆大的散晶，书匣便能维持整年干爽避虫，连最易氧化发暗的靛蓝与朱红染样也能鲜亮如新。该阵并无杀伤机关，若有别族织娘或游历画师携礼登门切磋纹样，主人只需轻拨象牙锁扣即可启匣同观。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.nanman.caiyun_ten_tribes_street",
+          "loc.nanman.caiyun_bonfire_plaza"
+        ],
+        "factions": [
+          "sect.nanman.herb_brocade_clans"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "彩云锦墨世家洞府护谱藏书阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "锦墨护谱藏书阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "彩云藏谱小阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "彩云五色矿彩石",
+          "温玉象牙蜕",
+          "织梦灵丝"
+        ],
+        "anchor": "樟木藏书匣四壁涂绘五色矿彩稳色纹，匣口嵌一枚象牙蜕活扣盛放散晶。",
+        "exit": "属器匣级护典微阵，轻拨象牙活扣断灵即开，无任何反噬机关。",
+        "effect": "长年防潮避蚁、锁住天然矿物染方与织锦彩谱色泽不褪，耗灵极微，凡人匠户与炼气小修皆可日常维护。",
+        "failure": "若散晶耗尽逾一季未换，匣内干爽微气散失，回南天布帛边缘会微卷返潮，晾干补晶即可复原。"
+      }
+    },
+    {
+      "id": "formation.beihai.zhaoxin_zhengmo_ice_hearth_array",
+      "title": "照心冰窟太微孤星合演试心阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "faction_id": "wy-v09-fac-009",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 81,
+      "realm_visibility": 2,
+      "summary_compact": "太微玄冰宫与孤星魔宗在照心冰窟外不熄暖亭合设的冰火相照试心阵，正魔同坐冰案对饮热茶，借玄冰澄澈与暖玉地火互解道心结霜与心火灼身。",
+      "content_core": "照心冰窟太微孤星合演试心阵布在北海玄冰裂谷照心冰窟外的不熄暖亭与外廊冰坪之间，由太微玄冰宫守窟执事与孤星魔宗长老轮值添炭护阵。北海苦寒漫长，太微弟子久修冰法易生道心结霜、渐失人间温情，孤星门人独行风雪又易积郁心火灼身；两宗前辈效仿宫主顾寒衣与孤星老祖萧独明对坐无言的旧例，在暖亭内外埋设冰火双环阵。亭外以万年玄冰髓碎屑砌成澄澈冰镜廊，亭内则以玄冥地热暖脉玉承托火塘炭炉。每逢大雪封山或弟子闭关出岔，两宗常遣一正一魔二人同踏冰廊再入暖亭共煮一壶雪茶：冰镜照净急躁浮火，火塘暖融眉间霜意。阵中严禁喧哗斗殴，亦不逼人吐露旧伤，二人哪怕全程不发一言，只要能安稳喝完这盏热茶，多半已解开半数心结。",
+      "content_secret": "不熄暖亭炭炉底座之下压着一枚冰火合铸的旧符石，系守堤同舟纪北海两宗并肩堵住北极寒潮裂隙时留下的同心阵钥。若某代极夜天象生变、照心冰窟深处寒气失控外涌，两宗传人各以一缕玄冰灵力与孤星暖火同按炉底，暖亭便会向方圆十里铺开一道护生温幕，让山下寒梅渡与苍雪营地安然度过极寒之夜。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.zhaoxin_everwarm_pavilion",
+          "loc.beihai.taiwei_cloudcliff_steps",
+          "wy-v07-geo-023"
+        ],
+        "factions": [
+          "wy-v09-fac-009",
+          "wy-v09-fac-014",
+          "wy-v09-fac-022"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:life_rites",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心冰窟太微孤星合演试心阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "照心冰火试心阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "不熄暖亭合演阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "万年玄冰髓",
+          "玄冥地热暖脉玉",
+          "苍雪火塘耐火滑石",
+          "幽烛玄岩灯石"
+        ],
+        "anchor": "暖亭中央耐火滑石火塘嵌暖脉玉为阳眼，亭外八步玄冰澄镜石阶嵌玄冰髓碎屑为阴眼，阴阳交感自成平衡。",
+        "exit": "亭南向寒梅渡的踏雪石道为常开生门，饮茶毕放下陶杯即可径直离亭。",
+        "effect": "以澄冰映照浮躁心火、以暖玉炉火融解道心微霜，供正魔修士同坐调息照心，不刺探隐私亦无强行拘束。",
+        "failure": "若极夜暴风雪持续封路导致火塘炭火与暖脉玉灵息断供，亭内温差失衡，阵法会转为纯静默冷廊，须由两宗巡雪弟子重添火种方能重启。"
+      }
+    },
+    {
+      "id": "formation.beihai.polar_ridge_aurora_calendar_array",
+      "title": "断崖西脊极光星躔校历阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.polar_watch_starmark_ridge",
+      "faction_id": "sect.beihai.guanxing_aurora_watch_terrace",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 1,
+      "summary_compact": "观星古教北海极光观台在断崖西脊筑就的极夜校历推演阵，借极光凝露晶把长夜极光折为节气刻度，替苍雪古部与寒海商船定出春融日期。",
+      "content_core": "断崖西脊极光星躔校历阵刻在北海断崖西脊刻星观极台的玄武岩脊背上，由观星古教北海极光观台与孤星魔宗观星碑院阵师共同校修。北海极夜漫长，连月不见日头，单凭肉眼极难摸清小寒、大寒与立春冰解的确切时日；古教阵师便依算天残谱九宫弦矩条例，在岩脊凿出七十二道导光浅槽，嵌满极光凝露晶与载星寒鼋旧甲。每逢苍穹垂落彩带极光，凝露晶便将流动天光收束成几道静止青线，准确标出天衍灵历节气进度以及极北浮冰群漂移的折角。观台每月十五将抄好的冰汛晴雪历牌交给驯鹿驿路游侠送往苍雪古部与鲲鹏渡船坞，只求换一筐冻梨或两壶暖汤，从不居功抬价。",
+      "content_secret": "观极台最西端一块朝向冰海深处的寒鼋旧甲下，刻着一段只有百年极光极盛之夜才会显形的异频折光线。观星古教老司星私录在册，每当那条折光线向北偏出半指，意味着极渊冰下灵脉正微微舒展、当年暖春必比常年早到七日，这项暗账历来只密交北海冰宫与听海诸脉预作防凌准备。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.polar_watch_starmark_ridge",
+          "loc.beihai.beiming_aurora_meadow",
+          "loc.beihai.kunpeng_icebreaker_shipyard"
+        ],
+        "factions": [
+          "sect.beihai.guanxing_aurora_watch_terrace",
+          "sect.beihai.guxing_stargaze_stele_court"
+        ],
+        "solarTerms": [
+          18,
+          21,
+          22,
+          23,
+          0
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断崖西脊极光星躔校历阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极光星躔校历阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "观极台校历阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "极光凝露晶",
+          "载星寒鼋旧甲",
+          "幽烛玄岩灯石",
+          "霜华雕灯冰晶石"
+        ],
+        "anchor": "岩脊北端立一方寒鼋旧甲主盘，串联七十二道镶嵌极光凝露晶的导光岩槽，无须厚耗灵石。",
+        "exit": "露天观极岩脊，南坡木栈道常通山下驯鹿驿路，无困锁结界。",
+        "effect": "在北海长夜中捕获极光微芒推校天衍灵历节气、春融冰期与浮冰漂向，替渔户、商船与雪部提供精准防凌历牌。",
+        "failure": "若暴雪冻雨结成厚冰壳封死导光槽，青线刻度会折射失真，须由司星携温玉小铲慢剥冰壳重校。"
+      }
+    },
+    {
+      "id": "formation.beihai.cangming_xuanwu_tide_reckon_array",
+      "title": "沧冥玄武碑听潮推星阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+      "faction_id": "sect.beihai.cangming_xuanwu_stele_order",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 1,
+      "summary_compact": "北海沧冥道宗绕观鲸断崖太古玄武碑布设的听潮推星阵，合参星鲸迁徙声波与北冥星躔，预判寒海暗涌、鲸群航线与破冰出航窗口。",
+      "content_core": "沧冥玄武碑听潮推星阵环绕北海观鲸断崖太古玄武碑坪而筑，由沧冥道宗玄武碑研读执事与北溟护渔商社老舵手共同值守。太古玄武碑历经沧海定域纪风雨不移，碑周岩层天然传导千里深海震音；沧冥阵师便顺势在碑坪铺设沧冥定涛响铜环与星鲸骨玉听柱，将海中北溟星鲸迁徙的低鸣、海底暗流频率与天际北斗星位合为一盘推演。每当星鲸群即将游经近岸浅湾，阵环便泛出温和蓝晕并传出沉缓钟鸣，提醒渔社小船主动避让鲸道、切勿惊扰幼鲸；同时也能提前五日算出寒海浮冰裂开的稳静水道，供鲲鹏渡破冰船队借道南下。阵坪面向全北海敞开，苍雪少年常趴在响铜环边贴耳听海，借以分辨风雪声与远海浪拍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.whale_cliff_xuanwu_stele_plaza",
+          "loc.beihai.beiming_starwhale_tide_deck",
+          "loc.beihai.cangming_sea_listening_ferry"
+        ],
+        "factions": [
+          "sect.beihai.cangming_xuanwu_stele_order",
+          "wy-v09-fac-010"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧冥玄武碑听潮推星阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄武碑听潮推星阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "观鲸断崖推星阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "沧冥定涛响铜",
+          "星鲸骨玉",
+          "寒海明珠",
+          "载星寒鼋旧甲"
+        ],
+        "anchor": "太古玄武碑底座外围镶嵌三道同心定涛响铜环，外沿立六根星鲸骨玉听潮柱。",
+        "exit": "碑坪东侧九钟石阶直通听海渡口，属敞开式观海推演阵，无任何封闭阻隔。",
+        "effect": "合参北溟星鲸深海长鸣与天际星位，预判鲸群洄游路线、寒海暗涌及五日内安全破冰航窗，护渔避险。",
+        "failure": "若深海火山震动导致响铜环与岩缝脱胶松动，听柱传音会产生杂回响，须以百脉合缝灵胶重新灌缝调音。"
+      }
+    },
+    {
+      "id": "formation.beihai.hanmei_snow_sword_sparring_array",
+      "title": "寒梅渡极光问雪试剑阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": "sect.beihai.taiwei_plum_ferry_outpost",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 1,
+      "summary_compact": "太微玄冰宫在寒梅渡古梅林外坪设下的雅致试剑演武阵，护住百年古梅不遭剑气削枝，并将双剑落雪轨迹凝成刹那冰花供剑客复盘。",
+      "content_core": "寒梅渡极光问雪试剑阵铺在北海寒梅渡古梅林外的白石渡津上，由太微玄冰宫寒梅渡外坪执事照管，也是寒梅听雪剑馆等本地小宗最爱借用的比剑台。古梅林树龄动辄数百年，满林红白寒梅是北海冬日难得的暖色；太微阵师便以寒梅渡霜纹秘银拉成极细的护林阵线，配合梅香青霜鹤羽与霜华雕灯冰晶石，将剑坪上的锋锐剑气尽数挡在梅树三丈之外。更令剑客称道的是此阵的留雪复盘之能：每当两人在坪上拆完三十招，阵面冰晶会把刚才飞扬的雪粒短暂定格三息，让双方的步距、剑角与破绽在极光下清晰浮现如一幅素描雪画，三息后化雪散尽。外域剑修途经寒梅渡，只要不折梅枝、不在林间动怒伤人，奉上一句礼敬便能登坪请教。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove",
+          "loc.beihai.hanmei_cliff_teahouse"
+        ],
+        "factions": [
+          "sect.beihai.taiwei_plum_ferry_outpost",
+          "sect.beihai.hanmei_snow_sword_study",
+          "wy-v09-fac-009"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅渡极光问雪试剑阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "问雪试剑阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒梅护林试剑阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "寒梅渡霜纹秘银",
+          "霜华雕灯冰晶石",
+          "梅香青霜鹤羽",
+          "万年玄冰髓"
+        ],
+        "anchor": "白石渡津四角埋设霜纹秘银桩，坪心嵌冰晶石留雪镜，由外坪执事拂袖启停。",
+        "exit": "渡津东连听雪茶寮石阶为生门，收剑步下白石坪即离开阵域。",
+        "effect": "护持百年古梅林免受比剑剑气波及，并能在交手间歇将雪粒定格三息以呈现招式破绽，适合炼气至金丹境雅切。",
+        "failure": "若化神以上大能失手释放过重冰罡或火煞，秘银桩会熔断弹开并自动撤除留雪镜，须由外坪执事重拉银线换晶。"
+      }
+    },
+    {
+      "id": "formation.beihai.guxing_basalt_starmap_sparring_array",
+      "title": "幽烛玄岩碑院踏星演武阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.youzhu_basalt_lantern_pillars",
+      "faction_id": "sect.beihai.guxing_stargaze_stele_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "北海孤星魔宗于幽烛断崖星石阶前设下的夜战步法演武阵，借玄岩灯石逐一点亮星位石柱，磨砺门人独行极夜护友开路的沉稳定力。",
+      "content_core": "幽烛玄岩碑院踏星演武阵铺在北海幽烛断崖玄石灯柱与星石阶之间，由孤星魔宗幽烛观星碑院执事主持。孤星魔宗门人常在暴雪极夜里独自外出寻回走失旅人或清扫雪障，最讲究在漆黑风雪中一步不乱的步法与辨位本事。碑院阵师便把算天残谱的九宫步位刻上三十六根幽烛玄岩灯柱，柱顶燃着冻土寒钢罩护住的孤星暖焰。弟子踏入演武阵后，三十六盏石灯会按星躔次序忽明忽暗，逼着入阵者单凭余光与听风辨认落脚星位、同时挡下四周玄岩傀儡木桩弹出的软头铁枪。此阵严守护短不残徒之规：木桩枪头均裹厚重霜纹驯鹿皮与冰莲丝棉，击中只留青紫痛感以长记性，绝不洞穿脏腑；每当有年轻弟子撑过一炷香不坠石阶，崖壁暖火客栈便免费送其一海碗热鹿肉汤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.youzhu_basalt_lantern_pillars",
+          "loc.beihai.guxing_cliff_warm_inn"
+        ],
+        "factions": [
+          "sect.beihai.guxing_stargaze_stele_court",
+          "sect.beihai.guxing_cliff_haven_ward",
+          "wy-v09-fac-014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛玄岩碑院踏星演武阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄岩踏星演武阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤星碑院演武阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "幽烛玄岩灯石",
+          "冻土断戟寒钢矿",
+          "玄冥地热暖脉玉",
+          "霜纹驯鹿角"
+        ],
+        "anchor": "星石阶顶端的观星古碑座嵌暖脉玉总枢，控制三十六根玄岩灯柱明灭节奏与暗桩机括。",
+        "exit": "石阶最下端暖火客栈门廊为生门；演武者高声言止或单膝跪阶，三十六盏石灯立即全亮、暗桩归位。",
+        "effect": "模拟极夜风雪中的星位变幻，锤炼筑基至金丹境修士夜行听风步法与抗压稳心，皮裹软桩不致重伤致残。",
+        "failure": "若崖顶冰棱砸断两根以上主灯石柱，星位节拍会紊乱卡死，碑院执事须暂停演武并重雕玄岩灯座。"
+      }
+    },
+    {
+      "id": "formation.beihai.hansea_stele_rubbing_vault_array",
+      "title": "寒海拓碑世家地暖藏典阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_ice_lantern_alley",
+      "faction_id": "sect.beihai.hansea_stele_rubbing_clans",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 57,
+      "realm_visibility": 0,
+      "summary_compact": "北海寒海拓碑诗礼世家于霜华不夜城书楼地窖布设的恒温防冻藏书阵，借地热暖脉玉防纸墨冻脆剥落，并备有暖案供游历史客临摹古拓。",
+      "content_core": "寒海拓碑世家地暖藏典阵布在北海霜华不夜城冰灯夜集后巷的拓碑世家书窖中，由寒海拓碑诗礼世家与霜华冰灯工匠行会合力营造。北海隆冬滴水成冰，凡人古籍、宣纸拓片与松烟墨锭一旦受严寒反复冻融，纸纤维便会发脆掉粉、拓文剥落难辨。世家阵师便引不夜城地下温泉余温入书窖夹墙，在书架底槽交替埋入玄冥地热暖脉玉与苍雪火塘耐火滑石，外覆冰莲丝空茧织成的隔霜帘，把窖内长年稳在十余度干暖之境。书窖平日敞开前厅，无论四域游历书生、苍雪部老歌手还是沧冥弟子，只要在门口掸净鞋底融雪、不携滴水冰器，皆可免费在暖案上临摹北海历代古碑拓本，抄完还能讨一盏热红枣姜茶暖手。",
+      "content_secret": null,
+      "secret_gate": null,
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_ice_lantern_alley",
+          "loc.beihai.shuanghua_hotspring_street"
+        ],
+        "factions": [
+          "sect.beihai.hansea_stele_rubbing_clans",
+          "sect.beihai.xuanming_ice_lantern_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:architecture_civic",
+      "group_priority": 10,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒海拓碑世家地暖藏典阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "拓碑世家地暖藏典阵",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒海地暖藏书阵",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "玄冥地热暖脉玉",
+          "苍雪火塘耐火滑石",
+          "冰莲丝空茧",
+          "封阵素玉粉"
+        ],
+        "anchor": "书窖地底温泉夹层嵌十二块暖脉玉与耐火滑石导热板，窖门悬冰莲丝空茧隔霜帘。",
+        "exit": "书窖前厅木梯直通冰灯夜集石街为常开生门，无困敌机制。",
+        "effect": "借地下温泉余热维持藏书窖恒温干爽，防止宣纸古拓与松烟墨因北海极寒冻脆剥落，并供外客于暖案安心临摹。",
+        "failure": "若不夜城温泉支脉短时改道降温，滑石导热板失去热源，书窖会在两日内结霜，世家须临时启燃无烟炭盆顶替并检修暖玉槽。"
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "dst": "wy-v05-era-016",
+      "rel": "elaborates",
+      "weight": 1,
+      "note": "算天九宫星躔推演阵详录算天残谱九宫弦矩推步条例与校历实录"
+    },
+    {
+      "src": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "dst": "wy-v09-fac-017",
+      "rel": "stewarded_by",
+      "weight": 0.95,
+      "note": "东苍天机星阵阁珍藏半卷算天残谱并拆作入门算筹课业"
+    },
+    {
+      "src": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "dst": "wy-v02-rel-005",
+      "rel": "resonates_with",
+      "weight": 0.95,
+      "note": "中天青霄观星司沿用算天弦矩条例校准二十四灵节气"
+    },
+    {
+      "src": "formation.zhongtian.guanxing_solar_term_calibration_array",
+      "dst": "court.zhongtian.guanxing_calendar_ordinance",
+      "rel": "implements",
+      "weight": 0.95,
+      "note": "观星司二十四节气授时校历阵落地四时授时颁历仪轨"
+    },
+    {
+      "src": "formation.zhongtian.guanxing_solar_term_calibration_array",
+      "dst": "wy-v08-cal-001",
+      "rel": "calibrates",
+      "weight": 0.95,
+      "note": "大阵借玉衡微芒校定天衍灵历二十四节气交接时辰"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_wenxin_stele_trial_array",
+      "dst": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "rel": "anchored_at",
+      "weight": 0.95,
+      "note": "试心演法阵刻于昆仑半山问心亭石刻坪青白地砖"
+    },
+    {
+      "src": "formation.zhongtian.wanxiang_archive_jade_seal_array",
+      "dst": "court.zhongtian.wanxiang_archive_access_rules",
+      "rel": "implements",
+      "weight": 0.95,
+      "note": "星灯护卷藏典阵按实证手札分层启封万象录阁书格"
+    },
+    {
+      "src": "formation.waihai.star_gull_mist_beacon_array",
+      "dst": "wy-v07-geo-027",
+      "rel": "guides_in",
+      "weight": 0.92,
+      "note": "星鸥迷雾听钟引航阵为无尽外海近洋迷雾航道标定安全水道"
+    },
+    {
+      "src": "formation.waihai.star_gull_mist_beacon_array",
+      "dst": "ore.waihai.mist_stele_compass_stone",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "礁顶引航母柱以雾碑辨向磁礁石定刻主向"
+    },
+    {
+      "src": "formation.waihai.coral_bell_tide_guard_array",
+      "dst": "wy-v09-fac-024",
+      "rel": "stewarded_by",
+      "weight": 0.92,
+      "note": "东溟龙宫巡海卫与沉海碑库守望社轮值护持珊瑚稳潮阵"
+    },
+    {
+      "src": "formation.waihai.coral_bell_tide_guard_array",
+      "dst": "ore.waihai.sunken_bell_coral_bronze",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "稳潮大阵以十二口沉海磐钟珊瑚铜钟胚层层卸去深海暗涌"
+    },
+    {
+      "src": "formation.waihai.exile_isle_starweb_fog_array",
+      "dst": "sect.waihai.stargazer_exile_elders",
+      "rel": "stewarded_by",
+      "weight": 0.92,
+      "note": "望星孤岛遗族长老会承袭星路古算维护七层织光星网"
+    },
+    {
+      "src": "formation.waihai.exile_isle_starweb_fog_array",
+      "dst": "ore.waihai.stargazer_drift_stariron",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "悬空避雾星网以孤岛织光漂星铁抽丝编就"
+    },
+    {
+      "src": "formation.dongcang.tianji_armillary_star_reckon_array",
+      "dst": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "rel": "derived_from",
+      "weight": 0.95,
+      "note": "星观云峰九座浑天仪沿用算天九宫推步条例联动推算四域农时晴雨"
+    },
+    {
+      "src": "formation.dongcang.tianji_armillary_star_reckon_array",
+      "dst": "ore.dongcang.xingguan_azurite_sand",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "九座铜铸浑天仪以星观石青阵砂填刻三百六十五度星轨"
+    },
+    {
+      "src": "formation.dongcang.tianji_abacus_apprentice_array",
+      "dst": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "rel": "teaches",
+      "weight": 0.9,
+      "note": "乌木算筹试演阵将算天残谱拆为可试错的入门青砂盘课业"
+    },
+    {
+      "src": "formation.dongcang.dongzhu_chess_ephemeris_array",
+      "dst": "sect.dongcang.tianji_dongzhu_branch",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "天机星阵阁东竹别院借手谈棋枰顺手推候扶风青原农时"
+    },
+    {
+      "src": "formation.dongcang.jingshui_zhengmo_sword_heart_array",
+      "dst": "wy-v09-fac-022",
+      "rel": "embodies",
+      "weight": 0.95,
+      "note": "镜水同醉正魔合演试心阵承续青霄剑宗与幽月魔阁百年对剑旧约"
+    },
+    {
+      "src": "formation.dongcang.jingshui_zhengmo_sword_heart_array",
+      "dst": "wy-v09-fac-013",
+      "rel": "co_stewarded_by",
+      "weight": 0.92,
+      "note": "幽月魔阁每三十年遣阵师与青霄剑宗共修湖底阴阳双阵眼"
+    },
+    {
+      "src": "formation.dongcang.qingxiao_thirty_six_peak_sparring_array",
+      "dst": "ore.dongcang.qingming_sword_jade",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "九根剑铭石柱嵌清鸣剑玉托偏失手致命剑招"
+    },
+    {
+      "src": "formation.dongcang.youyue_darkpeak_oath_mirror_array",
+      "dst": "ore.dongcang.youyue_dark_slate",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "月会石坪以幽月玄青岩与素月消音翎隔绝外嘈照映诚意"
+    },
+    {
+      "src": "formation.dongcang.taixu_library_dew_seal_array",
+      "dst": "wy-v09-fac-004",
+      "rel": "protects",
+      "weight": 0.92,
+      "note": "防蠹润墨阵护持太虚书院七栋藏书楼古籍与寒门借阅书案"
+    },
+    {
+      "src": "formation.dongcang.yunshang_courtyard_sincerity_array",
+      "dst": "wy-v09-fac-019",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "云裳倾心阙借九曲花廊试心阵检验宾客平等诚意"
+    },
+    {
+      "src": "formation.dongcang.tinghai_tide_calendar_bell_array",
+      "dst": "wy-v08-cal-005",
+      "rel": "implements",
+      "weight": 0.88,
+      "note": "听海神宫以方解玉水晷把节气折算为东苍逐日海潮时刻"
+    },
+    {
+      "src": "formation.xihuang.chiyuan_zhengmo_ember_trial_array",
+      "dst": "wy-v09-fac-022",
+      "rel": "embodies",
+      "weight": 0.95,
+      "note": "赤原断戟正魔合演试胆阵承袭镇岳武院与赤霄魔殿守堤旧盟"
+    },
+    {
+      "src": "formation.xihuang.chiyuan_zhengmo_ember_trial_array",
+      "dst": "wy-v09-fac-012",
+      "rel": "co_stewarded_by",
+      "weight": 0.92,
+      "note": "赤霄魔殿与镇岳武院各执一半火晶联启断戟峡试胆场"
+    },
+    {
+      "src": "formation.xihuang.wangxing_rooftop_ephemeris_array",
+      "dst": "wy-v08-cal-012",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "望星镇百余屋顶星台校核西漠历候并服务星漠夜市与商队出关"
+    },
+    {
+      "src": "formation.xihuang.chiyuan_hero_arena_force_array",
+      "dst": "wy-v08-cal-012",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "卸煞定锋阵承托赤原英雄演武台高阶对决余震而不伤看客"
+    },
+    {
+      "src": "formation.xihuang.zhaoyang_tianchi_sword_echo_array",
+      "dst": "wy-v09-fac-006",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "昭阳剑阁借辰时日光与天池活水映照剑招破绽"
+    },
+    {
+      "src": "formation.xihuang.chixiao_furnace_temper_sparring_array",
+      "dst": "wy-v09-fac-012",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "赤霄魔殿以可控红砂热浪磨砺门人心火承受力并设漫水泄温护脉"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_grotto_blueprint_vault_array",
+      "dst": "ore.xihuang.qiandeng_amber_mica",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "防沙藏图阵借千灯石窟金云母片稳住洞府昼夜温差"
+    },
+    {
+      "src": "formation.nanman.qinglian_honglian_miasma_trial_array",
+      "dst": "wy-v09-fac-022",
+      "rel": "embodies",
+      "weight": 0.92,
+      "note": "青红双莲合演试心阵体现南蛮灵渊青莲宗与红莲无羁谷护水互补默契"
+    },
+    {
+      "src": "formation.nanman.qinglian_honglian_miasma_trial_array",
+      "dst": "wy-v09-fac-015",
+      "rel": "co_stewarded_by",
+      "weight": 0.9,
+      "note": "红莲无羁谷与灵渊青莲宗每隔两年轮值看护翠江江心洲试心阵"
+    },
+    {
+      "src": "formation.nanman.jiuge_five_tone_heart_array",
+      "dst": "wy-v09-fac-008",
+      "rel": "stewarded_by",
+      "weight": 0.92,
+      "note": "九歌琴阁借九曲水轮激打五音磬石应和试演者心律"
+    },
+    {
+      "src": "formation.nanman.zhixing_butterfly_sincerity_array",
+      "dst": "wy-v09-fac-020",
+      "rel": "stewarded_by",
+      "weight": 0.92,
+      "note": "织星灵蛊宗以织梦灵丝与共生星蝶设立迎客竹桥辨诚礼门"
+    },
+    {
+      "src": "formation.nanman.baicao_prescription_vault_array",
+      "dst": "wy-v09-fac-016",
+      "rel": "protects",
+      "weight": 0.92,
+      "note": "百草药王谷避湿藏方书阁阵护持万灵本草图鉴与义诊救命医方"
+    },
+    {
+      "src": "formation.nanman.jianmu_canopy_sparring_array",
+      "dst": "wy-v09-fac-023",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "万妖圣庭建木试炼林司设凌空灵丝风网护持古木并供人妖同场演武"
+    },
+    {
+      "src": "formation.nanman.guixu_south_port_tide_ephemeris_array",
+      "dst": "wy-v07-geo-020",
+      "rel": "anchored_at",
+      "weight": 0.9,
+      "note": "归墟南港星潮验历阵替出港海舟逐日校定南溟季风与星盘偏角"
+    },
+    {
+      "src": "formation.beihai.zhaoxin_zhengmo_ice_hearth_array",
+      "dst": "wy-v09-fac-022",
+      "rel": "embodies",
+      "weight": 0.95,
+      "note": "照心冰窟合演试心阵承续太微玄冰宫与孤星魔宗冰案对坐无言相照旧例"
+    },
+    {
+      "src": "formation.beihai.zhaoxin_zhengmo_ice_hearth_array",
+      "dst": "wy-v09-fac-014",
+      "rel": "co_stewarded_by",
+      "weight": 0.92,
+      "note": "孤星魔宗长老与太微玄冰宫执事轮值添炭维护不熄暖亭双环阵"
+    },
+    {
+      "src": "formation.beihai.polar_ridge_aurora_calendar_array",
+      "dst": "ore.beihai.aurora_condensation_dew_crystal",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "极光星躔校历阵以极光凝露晶收束极夜天光定节气刻度"
+    },
+    {
+      "src": "formation.beihai.cangming_xuanwu_tide_reckon_array",
+      "dst": "wy-v09-fac-010",
+      "rel": "stewarded_by",
+      "weight": 0.92,
+      "note": "沧冥道宗绕太古玄武碑听星鲸长鸣并预判寒海破冰航窗"
+    },
+    {
+      "src": "formation.beihai.hanmei_snow_sword_sparring_array",
+      "dst": "wy-v09-fac-009",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "太微玄冰宫寒梅渡外坪设问雪试剑阵护持百年古梅林"
+    },
+    {
+      "src": "formation.beihai.guxing_basalt_starmap_sparring_array",
+      "dst": "wy-v09-fac-014",
+      "rel": "stewarded_by",
+      "weight": 0.9,
+      "note": "孤星魔宗幽烛观星碑院以三十六玄岩灯柱演练极夜踏星步法"
+    },
+    {
+      "src": "formation.beihai.hansea_stele_rubbing_vault_array",
+      "dst": "ore.beihai.xuanming_thermal_warm_jade",
+      "rel": "crafted_from",
+      "weight": 0.88,
+      "note": "寒海拓碑世家引温泉余温配玄冥地热暖脉玉防古拓冻脆"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "算天九宫星躔推演阵",
+      "predicate": "推演职责与能力边界",
+      "object": "以九宫方圆与三百六十五度弦矩推步校核天衍灵历、地脉偏角与云舟星盘，只推星候潮汐而不占修士私命吉凶",
+      "entry_id": "formation.global.suantian_nine_palaces_ephemeris_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "观星司二十四节气授时校历阵",
+      "predicate": "清雅协理边界",
+      "object": "于节气前三日校准天衍灵历与云渡星桥轨偏并向四域星台同步无声气机，只授天时农候而绝不干政下令",
+      "entry_id": "formation.zhongtian.guanxing_solar_term_calibration_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "星鸥迷雾听钟引航阵",
+      "predicate": "海客共约规矩",
+      "object": "浓雾起时以淡青光柱与三短一长钟声替十里内海舟辨向，晴日自动蛰伏且不筛查和平商船正魔出身",
+      "entry_id": "formation.waihai.star_gull_mist_beacon_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "沉海珊瑚磐钟稳潮阵",
+      "predicate": "入礁通行边界",
+      "object": "以十二口沉海磐钟珊瑚铜卸去海底狂澜护住沉海古碑与珊瑚灵族，凭汐银听潮牌且不折活珊即可和平通行",
+      "entry_id": "formation.waihai.coral_bell_tide_guard_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "望星孤岛织光校时避雾阵",
+      "predicate": "来访迎客礼规",
+      "object": "挂白布茶旗并收起兵器的和平海舟可获东南泊口星网分帘引航，强闯药圃者仅被迷光送回原航线而不伤性命",
+      "entry_id": "formation.waihai.exile_isle_starweb_fog_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "镜水同醉正魔合演试心阵",
+      "predicate": "两宗共修与试剑规矩",
+      "object": "由青霄剑宗与幽月魔阁每三十年共修双阵眼，承散剑气护持湖岸草木并映照霜气与燥火，战罢须在碑堤共饮",
+      "entry_id": "formation.dongcang.jingshui_zhengmo_sword_heart_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "赤原断戟正魔合演试胆阵",
+      "predicate": "联启条件与底线",
+      "object": "须镇岳武院与赤霄魔殿各派执事投入火晶方能联启，专考背靠背协同默契且沙影只震麻筋骨不破内腑",
+      "entry_id": "formation.xihuang.chiyuan_zhengmo_ember_trial_array",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "照心冰窟太微孤星合演试心阵",
+      "predicate": "冰火相照规矩",
+      "object": "以澄冰映净心火燥气、以暖玉火塘融解道心微霜，正魔同坐对饮热茶照心，严禁喧哗斗殴且不刺探隐私",
+      "entry_id": "formation.beihai.zhaoxin_zhengmo_ice_hearth_array",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

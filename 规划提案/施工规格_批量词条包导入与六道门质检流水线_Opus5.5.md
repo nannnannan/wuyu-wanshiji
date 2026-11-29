@@ -512,7 +512,7 @@ Ref(entry @ batch b, milestone k) =
 | `legacy_prototype` | 旧 37 条种子的 `title` 与人名（由代码从 `seed-entries.json` 提取）+ `lint-rules.json.legacyNames`（云梦泽、泉井集、雾松坡、候潮埠、玄霄宗等） | 子串 | error |
 | `forbidden_theme` | `lint-rules.json.forbiddenThemes`（炉鼎、血祭、奴役契约、酷刑、降智、打脸、逼婚等，按 Neon 总计划 §2.4 红线转录） | 子串 | error（里层同样拦截） |
 | `modern_slang` | `lint-rules.json.modernSlang`（网络流行语）+ emoji 区段 | 子串 / Unicode 区段 | error |
-| `ascii_abbrev` | `/[A-Za-z]{2,}/u`（公开字段），白名单在 `lint-rules.json.asciiAllow` | 正则 | error |
+| `ascii_abbrev` | `/[A-Za-z]{2,}/u`（公开字段），白名单在 `lint-rules.json.asciiAllow`。**`group_key` 不算公开正文，豁免本规则**，但必须匹配 `^facet:[a-z_]{2,40}$`，否则报错 | 正则 | error |
 | `disambiguation` | `lint-rules.json.collocations`，例如 `归墟云渡.{0,6}(港|码头|渔)`、`熄火古原.{0,4}(大区|郡)`；按 Neon 总计划 §2.4 的消歧义对转录 | 正则 | error |
 | `guard_invalid` | `leak_terms_guard.terms` 中的词未出现在本条里层，或出现在任一公开语料中（这样的"私有词"已经公开，无效） | — | error |
 

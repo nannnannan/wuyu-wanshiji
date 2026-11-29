@@ -1,0 +1,2187 @@
+{
+  "entries": [
+    {
+      "id": "sect.dongcang.tianji_xingzhen_main",
+      "title": "天机星阵阁星观主坛与节气推演院",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.xingguan_cloud_peak",
+      "faction_id": "wy-v09-fac-017",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "东苍星观云峰天机星阵阁主坛与节气推演院细制：主司九座浑天仪观象、二十四灵节气与护城防灾大阵校勘、棋谱研算，恪守进门卸兵与不私布杀阵铁律。",
+      "content_core": "天机星阵阁主坛建于东苍青冥剑域与千镜水国交界的星观云峰顶，九座铜铸浑天仪昼夜随星河微转，水脉遥连沧澜仙城。峰顶节气推演院由当代阁老墨子渊坐镇，常年协同中天观星司推校二十四灵节气与灵潮涨落，提前向四域仙城、农桑水闸与云舟航道颁发晴雨防灾历册。院内另设护城阵录库与残局研算堂，收存五域主要仙城护阵、防洪分水阵与云舟稳轨阵的检修图档，也陈列上古奇客算天先生遗留的星算残局供门人推演。无论正道剑修还是魔道强者登峰求校阵图，都须在山门石坊外封鞘解兵，按常价灵石或孤本数理手札计酬。星阵阁只承接护城防灾、稳脉引水与行旅安稳类阵法校勘，拒接任何宗门或凡国私布攻伐杀阵的委托；阁中亦不问来客阵营恩怨，唯以星算实绩定前后。",
+      "content_secret": "星观主坛最深处的青铜校历井底嵌着一块古星纹盘，每当极北冰海或极远星海传来常人难察的星潮偏摆，井面铜指针自移半寸并在铜壁留下一道淡银水痕。阁老墨子渊每岁冬至独下井室抄录移位年谱，密封于紫竹筒内交由中天观星司核对，从不向普通阵师与外客提及井底指针的异动。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "mandate": "推演二十四灵节气与灵潮防灾历法，校勘五域仙城护阵、农田水利阵与万里云舟星轨稳阵。",
+        "practice": "主修天地法道星象阵法与造化百艺符阵推演，以铜浑天仪观象、石枰棋局验数，门人循初窥至高阶逐级考校阵圣门墙。",
+        "customs": [
+          "登星观云峰者必先在石牌坊外封鞘卸兵，交由迎客童子挂牌暂存",
+          "每逢春分与秋分公开张榜三道无解星算残局，散修与凡尘算师答出妙解即可免资借阅外库阵图",
+          "阁老与阵师常下山赴沧澜仙城茶摊与老翁手谈，借市井晴雨见闻核验历册准度"
+        ],
+        "boundary": "严守中立公允，拒接攻伐杀阵与窥探私隐的定制委托，不替任何势力借天象星算断人吉凶或操纵凡国政事。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "天机星阵阁星观主坛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星观云峰节气推演院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星阵阁护城阵录库",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九座铜铸浑天仪",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.tianji_dongzhu_branch",
+      "title": "天机星阵阁东竹别院",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.dongzhu_branch_courtyard",
+      "faction_id": "wy-v09-fac-017",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "天机星阵阁驻东苍扶风青原青溪书城东侧竹林的常设分坛，专司文脉护阵检修、景明农田水闸阵图维护与开放式算学棋社。",
+      "content_core": "天机星阵阁东竹别院坐落东苍扶风青原青溪书城东侧竹林深处，青瓦矮墙绕着七亩修竹，门前只挂一只旧木棋灯。别院归属星观主坛统辖，日常常驻十二位阵师与二十余名记名算徒，专责巡检扶风青原与千镜水国沿线的书院文脉护阵，并替景明古朝沿江乡邑外的农田水闸维护分流防涝阵图。院中东厢辟为公开算学棋社，不论宗门高修、散修还是书城木匠，缴一枚散晶茶资便可入内借阅基础阵理浅本，或在竹荫石枰上约局手谈。阁老墨子渊一年里常有两三个月隐去修为小住别院，专寻书城老棋手对弈整日。别院明定棋规：对弈者只凭目力与心算落子，严禁动用神识窥探对手棋意；检修水闸只管水势安稳，从不过问凡尘官府赋税账目。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "检修扶风青原与千镜水国文脉护阵及农田防涝水闸阵图，向书城士民与散修开放算学棋社。",
+        "practice": "兼修轻灵水木护阵与棋盘数理推演，以日常修闸校渠磨炼阵基稳度。",
+        "customs": [
+          "入竹林对弈须先将传音玉符静音入袖，违者罚抄三遍基础阵诀",
+          "谷雨前十日派出算徒沿清溪核对水闸阵石，免收周边村社工钱",
+          "逢雨天院内支起炭炉煮青竹苦茶，来客无论修为皆可免费续盏"
+        ],
+        "boundary": "严禁对弈时以神识窃听他人思绪，亦不借检修水利护阵干涉景明古朝官署事务或私售护城核心阵眼图。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.dongzhu_branch_courtyard"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "天机东竹别院分坛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "东竹算学棋社",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "扶风青原阵图分院",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.yunshang_qingxin_main",
+      "title": "云裳倾心阙红尘礼乐院",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "wy-v07-geo-006",
+      "faction_id": "wy-v09-fac-019",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "东苍南陲青冥云嶂暖谷中立雅宗云裳倾心阙总院：专修礼乐弈画、疏解心火灼身、见证跨阵营传灯盟誓并设听泪轩代存故人信物，严守双向自愿铁律。",
+      "content_core": "云裳倾心阙隐于东苍与南蛮交界的青冥云嶂暖谷，谷中桃花杏雨四时不绝，山门只悬一盏柔暖灯笼。此宗专修心魂情道中的礼乐、弈画与心火疏导雅法，彻底屏绝一切损人利己的采撷邪术与以器物相待同道的恶习，门内素衣名士与女修常以焚香、抚琴、煮茶、对弈涵养澄明心境。无论正道剑修还是魔道豪杰，若遇心火灼身躁乱难平，皆可卸兵入谷求治，由当代阙主温绯烟或琴圣长老以庄严传灯相照抚平灵台，愈后绝不挟恩索报。阙内曲水东侧另立听泪轩，世代免费替天下离散的故人、袍泽与道侣封存旧信与信物，只在当事人亲手托付或双方自愿赴约时启封。跨阵营知己或两心相悦者亦可请阙中长老点灯作证，长老唯验双向至诚，从不强撮缘分，亦恪守今生重许之约而不借前尘纠缠。",
+      "content_secret": "温绯烟掌管的暖玉旧案匣藏于暖泉暗室，录着近三千载隐名入谷静养的正魔合体与大乘强者病案及亲笔谢札。匣锁须阙主与大长老双印齐合方能启开，历代阙主立誓永不外泄求医者名讳与心火旧伤，以免弱点落入宵小之手并护住天下正魔互信的底气。",
+      "secret_gate": {
+        "profiles": [
+          "macro.faction",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.region"
+        ]
+      },
+      "body_json": {
+        "mandate": "以礼乐弈画与红尘雅道疏解修士心火灼身之厄，见证跨阵营传灯重诺并代存离散故人信物。",
+        "practice": "专修心魂情道礼乐、琴棋书画与安神疏火诀，重两心相契与万情和合，严禁任何损人利己的邪法。",
+        "customs": [
+          "入暖谷者须卸兵敛气，门童先奉一盏温梅花露令燥意沉静再引见长老",
+          "听泪轩免费替世人封存书信与贴身旧物，寄物人可随时凭半枚竹牌取回",
+          "红尘雅士游历四域时常在风雪夜或客栈孤灯下递一盏安神灯，却不强留姓名"
+        ],
+        "boundary": "严禁强迫情感、胁迫结契或挟救命之恩图报，不得窥探求医者隐秘往事，亦绝不介入正魔宗门争斗。"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云裳倾心阙红尘礼乐院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "倾心阙听泪轩",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青冥云嶂暖谷雅宗",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "倾心阙传灯见证礼",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.notary_dongcang_court",
+      "title": "圣手公证东苍沧澜别院",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.canglan_immortal_city",
+      "faction_id": "wy-v09-fac-021",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "隐世圣手公证人在东苍沧澜仙城水畔常设的议茶公证小院，受理水陆重契鉴证、演武裁判邀约与散修孤本灵器归属调停。",
+      "content_core": "圣手公证东苍沧澜别院临千镜水国沧澜仙城西运河而建，青石小院仅摆三张素面石茶桌与一只铜镇纸，由东苍隐世丹圣、阵圣、画圣诸脉轮值坐镇。凡东苍水陆商帮签立跨年灵材重契、青冥与扶风诸宗约请点到为止的演武裁判、或散修因孤本古籍与无主灵器归属起争执，都可递帖入茶院申办鉴证与调停。双方踏入竹门前须先封鞘卸兵，各自坐定饮完一盏冷泡碧螺春再平心陈述原委；公证圣手先核实物与人证，再依心火至诚拟出折中契书，由双方亲手画押后盖上白玉证印。别院只按契约标的收取微薄茶纸工本费，对寒门散修与凡尘船户免收鉴证费；若强宗违约赖账，别院即刻通报五域公证院记入失信册，连同东苍星阵阁与药坊一并闭门谢客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "受理东苍境内的重契鉴证、正魔演武公证席统筹与典籍灵器归属调停。",
+        "practice": "由东苍隐世百艺圣手按季轮值坐镇，以茶席听证、实物核验与玉印录契平息纷争。",
+        "customs": [
+          "当事双方先卸兵饮毕一盏冷泡碧螺春，气平之后才准开口陈词",
+          "契书一式三份，当事双方各执一份，余下一份用防潮油纸封存院中石柜三十年",
+          "寒门散修与水乡渔船递帖申证时，仅须留下一句手书实情，免缴灵石茶资"
+        ],
+        "boundary": "只断事实与契约公允，不收礼金偏袒大宗，亦不替一方强行追讨未经鉴证的私下赌约。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_immortal_city"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "圣手公证东苍沧澜别院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沧澜公证茶院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东苍公证别院",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.bailu_water_sword_pavilion",
+      "title": "白鹭听潮剑社",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.bailu_ferry_crossing",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "东苍千镜水国白鹭古渡畔的水乡正道小宗，门人多出身撑篙船家与织苇匠人，修轻灵水行短剑与稳舟护堤小阵，破雾引航、夜巡救溺。",
+      "content_core": "白鹭听潮剑社依东苍千镜水国白鹭古渡芦洲而建，三进青竹水榭架在木桩之上，全社不过四十余名门人。开社祖师原是白鹭渡老船工，偶得水行短剑残诀后便收留周边撑篙少年与织苇匠人同修。社中主修凡法与灵法水行短剑、破雾听水诀及稳舟护堤小阵，剑路轻巧绵密，专克暗礁漩涡与恶浪翻船。白日里，门人分乘快舟替过往客船在浓雾湖道鸣铃引航；入夜后，二人一舟提着防风芦花灯沿渡口巡守，专救失足落水的行商与渔童。剑社与青霄剑宗、太虚书院素有书信往来却自食其力，平日靠编织灵苇缆绳与替商栈检修木埠维系用度。门规严禁弟子救人后索要重谢，船客若执意相酬，至多收一包粗茶或两枚散晶灯油钱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "守护白鹭古渡雾航安全，夜间巡湖救溺并替水乡渡口检修稳舟护堤小阵。",
+        "practice": "习凡法与灵法水行短剑、听水辨流诀与简易稳舟阵，重步法轻灵与水性熟稔。",
+        "customs": [
+          "每日卯时全社立于木桩渡板练剑两刻，闻水声而不惊栖息白鹭者方算过关",
+          "大雾锁湖日免费在渡口摇青铜水铃，替无罗盘的小渔船引出暗礁区",
+          "社中救起落水旅人必先赠一碗生姜红糖水与干麻衣，不问门派出身"
+        ],
+        "boundary": "严禁借引航之便垄断渡口船费或向落难船客勒索财物，亦不得在湖面与他宗争斗震伤鱼群堤岸。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.bailu_ferry_crossing"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "白鹭听潮剑社",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白鹭古渡水乡剑社",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "芦洲巡灯剑修",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.qingzhu_paper_talisman_hall",
+      "title": "青竹制笺符庐",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingzhu_paper_town",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "东苍扶风青原青竹造纸古镇旁的正道小山门，以苦竹嫩笋配清泉抄制耐潮符笺，专绘安宅暖灯、防潮护书与驱虫护田民用符箓。",
+      "content_core": "青竹制笺符庐坐落东苍扶风青原青竹造纸古镇北溪畔，十余间竹瓦工坊连着两亩晾纸坪，溪水终年带着淡淡竹浆清香。符庐属温和正道百艺小宗，门下五十余人皆懂造纸与画符两门手艺，掌庐师尊多为金丹期符道巧手。弟子采后山老苦竹嫩笋与山泉浸渍七七四十九日，抄出柔韧耐潮的青竹符笺，既供应青溪书城防蠹装帧，也绘成安宅暖灯符、防潮书卷符与农田驱虫符平价售予景明古朝乡民及过境商旅。符庐收徒不看灵根多寡，唯求手稳心静、肯守着纸槽连抄三月不躁。外域散修若来求购符纸，持散晶现结或帮庐中劈竹晒笺三日皆可抵换；门规严禁弟子绘制惑心害人的偏门恶符，也不将符笺大批转卖给囤积哄抬纸价的商贩。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "抄制耐潮青竹符笺并绘制平价民用安宅、防潮与护田符箓，守护书城典籍与乡里农桑。",
+        "practice": "兼修木水灵气制浆法与基础灵法符箓，讲求以抄纸静心、以落笔稳气。",
+        "customs": [
+          "每批新纸晒干后先分出半成免费送往周边村塾与书城借阅阁防潮护书",
+          "散修囊中羞涩时，可帮纸坊担泉、劈竹三日换取十张上品青竹符笺",
+          "惊蛰与芒种两节气开灶绘驱虫护苗符，按原纸成本价供给周边农户"
+        ],
+        "boundary": "严禁绘制惑心伤人的偏门恶符，拒绝向囤纸居奇的商贾成批出货，亦不滥砍后山幼竹。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingzhu_paper_town"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青竹制笺符庐",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青竹耐潮符笺坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "扶风民用符庐",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.songyin_crane_tea_lodge",
+      "title": "松荫养鹤茶庐",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.songyin_foot_fair",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "东苍松荫山麓集市外侧的清修正道小宗，门人养鹤焙茶、兼修清风剑诀，免费供过路旅人粗茶歇脚，岁末以茶画济助山乡孤老。",
+      "content_core": "松荫养鹤茶庐隐在东苍青冥剑域南缘松荫山麓集市西侧三里古松林里，竹篱围着几间素泥茶屋与一片供白鹤歇翅的浅潭。茶庐属清静正道小山门，全宗仅三十来人，由一位退隐的金丹女剑修创设。门人平日晨起在松林演练清风润脉剑诀，白日采焙松针灵茶、替迁徙停歇的白鹤疗伤添谷，傍晚则到山脚茶棚支起大铜壶，免费给赶集的山民、货郎与过路散修斟热茶。茶庐不强求弟子冲境争雄，愿意长留山林种茶养鹤或出山游历求道皆听自便；岁末将近时，门人把一年所焙新茶与手绘松鹤小幅送往白虹城书画铺售卖，所得银钱大半换成棉衣灵米分给周边孤老。门规明禁捕猎山间野鹤，也不准弟子仗着剑修身份在集市强买强卖。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "在松荫山麓护林养鹤、焙制平价松针灵茶，设免费路茶棚接济往来行旅与山乡孤老。",
+        "practice": "主修清风润脉剑诀与文火焙茶静心法，以剑息调顺松林风气、护持茶树不遭霜害。",
+        "customs": [
+          "山脚路口常年备有大铜壶热松针茶与粗陶碗，过客自取不收分文",
+          "遇受伤野鹤与山禽皆留于后院浅潭照料，伤愈便开篱任其归林",
+          "冬至前十日把茶画卖款换作棉絮、炭块与灵米送至山麓孤寡家中"
+        ],
+        "boundary": "严禁捕伤山林飞禽与圈占山民公共采柴山道，不向青霄剑宗攀附借势压人。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.songyin_foot_fair"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "松荫养鹤茶庐",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "松荫路茶小宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "清风松针茶庐",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.dongcang.fuxiao_shell_tide_pavilion",
+      "title": "拂晓拾贝观澜阁",
+      "category": "sect_force",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.fuxiao_shell_shoal",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "东苍东溟海畔拂晓贝滩北礁上的海滨正道小宗，专精辨贝测潮、修补避风渔网小阵与轻灵海剑，秋汛大潮登礁护持近岸盐田渔村。",
+      "content_core": "拂晓拾贝观澜阁筑于东苍东溟海畔拂晓贝滩北侧的青石礁坪上，阁身以耐盐海松木榫卯搭成，飞檐下悬着三十六枚风吹便响的螺壳风铃。阁中约六十名门人多是听涛城与近岸盐户渔家子弟，专修轻灵踏浪海剑、听螺测潮诀与避风渔网小阵。每日破晓退潮时，门人与渔民一同下滩辨识冲上岸的灵贝与海藻，顺手替损坏网具补上简易稳绳灵纹；每逢夏秋强台风或大潮将至，阁主便率弟子登北礁布起防浪水幕阵，护住滩后盐田与百户草屋。观澜阁与东溟海族向来恪守互礼之约，拾贝只取退潮留岸的自然空壳与熟贝，绝不潜入珊瑚礁巢挖取幼贝，也不借护滩名义向盐民渔户摊派供奉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "观候东溟近岸潮汐风讯，替渔户修补避风网具小阵并在秋汛大潮时登礁护持盐田渔村。",
+        "practice": "习踏浪轻身海剑、听螺测潮法与水木护堤小阵，注重顺应潮势而非硬抗狂澜。",
+        "customs": [
+          "拂晓潮退时吹响三声海螺，提醒渔民滩涂暗坑方位与当日风向",
+          "每年立秋免费替拂晓贝滩渔船刷涂一层防蛀灵贝灰浆",
+          "凡拾得刻有古纹的外海漂流贝片，必拓影送交听涛城史馆与龙宫海信亭核查"
+        ],
+        "boundary": "严禁潜礁采捕幼贝与惊扰产卵海兽，不得向近岸渔村与盐户私收护滩税银。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.fuxiao_shell_shoal"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "拂晓拾贝观澜阁",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "贝滩观澜小宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "拂晓海防剑阁",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.shenhuo_bailian_main",
+      "title": "神火百炼坊地火主炉与云舟总坞",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "faction_id": "wy-v09-fac-018",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "西荒千灯丹霞岭神火百炼坊祖庭主炉与云舟总坞细制：分凡铁、灵金、紫金三阶炉谱，掌万里云舟检修、器圣锻兵问志契与留名铁砧拜师规。",
+      "content_core": "神火百炼坊坐落西荒千灯丹霞岭神火城东侧丹霞赤壁下，引金火圣脉地火入千座锻炉，锤音昼夜不歇，是五域炼器与机关巧工最高祖庭。坊内地火炉谱分作三列：外坪凡铁民炉专修农具铁轴与凡俗商队车轮，中区灵金战炉承炼灵器与常规法宝，内崖紫金大炉由坊中器圣坐镇，采赤霄神金、清鸣剑玉与天外陨铁锻造通天灵宝乃至准仙器，并统管西荒万里云舟总船坞的龙骨检修。坊门高悬封鞘入坊石牌，无论正魔剑客还是体修悍将登门求器，都须解兵封鞘。器圣开炉前必行问志古礼，先问求器者平生护持所向，再依心火孕灵法度令器灵生出温润性情。坊前另设一块留名铁砧，凡间铁匠若能当众打出一柄火候匀净的百炼农镰或长刀，不问灵根出身皆可登砧拜入外坊学艺。",
+      "content_secret": "神火主炉最深处的赤岩地窖封着半枚上古陨星炉心，寻常年份只散出暗红余温。每当坠星西极漠深处或极远星海传来罕见星铁震波，炉心紫焰便会无风转作淡青半刻；大炉主暗记震波方位与时辰，将铜片密寄东苍星阵阁核对星图，绝不向外坊匠师吐露这枚炉心的存在。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "mandate": "引丹霞地火为五域锻造神兵法宝与万里云舟，维护跨城云舟龙骨并传承炼器机关巧工。",
+        "practice": "专精造化百艺炼器与机关巧工，按凡铁、灵金、紫金三列炉谱分级授艺，极重心火孕灵之法。",
+        "customs": [
+          "正魔求器者皆须在丹霞赤壁坊门外封鞘解兵，按签号排炉而不凭修为插队",
+          "器圣锻造本命法宝前必先与求器者对饮一碗大漠粗茶，问明此器所护之人与事",
+          "留名铁砧每季开放三日，手艺扎实的凡间铁匠过关后即可入外坊兼学控火引气"
+        ],
+        "boundary": "严禁锻造伤民毒刃与掠魂邪器，绝不趁沙暴或大战囤铁哄价，亦不凭一宗私利私停万里云舟公班。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_cheng_bailianfang"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "神火百炼坊地火主炉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "神火城万里云舟总坞",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "器圣锻兵问志契",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "留名铁砧拜师规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.danxia_meteor_forge_branch",
+      "title": "丹霞陨铁分坊与护商修械所",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yuntie_shaping_kuangying",
+      "faction_id": "wy-v09-fac-018",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "神火百炼坊驻西荒陨铁沙坪的中立分坊，专司甄别坠落陨铁星煞、抢修西荒驼队断轴战甲并按公价铁牌收购散修零散星铁。",
+      "content_core": "丹霞陨铁分坊扎根西荒坠星西极漠外缘的陨铁沙坪护脉矿营东侧，矮壮石屋顶架着三座挡风铜烟囱，是神火百炼坊设于大漠深处的前哨修械所。分坊由两位炼器宗师带四十余名巧手匠师轮值，头一桩活计是替散修与矿队甄别新落陨铁的星煞烈度，用寒沙淬洗法剥去易灼经脉的暴烈铁渣，避免低阶修士误触受伤；第二桩活计是替往来星驼商队、望星镇巡哨与镇岳边军抢修沙暴撞断的车轴、缺口长枪与裂纹护甲。坊门外钉着一块铸铁公价牌，明列各色星铁碎块收购价与修械工费，遇商队车毁沙劫急需救急时，允许先赊账修车、待抵瑶光天池城再由四海云驿转结。分坊严守祖庭中立铁律，绝不趁商队困沙之时坐地抬价，亦不私采未报备的沙下祖脉矿眼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "甄别坠落陨铁星煞、公价收储散修星铁碎块，并为大漠商队与边镇巡哨应急修械。",
+        "practice": "精擅寒沙退煞淬洗与野战快火补刃法，能在风沙营地半日内重接断轴与补焊灵器裂纹。",
+        "customs": [
+          "坊门铸铁公价牌每季由神火主坊核印一次，散修卖铁当场秤重现付灵石",
+          "商队遇黑沙暴折轴求修，可凭云驿路引先修车后结账，免收急工加价",
+          "每晚熄炉前留一炉余炭热着咸奶茶，过路矿客与哨兵皆可进屋避风暖手"
+        ],
+        "boundary": "严禁压价克扣散修星铁或趁危抬高修械费用，不得越过外缘沙坪擅采深漠古星残片。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yuntie_shaping_kuangying"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹霞陨铁分坊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "陨铁沙坪修械所",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西荒星铁公价坊",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "title": "神火灵枢机关榫卯院",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "faction_id": "wy-v09-fac-018",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "神火百炼坊专司云舟平衡灵枢与绿洲民用机关的中立分院，承袭千机巧圣榫卯遗泽，替瀚海诸国造深井风车与暗渠水闸，严禁私造攻城杀器。",
+      "content_core": "神火灵枢机关榫卯院建在西荒丹霞云舟高台船坞西翼，宽阔木棚里悬满按尺缩小的云舟肋骨与铜齿木模，直承第八纪千机巧圣的机关榫卯遗泽。院中匠师不以火光灼灼的刀剑见长，专攻灵木榫卯、风沙轴承与稳压灵枢：一方面每半月替停靠西荒的定期万里云舟校紧舵轮与避风翼板，另一方面替瀚海诸国绿洲村社设计深井提水风车、防沙暗渠闸门与商队一拉即开的避风折篷。院规格外欢迎无灵根的凡间老木匠入馆交流，不少耐风沙的活卯结构正是仙凡匠人围着炭盆画沙改出来的。榫卯院立有铁戒两则：绝不锻造暗算平民的隐蔽毒机，也绝不替任何凡国或宗门私筑攻城撞车与破阵重弩，唯把机关巧思留在通途、引水与安居三事上。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "维护万里云舟灵枢榫卯，并为西荒绿洲凡民与商队研造提水风车、暗渠闸门与防沙行旅机关。",
+        "practice": "专修造化百艺机关巧工与灵木榫卯之学，以铜齿木模试力、风道测稳，重视仙凡匠艺互鉴。",
+        "customs": [
+          "每月初五开放木棚沙盘堂，凡间老木匠带新巧榫头来切磋即可换取三斤精炼防锈桐油",
+          "绿洲村社申请修造深井提水风车时，分院仅收木铁料钱，免收匠师画图工费",
+          "新出坞的万里云舟须由院中两位掌尺匠师亲登船尾试航百里，确认无异响才准放行"
+        ],
+        "boundary": "严禁研造暗害凡民的毒箭暗机与攻城战械，亦不得私拆他宗托修法宝的核心阵枢另行仿制。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.yunzhou_xihuang_chuanwu"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "神火灵枢机关榫卯院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "丹霞云舟榫卯院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西荒绿洲机关分院",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.huyang_spring_guard_sect",
+      "title": "胡杨护渠剑塾",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "西荒胡杨古渠镇外缘的正道小山门，门人白日持短剑清淤护渠、傍晚土屋开蒙教绿洲孩童识字算账，靠护渠工食与胡杨蜜酒自养。",
+      "content_core": "胡杨护渠剑塾坐落西荒瑶光绿洲道胡杨古渠镇东头，三排夯土院墙外绕着百株老胡杨，院中既有练剑的黄沙坪，也有摆着旧木桌的蒙学堂。剑塾由几位当年随昭阳剑阁治沙护水的筑基与金丹剑修合立，全门六十余人，日常一手握胡杨灵木短剑清淤补堤、一手握白垩土块教镇上凡童识字算账。门人所修剑诀刚柔相济，出剑能切开塌陷沙石疏通暗河，收势亦能压住狂风免吹折幼苗。剑塾与昭阳剑阁常年互通地下暗河水位简报，却坚持不领大宗津贴，靠帮绿洲葡萄园照看渠闸、秋后酿制胡杨花蜜酒维系丹药与书本开销。塾中收留无家可归的边镇少年时不设资质门槛，严禁弟子因会几手剑术便轻慢种瓜放羊的乡邻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "疏通护持胡杨古渠地下暗河水脉，并替绿洲凡人孩童免费开蒙授字算账。",
+        "practice": "习胡杨灵木短剑与温和土水疏渠诀，强调出剑稳准、力发于腰而不震伤渠壁。",
+        "customs": [
+          "每日晨课先绕古渠巡检五里，清走风吹落叶与淤沙后再回坪练剑",
+          "傍晚土屋亮起麻油灯，附近牧民与瓜农孩童可免费来听识字、珠算与认星防迷路课",
+          "每逢秋分酿成新批胡杨花蜜酒，先分十坛送给镇岳关老哨兵与过境驼队"
+        ],
+        "boundary": "严禁借管水护渠之便偏袒大户截流，绝不以武力干预绿洲镇长老会的水权分摊。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.huyang_guqu_zhen"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "胡杨护渠剑塾",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古渠蒙学剑宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "胡杨蜜酒剑塾",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.camel_bell_escort_hall",
+      "title": "驼铃义勇武坊",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "西荒星驼商道甘泉补给站旁由退伍边军与体修散修合立的正道小武坊，专练长棍重盾与防沙阵步，入夜轮班替散户驼队免费守夜。",
+      "content_core": "驼铃义勇武坊立在西荒星驼商道甘泉补给站北坡，院门挂着一串风吹丁当作响的旧铜驼铃，由几位退伍凡人老边军与赤诚体修散修共同创办。坊中四十余名弟子皆修稳扎稳打的凡法重盾、铁头长棍与沙地合击阵步，不求华丽遁光，唯重气血沉厚与夜战不乱。白日里，弟子替补给站掏沙修井、给疲惫星驼敷治蹄裂；入夜后，坊中挑出六名值夜武师，主动替雇不起大宗护卫的小本驼队围营守夜，驱赶趁黑窥伺驼群的失智沙狼。小商队过意不去时，留下一壶粗茶、两张干馕或几把马料即可，坊主绝不收超出茶饭的银钱。武坊与镇岳武院、赤霄魔殿巡哨均能搭话借火，但严禁弟子卷入商队货价口角，更不准充当豪商压价的打手。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "守望星驼商道甘泉补给站，夜间免费替小本散户驼队值哨防沙狼并协助照料伤驼。",
+        "practice": "主修凡法与灵法铁棍重盾、沙地连环稳步及简易淬体吐纳，强调力沉气足、退守有序。",
+        "customs": [
+          "每日黄昏敲响院门铜驼铃三声，散户驼队闻声即可牵驼入北坡避风坪共宿",
+          "值夜武师只收一碗热茶或两块干馕作酬，遇断粮小商反倒从坊厨分出咸饼相助",
+          "每月十五与路过镇岳武院外门弟子在沙坪切磋棍盾，胜负毕同吃一锅羊肉烩面"
+        ],
+        "boundary": "严禁替富商充当打手逼债或插手商队货价纠纷，亦不准在补给站水源旁演武扬沙。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xingtuo_sandao_bujizhan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "驼铃义勇武坊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "甘泉守夜武坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星驼商道护夜坊",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.jinyang_sand_temper_pavilion",
+      "title": "金阳淬沙枪院",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.jinyang_feng_jianping",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "西荒金阳峰剑坪南麓的正道体修小宗，以温热赤沙埋臂淬骨、专练短枪贴身稳势，常在关外替寒门少年免费喂招纠偏。",
+      "content_core": "金阳淬沙枪院坐落西荒金阳峰迎客剑坪南麓的向阳赤沙坡上，院墙由红砂岩干垒而成，校场中央挖着九座铺满细赤沙的晒沙池。枪院是西荒素有口碑的体修与短枪正道小宗，门下约五十人，主修温和火行淬骨术与七尺贴身短枪。弟子每日午后借烈日晒热的细赤沙埋臂扎马，配以草药油推揉经络，使筋骨强韧却不伤元气。每逢西荒大比或镇岳武院招收外门前两月，枪院几位师兄姐都会带着木头钝枪下到关外集镇，免费替买不起功法玉简的寒门少年喂招、纠正马步与发力毛病，从未要求少年转投本院。枪院门风质朴直爽，明禁以高阶体魄恃强压人，更不准弟子在饮酒后持利刃争勇斗狠。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "传承温和赤沙淬骨与七尺短枪技击，免费替西荒关外寒门少年喂招打基。",
+        "practice": "以晒热细赤沙埋臂淬体、药油活血，配合七尺红缨短枪贴身稳势法，严防盲目伤筋。",
+        "customs": [
+          "大比前两月派弟子赴关外集镇摆木枪桩，寒门少年不拘拜师与否皆可免费请教",
+          "淬沙结束后全院同饮一桶淡盐绿豆汤解暑，外客登门切磋亦同享一碗",
+          "院中比试一律包厚麻布枪头，胜者须替败者指出两处步法破绽"
+        ],
+        "boundary": "严禁恃体魄强横欺凌凡人与初学少年，不得以带刃真枪私斗，亦不向受教少年强索拜师礼。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.jinyang_feng_jianping"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "金阳淬沙枪院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤沙淬骨短枪院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "金阳峰体修小宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "title": "千灯守崖清修院",
+      "category": "sect_force",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "西荒千灯石窟守灯旧巷北崖上的正道小山门，兼修温和火行吐纳与古壁画修护，沙暴夜亮崖顶九盏高风灯指引迷途行旅。",
+      "content_core": "千灯守崖清修院依西荒千灯丹霞岭千灯石窟守灯旧巷北崖开凿，七孔石室藏在赤壁半腰，崖顶立着九根三丈高的铁木高风灯架。清修院属安宁守礼的正道小宗，门下三十余名道人兼修温和火行养息诀与古石窟壁画固彩手艺。平日里，他们调配丹霞矿物颜料与驼胶，细心修补被风沙剥蚀的千年供灯壁画，并替旧巷佛道古龛添油扫灰；每逢大漠沙暴封路或寒夜无月，院中便燃起崖顶九盏裹着云母防风罩的高风灯，灯火隔二十里荒漠仍清晰可辨，引导迷途旅人与商队寻路入巷避风。若有失智荒兽趁夜靠近石窟，守崖弟子敲响三声青铜警钟，协同神火城巡哨一同驱离。清修院严禁售卖石窟古画残片，亦不向避风旅人收取宿费。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "修护千灯石窟千年壁画与古灯龛，沙暴夜点亮崖顶高风灯引导大漠迷途行旅。",
+        "practice": "习温和火行养息诀、矿物颜料固彩术与青铜警钟传音小阵，性情沉静守恒。",
+        "customs": [
+          "沙暴将起前两刻钟必登崖点亮九盏云母高风灯，直至天明风歇方熄",
+          "避风旅人可在石室地窖免费取用温水与旧毡毯，离去时顺手叠好即可",
+          "每年清明公开展示新修壁画临摹册，供四域画师与凡人香客免费观摩"
+        ],
+        "boundary": "严禁剥卖石窟古壁画残片或向避难旅人索取灯油银钱，亦不得借古窟名义私建收费香火堂。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qiandeng_shiku_shoudengxiang"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "千灯守崖清修院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石窟九灯清修院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "丹霞护壁清修小宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.baicao_yaowang_main",
+      "title": "百草药王谷丹房与神农残方院",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮丹穴药谷中立祖庭百草药王谷核心丹房与残方院细制：守进门卸兵与采三留七采药律，校勘神农济世残方与青囊炮制法，不论正魔妖龙一视同仁。",
+      "content_core": "百草药王谷坐落南蛮丹穴药谷核心圣脉药泉之上，谷口石牌坊刻着进门卸兵与见药生仁八字，是五域丹道与医道最高祖庭。谷内百草丹房与神农残方院相依而立，一侧以文火温炉承接炼丹炮制，另一侧专司校勘神农济世真仙遗泽与第七纪青囊客流传的温养炮制古方。入谷采药门人皆须恪守采三留七、谢木培根之律，每采一株多年灵草必留母根与嫩苗并覆回药泉沃土。当代药王医圣沈百草嘴上总嫌登门求丹的大能啰嗦，真遇偏远凡人山村暴发时疫，却甘愿背着旧竹药箱徒步踏过三月泥路而不御剑惊民。药王谷与灵渊青莲宗共护丹穴灵脉及生春谷春分之约，谷中求医问药从不分正魔妖龙，唯按伤病急缓排号，凡强闯丹房或妄图私盗母种者立遭药阵温和请出并记入三祖庭失信册。",
+      "content_secret": "百草丹房最底层的冷石药窖藏着三册炭笔手抄的避洪移根图，细记丹穴深处几株千年古药灵树每隔甲子悄然挪步的水文路径。只有药王谷大药师与灵渊青莲宗守谷长老在春分前合核此图，才敢提前疏挖泄水药沟护住树根，全程绝不向俗世采药人泄出灵树真踪。",
+      "secret_gate": {
+        "profiles": [
+          "macro.region",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.region"
+        ]
+      },
+      "body_json": {
+        "mandate": "研习济世丹道与本草医术，校勘神农残方、守护丹穴药脉并平等救治五域正魔妖龙与凡尘病患。",
+        "practice": "专精造化百艺炼丹与医道本草，依初窥、巧手、大家、宗师、圣手、仙师六重阶位递进，重炮制火候与仁心问诊。",
+        "customs": [
+          "凡跨过丹穴药谷石牌坊者，无论宗门恩怨多深皆须封鞘解兵、拱手肃立",
+          "采药门人严格奉行采三留七、谢木培根守则，采毕须以泉水回浇母根",
+          "每逢春分携药苗与新校解瘴单方赴青鸾百药城，向四域医者与采药人公开讲授"
+        ],
+        "boundary": "严禁炼制害人剧毒与强行透支寿元的偏激丹药，绝不以出身门户或贫富分诊，亦不容私盗生春谷灵草母种。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "百草药王谷丹房与残方院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "药王谷采三留七守则",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "神农残方校勘院",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "丹穴药王仁医祖庭",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.zhixing_linggu_main",
+      "title": "织星灵蛊宗星蝶共生院",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_village",
+      "faction_id": "wy-v09-fac-020",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮句芒林中立雅宗织星灵蛊宗总院细制：以同心伴生契平等相邀培育星蝶灵蛊与织梦灵丝，行听木疏虫礼并主办春分斗蛊宴，严禁炼毒害人。",
+      "content_core": "织星灵蛊宗扎根南蛮句芒林深处的织星蛊寨，吊脚木楼檐下悬着夜风里微闪蓝银光晕的星灯，是造化百艺中专修灵虫与草木平等共生的中立雅宗。外域行旅偶有以讹传讹之辞，实则宗门铁律明禁炼制害人毒虫与强迫驱使生灵。门中每一只星蝶灵蛊都须借同心伴生契平等相邀，待灵蝶自愿落于肩头方成伙伴：星蝶能轻触经脉探察陈年暗伤，吐出的柔和织梦灵丝可替失眠与受惊旅人安神定绪。每年芒种前后，弟子入句芒林行草木共鸣礼，倾听百年古树与山精木灵声息，替老林疏通蛀虫并救护伤幼兽。宗门更与百草药王谷、灵渊青莲宗合办春分万灵百草斗蛊宴，赛制只设三项：比灵虫通晓人意、比助枯花复荣、比替病者缓痛续命，绝不比拼阴毒杀伐。",
+      "content_secret": "织星蛊寨老屋檐下的星丝茧室每隔二三十年会自行凝出几枚淡银星茧，茧壳细纹竟能提前半季映出句芒林外围湿热瘴潮与远海季风的偏移。寨中掌印老蛊师只暗中依茧纹多备解瘴花露分给山民，从不借星茧兜售吉凶占卜，也不向寨外人提起星茧异兆。",
+      "secret_gate": {
+        "profiles": [
+          "macro.region",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.region"
+        ]
+      },
+      "body_json": {
+        "mandate": "践行灵虫与山林草木平等共生之道，育星蝶灵蛊诊治暗伤、护持句芒古林并主持春分斗蛊宴。",
+        "practice": "专修造化百艺灵蛊共生与草木共鸣诀，凭同心伴生契互选灵蝶，以灵丝织梦安神、疏林祛虫。",
+        "customs": [
+          "外客夜宿织星蛊寨常获赠一缕织梦灵丝枕囊，晨起旧伤僵滞多能舒缓三分",
+          "星蝶孵化选伴礼上，由幼蝶自行飞落有缘弟子发间或袖口，绝不强捉强配",
+          "春分斗蛊宴严禁带毒物入场，评判标准唯看仁心、灵性与助草木回春之效"
+        ],
+        "boundary": "严禁炼制夺命毒蛊、以暴力或禁制强迫驱使生灵，亦不得利用织梦灵丝窥窃或篡改他人记忆。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_village"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星灵蛊宗星蝶共生院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星蝶灵蛊培育谱",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "句芒林草木共鸣礼",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "春分斗蛊宴温厚赛制",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.baiyao_free_clinic_hall",
+      "title": "青鸾百药城药王义诊堂",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "百草药王谷常驻青鸾百药城闹市的公开义诊堂，卯开申闭，凡民与寒门散修免费诊病领清瘴汤药，按伤势急缓排号而不论出身。",
+      "content_core": "青鸾百药城药王义诊堂紧邻城中免诊碑煎药坪，由百草药王谷常年派遣八位医道巧手与二十名采药学徒轮班坐诊。义诊堂每日卯时准点卸下门板，檐下铁锅滚着现煎的清瘴安脾汤，供进城脚夫、山民与寒门散修免费盛饮。凡人百姓与低阶散修登堂问诊、抓取常见驱瘴止血草药一律分文不取；唯有身家丰厚的大宗高修求配珍稀续脉成丹时，才按城中药市常价收取灵石以补贴义诊药库。堂内正梁悬着一块急伤先看乌木牌，无论来者是正道名门、魔道游侠还是南蛮妖族小辈，一概按伤势轻重取竹签排号。堂规严禁任何人携出鞘兵器入堂喧哗，更不准高阶修士凭威压挤占凡人病患的诊席。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "在青鸾百药城闹市常设平价与免费医疗窗口，救治山民、旅人与各路伤患修士。",
+        "practice": "以望闻问切配灵气探脉施诊，擅长清解南蛮林瘴、缝接外伤与调理低阶修士行气岔气。",
+        "customs": [
+          "每日卯时煎好三大铁锅免费清瘴热汤，过路脚夫与采药人皆可自取",
+          "诊席按急伤先看乌木牌排号，危重伤患直接抬入后堂竹榻抢救",
+          "学徒离堂前须核清次日草药干湿库存，缺味时先用高修丹费向周边药农现钱补购"
+        ],
+        "boundary": "严禁携未封鞘兵器入堂吵闹或仗修为插队，拒售未经诊脉的烈性猛药，绝不向外人泄漏病患私隐。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青鸾百药城药王义诊堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百药义诊堂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "免诊碑药王诊堂",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "title": "翠江净瘴竹筏门",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮灵渊翠江竹筏总埠旁的水上正道小山门，门人驾青竹长筏穿梭雾峡暗礁，修水木轻身与净瘴竹笛诀，护送采药船并清江面浮木。",
+      "content_core": "翠江净瘴竹筏门倚南蛮灵渊翠江竹筏总埠石坎而建，门前浅湾拴着二十余排绑扎紧密的老毛竹长筏。门中五十余名弟子多是沿江放排船工的后辈，掌门为元婴初期的宽厚老筏师，传授水木踏浪轻身法、撑篙点礁诀与驱散江面湿瘴的竹笛小律。每逢翠江晨雾弥漫或急雨涨水，门人分驾长筏领航，替装满药材的商船与过境凡客探明水下暗石；雨季过后，全门又会义务打捞阻塞航道的朽木枯藤，免得冲毁下游稻田水车。竹筏门岁时得灵渊青莲宗赠予净水符，亦常帮百草药王谷运送成捆晒干药材，航资按总埠公价石牌明码计费，严禁弟子借雾峡险滩坐地加价或拒载急病山民。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "护送商船与采药客安全通过灵渊翠江雾峡暗礁，雨季义务清理江面浮木疏通航道。",
+        "practice": "习水木轻身步、长篙点石卸力法与温和净瘴竹笛小诀，讲究稳筏不惊水底鱼虾。",
+        "customs": [
+          "浓雾日每半个时辰由领航筏吹响短笛报位，提醒来船避开急弯旋涡",
+          "急病山民或赶往青鸾百药城求医的伤患搭筏一律免收船资",
+          "每年立夏后由老筏师带队核对江底暗礁新移石块，重画水势草图贴于总埠木亭"
+        ],
+        "boundary": "严禁借险滩雾天临时抬价勒索船客，亦不得在翠江激流中与他宗斗法掀翻民筏。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_bamboo_raft_pier"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江净瘴竹筏门",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "翠江领航竹筏宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "灵渊净瘴筏师门",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.jiuge_jade_flute_lane",
+      "title": "九歌竹韵小院",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮九歌歌城听琴云梯下的清雅音律正道小宗，采风记录彩云百族古老芦笙竹笛歌谣，创安神驱蚊竹律并免费教孩童吹哨。",
+      "content_core": "九歌竹韵小院落在南蛮九歌歌城听琴云梯最下段的一处翠竹小巷里，竹楼窗台摆满晒干的苦竹笛胚与芦笙簧片。小院属贴近市井的正道音律小宗，门下三十余人虽仰慕高处九歌琴阁的宏雅乐道，却甘愿留在石阶下做彩云百族歌谣的采风人与传唱者。弟子走遍百族村寨，把老艺人哼唱的耕种歌、织锦谣与迎客芦笙曲用工尺谱细心抄录成册，又从中提炼出温和的安神竹笛律与夏夜驱蚊清音。每逢歌城夜市开市，小院弟子就在巷口石阶边坐成一排，免费教山乡孩童削竹哨、认五音，也替旅途劳顿的行客吹一曲宁神短调。院规严禁将音律法诀用于迷魂摄财或挑动争端，抄录百族古曲时须征得原寨老人应允并署明村寨来源。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "采风抄录彩云百族古老芦笙与竹笛民谣，以柔和竹律安神解乏、教化童蒙。",
+        "practice": "习心魂情道基础竹笛与芦笙引气法，侧重清心宁神、驱散夏夜毒蚊而不尚杀伐。",
+        "customs": [
+          "歌城夜市巷口常设免费竹哨摊，孩童凭一首自家乡谣即可换取一支调好音的竹笛",
+          "采录任何一寨古歌必抄双份，正本留赠原寨歌老存念，副本归小院歌谱架",
+          "中秋与花朝夜受邀与百族青年对吹芦笙，不按修为分坐席"
+        ],
+        "boundary": "严禁动用迷魂音律敛财伤人，亦不得擅改原寨祭祖古调或私藏他族不愿外传的私密情歌。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_qin_pavilion_stairs"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九歌竹韵小院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听琴梯下竹笛院",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "彩云百族采风小宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "title": "避瘴守涛剑亭",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.bizhang_fishing_wharf",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮避瘴渔埠礁石坡上的海防正道小宗，修稳浪短剑与海雾辨向法，晨昏登亭望潮鸣螺示警暗礁海寇，护近海渔户归港不摊派供奉。",
+      "content_core": "避瘴守涛剑亭建于南蛮归墟南港西侧避瘴渔埠的高礁坡上，八角石亭迎着咸湿海风，檐角常年挂着一盏防雾鱼油长明灯。剑亭由当年随红莲无羁谷与灵渊青莲宗联手清剿外海凶寇的老剑修创设，全宗四十余人，专修稳浪短剑、海雾听声辨向诀与简易净风护船阵。每日晨昏出海与归港时分，值守弟子登亭望潮，见浓雾将起或海平线浮现陌生寇船帆影，即刻吹响长铜螺示警，并御剑低掠海面护送落单小渔船驶回港湾。剑亭平时靠打磨抗蚀海木剑鞘与替南港商船修补防潮舱壁自给自足，与红莲无羁谷外海巡船常互换水文风讯。门规铁定绝不向寒门渔户摊派供奉，也不允许弟子借护港之名查扣渔船新鲜海获。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "值守避瘴渔埠近海航路，雾天鸣螺导归并协助驱离外海流寇，保近岸渔舟平安。",
+        "practice": "主修稳浪短剑、海雾辨向诀与净风稳船小阵，长于浪尖立身与夜间听风。",
+        "customs": [
+          "每日酉时准点点亮石亭鱼油长明灯，直至最后一艘近海渔船靠岸方减半灯芯",
+          "遇外海强风暴迫近时，全亭弟子下坡帮渔户合抬小船上高滩系缆",
+          "与红莲无羁谷巡海弟子互换外海礁图，共守南港渔路安宁"
+        ],
+        "boundary": "严禁向渔户摊派护航供奉或强购鱼获，绝不越过近海礁带私自挑衅无害海族。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.bizhang_fishing_wharf"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "避瘴守涛剑亭",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "避瘴渔埠海防小宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "南港望潮剑亭",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.nanman.danxue_honey_herb_lodge",
+      "title": "丹穴采蜜护林舍",
+      "category": "sect_force",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_honey_orchard",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮丹穴药谷灵蜜果林西坡的正道小山门，驯养温顺灵蜂授粉、培育耐湿药苗，并向入山采药人免费备置止血青草膏与引路风铃。",
+      "content_core": "丹穴采蜜护林舍藏在南蛮丹穴药谷灵蜜果林西坡，竹编木屋掩在盛开的药花树荫下，檐边整齐安放着数十只刻着安蜂灵纹的楠木蜂箱。护林舍是丹穴外围口碑极佳的正道护林小宗，门下三十余名弟子多出自世代采药山家，专修温润木行催芽诀、驯蜂授粉法与基础草木止血术。每年花季，他们放飞温顺灵蜂替丹穴果林与周边药田授粉，既收得清甜润肺的百花灵蜜，也借蜂群飞向巡查林中是否有枯病死树或暗燃山火。舍门外长年放着一只防雨木匣，里头备着免费止血青草膏、驱蚂蟥药粉与竹制引路风铃，入山采药人可按需自取。护林舍只取每箱蜂蜜的三成，余下留给蜂群过冬，门规严禁围山收路费或采摘未熟幼药。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "驯养温顺灵蜂护林授粉、培育耐湿药苗，并向入山采药人提供基础止血膏与防迷路风铃。",
+        "practice": "习木行催芽润叶诀、安蜂听林法与常见草木外敷疗伤术，贴合山林四时生息。",
+        "customs": [
+          "每次割蜜必留足七成蜂粮供灵蜂越冬，绝不烟熏驱逐蜂群",
+          "舍门防雨木匣每日晨起补足止血草膏与驱虫药包，供采药山民与散修自取",
+          "发现林区朽木生虫或隐患山火时，立放蜂群报信并通知青莲宗与药王谷共护"
+        ],
+        "boundary": "严禁私围公共药山收取采药进山费，不得滥捕野蜂或向商贩倒卖未成熟幼药苗。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_honey_orchard"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "丹穴采蜜护林舍",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵蜜果林护林小宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "丹穴驯蜂育苗舍",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.hanmei_snow_sword_study",
+      "title": "寒梅听雪剑馆",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_ancient_plum_grove",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "北海寒梅渡古梅林畔的正道小剑馆，以梅枝点雪练轻盈剑步，专收北境体弱少年打熬筋骨并授暖身导引法，馆内长燃松炭炉。",
+      "content_core": "寒梅听雪剑馆坐落北海寒梅渡古梅林南缘，厚石墙包着两进红松木屋，堂中终年燃着一口不熄的松炭地火盆。剑馆属温厚守寒的正道小宗，与太微玄冰宫遥相敬重却独立门户，全馆约五十人，掌馆为一位退隐的元婴女剑师。有别于北境偏重凛冽重剑的流派，剑馆主修梅影轻灵步、温脉导引诀与不伤草木的含春剑法，专收北境早年受寒气侵体或筋骨偏弱的少年慢慢打熬根基。每日晨课，弟子先在暖堂练完半个时辰活血导引，再折落雪枯梅枝到梅林空地练步法，力求踏雪留浅印而不折花苞。剑馆平时靠采集落瓣酿制寒梅暖身酒与帮渡口客栈刻制防滑冰纹鞋钉维生，门规严禁弟子运寒剑冻伤林木与路过驯鹿，更不容以冻伤体弱为由驱逐学徒。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "以含春轻灵剑法与温脉导引扶助北境体弱少年打基，护持寒梅渡古梅林安宁。",
+        "practice": "习温脉活血导引、梅影踏雪步与温和含春短剑，先暖气血再练剑锋，严戒寒煞伤身。",
+        "customs": [
+          "晨课前全馆先喝半碗姜汁甜麦粥暖胃，严禁空腹顶寒风练剑",
+          "练剑只用自然折落的干梅枝或木剑，碰落古梅花苞须罚扫院雪三日",
+          "大寒节气向渡口过客免费派发一盏温热的寒梅暖身酒"
+        ],
+        "boundary": "严禁催发死寂寒剑冻坏林木与雪原驯鹿，不得嫌弃体弱学徒慢进，亦不收受强宗贿礼替人代练。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_ancient_plum_grove"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒梅听雪剑馆",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古梅林含春剑馆",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "寒梅渡暖身剑宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.xuanming_warm_hearth_order",
+      "title": "玄冥暖炉护道堂",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_hotspring_street",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "北海霜华不夜城地热温泉长廊深处的正道小山门，兼修地热引脉小阵与铁骨护商拳，冬夜检修导热石渠并替苍雪伤员熬制温骨药浴。",
+      "content_core": "玄冥暖炉护道堂坐落北海北冥雪国霜华不夜城地热温泉长廊北端，青灰石屋顶终年冒着白汽，门前石槽引着一股清暖地热泉水。护道堂由昔年护卫北境商路的体修与地热阵徒合建，全门六十余人，兼修引温石渠小阵与沉稳刚正的铁骨护商拳。每逢极寒大雪连降、冰城街巷石渠易凝霜堵塞，门人便扛着铜撬与暖玉石塞连夜巡渠排堵，保住整条街坊与寒门居舍的地暖不断；苍雪古部冬猎归来若有猎手冻伤筋骨，护道堂免费开放后院三口温骨药浴池并熬制鹿茸驱寒汤。日常开销主要靠替商号押运冰髓货箱与承接商铺温渠保养，仅收平价炭火工费。堂规严禁弟子凭借修渠阵法垄断街区温泉取暖权，亦不准在浴堂内议论客商货底。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "极寒冬夜巡检检修霜华不夜城地热导温石渠，并替苍雪冬猎伤员与冻伤旅人备置温骨药浴。",
+        "practice": "兼修地热引脉小阵、清渠铜工与沉稳铁骨护商拳，重耐寒守夜与实战护民。",
+        "customs": [
+          "凡大雪封街夜必派两班弟子巡查地热石渠，先通寒门矮屋支渠再检商楼",
+          "苍雪古部冬猎伤员与冻僵外乡客入后院泡温骨药浴一律免资",
+          "岁末腊八熬制大锅红枣热羊肉粥，邀全街修渠工匠与守夜更夫共食"
+        ],
+        "boundary": "严禁借管护导热石渠向民居私加暖税或垄断温泉泉眼，绝不替商帮动武强夺摊位。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_hotspring_street"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冥暖炉护道堂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霜华地热护渠堂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北海温骨药浴小宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.foxlight_snow_watch_order",
+      "title": "狐灯引雪清修社",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.foxlight_snow_shelter",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "北海狐灯避风棚旁的守寒正道小宗，善以冰晶罩护松脂暖灯，暴雪天沿驯鹿驿道巡查救护冻僵旅人，与雪原灯狐相安共处。",
+      "content_core": "狐灯引雪清修社依托北海北冥雪国极光坡上的狐灯避风棚而建，圆顶石屋半嵌雪坡背风面，门廊挂着一排以净冰薄壳罩护的松脂长明暖灯。清修社全员仅三十余名清修道人与女冠，与雪原上天生尾泛微光的灯狐群相安共处数百年。门人精研薄冰聚光诀、抗风松脂灯芯制法与雪地听息寻人术；每逢极夜暴雪遮断驯鹿驿道，社中弟子便提着两盏高亮度冰晶暖灯，随熟悉的雪原灯狐沿雪脊巡查三十里，把失温迷路的牧民、商旅与低阶散修背回避风棚灌热姜汤。清修社与太微玄冰宫、孤星魔宗巡山弟子皆常在风雪夜互借炭火，从不问门户之别。社规铁定严禁捕猎灯狐取皮或借冰灯引路索财，凡来避雪者留一句平安口信即可上路。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "维持极光雪坡驯鹿驿道沿线冰晶暖灯不灭，暴雪夜协同灯狐群寻救迷途失温行旅。",
+        "practice": "习冰壳封暖灯法、雪地听息辨位诀与温润护心火吐纳，专为抵御极夜严寒而设。",
+        "customs": [
+          "每晚于石屋窗台摆出一盘烤鱼干与温奶酪，回馈协助寻路的野生雪原灯狐",
+          "暴雪封道时按时辰敲响冰铃出巡，救回旅人先换干袜暖手再供热姜汤",
+          "社中免费向过路驯鹿商队传授雪盲防护与简易雪洞挖法"
+        ],
+        "boundary": "严禁捕伤灯狐与惊扰雪原幼兽，绝不闭门拒收风雪避难者，亦不收取救人谢金。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.foxlight_snow_shelter"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "狐灯引雪清修社",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极光雪坡守灯社",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冰晶暖灯清修小宗",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.beihai.frostsea_pearl_tide_pavilion",
+      "title": "霜海采珠定潮阁",
+      "category": "sect_force",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostsea_pearl_drying_cove",
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "北海北溟寒海霜海晒珠湾高崖上的正道小宗，习闭气寒水法与稳船小阵，替采珠渔船探暗冰裂缝、冰期修避风石堤，严守不采幼贝古训。",
+      "content_core": "霜海采珠定潮阁矗立在北海北溟寒海霜海晒珠湾东侧黑岩崖顶，三层厚木观潮楼面海开窗，门外竖着一根挂满风向冰铃的松木旗杆。阁中四十余名弟子多出身海边采珠渔户，与沧冥道宗素有海信往来，专修闭气抗寒水诀、听冰辨裂法与稳船护堤小阵。每年寒海开冰采珠季，弟子潜入浅海替渔船探明水下新裂暗冰带与暗流涌口，在险处插上红布浮标；入冬浮冰拍岸前，全阁又会协助湾内渔民加固防浪石堤，免得冰排碾碎木船。采珠季所得极少分润仅够置办御寒丹与修楼木料，其余尽归渔户。阁规严守采大留小、休期禁网古训，绝不采挖未成珠的幼蚌，凡在浅湾拾获外海漂流残碑木片，必先拓录交沧冥道宗与公证院核存。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "勘测霜海晒珠湾水下暗冰裂缝与暗流，冰期加固避风石堤并护持北溟渔民平安采珠。",
+        "practice": "习闭气抗寒水诀、听冰辨裂术与简易稳船防撞小阵，水下灵巧而重护生节制。",
+        "customs": [
+          "开冰季每日清晨下海试水温与暗流，在险冰处插红布木标示警渔船",
+          "渔船若遇浮冰围困，全阁鸣号架破冰小艇免费拖船回湾",
+          "采珠只取满岁老蚌，若误捞幼蚌必当场轻放回深水沙床"
+        ],
+        "boundary": "严禁休渔期强行下网或滥采幼蚌，不得私吞外海漂流古碑残器，亦不向渔船私抽暗税。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.frostsea_pearl_drying_cove"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜海采珠定潮阁",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒珠湾定潮小宗",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "北溟探冰护渔阁",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.global.notary_nine_sages_court",
+      "title": "九大圣手公证院与古器择主见证堂",
+      "category": "sect_force",
+      "region": "global",
+      "location_id": "wy-v07-geo-002",
+      "faction_id": "wy-v09-fac-021",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 95,
+      "realm_visibility": 1,
+      "summary_compact": "由九大隐世百艺圣手共推的五域最高公证中枢：执掌重契鉴证、点到为止约战裁判、大宗失范调停及镇界古器择主见证仪轨与判例汇编。",
+      "content_core": "九大圣手公证院与古器择主见证堂设于昆仑问道原青石平坪西侧，由隐世丹圣、剑圣、阵圣、医圣、蛊圣、琴圣、器圣、画圣与情圣诸脉共推轮值，获正道、魔道、中立诸宗及万妖圣庭、东溟龙宫一致信重。公证院专司四项公职：一是鉴证跨阵营百年盟约与稀世典籍借阅重契；二是充任正魔强者与天骄约战裁判，严守点到为止之约，气机将失控前瞬息分势；三是遇大宗生隙或跨域误会酿成兵戎将起时，执白玉公证牌登门调停；四是每逢秘境异动或镇界古器择选护器行走引起疑义，由三位以上圣手同坐见证堂，依心火共鸣与古制核定归属，并把历代经典调停与择主判例汇刻成册备查。公证院严守唯认心火至诚、不偏正魔门户铁律，拒收任何重礼；纵是化神、炼虚大能违约失礼，也会登载失信黑册，遭技艺三祖庭集体闭门谢客。",
+      "content_secret": "见证堂暗壁石匣内另存一卷从不公示的古器微鸣对照录，每回九器择定有缘人并礼成散席后，在场圣手皆须秘记器鸣音高与心火余温互校刻度。每逢半百载盛会揭幕前夕，轮值圣手仅与中天录阁史官暗中比对此录一次，借以察知九器安稳与极远星海灵潮微变。",
+      "secret_gate": {
+        "profiles": [
+          "macro.tiandao",
+          "tiandao_judge",
+          "probe.undercurrent",
+          "council.world"
+        ]
+      },
+      "body_json": {
+        "mandate": "以九大隐世圣手清望主持天下重契鉴证、约战裁判、大宗调停及镇界古器择主见证仪轨。",
+        "practice": "由丹、剑、阵、医、蛊、琴、器、画、情九脉圣手按期轮值，依实物核验、心火感应与判例旧册秉公裁断。",
+        "customs": [
+          "约战双方须在开战前向公证圣手拱手宣读点到为止誓词，裁判鸣玉磬即须立刻收锋",
+          "古器择主见证堂启仪时须有三位不同技艺脉圣手联席在场，当众记录心火共鸣实况",
+          "每五十年昆仑问道大典期间公开陈列历代调停判例精选，供年轻修士引为处世镜鉴"
+        ],
+        "boundary": "严禁收受重贿或因门户亲疏偏袒强宗，绝不私自挪用托证古器，亦不僭越凡国律法干预凡尘政务。"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "九大圣手公证院",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古器择主见证堂",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "圣手公证判例汇编",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "白首证道客公证院",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "sect.global.hundred_arts_evaluation_guild",
+      "title": "五域百艺联合评鉴行会",
+      "category": "sect_force",
+      "region": "global",
+      "location_id": "wy-v07-geo-002",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "三技艺祖庭与两雅宗联袂设立的五域评鉴与录谱公器：主理百艺六重尊号考评、中小山门雅号补录、历代掌教传承谱与风华榜后继空席登记。",
+      "content_core": "五域百艺联合评鉴行会由百草药王谷、天机星阵阁、神火百炼坊三祖庭牵头，联同云裳倾心阙、织星灵蛊宗及四域百艺宗师共设，总署落于昆仑问道原东侧长廊，并在四域主要仙城附设评鉴驿案。行会兼管两桩天下公事：其一，依初窥、巧手、大家、宗师、圣手与仙师六重尊号规制主持日常百艺试艺与昆仑问道大典百艺造化展，不看修为高低与出身贵贱，唯凭成品实效与天地致礼异象颁授印牌；其二，协同四海云驿每十年刊校《五域山门雅号录》《历代掌教传承谱》与《五域风华榜》后继空席册。册中除敬录正道八宗、魔道四擘与中立五宗历代掌教传承，亦细收东苍观云剑庐、青溪吟社、南蛮翠微种药庐、北海冰灯守夜庵、星鲸渔社及四域数百新兴中小山门雅号；风华榜首页则明订常设后继空席，凡心火澄明、武道或百艺崭露头角的散修与山门新锐，经两位公证宗师核实实绩即可随时登册补录。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "mandate": "统筹五域百艺六阶尊号考评，并定期刊校中小山门雅号录、历代掌教传承谱与风华榜后继空席册。",
+        "practice": "以三祖庭与两雅宗宗师合席盲评成品实效，联合四海云驿采录四域山门更替与新锐实绩，全程公开核档。",
+        "customs": [
+          "考评丹药、法宝、阵图、琴谱与灵蛊成品一律隐去作者姓名与门派，只验实用与心火澄明度",
+          "中小山门凡立门满十年、无害民恶行，即可免资向行会递帖登记雅号与护山善举",
+          "风华榜册尾永留空白朱页，寒门散修与小宗后起之秀随时可凭实绩获荐补录"
+        ],
+        "boundary": "严禁买卖百艺尊号印牌或为大宗子弟暗留名额，不得擅删风华榜后继空席，亦绝不把品阶评鉴变成门派高低排名。"
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B11_sect_force",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "五域百艺联合评鉴行会",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "五域山门雅号录",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "历代掌教传承谱",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "风华榜后继空席册",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "sect.dongcang.tianji_xingzhen_main",
+      "dst": "wy-v09-fac-017",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写天机星阵阁星观主坛、二十四灵节气推演历与护城大阵名录"
+    },
+    {
+      "src": "sect.dongcang.tianji_xingzhen_main",
+      "dst": "court.zhongtian.guanxing_calendar_ordinance",
+      "rel": "coordinates_with",
+      "weight": 0.9,
+      "note": "星观主坛常年协同中天观星司推校二十四灵节气与防灾历册"
+    },
+    {
+      "src": "sect.dongcang.tianji_dongzhu_branch",
+      "dst": "sect.dongcang.tianji_xingzhen_main",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "东竹别院归属星观主坛统辖，专司扶风青原护阵检修与算学棋社"
+    },
+    {
+      "src": "sect.dongcang.yunshang_qingxin_main",
+      "dst": "wy-v09-fac-019",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写云裳倾心阙礼乐弈画修习、心火疏导、传灯见证与听泪轩旧例"
+    },
+    {
+      "src": "sect.dongcang.yunshang_qingxin_main",
+      "dst": "heart.dongcang.yunshang_qin_calming",
+      "rel": "practices",
+      "weight": 0.9,
+      "note": "红尘礼乐院以清琴安神与传灯相照救治心火灼身之厄"
+    },
+    {
+      "src": "sect.dongcang.notary_dongcang_court",
+      "dst": "sect.global.notary_nine_sages_court",
+      "rel": "branch_of",
+      "weight": 0.9,
+      "note": "东苍沧澜别院承接九大圣手公证院在水乡与东苍诸宗的日常公证事务"
+    },
+    {
+      "src": "sect.dongcang.bailu_water_sword_pavilion",
+      "dst": "wy-v09-fac-003",
+      "rel": "allied_with",
+      "weight": 0.75,
+      "note": "白鹭听潮剑社与青霄剑宗书信守望，独立护持千镜水国雾航"
+    },
+    {
+      "src": "sect.dongcang.qingzhu_paper_talisman_hall",
+      "dst": "wy-v09-fac-004",
+      "rel": "supplies",
+      "weight": 0.8,
+      "note": "青竹制笺符庐向青溪书城与太虚书院外院供应耐潮护书符笺"
+    },
+    {
+      "src": "sect.dongcang.songyin_crane_tea_lodge",
+      "dst": "wy-v09-fac-003",
+      "rel": "neighbors",
+      "weight": 0.75,
+      "note": "松荫养鹤茶庐毗邻青冥剑域南麓，设路茶棚接济过往行旅"
+    },
+    {
+      "src": "sect.dongcang.fuxiao_shell_tide_pavilion",
+      "dst": "wy-v09-fac-024",
+      "rel": "respects",
+      "weight": 0.8,
+      "note": "拂晓拾贝观澜阁恪守海约，外海漂流古贝拓影并呈听涛城与东溟龙宫"
+    },
+    {
+      "src": "sect.xihuang.shenhuo_bailian_main",
+      "dst": "wy-v09-fac-018",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写神火百炼坊三阶炉谱、万里云舟总坞、器圣问志契与留名铁砧规"
+    },
+    {
+      "src": "sect.xihuang.shenhuo_bailian_main",
+      "dst": "economy.xihuang.shenhuo_forge_pricing",
+      "rel": "governs",
+      "weight": 0.85,
+      "note": "神火主坊遵循公价明码锻兵规制，绝不趁危抬价"
+    },
+    {
+      "src": "sect.xihuang.danxia_meteor_forge_branch",
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "丹霞陨铁分坊为神火百炼坊派驻陨铁沙坪的前哨验铁与修械分所"
+    },
+    {
+      "src": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "神火灵枢机关榫卯院专司万里云舟灵枢检修与绿洲民用机关"
+    },
+    {
+      "src": "sect.xihuang.huyang_spring_guard_sect",
+      "dst": "wy-v09-fac-006",
+      "rel": "allied_with",
+      "weight": 0.8,
+      "note": "胡杨护渠剑塾与昭阳剑阁常年互通绿洲暗河水脉简报"
+    },
+    {
+      "src": "sect.xihuang.camel_bell_escort_hall",
+      "dst": "wy-v09-fac-005",
+      "rel": "friendly_with",
+      "weight": 0.8,
+      "note": "驼铃义勇武坊每月与镇岳武院外门弟子沙坪切磋棍盾并共食羊肉面"
+    },
+    {
+      "src": "sect.xihuang.jinyang_sand_temper_pavilion",
+      "dst": "wy-v09-fac-005",
+      "rel": "supports",
+      "weight": 0.8,
+      "note": "金阳淬沙枪院在大比前常赴关外免费替寒门少年喂招打基"
+    },
+    {
+      "src": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "neighbors",
+      "weight": 0.75,
+      "note": "千灯守崖清修院紧邻神火城，沙暴夜亮高风灯并协防失智荒兽"
+    },
+    {
+      "src": "sect.nanman.baicao_yaowang_main",
+      "dst": "wy-v09-fac-016",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写百草药王谷采三留七采药守则、丹房规制与神农残方校勘院"
+    },
+    {
+      "src": "sect.nanman.baicao_yaowang_main",
+      "dst": "wy-v09-fac-007",
+      "rel": "co_guards",
+      "weight": 0.9,
+      "note": "百草药王谷与灵渊青莲宗共护丹穴药脉与万灵生春谷春分之约"
+    },
+    {
+      "src": "sect.nanman.zhixing_linggu_main",
+      "dst": "wy-v09-fac-020",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写织星灵蛊宗星蝶培育谱、句芒林草木共鸣礼与春分斗蛊宴温厚赛制"
+    },
+    {
+      "src": "sect.nanman.zhixing_linggu_main",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "co_hosts",
+      "weight": 0.9,
+      "note": "织星灵蛊宗与百草药王谷、灵渊青莲宗合办春分万灵百草斗蛊宴"
+    },
+    {
+      "src": "sect.nanman.baiyao_free_clinic_hall",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "branch_of",
+      "weight": 0.95,
+      "note": "青鸾百药城药王义诊堂为百草药王谷常驻闹市的平价与免费医疗窗口"
+    },
+    {
+      "src": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "dst": "wy-v09-fac-007",
+      "rel": "supported_by",
+      "weight": 0.8,
+      "note": "翠江净瘴竹筏门岁时受灵渊青莲宗赠净水符，共护灵渊翠江雾航"
+    },
+    {
+      "src": "sect.nanman.jiuge_jade_flute_lane",
+      "dst": "wy-v09-fac-008",
+      "rel": "neighbors",
+      "weight": 0.8,
+      "note": "九歌竹韵小院位于听琴云梯下，专责采录彩云百族古老芦笙竹笛歌谣"
+    },
+    {
+      "src": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "dst": "wy-v09-fac-015",
+      "rel": "coordinates_with",
+      "weight": 0.85,
+      "note": "避瘴守涛剑亭与红莲无羁谷巡海弟子互换外海礁图，共守南港渔路"
+    },
+    {
+      "src": "sect.nanman.danxue_honey_herb_lodge",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "allied_with",
+      "weight": 0.8,
+      "note": "丹穴采蜜护林舍驯蜂授粉护林，遇林火虫患立报药王谷与青莲宗"
+    },
+    {
+      "src": "sect.beihai.hanmei_snow_sword_study",
+      "dst": "wy-v09-fac-009",
+      "rel": "neighbors",
+      "weight": 0.8,
+      "note": "寒梅听雪剑馆与太微玄冰宫遥相守望，独立护持古梅林与体弱少年"
+    },
+    {
+      "src": "sect.beihai.xuanming_warm_hearth_order",
+      "dst": "wy-v09-fac-009",
+      "rel": "friendly_with",
+      "weight": 0.75,
+      "note": "玄冥暖炉护道堂检修冰城地热石渠，与北境诸宗共防极寒伤民"
+    },
+    {
+      "src": "sect.beihai.foxlight_snow_watch_order",
+      "dst": "wy-v09-fac-014",
+      "rel": "coordinates_with",
+      "weight": 0.8,
+      "note": "狐灯引雪清修社风雪夜巡驿救人，与太微及孤星巡山弟子常互借炭火"
+    },
+    {
+      "src": "sect.beihai.frostsea_pearl_tide_pavilion",
+      "dst": "wy-v09-fac-010",
+      "rel": "allied_with",
+      "weight": 0.85,
+      "note": "霜海采珠定潮阁与沧冥道宗互通北溟寒海冰情，漂流残碑先拓录互核"
+    },
+    {
+      "src": "sect.global.notary_nine_sages_court",
+      "dst": "wy-v09-fac-021",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写隐世圣手公证人制度、九大圣手公证判例汇编与古器择主见证仪轨"
+    },
+    {
+      "src": "sect.global.hundred_arts_evaluation_guild",
+      "dst": "wy-v12-lex-007",
+      "rel": "expands",
+      "weight": 1,
+      "note": "扩写中小山门雅号补录、历代掌教传承谱与风华榜后继空席登记规制"
+    },
+    {
+      "src": "sect.global.hundred_arts_evaluation_guild",
+      "dst": "law.global.hundred_arts_evaluation",
+      "rel": "implements",
+      "weight": 0.95,
+      "note": "五域百艺联合评鉴行会执行百艺六重尊号盲评与昆仑问道大典造化展评鉴"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "天机星阵阁星观主坛",
+      "predicate": "进门规矩",
+      "object": "访客须在石牌坊外封鞘卸兵，只承接护城防灾与航道稳阵校勘而不私布杀阵",
+      "entry_id": "sect.dongcang.tianji_xingzhen_main",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "云裳倾心阙红尘礼乐院",
+      "predicate": "核心铁律",
+      "object": "专修礼乐弈画与心火疏导，严守双向至诚与今生重许，屏绝损人利己邪法",
+      "entry_id": "sect.dongcang.yunshang_qingxin_main",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "神火百炼坊地火主炉与云舟总坞",
+      "predicate": "锻兵古礼",
+      "object": "开炉前须封鞘入坊并问明护持之志，留名铁砧不问灵根出身接纳凡间巧匠",
+      "entry_id": "sect.xihuang.shenhuo_bailian_main",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "百草药王谷丹房与神农残方院",
+      "predicate": "采药守则",
+      "object": "进门卸兵守礼，采药奉行采三留七与谢木培根，求医不分正魔妖龙",
+      "entry_id": "sect.nanman.baicao_yaowang_main",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "织星灵蛊宗星蝶共生院",
+      "predicate": "伴生铁律",
+      "object": "灵蛊须凭同心伴生契平等相邀，斗蛊宴只比灵性、复荣与续命，严禁炼毒害人",
+      "entry_id": "sect.nanman.zhixing_linggu_main",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九大圣手公证院与古器择主见证堂",
+      "predicate": "裁断准则",
+      "object": "唯认心火至诚不偏门户，古器择主见证须三位不同技艺脉圣手联席核录",
+      "entry_id": "sect.global.notary_nine_sages_court",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "五域百艺联合评鉴行会",
+      "predicate": "评鉴与录谱职责",
+      "object": "盲评百艺六重尊号并定期刊校中小山门雅号录、历代掌教传承谱与风华榜后继空席册",
+      "entry_id": "sect.global.hundred_arts_evaluation_guild",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

@@ -1,0 +1,3299 @@
+{
+  "entries": [
+    {
+      "id": "pill.nanman.qingnang_nine_processing_methods",
+      "title": "青囊客南蛮炮制温养九法",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 84,
+      "realm_visibility": 0,
+      "summary_compact": "青囊客留传南蛮的九路药材炮制减毒古法，合疫村洁水隔疫实录与百草药王谷外录药方总目，规定草木辨性配伍与采摘留根之铁律。",
+      "content_core": "百艺兴文纪初叶，医者青囊客背青布药囊行医南蛮瘴岭，在多处疫村推行沸水滤井、病者分碗与草木分温凉的治疫旧规，扭转了昔年专等仙丹而坐视疫疠蔓延的旧习。其留存丹穴药谷的炮制温养九法残篇，分为水漂、露蒸、竹炙、蜜润、酒淬、米炒、霜冻、泥煨与松烟微熏九路，分别针对剧毒菌蕈、寒湿藤皮、燥烈根茎与灵兽骨角减毒存效。百草药王谷丹房与丹穴晒药云台至今照九法开炉：凡入炉灵药须先辨寒热虚实，配齐君臣佐使，严禁生吞猛药强催修为；采药须留三寸根茎与母株，绝不掘绝山脉药带。谷中抄录流传的百草万象匣外录药方目，收录三百余味凡修共用成方，散修持本地采药凭证即可在青鸾百药城免费抄阅基础篇，唯高阶破境与调心主方须经药王谷执事核验医德与修为后方准借读。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace",
+          "loc.nanman.baicao_free_clinic_square",
+          "wy-v07-geo-017"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.baiyao_free_clinic_hall"
+        ],
+        "seasons": [
+          0,
+          1,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青囊客南蛮炮制温养九法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青囊炮制九法",
+          "kind": "alias",
+          "weight": 0.95
+        },
+        {
+          "key": "青囊客疫村实录",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "百草药方总目",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "药王谷历代谷主秘藏的旧木匣内，夹着三页未曾公诸于众的青囊墨迹。墨迹记述当年雨夜草棚对谈之后，这位异乡布衣医者与丹医古圣联手，在生春深谷七株老药树干表皮刻下七道避洪移脉药络暗符，并嘱托巧匠于古匣夹层隐设三枚草木验心锁。凡后世持匣行走欲启最内层救世母方，须以不掺半点私欲的救疫赤诚触动青木药纹，若仅凭强横法力硬剖，匣内生机灵泥便会自动沉入地脉闭锁百年。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "daofa",
+        "ingredients": [
+          "南蛮山野百草与菌蕈根茎",
+          "丹穴晨露与青莲活水",
+          "青冥萤节灵竹筒、百花蜜与陈年米醋"
+        ],
+        "preparation": "依药材寒热毒性分走水漂、露蒸、竹炙、蜜润、酒淬、米炒、霜冻、泥煨、烟熏九路炮制，先去偏毒再定君臣佐使配伍。",
+        "sensation": "经九法调理后的汤剂与丹丸入口平和，寒不伤胃、温不助燥，凡人孩童与各境修士皆可按量承纳。",
+        "limits": [
+          "九法仅减草木偏毒与调和药性，无法把低阶凡草凭空催成高阶破境神丹",
+          "炮制火候或水漂时辰不足时，剧毒药菌残留涩麻之性，服前须以银针与淡米汤试毒",
+          "采药违反留根护带规矩者，百草药王谷药房拒收其料并停授外录新方"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.qingnang_clean_water_plague_pill",
+      "title": "青囊洁水辟疫散",
+      "region": "nanman",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "sect.nanman.baiyao_free_clinic_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "青囊客南蛮疫村救世流传的凡修共用散剂，配沸水滤井与分碗隔离旧规，专治雨季洪涝污浊引起的泄泻与瘴热，价廉易配。",
+      "content_core": "青囊洁水辟疫散是青鸾百药城免诊碑煎药坪常年大锅煎备的救民方，源出青囊客在南蛮雨季疫村亲手定下的治疫简法。此散以潭畔银背香艾、免诊清暑苦根、翠江听礁芦根与晒干赤皮药姜为主料，经青囊米炒法炒去寒凉涩气后细研成青灰药末。每年春夏山洪漫过村井、瘴雾压低谷口时，药王义诊堂的弟子便背竹篓分送各寨：先嘱村人把浑水煮沸沉淀，再取一钱药散冲服，同时让发热泄泻的病患独用碗筷并焚艾熏屋。凡人与炼气修士初染水瘴湿热，连服三剂多半退热止泻；此方贵在防微杜渐、户户买得起，并不耗珍稀灵药，但对元婴以上奇毒或妖煞侵脉无力根治，遇重证仍须急送青鸾百药城会诊。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.cuijiang_terraced_waterlanes"
+        ],
+        "factions": [
+          "sect.nanman.baiyao_free_clinic_hall"
+        ],
+        "seasons": [
+          0,
+          1
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青囊洁水辟疫散",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "洁水辟疫散",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "免诊碑疫散",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "潭畔银背香艾",
+          "免诊清暑苦根",
+          "翠江听礁芦根与青鸾岭赤皮药姜"
+        ],
+        "preparation": "依青囊米炒法以陈米文火慢炒药根去寒，晒脆后同干艾叶、干姜共研细末，油纸分包防潮。",
+        "sensation": "冲沸水后药汤浅褐带艾香，入口先微苦后泛辛暖，饮下片刻腹中寒绞渐松，额头渗出微汗。",
+        "limits": [
+          "必须配煮沸沉淀后的净水冲服，直接冷水吞服药力减半且易伤脾胃",
+          "只治普通水土瘴疠与凡尘时疫，对高阶修士所中异毒与经脉震伤无效",
+          "发烧神昏的重症病患不可单靠此散硬扛，须隔离候医并另配扶正汤剂"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.danxue_dew_steamed_marrow_pill",
+      "title": "露蒸玉髓复脉丹",
+      "region": "nanman",
+      "location_id": "loc.nanman.danxue_herb_drying_terrace",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 3,
+      "summary_compact": "依青囊露蒸法炼制的元婴疗伤重丹，以丹穴玉髓药菌与青鸾朱心参三蒸三晒成丸，专续斗法震碎的经络暗伤，生品有毒须严控火候。",
+      "content_core": "露蒸玉髓复脉丹是百草药王谷专治元婴修士经脉暗裂与骨髓震伤的招牌玄法丹。主药丹穴玉髓药菌生品带有微麻寒毒，单用极易滞塞灵脉；丹师遵照青囊露蒸古法，于芒种后采来鲜菌，以生春青茶露芽滤出的晨露上笼慢蒸，每蒸满一日便移至丹穴晒药云台受朝露阴晾，往复三回尽去菌毒，再合青鸾朱心参、春华鹿茸角胶与温玉象牙蜕粉慢火收丸。元婴修士若因越阶硬拼或法宝反震导致灵脉断续、行功刺痛，含服一枚后药力化作温润白雾顺着受损脉壁缓缓弥合，通常七日可复旧观。此丹讲求细水长流，不可急火催炼，也不许伤者在服药期间强行斗法，否则刚续上的柔脉会再度崩裂并留下陈年旧疾。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.danxue_herb_drying_terrace",
+          "secret.nanman.danxue_warm_dew_grotto"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ],
+        "seasons": [
+          1
+        ],
+        "solarTerms": [
+          8
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "露蒸玉髓复脉丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玉髓复脉丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "丹穴复脉丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "ingredients": [
+          "丹穴玉髓药菌",
+          "青鸾朱心参",
+          "春华鹿茸角与温玉象牙蜕粉"
+        ],
+        "preparation": "以青囊露蒸法用茶露三蒸三晒尽脱玉髓药菌生毒，再配参膏与鹿茸胶以青瓷釜文火收凝成丹。",
+        "sensation": "丹丸乳白带淡红晕，入口即化作清润菌香，受损脉络先微痒后温热舒展，胸口闷痛随之平缓。",
+        "limits": [
+          "未满三蒸三晒的次品残留寒麻余毒，服后反致指尖发木、行气迟滞",
+          "药效发挥需七日静养，期间强行催动高阶法术会撕裂新生脉膜",
+          "金丹以下低阶修士气海偏窄，整枚吞服难以炼化，须由医修化入温粥分五次酌饮"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.walking_bark_miasma_remedy",
+      "title": "挪步树皮清瘴解毒膏",
+      "region": "nanman",
+      "location_id": "secret.nanman.shengchun_equinox_market",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 2,
+      "summary_compact": "采万灵生春谷自然蜕落的避洪药树老皮合青莲净瘴水莲炮制的解毒膏，外敷内服化解南蛮深谷陈年湿瘴与腐疮，严禁活剥古树皮。",
+      "content_core": "挪步树皮清瘴解毒膏出产于万灵生春谷外谷药市与丹穴药谷，专门化解南蛮深山裂谷沉积的陈年湿瘴与毒虫蚀肉疮伤。此膏主材是避洪药树老皮，百草药王谷与灵渊青莲宗立有严规：只准在春分过后拾取古药树移步时自然蜕落在地上的枯鳞老皮，任何持刀活剥树身者立时逐出药市并列入南蛮采药黑册。老皮取回后，依青囊竹炙法填入青冥萤节灵竹筒中隔火慢烘，逼出内藏的清冽树脂，再揉入青莲净瘴水莲花蕊、句芒青珀灵李汁与灵渊净瘴青莲玉细粉，捣成深碧色药膏。金丹后期及元婴修士闯荡毒瘴秘境时，外涂溃疮可拔腐生肌，取黄豆大小冲温水内服可散胸膈紫瘴；唯此膏性偏清凉峻泄，脾胃虚寒者不可连服超过五日。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.shengchun_equinox_market",
+          "secret.nanman.qinglian_mist_lotus_pool"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main",
+          "sect.nanman.qinglian_miasma_lamp_patrol"
+        ],
+        "seasons": [
+          0
+        ],
+        "solarTerms": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "挪步树皮清瘴解毒膏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清瘴解毒膏",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "避洪树皮膏",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "jindan",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "ingredients": [
+          "自然蜕落的避洪药树老皮",
+          "青莲净瘴水莲与句芒青珀灵李",
+          "灵渊净瘴青莲玉粉"
+        ],
+        "preparation": "将自然脱落的老树皮封入萤节灵竹筒依竹炙法逼脂，拌入水莲花蕊与青莲玉粉于石臼慢捣成深碧药膏。",
+        "sensation": "药膏带雨后松木与荷叶清气，涂于疮口初有微凉刺感，半柱香后黑瘴水渗尽，溃处转红收口。",
+        "limits": [
+          "严禁活剥药树树皮，活剥之皮因树灵惊惧而含酸涩怨气，入药反令疮口溃烂难愈",
+          "内服每日不得超过一钱，连服五日须停药调脾，防寒凉过重损及阳气",
+          "只解南蛮湿热瘴气与毒虫腐毒，无法化解北海极寒玄冰煞气"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.shengchun_hundred_herb_catalog_pill",
+      "title": "万象百草匣外录扶元丹",
+      "region": "nanman",
+      "location_id": "secret.nanman.danxue_warm_dew_grotto",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 4,
+      "summary_compact": "百草药王谷据百草万象匣外录古方炼制的化神扶元主丹，严守君臣佐使四层配伍，专补闭关或护民耗空的先天精气，不催强行破境。",
+      "content_core": "万象百草匣外录扶元丹是百草药王谷丹房最重规矩的道法主丹，方名录于历代圣手整理出的匣外药方目首卷。此方最讲究青囊客所立君臣佐使之序：以建木云冠古菌为君固先天元气，以回春蜜藤花为臣舒络生津，以免诊清暑苦根为佐防补过生燥，再以灵鹿甘蕨草为使引药归入丹田。炼丹须由宗师以上丹师在丹穴暖露药窟守炉九日，先后经过露蒸、蜜润与泥煨三道工序，成丹青润有淡金细纹。化神修士若因护持山河、久战救险或闭关推演神通耗尽先天精元，服此丹一月内便可渐复元气，且经脉宽润不留丹垢。此丹重在扶正固本，不能凭空增长境界感悟，也不售与滥杀生灵或囤药哄价的商客。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.danxue_warm_dew_grotto",
+          "loc.nanman.danxue_herb_drying_terrace"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ],
+        "seasons": [
+          0,
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "万象百草匣外录扶元丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "外录扶元丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "百草匣扶元方",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "此丹外传药方只录了四味主辅草木，而百草药王谷密档另记一笔隐秘：每逢十年春分药气大盛之际，若以生春深谷老井底渗出的半滴初生药泉点化丹坯，成丹表面会浮出一道细弱绿芒。这道绿芒与深谷沉眠古圣留下的无形护南脉息隐约呼应，能令濒临枯竭的灵脉苗圃重续生机，唯沈百草与谷内两位太上长老知晓井眼方位，寻常丹徒只当那是丹炉地火偶现的瑞气。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "ingredients": [
+          "建木云冠古菌（君药）",
+          "回春蜜藤花（臣药）",
+          "免诊清暑苦根（佐药）与灵鹿甘蕨草（使药）"
+        ],
+        "preparation": "古菌先经露蒸去寒，蜜藤花蜜润收汁，四味按君臣佐使分时入丹穴暖露药窟玉炉，泥封文火煨炼九昼夜。",
+        "sensation": "丹气清醇如新雨后竹林花露，服下后丹田温厚充盈，倦怠神识渐转清朗，四肢百骸沉稳有力。",
+        "limits": [
+          "四味君臣佐使缺一不可，擅删佐药苦根会导致虚不受补、鼻衄头胀",
+          "仅用于恢复亏空元气与稳固道基，不能直接提升小境界或替代五问山河",
+          "每五年至多服食两枚，过频进补会让丹田灵气浮虚难聚"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.bamboo_roasted_bone_knitting_paste",
+      "title": "竹炙接骨续筋青囊膏",
+      "region": "nanman",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "sect.nanman.baiyao_free_clinic_hall",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 1,
+      "summary_compact": "青囊竹炙与蜜润二法合用的平价外伤接骨膏，用灵竹筒闷炙赤皮药姜与银苔藤芽制成，凡人摔折与筑基修士断骨皆可敷用。",
+      "content_core": "竹炙接骨续筋青囊膏是南蛮山寨采药人、竹筏船夫与散修包袱里的常备外伤膏，源自青囊九法中的竹炙与蜜润两路合用。配膏时取一截鲜砍的青冥萤节灵竹筒，内装切碎的青鸾岭赤皮药姜、句芒银苔藤芽与丹穴百花蜂蜡，封口后埋入炭灰余烬慢炙两个时辰。竹筒内壁渗出的青竹沥与药汁浑然融合，倒出晾温后拌入百脉合缝灵胶，便成色如琥珀的软膏。凡人采药跌崖折骨，或筑基修士历练遇险断筋，先以夹板正骨复位，再摊敷此膏于布巾缠紧，每两日换药一次，肿痛消退颇快且愈后少留阴雨酸痛。此膏专为外敷续骨，切忌未正骨便厚敷，否则错位骨茬粘连反须重新折断复位。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.nanman.cuijiang_bamboo_raft_pier"
+        ],
+        "factions": [
+          "sect.nanman.baiyao_free_clinic_hall",
+          "sect.nanman.cuijiang_bamboo_raft_wanderers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "竹炙接骨续筋青囊膏",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "竹炙接骨膏",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "续筋青囊膏",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "青冥萤节灵竹筒（取鲜竹沥）",
+          "青鸾岭赤皮药姜与句芒银苔藤芽",
+          "丹穴百花蜂蜡与百脉合缝灵胶"
+        ],
+        "preparation": "诸药切碎装入鲜灵竹筒泥封，埋热炭灰竹炙两时辰逼出竹沥，倒出合蜜蜡灵胶搅成琥珀软膏。",
+        "sensation": "膏体微温带生姜辛香与青竹清味，外敷伤处暖而不灼，肿胀青紫逐日消退。",
+        "limits": [
+          "必须先请正骨医修把错位断骨复位固定，再敷此膏，否则错骨粘连反成后患",
+          "仅限外敷，不可内服，创口已有化脓溃烂者须先清毒拔脓再用",
+          "对元婴以上蕴含剑煞或魔雷余劲的碎骨伤势力有未逮，须改用高阶复脉丹"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.jumang_root_spring_detox_dan",
+      "title": "青根泉菖蒲化蛊丹",
+      "region": "nanman",
+      "location_id": "secret.nanman.jumang_ancient_root_spring",
+      "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 3,
+      "summary_compact": "灵渊青莲宗与药王谷共制的解毒化野蛊玄法丹，以青根泉石菖蒲水漂朱砂晶炼成，专逐失控野蛊与毒蕈浊气，不误伤平等共生灵蛊。",
+      "content_core": "青根泉菖蒲化蛊丹是灵渊青莲宗净瘴灯巡与南蛮山寨防备裂谷野虫毒瘴的急救丹。南蛮荒谷偶有吞食毒蕈而失控的野生毒虫钻入行旅皮肉，寻常猛药往往连同修士自身脉息一并攻伐；此丹以句芒青根灵泉秘洞所产石菖蒲为主，辅以经青囊水漂法洗去燥火的丹穴温脉朱砂晶细末，再配青莲净瘴水莲子炼成赤褐丹丸。元婴修士或结伴行商误中荒谷毒虫蚀脉，吞服此丹后菖蒲辛香直走十二经，逼出毒涎并令失控野虫晕伏体外。百草药王谷与织星灵蛊宗曾共同试药校准药性，证实此丹只驱无契野毒，不惊扰修士自愿缔结的星蝶等平等共生灵蛊，但服用前仍须请持蛊者先安抚伴生灵蛊避开药气，免生虚惊。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.jumang_ancient_root_spring",
+          "loc.nanman.cuijiang_terraced_waterlanes"
+        ],
+        "factions": [
+          "sect.nanman.qinglian_miasma_lamp_patrol",
+          "sect.nanman.zhixing_linggu_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青根泉菖蒲化蛊丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "菖蒲化蛊丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青根解野蛊丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "ingredients": [
+          "青根泉石菖蒲",
+          "水漂丹穴温脉朱砂晶",
+          "青莲净瘴水莲子"
+        ],
+        "preparation": "先以青囊水漂法九洗朱砂晶去燥留镇，再与鲜捣石菖蒲汁、水莲子粉同炼成赤褐丹丸。",
+        "sensation": "入口辛芳透窍，舌底微麻，药力走遍四肢百骸时毛孔排出一层淡灰毒汗，胸闷骤轻。",
+        "limits": [
+          "朱砂晶未足九次水漂者含燥火余毒，会引发心悸口干",
+          "此丹专为驱离荒谷野毒与失控毒虫，不可用来强行剥离他人的平等共生灵蛊",
+          "孕期凡妇与阴虚火旺之低阶修士忌服整丸，须减至三分之一配清藕汤送下"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.star_butterfly_dew_soothing_pill",
+      "title": "星蝶银露安魄丹",
+      "region": "nanman",
+      "location_id": "secret.nanman.star_butterfly_cocoon_hollow",
+      "faction_id": "sect.nanman.zhixing_linggu_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 3,
+      "summary_compact": "织星灵蛊宗与药王谷共研的元婴安魂丹，采星蝶银露兰与月纹桑露冷浸成丸，专抚神游受惊或伴生灵契共鸣过频所致眩晕失眠。",
+      "content_core": "星蝶银露安魄丹由织星灵蛊宗星蝶共生院与百草药王谷互换药理后定方，专门调理元婴初期修士初习神游受惊、或与伴生灵兽灵蛊心意共鸣过频引起的头痛眩晕。炼制此丹严禁烈火烘烤，全凭青囊霜冻与露浸法取用星蝶银露兰花瓣、织星月纹桑嫩芽晨露与织梦灵丝滤出的淡银药液，在星蝶栖茧银藤坳的凉玉石钵内冷揉成丸，成丹表面带细微星点光泽。元婴修士神识疲惫、夜里屡见杂梦惊醒时，睡前温水送服一枚，约两刻钟后耳畔杂音渐退，识海平复如月照静塘。此丹药性极柔和，不会钝化神识敏锐度，也不会切断与伴生伙伴的心念感应；但若神魂已经遭高阶神通撕裂缺损，仍须另求补魂重药，不可误以为安眠便算痊愈。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.star_butterfly_cocoon_hollow",
+          "loc.nanman.caiyun_ten_tribes_street"
+        ],
+        "factions": [
+          "sect.nanman.zhixing_linggu_main",
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "星蝶银露安魄丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "银露安魄丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "星蝶安神丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "ingredients": [
+          "星蝶银露兰",
+          "织星月纹桑晨露",
+          "织梦灵丝滤净药液与横断云雾幽兰粉"
+        ],
+        "preparation": "全程避明火，依霜冻冷浸法于凉玉钵内将兰瓣、桑露与药液慢捣收凝，成丸后置瓷瓶阴存。",
+        "sensation": "入口清甜冷润，满口兰草幽香，眉心胀痛很快松弛，片刻便生出安稳睡意。",
+        "limits": [
+          "遇明火炙烤或暴晒会瞬间挥散安魂药韵，须盛于遮光青瓷瓶保存",
+          "仅平复神识疲倦与受惊失眠，无法修补被利器或雷劫劈裂的残缺元神",
+          "服后两个时辰内宜静卧休神，忌立刻御剑疾驰或推演繁复星阵"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.jiuge_osmanthus_voice_pill",
+      "title": "五音木犀润喉通窍丹",
+      "region": "nanman",
+      "location_id": "secret.nanman.jiuge_echo_waterfall_cleft",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 63,
+      "realm_visibility": 4,
+      "summary_compact": "九歌琴阁与药王谷共制的润喉护肺玄法丹，以石琴廊水韵木犀配青珀灵李经米炒蜜润炼成，专治音修与高修长啸震伤声脉肺腑。",
+      "content_core": "五音木犀润喉通窍丹常备于九歌琴阁歌城外院与百族采风队伍的行囊中，专门调理音律修士久演高音曲目，或化神修士催动啸声神通反震所致的咽喉干裂、肺络充血。主料取九歌听瀑五音石罅近旁的水韵木犀花与句芒青珀灵李果肉，佐以丹穴百花蜜和少许九歌听瀑灵桐幼芽，先按青囊米炒法炒去灵李酸涩，再以蜜润法收成拇指大小的淡金含化丹。服时不必吞咽，只含在舌下任其缓慢融化，清甜药津顺咽喉直润肺叶，通常半日即可消去嘶哑血腥气，令气息重新绵长匀净。凡善歌的彩云百族凡人乐师偶有失声，亦可掰取绿豆大小化水慢咽；唯此丹含蜂蜜滋腻，外感风寒痰多者不宜含服。",
+      "bind_json": {
+        "locations": [
+          "secret.nanman.jiuge_echo_waterfall_cleft",
+          "loc.nanman.caiyun_bonfire_plaza"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites",
+          "sect.nanman.jiuge_song_city_music_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "五音木犀润喉通窍丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "木犀润喉丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "九歌通窍含丹",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "ingredients": [
+          "石琴廊水韵木犀",
+          "句芒青珀灵李与丹穴百花蜜",
+          "九歌听瀑灵桐幼芽"
+        ],
+        "preparation": "青珀灵李果肉依米炒法去酸，合水韵木犀花与桐芽以百花蜜慢火收膏，搓成淡金含化丹。",
+        "sensation": "含化时桂花清甜伴微酸回甘，咽喉火辣灼痛迅速退去，吐纳气息清透顺畅。",
+        "limits": [
+          "须舌下慢含待其融化，囫囵吞咽则润喉之效折损七成",
+          "蜂蜜药膏偏润腻，风寒湿痰壅肺者服后会觉胸闷生痰",
+          "只护声脉肺腑，不增音攻威力，亦不能解除神魂惑音类禁制"
+        ]
+      }
+    },
+    {
+      "id": "pill.nanman.redcliff_ember_purge_pill",
+      "title": "赤崖红莲疏火通玄丹",
+      "region": "nanman",
+      "location_id": "loc.nanman.honglian_redcliff_tavern",
+      "faction_id": "sect.nanman.honglian_port_escort_court",
+      "alignment": "mo",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 4,
+      "summary_compact": "红莲无羁谷魔修依青囊酒淬法改良的燥脉疏导道法丹，借南港丹荔与微末红莲铜粉引郁火下行，专解烈功行岔胸痛，阳虚者禁用。",
+      "content_core": "赤崖红莲疏火通玄丹源自红莲无羁谷几位丹修向百草药王谷请教青囊酒淬法后改良的魔门医丹。南蛮魔修多习炽烈身法与焰莲真元，化神中期若在海风潮湿之夜行功过猛，极易令烈火淤塞胸膈，既非寻常寒凉药能强压，强压反会激起真元炸脉。此丹反其道而行，取南港暖潮丹荔肉、避瘴暖眼海灵藻与极微量经酒淬法去毒的赤崖红莲地脉铜粉，以老陈荔枝灵酒淬火收丹，药性温通而不蛮横。化神魔修真元郁滞胸痛时服下一枚，药力顺任督二脉将淤积烈火引入丹田归源，同时借海藻咸润化去燥结，半个时辰内便可恢复收发自如。此丹药性带辛酒热力，素体阳虚畏寒、或已患道心结霜者严禁误服。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.honglian_redcliff_tavern",
+          "loc.nanman.guixu_south_port"
+        ],
+        "factions": [
+          "sect.nanman.honglian_port_escort_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤崖红莲疏火通玄丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红莲疏火丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "赤崖通玄丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "ingredients": [
+          "南港暖潮丹荔",
+          "避瘴暖眼海灵藻",
+          "酒淬赤崖红莲地脉铜粉"
+        ],
+        "preparation": "将地脉铜粉依青囊酒淬法以陈年荔枝酒反复七淬去金毒，再合丹荔浆与海灵藻灰文火成丸。",
+        "sensation": "入口先有烈酒甘香，继而一股暖流冲开胸口堵闷，淤塞真元沿经脉沉归下丹田，浑身轻快。",
+        "limits": [
+          "红莲地脉铜粉分量须严控在毫厘之间，超量会灼伤胃腑与手太阴肺经",
+          "只疏导烈功行岔引起的局部淤火，若属情绪失控的心火灼身须改用退火平燥丹",
+          "阳虚畏寒、久病血亏及修纯冰法门者禁用"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.jingshui_yuanying_mirror_pill",
+      "title": "镜水凝婴固本丹",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.jingshui_mid_reflection_corridor",
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 3,
+      "summary_compact": "金丹圆满叩元婴四问真我时的东苍护脉重丹，以青莲冰丝雪藕、镜水澄琉晶与朱心参炼成，破丹成婴之际固脉稳魂，绝不代考问心。",
+      "content_core": "镜水凝婴固本丹是东苍青霄剑宗与镜水丹师合力定方的破境护道丹，专供金丹圆满修士冲击元婴境与「四问真我」时护持根基。主药取青莲冰丝雪藕通脉生津、丹穴青鸾朱心参养护新婴，再掺入磨至微尘的镜水澄琉晶粉以稳神识映照，成丹澄澈泛微蓝光晕。碎丹成婴刹那，金丹灵力骤然崩散重构，丹田极易被暴涨气机撑裂；提前一柱香服下此丹，柔和药力便在气海外圈结成一层水镜护膜，托住初生元婴不致溃散，纵使问心未过触发前六境缓退律，也能保住金丹圆满修为不坠根基。药王谷与青霄长老皆明言：此丹只护肉身与气海，回答「四问真我」全靠修士直面本心执念，妄图借丹药混过问心者必遭药力滞塞。",
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.jingshui_mid_reflection_corridor",
+          "loc.dongcang.canglan_immortal_city"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水凝婴固本丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "凝婴固本丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "东苍凝婴丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "jindan",
+        "entryPhase": "peak",
+        "grade": "xuanfa",
+        "ingredients": [
+          "青莲冰丝雪藕",
+          "青鸾朱心参",
+          "镜水澄琉晶细粉"
+        ],
+        "preparation": "以镜水活泉洗净澄琉晶研至无声微尘，合雪藕浆与朱心参膏在寒玉丹炉文火凝练七日。",
+        "sensation": "入口清冽甘滑，腹中渐起一片明净水韵，气海奔涌的真元不再刺痛经壁，灵台澄明无躁。",
+        "limits": [
+          "仅护碎丹成婴时的肉身气海与退路根基，绝不替代「四问真我」的本心自证",
+          "须在金丹圆满、真元纯熟后再服，金丹中后期强服只会造成药力郁积反伤气海",
+          "同一修士冲关时只宜服一枚，重服无叠加护脉之效"
+        ]
+      }
+    },
+    {
+      "id": "pill.xihuang.chixiao_embryo_tempering_pill",
+      "title": "赤霄浴火凝婴丹",
+      "region": "xihuang",
+      "location_id": "secret.xihuang.chixiao_redflame_temper_gorge",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 3,
+      "summary_compact": "西荒魔修与体修破元婴专用护道丹，以铁骨锁阳、熄火赤焰锻脉草与火髓石榴炼成，借烈火催血肉蜕换，须配冰泉护脉且不替问心。",
+      "content_core": "赤霄浴火凝婴丹是西荒赤霄魔殿与狂沙武修冲击元婴境的猛烈护道丹，专为血气厚重、走战意体魄一路的金丹圆满修士而设。主药采断戟峡铁骨锁阳与熄火赤焰锻脉草，辅以丹霞火髓石榴籽汁与少许大漠地火精晶水淬液，经赤霄熔砂淬骨峡地火温炉炼成暗赤金丹丸。破境之际，药力骤燃成一股磅礴暖焰洗刷筋骨脏腑，助体修在碎丹瞬间顶住筋脉剧烈扩张的撕裂感，让初生元婴从诞生起便与强健血肉契合无间。西荒长老素来叮嘱：服此丹冲关必在旁备好一桶瑶光冰泉或清凉玉巾，一旦脉温过高立刻外敷退燥；若气血本就亏虚或道心犹疑未决，强吞此丹不仅冲关难成，还会留下炽痛内灼，须休养半年方能再试。",
+      "bind_json": {
+        "locations": [
+          "secret.xihuang.chixiao_redflame_temper_gorge",
+          "loc.xihuang.chixiao_waifang_huanzhanting"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤霄浴火凝婴丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "浴火凝婴丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西荒凝婴丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "jindan",
+        "entryPhase": "peak",
+        "grade": "xuanfa",
+        "ingredients": [
+          "断戟峡铁骨锁阳",
+          "熄火赤焰锻脉草",
+          "丹霞火髓石榴与大漠地火精晶淬液"
+        ],
+        "preparation": "地火精晶先以胡杨甘泉水淬去暴烈火毒，再合锁阳、锻脉草与石榴汁于赤岩炉武火收丸。",
+        "sensation": "丹丸灼手带枣酒辛烈气，吞下后周身血脉鼓动如雷，皮肤泛红发烫，四肢生出强劲撑持力。",
+        "limits": [
+          "仅适用于血气充盈的金丹圆满体修或魔修，阴寒体质与病后初愈者禁服",
+          "冲关时须备冰泉外敷防脉燥，且须有一名同门护法观察脉色",
+          "此丹只护筋骨蜕换，仍须修士亲答「四问真我」方能成婴"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.canglong_huashen_domain_pill",
+      "title": "苍龙松雪化神聚相丹",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.canglong_pine_echo_ravine",
+      "faction_id": "sect.dongcang.tianji_xingzhen_main",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 4,
+      "summary_compact": "元婴圆满叩化神五问山河的东苍道法丹，以苍龙雪松针、扶风松珀芯与夜明石蕨炼制，稳住初凝法相与地脉共鸣，须在开阔山水间服食。",
+      "content_core": "苍龙松雪化神聚相丹由东苍天机星阵阁联合百草药王谷丹师创制，专为元婴圆满修士突破化神境、初凝千丈法相并迎「五问山河」而设。主材采苍龙南坡雪松针、扶风阴沉松珀芯与星观夜明石蕨，配以苍龙青脉镇基石泡出的山泉露，在苍龙松雪回音涧借山风地脉之气慢炼二十一日而成。元婴破化神最险处，在于神识外放牵动百里地脉灵气倒灌，稍有不稳便会震伤元婴；服下此丹后，松珀药气如老松盘根稳住丹田，疏导天地灵机有序汇入法相初胎，令山河映照清晰而不紊乱。此丹必在登高临水、风气流转的开阔坡坪服食，若躲进密不透风的地下石室闷服，地脉共鸣无处宣泄，反会淤塞识海引发头痛眩晕。",
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.canglong_pine_echo_ravine",
+          "secret.dongcang.xingguan_astrolabe_terrace"
+        ],
+        "factions": [
+          "sect.dongcang.tianji_xingzhen_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍龙松雪化神聚相丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "松雪化神丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "苍龙聚相丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "苍龙南坡雪松针",
+          "扶风阴沉松珀芯",
+          "星观夜明石蕨与苍龙镇基石泉露"
+        ],
+        "preparation": "雪松针经霜冻法凝露，合阴沉松珀芯与夜明石蕨汁置青铜丹鼎，借山风活火慢炼二十一日。",
+        "sensation": "入口松香清冷悠长，喉头泛甘，神识外放时山川草木轮廓格外明晰，灵力涌入平稳不冲脉。",
+        "limits": [
+          "须于地脉通畅、视野开阔的山巅或溪坪服食，禁在封闭密室闷关使用",
+          "只缓冲法相初凝时的地脉灵力倒灌，无法替修士悟透「五问山河」与至刚化春之理",
+          "须由宗师以上丹师掌炉，若火候失匀则松珀结块、药力难化"
+        ]
+      }
+    },
+    {
+      "id": "pill.xihuang.yaoguang_huashen_meridian_pill",
+      "title": "瑶光天池化神润脉丹",
+      "region": "xihuang",
+      "location_id": "secret.xihuang.yaoguang_underpool_jade_cavern",
+      "faction_id": "sect.xihuang.zhaoyang_tianchi_sword_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 4,
+      "summary_compact": "昭阳剑阁与药王谷换方炼制的剑修化神护脉丹，用瑶光沙棘、天池羊脂暖玉粉与蜜晶红枣柔化刚烈剑意，防法相刚极易折。",
+      "content_core": "瑶光天池化神润脉丹是西荒昭阳剑阁为本门及西荒剑修突破化神境定制的道法丹。西荒剑修长年沐浴大漠风沙与金阳烈日，剑意刚直凌厉，到了元婴圆满叩化神「五问山河」时，常因剑气太硬而与天地山河柔润之气相冲，导致法相未成先现裂纹。昭阳剑阁先辈特向百草药王谷求教，以瑶光金籽沙棘果油、天池蜜晶红枣肉与磨细的瑶光天池羊脂暖玉粉合炼，辅以胡杨树心甘泉收膏成丸。此丹入脉后并不削弱剑修锋芒，而是替凌厉剑气披上一层柔韧润膜，让刚烈剑意顺着山河风势舒展，化解刚极易折之虞。凡修刀、枪、戟等刚猛兵道者同样适用；但若平日贪多服食燥烈淬体药，须先停药清脉半月再服此丹，免致温润药力被旧燥格拒。",
+      "bind_json": {
+        "locations": [
+          "secret.xihuang.yaoguang_underpool_jade_cavern",
+          "loc.xihuang.jinyang_feng_jianping"
+        ],
+        "factions": [
+          "sect.xihuang.zhaoyang_tianchi_sword_rites"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "瑶光天池化神润脉丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天池化神润脉丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "瑶光润脉丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "瑶光金籽沙棘",
+          "天池蜜晶红枣",
+          "瑶光天池羊脂暖玉细粉"
+        ],
+        "preparation": "蜜晶红枣去核蒸泥，拌入沙棘冷压金油与水飞暖玉细粉，于玉釜文火慢炼十五日成淡金丹丸。",
+        "sensation": "酸甜枣香里透出暖玉微甘，服后原本紧绷发涩的剑脉渐转柔韧，御剑出招收放皆顺手。",
+        "limits": [
+          "服前须停用各类燥烈淬体药半月，否则燥气顶撞暖玉药力易生胸闷",
+          "仅柔化法相凝聚时的刚硬反冲，不代修士感悟至刚化春的化神心境",
+          "羊脂暖玉粉若未水飞至极细，留有砂砾粗粒则伤咽喉"
+        ]
+      }
+    },
+    {
+      "id": "pill.beihai.aurora_lianxu_grotto_pill",
+      "title": "极光凝露炼虚养神丹",
+      "region": "beihai",
+      "location_id": "secret.beihai.beiming_aurora_ice_lotus_valley",
+      "faction_id": "sect.beihai.taiwei_ice_palace_vigil",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 81,
+      "realm_visibility": 5,
+      "summary_compact": "化神圆满叩炼虚六问不麻与辟洞天的北海护道丹，以极光冰莲、凝露晶与玄冥温脉青苔炼成；道心麻木者服之寒涩难咽，自警返尘。",
+      "content_core": "极光凝露炼虚养神丹由北海太微玄冰宫珍藏古方炼制，专为化神圆满修士突破炼虚境、初辟四季洞天并迎「六问不麻」而设。主药采极光冰莲凝露秘坳的极光冰莲花芯与极光凝露晶，配玄冥不冻川温脉青苔调和极寒，再以霜华暖泉雪芽茶汤作引，于冬至极光盛景之时闭炉慢凝四十九日。修士初辟个人小洞天时，识海须承受虚空撕裂与法则重塑的双重震荡；此丹能在识海外围铺开一层清湛极光雾障，护住元神清明，同时借温脉青苔守住胸口一分暖意。尤为奇特的是，若服丹者早已对人间烟火彻底冷漠麻木，此丹入口便会变得奇寒苦涩、难以下咽，玄冰宫前辈常借此反照己心，遇寒涩则立刻罢关下山，赴红尘重寻温情后再谋破境。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.beiming_aurora_ice_lotus_valley",
+          "loc.beihai.beiming_aurora_meadow"
+        ],
+        "factions": [
+          "sect.beihai.taiwei_ice_palace_vigil"
+        ],
+        "seasons": [
+          3
+        ],
+        "solarTerms": [
+          21
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "极光凝露炼虚养神丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "炼虚养神丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "极光炼虚丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "极光冰莲花芯",
+          "极光凝露晶",
+          "玄冥温脉青苔与霜华暖泉雪芽茶汤"
+        ],
+        "preparation": "冬至极光夜以雪芽茶汤溶化极光凝露晶，配冰莲花芯与温脉青苔置寒玉炉阴火凝炼四十九日。",
+        "sensation": "心怀温热者服之清甜微凉、识海澄澈如极光映雪；道心将麻者入口寒苦涩喉，舌底发僵。",
+        "limits": [
+          "入口若现明显寒苦涩喉之象，须立时中止破境，强闯炼虚必致洞天坍缩",
+          "不可漏配玄冥温脉青苔，缺此佐药会令极寒反伤心脉",
+          "仅护初辟洞天时的识海反震，不替修士修成「六问不麻」"
+        ]
+      }
+    },
+    {
+      "id": "pill.beihai.cangming_void_anchoring_pill",
+      "title": "沧冥镇潮炼虚定界丹",
+      "region": "beihai",
+      "location_id": "secret.beihai.cangming_drift_ice_labyrinth",
+      "faction_id": "sect.beihai.cangming_nine_bell_beacon",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 5,
+      "summary_compact": "沧冥道宗专为水脉与海修破炼虚所炼道法丹，以北溟星鲸长带藻、海钟石耳与载星寒鼋旧甲合炼，稳住初辟洞天潮汐界壁防乱流。",
+      "content_core": "沧冥镇潮炼虚定界丹是北海沧冥道宗留给水脉修士、海族大妖与久行四海者冲击炼虚境的稳界重丹。凡水系高修初辟四季洞天，洞天内部常带潮汐涨落之象，若界壁不固，虚空暗流极易掀翻洞天内移栽的灵植药圃与藏书阁。此丹以北溟星鲸长带藻为韧筋、沧冥海钟石耳定声浪，佐以自然蜕落的载星寒鼋旧甲粉与寒海明珠末，借九钟海栈潮信节律分九次添火炼成深蓝丹丸。化神圆满修士于破境定界一刻吞服，药力随真元铺展至洞天四壁，使其如古海堤坝般沉稳承潮，纵然日后在洞天中引活水造湖也不致溃漏。此丹偏向沉厚定界，炼成后须浸在沧冥海盐晶盒内防干裂，且对纯火系燥脉修士相性不合，强服反觉真元沉滞。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.cangming_drift_ice_labyrinth",
+          "loc.beihai.cangming_sea_listening_ferry"
+        ],
+        "factions": [
+          "sect.beihai.cangming_nine_bell_beacon",
+          "sect.beihai.cangming_xuanwu_stele_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧冥镇潮炼虚定界丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "镇潮定界丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "沧冥炼虚丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "北溟星鲸长带藻",
+          "沧冥海钟石耳",
+          "载星寒鼋旧甲粉与寒海明珠末"
+        ],
+        "preparation": "依沧冥九钟潮信分九次添温火，将海藻胶、石耳浆与寒鼋甲粉慢炼收成深蓝圆丹，藏于海盐晶盒。",
+        "sensation": "入口微咸带海苔清气，真元沉稳如深海暗潮，洞天初辟时的虚空拉扯感明显收敛。",
+        "limits": [
+          "仅契合水脉、冰脉与海族化神圆满修士，纯火系功法强服易致气机滞涩",
+          "载星寒鼋旧甲须取自然蜕甲，严禁猎杀寒鼋取生甲",
+          "离开海盐晶盒久置干燥热室会龟裂失灵，开盒后三日内须服食"
+        ]
+      }
+    },
+    {
+      "id": "pill.xihuang.starfall_heti_bloodbone_pill",
+      "title": "坠星合体铸道护身丹",
+      "region": "xihuang",
+      "location_id": "secret.xihuang.starfall_bridge_flora_steles",
+      "faction_id": "sect.xihuang.shenhuo_bailian_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 6,
+      "summary_compact": "炼虚圆满叩合体七问道极的护命道法丹，以坠星残陆星辉花、地火精晶与胡杨古木芯九转炼成，防合道崩裂，一生限服一枚。",
+      "content_core": "坠星合体铸道护身丹是五域炼虚圆满修士冲击合体境时最难求的护命重丹。自合体「七问道极」起，破境不再有前六境那般缓退缓冲，一旦法相、洞天与肉身合道失衡，便有身死道消之危。此丹由西荒神火百炼坊借地火主炉，延请百草药王谷丹圣联手定方：以坠星残陆星辉花镇护道心星火，大漠地火精晶与胡杨硅化古木芯淬固肉身骨脉，佐以磁砂星纹旧甲粉束紧外泄道域，九转慢凝八十一日方成。合道刹那若法相与血肉排斥剧痛、眼看崩裂，此丹化出的星辉金膜能强撑三息生机，替修士争得收束真元、稳住「七问道极」的最后一线转机。此丹药性极沉厚，一名修士终生只宜服一枚，若破境未成侥幸保命，日后再图冲关不可重服，否则陈留金膜反会堵死道域圆融之路。",
+      "bind_json": {
+        "locations": [
+          "secret.xihuang.starfall_bridge_flora_steles",
+          "loc.xihuang.danxia_huoyu_kuangji"
+        ],
+        "factions": [
+          "sect.xihuang.shenhuo_bailian_main",
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "坠星合体铸道护身丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "合体铸道护身丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "坠星合体丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "lianxu",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "坠星残陆星辉花",
+          "大漠地火精晶与胡杨硅化古木芯",
+          "磁砂星纹旧甲粉"
+        ],
+        "preparation": "须圣手丹师借神火百炼坊地火主炉九转文武交替慢炼八十一日，收丹时引星光定纹。",
+        "sensation": "丹身沉重泛金星细芒，吞服后骨髓嗡鸣发热，濒临撕裂的肉身与法相骤感被柔韧金网托住。",
+        "limits": [
+          "一生限服一枚，二次服用会令药膜叠厚堵塞道域灵机",
+          "仅在合道崩裂关头护命争得三息转机，绝不能免除合体「七问道极」生死大考",
+          "须提前三年以温脉药膳调理血肉，仓促临阵吞服易生药力逆冲"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.youyue_heti_soul_guard_pill",
+      "title": "幽月合体守魄凝玄丹",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.youyue_crescent_shadow_pool",
+      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 6,
+      "summary_compact": "幽月魔阁为炼虚圆满魔修破合体所备道法丹，以幽月寒兰、松珀芯与素月消音翎灰入丹，收束杀意暗影反噬而不折魔道锐气。",
+      "content_core": "幽月合体守魄凝玄丹是东苍幽月魔阁为门中炼虚圆满长老渡合体「七问道极」所炼的静魄护道丹。魔修步入炼虚圆满后，洞天法相往往蕴藏极烈情执与幽影锋芒，合道时若任杀意或执念失控倒卷，极易把识海撕裂成两截。幽月丹师采暗峰映月寒潭畔的幽月凝露寒兰，配扶风阴沉松珀芯与自然蜕落的素月消音翎灰，佐以东溟星纹海带盐露，于朔月无风之夜以寒潭石灶慢火炼成墨银丹丸。合道关头含服，药力悄无声息地隔绝外界杂音与心魔诱惑，将散逸的暗影剑意束回丹田本源，守住灵台清醒却不磨钝魔道本色锋芒。此丹须在无风静室借朔夜月色化服，若在白昼烈阳之下或闹市喧哗处服食，寒兰药韵消散极快，守魄之效仅存半数。",
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.youyue_crescent_shadow_pool",
+          "loc.dongcang.bailu_ferry_crossing"
+        ],
+        "factions": [
+          "sect.dongcang.youyue_darkpeak_oath_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽月合体守魄凝玄丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "守魄凝玄丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "幽月合体丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "lianxu",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "ingredients": [
+          "幽月凝露寒兰",
+          "扶风阴沉松珀芯",
+          "素月消音翎灰与东溟星纹海带露"
+        ],
+        "preparation": "朔月夜于暗峰寒潭石灶以玄青岩炉阴火慢炼三十六日，成丹墨银润泽，以暗玉匣封存。",
+        "sensation": "入口冷香清苦，耳边杂念骤静，原本狂躁冲撞的暗影真元收敛成束，胸臆清凉明净。",
+        "limits": [
+          "须于朔夜无风静室服食，烈阳暴晒与喧闹环境会令寒兰守魄之效折半",
+          "只稳住合道时的心念与暗影反噬，不能替代肉身护脉重丹",
+          "素月消音翎仅可取幽月素羽枭自然换羽，伤禽取翎炼出的丹丸带惊惶浊气"
+        ]
+      }
+    },
+    {
+      "id": "pill.zhongtian.kunlun_dacheng_hearth_pill",
+      "title": "昆仑温雪大乘传薪丹",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.kunlun_snow_spring_fold",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 83,
+      "realm_visibility": 7,
+      "summary_compact": "合体圆满叩大乘八问传薪的仙法护道丹，以昆仑问心雪涧茶芯、温雪玉髓与凝云仙晶合炼，护住回哺山河灵机而不损根本寿元。",
+      "content_core": "昆仑温雪大乘传薪丹是合体圆满大能冲击大乘境「八问传薪」时最为珍贵的仙法护道丹，由昆仑温雪古涧采料，必请圣手或仙师级丹师亲手掌炉。合体境修士功成万里道域，欲跨入大乘须将半生道韵化作薪火回哺宗门与天地山河，稍有分寸偏差便会伤及本命寿元与道基。此丹采昆仑问心雪涧茶最嫩芽芯，合昆仑温雪玉髓与微量青霄凝云仙晶，以温雪活泉水慢火炼足百日，成丹雪白微透暖金，一炉至多得三枚。大能于散韵传薪关头含化此丹，药力护住神魂根本与道果源头，令外放的温润道韵绵长滋养后辈与灵脉，自身却不致因过耗本源而枯萎衰朽。此丹从不入市售卖，多由九大圣手公证院与三祖庭按护世功绩酌情赐予或以等值奇药换炼。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.kunlun_snow_spring_fold",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ],
+        "factions": [
+          "wy-v09-fac-016",
+          "sect.global.notary_nine_sages_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "昆仑温雪大乘传薪丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大乘传薪丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "昆仑温雪丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太微丹籍密录记载，炼制温雪传薪丹满九十日开炉探火时，若掌炉圣手将一缕曾护持凡人度劫的旧灯灰吹入丹炉气孔，丹芯深处会凝成一粒不易察觉的雪芯灯印。此印能让大乘大能日后远涉无尽外海迷雾时，与留在四域山门的传薪旧灯维持千里感应，危急时可凭暖意辨明归航方位；外界丹师只照常法炼丹，大多未闻这道隐秘工序。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "heti",
+        "entryPhase": "peak",
+        "grade": "xianfa",
+        "ingredients": [
+          "昆仑问心雪涧茶嫩芽芯",
+          "昆仑温雪玉髓",
+          "青霄凝云仙晶微末"
+        ],
+        "preparation": "圣手以上丹师于昆仑温雪古涧引雪泉活水，文火慢凝百日，每炉至多成丹三枚。",
+        "sensation": "入口茶雪清韵交织暖玉温甘，回哺山河道韵时丹田空而不虚，生机像早春融雪般绵延不断。",
+        "limits": [
+          "须合体圆满且已立下真实传薪之愿者服用，吝惜道韵、不愿惠及后辈者服之药力闭锁不开",
+          "每百年昆仑雪涧玉髓采量有限，严禁竭力开采温雪古涧以凑丹料",
+          "仅护传薪本源不亏，绝不替大能省去「八问传薪」的亲身证道"
+        ]
+      }
+    },
+    {
+      "id": "pill.global.four_domains_dacheng_vein_pill",
+      "title": "四圣同脉大乘护元丹",
+      "region": "global",
+      "location_id": "loc.global.four_sacred_mountains_cloud_passes",
+      "faction_id": "sect.global.notary_nine_sages_court",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 7,
+      "summary_compact": "采东苍雪藕、西荒蜜枣、南蛮建木古菌、北海万年玄冰髓共炼的大乘护元仙法丹，调和五行偏胜承纳道果，四味缺一则药力偏斜。",
+      "content_core": "四圣同脉大乘护元丹是五域丹道最重山河调和的一味仙法重丹，多在四域大宗盟约互助或跨界远行前由圣手开炉共炼。此丹集齐四圣神山药带四方灵珍：东苍青莲冰丝雪藕润木水之脉，西荒天池蜜晶红枣补金火之阳，南蛮建木云冠古菌固厚土生机，北海万年玄冰髓定神魂酷烈，四味药性寒热相克又彼此钳制，须依二十四灵节气寒暑流转分四阶入炉。合体圆满修士若因久居一域而导致体内五行道韵偏枯，冲击大乘时极易受天地反噬；服下此丹后四域灵气在经脉中自成周天循环，助肉身平稳承纳大乘道果。此方讲究四方均衡，四味主药缺一或分量偏斜半分，成丹便会寒热互搏，轻则毁炉，重则伤及服丹者经络。",
+      "bind_json": {
+        "locations": [
+          "loc.global.four_sacred_mountains_cloud_passes",
+          "loc.global.four_realm_passes_markets"
+        ],
+        "factions": [
+          "sect.global.notary_nine_sages_court",
+          "sect.dongcang.four_domains_sect_covenant"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "四圣同脉大乘护元丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "四圣护元丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "四域大乘丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "heti",
+        "entryPhase": "peak",
+        "grade": "xianfa",
+        "ingredients": [
+          "东苍青莲冰丝雪藕与西荒天池蜜晶红枣",
+          "南蛮建木云冠古菌",
+          "北海万年玄冰髓"
+        ],
+        "preparation": "依春夏秋冬四时灵气交替分四次投料，先化玄冰髓与蜜枣调寒热，再合雪藕与古菌慢火凝丹。",
+        "sensation": "丹丸呈四色云纹，入口先凉后温再回甘，体内原本偏枯的五行灵气迅速平顺合流。",
+        "limits": [
+          "四域主药缺一不可，擅用替代灵草会导致寒热相冲炸炉或伤脉",
+          "仅适用于合体圆满冲大乘或大乘稳固五行道果，炼虚以下无法承受玄冰髓与古菌霸道生机",
+          "成丹须在三年内服用，逾时四色云纹散开则调和之功大减"
+        ]
+      }
+    },
+    {
+      "id": "pill.zhongtian.qingxiao_dujie_thunder_guard_pill",
+      "title": "青霄渡劫护脉承雷丹",
+      "region": "zhongtian",
+      "location_id": "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+      "faction_id": "wy-v09-fac-016",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 84,
+      "realm_visibility": 8,
+      "summary_compact": "大乘圆满迎九重飞升天雷前的护体仙法丹，以青霄云针茶、太微引灯星珀与建木老芯温养而成，只护前六重雷伤，不挡后三重试心幻象。",
+      "content_core": "青霄渡劫护脉承雷丹是大乘圆满大能叩渡劫境、直面九重飞升天雷前备下的护体仙法重丹。主药取青霄听松云针茶精魄、太微引灯星珀与自然坠落的建木坠枝老芯，再掺入流光洗星砂滤出的天河净露，由仙师或丹圣在青霄云崖引云雷微电温养四十九日。九重天雷前六重专淬肉身与经脉，雷威足以将寻常法宝震作齑粉；渡劫者在第三重雷落前服下此丹，药力便如柔韧云絮裹护心脉脏腑，将过猛雷劲导向四肢筋骨化为淬体生机，保住生机不致提前断绝。五域前辈皆知此丹边界：它只护前六重实打实的天雷皮肉脉伤，对后三重雷尽之后浮现的试心幻象与「九问永恒」毫无阻隔之力，能否推开天门仍唯系于修士万年不灭的赤子初心。",
+      "bind_json": {
+        "locations": [
+          "secret.zhongtian.qingxiao_cloud_cliff_retreat",
+          "loc.zhongtian.qingxiao_debate_cloud_isle"
+        ],
+        "factions": [
+          "wy-v09-fac-016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄渡劫护脉承雷丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "渡劫承雷丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青霄护脉丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "青霄仙域藏经旧卷留有批注，指出承雷丹在第四十九日受微雷收纹时，若丹师将云崖古松下拾得的半片枯鳞压在炉底，成丹内壁便会多出一缕极淡雷松余温。此余温虽无法驱散渡劫终章的虚无潮影，却能在大能神识濒临滑入冷寂的一瞬，于舌根唤出极轻的松针爆裂焦香，替渡劫者多留半息回望山下送行灯火的清醒时刻。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "dacheng",
+        "entryPhase": "peak",
+        "grade": "xianfa",
+        "ingredients": [
+          "青霄听松云针茶精魄",
+          "太微引灯星珀",
+          "建木坠枝老芯与流光洗星砂天河露"
+        ],
+        "preparation": "由丹圣或仙师于青霄云崖引高空云雷微电温养炉火四十九日，成丹淡青绕银电细纹。",
+        "sensation": "入口清冽微麻，雷霆贯体时胸腹仍觉温和厚实，经脉震痛被柔韧药膜层层卸去。",
+        "limits": [
+          "仅护前六重飞升天雷带来的肉身与经脉重创，对后三重试心幻象与「九问永恒」无任何抵挡作用",
+          "须于第三重天雷落前服食方来得及化开药膜，临到第六重才吞已来不及布满经络",
+          "大乘未至圆满者强服会招引云端雷气提前聚顶，酿成无妄雷厄"
+        ]
+      }
+    },
+    {
+      "id": "pill.global.dujie_mortal_hearth_anchor_pill",
+      "title": "红尘一盏渡劫守真丹",
+      "region": "global",
+      "location_id": "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+      "faction_id": "sect.dongcang.four_domains_sect_covenant",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 8,
+      "summary_compact": "渡劫修士防雷尽幻象迷失的守真仙法丹，反用青莲灵米浆、太微凡春茶露与百花蜜凝成，借朴拙人间五味稳神守心，全无增攻之效。",
+      "content_core": "红尘一盏渡劫守真丹在五域丹谱中独树一帜，并不堆砌惊天奇珍，专为大乘圆满渡劫迎「九问永恒」而设。九重天雷过后，漫天电光骤息，高空陷入令万物归空的静寂幻境，许多大能熬过了雷霆淬体，反倒在无声虚无里忘却来路、险些松开求道之手。此丹取东苍凡农耕种的青莲灵米新浆、太微青灯院凡春茶露、丹穴百花蜜与一粒人间灶盐，仅以极光凝露一滴封住朴拙人间五味，由老丹师以土陶小炉文火慢烘七日。渡劫者于天雷将歇之际含化于舌底，既不暴增半点法力，也不挡一缕雷光，只凭淡淡稻米甜香、粗茶微苦与灶盐咸味牵回凡尘记忆，让大能听见山下亲友点灯送行的呼唤，从容推开天门。此丹贵在诚意，多由渡劫者亲手向故乡农舍讨一捧新米请丹师代炼。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
+          "loc.zhongtian.taiwei_lantern_courtyard"
+        ],
+        "factions": [
+          "sect.dongcang.four_domains_sect_covenant",
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 5,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "红尘一盏渡劫守真丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "渡劫守真丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "红尘守真丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "dacheng",
+        "entryPhase": "peak",
+        "grade": "xianfa",
+        "ingredients": [
+          "东苍新收青莲灵米浆与凡间灶盐一粒",
+          "太微青灯院凡春茶露与丹穴百花蜜",
+          "极光凝露一滴（封味引）"
+        ],
+        "preparation": "以粗陶小炉文火慢烘七日，收膏瞬间滴入极光凝露锁住稻香、茶苦、蜜甜与盐咸，成丹色如暖黄糙米。",
+        "sensation": "含化时舌尖先后涌出米粥暖香、微苦粗茶与淡淡咸甜，神识从虚无冷寂中蓦然落回踏实人间。",
+        "limits": [
+          "全无增强攻伐、回复灵力或硬抗天雷之效，须与护脉承雷丹分时配用",
+          "所取新米与粗茶必出自主家自愿馈赠或公道市买，强索掠夺之料炼出的丹丸失却人间温味",
+          "若渡劫者自己早已鄙薄凡尘、不肯回望来路，含服此丹只觉平淡寡味，起不到定心之用"
+        ]
+      }
+    },
+    {
+      "id": "pill.global.songyan_scorch_cooling_pill",
+      "title": "松烟退火平燥丹",
+      "region": "global",
+      "location_id": "loc.nanman.baicao_free_clinic_square",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 2,
+      "summary_compact": "五域通用的心火灼身急救平燥丹，以苍龙雪松针灰、白鹭清苇芯与青莲水莲炼成，半时辰内稳住燥气，但须停功解结以防三日反扑。",
+      "content_core": "松烟退火平燥丹是百草药王谷面向五域正魔两道公开的急救方，与「灼身初兆与松烟退火散步法」相表里，专治执念过炽引发的轻中度心火灼身。此丹以苍龙南坡雪松针微熏灰、白鹭九节清苇嫩芯与青莲净瘴水莲瓣合炼，辅以星驼沙坡甘草调和药性，金丹初期以上修士皆可备于贴身玉瓶。当修士出现眼眶发烫、听见旁人劝言便心头冒火、指尖真元频频逸散等灼身征候时，温水服下一枚，半个时辰内急促脉跳渐缓，胸腹郁热得以散出。各宗医修在药瓶外必贴醒目红笺：此丹只替人按下燥头、争得冷静光景，服后必须立刻停功散步、远避争锋并找信任故交倾吐心结；若把此丹当成压火利器继续狂修猛进，三日后积压的心火必以倍烈之势反扑。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baicao_free_clinic_square",
+          "loc.dongcang.canglan_immortal_city",
+          "loc.xihuang.huyang_guqu_zhen"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "松烟退火平燥丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "退火平燥丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "平抑心火丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "ingredients": [
+          "苍龙南坡雪松针微熏灰",
+          "白鹭九节清苇芯与青莲净瘴水莲",
+          "星驼沙坡甘草"
+        ],
+        "preparation": "雪松针依青囊松烟微熏法取灰，与清苇芯汁、水莲瓣和甘草膏文火收丸，成丹青灰微凉。",
+        "sensation": "入口淡松烟香带甘草回甜，咽下后眉心与掌心灼热渐消，急促心跳归于平稳。",
+        "limits": [
+          "服后须停功静走、忌再动杀念或强催修为，若只靠压火不解心结，三日内灼身会反扑更烈",
+          "仅缓解轻中度心火灼身，已至真元失控暴走的重症须立刻配护道人传灯稳脉",
+          "不可用于道心结霜患者，寒凉退火药会加重脉冷心僵"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.yunshang_osmanthus_calm_pill",
+      "title": "云裳丹桂敛炽安神丸",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.jingshui_tea_roastery",
+      "faction_id": "sect.dongcang.yunshang_qingxin_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 3,
+      "summary_compact": "云裳倾心阙与东苍丹师合研的平躁医丸，采秋露丹桂、镜水灵茶与幽月寒兰蜜润成丸，专抚情执过炽所致失眠急躁，不去深情只消焦火。",
+      "content_core": "云裳丹桂敛炽安神丸出自东苍云裳倾心阙红尘礼乐院与镜水丹坊的长期合作，专为因相思牵挂、思亲成郁或护人心切而陷于情执过炽的元婴修士调理身心。主料采云裳秋露丹桂花冠、镜水灵茶春芽与幽月凝露寒兰，以青囊蜜润法拌入丹穴百花蜜反复搓揉阴干，不经燥烈猛火，成丸浅褐柔润。修士因念想太急导致整夜难眠、眉心焦躁、真元随悲喜剧烈起伏时，于院中听一曲清琴慢调并温水送服此丸，药力缓缓顺开肝郁胸结，让人得以安稳沉睡一夜，醒来头脑清透。云裳倾心阙立有鲜明医理：此丸绝不削弱或抹去修士心头本来的深情牵挂，只把偏激伤身的焦火敛回温和常度；凡想借药彻底忘情断念者，服此丸绝无效果。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.jingshui_tea_roastery",
+          "loc.dongcang.canglan_immortal_city"
+        ],
+        "factions": [
+          "sect.dongcang.yunshang_qingxin_main"
+        ],
+        "seasons": [
+          2
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "云裳丹桂敛炽安神丸",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "丹桂敛炽丸",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "云裳安神丸",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "ingredients": [
+          "云裳秋露丹桂",
+          "镜水灵茶嫩芽",
+          "幽月凝露寒兰与丹穴百花蜜"
+        ],
+        "preparation": "丹桂与灵茶嫩芽阴干研末，合寒兰汁与百花蜜依蜜润法冷搓成丸，置桂木盒避潮。",
+        "sensation": "嚼之桂香清甜微带茶苦，咽下后胸口紧绷酸胀缓缓散开，心绪归于温和宁静。",
+        "limits": [
+          "只平抑焦躁灼气，绝不抹除或淡化修士本有的深情与记忆",
+          "须避烈酒与辛辣大荤同服，否则酒热冲散寒兰清气",
+          "对已经陷入长期麻木失温的道心结霜无回暖之功"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.qingxiao_eave_warm_frost_pill",
+      "title": "檐灯回春解霜丹",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_city",
+      "faction_id": "sect.dongcang.qingxiao_thirty_six_peaks",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 3,
+      "summary_compact": "青霄剑宗专为闭关苦修渐生道心结霜者备下的回温医丹，以扶风松脂暖髓、剑竹露与青莲灵米醪糟入丹，服后须下山入烟火三日。",
+      "content_core": "檐灯回春解霜丹源自青霄剑宗冬夜添灯旧举，专门救治正道修士闭关过久、戒律绷得太紧而初现道心结霜之症。染此初兆者往往剑法精准无错，却对花开雪落、同门寒暄渐渐没了兴致，指尖常冷、脉象细涩。青霄药堂以扶风墨松脂木暖髓、青冥听风剑竹晨露与农家酿熟的青莲灵米甜醪糟合炼，辅以青鸾岭赤皮药姜丝微提暖气，成丹暖黄带淡淡米酒松香。元婴中期修士服食后，腹中升起一缕类似冬夜炉边烘手般的温和暖意，渐次化开经脉初凝的冷滞。青霄长老定下硬医嘱：凡领此丹者必领一张下山假条，三日内不得摸剑打坐，须去白虹城茶肆坐坐、替凡村修补冬灶或陪同门煮一锅热粥，若吞丹后照旧躲回冰冷石室枯坐，药暖不出半日便会散尽。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_city",
+          "secret.dongcang.qingming_bamboo_sword_hollow"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_thirty_six_peaks"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "檐灯回春解霜丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "回春解霜丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青霄解霜丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "ingredients": [
+          "扶风墨松脂木暖髓",
+          "青冥听风剑竹晨露",
+          "青莲灵米醪糟与赤皮药姜丝"
+        ],
+        "preparation": "以青囊蜜润合泥煨法将松脂暖髓、竹露与灵米甜醪糟封坛慢煨九日，取膏收丹。",
+        "sensation": "入口微甜带松香与醪糟暖气，指尖与后背寒意渐融，久违的饥饿与困意重回身心。",
+        "limits": [
+          "服后三日内须暂离冷殿、步入人间烟火或与亲友同食，枯坐独修则药效尽失",
+          "只治初起至中度道心结霜，高阶深度结霜须转求北海照心暖亭医丹",
+          "心火灼身正炽者严禁误服，暖髓酒气会火上浇油"
+        ]
+      }
+    },
+    {
+      "id": "pill.xihuang.huyang_cooling_oasis_pill",
+      "title": "胡杨甘泉退灼镇脉丹",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 3,
+      "summary_compact": "赤霄魔殿与镇岳武院共用的西荒战后退火营常备丹，以胡杨古渠甘泉、沙坡甘草、沙蜜瓜霜与羚角粉合炼，专镇战后心火失衡。",
+      "content_core": "胡杨甘泉退灼镇脉丹是西荒赤原战后绿洲退火营的常备玄法丹，由赤霄魔殿丹修与镇岳武院军医共同定方，凡守关边卒与魔门悍将皆认此药。大漠恶战或演武久斗之后，西荒修士血脉沸腾、战意未歇，极易滑入心火灼身，表现为掌心滚烫难握兵刃、耳鸣目赤、一言不合便欲拔刀。此丹汲取胡杨古渠树心甘泉煎浓汁，合星驼沙坡甘草、瀚海沙蜜灵瓜霜与瑶光环纹羚角细粉慢火凝丸。服下后先解大漠燥渴，再将游走皮肉间的暴烈余火缓缓镇回下丹田，令紧绷肩背松弛下来。营中军医立有死规：服此丹后的六个时辰内，严禁趁兴与人拼饮天池烈酒，否则酒烈顶散瓜霜凉气，极易醉后旧躁复发。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.huyang_guqu_zhen",
+          "secret.xihuang.huyang_ancient_well_sanctuary"
+        ],
+        "factions": [
+          "sect.xihuang.chixiao_duanji_stele_hall",
+          "sect.xihuang.zhenyue_martial_garrison_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "胡杨甘泉退灼镇脉丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "甘泉退灼丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "西荒退火营丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "ingredients": [
+          "胡杨古渠树心甘泉与星驼沙坡甘草",
+          "瀚海沙蜜灵瓜霜",
+          "瑶光环纹羚角细粉"
+        ],
+        "preparation": "树心甘泉煎浓甘草汁，晾温拌入沙蜜瓜霜与水飞羚角粉，于砂陶药模压制成淡青圆丹。",
+        "sensation": "入口清甘微咸，燥渴焦喉顿解，滚烫掌心与耳畔轰鸣约两刻钟后渐渐退凉。",
+        "limits": [
+          "服药后六个时辰内严禁饮用烈酒，以免酒气冲破退灼药力",
+          "仅镇压战后未歇的急症灼火，深积多年的心结执念仍须同袍对谈或归乡歇息",
+          "瑶光环纹羚角只取老羚自然脱落旧角，活锯取角者西荒医营拒收"
+        ]
+      }
+    },
+    {
+      "id": "pill.xihuang.duanji_ember_thaw_pill",
+      "title": "断戟余温扶心丹",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
+      "faction_id": "sect.xihuang.zhenyue_stele_vigil_camp",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 4,
+      "summary_compact": "西荒边关久戍高修防道心渐冷的扶心道法丹，以断戟峡余烬青石泉、火髓石榴仁与晨曦茶合炼，须与同袍围炉分食方显暖心奇效。",
+      "content_core": "断戟余温扶心丹常见于镇岳武院熄火前哨与断戟峡碑林关坊，专为常年独守边关、送别太多故友而心气渐沉的化神修士预备。久戍荒原的高修未必立刻寒脉冰封，却常在漫长风沙里觉着言语多余、万事提不起劲，正是道心结霜潜滋暗长的苗头。边关丹师取断戟峡余烬青石浸泡的温润泉水，合丹霞火髓石榴仁、金阳赤壁晨曦茶芽与赤沙耐旱红高粱饴糖慢熬收丹，药性沉厚绵长，全无霸道冲劲。化神修士胸口发空发冷时，最妙是拆开油纸，请营中两三位袍泽或过路行商一起围炉烤饼、各分半枚含服，借热茶与闲话引动药暖；前哨老将皆知，若一人独坐暗帐闷头整枚吞下，不仅暖意散得慢，还容易勾起孤寂郁结。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.duanjixia_beilin_guanfang",
+          "loc.xihuang.luojian_gubei_chating"
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_stele_vigil_camp"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "断戟余温扶心丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "余温扶心丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "边关扶心丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "ingredients": [
+          "断戟峡余烬青石泉水",
+          "丹霞火髓石榴仁与金阳赤壁晨曦茶",
+          "赤沙红高粱饴糖"
+        ],
+        "preparation": "以青石温泉煎浓晨曦茶汤，合焙香石榴仁粉与红高粱饴糖慢火收膏搓丸，外裹糯米薄衣。",
+        "sensation": "入口微甜带焙茶焦香与石榴微酸，胸口那股空落冷意慢慢转温，手脚也跟着活泛起来。",
+        "limits": [
+          "宜与袍泽亲友围炉分食佐热茶，独自暗室整枚闷吞反易生孤郁滞气",
+          "只助久戍高修护住胸中暖意，不能治重症寒毒入髓或高阶斗法外伤",
+          "火髓石榴仁性偏温燥，正处战后灼身急症者忌服"
+        ]
+      }
+    },
+    {
+      "id": "pill.beihai.zhaoxin_plum_thaw_pill",
+      "title": "照心寒梅融霜回温丹",
+      "region": "beihai",
+      "location_id": "secret.beihai.zhaoxin_warm_pavilion_gallery",
+      "faction_id": "sect.beihai.taiwei_ice_palace_vigil",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 5,
+      "summary_compact": "北海照心冰窟外暖亭镇亭道法医丹，以雪瓣古梅、玄冥地热暖脉玉粉与灯狐赤霜果慢煨而成，专救炼虚合体深度道心结霜而不伤冰脉。",
+      "content_core": "照心寒梅融霜回温丹是北海太微玄冰宫照心冰窟外雪夜暖亭的镇亭重药，专救炼虚与合体高修因久修寒道、强行闭情或痛失至亲导致的深度道心结霜。深度结霜者常通体冰冷、脉如冬河封冻，普通烈阳热药一入经脉便与冰系真元惨烈相撞，极易震碎原有道基。太微丹师改用温柔融雪之法：采寒梅渡雪瓣古梅花蕊、玄冥地热暖脉玉细粉与灯狐引路赤霜果，以雪灯凝脂灌木文火慢煨二十八日，炼出白里透红的润玉丹丸。服下后药力如早春暖阳轻晒冰面，一寸寸化开胸臆僵寒，让久未流泪或不知冷暖的高修重拾感温之力，同时完好护住其苦修千载的冰法根基。暖亭老规仍不可废：服丹解冻期间须在暖亭守炉烹茶、听路过雪客叙旧七日，切忌刚化开一分暖气便又钻回孤寒冰室。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.zhaoxin_warm_pavilion_gallery",
+          "loc.beihai.hanmei_ancient_plum_grove"
+        ],
+        "factions": [
+          "sect.beihai.taiwei_ice_palace_vigil"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心寒梅融霜回温丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寒梅融霜回温丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "照心暖亭丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "太微玄冰宫暖亭守夜册末页记有一桩隐事：此方原本总在收膏时欠缺一丝活气，直至某岁寒冬，一名踏雪路过的赤袍旧客在暖亭外石阶埋下一坛陈年桂花酒，又随手将半捧未熄炭花弹入丹炉灶膛。此后玄冰宫历代掌炉长老每炼融霜丹，皆会悄悄取一匙暖亭火塘隔夜红灰点化玉粉，唯有宫主与守窟大长老知晓那缕不冷红梅暖意原出正魔相惜旧谊。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "lianxu",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "ingredients": [
+          "寒梅渡雪瓣古梅花蕊",
+          "玄冥地热暖脉玉细粉",
+          "灯狐引路赤霜果"
+        ],
+        "preparation": "以雪灯凝脂灌木薪火慢煨二十八日，赤霜果汁溶入水飞暖脉玉粉与梅蕊膏，成丹白润带淡红丝。",
+        "sensation": "入口冷梅清香后泛出柔和浆果暖意，冰封胸口如闻冰层微裂融水之声，原有冰系灵力毫无震荡。",
+        "limits": [
+          "服丹后七日须居暖亭火炉旁与人叙话烹茶，立刻返回孤寒冰洞会让霜寒再度回凝",
+          "对彻底自绝情念、抗拒一切外援的死结者药力难入灵台，须先由至亲或知己传灯敲开心扉",
+          "灯狐引路赤霜果须留一半在林中供灯狐过冬，过量采摘为北海各宗明令所禁"
+        ]
+      }
+    },
+    {
+      "id": "pill.beihai.guxing_snow_hearth_calming_pill",
+      "title": "孤星暖雪敛锋丹",
+      "region": "beihai",
+      "location_id": "loc.beihai.guxing_cliff_warm_inn",
+      "faction_id": "sect.beihai.guxing_stargaze_stele_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 71,
+      "realm_visibility": 3,
+      "summary_compact": "孤星魔宗专为极夜独修、外冷内灼门人配制的玄法医丹，以照心雪兰、断戟余温参与苍雪青燕麦压丸，兼泄暗郁心火与护极北寒肺。",
+      "content_core": "孤星暖雪敛锋丹出自孤星魔宗幽烛观星碑院，针对北海魔修特有的一种双折磨症状：常年在极夜风雪中孤身练功，表面冷峻少语，胸腹深处却憋着一团发泄不出的郁烈心火，一遇挑衅便险些收不住锋芒。孤星丹师取照心冷香雪兰疏散暗火，配断戟寒原余温参护住久受风雪侵蚀的肺腑寒气，再以苍雪耐寒青燕麦炒粉作托，经青囊米炒与蜜润合制压成灰白药丸。元婴后期修士于极夜风雪封门时服食，既能泄去肺底燥郁，又不会因药性太寒而冻伤经脉。孤星崖壁暖火避风客栈常在柜台常备减量小丸，往来雪客、猎户若因连日暴雪困顿烦躁或受寒咳喘，掌柜也会免费分赠半枚配热姜汤送服。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.guxing_cliff_warm_inn",
+          "loc.beihai.foxlight_snow_shelter"
+        ],
+        "factions": [
+          "sect.beihai.guxing_stargaze_stele_court",
+          "sect.beihai.guxing_cliff_haven_ward"
+        ],
+        "seasons": [
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤星暖雪敛锋丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖雪敛锋丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "孤星平郁丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "yuanying",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "ingredients": [
+          "照心冷香雪兰",
+          "断戟寒原余温参",
+          "苍雪耐寒青燕麦炒粉"
+        ],
+        "preparation": "青燕麦依米炒法炒熟出香，合雪兰汁与余温参膏揉匀压丸，置于玄岩烘箱微焙定形。",
+        "sensation": "入口有麦香微苦与参甘，咽下后咽喉寒痒和胸中闷火一并舒展，眼神不再紧绷刺人。",
+        "limits": [
+          "专治外寒内郁之双象，纯阳大燥或南方湿热瘴气所致急症不宜使用",
+          "凡人雪客与炼气修士仅可减量服四分之一枚，整枚吞服药力偏峻易出大汗",
+          "此丹可暂缓极夜郁结，若魔修长年独居不与同门往来，心火暗结仍会反复滋生"
+        ]
+      }
+    },
+    {
+      "id": "pill.beihai.xuanming_warm_marrow_pill",
+      "title": "玄冥暖玉护心续温丹",
+      "region": "beihai",
+      "location_id": "secret.beihai.xuanming_thermal_jade_cavern",
+      "faction_id": "sect.beihai.xuanming_warm_hearth_order",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 4,
+      "summary_compact": "玄冥暖炉护道堂独门道法医丹，以玄冥温脉青苔、霜华雪芽茶与去芯冰髓晶针草合炼，专治极渊寒气攻心所致的脉冷心僵，须温水化服。",
+      "content_core": "玄冥暖玉护心续温丹由北海玄冥暖炉护道堂秘制，专治化神修士深入玄冰裂谷、冰渊采宝或救人时，遭极渊寒煞直冲心脉引发的脉冷心僵与轻度道心结霜。炼丹时取玄冥地热暖玉冰洞所产温脉青苔与暖脉玉泉水，合霜华暖泉雪芽茶嫩叶，再挑极细的一丝冰髓晶针草外衣作反向引药，使温和暖气能顺利穿透深层冰煞直抵心窍，而不会在寒脉外围就被冻散。丹师炮制冰髓晶针草时必用玉刀剔净其极寒草芯，稍有残留整炉便作废。伤者脱困后，须以温热泉水将此丹化作淡绿药汤趁热慢饮，约一柱香后冰紫唇色渐退，僵硬指节得以回弯；冷吞硬咽则药力凝在胃中难开，延误救治时机。",
+      "bind_json": {
+        "locations": [
+          "secret.beihai.xuanming_thermal_jade_cavern",
+          "loc.beihai.jiyuan_lotus_view_terrace"
+        ],
+        "factions": [
+          "sect.beihai.xuanming_warm_hearth_order"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "玄冥暖玉护心续温丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "护心续温丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "玄冥续温丹",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "ingredients": [
+          "玄冥温脉青苔与地热暖脉玉泉",
+          "霜华暖泉雪芽茶",
+          "去芯冰髓晶针草外衣"
+        ],
+        "preparation": "以玉刀净剔冰髓晶针草寒芯留外衣作引，合温脉青苔与雪芽茶在滑石火炉文火收成翠绿丹丸。",
+        "sensation": "化入温水后汤色澄碧带嫩茶香，顺喉滑下胸膛顿起柔和暖潮，青紫手脚渐复血色。",
+        "limits": [
+          "必须温水化开趁热慢饮，直接干吞或冷水送服则药力僵结胃腑",
+          "炮制时冰髓晶针草芯若未剔净，寒煞反增会加重心脉冻伤",
+          "只救外寒攻心与初起心僵，无解火毒或疗骨伤之功"
+        ]
+      }
+    },
+    {
+      "id": "pill.dongcang.bailu_dual_harmony_pill",
+      "title": "水月同调济火平霜丹",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.bailu_ferry_crossing",
+      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 4,
+      "summary_compact": "正魔双修道侣或气机交冲者共用的阴阳调和道法丹，以雪藕、朱心参与星纹鲤鳞粉炼成，须正魔各出一脉真元共催方得十成全效。",
+      "content_core": "水月同调济火平霜丹相传由百年镜水对剑饮酒的一对正魔丹修故交合议定方，流传于东苍白鹭古渡、青霄外山与幽月暗峰之间。有些正魔道侣合练心法，或高阶修士历百年道争而体内正魔两股真元交冲不休，往往白昼心火灼躁、入夜又转为脉冷结霜，单服寒药或热药皆顾此失彼。此丹以东苍青莲冰丝雪藕润燥、南蛮青鸾朱心参补温，再配自然脱落的镜水星纹旧鲤鳞粉居中调合，炼成半青半绛的双色丹丸。服食时最讲究「双脉共引」：须由修习正道温和心法与魔道炽烈心法的两位修士各渡一缕平和真元入腹化药，青绛双药方能齐发，平复寒热交替之苦；若只凭单人强行运功催动，药效仅存三成，且易向自身原有功法一侧偏斜。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.bailu_ferry_crossing",
+          "secret.dongcang.jingshui_outer_star_shoal"
+        ],
+        "factions": [
+          "sect.dongcang.youyue_darkpeak_oath_court",
+          "sect.dongcang.qingxiao_thirty_six_peaks"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "水月同调济火平霜丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "济火平霜丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "正魔调和丹",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "huashen",
+        "entryPhase": "late",
+        "grade": "daofa",
+        "ingredients": [
+          "东苍青莲冰丝雪藕",
+          "南蛮青鸾朱心参",
+          "镜水星纹旧鲤鳞粉"
+        ],
+        "preparation": "雪藕与朱心参分炉提膏，以旧鲤鳞粉作中隔合炼成半青半绛双色丹丸，避烈光阴存。",
+        "sensation": "入口半边清凉、半边温甜，双脉真元合催时胸腹寒热错乱之感骤平，呼吸绵匀安宁。",
+        "limits": [
+          "须由正魔各执一脉平和真元共催方能发挥十成药效，单人强催仅存三成且易偏燥或偏寒",
+          "严禁在情绪敌对、心存戒备时勉强合催，真元互斥会直接冲毁药力",
+          "镜水星纹旧鲤鳞只取锦鲤自然蜕鳞，捕杀灵鲤者镜水诸坊永不售药"
+        ]
+      }
+    },
+    {
+      "id": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "title": "太微凡春醒麻定锚丹",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 8,
+      "summary_compact": "针对大乘至地仙渐起光阴麻木劫的醒感仙法丹，以太微凡春茶露、忘川彼岸花瓣与烟渚野稻浆酿成，暂醒人间五感，真破劫仍须下凡重游。",
+      "content_core": "太微凡春醒麻定锚丹是中天青霄仙域与昆仑问心亭偶有流传的醒感仙法丹，专为大乘后期、将登人仙或初历地仙漫长岁月而渐生「光阴麻木劫」的高修配制。久居仙境数千载后，草木枯荣与云海日出皆变作司空见惯的旧景，高修往往在不知不觉间对喜怒哀乐失去触感。此丹以太微青灯院凡春茶露、忘川晚霞彼岸花瓣与东苍烟渚野穗母稻浆慢火酿成，成丹不放仙霞异光，只呈朴素灰褐。服下后舌尖先苦后甘，鼻端蓦然浮起雨后湿泥、初蒸新饭与巷口晚炊的气息，令久钝的五感重现鲜明冷暖。太微守院仙师常在赠丹时直言：此丹只作敲门砖，能替人醒神三日，真要彻底破除光阴麻木劫，仍须亲自敛息下凡，在寻常村镇走一遭烟火人间。",
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.taiwei_lantern_courtyard",
+          "loc.zhongtian.wangchuan_qingchen_teahouse"
+        ],
+        "seasons": [
+          0,
+          3
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 5,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B17_pill_medicine",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        {
+          "key": "太微凡春醒麻定锚丹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "凡春醒麻丹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "太微定锚丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": "星穹顶层老茶簿里留着一则隐记：此丹所用茶露并非仙井所汲，而是守灯尊者每隔一甲子托巡游微服使自四域无名凡镇水井打来的一瓢井水，经星穹旧铜壶烧开再兑入茶汤。正因掺进了千家万户洗菜煮粥的寻常井气，彼岸花瓣的晚霞暖意才不至于飘散云端；若是后辈改用仙泉代替，炼出的丹丸便只余清香，再唤不起半缕雨泥炊烟旧味。",
+      "secret_gate": {
+        "profiles": [
+          "probe.undercurrent",
+          "macro.tiandao",
+          "council.world"
+        ]
+      },
+      "category": "pill_medicine",
+      "body_json": {
+        "entryRealm": "dacheng",
+        "entryPhase": "late",
+        "grade": "xianfa",
+        "ingredients": [
+          "太微青灯院凡春茶露",
+          "忘川晚霞彼岸花瓣",
+          "东苍烟渚野穗母稻浆"
+        ],
+        "preparation": "以凡土泥炉文火慢煎野稻浆与凡春茶露，收膏前投入晚霞彼岸花瓣轻搅成灰褐圆丹。",
+        "sensation": "先觉粗茶微苦，继而鼻尖涌出雨后泥土、柴灶炊烟与新米蒸熟的旧味，麻木五感陡然鲜明。",
+        "limits": [
+          "仅暂醒五感三日，绝无法单靠连续服丹彻底免除光阴麻木劫，仍须亲身下凡历世",
+          "改用高阶仙泉替代凡水炼制会彻底丧失雨泥炊烟之味，沦为普通清心茶丸",
+          "大乘以下尚未历漫长光阴之修士服之，仅觉如饮一碗浓米茶，不增修为"
+        ]
+      }
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "pill.nanman.qingnang_nine_processing_methods",
+      "dst": "wy-v05-era-015",
+      "rel": "expands",
+      "weight": 1,
+      "note": "详述青囊客南蛮疫村救世实录、炮制温养九法残篇与百草万象匣外录药方总目"
+    },
+    {
+      "src": "pill.nanman.qingnang_nine_processing_methods",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "stewarded_by",
+      "weight": 1,
+      "note": "百草药王谷丹房奉青囊炮制九法为立房准则，并掌管外录药方目借阅"
+    },
+    {
+      "src": "pill.nanman.qingnang_nine_processing_methods",
+      "dst": "wy-v06-art-009",
+      "rel": "related_to",
+      "weight": 0.9,
+      "note": "外录药方总目与百草万象匣一脉相承，均重辨性减毒与凡修共济"
+    },
+    {
+      "src": "pill.nanman.qingnang_clean_water_plague_pill",
+      "dst": "pill.nanman.qingnang_nine_processing_methods",
+      "rel": "derived_from",
+      "weight": 1,
+      "note": "洁水辟疫散是青囊米炒法与疫村分碗洁水旧规最普及的救民方"
+    },
+    {
+      "src": "pill.nanman.qingnang_clean_water_plague_pill",
+      "dst": "herb.nanman.caiyun_bonfire_mugwort",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以潭畔银背香艾为主料之一，兼供焚艾熏屋防瘴"
+    },
+    {
+      "src": "pill.nanman.qingnang_clean_water_plague_pill",
+      "dst": "herb.nanman.mianzhen_bitter_root",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以免诊清暑苦根经米炒去寒后入散"
+    },
+    {
+      "src": "pill.nanman.qingnang_clean_water_plague_pill",
+      "dst": "heart.nanman.mud_road_healer_vow",
+      "rel": "supports",
+      "weight": 0.85,
+      "note": "丹穴药谷历代医修涉泥救疫时常随身携带此散惠及凡村"
+    },
+    {
+      "src": "pill.nanman.danxue_dew_steamed_marrow_pill",
+      "dst": "herb.nanman.danxue_jade_marrow_mushroom",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "以丹穴玉髓药菌依青囊露蒸法三蒸三晒去毒后入丹"
+    },
+    {
+      "src": "pill.nanman.danxue_dew_steamed_marrow_pill",
+      "dst": "herb.nanman.qingluan_red_core_ginseng",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配青鸾朱心参温补受损经络"
+    },
+    {
+      "src": "pill.nanman.danxue_dew_steamed_marrow_pill",
+      "dst": "ore.nanman.spring_deer_antler",
+      "rel": "crafted_from",
+      "weight": 0.8,
+      "note": "以春华鹿茸角熬胶收凝丹坯"
+    },
+    {
+      "src": "pill.nanman.walking_bark_miasma_remedy",
+      "dst": "herb.nanman.danxue_walking_tree_bark",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "只取自然脱落的避洪药树老皮依竹炙法逼脂成膏"
+    },
+    {
+      "src": "pill.nanman.walking_bark_miasma_remedy",
+      "dst": "herb.nanman.qinglian_miasma_lotus",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配青莲净瘴水莲花蕊增清瘴收疮之效"
+    },
+    {
+      "src": "pill.nanman.walking_bark_miasma_remedy",
+      "dst": "beast.nanman.walking_medicine_trees",
+      "rel": "related_to",
+      "weight": 0.85,
+      "note": "药膏用料须严守不活剥生春挪步古药树灵的采药铁律"
+    },
+    {
+      "src": "pill.nanman.shengchun_hundred_herb_catalog_pill",
+      "dst": "herb.nanman.jianmu_canopy_cloud_fungus",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "以建木云冠古菌为君药固补化神先天精气"
+    },
+    {
+      "src": "pill.nanman.shengchun_hundred_herb_catalog_pill",
+      "dst": "herb.nanman.baihua_nectar_vine",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以回春蜜藤花为臣药舒络生津"
+    },
+    {
+      "src": "pill.nanman.shengchun_hundred_herb_catalog_pill",
+      "dst": "pill.nanman.qingnang_nine_processing_methods",
+      "rel": "derived_from",
+      "weight": 0.95,
+      "note": "载于百草药王谷外录药方总目首卷，严循青囊君臣佐使配伍"
+    },
+    {
+      "src": "pill.nanman.bamboo_roasted_bone_knitting_paste",
+      "dst": "herb.nanman.qingming_lantern_bamboo",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "借鲜砍青冥萤节灵竹筒闷炙逼出竹沥"
+    },
+    {
+      "src": "pill.nanman.bamboo_roasted_bone_knitting_paste",
+      "dst": "herb.nanman.qingluan_pass_ember_ginger",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以青鸾岭赤皮药姜温通伤处瘀血"
+    },
+    {
+      "src": "pill.nanman.bamboo_roasted_bone_knitting_paste",
+      "dst": "ore.global.baimai_spirit_glue",
+      "rel": "crafted_from",
+      "weight": 0.8,
+      "note": "拌入百脉合缝灵胶增强外敷续筋之力"
+    },
+    {
+      "src": "pill.nanman.jumang_root_spring_detox_dan",
+      "dst": "herb.nanman.jumang_root_spring_calamus",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "以青根泉石菖蒲为主药驱逐荒谷失控野毒"
+    },
+    {
+      "src": "pill.nanman.jumang_root_spring_detox_dan",
+      "dst": "ore.nanman.danxue_cinnabar_marrow",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以水漂九次的丹穴温脉朱砂晶镇脉解毒"
+    },
+    {
+      "src": "pill.nanman.star_butterfly_dew_soothing_pill",
+      "dst": "herb.nanman.star_butterfly_silver_orchid",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "采星蝶银露兰冷浸揉丸抚平神识惊悸"
+    },
+    {
+      "src": "pill.nanman.star_butterfly_dew_soothing_pill",
+      "dst": "beast.nanman.star_butterfly_symbiote",
+      "rel": "supports",
+      "weight": 0.85,
+      "note": "专抚与星蝶共生群心意共鸣过频所致眩晕而不伤灵契"
+    },
+    {
+      "src": "pill.nanman.jiuge_osmanthus_voice_pill",
+      "dst": "herb.nanman.jiuge_waterwheel_sweet_osmanthus",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "以石琴廊水韵木犀配蜜润喉护声"
+    },
+    {
+      "src": "pill.nanman.jiuge_osmanthus_voice_pill",
+      "dst": "herb.nanman.jumang_verdant_amber_plum",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以米炒句芒青珀灵李生津润肺"
+    },
+    {
+      "src": "pill.nanman.redcliff_ember_purge_pill",
+      "dst": "herb.nanman.nangang_warm_tide_lychee",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以南港暖潮丹荔肉与陈酒淬炼疏导郁火"
+    },
+    {
+      "src": "pill.nanman.redcliff_ember_purge_pill",
+      "dst": "ore.nanman.honglian_volcanic_copper",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "取微量酒淬赤崖红莲地脉铜粉引滞火下行"
+    },
+    {
+      "src": "pill.dongcang.jingshui_yuanying_mirror_pill",
+      "dst": "realm.global.yuanying_true_self_and_blood_rebirth",
+      "rel": "supports",
+      "weight": 1,
+      "note": "护持金丹圆满碎丹成婴时的肉身气海，不代考四问真我"
+    },
+    {
+      "src": "pill.dongcang.jingshui_yuanying_mirror_pill",
+      "dst": "herb.dongcang.qinglian_xueou",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以青莲冰丝雪藕柔润气海经壁"
+    },
+    {
+      "src": "pill.dongcang.jingshui_yuanying_mirror_pill",
+      "dst": "ore.dongcang.jingshui_mirror_crystal",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以镜水澄琉晶微粉稳定元婴初醒神识"
+    },
+    {
+      "src": "pill.xihuang.chixiao_embryo_tempering_pill",
+      "dst": "herb.xihuang.duanji_suoyang_root",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以断戟峡铁骨锁阳固撑体修破婴血肉蜕换"
+    },
+    {
+      "src": "pill.xihuang.chixiao_embryo_tempering_pill",
+      "dst": "herb.xihuang.xihuo_chiyan_grass",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配熄火赤焰锻脉草强韧筋脉"
+    },
+    {
+      "src": "pill.xihuang.chixiao_embryo_tempering_pill",
+      "dst": "realm.global.zheng_mo_dual_breakthrough_convergence",
+      "rel": "supports",
+      "weight": 0.85,
+      "note": "体现西荒魔修烈火破婴与正道静水凝婴殊途同归"
+    },
+    {
+      "src": "pill.dongcang.canglong_huashen_domain_pill",
+      "dst": "realm.global.huashen_domain_faxing_and_shengtongs",
+      "rel": "supports",
+      "weight": 1,
+      "note": "稳住化神初凝千丈法相时的山河地脉共鸣"
+    },
+    {
+      "src": "pill.dongcang.canglong_huashen_domain_pill",
+      "dst": "herb.dongcang.canglong_xuesong_needle",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "采苍龙南坡雪松针清灵定脉"
+    },
+    {
+      "src": "pill.dongcang.canglong_huashen_domain_pill",
+      "dst": "ore.dongcang.fufeng_sunken_pine_core",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以扶风阴沉松珀芯盘固丹田根基"
+    },
+    {
+      "src": "pill.xihuang.yaoguang_huashen_meridian_pill",
+      "dst": "realm.global.huashen_fifth_inquiry_mercy",
+      "rel": "supports",
+      "weight": 0.95,
+      "note": "柔化西荒剑修刚烈剑意，助渡五问山河防法相刚折"
+    },
+    {
+      "src": "pill.xihuang.yaoguang_huashen_meridian_pill",
+      "dst": "herb.xihuang.yaoguang_shaji_berry",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以瑶光金籽沙棘果油润泽剑脉"
+    },
+    {
+      "src": "pill.xihuang.yaoguang_huashen_meridian_pill",
+      "dst": "ore.xihuang.yaoguang_tianchi_warm_jade",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以水飞瑶光天池羊脂暖玉粉包柔剑锋"
+    },
+    {
+      "src": "pill.beihai.aurora_lianxu_grotto_pill",
+      "dst": "realm.global.lianxu_sixth_inquiry_ice_cave",
+      "rel": "supports",
+      "weight": 1,
+      "note": "护炼虚破境识海清明，且借寒涩口感反警道心麻木"
+    },
+    {
+      "src": "pill.beihai.aurora_lianxu_grotto_pill",
+      "dst": "herb.beihai.aurora_ice_lotus",
+      "rel": "crafted_from",
+      "weight": 1,
+      "note": "以极光冰莲花芯为主药"
+    },
+    {
+      "src": "pill.beihai.aurora_lianxu_grotto_pill",
+      "dst": "ore.beihai.aurora_condensation_dew_crystal",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以极光凝露晶稳固洞天初辟神识"
+    },
+    {
+      "src": "pill.beihai.cangming_void_anchoring_pill",
+      "dst": "realm.global.lianxu_four_seasons_grotto_craft",
+      "rel": "supports",
+      "weight": 0.95,
+      "note": "稳固水脉与海修初辟四季洞天时的潮汐界壁"
+    },
+    {
+      "src": "pill.beihai.cangming_void_anchoring_pill",
+      "dst": "herb.beihai.beiming_whale_kelp",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以北溟星鲸长带藻胶加固洞天四壁"
+    },
+    {
+      "src": "pill.beihai.cangming_void_anchoring_pill",
+      "dst": "ore.beihai.drift_ice_terrapin_scute",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以自然蜕落的载星寒鼋旧甲粉镇定虚空潮浪"
+    },
+    {
+      "src": "pill.xihuang.starfall_heti_bloodbone_pill",
+      "dst": "realm.global.heti_seventh_inquiry_lethal_line",
+      "rel": "supports",
+      "weight": 1,
+      "note": "合体破境涉生死凶险，此丹在合道崩裂关头护命争得三息转机"
+    },
+    {
+      "src": "pill.xihuang.starfall_heti_bloodbone_pill",
+      "dst": "herb.xihuang.starbridge_xinghui_flower",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以坠星残陆星辉花镇守合道星火"
+    },
+    {
+      "src": "pill.xihuang.starfall_heti_bloodbone_pill",
+      "dst": "ore.xihuang.damo_fire_essence",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配大漠地火精晶淬固肉身骨脉"
+    },
+    {
+      "src": "pill.dongcang.youyue_heti_soul_guard_pill",
+      "dst": "realm.global.heti_seventh_inquiry_lethal_line",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "收束魔修合体合道时的暗影与杀意反噬"
+    },
+    {
+      "src": "pill.dongcang.youyue_heti_soul_guard_pill",
+      "dst": "herb.dongcang.youyue_hanlan",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "采幽月凝露寒兰静守灵台"
+    },
+    {
+      "src": "pill.dongcang.youyue_heti_soul_guard_pill",
+      "dst": "ore.dongcang.youyue_owl_mute_quill",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以自然换羽之素月消音翎灰隔绝杂音"
+    },
+    {
+      "src": "pill.zhongtian.kunlun_dacheng_hearth_pill",
+      "dst": "realm.global.dacheng_outer_sea_and_lamp_legacy",
+      "rel": "supports",
+      "weight": 1,
+      "note": "护持合体圆满叩大乘八问传薪时回哺山河而不亏寿元"
+    },
+    {
+      "src": "pill.zhongtian.kunlun_dacheng_hearth_pill",
+      "dst": "herb.zhongtian.kunlun_wenxin_snow_tea",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以昆仑问心雪涧茶嫩芽芯润护道果"
+    },
+    {
+      "src": "pill.zhongtian.kunlun_dacheng_hearth_pill",
+      "dst": "ore.zhongtian.kunlun_warmsnow_jade_marrow",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以昆仑温雪玉髓固守根本生机"
+    },
+    {
+      "src": "pill.global.four_domains_dacheng_vein_pill",
+      "dst": "ore.beihai.wannian_ice_marrow",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "集北海万年玄冰髓同东苍、西荒、南蛮三方至宝共调五行"
+    },
+    {
+      "src": "pill.global.four_domains_dacheng_vein_pill",
+      "dst": "herb.xihuang.tianchi_migu_date",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "取西荒天池蜜晶红枣补金火之阳"
+    },
+    {
+      "src": "pill.zhongtian.qingxiao_dujie_thunder_guard_pill",
+      "dst": "realm.global.dujie_nine_heavens_thunder_and_farewell",
+      "rel": "supports",
+      "weight": 1,
+      "note": "仅护大乘圆满承受前六重飞升天雷的肉身脉伤"
+    },
+    {
+      "src": "pill.zhongtian.qingxiao_dujie_thunder_guard_pill",
+      "dst": "herb.zhongtian.qingxiao_cloud_pine_tea",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以青霄听松云针茶精魄化柔雷劲"
+    },
+    {
+      "src": "pill.zhongtian.qingxiao_dujie_thunder_guard_pill",
+      "dst": "ore.zhongtian.taiwei_lantern_amber",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以太微引灯星珀护住心脉不断"
+    },
+    {
+      "src": "pill.global.dujie_mortal_hearth_anchor_pill",
+      "dst": "realm.global.dujie_silence_tide_heart_mirage",
+      "rel": "supports",
+      "weight": 1,
+      "note": "雷歇幻生时借人间稻香茶味稳住神识不迷于虚无"
+    },
+    {
+      "src": "pill.global.dujie_mortal_hearth_anchor_pill",
+      "dst": "herb.dongcang.qinglian_lingmi_lineage",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "取东苍凡农耕种的青莲灵米新浆作人间药引"
+    },
+    {
+      "src": "pill.global.dujie_mortal_hearth_anchor_pill",
+      "dst": "herb.zhongtian.taiwei_hearth_tea",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以太微青灯院凡春茶露锁住粗茶微苦"
+    },
+    {
+      "src": "pill.global.songyan_scorch_cooling_pill",
+      "dst": "heart.global.scorch_early_remedy",
+      "rel": "supports",
+      "weight": 1,
+      "note": "与松烟退火散步法相表里，专平心火灼身急症"
+    },
+    {
+      "src": "pill.global.songyan_scorch_cooling_pill",
+      "dst": "heart.global.heartfire_scorch_signs",
+      "rel": "related_to",
+      "weight": 0.95,
+      "note": "针对心火灼身辨识录所列目赤脉躁征候施治"
+    },
+    {
+      "src": "pill.global.songyan_scorch_cooling_pill",
+      "dst": "herb.dongcang.bailu_jiuye_reed",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "采白鹭九节清苇嫩芯清泄心肺郁热"
+    },
+    {
+      "src": "pill.dongcang.yunshang_osmanthus_calm_pill",
+      "dst": "heart.dongcang.yunshang_qin_calming",
+      "rel": "supports",
+      "weight": 0.95,
+      "note": "与云裳倾心阙清琴抚燥礼配用，只消焦火不削深情"
+    },
+    {
+      "src": "pill.dongcang.yunshang_osmanthus_calm_pill",
+      "dst": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "以云裳秋露丹桂蜜润舒解情郁"
+    },
+    {
+      "src": "pill.dongcang.qingxiao_eave_warm_frost_pill",
+      "dst": "heart.dongcang.qingxiao_eave_lantern",
+      "rel": "derived_from",
+      "weight": 0.95,
+      "note": "承青霄山门冬夜添灯旧举，配下山入烟火三日医嘱解初起结霜"
+    },
+    {
+      "src": "pill.dongcang.qingxiao_eave_warm_frost_pill",
+      "dst": "heart.global.frost_early_thaw",
+      "rel": "supports",
+      "weight": 0.9,
+      "note": "配合烟火回温俗务法化解正道闭关冷滞"
+    },
+    {
+      "src": "pill.dongcang.qingxiao_eave_warm_frost_pill",
+      "dst": "herb.dongcang.fufeng_songyan_pine",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "采扶风墨松脂木暖髓入丹生温"
+    },
+    {
+      "src": "pill.xihuang.huyang_cooling_oasis_pill",
+      "dst": "heart.xihuang.red_sand_scorch_cooling",
+      "rel": "supports",
+      "weight": 1,
+      "note": "为西荒赤原战后绿洲退火营常备退灼医丹"
+    },
+    {
+      "src": "pill.xihuang.huyang_cooling_oasis_pill",
+      "dst": "herb.xihuang.xingtuo_gancao_root",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以星驼沙坡甘草缓和战后暴烈脉气"
+    },
+    {
+      "src": "pill.xihuang.duanji_ember_thaw_pill",
+      "dst": "herb.xihuang.jinyang_chenxi_tea",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以金阳赤壁晨曦茶合断戟余烬泉水暖心扶志"
+    },
+    {
+      "src": "pill.xihuang.duanji_ember_thaw_pill",
+      "dst": "heart.global.banner_comrade_motif",
+      "rel": "supports",
+      "weight": 0.85,
+      "note": "须与边关袍泽围炉分食方显温心之效"
+    },
+    {
+      "src": "pill.beihai.zhaoxin_plum_thaw_pill",
+      "dst": "heart.beihai.ice_cave_warm_pavilion",
+      "rel": "stewarded_by",
+      "weight": 1,
+      "note": "为照心冰窟外雪夜暖亭常备的深度解霜重丹"
+    },
+    {
+      "src": "pill.beihai.zhaoxin_plum_thaw_pill",
+      "dst": "herb.beihai.hanmei_frost_plum",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "采寒梅渡雪瓣古梅花蕊柔化深度霜寒"
+    },
+    {
+      "src": "pill.beihai.zhaoxin_plum_thaw_pill",
+      "dst": "herb.beihai.foxlight_ember_berry",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配灯狐引路赤霜果唤醒胸口暖意"
+    },
+    {
+      "src": "pill.beihai.guxing_snow_hearth_calming_pill",
+      "dst": "herb.beihai.zhaoxin_quiet_orchid",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以照心冷香雪兰疏泄极夜暗郁心火"
+    },
+    {
+      "src": "pill.beihai.guxing_snow_hearth_calming_pill",
+      "dst": "herb.beihai.halberd_ember_root",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "配断戟寒原余温参温护肺腑防寒伤"
+    },
+    {
+      "src": "pill.beihai.xuanming_warm_marrow_pill",
+      "dst": "herb.beihai.xuanming_warm_moss",
+      "rel": "crafted_from",
+      "weight": 0.95,
+      "note": "采玄冥温脉青苔化解极渊寒煞攻心"
+    },
+    {
+      "src": "pill.beihai.xuanming_warm_marrow_pill",
+      "dst": "herb.beihai.ice_marrow_crystal_grass",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "须净剔冰髓晶针草寒芯，仅留外衣作引药"
+    },
+    {
+      "src": "pill.dongcang.bailu_dual_harmony_pill",
+      "dst": "heart.dongcang.mirror_water_sword_toast",
+      "rel": "derived_from",
+      "weight": 0.9,
+      "note": "源自镜水对剑饮酒的正魔丹修故交合议定方"
+    },
+    {
+      "src": "pill.dongcang.bailu_dual_harmony_pill",
+      "dst": "ore.dongcang.jingshui_carp_scale",
+      "rel": "crafted_from",
+      "weight": 0.85,
+      "note": "以自然蜕落的星纹旧鲤鳞粉居中调合寒热"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "dst": "realm.zhongtian.time_numbness_mortal_walk_remedy",
+      "rel": "supports",
+      "weight": 1,
+      "note": "暂醒高修五感三日，作重走人间破光阴麻木劫的敲门砖"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "dst": "heart.global.longevity_numbness_trial",
+      "rel": "related_to",
+      "weight": 0.95,
+      "note": "呼应长生麻木劫与人间定锚旧习"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "dst": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "采忘川晚霞彼岸花瓣留存人间暖韵"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "dst": "herb.dongcang.qinglian_fudi_wildrice",
+      "rel": "crafted_from",
+      "weight": 0.9,
+      "note": "以东苍烟渚野穗母稻浆唤回炊烟谷香"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "青囊客南蛮炮制温养九法",
+      "predicate": "九路炮制与采药铁律",
+      "object": "分水漂、露蒸、竹炙、蜜润、酒淬、米炒、霜冻、泥煨与松烟微熏九路减毒存效，采药须留三寸根茎与母株",
+      "entry_id": "pill.nanman.qingnang_nine_processing_methods",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青囊洁水辟疫散",
+      "predicate": "治疫使用前提",
+      "object": "须配煮沸沉淀后的净水冲服并推行病者分碗隔离，只治普通水土瘴疠而不可替代高阶奇毒解药",
+      "entry_id": "pill.nanman.qingnang_clean_water_plague_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "挪步树皮清瘴解毒膏",
+      "predicate": "采料红线",
+      "object": "只准拾取避洪药树春分移步时自然蜕落的枯鳞老皮，严禁活剥古树树皮",
+      "entry_id": "pill.nanman.walking_bark_miasma_remedy",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镜水凝婴固本丹",
+      "predicate": "破境作用边界",
+      "object": "仅护碎丹成婴时的肉身气海与退路根基，绝不替代元婴「四问真我」本心自证",
+      "entry_id": "pill.dongcang.jingshui_yuanying_mirror_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "极光凝露炼虚养神丹",
+      "predicate": "口感反警机制",
+      "object": "心怀温热者服之清甜微凉，道心麻木者入口寒苦涩喉，须立时罢关重入红尘",
+      "entry_id": "pill.beihai.aurora_lianxu_grotto_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "坠星合体铸道护身丹",
+      "predicate": "终生服用上限",
+      "object": "一生限服一枚，在合道崩裂关头护命争得三息转机，重服反会堵塞道域灵机",
+      "entry_id": "pill.xihuang.starfall_heti_bloodbone_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "四圣同脉大乘护元丹",
+      "predicate": "配伍红线",
+      "object": "须集齐东苍雪藕、西荒蜜枣、南蛮建木古菌与北海万年玄冰髓四味主药，缺一则寒热相冲毁炉伤脉",
+      "entry_id": "pill.global.four_domains_dacheng_vein_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青霄渡劫护脉承雷丹",
+      "predicate": "渡劫防护边界",
+      "object": "仅护前六重飞升天雷的肉身与经脉重创，对后三重试心幻象与「九问永恒」无阻隔作用",
+      "entry_id": "pill.zhongtian.qingxiao_dujie_thunder_guard_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "红尘一盏渡劫守真丹",
+      "predicate": "药性特质",
+      "object": "以凡尘新米浆、太微凡春茶露、百花蜜与灶盐凝成，借人间五味稳神守心，全无增攻或抗雷之效",
+      "entry_id": "pill.global.dujie_mortal_hearth_anchor_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "松烟退火平燥丹",
+      "predicate": "服后戒律",
+      "object": "半个时辰内稳住心火灼身燥气，服后须停功解结，若仅凭压火继续猛修则三日内反扑更烈",
+      "entry_id": "pill.global.songyan_scorch_cooling_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "云裳丹桂敛炽安神丸",
+      "predicate": "调心原则",
+      "object": "只平抑情执过炽引发的焦躁失眠，绝不削减或抹除修士本有的深情与记忆",
+      "entry_id": "pill.dongcang.yunshang_osmanthus_calm_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "檐灯回春解霜丹",
+      "predicate": "下山医嘱",
+      "object": "服丹者三日内须暂离冷殿步入人间烟火或与亲友同食，独坐冷室枯修则药暖尽散",
+      "entry_id": "pill.dongcang.qingxiao_eave_warm_frost_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "照心寒梅融霜回温丹",
+      "predicate": "护基特性",
+      "object": "温柔化开炼虚合体修士深度道心结霜而不震伤冰系道基，服后须在暖亭守炉叙话七日",
+      "entry_id": "pill.beihai.zhaoxin_plum_thaw_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "水月同调济火平霜丹",
+      "predicate": "催药条件",
+      "object": "须由正魔各执一脉平和真元共催方得十成全效，单人强催仅存三成且易偏斜",
+      "entry_id": "pill.dongcang.bailu_dual_harmony_pill",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "太微凡春醒麻定锚丹",
+      "predicate": "破劫边界",
+      "object": "仅暂醒高修人间五感三日，彻底破除光阴麻木劫仍须敛息下凡重走人间烟火",
+      "entry_id": "pill.zhongtian.taiwei_numbness_hearth_pill",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}

@@ -1,0 +1,1451 @@
+{
+  "entries": [
+    {
+      "id": "economy.global.spirit_stone_four_grades",
+      "title": "四品灵石兑率与市井行市",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "五域通行散晶、澄石、蕴华、太髓四品灵石，官民基准行市多按百进折算，偏远关市微幅浮沉，太髓向来有价无市不入寻常兑坊。",
+      "content_core": "五域修真商贸以灵气纯度定四品灵石：下品散晶色白透浅青，供坊市饮茶购符与小阵耗能；中品澄石澈若秋水，作万里云舟船票、玄法玉简誊录与中程丹器硬通货；上品蕴华石心凝流光，多作宗门储备、大阵供能与重宝拍卖压箱底之资；极品太髓温润似玉髓，唯圣脉核心与太古祖脉历十万载方偶孕数枚，向来有价无市，不入常规兑坊挂牌。四域商盟基准牌价通常以百枚散晶兑一枚澄石、万枚散晶或百枚澄石兑一枚蕴华；大城官兑坊收一至二成火耗或免耗平兑，偏远沙海与雪原关市则视矿路远近浮动半成至一成。行商验石不只看色泽，还须以微末灵息轻探石心是否被暗抽灵气；灵气耗过三成的残石只作废砂计价，不得充作整晶流通。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "坊市官兑一枚澄石基准价", "min": 100, "max": 105 },
+          { "item": "大宗交割一枚蕴华折算价", "min": 10000, "max": 10800 },
+          { "item": "验石灵盘借用单次费", "min": 1, "max": 2 },
+          { "item": "耗气残晶回收抵扣价", "min": 1, "max": 3 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "四品灵石兑率", "kind": "primary", "weight": 1 },
+        { "key": "散晶澄石蕴华太髓", "kind": "alias", "weight": 0.9 },
+        { "key": "灵石牌价", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.global.mortal_immortal_exchange",
+      "title": "凡朝金银与散晶折算行规",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "四域凡人古国各自铸钱行银，仙门不干凡赋，仅在粮茶布匹大宗交割与驿镇零兑时按市价以重银或铜钱折算下品散晶。",
+      "content_core": "东苍景明古朝行铜钱纹银，西荒瀚海诸国认金饼银锭与茶砖，南蛮彩云百族邦通用银饰彩贝，北海苍雪古部常以熟皮盐茶记账。各域凡朝赋税与铸币全由凡人自理，仙门与商盟绝不借修为另立凡税，也不压低凡币成色。寻常小摊买饼沽酒只收凡钱；若遇大宗灵米、药茶、骡马或寒门散修入凡城采买日常用度，可到城中官准银号或四海云驿偏柜，以一枚下品散晶折换纹银十两至十二两，或按景明钱价换足贯铜钱。为防大量灵石冲乱凡城米面物价，官准银号通常限定散客单日零兑不逾十枚散晶；百枚以上大额交割须凭粮行、船行实货契纸核兑，绝不空手套银。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "景明纹银两",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "一枚下品散晶官号折换纹银", "min": 10, "max": 12 },
+          { "item": "凡城中等客栈三日食宿", "min": 2, "max": 4 },
+          { "item": "景明上等棉麻旅衣两套", "min": 3, "max": 6 },
+          { "item": "雇佣凡俗骡车行百里官道", "min": 4, "max": 8 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:mortal_immortal",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "凡朝金银折算", "kind": "primary", "weight": 1 },
+        { "key": "纹银换散晶", "kind": "alias", "weight": 0.9 },
+        { "key": "银号零兑", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.global.cloudship_schedules_passes",
+      "title": "万里云舟节气班期与四关星门规制",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 92,
+      "realm_visibility": 0,
+      "summary_compact": "万里云舟按二十四灵节气定班启航，四大通天雄关守落剑奉茶通关礼，太古星门耗蕴华太髓且非救灾大典不轻启，平日须按季校阵养护。",
+      "content_core": "五域跨域远行依托三层公制：其一为天海万宝楼、天机星阵阁与神火百炼坊合营之万里云舟，严守天衍灵历节气开舱。东线谷雨自沧澜仙城越青冥云嶂往青鸾百药城，十日一班；西线立秋自瑶光天池城穿天柱赤脉往霜华不夜城，半月一班；冬令大雪暴风起则改走南暖绕道，提前三日退票扣一成耗费，因天象停航全退澄石。其二为四座通天雄关：镇北冰关、落日剑关、青鸾渡关、断云关，筑基以上御空过关必先落步接引坪封鞘报明来意，守关执事不收过关苛税，反奉热茶姜汤并告前方风雪瘴雾；西荒腹地镇岳关虽不列四界雄关，亦守同等礼遇。其三为昆仑天墟与少数古仙城间的太古星门，启阵一次耗数百蕴华乃至太髓，由天机阵师按季以星砂润阵盘、验地脉承压，唯救灾驰援、五十载昆仑问道大典使节或高阶急务方准开启，不售私票。",
+      "content_secret": "云舟主舵室所悬古旧星图四角，尚留有百艺兴文纪异客以银针点出的微距星差标尺，唯天机星阵阁高阶执事知晓如何借此修正跨岭侧风偏航。更深一层，太古星门禁售商票不只因灵石昂贵，实因每次跨域跃迁都会令地下圣脉短暂震颤，须待中天润脉司隔空借玉衡抚平地气余波后方能再启，是以每年启阵总数暗设硬顶，绝不许豪商出资加开。",
+      "secret_gate": {
+        "profiles": ["probe.undercurrent", "tiandao_judge", "macro.tiandao", "council.world"]
+      },
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "万里云舟跨域甲板散席单程票", "min": 12, "max": 20 },
+          { "item": "万里云舟双人静室单程票", "min": 45, "max": 70 },
+          { "item": "万里云舟百斤灵材托运脚价", "min": 8, "max": 16 },
+          { "item": "四大通天雄关驿棚热茶草料公费", "min": 0, "max": 1 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 92,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "万里云舟班期", "kind": "primary", "weight": 1 },
+        { "key": "四大雄关通关礼", "kind": "alias", "weight": 0.9 },
+        { "key": "太古星门启阵规制", "kind": "alias", "weight": 0.9 }
+      ]
+    },
+    {
+      "id": "economy.global.wanbao_appraisal_charter",
+      "title": "天海万宝楼鉴宝验货与暗标规程",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 90,
+      "realm_visibility": 0,
+      "summary_compact": "天海万宝楼遍设四域大港与名城，恪守三验鉴宝、明佣封籍、拒收染血赃物与暗标验资规矩，凭公允信誉立于正魔中立之外。",
+      "content_core": "天海万宝楼于听涛城、归墟南港、沧澜仙城、瑶光天池城与霜华不夜城皆设分阁，无论正道、魔道、散修或化形妖修入楼，一视同仁。凡送宝寄拍或典当，必经三验：一验灵脉成色与药龄火候，二验器纹有无暗伤裂隙，三核物主来路；凡沾无辜血气、盗掘古祠或拆毁海碑所得之物，一律当场封退且不退验费。寻常灵材法器明码挂牌，成交后向卖方抽佣半成至一成；重宝奇珍则设春秋暗标会，竞拍者凭玉牌验资押足两成澄石或蕴华入席，落槌后当场两清。楼中立死规：账簿只记玉牌编号不记真名，护阁执事绝不向任何宗门透漏客籍与去向；若阁中鉴师看走眼误判成色，由分阁自掏灵石按原价全额补赔。",
+      "content_secret": "万宝楼总阁地库藏有一面年代早于百艺兴文纪的青铜鉴汐盘，能辨认外海孤岛或沉海古迹流出的无铭奇物是否携有域外虚寒裂息。凡遇盘面泛起灰霜的稀世来物，总阁主便会以公允重金私下买断封存，绝不放上明面拍台，免得惊扰寻常坊市安宁，亦免落入心术不正者之手。",
+      "secret_gate": {
+        "profiles": ["probe.undercurrent", "tiandao_judge", "macro.tiandao", "council.world"]
+      },
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "普通灵器丹药单件鉴宝费", "min": 1, "max": 3 },
+          { "item": "法宝级奇珍三师会鉴费", "min": 10, "max": 25 },
+          { "item": "春秋暗标会入场验资押晶", "min": 50, "max": 200 },
+          { "item": "分阁租用封灵寄宝库半年费", "min": 6, "max": 12 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 90,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "天海万宝楼鉴宝", "kind": "primary", "weight": 1 },
+        { "key": "万宝楼暗标", "kind": "alias", "weight": 0.9 },
+        { "key": "万宝楼规矩", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.global.favor_contract_notary",
+      "title": "以物易物与圣手人情契核销法",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 84,
+      "realm_visibility": 1,
+      "summary_compact": "高阶丹方、宝材与法宝重铸常越过灵石改行以物易物或圣手公证人情契，一诺百年不废，违约者入公证黑册遭百艺祖庭拒门。",
+      "content_core": "遇千年奇药、稀世星铁、孤本道法或本命法宝重铸时，灵石常难抵心血之重，五域高阶修士多改行以物易物或立人情契。人情契须由百草药王谷、天机星阵阁、神火百炼坊执事或隐世圣手公证人见证，写明所欠情分与兑现边界，以双方心火微息印入玉简素绢，一式三份，公证人留底。契约多约定凭此请动炼丹一炉、布阵一座、锻兵一柄或护行千里，纵隔百年仍具效力；但人情契须明确写清不可逼迫对方违背门规、伤及无辜或损毁地脉，且未经立契人点头不得私下转卖给第三人。兑现毕，由公证人或持契双方当面撤去心火印记核销；若有人得利后赖账爽约，公证录将其名记入黑册，三大技艺祖庭与万宝楼齐齐闭门谢客，比赔尽家财更令修者难立足。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "祖庭执事见证普通人情契玉简润笔", "min": 5, "max": 10 },
+          { "item": "隐世圣手落印公证重契茶礼折价", "min": 30, "max": 80 },
+          { "item": "中阶以物易物公证补差押晶", "min": 15, "max": 40 },
+          { "item": "核销旧契归档灵墨费", "min": 1, "max": 2 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 84,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "人情契核销", "kind": "primary", "weight": 1 },
+        { "key": "以物易物行规", "kind": "alias", "weight": 0.9 },
+        { "key": "圣手公证契", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.global.cloud_post_tariff_bounty",
+      "title": "四海云驿宿费传讯与护商悬赏价目",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "四海云驿在四域名城商道提供平价宿舍、按距计费的跨域传讯符阵与公平托管护商悬赏，是自由散修长途游历的公器靠山。",
+      "content_core": "四海云驿由游历大能联合天机星阵阁、神火百炼坊协力维持，落址白虹城、瑶光天池城、青鸾百药城、玄冥冰城等商道节点。凡持散修名牌或凡人路引皆可投宿，通铺暖炕一夜仅收两枚散晶，附热粥与温水；带独立聚灵蒲团的静室每夜五至八枚散晶，长住半月折让两成。驿内跨域传讯符阵按百字与跨域段数计费：本域隔城传书三枚散晶，跨一域过神山二十枚散晶，加急急件翻倍且须验明无扰民谣言。商队与药行常在云驿悬木牌雇请护卫、采药或寻物，雇主须先将全额酬晶押存驿柜，事成凭交割单当场领晶；驿站只抽半成灯油费，且明规不得强迫接榜者兜底雇主私怨斗法，也不准以低价克扣寒门散修工钱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "四海云驿暖炕通铺宿费一夜", "min": 2, "max": 3 },
+          { "item": "云驿聚灵静室单夜宿费", "min": 5, "max": 8 },
+          { "item": "跨域传讯符阵百字家书费", "min": 18, "max": 25 },
+          { "item": "炼气筑基护商千里赏金", "min": 60, "max": 180 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "四海云驿价目", "kind": "primary", "weight": 1 },
+        { "key": "跨域传讯符费", "kind": "alias", "weight": 0.85 },
+        { "key": "护商悬赏", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.global.mine_rotation_levy",
+      "title": "灵脉矿窍轮休采晶与不掘矿心旧约",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 1,
+      "summary_compact": "五域灵石矿脉按凡灵宝圣分层采挖，通行采三季歇一冬的轮休章程，严守只取溢华不掘矿心旧约，太古祖脉则绝禁私采。",
+      "content_core": "五域灵石源头全系五等灵脉自然孕化：浅层灵脉偶凝下品散晶，宝脉深窍兼出散晶、澄石与少量蕴华，圣脉深处方生上品蕴华，唯圣脉核心与太古祖脉历经十万载灵潮偶凝太髓。四域宗门与矿行共守一项铁约：只取矿窍外溢晶簇，绝不掘穿矿心伤及地骨；昆仑天墟太古祖脉则严禁任何势力动土半寸。合规矿场多行采三季、歇一冬的轮休法，立冬后封洞洒灵肥养脉，待来年立春灵脉醒再验气重开。矿中多雇炼气体修与懂避湿避火的熟手工匠，按日结发散晶并配防瘴清丸与热汤；若某处宝脉连年减产或气机枯涩，当地宗门须即刻停采三至五年，强采超限者不仅遭商盟停购矿石，还会惹来护脉宗门联合清查。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "合规矿场熟手采晶匠月俸", "min": 25, "max": 45 },
+          { "item": "浅矿外溢原晶百斤山门税", "min": 12, "max": 20 },
+          { "item": "立冬封洞润脉灵粉每份", "min": 15, "max": 30 },
+          { "item": "矿洞避瘴安神符单张", "min": 2, "max": 4 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 70,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "灵脉轮休采晶", "kind": "primary", "weight": 1 },
+        { "key": "只取溢华不掘矿心", "kind": "alias", "weight": 0.9 },
+        { "key": "灵石矿场行规", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.global.cultivator_daily_cost_anchors",
+      "title": "散修游历衣食丹符日常开销基准",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "锚定炼气至金丹境游历者在四域坊市饮茶、购符、备丹、修器与誊录玉简的常规价目，开销随境界与品阶梯度拉开。",
+      "content_core": "初入江湖的炼气散修，省俭游历一月只需十至十五枚下品散晶，便足以付清云驿通铺、灵米茶饭与几张避雨驱蚊凡符；茶肆一壶寻常灵茶多收一枚散晶，附一碟炒瓜子或桂花糕。步入筑基境后，御剑远行耗费渐增：一瓶温和培元灵丹约需十五至三十枚散晶，请匠坊修补受损灵器收二十至六十枚散晶，而一份附有批注的灵法或初阶玄法玉简誊录，往往要价一至五枚澄石。至金丹境，寻常散晶已难置办合手之物，炼一炉护心清丹或替法宝补刻稳阵纹，动辄花去数十枚澄石乃至整块蕴华。各地问道社与善堂茶摊则多设平价抄书与粗茶，寒门弟子口袋羞涩时，亦可凭抄录药谱、帮修篱笆抵换食宿与玉简。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "坊市茶肆一壶粗灵茶配点心", "min": 1, "max": 2 },
+          { "item": "避雨驱虫防寒实用灵符一沓十张", "min": 8, "max": 15 },
+          { "item": "筑基常用培元灵丹一瓶十粒", "min": 18, "max": 35 },
+          { "item": "坊市匠铺修缮常见灵器单次", "min": 25, "max": 65 },
+          { "item": "玄法基础玉简合规誊录一份", "min": 150, "max": 450 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 82,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "游历开销基准", "kind": "primary", "weight": 1 },
+        { "key": "坊市物价锚点", "kind": "alias", "weight": 0.9 },
+        { "key": "丹符玉简时价", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.dongcang.canal_barge_grain_tea",
+      "title": "沧澜大江楼船水运与茶米行市",
+      "category": "currency_trade",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "东苍千镜水国与沧澜大江以楼船画舫贯通仙城凡朝，谷雨镜水灵茶与霜降青莲灵米随节气论质定价，春汛封渡依约顺延免赔。",
+      "content_core": "东苍水网纵横，凡人旅者与炼气散修往返沧澜仙城、景明古朝王城与青溪书城，最常搭乘沧澜大江的官驿楼船与水乡画舫。楼船顺水日行三百里，舱席清静且供热茶，百里船资不过二至四枚散晶，凡客付等值纹银铜钱同样放行。水国两大宗特产随节气起落：谷雨灵茶香时节，千镜湖洲头采焙的明前镜水灵茶能映照饮者心头牵挂，头茬嫩芽每两卖到十五至二十五枚散晶，入秋陈茶则回落至五枚上下；霜降收割的青莲灵米温补脾胃，凡人常食可少病延年，一斗新米约值三至六枚散晶。江上船行共守旧例：凡遇春汛涨水或河伯祠鸣钟警示大雾，楼船一律靠岸候晴，延迟船期不扣违约赔晶，船东反须替滞留客商多备一日米粥。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 9900
+        },
+        "anchors": [
+          { "item": "沧澜大江楼船顺水三百里舱票", "min": 4, "max": 8 },
+          { "item": "千镜水国谷雨头茬镜水灵茶一两", "min": 15, "max": 25 },
+          { "item": "霜降新收青莲灵米一斗", "min": 3, "max": 6 },
+          { "item": "租用苇荡画舫游湖半日含茶水", "min": 3, "max": 5 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "沧澜楼船茶米市", "kind": "primary", "weight": 1 },
+        { "key": "镜水灵茶时价", "kind": "alias", "weight": 0.9 },
+        { "key": "青莲灵米价目", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.dongcang.sword_jade_ink_craft_trade",
+      "title": "白虹剑玉坊市与青溪古墨润笔行规",
+      "category": "currency_trade",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "白虹城东街专营养剑修鞘与清鸣剑玉，验玉须持诚上手；青溪书城悟道古墨与寒门书画雅市讲求润笔公道、不欺布衣。",
+      "content_core": "青冥剑域白虹城东街百步一剑坊，铁砧叮当与竹风相和。坊中不仅替往来剑修打磨剑脊、换缠剑穗，更交易本地特产清鸣剑玉。此玉温润透青，专养剑心而不生戾气，行市按清鸣余韵长短定价：寸许原玉能稳神三息者值三十至六十枚散晶，通透无絮且轻叩声越十丈的剑玉髓则须以澄石论块。验玉有一条东苍老规：买主须净手握玉静立片刻，若心怀恶意则玉光顿晦，老坊主宁可不卖也不强成交。往东南入扶风青原青溪书城，文房雅市则以悟道古墨为贵，百年老松烟加灵泉细研成锭，寻常书生抄经用墨不过二枚散晶，供金丹儒修画文阵的陈年悟道古墨一锭可抵二至五枚澄石；东苍书画剑族常高价收买寒门散修佳作，只论笔意不论门第。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "白虹剑坊寻常灵剑养锋修鞘", "min": 6, "max": 14 },
+          { "item": "寸许清鸣剑玉原石一块", "min": 30, "max": 60 },
+          { "item": "青溪书城松烟灵墨一锭", "min": 2, "max": 5 },
+          { "item": "陈年悟道古墨精品一锭", "min": 200, "max": 500 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 74,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "白虹剑玉坊市", "kind": "primary", "weight": 1 },
+        { "key": "悟道古墨时价", "kind": "alias", "weight": 0.9 },
+        { "key": "青溪雅市润笔", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.dongcang.tingtao_port_maritime_market",
+      "title": "听涛城海港渔汛夜拍与龙宫外市",
+      "category": "currency_trade",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "东溟海畔听涛城以早渔集、万宝楼夜拍与画舫街润笔闻名，遇听海神宫潮钟示警即全港停市避风，海族外市亦守平价互易。",
+      "content_core": "沧澜大江入海处的听涛城，一日分作两番热市：破晓鱼埠摆满海鱼、盐干与浅海灵贝，凡人渔户与小酒馆用铜钱银角现挑现称；入暮城东天海万宝楼大港分阁亮起鲛绡灯，开办海货夜拍，专易深海珊瑚玉、避水珠材与远航带回的异域香料。东溟龙宫外殿使者偶携海底沉木、静水寒珠到港平价换购景明绫罗、青溪古墨与人间画卷；城西画舫街老画师给寻常游人画一幅海景小轴收纹银三两或一枚散晶，若有青袍文士登门重金求人间烟火长卷，街坊皆默契守礼不围观抬价。城北听海神宫的青铜潮汐古钟一旦提前三日长鸣报飓风，全港鱼埠与夜拍即刻休市，泊港费减半，渔舟商船优先进内湾避浪。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "听涛早市浅海净水灵贝一筐", "min": 3, "max": 7 },
+          { "item": "大港夜拍深海珊瑚玉雕料一斤", "min": 35, "max": 85 },
+          { "item": "画舫街海景手卷寻常润笔", "min": 1, "max": 4 },
+          { "item": "商船内湾避风泊位十日费", "min": 6, "max": 12 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 72,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "听涛港渔汛夜拍", "kind": "primary", "weight": 1 },
+        { "key": "东溟龙宫外市", "kind": "alias", "weight": 0.9 },
+        { "key": "听涛城海贸", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.xihuang.star_camel_caravan_code",
+      "title": "西荒星驼商队跨漠脚价与夜宿歌谣",
+      "category": "currency_trade",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 0,
+      "summary_compact": "西荒星驼商队颈悬定风星铁铃，翻越横断万药岭贯通西荒南蛮，脚价明码保损且恪守大漠共水义约，夜宿沙丘传唱古朴驼铃歌谣。",
+      "content_core": "西荒星驼商队常年往返瑶光绿洲道、神火城、青鸾渡关与南蛮青鸾百药城，将西荒陨铁、赤霄神金、火精与古酒驮过横断万药岭，回程满载南蛮灵药、百花蜜与织梦灵丝。领头星驼颈悬定风星铁铃，遇沙暴前铃舌自颤示警；驼队托运按驮计费，一驮三百斤寻常货走三千里沙路收八至十五枚澄石，易碎丹瓶与封寒箱加收三成照看费，途中若因驼夫疏忽落水碎货按市价七成赔付，遇不可抗狂沙则由全队共担。沙海行商铁规第一条是水源公用：遇孤身迷途旅人或断水小队，必免费分予一囊清水与两张麦饼。入夜背风沙丘燃起胡杨干枝煮羊肉汤，老驼头拍着水囊领唱夜宿谣：“星铁铃响沙海平，莫问东来莫问西；一囊清水两分酒，明朝翻岭看花溪。”",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 103,
+          "upper": 10400
+        },
+        "anchors": [
+          { "item": "星驼商队三百斤货越岭单程脚价", "min": 8, "max": 15 },
+          { "item": "搭伴随队骑乘星驼千里旅费", "min": 2, "max": 5 },
+          { "item": "定风星铁驼铃手工锻造一只", "min": 1, "max": 3 },
+          { "item": "绿洲驿站大皮囊甘泉补水", "min": 0, "max": 1 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 86,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "星驼商队脚价", "kind": "primary", "weight": 1 },
+        { "key": "星驼夜宿歌谣", "kind": "alias", "weight": 0.9 },
+        { "key": "横断万药岭商路", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.xihuang.shenhuo_forge_pricing",
+      "title": "神火城百炼坊锻器润工与金火料价",
+      "category": "currency_trade",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "千灯丹霞岭神火城守进门卸兵、问炉不问仇铁律，赤霄神金与大漠火精明码论重，宗师锻造法宝常需配以北海冰髓或立人情契。",
+      "content_core": "千灯丹霞岭神火城终年炉火通明，神火百炼坊与西荒铸兵古族共立“进门卸兵，问炉不问仇”之规，正魔剑客、武修悍将入城求器皆须先封鞘寄兵。城中奇材论斤两计价：温和蓄热的大漠火精每颗十至二十五枚散晶，万年地火淬出霞纹的赤霄神金按两计价，净料一两便值八至十五枚澄石。坊内锻工分明档：巧手匠师代打一柄合手灵器收工费二至五枚澄石，自备主材减半；若求宗师开地火大炉以赤霄神金配北海冰髓合炼法宝，除自筹珍材外，润工往往三十至八十枚澄石起，遇本命通天灵宝则常须立人情契并面谈护持志向。西荒铸兵古族另有一条厚道老例：凡边军战枪崩刃或过路商队车轴折断，不分贵贱插队先修，只收几枚散晶炭火钱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 100,
+          "upper": 10200
+        },
+        "anchors": [
+          { "item": "赤霄神金净料一两市价", "min": 8, "max": 15 },
+          { "item": "巧手匠师代锻寻常灵器工费", "min": 2, "max": 5 },
+          { "item": "宗师开地火炉锻造法宝润工", "min": 30, "max": 80 },
+          { "item": "铸兵古族抢修商队铁轴车轮费", "min": 0, "max": 1 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "神火城锻器润工", "kind": "primary", "weight": 1 },
+        { "key": "赤霄神金料价", "kind": "alias", "weight": 0.9 },
+        { "key": "神火百炼坊价目", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.xihuang.star_desert_night_market",
+      "title": "望星镇星漠夜市奇货与胡杨酒坊市价",
+      "category": "currency_trade",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "坠星西极漠望星镇入夜悬琉璃风灯开星漠夜市，天外陨铁按星纹验真，胡杨灵木与淬体古酒平价待客，天明收摊不留纷争。",
+      "content_core": "西荒极西望星镇白日沙热人静，一到暮色垂落、银河低悬，长街便挂起成串琉璃风灯开启星漠夜市。摊主既有拾星客、瀚海商贩，也有借地歇脚的散修与炼器学徒。夜市硬货首推坠星西极漠拾得的天外陨铁：表面带天然银黑星纹、敲之微震的核铁每两值五至十二枚澄石，普通外皮星砂则按斤卖十至二十枚散晶；验货全凭黄铜磁针与星灯斜照，货离毡毯后不兴强退，但若有人拿凡铁涂铅充陨铁，一经镇上观星古教长老或巡街老卒核实，须退一赔三并逐出夜市三年。旁边酒摊常卖耐火抗旱的胡杨灵木剑匣与温筋壮骨的淬体古酒：小坛古酒收六至十二枚散晶，配刚出炉的烤麦饼与葡萄酿，正魔游侠同坐毡毯换宝谈笑，黎明风起前各自收摊，不留烟尘。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 104,
+          "upper": 10500
+        },
+        "anchors": [
+          { "item": "坠星西极漠普通星砂一斤", "min": 10, "max": 20 },
+          { "item": "天外陨铁星纹核料一两", "min": 520, "max": 1250 },
+          { "item": "淬体古酒泥封小坛", "min": 6, "max": 12 },
+          { "item": "胡杨灵木避火剑匣一只", "min": 18, "max": 35 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "望星镇星漠夜市", "kind": "primary", "weight": 1 },
+        { "key": "天外陨铁市价", "kind": "alias", "weight": 0.9 },
+        { "key": "淬体古酒价目", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.xihuang.desert_oasis_pass_barter",
+      "title": "瑶光天池绿洲驼市与关外烈酒互易",
+      "category": "currency_trade",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "瑶光天池城汇集瀚海诸国驼市以皮玉换茶铁，落日剑关与熄火赤原镇岳关外补给齐备，昭阳与镇岳弟子顺路护商多不收私酬。",
+      "content_core": "赤沙天河串起三十六座碧池，中心的瑶光天池城是瀚海诸国最大的活畜与茶盐互市。秋分澄霄明胡杨转金之际，牧人赶着星驼羊群入市，常用熟羊皮囊、大漠青玉与葡萄干直接易换铁锅、东苍茶砖与淬体古酒，也可在城中银号按市价折成散晶。出瑶光往西北抵天柱赤脉落日剑关，西荒商贩在此与北海冰商卸货换酒；往西南入熄火赤原镇岳关外，则备有充足的沙舟修补料、烈酒与马草。镇岳关驻守的镇岳武院与金阳峰昭阳剑阁巡沙弟子，平日巡护绿洲驱离失智荒兽，商队若恰好同路同行，只需分几碗咸奶茶或一坛烈酒道谢，两宗门人从不趁危索要护道银晶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 102,
+          "upper": 10300
+        },
+        "anchors": [
+          { "item": "瑶光驼市强健耐沙星驼一匹", "min": 45, "max": 85 },
+          { "item": "瀚海熟羊皮水囊配东苍紧压茶砖", "min": 2, "max": 5 },
+          { "item": "沙舟龙骨与风帆关外整修费", "min": 12, "max": 28 },
+          { "item": "关外酒肆咸奶茶烤羊肉双人席", "min": 1, "max": 3 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 72,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "瑶光绿洲驼市", "kind": "primary", "weight": 1 },
+        { "key": "瀚海皮玉茶砖市", "kind": "alias", "weight": 0.85 },
+        { "key": "西荒关外补给", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.nanman.baicao_herb_market_ethics",
+      "title": "青鸾百药城药材论龄定价与免诊义约",
+      "category": "currency_trade",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "丹穴药谷青鸾百药城按药龄与留根契验价，拒收断苗绝根之药，并立免诊碑大铜锅向凡人山民免费煎药。",
+      "content_core": "横断万药岭南麓的青鸾百药城，长街石坪终年晒满药匾，流通南蛮特产万年灵药奇菌与百花回春蜜。城中药行验价严格看药龄与采法：百年活血灵芝约值三十至五十枚散晶，千年玉髓菌须以澄石计，十年春分万灵生春谷外谷采风所得古药残枝则多靠以丹易药；一罐温润益气的百花回春蜜寻常卖八至十五枚散晶，极宜调养暗伤。百草药王谷与城中药行共守采叶留根、取果留籽红线，凡被验出连根掘绝幼株或以毒熏催熟的药材，全城药肆一律拒收并张榜示警。城心免诊碑下每日支起大铜锅免费替采药汉子与偏远山民煎汤赠茶，凡人求诊不收分文，只留一句平安话；若高阶修士带重伤登门求圣手出手，则按药材成本与医道人情契公道议酬。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "青鸾药市百花回春蜜一罐", "min": 8, "max": 15 },
+          { "item": "合规留根采收百年灵芝一株", "min": 30, "max": 55 },
+          { "item": "青鸾渡关御瘴清丸一瓷瓶", "min": 4, "max": 9 },
+          { "item": "千年灵药奇菌完整干品一株", "min": 350, "max": 900 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "青鸾百药城药市", "kind": "primary", "weight": 1 },
+        { "key": "百花回春蜜时价", "kind": "alias", "weight": 0.9 },
+        { "key": "采叶留根验药规", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.nanman.silk_tea_yaoting_market",
+      "title": "织梦灵丝竹桥早市与万妖圣庭外庭互市",
+      "category": "currency_trade",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "句芒林织星蛊寨出产织梦灵丝与彩云百族早市交相辉映，旅人持竹牌入万妖圣庭外庭以茶盐诗卷平换灵果，绝禁买卖有灵生灵。",
+      "content_core": "南蛮句芒林与九歌歌城一带，每逢晴晨竹桥与崖阶便聚满早市：彩云百族邦儿女摆开蜡染云锦、草木染饭、鲜山菌与银饰，凡俗买卖多用银贝或零星散晶；织星蛊寨织出的织梦灵丝轻软安神、可缓战伤失眠，一匹素丝值二至四枚澄石，常被各域商队订走缝制旅行睡囊与安神法衣。林深处万妖圣庭设有向人族开放的外庭坊市，过客在林口领一枚青竹木牌即可入内，与化形灵妖、草木精怪并肩换货：妖族极喜东苍悟道古墨、诗集乐谱、细盐与铁器，常以百年山果、灵木落枝与晨露回礼。此间立有铁规：温润星蝶灵蛊与各类灵兽皆行平等同心伴生契，绝不标价售卖活体生灵，违者即刻收回竹牌请出句芒林。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10100
+        },
+        "anchors": [
+          { "item": "织星蛊寨织梦灵丝素匹一匹", "min": 200, "max": 420 },
+          { "item": "彩云百族避瘴蜡染云锦旅袍一件", "min": 18, "max": 35 },
+          { "item": "万妖外庭换取百年山林灵果一篮", "min": 12, "max": 28 },
+          { "item": "九歌歌城早市草木染饭配药茶", "min": 1, "max": 2 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "织梦灵丝互市", "kind": "primary", "weight": 1 },
+        { "key": "万妖圣庭外庭坊市", "kind": "alias", "weight": 0.9 },
+        { "key": "南蛮竹桥早市", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.nanman.guixu_south_port_shipping",
+      "title": "归墟南港海贸牙行与跨海护航行规",
+      "category": "currency_trade",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "归墟南港终年温暖不冻，牙行按件抽佣转运百药珍贝，商船出海前赴南溟神祭坛献花敬茶，红莲无羁谷护航痛击海寇而不收寒门渔船散晶。",
+      "content_core": "灵渊翠江入海处的归墟南港，湾如新月且受海底暖流滋润，终年不冻，百丈云舟与远航木船在此装卸南蛮药筐、织梦灵丝与外海珍贝。港口转运牙行明码记账：寻常药材海货经栈桥过秤封仓，抽佣三分至五分；远洋船坞修补龙骨、加刻避浪灵纹按丈数计费。远航商船启锚前，船主多携鲜花、灵茶与明珠赴西端南溟神祭坛礼敬海波，严禁宰牲染腥，唯行清雅素祭。跨海商路护卫通行两套规矩：大宗宝货船队可自雇散修或镖师，按航程旬月付澄石并约定遇险保货不抛水手；港东赤崖的红莲无羁谷弟子则常年轮值外海航道清剿海寇与引避暗礁，向来只收大商行自愿敬献的几坛好酒，绝不向寒门渔船收半枚散晶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "远航木船船坞整修避浪灵纹", "min": 15, "max": 35 },
+          { "item": "商船雇佣金丹护航修士一月酬金", "min": 40, "max": 90 },
+          { "item": "归墟南港药筐防潮封舱仓储一月", "min": 2, "max": 6 },
+          { "item": "寒门渔船进出南港护航过路费", "min": 0, "max": 0 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 78,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "归墟南港海贸行规", "kind": "primary", "weight": 1 },
+        { "key": "跨海护航规矩", "kind": "alias", "weight": 0.9 },
+        { "key": "红莲赤崖护舟", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.beihai.xuanming_ice_city_market",
+      "title": "霜华不夜城温泉裘市与极光凝露时价",
+      "category": "currency_trade",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "北海玄冥冰城依托地热宝脉四季如春，温泉长廊下裘皮、暖玉灯与破晓承接的极光凝露成市，苍雪古部牧民享免租暖棚优待。",
+      "content_core": "北冥雪国玄冥冰城被四域行商唤作霜华不夜城，城下地热宝脉令不冻运河长年泛雾，蓝冰拱门嵌满暖玉长灯。大雪极光垂至小寒幽梅绽时节，温泉长廊下的冬季大市最为红火：苍雪古部驾驯鹿雪橇沿木灯道运来熟雪狼裘、冻鹿脯与热烫雪松果酒，依北海守望旧例，古部老弱与寒门牧户在温泉暖棚摆摊一律免收摊税。城中极贵重之灵物是极光垂落冰莲花蕊凝成的极光凝露，须趁破晓以玉勺轻承，能清目化滞、助筑基顺气；每小瓶十滴市价在二至五枚澄石之间，若遇极光淡薄之冬则上浮两三成。此外，防风雪的暖玉手炉与雪橇包铁配件亦是过客必买之物，货栈多兼收东苍茶砖与西荒火精抵晶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 103,
+          "upper": 10500
+        },
+        "anchors": [
+          { "item": "破晓玉勺采极光凝露一小瓶十滴", "min": 210, "max": 520 },
+          { "item": "苍雪古部厚暖雪狐裘披风一件", "min": 18, "max": 40 },
+          { "item": "温泉长廊热烤雪鱼配雪松果酒", "min": 1, "max": 3 },
+          { "item": "随身恒温暖玉手炉一只", "min": 10, "max": 22 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "霜华不夜城裘市", "kind": "primary", "weight": 1 },
+        { "key": "极光凝露时价", "kind": "alias", "weight": 0.9 },
+        { "key": "玄冥冰城物价", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.beihai.ice_marrow_south_route",
+      "title": "万年玄冰髓封寒南运与神火城对易",
+      "category": "currency_trade",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 1,
+      "summary_compact": "北海万年玄冰髓顺纹静取后以寒玉匣封运，经落日剑关或万里云舟南赴西荒神火城淬炼赤霄神金，形成南北对账换火精的黄金冷链。",
+      "content_core": "北冥雪国所产万年玄冰髓冷而不伤生，最宜淬剑，更是西荒神火城以赤霄神金锻造重器时不可或缺的收锋淬料。采髓匠人须在寒川冰窟顺纹静取，严禁以烈火炸冰，违者会损冰髓灵性且遭冰城商盟除名。取出的玄冰髓须即刻装入双层寒玉匣，由落日剑关陆路驼队或立秋万里云舟运往神火城；途中每逾五百里须换一次镇寒符纸，若因封匣松动导致化水损耗，损耗逾半成则由承运方按出厂价折赔。神火城与霜华不夜城的老字号之间常年行南北对账法：北海运去十匣玄冰髓，西荒直接回运大漠火精、铁锅与淬体古酒抵账，岁末仅以澄石或蕴华找零，既省长途押现晶之险，又令两域冰火相济。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 104,
+          "upper": 10600
+        },
+        "anchors": [
+          { "item": "北海产地万年玄冰髓一两净价", "min": 6, "max": 12 },
+          { "item": "运抵西荒神火城后玄冰髓一两到岸价", "min": 10, "max": 18 },
+          { "item": "双层封寒玉匣配途程镇寒符一套", "min": 3, "max": 6 },
+          { "item": "南北冷链商行岁末对账押运保费", "min": 4, "max": 9 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "玄冰髓南运商道", "kind": "primary", "weight": 1 },
+        { "key": "冰髓神金对易", "kind": "alias", "weight": 0.9 },
+        { "key": "封寒玉匣冷链", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.beihai.kunpeng_icebreaker_trade",
+      "title": "鲲鹏渡破冰舟坞与明珠骨玉易市",
+      "category": "currency_trade",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "北海最北良港鲲鹏渡专造包铁破冰巨舟，栈桥交易寒海明珠与自然陨落星鲸骨玉，严禁围猎活鲸，隆冬封海时改以雪橇接驳。",
+      "content_core": "北溟寒海门户鲲鹏渡，港畔船坞以寒松巨木包嵌精铁与避冰铜钉，专造穿行浮冰海域的破冰巨舟；一艘可载三十人的中型破冰商船工期约半年，连料带工需八十至一百五十枚澄石。渡口栈桥长年交易寒海明珠与星鲸骨玉：拇指大小的寒海明珠夜照三丈且能驱寒湿，单枚值二十至五十枚散晶；星鲸骨玉温润如瓷、可雕阵盘与骨笛，按斤卖三至八枚澄石。沧冥道宗与老渔社共定北溟铁规：星鲸骨玉只准拾取自然寿终沉海之鲸骨，凡胆敢围猎活星鲸者，全港船坞断其补给并由沧冥剑修逐出寒海。隆冬海面封厚冰时，水运暂停，改由苍雪古部驯鹿雪橇沿冰岸驿道接驳轻货，脚价较夏秋浮增两成。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 105,
+          "upper": 10800
+        },
+        "anchors": [
+          { "item": "中型包铁破冰商船定制全造价", "min": 80, "max": 150 },
+          { "item": "合规定拾星鲸骨玉净料一斤", "min": 3, "max": 8 },
+          { "item": "寒海明珠温润整珠十枚一盒", "min": 2, "max": 5 },
+          { "item": "封冰期驯鹿雪橇百里急件脚价", "min": 1, "max": 2 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_logistics",
+      "group_priority": 72,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "鲲鹏渡破冰船坞", "kind": "primary", "weight": 1 },
+        { "key": "星鲸骨玉行规", "kind": "alias", "weight": 0.9 },
+        { "key": "寒海明珠时价", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.zhongtian.yundu_fair_exchange",
+      "title": "云渡仙坊百味风物集与星筹易换",
+      "category": "currency_trade",
+      "region": "zhongtian",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 8,
+      "summary_compact": "中天底层云渡仙坊重故土烟火，以蕴华、星泉灵露或四域风物平换茶酒，云渡驿站免费登记派发敛息星符供仙人归乡省亲。",
+      "content_core": "中天底层云渡仙坊星玉铺街、青铜星灯长明，坊间茶肆酒楼由四域飞升仙人合办，不讲金阙威压，只重故土烟火。此处早已不用凡俗铜银，寻常茶饭与小物件多以蕴华、星泉灵露或坊内流通的青玉星筹折算；而最抢手的往往是归乡省亲仙人顺手捎回的四域风物：一两刚焙的东苍镜水灵茶、一坛西荒淬体古酒、一罐南蛮百花回春蜜，或是一瓶北海极光凝露，常能直接换走一壶星泉清茶或几枚星玉阵棋。坊内云渡驿站檐下挂着敛息星符木牌，凡飞升人仙思念亲友、欲重游红尘者，只需如实登记名籍与归期，便可免费领一枚与修为相契的敛息星符，绝无半分过桥脚钱，唯须恪守不插手凡间争端与小辈历练之约。",
+      "content_secret": "云渡仙坊最初立青玉星筹，并非为计较财利，而是立序开法纪时守灯古尊体谅初飞升者骤离人间易生孤寂，特命茶肆借换筹之名攒录四域新出的节令吃食与乡音小调，让隔了数百载的故友能凭半枚星筹寻到彼此常坐的茶桌，免在漫长岁月中失了尘世牵挂。",
+      "secret_gate": {
+        "profiles": ["probe.undercurrent", "tiandao_judge", "macro.tiandao", "council.world"]
+      },
+      "body_json": {
+        "unit": "青玉星筹",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "仙坊老茶肆星泉煎茶配炭烤灵麦", "min": 0, "max": 1 },
+          { "item": "风物街以四域新茶古酒折换青玉星筹", "min": 2, "max": 8 },
+          { "item": "坊市星木棋盘与星灯小器易换价", "min": 5, "max": 15 },
+          { "item": "云渡驿站登记申领敛息星符费用", "min": 0, "max": 0 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 80,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "云渡仙坊星筹", "kind": "primary", "weight": 1 },
+        { "key": "仙坊百味风物集", "kind": "alias", "weight": 0.9 },
+        { "key": "敛息星符申领", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.zhongtian.qingxiao_craft_barter",
+      "title": "青霄仙域百艺讲坛珍材以道易物",
+      "category": "currency_trade",
+      "region": "zhongtian",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 9,
+      "summary_compact": "中天中层青霄仙域不设俗利拍场，地仙与百艺仙师在三十六云玉论道台外行以道易物、以艺换材之雅规。",
+      "content_core": "越过九道银河云瀑踏入中天中层青霄仙域，三十六座云玉论道台与百艺仙师讲学林坛之间，早已不见凡尘叫价拍台。丹仙师、阵仙师、器仙师与画仙师流通星海奇材、太髓灵乳与古法孤卷，一律行以道易物之雅规：求一枚星云淬炼的先天星玉，未必靠成堆蕴华买来，反可能凭一卷新推的护脉阵解、一幅绘尽四域春色的烟火长卷，或替润脉司走一趟疏导偏远地脉的实差便可谈妥。各艺之间绝无尊卑高下，新晋人仙旁听林坛讲学亦不收束脩，唯须带一颗虚心求证之念；若借用仙域公藏丹炉或星算浑天仪，事毕须亲手清炉补灵，不可留残渣碍后来者。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "蕴华",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          { "item": "云玉论道台旁听仙师讲学束脩", "min": 0, "max": 0 },
+          { "item": "林坛公用星火丹炉补灵炭材折价", "min": 2, "max": 6 },
+          { "item": "以道易物补差先天星玉每块折估", "min": 10, "max": 30 },
+          { "item": "青霄星露灵乳一玉瓶折估", "min": 5, "max": 12 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:finance_credit",
+      "group_priority": 74,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "青霄以道易物", "kind": "primary", "weight": 1 },
+        { "key": "仙师讲坛易材", "kind": "alias", "weight": 0.9 },
+        { "key": "青霄星材流通", "kind": "alias", "weight": 0.8 }
+      ]
+    },
+    {
+      "id": "economy.waihai.exile_isle_tea_barter",
+      "title": "外海异界遗族孤岛换茶与星珍规矩",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 2,
+      "summary_compact": "无尽太古外海异界遗族孤岛不认五域铜银，喜以星海残珍与异界奇花平换东苍灵茶、药膏与铁锅，东溟龙宫护航且严禁闯入岛心。",
+      "content_core": "驶离四极近海礁盘、深入无尽太古外海万里，偶遇观星历法异于五域的异界遗族孤岛，商船便须收起铜钱银锭，改行外海换茶旧规。岛民平和守礼，唯喜五域鲜焙的东苍镜水灵茶、南蛮温脉药膏、景明素绸、铁锅盐块与新校海图，并拿出本岛采得的星海残珍、异界奇花种子与耐蚀海玉按需平换，一罐好茶常能换得几片可稳神识的异界奇花干瓣。交易只在浅滩石坪于白昼完成，商队须在船桅挂青灯或绿绸示善意，绝不得私登岛心祖坛或强问岛民先祖秘辛。东溟龙宫巡海将士偶在雾外护送守规商船避开暗礁，不抽货税；若有海商借换货夹带违禁邪物或欺压孤岛，便会被龙宫永久夺去外海平安航标。",
+      "content_secret": "望星孤岛的织网人一脉借每甲子一次的换茶商船，暗中托可靠老船主将新绘的异界星历残片递交东溟龙宫藏碑殿，用以比对极远星海潮汐的细微偏移；商队水手只当那是寻常观潮图谱，唯龙宫宿老知晓其间记着昔年护送火种归乡的旧星路坐标。",
+      "secret_gate": {
+        "profiles": ["probe.undercurrent", "tiandao_judge", "macro.tiandao", "council.world"]
+      },
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 110,
+          "upper": 11500
+        },
+        "anchors": [
+          { "item": "一斤东苍灵茶与铁锅换回异界奇花干瓣折价", "min": 4, "max": 10 },
+          { "item": "星海残珍完整星纹片岸上转手估价", "min": 25, "max": 75 },
+          { "item": "外海耐蚀海玉护身佩一块折价", "min": 6, "max": 14 },
+          { "item": "孤岛浅滩平换补给淡水与海盐", "min": 0, "max": 1 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 76,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "遗族孤岛换茶", "kind": "primary", "weight": 1 },
+        { "key": "星海残珍易市", "kind": "alias", "weight": 0.9 },
+        { "key": "外海异界奇花", "kind": "alias", "weight": 0.85 }
+      ]
+    },
+    {
+      "id": "economy.waihai.deep_sea_salvage_charter",
+      "title": "无尽外海远航股契与古碑沉珍行规",
+      "category": "currency_trade",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 2,
+      "summary_compact": "外海寻岛商船通行合股分红海股契，伤亡抚恤先于分利，遇沉没古神城邦碑刻只准拓印报呈东溟龙宫，严禁凿碑拆卖。",
+      "content_core": "听涛城与归墟南港合组船队探索未绘海图远古残岛，因动辄经年且耗费不菲，多立海股契合资分担：船东出船占三成，资方备粮药占三成，星盘领航、压舱护卫与老水手合占四成。归港核账时，须先扣出伤员疗愈药费与遇难者抚恤银晶，余利再按股分红，绝不许船东扣留底薪。船队在外海浅礁若拾得散落古贝、灵珊或无主沉船药料，可送天海万宝楼验货平分；唯独遇上沉没古神城邦或远古沉海古碑，沧海行规严禁凿字拆石私卖，只许以油纸灵墨原样拓印碑文与海图方位，归港后报呈东溟龙宫或万宝楼换取厚赏。据老水手口传，若遇白昼星现的罕见海潮，原样敬碑不贪的船队多能平安避过暗漩，此说尚无确证，却已成出海铁戒。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "unit": "澄石",
+        "rates": {
+          "middle": 108,
+          "upper": 11200
+        },
+        "anchors": [
+          { "item": "远海探岛海股契最小起投一股", "min": 20, "max": 50 },
+          { "item": "星盘领航老舵手单航次保底安家费", "min": 12, "max": 25 },
+          { "item": "沉海古碑完整拓片报呈龙宫赏格", "min": 30, "max": 90 },
+          { "item": "远航船队备用防瘴灵药与淡水整备", "min": 15, "max": 35 }
+        ]
+      },
+      "bind_json": {},
+      "match_json": { "scanDepth": 4, "speaker": "any" },
+      "recursion": "normal",
+      "group_key": "facet:outer_sea_voyage",
+      "group_priority": 75,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-11-29T00:00:00Z",
+      "keys": [
+        { "key": "外海远航海股契", "kind": "primary", "weight": 1 },
+        { "key": "沉海古碑拓片赏格", "kind": "alias", "weight": 0.9 },
+        { "key": "沧海寻珍行规", "kind": "alias", "weight": 0.85 }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "economy.global.spirit_stone_four_grades",
+      "dst": "wy-v08-cal-009",
+      "rel": "expands",
+      "weight": 1,
+      "note": "细化灵石四品基准兑率与验石残晶边界"
+    },
+    {
+      "src": "economy.global.cloudship_schedules_passes",
+      "dst": "wy-v08-cal-008",
+      "rel": "expands",
+      "weight": 1,
+      "note": "承接四重梯度行旅之万里云舟班期、四关通关礼与星门养护细则"
+    },
+    {
+      "src": "economy.global.cloudship_schedules_passes",
+      "dst": "wy-v07-geo-005",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "衔接镇北冰关、落日剑关、青鸾渡关、断云关奉茶通商礼"
+    },
+    {
+      "src": "economy.global.wanbao_appraisal_charter",
+      "dst": "wy-v08-cal-009",
+      "rel": "expands",
+      "weight": 1,
+      "note": "承接天海万宝楼三验鉴宝、佣金与不泄客籍规程"
+    },
+    {
+      "src": "economy.global.favor_contract_notary",
+      "dst": "wy-v09-fac-021",
+      "rel": "references",
+      "weight": 0.95,
+      "note": "人情契由技艺祖庭与隐世圣手公证人落印核销"
+    },
+    {
+      "src": "economy.global.cloud_post_tariff_bounty",
+      "dst": "wy-v09-fac-025",
+      "rel": "expands",
+      "weight": 0.95,
+      "note": "细化四海云驿宿费、跨域传讯与护商悬赏价目"
+    },
+    {
+      "src": "economy.global.mine_rotation_levy",
+      "dst": "wy-v07-geo-026",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "呼应五等灵脉矿窍轮休采晶与不掘矿心旧约"
+    },
+    {
+      "src": "economy.xihuang.star_camel_caravan_code",
+      "dst": "wy-v08-cal-009",
+      "rel": "expands",
+      "weight": 0.95,
+      "note": "细化西荒星驼商队跨岭脚价、共水义约与夜宿歌谣"
+    },
+    {
+      "src": "economy.xihuang.shenhuo_forge_pricing",
+      "dst": "wy-v09-fac-018",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "衔接神火百炼坊锻器润工与金火奇材市价"
+    },
+    {
+      "src": "economy.xihuang.star_desert_night_market",
+      "dst": "wy-v08-cal-012",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "细化望星镇星漠夜市天外陨铁与淬体古酒市价"
+    },
+    {
+      "src": "economy.nanman.baicao_herb_market_ethics",
+      "dst": "wy-v07-geo-017",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "衔接丹穴药谷青鸾百药城药市与免诊碑义约"
+    },
+    {
+      "src": "economy.nanman.guixu_south_port_shipping",
+      "dst": "wy-v09-fac-015",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "衔接红莲无羁谷护持归墟南港跨海商路行规"
+    },
+    {
+      "src": "economy.beihai.ice_marrow_south_route",
+      "dst": "economy.xihuang.shenhuo_forge_pricing",
+      "rel": "trades_with",
+      "weight": 0.95,
+      "note": "北海万年玄冰髓封寒南运至西荒神火城淬炼赤霄神金并南北对账"
+    },
+    {
+      "src": "economy.zhongtian.yundu_fair_exchange",
+      "dst": "wy-v02-rel-003",
+      "rel": "expands",
+      "weight": 0.95,
+      "note": "细化云渡仙坊百味风物集星筹易换与免费申领敛息星符规程"
+    },
+    {
+      "src": "economy.waihai.exile_isle_tea_barter",
+      "dst": "wy-v07-geo-027",
+      "rel": "expands",
+      "weight": 0.95,
+      "note": "细化无尽太古外海异界遗族孤岛换茶与星珍平换规矩"
+    },
+    {
+      "src": "economy.waihai.deep_sea_salvage_charter",
+      "dst": "wy-v09-fac-024",
+      "rel": "references",
+      "weight": 0.9,
+      "note": "衔接东溟龙宫巡护沉海古碑与远航拓片赏格"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "五域灵石官民基准兑率",
+      "predicate": "为",
+      "object": "百枚散晶兑一枚澄石，百枚澄石兑一枚蕴华，太髓有价无市不入寻常兑坊",
+      "entry_id": "economy.global.spirit_stone_four_grades",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "凡朝银钱与散晶零兑",
+      "predicate": "遵循",
+      "object": "一枚散晶官兑纹银十至十二两，散客单日限兑十枚以内以稳凡城米价",
+      "entry_id": "economy.global.mortal_immortal_exchange",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "太古星门启阵管控",
+      "predicate": "限定于",
+      "object": "救灾驰援、五十载昆仑问道大典使节或高阶急务，不售私票",
+      "entry_id": "economy.global.cloudship_schedules_passes",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "天海万宝楼鉴宝与客籍底线",
+      "predicate": "恪守",
+      "object": "三验核查来路、拒收染血赃物、账簿只记玉牌编号不泄客籍",
+      "entry_id": "economy.global.wanbao_appraisal_charter",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "圣手公证人情契",
+      "predicate": "效力为",
+      "object": "以心火微息印入玉简素绢，纵隔百年不废，赖账爽约入黑册遭祖庭拒门",
+      "entry_id": "economy.global.favor_contract_notary",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "归墟南港红莲护航旧规",
+      "predicate": "坚持",
+      "object": "轮值外海清剿海寇，绝不向寒门渔船收取半枚散晶",
+      "entry_id": "economy.nanman.guixu_south_port_shipping",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "北海万年玄冰髓南运贸易",
+      "predicate": "直通",
+      "object": "西荒神火城用以淬炼赤霄神金，两域老号岁末以火精古酒对账找零",
+      "entry_id": "economy.beihai.ice_marrow_south_route",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "云渡驿站申领敛息星符",
+      "predicate": "收费为",
+      "object": "免费登记申领，不收过桥脚钱，唯须遵守不插手凡间争端之约",
+      "entry_id": "economy.zhongtian.yundu_fair_exchange",
+      "functional": true,
+      "locked": true
+    },
+    {
+      "subject": "外海沉海古碑处置行规",
+      "predicate": "规定",
+      "object": "严禁凿字拆石私卖，只许原样拓印碑文方位报呈东溟龙宫换赏",
+      "entry_id": "economy.waihai.deep_sea_salvage_charter",
+      "functional": true,
+      "locked": true
+    }
+  ]
+}

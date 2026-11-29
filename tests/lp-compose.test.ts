@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, it } from 'vitest';
@@ -38,6 +38,7 @@ it('builds only 262 canon entries with no packs and preserves the legacy-default
   try {
     const file = join(temp.path, 'world.db');
     const options = { packRoot: join(temp.path, 'empty-packs') };
+    mkdirSync(options.packRoot);
     expect(runWorldBuild(file, options)).toMatchObject({ entries: 262, packs: 0, pack_entries: 0,
       loreRevisionBefore: 0, loreRevisionAfter: 1, location_city_entries: 0, warnings: ['no_location_city_entries'] });
     read(file, (db) => {
@@ -162,7 +163,7 @@ it('refuses a failing pack before opening the target world and leaves its bytes 
   } finally { f.cleanup(); }
 });
 
-it('connects the real CLI flags, reports the no-city warning and keeps a dry-run rebuild off disk', () => {
+it('connects the real CLI flags and keeps a dry-run rebuild off disk', () => {
   const temp = tempDirectory();
   try {
     const cli = join(WORKSPACE_ROOT, 'apps/server/src/cli/canon-import.ts');
@@ -170,13 +171,17 @@ it('connects the real CLI flags, reports the no-city warning and keeps a dry-run
       env: { ...process.env, WUYU_DATA_DIR: temp.path }, encoding: 'utf8', windowsHide: true, timeout: 15_000 });
     const build = run('build');
     expect(build.status, build.stderr).toBe(0);
-    expect(JSON.parse(build.stdout)).toMatchObject({ location_city_entries: 0, warnings: ['no_location_city_entries'] });
-    const bytes = readFileSync(join(temp.path, 'world_master.db'));
+    const file = join(temp.path, 'world_master.db');
+    const cityCount = read(file, (db) => n(db, "lore_entries WHERE category = 'location_city' AND status = 'canon'"));
+    const warnings = cityCount === 0 ? ['no_location_city_entries'] : [];
+    expect(JSON.parse(build.stdout)).toMatchObject({ location_city_entries: cityCount, warnings });
+    const bytes = readFileSync(file);
     const preview = run('import', '--dry-run', '--rebuild', '--legacy-seeds');
     expect(preview.status, preview.stderr).toBe(0);
     expect(JSON.parse(preview.stdout)).toMatchObject({ dryRun: true, rebuilt: false, warnings: [] });
-    expect(readFileSync(join(temp.path, 'world_master.db')).equals(bytes)).toBe(true);
+    expect(readFileSync(file).equals(bytes)).toBe(true);
+    expect(readdirSync(temp.path)).toEqual(['world_master.db']);
     expect(run('build', '--dry-run').status).toBe(2);
     expect(run('import', '--legacy-seeds', '--legacy-seeds').status).toBe(2);
   } finally { temp.cleanup(); }
-});
+}, 30_000); // Both build and dry-run compose the real workspace packs.
