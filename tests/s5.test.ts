@@ -234,7 +234,7 @@ describe('S5 · Opus §6.3 abuse and progression cases', () => {
 });
 
 describe('S5 · ordered replay and separated write authorities', () => {
-  it('extracts only the selected answer, exactly once at 60s or the next input, then replaces whole effects when continuing', async () => {
+  it('extracts only the selected answer, exactly once at 800 ms or the next input, then replaces whole effects when continuing', async () => {
     const visited: ExtractionContext[] = [];
     const f = s5({ extractor(job) {
       visited.push(job);
@@ -248,7 +248,7 @@ describe('S5 · ordered replay and separated write authorities', () => {
       const swipe = e.swipe(first.nodeId);
       const picked = await finished(e, swipe);
       e.select(picked);
-      await f.clock.elapse(59_999);
+      await f.clock.elapse(799);
       expect(visited).toHaveLength(0);
       await f.clock.elapse(1);
       expect(visited.map(({ answer }) => answer)).toEqual(['乙选。']);

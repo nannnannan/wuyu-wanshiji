@@ -25,6 +25,7 @@ export async function listenLoopback(fetch: (request: Request) => Response | Pro
       return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
     },
   }));
+  server.requestTimeout = 0;
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, SERVER_HOST, () => { server.off('error', reject); resolve(); });

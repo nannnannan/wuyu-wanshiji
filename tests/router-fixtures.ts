@@ -15,7 +15,7 @@ export const textCall: ModelCall = {
   stream: true, maxOutputTokens: 64, priority: 0,
 };
 export const probeCall: ModelCall = {
-  ...textCall, messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }], maxOutputTokens: 32, priority: 1,
+  ...textCall, messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }], maxOutputTokens: 1024, priority: 1,
   sampling: { temperature: 0.3, topP: 0.8, topK: 16 },
 };
 

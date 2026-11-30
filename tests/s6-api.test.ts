@@ -168,16 +168,26 @@ it('runs a mocked turn through intent, vector context, streaming, frozen swipe, 
 it('supports connected disconnect and replay across completion, and only explicit abort stops generation', async () => {
   const firstProvider = providerStream();
   const secondProvider = providerStream();
+  const firstReady = Promise.withResolvers<void>();
   const transportSignals: (AbortSignal | null | undefined)[] = [];
   const fetch = vi.fn<ModelFetch>(async (_url, init) => {
     const body = JSON.parse(String(init.body));
     if (!body.stream) return frontModelJson(body.response_format?.json_schema.name) ?? new Response(null, { status: 401 });
     transportSignals.push(init.signal);
+    if (transportSignals.length === 1) firstReady.resolve();
     return (transportSignals.length === 1 ? firstProvider : secondProvider).response;
   });
   const runtime = setup(fetch, { heartbeatMs: 20 });
   const { app, engine } = runtime;
   try {
+    const nextData = async (reader: ReadableStreamDefaultReader<Uint8Array>) => {
+      let frame = await nextTurn(reader);
+      while (frame.event === 'heartbeat') {
+        expect(frame.data.at).toBe(stamp);
+        frame = await nextTurn(reader);
+      }
+      return frame;
+    };
     const { root, url } = await makeSave(app, 'sandbox');
     const create = async (headNodeId: string) => decoded(await app.request(url + '/turns', json('POST', {
       headNodeId, input: '我在廊下添了一盏灯。',
@@ -189,12 +199,13 @@ it('supports connected disconnect and replay across completion, and only explici
     expect(connected.status).toBe(200);
     expect(connected.headers.get('cache-control')).toContain('no-transform');
     const reader = connected.body!.getReader();
-    expect((await nextTurn(reader)).event).toBe('verdict');
+    expect((await nextData(reader)).event).toBe('verdict');
     const heartbeat = await nextTurn(reader);
     expect(heartbeat).toEqual({ event: 'heartbeat', data: { at: stamp } });
+    await firstReady.promise;
     expect(transportSignals).toHaveLength(1);
     firstProvider.token('水面起了细波，');
-    const token = await nextTurn(reader);
+    const token = await nextData(reader);
     if (token.event !== 'token') throw new Error('Expected connected token');
     disconnect.abort();
     // Closing a stream may still release one already-buffered heartbeat.
@@ -221,8 +232,8 @@ it('supports connected disconnect and replay across completion, and only explici
     const abortPath = streamPath(second.turnId);
     const a = (await app.request(abortPath)).body!.getReader();
     const b = (await app.request(abortPath)).body!.getReader();
-    expect((await nextTurn(a)).event).toBe('verdict');
-    expect((await nextTurn(b)).event).toBe('verdict');
+    expect((await nextData(a)).event).toBe('verdict');
+    expect((await nextData(b)).event).toBe('verdict');
     secondProvider.token('月影移到石阶上。');
     let latest = await nextTurn(b);
     while (latest.event === 'heartbeat') latest = await nextTurn(b);

@@ -243,8 +243,11 @@ describe('C5 locks, rebase and front priority', () => {
         .toEqual(['commutative', 'replace', 'append', 'append']);
       const commit = (deltas: DeltaOp[]) => {
         const run = w.reserveNew(w.head(), '有凭证可以领取。', () => 1);
-        return w.freeze(run, { intent: 'item_claim', gate: null, dice: null, model: null,
+        w.freeze(run, { intent: 'item_claim', gate: null, dice: null, model: null,
           ruling: { verdict: 'allow', reason: '有凭证。', guidance: '依次领取。', deltas } });
+        // A completed reply makes the next identical player input a new turn, not an in-place retry.
+        w.finish(run, { raw: '凭证已核过。', canon: '凭证已核过。', segments: [], status: 'done', totalMs: 0,
+          notes: { softHits: [], hardHits: [] } });
       };
       commit([grant('pill.tea'), grant('treasure.lamp'), note, spawn]);
       commit([grant('pill.tea'), { ...note, bond: { ...note.bond, a: npcId, b: 'player' } },

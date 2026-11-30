@@ -31,7 +31,7 @@ it('extracts real elapsed time from the selected pre-edit answer only', async ()
     await f.clock.elapse(60_000);
     expect(e.getState(id).clock.shichen).toBe(0); // A mismatch and an unselected match both abstain.
     e.select(picked);
-    await f.clock.elapse(59_999);
+    await f.clock.elapse(799);
     expect(e.getState(id).clock.shichen).toBe(0);
     await f.clock.elapse(1);
     expect(e.getState(id).clock.shichen).toBe(2);

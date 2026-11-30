@@ -5,6 +5,7 @@ import { chars, clampBudget } from '../../context/budget/index.ts';
 import { hashText } from '../../context/inspector/index.ts';
 import { FRONT_INSTRUCTIONS } from '../../context/profiles/index.ts';
 import { RouterError } from '../../infra/router/index.ts';
+import type { ModelCall } from '../../infra/router/index.ts';
 import type { ModelClient, PreparedContext } from '../contracts/index.ts';
 import type { FortuneArc } from '../../domain/world/index.ts';
 import { assertPurity } from './purity.ts';
@@ -20,6 +21,7 @@ export interface FrontEvidence {
   jade: { ref: string; sender: string; text: string }[];
   report?: { text: string; offstage: string[] };
   actorPlans: ReadonlyMap<string, string>;
+  sceneEntered?: boolean;
   fortune?: readonly FortuneArc[];
   notes?: readonly Uncertainty[];
 }
@@ -35,6 +37,7 @@ export interface LaneCall {
   router: ModelClient;
   signal: AbortSignal;
   taskId: string;
+  attemptLifecycle?: ModelCall['attemptLifecycle'];
   onWindow(receipt: WindowReceipt): void;
   onViolation(note: Uncertainty): void;
 }
@@ -43,12 +46,14 @@ export const part = (projection: string, text: string, refs: WindowRef[] = [], s
 
 export async function scopedJson<S extends z.ZodType>(
   ctx: FrontContext, lane: LaneCall, role: ProbeRole, id: string, grants: WindowGrants, parts: Part[], name: string, schema: S,
+  instruction: string = FRONT_INSTRUCTIONS[role],
+  inputLimit = Infinity,
 ): Promise<z.output<S>> {
   const spec = ROLE_SPECS[role];
   const safe = assertPurity({ role, scope: { kind: spec.purity.kind, id }, grants, parts }, { onViolation: lane.onViolation });
   const { cleaner } = ctx.prepared.deps;
   const join = (stable: boolean) => cleaner.prompt(safe.filter((item) => item.stable === stable).map(({ text }) => text).join('\n'), 0);
-  const Z1 = '【职责】' + FRONT_INSTRUCTIONS[role];
+  const Z1 = '【职责】' + instruction;
   const Z2 = join(true);
   const tail = join(false);
   const messages: CanonicalMessage[] = [{ kind: 'system', zone: 'Z1', text: Z1, cacheBreakpoint: spec.cachePlan.includes('BP1') }];
@@ -59,11 +64,12 @@ export async function scopedJson<S extends z.ZodType>(
   const budget = lane.router.budgetFor?.(role);
   const settings = budget?.settings ?? roleWindowSettings(ctx.config, role);
   const { effectiveWindow } = clampBudget(settings);
-  if ((budget?.estimateInputTokens ?? chars)(messages.map(({ text }) => text).join('')) > effectiveWindow) {
+  if ((budget?.estimateInputTokens ?? chars)(messages.map(({ text }) => text).join('')) > Math.min(effectiveWindow, inputLimit)) {
     throw new RouterError('param', { hint: 'context_window_exceeded' });
   }
   const result = await lane.router.call({ role, priority: spec.priority, scope: spec.purity.kind + ':' + id, taskId: lane.taskId,
     messages, signal: lane.signal, deadlineOwner: 'front', maxOutputTokens: settings.maxOutputTokens, stream: false,
+    ...(lane.attemptLifecycle ? { attemptLifecycle: lane.attemptLifecycle } : {}),
     output: { type: 'json', name, schema } });
   const { inputTokens, cacheReadTokens } = result.usage;
   lane.onWindow({ stableHash, ...(inputTokens > 0 ? { cacheReadRatio: Math.min(1, cacheReadTokens / inputTokens) } : {}) });

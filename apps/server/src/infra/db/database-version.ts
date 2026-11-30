@@ -1,7 +1,7 @@
 import type { DbReader } from './types.ts';
 
 export const SCHEMA_VERSION = 3;
-export const SAVE_SCHEMA_VERSION = 4;
+export const SAVE_SCHEMA_VERSION = 5;
 export type DatabaseKind = 'world' | 'save';
 
 export function metadataTable(kind: DatabaseKind): 'meta' | 'save_meta' {

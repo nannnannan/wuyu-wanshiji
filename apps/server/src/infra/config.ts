@@ -87,9 +87,7 @@ function project(config: LocalConfigV2): PublicConfig {
     if (binding) bindings[old as ProfileId] = binding;
   }
   const result = PublicConfigSchema.safeParse({
-    channels: config.channels.map(({ id, kind, name, baseUrl, models, maxConcurrent }) => ({
-      id, kind, name, baseUrl, models, maxConcurrent,
-    })),
+    channels: config.channels.map(({ apiKey: _apiKey, apiKeyRef: _apiKeyRef, ...channel }) => channel),
     bindings,
     budgetChars: config.budgetChars,
   });

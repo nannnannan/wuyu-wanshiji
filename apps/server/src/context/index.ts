@@ -22,6 +22,7 @@ export interface ContextDeps {
   readonly modelBudget?: {
     settings: RoleWindowSettings & { modelWindowTokens?: number };
     estimateInputTokens?: (text: string) => number;
+    narratorExcerptTokens?: number;
   };
   /** Optional observational clock for Inspector. Never affects layout, scoring or hash. */
   readonly measure?: () => number;

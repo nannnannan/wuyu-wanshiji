@@ -1,10 +1,27 @@
 import { readDatabaseVersion, SCHEMA_VERSION } from '../database-version.ts';
 import { openReadonlyDb } from '../node-sqlite.ts';
-import type { ReadonlyDb } from '../types.ts';
+import type { DbReader, ReadonlyDb } from '../types.ts';
 
 export { openReadonlyDb } from '../node-sqlite.ts';
 export { readDatabaseVersion, readLoreRevision, SAVE_SCHEMA_VERSION, SCHEMA_VERSION } from '../database-version.ts';
 export type { DbNamedBindings, DbReader, DbRow, DbValue, ReadonlyDb, ReadonlyStatement } from '../types.ts';
+
+/** FTS5 trigrams only match literals of at least three code points. */
+export function literalTrigramTerms(phrases: readonly string[], limit = 32): string[] {
+  return [...new Set(phrases.map((phrase) => phrase.trim()))]
+    .filter((phrase) => [...phrase].length >= 3 && !phrase.includes('\0')).slice(0, limit);
+}
+
+export function literalFtsQuery(terms: readonly string[]): string {
+  return terms.map((term) => '"' + term.replaceAll('"', '""') + '"').join(' OR ');
+}
+
+export type DynamicLoreSearch = (query: string, limit: number) => { id: string; raw: number }[] | undefined;
+export function searchDynamicLore(db: DbReader, query: string, limit: number) {
+  return db.all(`SELECT lore_id AS id, -bm25(dynamic_lore_fts) AS raw FROM dynamic_lore_fts
+    WHERE dynamic_lore_fts MATCH ? ORDER BY rank, rowid LIMIT ?`, query, limit)
+    .map(({ id, raw }) => ({ id: String(id), raw: Number(raw) }));
+}
 
 export function openWorldMasterReadonly(file: string): ReadonlyDb {
   const db = openReadonlyDb(file);

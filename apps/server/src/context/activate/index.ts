@@ -4,9 +4,9 @@ import type { Bindings, EntryLite, LoreView, VectorOutcome, VectorRecall } from 
 import { Timings } from '../inspector/index.ts';
 import { getProfile } from '../profiles/index.ts';
 import type { ProfileSpec } from '../profiles/index.ts';
-import { applyGates, contextRegion, profileAllows, publicReferenceAllowed, seedDraw, stickyActive, visibilityCap } from './gates.ts';
+import { applyGates, calendarMatches, contextRegion, isNpc, profileAllows, publicReferenceAllowed, seedDraw, stickyActive, visibilityCap } from './gates.ts';
 import type { GateInput } from './gates.ts';
-import { keywordMatches, matchesSecondary, matchesSpeaker, phrasesForFts } from './keywords.ts';
+import { keywordMatches, matchesPrimaryTitle, matchesSecondary, matchesSpeaker, phrasesForFts } from './keywords.ts';
 import type { KeywordEvidence } from './keywords.ts';
 import { activePath, activeTiming, buildScanBuffer, currentInput } from './path.ts';
 import type { ScanSegment } from './path.ts';
@@ -35,6 +35,9 @@ export interface ActivationOptions {
   vector?: VectorRecall;
   frozenVector?: VectorOutcome;
   timings?: Timings;
+  /** Read-side facts from the chosen turn, never inferred from dialogue or the public arc names. */
+  activeArcSourceRefs?: readonly string[];
+  sceneEntered?: boolean;
 }
 
 const channelTier = { constant: 0, bound: 0, keyword: 1, relation: 2, recursion: 2, fts: 3, vector: 3 } as const;
@@ -46,7 +49,7 @@ const byScore = (a: ActivationCandidate, b: ActivationCandidate): number => b.sc
 const byRank = (a: ActivationCandidate, b: ActivationCandidate): number => a.tier - b.tier || byScore(a, b);
 const importance = { S: 0.15, A: 0.05, B: 0 } as const;
 
-function rank(rows: ActivationCandidate[]): ActivationCandidate[] {
+function rank(rows: ActivationCandidate[], affinity: (entry: EntryLite) => number): ActivationCandidate[] {
   for (const row of rows) row.score = 0;
   for (const tier of tiers) {
     const layer = rows.filter((row) => row.tier === tier);
@@ -62,7 +65,8 @@ function rank(rows: ActivationCandidate[]): ActivationCandidate[] {
       ranked.forEach(({ row }, i) => { row.score += channelWeight[channel] / (61 + i); });
     }
   }
-  for (const row of rows) row.score = row.score * (1 + importance[row.entry.importance]) + 0.002 * row.entry.priority + (row.sticky ? 0.10 : 0);
+  for (const row of rows) row.score = (row.score * (1 + importance[row.entry.importance])
+    + 0.002 * row.entry.priority + (row.sticky ? 0.10 : 0)) * affinity(row.entry);
   return rows.sort(byRank);
 }
 
@@ -126,6 +130,44 @@ function relationFactor(rel: string): number {
   return 0.6;
 }
 
+function scopeAffinity(entry: EntryLite, scene: ReadSnapshot['state']['scene'], scopeMembers: ReadonlySet<string>,
+  factions: ReadonlySet<string>, buffer: readonly ScanSegment[]): number {
+  if (entry.region === 'global') return 1;
+  if (scene.locationId !== null && (entry.location_id === scene.locationId || scopeMembers.has(entry.id))) return 1.35;
+  if (entry.faction_id !== null && factions.has(entry.faction_id)) return 1.25;
+  if (scene.locationId !== null && entry.region === scene.region && entry.location_id !== null
+    && !matchesPrimaryTitle(entry, buffer)) return 0.55;
+  return 1;
+}
+
+const isRumor = (entry: EntryLite) => entry.category === 'rumor_lore' || entry.category === 'canon_prv';
+const isCalendar = (entry: EntryLite) => entry.category === 'calendar_custom' || entry.category === 'secret_realm';
+const autoEligible = (entry: EntryLite, input: GateInput) => entry.activation !== 'manual' && entry.activation !== 'vector_only'
+  && publicReferenceAllowed(entry, input.req, input.snap, input.profile, input.view);
+
+function drawRumors(input: GateInput, local: ReadonlySet<string>, entered: boolean): string[] {
+  const { snap, req, view, timing } = input;
+  const { region, locationId, id } = snap.state.scene;
+  if (locationId === null && !id) return [];
+  if (!entered && timing.completed % 3 !== 0) return [];
+  const key = 'rumor:' + region + ':' + (id ?? locationId) + ':' + (snap.state.scene.subLocation ?? '');
+  const count = 1 + Math.floor(seedDraw(req.seed, key + ':count') * 2);
+  const options = [...view.rumors(region)];
+  const drawn: string[] = [];
+  // Sample without replacement. The existing flavor gate remains the only probability test.
+  for (let remaining = options.length; remaining && drawn.length < count; remaining--) {
+    const i = Math.floor(seedDraw(req.seed, key + ':' + remaining) * remaining);
+    const drawnId = options[i]!;
+    options[i] = options[remaining - 1]!;
+    const entry = view.get(drawnId);
+    if (entry && (entry.location_id === null || local.has(drawnId)) && autoEligible(entry, input)
+      // Ambient hearsay must not make an unrelated locked arc a source for the adjudicator.
+      && (!entry.has_secret || view.secretUnlocked(drawnId, snap, req.profile))
+      && applyGates(entry, false, input).allowed) drawn.push(drawnId);
+  }
+  return drawn;
+}
+
 function evaluate(row: ActivationCandidate, input: GateInput): void {
   const result = applyGates(row.entry, row.primary, input);
   row.gates = result.gates;
@@ -148,24 +190,52 @@ export async function activate(
   const input = currentInput(req, snap);
   const hasChannel = (channel: ChannelHit['channel']) => channel !== 'recursion' && profile.channels.includes(channel);
   const buffer = timings.run('scan', () => buildScanBuffer(input, path));
+  const normalized = buffer.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
   const gateInput: GateInput = { req, snap, profile, view, timing: activeTiming(snap, path) };
+  const { scene, clock } = snap.state;
+  const foreground = req.profile === 'narrator' || req.profile === 'steward.scene';
+  const place = profile.binding === 'scene' ? scene.locationId : null;
+  const members = new Set(place === null ? [] : view.scopeMembers('location:' + place).map(({ lore_id }) => lore_id));
+  const local = new Set([...members, ...(place === null ? [] : view.atLocation(place))]);
+  const factions = new Set<string>();
+  if (profile.binding === 'scene') {
+    if (snap.playerFactionId) factions.add(snap.playerFactionId);
+    for (const id of scene.npcIds) {
+      const faction = view.get(id)?.faction_id;
+      if (faction) factions.add(faction);
+    }
+  }
+  const affinities = new Map<string, number>();
+  const affinity = (entry: EntryLite) => {
+    if (profile.binding !== 'scene') return 1;
+    const existing = affinities.get(entry.id);
+    if (existing !== undefined) return existing;
+    const score = scopeAffinity(entry, scene, members, factions, normalized);
+    affinities.set(entry.id, score);
+    return score;
+  };
+  const originalRoots = new Set<string>();
+  const ringRoots = new Set<string>();
   const candidates = new Map<string, ActivationCandidate>();
   const available = () => [...candidates.values()].filter((row) => row.allowed);
-  const add = (id: string, channel: ChannelHit['channel'] | 'sticky', raw: number, detail: string, sceneBound = false, depth: 0 | 1 | 2 = 0) => {
+  const add = (id: string, channel: ChannelHit['channel'] | 'sticky', raw: number, detail: string, flags: {
+    sceneBound?: boolean; depth?: 1 | 2; passive?: boolean; weakKeyword?: boolean;
+  } = {}) => {
     const entry = view.get(id);
     if (!entry) return undefined;
     let row = candidates.get(id);
-    const tier = channel === 'sticky' ? 1 : channelTier[channel];
+    const tier = channel === 'sticky' ? 1 : flags.weakKeyword ? 3 : channelTier[channel];
     if (!row) {
       row = {
         id, entry, source: entry.source, category: entry.category, tier, score: 0, hits: [], gates: [],
-        ...(entry.group_key === null ? {} : { group: entry.group_key }), recursionDepth: depth,
+        ...(entry.group_key === null ? {} : { group: entry.group_key }), recursionDepth: flags.depth ?? 0,
         allowed: true, maxGranularity: 3, primary: false, sceneBound: false, sticky: false,
       };
       candidates.set(id, row);
     } else if (tier < row.tier) row.tier = tier;
     if (channel !== 'sticky') row.hits.push({ channel, raw, detail });
-    row.sceneBound ||= sceneBound;
+    row.sceneBound ||= flags.sceneBound === true;
+    if (tier <= 1 && !flags.passive) originalRoots.add(id);
     return row;
   };
 
@@ -184,17 +254,62 @@ export async function activate(
     if (hasChannel('constant')) for (const id of view.constants()) add(id, 'constant', 1, 'constant');
   });
   timings.run('bound', () => {
-    if (!hasChannel('bound')) return;
-    for (const { id, detail, scene } of view.bound(bindingFor(req, snap, profile))) add(id, 'bound', 1, detail, scene);
-    if (profile.binding === 'scene') {
-      for (const id of new Set(req.focus?.entryIds ?? [])) add(id, 'bound', 1, 'focus_entry', false);
-      if (req.profile === 'tiandao_judge' && req.focus?.npcId) add(req.focus.npcId, 'bound', 1, 'focus_npc', true);
+    if (hasChannel('bound')) {
+      for (const { id, detail, scene: sceneBound } of view.bound(bindingFor(req, snap, profile))) {
+        const entry = view.get(id);
+        if (foreground && entry && isCalendar(entry) && /^(season|solar_term):/u.test(detail)
+          && !calendarMatches(entry, clock.season, clock.solarTerm)) continue;
+        add(id, 'bound', 1, detail, { sceneBound });
+      }
+      if (profile.binding === 'scene') {
+        for (const id of new Set(req.focus?.entryIds ?? [])) add(id, 'bound', 1, 'focus_entry');
+        for (const { id } of snap.state.player.arts ?? []) add(id, 'bound', 1, 'learned_art');
+        if (req.profile === 'tiandao_judge' && req.focus?.npcId) add(req.focus.npcId, 'bound', 1, 'focus_npc', { sceneBound: true });
+      }
+    }
+    if (!foreground) return;
+    for (const id of drawRumors(gateInput, local, options.sceneEntered ?? false)) add(id, 'bound', 0.9, 'rumor_draw', { passive: true });
+    if (req.profile !== 'narrator') return;
+    if (place) ringRoots.add(place);
+    for (const id of local) {
+      const entry = view.get(id);
+      if (!entry || !autoEligible(entry, gateInput) || isRumor(entry)) continue;
+      if (isCalendar(entry) && (entry.bind_json.seasons?.length || entry.bind_json.solarTerms?.length)
+        && !calendarMatches(entry, clock.season, clock.solarTerm)) continue;
+      ringRoots.add(id);
+      if (id !== place) add(id, 'bound', members.has(id) ? 0.95 : 0.8, 'scope_ring', { sceneBound: true, passive: true });
+    }
+    for (const id of view.calendar(scene.region, clock.season, clock.solarTerm)) {
+      const entry = view.get(id);
+      if (entry && calendarMatches(entry, clock.season, clock.solarTerm) && autoEligible(entry, gateInput)) {
+        add(id, 'bound', 0.95, 'calendar', { passive: true });
+      }
+    }
+    const commitments = new Set<string>();
+    for (const pact of snap.memory?.commitments ?? []) {
+      if (pact.status !== 'open') continue;
+      if (pact.locationId) commitments.add(pact.locationId);
+      commitments.add(pact.counterparty);
+    }
+    // The branch projection only exposes hooks that are still unresolved (open or progressed).
+    const hooks = (snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds);
+    if (options.activeArcSourceRefs?.length || commitments.size || hooks.length) {
+      const byEntity = new Map(Object.entries(snap.npcMeta ?? {}).flatMap(([id, meta]) => meta.entityId ? [[meta.entityId, id]] : []));
+      for (const [refs, detail] of [[options.activeArcSourceRefs ?? [], 'active_arc'],
+        [commitments, 'open_commitment'], [hooks, 'open_memory_hook']] as const) {
+        for (const ref of new Set(refs)) {
+          const entry = view.get(ref) ?? view.get(byEntity.get(ref) ?? '');
+          if (entry && autoEligible(entry, gateInput)) add(entry.id, 'bound', 0.95, detail, { passive: true });
+        }
+      }
     }
   });
   timings.run('keyword', () => {
     if (!hasChannel('keyword')) return;
-    for (const matched of keywordMatches(view, buffer)) {
-      const row = add(matched.id, 'keyword', matched.raw, matched.detail);
+    for (const matched of keywordMatches(view, buffer, local)) {
+      const entry = view.get(matched.id)!;
+      const weak = matched.generic && !matchesPrimaryTitle(entry, normalized);
+      const row = add(matched.id, 'keyword', matched.raw, matched.detail, { weakKeyword: weak });
       if (row) row.primary ||= matched.primary;
     }
     for (const id of gateInput.timing.records.keys()) {
@@ -204,7 +319,6 @@ export async function activate(
   });
   timings.run('fts', () => {
     if (!hasChannel('fts')) return;
-    const normalized = buffer.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
     const phrases = phrasesForFts(input);
     // Prefer a complete phrase to the n-grams generated from it. Otherwise a common
     // three-character fragment can rank nearly the entire library for an exact lookup.
@@ -224,11 +338,11 @@ export async function activate(
   timings.run('relation', () => {
     if (!hasChannel('relation')) return;
     const roots = [...candidates.values()].filter((row) => {
-      if (row.tier > 1) return false;
+      if (!originalRoots.has(row.id) || ringRoots.has(row.id)) return false;
       evaluate(row, gateInput); // An invisible source must not lead to publicly visible clues.
       return row.allowed && row.maxGranularity >= 2;
     });
-    rank(roots);
+    rank(roots, affinity);
     const seeds = roots.sort(byScore).slice(0, 6).map(({ id, score }) => ({ id, score }));
     if (req.profile === 'workshop_writer') {
       for (const id of [...new Set(req.focus?.entryIds)].sort(compareText)) {
@@ -237,14 +351,23 @@ export async function activate(
         if (entry && publicReferenceAllowed(entry, req, snap, profile, view)) seeds.push({ id, score: 1 });
       }
     }
-    for (const seed of seeds) {
+    const expand = (seed: { id: string; score: number }, scoped: boolean) => {
       for (const edge of view.relations(seed.id, ['index', 'public'])) {
         const target = view.get(edge.id);
         if (!target || edge.id === seed.id || target.activation === 'manual' || target.activation === 'vector_only') continue;
+        if (scoped && !publicReferenceAllowed(target, req, snap, profile, view)) continue;
         add(edge.id, 'relation', seed.score * edge.weight * relationFactor(edge.rel),
-          edge.rel + (edge.direction === 'out' ? '←' : '→') + seed.id);
+          (scoped ? 'scope_ring:' : '') + edge.rel + (edge.direction === 'out' ? '←' : '→') + seed.id);
       }
-    }
+    };
+    for (const seed of seeds) expand(seed, false);
+    const scoped = [...ringRoots].flatMap((id) => {
+      const row = candidates.get(id);
+      if (!row || !autoEligible(row.entry, gateInput)) return [];
+      evaluate(row, gateInput);
+      return row.allowed ? [row] : [];
+    });
+    for (const seed of rank(scoped, affinity)) expand(seed, true);
   });
   const vector = await observedVector;
   if (vector.status === 'ok') {
@@ -260,10 +383,15 @@ export async function activate(
     for (const [id, raw] of [...distinct].sort(([a, x], [b, y]) => y - x || compareText(a, b)).slice(0, 8)) add(id, 'vector', raw, 'cosine');
   }
 
-  timings.run('gates', () => { for (const row of candidates.values()) evaluate(row, gateInput); });
+  timings.run('gates', () => {
+    for (const row of candidates.values()) {
+      evaluate(row, gateInput);
+      if (ringRoots.has(row.id) && !originalRoots.has(row.id) && isNpc(row.entry)) row.maxGranularity = 1;
+    }
+  });
   timings.run('recursion', () => {
     if (!hasChannel('keyword')) return;
-    let frontier = rank(available().filter((row) => row.tier <= 1));
+    let frontier = rank(available().filter((row) => originalRoots.has(row.id)), affinity);
     const delayed = new Map<string, KeywordEvidence>();
     for (const depth of [1, 2] as const) {
       const scan: ScanSegment[] = [];
@@ -273,7 +401,8 @@ export async function activate(
         const body = view.publicBody(row.id);
         if (body) scan.push({ text: body, speaker: row.id, kind: 'lore', depth: 0 });
       }
-      for (const hit of keywordMatches(view, scan)) {
+      for (const hit of keywordMatches(view, scan, local)) {
+        if (hit.generic) continue;
         const previous = delayed.get(hit.id);
         if (!previous || hit.raw > previous.raw) delayed.set(hit.id, hit);
       }
@@ -283,7 +412,7 @@ export async function activate(
         const entry = view.get(hit.id);
         if (!entry || candidates.has(hit.id) || entry.recursion === 'non_recursable') continue;
         if (depth === 1 && entry.recursion === 'delay_l2') continue;
-        const row = add(hit.id, 'recursion', hit.raw * 0.5, hit.detail, false, depth)!;
+        const row = add(hit.id, 'recursion', hit.raw * 0.5, hit.detail, { depth })!;
         evaluate(row, gateInput);
         if (row.allowed) {
           frontier.push(row);
@@ -294,8 +423,9 @@ export async function activate(
       for (const id of delayed.keys()) if (view.get(id)?.recursion !== 'delay_l2') delayed.delete(id);
     }
   });
-  const groups = timings.run('groups', () => resolveGroups(rank(available()), req.seed));
-  const ranked = timings.run('rrf', () => rank(available()));
+  const ordered = timings.run('rrf', () => rank(available(), affinity));
+  const groups = timings.run('groups', () => resolveGroups(ordered, req.seed));
+  const ranked = groups.length ? timings.run('rrf', () => rank(ordered.filter((row) => row.allowed), affinity)) : ordered;
   view.assertRevision();
   return { ranked, candidates: [...candidates.values()].sort(byRank), groups, vector: vector.status };
 }

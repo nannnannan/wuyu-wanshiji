@@ -2,7 +2,7 @@ import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, 
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
-  CheckpointCreateRequestSchema, roleForProfile, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
+  CheckpointCreateRequestSchema, isPlaceCategory, PLACE_CATEGORIES, roleForProfile, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
@@ -30,7 +30,7 @@ import type { EngineClock, Extractor, ModelClient, Run, SeasonPlugin, SelectedRe
 import { rollGate, turnSeed } from './dice.ts';
 import { makeEvents } from './events.ts';
 import { editReason } from './edit-gate.ts';
-import { defaultExtractor } from './extractor.ts';
+import { createLlmExtractor } from './extractor.ts';
 import { classifyIntent } from './intent-gate.ts';
 import { attemptGate, fallbackRuling, rule } from './judge.ts';
 import { deltaWriteRejection, newStoryId, openSaveWriter } from './ledger-writer.ts';
@@ -43,7 +43,7 @@ import type { TaskProduct } from './tasks/index.ts';
 import { createTurns } from './turn.ts';
 import { createWorldSeason, runAmbient } from './world/index.ts';
 
-export { EngineError, ExtractionSchema, RulingProposalSchema, SeasonProposalSchema } from './contracts/index.ts';
+export { EngineError, ExtractionSchema, RawExtractionProposalSchema, RulingProposalSchema, SeasonProposalSchema } from './contracts/index.ts';
 export type { EngineClock, ExtractionContext, ExtractionDraft, Extractor, SeasonStep, SeasonPlugin, SeasonProposal } from './contracts/index.ts';
 export type { CompanionContextRequest } from './companion/index.ts';
 
@@ -66,6 +66,8 @@ export interface EngineOptions {
   budgetChars?: number | (() => number);
   vector?: VectorRecall;
   extractor?: Extractor;
+  /** Debounce time after the selected narrator reply finishes. Defaults to 800 ms. */
+  extractionDelayMs?: number;
   seasonPlugin?: SeasonPlugin;
   heartbeatMs?: number;
 }
@@ -75,7 +77,7 @@ const jsonContent = (name: string): unknown => JSON.parse(content(name)) as unkn
 const safeSaveId = /^[a-zA-Z0-9_-]{1,100}$/u;
 const selectedResponse = z.strictObject({ nodeId: z.string(), userNodeId: z.string(), answer: z.string(),
   dueMs: z.int(), ticket: z.int() });
-const memorySegment = z.strictObject({ from: z.string().min(1), to: z.string().min(1) });
+const memorySegment = z.strictObject({ from: z.string().min(1), to: z.string().min(1), automatic: z.literal(true).optional() });
 const missing = (kind: 'save' | 'turn' | 'node') => new EngineError(kind + '_not_found',
   { save: '没有找到这个存档。', turn: '没有找到这一回合。', node: '没有找到这一楼。' }[kind], 404);
 const available = (reason: string) => new EngineError(reason, '这个存档正在处理另一项操作，请稍后再试。', 409, true);
@@ -118,6 +120,23 @@ export function createEngine(options: EngineOptions = {}) {
     return lore;
   }
   const master = () => refreshLore().view();
+  let regionalMenu: { revision: number; places: Map<string, string[]> } | undefined;
+  function regionalPlaces(revision: number, region: string) {
+    if (regionalMenu?.revision !== revision) {
+      const places = new Map<string, string[]>();
+      const placeholders = PLACE_CATEGORIES.map(() => '?').join(',');
+      for (const row of world.all(`SELECT id, region FROM lore_entries WHERE status = 'canon' AND category IN (${placeholders})
+        ORDER BY CASE category WHEN 'canon_geo' THEN 0 WHEN 'canon_rlm' THEN 1 WHEN 'secret_realm' THEN 2 ELSE 3 END, priority DESC, id`,
+      ...PLACE_CATEGORIES)) {
+        const region = String(row.region);
+        const ids = places.get(region) ?? [];
+        if (ids.length < 24) ids.push(String(row.id));
+        places.set(region, ids);
+      }
+      regionalMenu = { revision, places };
+    }
+    return regionalMenu.places.get(region) ?? [];
+  }
   function npc(id: string, stamp: string): StoredEntity | undefined {
     const entry = getPublicLore(world, id);
     if (!entry || entry.status !== 'canon' || (entry.category !== 'npc_core' && entry.category !== 'npc_archetype')) return undefined;
@@ -125,17 +144,22 @@ export function createEngine(options: EngineOptions = {}) {
     const obsession = 'obsession' in origin && typeof origin.obsession === 'string' ? origin.obsession : entry.summary_compact;
     return { id, loreId: id, kind: entry.category === 'npc_core' ? 'core_npc' : 'archetype_npc', name: entry.title,
       activeCircle: entry.category === 'npc_core', updatedSeq: null, updatedAt: stamp,
-      state: { realm: 'lianqi', realmPhase: 'early', obsession, mood: '澄明', lifespanYears: 80, locationId: entry.location_id, items: [] } };
+      state: { realm: 'lianqi', realmPhase: 'early', obsession, mood: '澄明', lifespanYears: 80, locationId: entry.location_id,
+        region: entry.region, alive: true, items: [] } };
   }
   const catalog = {
     npc,
     loreExists: (id: string) => master().get(id)?.status === 'canon',
+    isArt: (id: string) => {
+      const entry = master().get(id);
+      return entry?.status === 'canon' && entry.category === 'art_technique';
+    },
     conflictsWithCanon: (subject: string, predicate: string, object: string) => Boolean(world.get(
       'SELECT id FROM canon_facts WHERE subject = ? AND predicate = ? AND object <> ? AND (locked = 1 OR functional = 1) LIMIT 1',
       subject, predicate, object)),
     locationRegion: (id: string) => {
       const entry = master().get(id);
-      return entry?.category === 'location_city' && entry.status === 'canon' ? entry.region : undefined;
+      return entry?.status === 'canon' && isPlaceCategory(entry.category) ? entry.region : undefined;
     },
     newsRegion(id: string) {
       const view = master();
@@ -157,6 +181,7 @@ export function createEngine(options: EngineOptions = {}) {
       return undefined;
     },
   };
+  const writerOptions = { clock, catalog, pace, newId: nextId, extractionDelayMs: options.extractionDelayMs };
   const filename = (id: string) => join(directory, 'save_' + id + '.db');
   const uncheckedFiles = () => existsSync(directory) ? readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isFile()).map((entry) => /^save_([a-zA-Z0-9_-]{1,100})\.db$/u.exec(entry.name)?.[1])
@@ -170,7 +195,7 @@ export function createEngine(options: EngineOptions = {}) {
     const known = stores.get(id);
     if (known) return known;
     if (!existsSync(filename(id))) throw missing('save');
-    const writer = openSaveWriter(filename(id), { clock, catalog, pace, newId: nextId });
+    const writer = openSaveWriter(filename(id), writerOptions);
     stores.set(id, writer);
     turns.scheduleSelected(id);
     tasks.wake(id);
@@ -233,7 +258,7 @@ export function createEngine(options: EngineOptions = {}) {
     const file = filename(saveId);
     closeSync(openSync(file, 'wx'));
     try {
-      const writer = openSaveWriter(file, { clock, catalog, pace, newId: nextId }, {
+      const writer = openSaveWriter(file, writerOptions, {
         id: saveId, name: draft.name, mode: draft.mode, tz: timeZone, worldRevision: revision, character: draft.character, locationId, npcs,
       });
       stores.set(saveId, writer);
@@ -276,6 +301,7 @@ export function createEngine(options: EngineOptions = {}) {
       };
       try {
         const result = await withModelAttempts((attempt) => {
+          if (attempt.role !== call.role || attempt.scope !== call.scope || attempt.taskId !== call.taskId) return;
           observed = true;
           telemetry(attempt);
         }, () => router.call(call, { ...opts, ...(call.stream ? { onEvent(event) {
@@ -296,7 +322,6 @@ export function createEngine(options: EngineOptions = {}) {
     } };
   }
 
-  const extractor = options.extractor ?? defaultExtractor;
   async function extractSelected(saveId: string, response: SelectedResponse) {
     try {
       await tasks.submit(saveId, { role: 'extractor', scope: 'turn:' + response.nodeId, input: response, baseHead: response.nodeId });
@@ -354,11 +379,17 @@ export function createEngine(options: EngineOptions = {}) {
           effects: { kind: 'extraction', selected, draft, ...(failure ? { failure } : {}) },
         });
         try {
+          const active = writer.pending();
+          if (active?.nodeId !== selected.nodeId || active.ticket !== selected.ticket) return result(null, 'base_superseded');
           const verdict = writer.verdict(selected.userNodeId);
           if (!verdict) return result(null, 'extraction_verdict_missing');
-          const { snap } = writer.snapshot(selected.nodeId, selected.userNodeId);
-          return result(selected.answer ? await extractor({ saveId, userNodeId: selected.userNodeId, nodeId: selected.nodeId,
-            input: writer.node(selected.userNodeId).content, answer: selected.answer, verdict, snapshot: snap }, signal) : {});
+          if (!selected.answer) return result({});
+          const { snap, lore: saveLore } = writer.snapshot(selected.nodeId, selected.userNodeId);
+          const view = refreshLore().view(saveLore);
+          const extractor = options.extractor ?? createLlmExtractor({ task, lore: view, context: readLocalConfig(data).context,
+            router: model(saveId, writer.runForNode(selected.nodeId)?.id ?? null), regionalPlaces: regionalPlaces(view.revision, snap.state.scene.region) });
+          return result(await extractor({ saveId, userNodeId: selected.userNodeId, nodeId: selected.nodeId,
+            input: writer.node(selected.userNodeId).content, answer: selected.answer, verdict, snapshot: snap }, signal));
         } catch { return result(null, 'extraction_failed'); }
       }
       const { context } = readLocalConfig(data);
@@ -375,7 +406,7 @@ export function createEngine(options: EngineOptions = {}) {
         return runAmbient({ world, lore: view, cleaner, context, task, model: routed, signal, onViolation, location: scopeId,
           evidence: writer.locationEvidence(scopeId, entry.region) });
       }
-      const { from, to } = memorySegment.parse(task.input);
+      const { from, to, automatic } = memorySegment.parse(task.input);
       const { snap } = writer.snapshot(to);
       const path = snap.path ?? [];
       const begin = path.findIndex(({ id }) => id === from);
@@ -383,10 +414,11 @@ export function createEngine(options: EngineOptions = {}) {
       const floors = path.slice(begin).filter(({ role }) => role !== 'system_note');
       const ids = new Set(floors.map(({ id }) => id));
       const actors = new Set(floors.flatMap(({ speaker }) => speaker && speaker !== 'player' && view.get(speaker)?.status === 'canon' ? [speaker] : []));
-      const summaries = (snap.memory?.summaries ?? []).filter(({ fromNode, toNode, supersededBy }) =>
-        fromNode && toNode && ids.has(fromNode) && ids.has(toNode) && supersededBy === null);
+      const summaries = (snap.memory?.summaries ?? []).filter(({ fromNode, toNode }) =>
+        fromNode && toNode && ids.has(fromNode) && ids.has(toNode));
       const messages = backgroundWindow('memory_compactor', scopeId,
-        '【记忆压实】仅归纳这一段已经发生的世事，保留原文，不创建新的世界事实。',
+        '【记忆压实】仅归纳这一段已经发生的世事，保留原文，不创建新的世界事实。'
+          + (automatic ? '只写一条 level=1、owner=world 的场幕摘要，其他列表留空。' : ''),
         { memory: new Set([...ids, ...summaries.map(({ id }) => 'summary:' + id)]), lore: actors }, [
           ...floors.map(({ id, role, contentCanon }) => backgroundPart('segment_raw_floors', role + '：' + contentCanon, [{ kind: 'memory', id }])),
           ...summaries.map(({ id, text }) => backgroundPart('existing_summaries', text, [{ kind: 'memory', id: 'summary:' + id }])),
@@ -401,6 +433,11 @@ export function createEngine(options: EngineOptions = {}) {
       const writer = store(id);
       const task = writer.taskStore.read(decision.taskId);
       if (task?.role === 'npc_companion') companions.emit(writer.jade().filter((jade) => jade.id === task.id));
+      if (task?.role === 'extractor') {
+        const { nodeId } = selectedResponse.parse(task.input);
+        if (writer.head() === nodeId) events.emitGlobal({ event: 'state_updated',
+          data: { saveId: id, headNodeId: nodeId, scene: writer.state(nodeId).scene } });
+      }
     },
   });
   function generateCompanion(saveId: string, request: CompanionContextRequest, signal?: AbortSignal) {
@@ -434,7 +471,8 @@ export function createEngine(options: EngineOptions = {}) {
       if (typeof version === 'number' && version >= 2 && version <= SAVE_SCHEMA_VERSION
         && (db.get("SELECT node_id FROM response_effects WHERE status = 'pending' LIMIT 1")
         || db.get("SELECT id FROM turn_runs WHERE status = 'streaming' LIMIT 1")
-        || (version >= 4 && (db.get("SELECT id FROM agent_tasks WHERE kind = 'background' AND status IN ('pending','running') LIMIT 1")
+        || (version >= 4 && (db.get(`SELECT id FROM agent_tasks WHERE kind = 'background' AND status IN ('pending','running')
+          AND (role <> 'memory_compactor' OR coalesce(json_extract(input_json, '$.waiting'), 0) = 0) LIMIT 1`)
           || db.get("SELECT seq FROM proposal_queue WHERE status IN ('queued','deferred') LIMIT 1"))))) store(id);
     } finally { db.close(); }
   }
@@ -459,6 +497,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
   function readTurnEvents(turnId: string, after = 0) { return getRun(turnId).writer.history(turnId, after); }
   function abortTurn(turnId: string) { getRun(turnId); return turns.abort(turnId); }
+  function retryTurn(turnId: string) { return turns.retry(findOwner('turn', turnId), turnId); }
   function swipe(nodeId: string) { return turns.regenerate(findOwner('node', nodeId), nodeId, 'swipe'); }
   function continueTurn(nodeId: string) { return turns.regenerate(findOwner('node', nodeId), nodeId, 'continue'); }
   function select(nodeId: string) {
@@ -507,7 +546,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
 
   return {
-    createSave, listSaves, getSave, getState, getTree, createTurn, startTurn: createTurn, abortTurn,
+    createSave, listSaves, getSave, getState, getTree, createTurn, startTurn: createTurn, abortTurn, retryTurn,
     save: getSave, state: getState, tree: getTree, turn: createTurn, abort: abortTurn,
     swipe, select, continue: continueTurn, continueTurn, edit, hide, switchBranch, checkpoint,
     inspector, inspectorDiff, advance: seasons.advance, advanceSeason: seasons.advance, dial,

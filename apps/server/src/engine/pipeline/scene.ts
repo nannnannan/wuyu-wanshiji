@@ -1,17 +1,33 @@
 import { SceneAmbienceSchema } from '@wuyu/shared';
 import type { SceneAmbience } from '@wuyu/shared';
+import { publicReferenceAllowed } from '../../context/activate/index.ts';
+import type { ActivationResult } from '../../context/activate/index.ts';
 import { calendarStamp, loreRef } from '../../context/layout/index.ts';
+import { getProfile } from '../../context/profiles/index.ts';
 import { part, scopedJson } from './window.ts';
 import type { FrontContext, LaneCall } from './window.ts';
 
-export function staticScene(ctx: FrontContext): SceneAmbience {
+export function drawnSceneRumors(ctx: FrontContext, activation: ActivationResult): string[] {
+  const { req, snap, deps: { lore } } = ctx.prepared;
+  const sceneReq = { ...req, profile: 'steward.scene' as const };
+  const profile = getProfile(sceneReq.profile);
+  return activation.ranked.flatMap(({ id, entry, hits }) => {
+    if (!hits.some(({ channel, detail }) => channel === 'bound' && detail === 'rumor_draw')
+      || !publicReferenceAllowed(entry, sceneReq, snap, profile, lore)) return [];
+    // A rumor is a local public projection, even when its lore card has an unlocked private layer.
+    const text = lore.publicBody(id)?.trim() || entry.summary_compact;
+    return text ? [text] : [];
+  });
+}
+
+export function staticScene(ctx: FrontContext, rumors: readonly string[]): SceneAmbience {
   const { snap, deps: { lore } } = ctx.prepared;
   const id = snap.state.scene.locationId;
   return { sensory: id && lore.get(id)?.status === 'canon' ? lore.publicBody(id) ?? '' : '', crowd: ctx.evidence.report?.text ?? '',
-    weather: calendarStamp(snap), rumors: ctx.evidence.localNews.map(({ text }) => text), offstage: ctx.evidence.report?.offstage ?? [] };
+    weather: calendarStamp(snap), rumors: [...ctx.evidence.localNews.map(({ text }) => text), ...rumors], offstage: ctx.evidence.report?.offstage ?? [] };
 }
 
-export async function stewardScene(ctx: FrontContext, lane: LaneCall): Promise<SceneAmbience> {
+export async function stewardScene(ctx: FrontContext, lane: LaneCall, rumors: readonly string[]): Promise<SceneAmbience> {
   const { snap, deps: { lore } } = ctx.prepared;
   const { locationId: id, region } = snap.state.scene;
   const entry = id === null ? undefined : lore.get(id);
@@ -29,6 +45,8 @@ export async function stewardScene(ctx: FrontContext, lane: LaneCall): Promise<S
       ...ctx.evidence.report.offstage.map((text) => part('offstage_events', text, [projection])),
     ] : []),
     ...ctx.evidence.localNews.map(({ text }) => part('location_received_news', '抵达本地的消息：' + text, [projection])),
+    ...(rumors.length ? [part('location_drawn_rumors', '本地闲谈（作为未证实的传闻写入 rumors，或融入场景氛围）：\n'
+      + rumors.join('\n'), [projection])] : []),
   ], 'scene_ambience', SceneAmbienceSchema);
   return { ...draft, offstage: [...new Set([...draft.offstage, ...ctx.evidence.report?.offstage ?? []])] };
 }

@@ -61,7 +61,7 @@ it('migrates V3 additively, changes only legacy realm fields in live entity rows
     const existingTelemetry = db.get('SELECT * FROM llm_calls');
     const upgraded = upgradeSaveV4(db, later);
     expect(upgraded).toMatchObject({ schemaVersion: 4, mode: 'sandbox', createdAt: stamp, tz: 'UTC' });
-    expect(SAVE_SCHEMA_VERSION).toBe(4);
+    expect(SAVE_SCHEMA_VERSION).toBe(5);
     expect(readDatabaseVersion(db, 'save')).toBe(4);
     expect(db.get('PRAGMA user_version')).toEqual({ user_version: 4 });
     expect(db.all('SELECT * FROM schema_migrations ORDER BY version')).toEqual([1, 2, 3, 4].map((version) =>
@@ -137,24 +137,29 @@ it('keeps V4 table constraints live without starting any of the future jobs', ()
   } finally { db.close(); }
 });
 
-it('opens new engine saves at V4 and persists the model-attempt role, scope and task ID through the ledger writer', async () => {
+it('opens saves at the current version and only persists model telemetry under the caller’s identity', async () => {
   const router = new ModelRouter({
     fetch: async (_url, init) => JSON.parse(String(init.body)).stream ? prose('归舟望向渡口。') : new Response(null, { status: 401 }),
     caps: new CapsStore({ overrideFile: false }),
     channels: [{ id: 'fixture', kind: 'openai_compat', baseUrl: 'https://telemetry.fixture.invalid/v1' }],
     defaults: { channel: 'fixture', model: 'offline-model', fallback: [] },
   });
-  const game = s5({ router: { call: <T>(call: ModelCall<T>, opts?: RouteOptions) =>
-    router.call(call.role === 'narrator' ? { ...call, scope: 'scene:old-ferry', taskId: 'offline-test-task' } : call, opts) } });
+  let narratorIdentity: Pick<ModelCall, 'scope' | 'taskId'> | undefined;
+  const game = s5({ router: { call: <T>(call: ModelCall<T>, opts?: RouteOptions) => {
+    if (call.role !== 'narrator') return router.call(call, opts);
+    narratorIdentity = call;
+    return router.call({ ...call, scope: 'scene:old-ferry', taskId: 'offline-test-task' }, opts);
+  } } });
   try {
     const save = game.save();
     const turn = await say(game.engine, save);
     game.raw(save, (db) => {
-      expect(readDatabaseVersion(db, 'save')).toBe(4);
-      expect(db.get("SELECT turn_id,profile,role,scope,task_id,channel,model,status FROM llm_calls WHERE role = 'narrator'")).toEqual({
-        turn_id: turn.turnId, profile: 'narrator', role: 'narrator', scope: 'scene:old-ferry', task_id: 'offline-test-task',
+      expect(readDatabaseVersion(db, 'save')).toBe(SAVE_SCHEMA_VERSION);
+      expect(narratorIdentity).toBeDefined();
+      expect(db.all("SELECT turn_id,profile,role,scope,task_id,channel,model,status FROM llm_calls WHERE role = 'narrator'")).toEqual([{
+        turn_id: turn.turnId, profile: 'narrator', role: 'narrator', scope: narratorIdentity?.scope ?? null, task_id: narratorIdentity?.taskId ?? null,
         channel: 'fixture', model: 'offline-model', status: 'ok',
-      });
+      }]);
       expect(db.get("SELECT COUNT(*) AS count FROM agent_tasks WHERE kind <> 'front'")?.count).toBe(0);
       expect(db.get("SELECT COUNT(*) AS count FROM llm_calls c JOIN agent_tasks t ON c.task_id = t.id WHERE t.kind = 'front'")?.count).toBeGreaterThan(0);
     });

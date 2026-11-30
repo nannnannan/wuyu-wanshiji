@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { HealthResponseSchema } from '../packages/shared/src/index.ts';
 import { CapsStore, createModelRouter } from '../apps/server/src/infra/router/index.ts';
 import type { AttemptRecord, ModelFetch, RouterOptions, StreamEvent } from '../apps/server/src/infra/router/index.ts';
 import { PriorityQueue } from '../apps/server/src/infra/router/queue.ts';
 import {
-  expectedUsage, openaiFrame, openaiJson, openaiStop, openaiText, probeSse, sseHeaders, sseResponse, targets, textCall,
+  expectedUsage, openaiFrame, openaiJson, openaiStop, openaiText, probeSse, sseData, sseHeaders, sseResponse, targets, textCall,
 } from './router-fixtures.ts';
 
 const primary = targets.openai_compat;
@@ -16,6 +17,33 @@ const mockRouter = (fetch: ModelFetch, options: Omit<RouterOptions, 'fetch'> = {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 describe('profile routing and live delivery', () => {
+  it.each(['not JSON', '{"ok":"wrong type"}'])('records prompt-mode parse failure before the valid retry for %s', async (invalid) => {
+    const target = { ...primary, model: 'offline-prompt-only' };
+    const attempts: AttemptRecord[] = [];
+    const fetch = vi.fn<ModelFetch>()
+      .mockResolvedValueOnce(Response.json({ choices: [{ message: { content: invalid }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: 50_000 } }))
+      .mockResolvedValueOnce(openaiJson('{"ok":true}'));
+    const router = mockRouter(fetch, { onAttempt: (attempt) => { attempts.push(attempt); } });
+    const sample = textCall.messages[0]!.text;
+    const initialEstimate = router.estimateInputTokens(target, sample);
+    const result = await router.call({ ...textCall, stream: false, role: 'extractor',
+      output: { type: 'json', name: 'fixture', schema: HealthResponseSchema.pick({ ok: true }) } }, { chain: [target] });
+    expect(result).toMatchObject({ structuredMode: 'prompt', json: { ok: true } });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(attempts.map(({ status }) => status)).toEqual(['error:parse', 'ok']);
+    expect(router.refusalStats('extractor')).toMatchObject({ total: 1, refused: 0 });
+    expect(router.estimateInputTokens(target, sample)).toBe(initialEstimate);
+  });
+
+  it('does not record a successful attempt for an empty text reply', async () => {
+    const statuses: string[] = [];
+    const router = mockRouter(async () => openaiJson(''), { onAttempt: ({ status }) => { statuses.push(status); } });
+    await expect(router.call({ ...textCall, stream: false }, { chain: [primary] })).rejects.toMatchObject({ kind: 'parse' });
+    expect(statuses).toEqual(['error:parse']);
+    expect(router.refusalStats('narrator').total).toBe(0);
+  });
+
   it('resolves credentials/server-side bindings lazily, emits normalized metadata, and calibrates input tokens', async () => {
     vi.stubEnv('WUYU_TEST_ROUTER_KEY', 'MOCK_ENV_KEY_NEVER_PUBLIC');
     const records: AttemptRecord[] = [];
@@ -102,6 +130,73 @@ describe('profile routing and live delivery', () => {
 });
 
 describe('deadlines, backoff and fallback', () => {
+  it.each(['firstTokenMs', 'totalMs'] as const)('only accepts undefined or positive 32-bit integers for %s', (key) => {
+    const fetch: ModelFetch = async () => openaiText('reply');
+    for (const value of [undefined, 1, 2_147_483_647]) {
+      expect(() => mockRouter(fetch, { [key]: value })).not.toThrow();
+    }
+    for (const value of [null, '8000', -1, 0, 1.5, NaN, Infinity, 2_147_483_648]) {
+      expect(() => mockRouter(fetch, { [key]: value } as RouterOptions)).toThrow(expect.objectContaining({ kind: 'param' }));
+    }
+  });
+
+  it.each([0, 3] as const)('lets an untimed priority %i finish past the old limits', async (priority) => {
+    vi.useFakeTimers();
+    const ready = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
+    const settled = vi.fn();
+    const fetch: ModelFetch = async () => new Response(new ReadableStream({ start: ready.resolve }), { headers: sseHeaders });
+    const pending = mockRouter(fetch).call({ ...textCall, priority }, { chain: [primary] });
+    void pending.then(settled, settled);
+    const stream = await ready.promise;
+    expect(vi.getTimerCount()).toBe(0);
+    await vi.advanceTimersByTimeAsync(60_001);
+    expect(settled).not.toHaveBeenCalled();
+    stream.enqueue(encode(openaiFrame('slow reply') + openaiStop()));
+    stream.close();
+    await expect(pending).resolves.toMatchObject({ text: 'slow reply', stopReason: 'end' });
+  });
+
+  it.each([[0, 'first-token'], [1, 'total'], [2, 'total'], [3, 'total']] as const)(
+    'classifies the explicit deadline for priority %i as %s and does not retry it', async (priority, timeout) => {
+      vi.useFakeTimers();
+      const fetch = vi.fn<ModelFetch>(() => new Promise(() => {}));
+      const router = mockRouter(fetch, priority === 0 ? { firstTokenMs: 1 } : { totalMs: 1 });
+      const pending = router.call({ ...textCall, priority }, { chain: [primary] });
+      const checked = expect(pending).rejects.toMatchObject({ kind: 'retryable', details: { timeout } });
+      await vi.advanceTimersByTimeAsync(1);
+      await checked;
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch.mock.calls[0]?.[1].signal?.aborted).toBe(true);
+      expect(vi.getTimerCount()).toBe(0);
+    });
+
+  it.each(['reasoning_content', 'reasoning'] as const)('clears the first-token timer on %s without publishing or marking TTFT', async (field) => {
+    vi.useFakeTimers();
+    const ready = Promise.withResolvers<ReadableStreamDefaultController<Uint8Array>>();
+    const fetch: ModelFetch = async () => new Response(new ReadableStream({ start: ready.resolve }), { headers: sseHeaders });
+    const onEvent = vi.fn<(event: StreamEvent) => void>();
+    const onAttempt = vi.fn<(record: AttemptRecord) => void>();
+    const router = mockRouter(fetch, { firstTokenMs: 8_000, now: Date.now, onAttempt });
+    const pending = router.call(textCall, { chain: [primary], onEvent });
+    void pending.catch(() => {});
+    const stream = await ready.promise;
+    expect(vi.getTimerCount()).toBe(1);
+    await vi.advanceTimersByTimeAsync(7_000);
+    stream.enqueue(encode(sseData({ choices: [{ delta: { [field]: 'private reasoning' } }] })));
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(vi.getTimerCount()).toBe(0);
+    expect(onEvent).not.toHaveBeenCalled();
+    expect(onAttempt).not.toHaveBeenCalled();
+    stream.enqueue(encode(openaiFrame('visible reply') + openaiStop()));
+    stream.close();
+    const result = await pending;
+    expect(result.text).toBe('visible reply');
+    expect(onEvent.mock.calls.map(([event]) => event)).toEqual([
+      { type: 'text', delta: 'visible reply' }, { type: 'usage', usage: result.usage }, { type: 'stop', reason: 'end' },
+    ]);
+    expect(onAttempt).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ status: 'ok', ttftMs: 9_000 }));
+  });
+
   it('treats keepalives as no first token and switches immediately at the foreground deadline', async () => {
     vi.useFakeTimers();
     const started = Promise.withResolvers<void>();
@@ -111,11 +206,17 @@ describe('deadlines, backoff and fallback', () => {
       if (url.startsWith(backup.baseUrl)) return openaiText('备用首字');
       started.resolve();
       return new Response(new ReadableStream({
-        start(stream) { stream.enqueue(encode(':keepalive\n\ndata: {"choices":[{"delta":{"role":"assistant"}}]}\n\n')); },
+        start(stream) {
+          stream.enqueue(encode(':keepalive\n\n'
+            + sseData({ choices: [{ delta: { role: 'assistant' } }] })
+            + sseData({ choices: [{ delta: {} }] })
+            + sseData({ choices: [{ delta: { reasoning_content: '', reasoning: '' } }] })
+            + sseData({ choices: [{ delta: { reasoning_content: {}, reasoning: true } }] })));
+        },
         cancel,
       }), { headers: sseHeaders });
     });
-    const router = mockRouter(fetch, { sleep, firstTokenMs: 8000 });
+    const router = mockRouter(fetch, { sleep, firstTokenMs: 8_000 });
     const pending = router.call(textCall, { chain: [primary, backup] });
     await started.promise;
     await vi.advanceTimersByTimeAsync(7999);
@@ -141,7 +242,7 @@ describe('deadlines, backoff and fallback', () => {
         cancel,
       }), { headers: sseHeaders });
     });
-    const router = mockRouter(fetch);
+    const router = mockRouter(fetch, { firstTokenMs: 8_000, totalMs: 60_000, now: Date.now });
     const first = Promise.withResolvers<void>();
     const foreground = router.call(textCall, { chain: [primary], onEvent: (event) => { if (event.type === 'text') first.resolve(); } });
     const stream = await ready.promise;
@@ -159,30 +260,36 @@ describe('deadlines, backoff and fallback', () => {
 
   it('does not let backoff overrun the background budget for a selected target', async () => {
     vi.useFakeTimers();
-    const waiting = Promise.withResolvers<void>();
     const fetch = vi.fn<ModelFetch>(async (url) => url.startsWith(backup.baseUrl) ? openaiText('次选已答')
       : Response.json({ error: { type: 'overloaded_error' } }, { status: 529, headers: { 'retry-after': '60' } }));
-    const router = mockRouter(fetch, { totalMs: 100, sleep: async () => {
-      waiting.resolve();
-      await new Promise(() => {});
-    } });
+    const router = mockRouter(fetch, { totalMs: 100, now: Date.now });
     const pending = router.call({ ...textCall, priority: 3 }, { chain: [primary, backup] });
-    await waiting.promise;
+    await vi.advanceTimersByTimeAsync(0);
+    expect(fetch).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(100);
     expect((await pending).text).toBe('次选已答');
     expect(fetch).toHaveBeenCalledTimes(2);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('retries 429 then 529 with exponential jitter/Retry-After and preserves the attempt and response semantics', async () => {
+  it('retries 429 then 529 through the shared cooldown, honoring the longer Retry-After and doubling the next backoff', async () => {
+    vi.useFakeTimers();
     const sleep = vi.fn(async () => {});
     const fetch = vi.fn<ModelFetch>()
-      .mockResolvedValueOnce(Response.json({ error: { type: 'rate_limit_error' } }, { status: 429, headers: { 'retry-after': '0.4' } }))
+      .mockResolvedValueOnce(Response.json({ error: { type: 'rate_limit_error' } }, { status: 429, headers: { 'retry-after': '1' } }))
       .mockResolvedValueOnce(Response.json({ error: { type: 'overloaded_error' } }, { status: 529 }))
       .mockResolvedValueOnce(openaiText('风停了'));
     const attempts: string[] = [];
-    const router = mockRouter(fetch, { sleep, random: () => 0.5, onAttempt: ({ status }) => { attempts.push(status); } });
-    expect((await router.call(textCall, { chain: [primary, backup] })).text).toBe('风停了');
-    expect(sleep.mock.calls.map((args: unknown[]) => args[0])).toEqual([400, 500]);
+    const router = mockRouter(fetch, { sleep, now: Date.now, random: () => 0.5, onAttempt: ({ status }) => { attempts.push(status); } });
+    const pending = router.call(textCall, { chain: [primary, backup] });
+    await vi.advanceTimersByTimeAsync(999);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1_600);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await pending).text).toBe('风停了');
+    expect(sleep).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
     expect(attempts).toEqual(['error:retryable', 'error:retryable', 'ok']);
     expect(new Set(fetch.mock.calls.map(([url]) => url))).toEqual(new Set([primary.baseUrl + '/chat/completions']));
   });
@@ -209,15 +316,17 @@ describe('deadlines, backoff and fallback', () => {
   });
 
   it('cancels Retry-After/backoff without retrying or touching another channel', async () => {
+    vi.useFakeTimers();
     const abort = new AbortController();
-    const waiting = Promise.withResolvers<void>();
     const fetch = vi.fn<ModelFetch>(async () => Response.json({ error: { type: 'overloaded_error' } }, { status: 529 }));
-    const router = mockRouter(fetch, { sleep: async () => { waiting.resolve(); await new Promise(() => {}); } });
+    const router = mockRouter(fetch, { now: Date.now });
     const pending = router.call({ ...textCall, signal: abort.signal }, { chain: [primary, backup] });
-    await waiting.promise;
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vi.getTimerCount()).toBe(1);
     abort.abort();
     expect((await pending).stopReason).toBe('aborted');
     expect(fetch).toHaveBeenCalledTimes(1);
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it('makes only one refusal switch to a different channel and warns on refusal rate above two percent', async () => {

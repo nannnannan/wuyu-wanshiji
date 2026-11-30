@@ -77,11 +77,12 @@ it('upgrades an unversioned file without narrator to the first supported binding
   } finally { warn.mockRestore(); temp.cleanup(); }
 });
 
-it('enforces the exact r3 defaults, configuration ranges, and absence of offline, intent-count and hint caps', () => {
+it('enforces the exact defaults, configuration ranges, and absence of offline, intent-count and hint caps', () => {
   const config = LocalConfigV2.parse({ configVersion: 2 });
   expect(config.context).toEqual({ defaultModelWindowTokens: 1_000_000, roles: {}, lorePool: 300, loreShards: 'auto', minRelevance: 0.35 });
-  expect(config.frontPipeline).toEqual({ mode: 'wait_all', safetyTimeoutMs: 30_000, softDeadlineMs: 1_800 });
-  expect(config.concurrency).toEqual({ perChannelDefault: 32, seasonMaxParallel: 64, backgroundMaxParallel: 16 });
+  expect(config.frontPipeline).toEqual({ mode: 'adaptive', safetyTimeoutMs: 0, castTimeoutMs: 0,
+    loreMinFloorMs: 4_500, loreStragglerGraceMs: 2_500, softDeadlineMs: 1_800 });
+  expect(config.concurrency).toEqual({ perChannelDefault: 12, seasonMaxParallel: 64, backgroundMaxParallel: 16 });
   expect(config.npcLife).toEqual({ enabled: true, perActorIntervalMin: 30, globalPerHour: null, actorTierFloor: 'A' });
   expect(config.ambient).toEqual({ enabled: true, locationIntervalMin: 30, scope: 'current_region' });
   expect(config.world).toEqual({ actorTierFloor: 'B' });
@@ -91,6 +92,12 @@ it('enforces the exact r3 defaults, configuration ranges, and absence of offline
     npcLife: { perActorIntervalMin: 1, globalPerHour: null },
     roleTuning: { npc_life: { enabled: false }, memory_compactor: { enabled: false }, 'macro.location': { enabled: false } },
   }).success).toBe(true);
+  for (const safetyTimeoutMs of [0, 5_000, 3_600_000]) {
+    expect(LocalConfigV2.parse({ configVersion: 2, frontPipeline: { safetyTimeoutMs } }).frontPipeline.safetyTimeoutMs).toBe(safetyTimeoutMs);
+  }
+  for (const safetyTimeoutMs of [-1, 1, 4_999, 5_000.5, 3_600_001, '5000', null]) {
+    expect(LocalConfigV2.safeParse({ configVersion: 2, frontPipeline: { safetyTimeoutMs } }).success).toBe(false);
+  }
   for (const invalid of [
     { frontPipeline: { npcIntentMax: 6 } }, { frontPipeline: { hintMaxChars: 240 } }, { context: { hintMaxChars: 240 } },
     { npcLife: { runOffline: true } }, { npcLife: { offlineEnabled: false } }, { npcLife: { perActorIntervalMin: 0 } },
@@ -156,10 +163,12 @@ it('exposes the six settings routes with four groups, 21 advanced roles, effecti
 
     const context = await decoded(await put('context', { frontPipeline: { safetyTimeoutMs: 42_000 },
       context: { roles: { narrator: { focusTokens: 120_000 } }, lorePool: 600 } }), 'PUT /api/settings/context');
-    expect(context).toMatchObject({ frontPipeline: { mode: 'wait_all', safetyTimeoutMs: 42_000 },
+    expect(context).toMatchObject({ frontPipeline: { mode: 'adaptive', safetyTimeoutMs: 42_000 },
       context: { lorePool: 600, roles: { narrator: { focusTokens: 120_000 } } } });
     expect(await decoded(await put('context', { context: { roles: { narrator: { maxOutputTokens: 4096 } } } }), 'PUT /api/settings/context'))
       .toMatchObject({ frontPipeline: { safetyTimeoutMs: 42_000 }, context: { roles: { narrator: { focusTokens: 120_000, maxOutputTokens: 4096 } } } });
+    expect(await decoded(await put('context', { frontPipeline: { safetyTimeoutMs: 0 } }), 'PUT /api/settings/context'))
+      .toMatchObject({ frontPipeline: { safetyTimeoutMs: 0 } });
     expect(await decoded(await put('concurrency', { concurrency: { perChannelDefault: 75 }, npcLife: { perActorIntervalMin: 1, globalPerHour: null },
       ambient: { locationIntervalMin: 2 }, world: { regionScopes: ['region:dongcang'] } }), 'PUT /api/settings/concurrency'))
       .toMatchObject({ concurrency: { perChannelDefault: 75, backgroundMaxParallel: 16, seasonMaxParallel: 64 },

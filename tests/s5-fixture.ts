@@ -6,6 +6,7 @@ import { rollGate } from '../apps/server/src/engine/dice.ts';
 import { seedWorldMaster } from '../apps/server/src/domain/lore/repository.ts';
 import { openWritableDb } from '../apps/server/src/infra/db/index.ts';
 import type { Db } from '../apps/server/src/infra/db/index.ts';
+import { RouterError } from '../apps/server/src/infra/router/index.ts';
 import type { FinalResult, ModelCall, RouteOptions } from '../apps/server/src/infra/router/index.ts';
 import type { AttemptGate } from '../apps/server/src/domain/ledger/index.ts';
 import type { ProfileId, SaveMode, TurnStartResponse } from '../packages/shared/src/index.ts';
@@ -82,6 +83,8 @@ export function s5(opts: TestOptions = {}) {
       const recorded = { ...call, profile: call.profile ?? call.role };
       sent.push(recorded);
       if (opts.script) return await opts.script(recorded, route) as FinalResult<T>;
+      // The default fixture exercises the conservative extraction fallback with no model bound.
+      if (call.role === 'extractor') throw new RouterError('param', { hint: 'no_model_for_role' });
       if (call.output.type === 'json') {
         const json: unknown = call.role === 'intent_gate' ? { intent: 'daily', confidence: 0.66, spans: [] } : opts.judgement ?? denied;
         return { ...textResult(JSON.stringify(json)), json: json as T };

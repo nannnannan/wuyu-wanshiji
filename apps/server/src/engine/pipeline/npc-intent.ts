@@ -1,11 +1,58 @@
-import { LoreIdSchema, NpcIntentSchema } from '@wuyu/shared';
+import { LoreIdSchema, NpcIntentWireSchema, RegionSchema } from '@wuyu/shared';
 import type { NpcIntent } from '@wuyu/shared';
 import { loreRef } from '../../context/layout/index.ts';
+import { FRONT_INSTRUCTIONS } from '../../context/profiles/index.ts';
 import { SelfSecretCapability } from '../../domain/lore/read/secret.ts';
+import { commitmentReminder } from '../../domain/memory/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { RouterError } from '../../infra/router/index.ts';
 import { floorText, part, scopedJson } from './window.ts';
 import type { FrontContext, LaneCall } from './window.ts';
+
+const folded = (value: string) => value.normalize('NFKC').trim().toLowerCase();
+const titleKey = (value: string) => folded(value).replace(/[\p{P}\p{S}\s]/gu, '');
+const undecorated = (value: string) => value.replace(/^[\p{P}\p{S}\s]+|[\p{P}\p{S}\s]+$/gu, '');
+const actorPrefixes = new Set(['actor', 'entity', 'npc', 'archetype', 'npc_core', 'npc_archetype', 'core_npc',
+  'archetype_npc', 'dyn', 'dynamic', 'char', 'character']);
+const regionCodes = new Set<string>(RegionSchema.options);
+const segments = (value: string) => value.split(/[.:/]+/u);
+const slug = (value: string) => value.replace(/[-_]/gu, '');
+const instruction = [FRONT_INSTRUCTIONS.npc_intent,
+  '你能读到本人的全部人设。只把符合当前关系阶段的外显反应交给主笔，不摘抄尚未达到的阶段、未触发的面或里层。',
+  'activeFacet 填当下压力实际触发的第一、第二或第三面（数字 1、2、3）。人物的面不等于关系阶段，但未达到该面写明的关系条件就别选它。只有此刻正在切面，才填 transitionTo 为将转入的那一面。',
+  '需要纠偏时，guardrailTopic 原样填本人的「关于…」标题，不写正文或自造主题。只在问心、生死护道、正式告白或结契、初遇首秀特写、或面具彻底崩裂的高光回把 escalateFullPersona 置 true。',
+].join('\n');
+
+export function normalizeIntentActorId(rawId: string | null | undefined, targetNpcId: string, ctx: FrontContext): string {
+  if (rawId === undefined || rawId === null || !rawId.trim()) return targetNpcId;
+  const { snap, deps: { lore } } = ctx.prepared;
+  const tokens = folded(rawId).split(/[\p{Ps}\p{Pe}]/u)
+    .map((part) => undecorated(undecorated(part).replace(/^(?:本人|角色|人物)\s*[:：]?\s*/u, ''))).filter(Boolean);
+  const others = ctx.actors.filter((id) => id !== targetNpcId);
+  const mismatch = () => new RouterError('parse');
+  if (!tokens.length) throw mismatch();
+  const playerNames = ['player', '玩家', snap.playerName ?? '玩家'].map(titleKey);
+  for (const token of tokens) {
+    const bare = token.replace(/^(?:actor|entity|character|char|role)[:：/]\s*/u, '');
+    if (playerNames.includes(titleKey(bare))) throw mismatch();
+    const prefix = segments(token);
+    const tail = slug(prefix.pop()!);
+    const title = titleKey(token);
+    const matches = (id: string) => {
+      const meta = snap.npcMeta?.[id], entry = lore.get(id);
+      if (bare === folded(id) || (meta?.entityId !== undefined && bare === folded(meta.entityId))) return true;
+      const canonical = segments(folded(id));
+      const canonicalTail = slug(canonical.pop()!);
+      const region = entry?.region ?? meta?.state?.region ?? canonical.find((segment) => regionCodes.has(segment));
+      if (tail.length >= 2 && tail === canonicalTail && prefix.every((segment) => regionCodes.has(segment)
+        ? region === undefined || segment === region : actorPrefixes.has(segment))) return true;
+      return !!title && ([entry?.title, meta?.title].some((name) => name !== undefined && titleKey(name) === title)
+        || lore.keys(id).some(({ key, kind }) => kind !== 'regex' && titleKey(key) === title));
+    };
+    if (others.some(matches) || !matches(targetNpcId)) throw mismatch();
+  }
+  return targetNpcId;
+}
 
 export function defaultIntent(ctx: FrontContext, npcId: string): NpcIntent {
   const { snap, deps: { lore } } = ctx.prepared;
@@ -32,6 +79,8 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
       && (owner === npcId || owner === ownEntity)
       ? [part('actor_episodes', '本人长期记忆：' + text, [{ kind: 'episode', owner: npcId, id: 'summary:' + id }], true)] : []),
     ...(self?.state ? [part('actor_full_card', '本人此刻状态：' + JSON.stringify(self.state), [{ kind: 'entity', id: npcId }])] : []),
+    ...(snap.memory?.commitments ?? []).filter(({ counterparty }) => counterparty === ownEntity || counterparty === npcId).map((pact) =>
+      part('actor_full_card', '本人和玩家的' + commitmentReminder(pact), [{ kind: 'entity', id: npcId }])),
     ...other.map((id) => {
       const alias = snap.npcMeta?.[id]?.entityId ?? id;
       const entry = id === 'player' ? undefined : lore.get(id);
@@ -45,7 +94,10 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
     ...(ctx.evidence.actorPlans.has(npcId) ? [part('actor_previous_plan', '本人上次打算：' + ctx.evidence.actorPlans.get(npcId),
       [{ kind: 'entity', id: npcId }])] : []),
     part('recent_6_floors', '近六楼：\n' + floorText(ctx.recent)), part('input', '本轮输入：' + ctx.input),
-  ], 'npc_intent', NpcIntentSchema);
-  if (known.npcId !== npcId) throw new RouterError('parse');
-  return known;
+  ], 'npc_intent', NpcIntentWireSchema, instruction);
+  try { return { ...known, npcId: normalizeIntentActorId(known.npcId, npcId, ctx) }; }
+  catch (error) {
+    lane.onViolation({ code: 'npc_intent_actor_mismatch', detail: '人物意图回填了不属于该窗口的角色编号，只采用本人的兜底意图。', refs: [npcId] });
+    throw error;
+  }
 }

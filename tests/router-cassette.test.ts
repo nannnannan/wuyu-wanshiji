@@ -146,6 +146,7 @@ describe('embedding and channel probing', () => {
     const bodies: string[] = [];
     const fetch = vi.fn<ModelFetch>(async (_url, init) => {
       const body = JSON.parse(String(init.body));
+      expect(body.max_tokens).toBe(1024);
       if (body.system?.length) {
         expect(body.system[0]).toMatchObject({ cache_control: { type: 'ephemeral' } });
         bodies.push(String(init.body));

@@ -6,7 +6,7 @@ import type { ErrorCode } from '../http/index.ts';
 import { createLocalRoutes } from '../local/index.ts';
 
 /** The HTTP layer delegates story operations to the engine's public interface. */
-export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'listSaves' | 'save' | 'state' | 'tree' | 'turn' | 'abort'
+export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'listSaves' | 'save' | 'state' | 'tree' | 'turn' | 'abort' | 'retryTurn'
   | 'swipe' | 'select' | 'continue' | 'edit' | 'hide' | 'switchBranch' | 'checkpoint' | 'inspector' | 'inspectorDiff' | 'advance' | 'dial'>;
 
 type AppOptions = Parameters<typeof createLocalRoutes>[0] & {
@@ -56,6 +56,7 @@ export function createApp(options: AppOptions) {
       return options.turnStream(params.turnId, headers['last-event-id'], c.req.raw);
     })
     .post('/api/turns/:turnId/abort', jsonRoute('POST /api/turns/:turnId/abort', ({ params }) => story.abort(params.turnId)))
+    .post('/api/turns/:id/retry', jsonRoute('POST /api/turns/:id/retry', ({ params }) => story.retryTurn(params.id)))
     .post('/api/nodes/:nodeId/swipe', jsonRoute('POST /api/nodes/:nodeId/swipe', ({ params }) => story.swipe(params.nodeId)))
     .post('/api/nodes/:nodeId/select', jsonRoute('POST /api/nodes/:nodeId/select', ({ params }) => story.select(params.nodeId)))
     .post('/api/nodes/:nodeId/continue', jsonRoute('POST /api/nodes/:nodeId/continue', ({ params }) => story.continue(params.nodeId)))

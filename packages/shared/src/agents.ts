@@ -75,7 +75,7 @@ export interface RoleSpec {
   readonly cachePlan: readonly ('BP1' | 'BP2' | 'BP3')[];
   readonly purity: ScopeRule;
   readonly fallback: 'daily' | 'ranked' | 'null_hint' | 'empty_recall' | 'static_scene' | 'default_intent' | 'conservative'
-    | 'retry_stream' | 'record_failure' | 'keep_raw_retry' | 'skip_retry' | 'noop' | 'steady_season'
+    | 'retry_stream' | 'rule_extraction' | 'keep_raw_retry' | 'skip_retry' | 'noop' | 'steady_season'
     | 'empty_report' | 'empty_plan' | 'deterministic' | 'concat_digest' | 'fail_resume' | 'structured_list';
 }
 
@@ -94,22 +94,22 @@ const spec = <R extends AgentRole>(role: R, nameZh: string, scopeKind: RoleSpec[
 export const ROLE_SPECS: RoleTable = {
   intent_gate: spec('intent_gate', '意图分诊', 'turn', 'none', 'gate', 0, 20_000, 320, 'IntentProposal', bp1, 'daily',
     ['z1_lite', 'recent_2_floors', 'input']),
-  'probe.lore': spec('probe.lore', '世界观探针', 'lore_shard', 'unlocked', 'wait', 0, 300_000, 8_000, 'LorePicks', bp1, 'ranked',
+  'probe.lore': spec('probe.lore', '世界观探针', 'lore_shard', 'unlocked', 'wait', 0, 300_000, 8_000, 'LorePicks', scoped, 'ranked',
     ['shard_public_and_unlocked', 'scene_stamp', 'input', 'recent_6_floors']),
   'probe.undercurrent': spec('probe.undercurrent', '暗线探针', 'scene', 'full', 'wait', 0, 300_000, 8_000, 'Undercurrent', scoped, 'null_hint',
     ['candidate_secrets', 'scene_secret_refs', 'fortune_arcs', 'unlock_flags', 'input']),
   'probe.memory': spec('probe.memory', '记忆伏笔探针', 'scene', 'none', 'wait', 0, 300_000, 8_000, 'Recall', scoped, 'empty_recall',
     ['summaries_l1_l3', 'player_and_present_actor_bonds_facts_episodes', 'open_arc_clues', 'relevant_jade_history', 'input']),
   'steward.scene': spec('steward.scene', '地点氛围总管', 'location', 'unlocked', 'wait', 0, 150_000, 4_000, 'SceneAmbience', scoped, 'static_scene',
-    ['location_public_and_unlocked', 'location_latest_reports', 'calendar_and_sky', 'location_received_news', 'offstage_events']),
+    ['location_public_and_unlocked', 'location_latest_reports', 'calendar_and_sky', 'location_received_news', 'location_drawn_rumors', 'offstage_events']),
   npc_intent: spec('npc_intent', '在场人物意图', 'actor', 'self', 'wait', 0, 150_000, 2_000, 'NpcIntent', scoped, 'default_intent',
     ['actor_full_card', 'related_public_namecards_and_stages', 'actor_episodes', 'actor_previous_plan', 'recent_6_floors', 'input']),
   tiandao_judge: spec('tiandao_judge', '天道裁判', 'turn', 'full', 'wait', 0, 300_000, 4_000, 'RulingProposal + unlock?', bp1, 'conservative',
     ['ruling_state_and_ledger', 'ruling_relevant_secrets', 'unlock_suggestions']),
   narrator: spec('narrator', '叙事主笔', 'scene', 'unlocked', 'none', 0, 200_000, 8_000, 'quote_speaker', ['BP1', 'BP2', 'BP3'], 'retry_stream',
     ['z1', 'stable_scene', 'history', 'selected_public_and_unlocked', 'turn_brief_including_hint', 'input']),
-  extractor: spec('extractor', '增量抽取', 'turn', 'none', 'none', 1, 100_000, 4_000, 'Extraction', bp1, 'record_failure',
-    ['input', 'selected_reply', 'frozen_ruling', 'state_snapshot']),
+  extractor: spec('extractor', '增量抽取', 'turn', 'none', 'none', 1, 100_000, 4_000, 'RawExtractionProposal', bp1, 'rule_extraction',
+    ['input', 'selected_reply', 'frozen_ruling', 'state_snapshot', 'public_entity_place_menu']),
   memory_compactor: spec('memory_compactor', '记忆压实', 'memory_segment', 'none', 'none', 2, 300_000, 8_000, 'MemoryDraft', scoped, 'keep_raw_retry',
     ['segment_raw_floors', 'existing_summaries', 'related_public_cards']),
   npc_companion: spec('npc_companion', '道友传音', 'actor', 'self', 'none', 2, 150_000, 2_000, 'text', scoped, 'skip_retry',

@@ -30,7 +30,7 @@ function mapNode(row: DbRow): StoryNode {
 }
 
 export function readNode(db: DbReader, id: string): StoryNode | undefined {
-  const row = db.get('SELECT ' + columns + ' FROM nodes n WHERE n.id = ?', id);
+  const row = db.get('SELECT ' + columns + " FROM nodes n WHERE n.id = ? AND n.taint IS NOT 'sandbox_retired'", id);
   return row ? mapNode(row) : undefined;
 }
 
@@ -60,19 +60,27 @@ export function readTreePath(db: DbReader, head: string): StoryNode[] {
   return path.reverse();
 }
 
+const visibleFloors = new WeakMap<StoryNode, Readonly<PathNode>>();
+const concealedFloors = new WeakMap<StoryNode, Readonly<PathNode>>();
 // Keep IDs in the prompt path for memory/activation bounds. Hidden prose and its speaker never enter the prompt.
 export function promptPath(path: readonly StoryNode[], currentUserNodeId?: string): PathNode[] {
-  return path.map((node) => {
-    const concealed = node.hidden && node.id !== currentUserNodeId;
-    return { id: node.id, role: concealed ? 'system_note' : node.role, speaker: concealed ? null : node.speaker,
+  return path.map((node, i) => {
+    const concealed = node.id !== currentUserNodeId && (node.hidden || (node.role === 'user' && path[i + 1]?.role !== 'narrator'));
+    const cache = concealed ? concealedFloors : visibleFloors;
+    const existing = cache.get(node);
+    if (existing) return existing;
+    const floor = Object.freeze<PathNode>({ id: node.id, role: concealed ? 'system_note' : node.role, speaker: concealed ? null : node.speaker,
       contentCanon: concealed ? '' : node.content, summary: concealed ? null : node.summary, seasonIndex: node.seasonIndex,
       ...(node.dayInSeason === null ? {} : { dayInSeason: node.dayInSeason }),
-      ...(node.shichen === null ? {} : { shichen: node.shichen }) };
+      ...(node.shichen === null ? {} : { shichen: node.shichen }) });
+    cache.set(node, floor);
+    return floor;
   });
 }
 
 export function readActivations(db: DbReader, path: readonly StoryNode[]): TurnActivation[] {
-  const ids = JSON.stringify(path.map(({ id }) => id));
+  if (path.length === 0) return [];
+  const ids = JSON.stringify(path.filter(({ role }) => role === 'narrator').map(({ id }) => id));
   return db.all(`SELECT r.user_node, r.output_node, a.lore_id, a.granularity, n.season_index
     FROM turn_activations a JOIN turn_runs r ON r.id = a.turn_id JOIN nodes n ON n.id = r.output_node
     WHERE r.status = 'done' AND r.output_node IN (SELECT value FROM json_each(?))
@@ -91,7 +99,7 @@ export function readTree(db: DbReader, query: TreeQuery = {}): TreeSlice {
   const depth = Math.min(query.depth ?? 100, 100);
   const rows = db.all(`WITH RECURSIVE subtree(id, level) AS (
       SELECT ?, 0 UNION ALL SELECT n.id, s.level + 1 FROM nodes n JOIN subtree s ON n.parent_id = s.id
-      WHERE s.level <= ? LIMIT ?
+      WHERE s.level <= ? AND n.taint IS NOT 'sandbox_retired' LIMIT ?
     )
     SELECT ${columns}, s.level FROM nodes n JOIN subtree s ON s.id = n.id
     ORDER BY s.level, n.created_at, n.swipe_index, n.id`, from, depth, limit + 1);

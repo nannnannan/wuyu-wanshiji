@@ -22,6 +22,9 @@ export const CategoryCodeSchema = z.enum(CATEGORY_CODES);
 export type CategoryCode = z.infer<typeof CategoryCodeSchema>;
 export const LoreCategorySchema = CategoryCodeSchema;
 export type LoreCategory = CategoryCode;
+export const PLACE_CATEGORIES = ['location_city', 'secret_realm', 'canon_geo', 'canon_rlm'] as const satisfies readonly CategoryCode[];
+const placeCategories: ReadonlySet<CategoryCode> = new Set(PLACE_CATEGORIES);
+export const isPlaceCategory = (category: CategoryCode): boolean => placeCategories.has(category);
 
 export function categoryBodyJsonSchema(code: CategoryCode) {
   return z.toJSONSchema(CATEGORY_BODY_SCHEMAS[code]);

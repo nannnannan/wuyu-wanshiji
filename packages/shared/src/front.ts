@@ -30,12 +30,17 @@ export type SceneAmbience = z.infer<typeof SceneAmbienceSchema>;
 export const NpcIntentSchema = z.strictObject({
   npcId: text, stance: z.string(), desire: z.string(), beat: z.string(), emotion: z.string(),
   withhold: z.union([z.string(), z.array(z.string())]),
+  activeFacet: z.literal([1, 2, 3]).optional(), transitionTo: z.literal([1, 2, 3]).optional(),
+  guardrailTopic: z.string().optional(), escalateFullPersona: z.boolean().optional(),
 });
 export type NpcIntent = z.infer<typeof NpcIntentSchema>;
+export const NpcIntentWireSchema = NpcIntentSchema.extend({ npcId: z.string().nullable().optional() });
+/** Routine narrator excerpts only; configured role focus can override it without changing the total model window. */
+export const narratorSoftExcerptTokens = 4_500;
 export const SceneNewsSchema = z.strictObject({ newsId: text, text: z.string() });
 export type SceneNews = z.infer<typeof SceneNewsSchema>;
 
-// No character or cast limits. Only the selected model's actual window limits the outgoing prompt.
+// The frozen brief keeps all accepted turn signals. Window assembly decides their slices and budget.
 export const NarratorBriefSchema = z.strictObject({
   v: z.literal(3), userNodeId: text, sceneEpoch: count,
   verdict: z.strictObject({ verdict: VerdictValueSchema, guidance: z.string() }).nullable(),

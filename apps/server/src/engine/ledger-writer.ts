@@ -1,27 +1,29 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
-  ArcVisibilitySchema, AssembledContextSchema, DELTA_POLICY, DeltaOpSchema, EntityStateSchema, InspectorSnapshotSchema, LoreIdSchema,
+  ArcVisibilitySchema, AssembledContextSchema, DELTA_POLICY, DeltaOpSchema, EntityStateSchema, InspectorSnapshotSchema, isPlaceCategory, LoreIdSchema,
   mergeKind, NarratorBriefSchema, ROLE_SPECS, SCOPE_POLICY, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
-import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, Uncertainty, WorldClock } from '@wuyu/shared';
+import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, TurnActivation, Uncertainty, WorldClock } from '@wuyu/shared';
+import { phrasesForFts } from '../context/activate/index.ts';
 import { addUncertainty, gzipInspector, hashText, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
 import { cooldownUntil, FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
 import type { AttemptGate, AttemptOutcome, FrozenVerdict } from '../domain/ledger/index.ts';
-import { JadeDraftSchema, jadeThread, readChronicle, readJade, readMemory } from '../domain/memory/index.ts';
+import { JadeDraftSchema, MemoryDraftSchema, jadeThread, readChronicle, readJade, readMemory } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
-import { entity, lastDeltaSeq, packState, publicState, readMaterializedLore, readMaterializedState, readWorldClock, replayState, stateBonds, stateLore, unpackState } from '../domain/state/read/index.ts';
+import { entity, lastDeltaSeq, packState, presentNpcEntityIds, publicState, readMaterializedLore, readMaterializedState, readWorldClock, replayState, stateBonds, stateLore, unpackState } from '../domain/state/read/index.ts';
 import type { Pace, ReplayState, StoredEntity } from '../domain/state/read/index.ts';
-import { appendDeltas, appendMemory, deltaEntityIds, materialize, materializeAcceptedDeltas, storyId, WriteRejected } from '../domain/state/write/index.ts';
+import { appendDeltas, appendMemory, deltaEntityIds, materialize, materializeAcceptedDeltas, storyId, writeSceneProjection, WriteRejected } from '../domain/state/write/index.ts';
 import type { CatalogLookup } from '../domain/state/write/index.ts';
 import { activeHead, promptPath, readActivations, readCheckpoints, readNode, readTree, readTreePath } from '../domain/tree/index.ts';
 import type { StoryNode } from '../domain/tree/index.ts';
 import { advanceArc, FortuneArcDraftSchema, publicArcs, readArcs, readNews, realmRank } from '../domain/world/index.ts';
 import type { ArcEvent, FortuneArc } from '../domain/world/index.ts';
-import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4 } from '../infra/db/index.ts';
+import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
+import { searchDynamicLore } from '../infra/db/read/index.ts';
 import { ActivityScoreSchema, EngineError, ExtractionSchema, SeasonGraphSchema, SeasonProposalSchema } from './contracts/index.ts';
 import type {
   CompletedProse, DurableEvent, EngineClock, ReservedRun, Run, RunKind, RunStatus, SeasonBasis, SeasonGraph, SeasonJob, SeasonJobStatus,
@@ -31,7 +33,7 @@ import type { FrontEvidence, FrontTaskStore } from './pipeline/index.ts';
 import { inputHash, leaseMs, onlineOnly, taskEnabled, taskKey, taskScopeKey } from './tasks/index.ts';
 import type { BackgroundRole, MergeDecision, MergeProposal, Task, TaskBasis, TaskEffects, TaskInput, TaskProduct, TaskSettings, TaskStore } from './tasks/index.ts';
 
-const delay = 60_000;
+const defaultExtractionDelayMs = 800;
 const iso = (now: number) => new Date(now).toISOString();
 const ok = { ok: true } as const;
 const noNode = () => new EngineError('node_not_found', '没有找到这一楼。', 404);
@@ -47,6 +49,7 @@ const runMap = (row: DbRow): Run => ({
 interface WriterOptions {
   clock: EngineClock; catalog: CatalogLookup; pace: Pace;
   newId?: (ms: number) => string;
+  extractionDelayMs?: number | undefined;
 }
 interface Initialization {
   id: string; name: string; mode: SaveMode; tz: string; worldRevision: number;
@@ -86,24 +89,29 @@ function deltaBatchFor(trusted: Parameters<typeof appendDeltas>[0]) {
 // This is the only engine file that opens a writable save or imports its state writer.
 export function openSaveWriter(file: string, options: WriterOptions, init?: Initialization) {
   const { clock, catalog, pace } = options;
+  const extractionDelayMs = options.extractionDelayMs ?? defaultExtractionDelayMs;
+  if (!Number.isSafeInteger(extractionDelayMs) || extractionDelayMs < 0) throw new Error('Invalid extraction delay');
   const newId = options.newId ?? storyId;
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
   const db = openWritableDb(file);
-  let meta: ReturnType<typeof upgradeSaveV4>;
+  let meta: ReturnType<typeof upgradeSaveV5>;
+  let cachedPath: { nodes: readonly StoryNode[]; positions: Map<string, number> } | undefined;
+  let activationCache: { head: string; length: number; rows: TurnActivation[] } | undefined;
   try {
     if (init) migrateSave(db, { mode: init.mode, tz: init.tz, worldMasterRevision: init.worldRevision, createdAt: at() });
     upgradeSaveV2(db, at());
     upgradeSaveV3(db, at());
-    meta = upgradeSaveV4(db, at());
+    upgradeSaveV4(db, at());
+    meta = upgradeSaveV5(db, at());
     if (init) db.transaction(() => initialize(db, init, clock.now(), id()));
     const missing = !activeHead(db) || !db.get('SELECT season_index FROM world_clock WHERE id = 1');
     if (missing) throw new EngineError('save_uninitialized', '该档没有 S5 起始基线。', 422);
-    for (const row of db.all("SELECT id FROM turn_runs WHERE status = 'streaming'")) {
-      db.transaction(() => {
-        db.run("UPDATE turn_runs SET status = 'failed' WHERE id = ?", row.id!);
-        appendEvents(String(row.id), [{ event: 'error', data: { code: 'turn_interrupted', message: '生成中断，可以重试。', retryable: true } }]);
-      });
+    if (!db.get("SELECT 1 FROM save_meta WHERE key = 'scene_projection_kind'")) {
+      db.transaction(() => writeSceneProjection(db, replay().state));
+    }
+    for (const row of db.all("SELECT * FROM turn_runs WHERE status = 'streaming'")) {
+      fail(runMap(row), { code: 'turn_interrupted', message: '生成中断，可以重试。', retryable: true });
     }
     db.run("UPDATE agent_tasks SET status = 'abandoned', error = 'interrupted', updated_at = ?, finished_at_ms = ? WHERE kind = 'front' AND status = 'running'", at(), clock.now());
     observe();
@@ -122,9 +130,53 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (!current) throw new Error('Save has no active head');
     return current;
   }
+  function pathFor(nodeId: string): readonly StoryNode[] {
+    // In normal play almost the whole path is immutable during a turn. Walk only the new
+    // suffix, but never publish an uncommitted path or reuse cached content after an edit.
+    const cache = cachedPath;
+    if (!cache) node(nodeId); // Keep the engine's typed 404 for unknown or retired heads.
+    let current = nodeId;
+    const suffix: StoryNode[] = [];
+    while (cache && suffix.length < 4) {
+      const known = cache.positions.get(current);
+      if (known !== undefined) {
+        if (!suffix.length && known === cache.nodes.length - 1) return cache.nodes;
+        const nodes = cache.nodes.slice(0, known + 1).concat(suffix.reverse());
+        if (!db.isTransaction && suffix.length) {
+          if (known === cache.nodes.length - 1) {
+            for (const [i, floor] of suffix.entries()) cache.positions.set(floor.id, known + 1 + i);
+            cachedPath = { nodes, positions: cache.positions };
+          } else cachePath(nodes);
+        }
+        return nodes;
+      }
+      const next = node(current);
+      suffix.push(next);
+      if (!next.parentId) break;
+      current = next.parentId;
+    }
+    const nodes = readTreePath(db, nodeId);
+    if (!db.isTransaction) cachePath(nodes);
+    return nodes;
+  }
+  function cachePath(nodes: readonly StoryNode[]) {
+    cachedPath = { nodes, positions: new Map(nodes.map(({ id }, i) => [id, i])) };
+  }
+  function pathActivations(path: readonly StoryNode[]): TurnActivation[] {
+    const previous = activationCache;
+    const extendsPrefix = previous && path[previous.length - 1]?.id === previous.head;
+    if (extendsPrefix && previous.length === path.length) return previous.rows.slice();
+    const added = readActivations(db, extendsPrefix ? path.slice(previous.length) : path);
+    const cmp = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+    const rows = extendsPrefix ? previous.rows.concat(added).sort((a, b) => cmp(a.loreId, b.loreId)
+      || cmp(a.userNodeId, b.userNodeId) || cmp(a.outputNodeId, b.outputNodeId)) : added;
+    // A completed run's output and activations are frozen. Retain the prefix and seek just
+    // newly accepted replies on the next turn. A sibling path can't reuse the wrong suffix.
+    if (!db.isTransaction) activationCache = { head: path.at(-1)!.id, length: path.length, rows };
+    return rows.slice();
+  }
   function replay(nodeId = head()) {
-    node(nodeId);
-    return replayState(db, nodeId);
+    return replayState(db, nodeId, pathFor(nodeId));
   }
   function currentNode(nodeId: string) {
     const row = node(nodeId);
@@ -132,7 +184,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return row;
   }
   function readClock() { return readWorldClock(db); }
-  const activePathIds = (nodeId = head()) => new Set(readTreePath(db, nodeId).map(({ id }) => id));
+  const activePathIds = (nodeId = head()) => new Set(pathFor(nodeId).map(({ id }) => id));
   const lastSeq = () => lastDeltaSeq(db);
   function mergeBasis(): TaskBasis {
     return { head: head(), seq: lastSeq(), season: readClock().clock.seasonIndex,
@@ -156,10 +208,17 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     });
   }
   function state(nodeId?: string): StateSnapshot {
-    if (nodeId === undefined || nodeId === head()) return readMaterializedState(db, catalog.locationRegion);
+    const active = head();
+    if (nodeId === undefined || nodeId === active) {
+      return readMaterializedState(db, catalog.locationRegion);
+    }
     const chosen = replay(nodeId).state;
     chosen.clock.lastAdvanceLocalDay = readClock().clock.lastAdvanceLocalDay;
-    return publicState(chosen, (loc) => catalog.locationRegion(loc) ?? chosen.dynamic.find(({ id }) => id === loc)?.region);
+    return branchPublicState(chosen);
+  }
+  function branchPublicState(replayed: ReplayState) {
+    return publicState(replayed, (loc) => replayed.dynamic.find(({ id, category }) => id === loc && isPlaceCategory(category))?.region
+      ?? catalog.locationRegion(loc));
   }
   function publicGameState(nodeId?: string): StateSnapshot {
     const game = state(nodeId);
@@ -216,31 +275,51 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       db.run('UPDATE fortune_arcs SET clues_json = ? WHERE id = ?', JSON.stringify([...new Set([...arc.clues, ...hints])]), arc.id);
     }
   }
-  function snapshot(nodeId = head(), userNodeId?: string, turnId?: string, options?: { npcId: string; threadId: string }) {
+  const loreSearchAt = (base: string, seq: number) => (query: string, limit: number) =>
+    head() === base && lastSeq() === seq ? searchDynamicLore(db, query, limit) : undefined;
+  function memorySceneKeys(state: ReplayState): string[] {
+    const cast = presentNpcEntityIds(state);
+    const location = entity(state, 'player')?.state.locationId;
+    return [...new Set([...location ? [location] : [], ...cast.flatMap((id) => [id, entity(state, id)?.loreId ?? id])])];
+  }
+  function snapshot(nodeId = head(), userNodeId?: string, turnId?: string, options?: { npcId: string; threadId: string; input?: string | undefined }) {
     const branch = replay(nodeId);
     const { state: replayed, path } = branch;
-    const game = publicState(replayed, (loc) => catalog.locationRegion(loc) ?? replayed.dynamic.find(({ id }) => id === loc)?.region);
+    const game = branchPublicState(replayed);
     game.clock.lastAdvanceLocalDay = readClock().clock.lastAdvanceLocalDay;
     const player = entity(replayed, 'player')!;
     const verdict = userNodeId ? readVerdict(db, userNodeId) : undefined;
     const attempts = readAttempts(db, 10).map((row) => row.kind + '/' + row.subject + '/' + row.key + '：' + row.outcome
       + (row.cooldownUntilSeason === null ? '' : '，冷却至第 ' + row.cooldownUntilSeason + ' 季'));
-    const memory = readMemory(db, path, game.clock.seasonIndex);
+    const active = nodeId === head();
+    const npcMeta = Object.fromEntries(replayed.entities.filter(({ id }) => id !== 'player').map((row) => [
+      row.loreId ?? row.id, { entityId: row.id, state: row.state },
+    ]));
+    const prompt = promptPath(path, userNodeId).map((floor, i) => path[i]?.taint === 'spoiler_risk' && floor.role === 'narrator'
+      ? { ...floor, contentCanon: acceptedText(floor.id), summary: null } : floor);
+    const recent: string[] = [];
+    for (let i = prompt.length - 1; i >= 0 && recent.length < 6; i--) {
+      if (prompt[i]!.role !== 'system_note' && prompt[i]!.id !== userNodeId) recent.push(prompt[i]!.contentCanon.slice(0, 320));
+    }
+    const input = options?.input ?? (userNodeId ? prompt.findLast(({ id }) => id === userNodeId)?.contentCanon : undefined);
+    const terms = [...new Set([...phrasesForFts(input?.slice(0, 512) ?? '').slice(0, 10),
+      ...recent.flatMap((floor) => phrasesForFts(floor).slice(0, 3))])].slice(0, 16);
+    const actorIds = (options ? [options.npcId] : game.scene.npcIds).flatMap((id) => [id, npcMeta[id]?.entityId ?? id]);
+    const memory = readMemory(db, cachedPath?.nodes === path ? cachedPath.positions : path, game.clock.seasonIndex,
+      { locationId: options ? npcMeta[options.npcId]?.state.locationId ?? null : game.scene.locationId,
+      actorIds, terms, ...(active ? {} : { commitments: replayed.commitments ?? [] }) });
     return {
       snap: {
         headNodeId: nodeId, loreRevision: meta.worldMasterRevision, state: game, messages: [], flags: replayed.flags,
-        path: promptPath(path, userNodeId).map((floor, i) => path[i]?.taint === 'spoiler_risk' && floor.role === 'narrator'
-          ? { ...floor, contentCanon: acceptedText(floor.id), summary: null } : floor), ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
-        turnActivations: readActivations(db, path), playerName: player.name,
-        npcMeta: Object.fromEntries(replayed.entities.filter(({ id }) => id !== 'player').map((row) => [
-          row.loreId ?? row.id, { entityId: row.id, state: row.state },
-        ])),
+        path: prompt, ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
+        turnActivations: pathActivations(path), playerName: player.name,
+        npcMeta,
         memory: { ...memory, bonds: stateBonds(replayed), attempts,
           ...(options ? { thread: jadeThread(db, options.threadId, options.npcId, game.clock.seasonIndex) } : {}) },
         ...(verdict ? { verdict: { intent: verdict.intent, verdict: verdict.ruling.verdict, id: verdict.id, guidance: verdict.ruling.guidance } } : {}),
         ...(turnId ? { turnId } : {}),
       },
-      lore: stateLore(replayed), lifeNo: replayed.life.no,
+      lore: { ...stateLore(replayed), ...(active ? { search: loreSearchAt(nodeId, lastSeq()) } : {}) }, lifeNo: replayed.life.no,
     };
   }
   function detail(saveId: string) {
@@ -255,7 +334,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       db.run("UPDATE response_effects SET status = 'unselected', due_ms = NULL, ticket = ticket + 1 WHERE node_id = ? AND status = 'pending'", old);
       db.run('UPDATE heads SET node_id = ? WHERE is_active = 1', nodeId);
       if (defer) db.run("UPDATE response_effects SET status = 'pending', due_ms = ?, ticket = ticket + 1 WHERE node_id = ? AND status = 'unselected'",
-        now + delay, nodeId);
+        now + extractionDelayMs, nodeId);
     }
     const branch = replay(nodeId);
     if (old !== nodeId) releaseMissingLocks(branch);
@@ -287,31 +366,51 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (!db.get('SELECT entity_id FROM scene_locks LIMIT 1')) return;
     const location = entity(branch.state, 'player')?.state.locationId;
     const path = new Set(branch.path.map(({ id }) => id));
+    const present = branch.state.scene && new Set(presentNpcEntityIds(branch.state));
     const keep = new Set(db.all('SELECT entity_id, head_at_lock, scene_scope FROM scene_locks')
       .filter(({ entity_id, head_at_lock, scene_scope }) => {
         if (!path.has(String(head_at_lock))) return false;
         if (entity_id === 'player') return scene_scope === sceneKey(location);
-        return scene_scope === sceneKey(location) && !!location && entity(branch.state, String(entity_id))?.state.locationId === location;
+        return scene_scope === sceneKey(location) && (present ? present.has(String(entity_id))
+          : !!location && entity(branch.state, String(entity_id))?.state.locationId === location);
       }).map(({ entity_id }) => String(entity_id)));
     releaseSceneLocks(keep, location);
   }
   function sceneKey(location: string | null | undefined) { return location ? 'location:' + location : null; }
+  function writeSceneLocks(sceneEpoch: number, locationId: string | null, actorIds: readonly string[]) {
+    const keep = new Set(['player', ...actorIds]);
+    releaseSceneLocks(keep, locationId);
+    const now = at(), active = head();
+    for (const actorId of keep) db.run(`INSERT INTO scene_locks(entity_id, scene_epoch, head_at_lock, locked_at, scene_scope)
+      VALUES (?, ?, ?, ?, ?) ON CONFLICT(entity_id) DO UPDATE SET scene_epoch=excluded.scene_epoch,
+      head_at_lock=excluded.head_at_lock, locked_at=excluded.locked_at, scene_scope=excluded.scene_scope`,
+    actorId, sceneEpoch, active, now, sceneKey(locationId));
+  }
   function lockScene(sceneEpoch: number, locationId: string | null, actorIds: readonly string[]) {
-    db.transaction(() => {
-      const keep = new Set(['player', ...actorIds]);
-      releaseSceneLocks(keep, locationId);
-      const now = at(), active = head();
-      for (const actorId of keep) db.run(`INSERT INTO scene_locks(entity_id, scene_epoch, head_at_lock, locked_at, scene_scope)
-        VALUES (?, ?, ?, ?, ?) ON CONFLICT(entity_id) DO UPDATE SET scene_epoch=excluded.scene_epoch,
-        head_at_lock=excluded.head_at_lock, locked_at=excluded.locked_at, scene_scope=excluded.scene_scope`,
-      actorId, sceneEpoch, active, now, sceneKey(locationId));
-    });
+    db.transaction(() => writeSceneLocks(sceneEpoch, locationId, actorIds));
+  }
+  function refreshShiftLocks(state: ReplayState) {
+    const location = entity(state, 'player')!.state.locationId;
+    const cast = presentNpcEntityIds(state).sort();
+    const epoch = Number.parseInt(hashText(JSON.stringify([location, state.scene?.subLocation, cast])).slice(7, 19), 16);
+    writeSceneLocks(epoch, location, cast);
   }
   function addNode(nodeId: string, parentId: string | null, role: StoryNode['role'], season: number, createdAt: string,
     stamp?: { day: number; shichen: number }, raw = '', canon = raw, speaker: string | null = null, swipe?: { group: string; index: number }) {
     db.run(`INSERT INTO nodes(id, parent_id, role, speaker, season_index, content_raw, content_canon, swipe_group, swipe_index, created_at,
       day_in_season, shichen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, nodeId, parentId, role, speaker, season, raw, canon,
     swipe?.group ?? null, swipe?.index ?? null, createdAt, stamp?.day ?? null, stamp?.shichen ?? null);
+  }
+  function hasNarration(userId: string) {
+    return !!db.get("SELECT id FROM nodes WHERE parent_id = ? AND role = 'narrator' AND taint IS NOT 'sandbox_retired' LIMIT 1", userId);
+  }
+
+  function reserveAtUser(user: StoryNode, kind: RunKind, seed: number): ReservedRun {
+    const turnId = id();
+    if (user.hidden) { cachedPath = undefined; db.run("UPDATE nodes SET hidden = 0, taint = nullif(taint, 'turn_failed') WHERE id = ?", user.id); }
+    if (head() !== user.id) materialize(db, setHead(user.id, clock.now()).state);
+    insertRun(turnId, user.id, kind, seed, at());
+    return { id: turnId, userNodeId: user.id, outputNodeId: null, status: 'streaming', kind, seed, fromHead: user.id };
   }
   function reserveNew(fromHead: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string,
     arcResponses: readonly string[] = []): ReservedRun {
@@ -320,7 +419,19 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (head() !== fromHead) throw moved();
       const source = editOf ? currentNode(editOf) : undefined;
       if (source && (source.role !== 'user' || source.parentId === null)) throw new EngineError('not_player_node', '这不是可编辑的玩家发言。');
-      const parent = source?.parentId ?? fromHead;
+      const active = node(fromHead);
+      const dangling = active.role === 'user' && !hasNarration(active.id);
+      if (!source && dangling && input.trim() === active.content.trim() && readVerdict(db, active.id)) {
+        const first = db.get('SELECT * FROM turn_runs WHERE user_node = ? ORDER BY rowid LIMIT 1', active.id);
+        if (!first) throw noTurn();
+        const original = runMap(first);
+        return reserveAtUser(currentNode(active.id), original.kind === 'after_edit' ? 'after_edit' : 'normal', original.seed);
+      }
+      let parentNode = source?.parentId ? node(source.parentId) : active;
+      // Older saves can already have several unanswered user nodes in a row.
+      while (parentNode.role === 'user' && parentNode.parentId) parentNode = node(parentNode.parentId);
+      if (parentNode.role === 'user') throw moved();
+      const parent = parentNode.id;
       const storyline = replay(parent);
       if (storyline.state.life.end) throw new EngineError('life_ended', '此世已结束。');
       const stamp = at();
@@ -328,12 +439,30 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const turnId = id();
       const seed = seedFor(userNodeId);
       const kind = source ? 'after_edit' : 'normal';
-      if (!editOf) respondToBrief(node(parent), input, arcResponses, storyline.state.clock.seasonIndex);
+      if (!editOf) respondToBrief(parentNode, input, arcResponses, storyline.state.clock.seasonIndex);
+      if (dangling && (!source || source.id === active.id)) {
+        cachedPath = undefined;
+        db.run('UPDATE nodes SET hidden = 1 WHERE id = ?', active.id);
+      }
       addNode(userNodeId, parent, 'user', storyline.state.clock.seasonIndex, stamp, nodeStamp(storyline.state.clock), input, input, 'player');
       const selected = setHead(userNodeId, clock.now());
       materialize(db, selected.state);
       insertRun(turnId, userNodeId, kind, seed, stamp);
       return { id: turnId, userNodeId, outputNodeId: null, status: 'streaming', kind, seed, fromHead: userNodeId };
+    });
+  }
+  function reserveRetry(turnId: string): ReservedRun {
+    observe();
+    return db.transaction(() => {
+      const run = readRun(turnId);
+      if (!run) throw noTurn();
+      const notRetryable = () => new EngineError('turn_not_retryable', '只能原位重试尚未获得回复的失败回合。');
+      if (run.status !== 'failed' || run.outputNodeId || (run.kind !== 'normal' && run.kind !== 'after_edit')) throw notRetryable();
+      const user = currentNode(run.userNodeId);
+      if (user.role !== 'user' || !user.parentId || hasNarration(user.id)) throw notRetryable();
+      const active = head();
+      if (active !== user.id && active !== user.parentId) throw moved();
+      return reserveAtUser(user, run.kind, run.seed);
     });
   }
   function insertRun(turnId: string, userId: string, kind: RunKind, seed: number, stamp: string) {
@@ -395,7 +524,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         outcome, branch.state.clock.seasonIndex + 1, Number(inserted.lastInsertRowid), stamp);
       }
       db.run('UPDATE turn_runs SET verdict_id = ? WHERE id = ?', choice.id, run.id);
-      if (written.length && head() === user.id) materialize(db, branch.state);
+      if (written.length && head() === user.id) {
+        materialize(db, branch.state);
+        if (written.some(({ op }) => op.op === 'scene.shift')) refreshShiftLocks(branch.state);
+      }
       if (makeBrief) {
         const frozen = NarratorBriefSchema.parse(makeBrief(choice));
         if (frozen.userNodeId !== run.userNodeId) throw new Error('Brief does not belong to this turn');
@@ -415,7 +547,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       : JSON.stringify({ lockedLoreIds, ...(value === undefined ? {} : { result: value }) });
     return {
       start(plan, lockedLoreIds) {
-        const key = JSON.stringify(['front', run.userNodeId, plan.role, plan.scope]);
+        const key = JSON.stringify(['front', run.id, plan.role, plan.scope]);
         const taskId = id();
         const stamp = at();
         db.run(`INSERT INTO agent_tasks(id, role, scope, kind, scope_key, idempotency_key, input_hash, base_head,
@@ -427,7 +559,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       settle(taskId, outcome, value, lockedLoreIds) {
         const status = outcome === 'ok' ? 'done' : outcome === 'aborted' ? 'abandoned' : 'failed';
         db.run(`UPDATE agent_tasks SET status = ?, output_json = ?, error = ?, updated_at = ?, finished_at_ms = ?
-          WHERE id = ? AND kind = 'front' AND (status = 'running' OR (error = 'timeout' AND ? = 'done'))`,
+          WHERE id = ? AND kind = 'front' AND (status = 'running' OR (error IN ('timeout','straggler_cutoff') AND ? = 'done'))`,
         status, payload(value, lockedLoreIds), outcome === 'ok' ? null : outcome, at(), clock.now(), taskId, status);
       },
     };
@@ -457,6 +589,82 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     taskId, role, scope, scope, key, hash, base, lastSeq(), ROLE_SPECS[role].priority, JSON.stringify(input.input), stamp, stamp);
     return readTask(taskId)!;
   }
+  const keepRawTurns = 4;
+  const autoCompactionThreshold = 8;
+  function scheduleL1(branch: ReturnType<typeof replay>, shifted: boolean) {
+    const { path } = branch;
+    const active = path.at(-1);
+    if (!active || active.role !== 'narrator') return;
+    const positions = new Map(path.map(({ id }, i) => [id, i]));
+    const waitForScene = () => enqueueTask({ role: 'memory_compactor', scope: 'memory_scene:' + active.id,
+      input: { automatic: true, waiting: true }, baseHead: active.id });
+    const memoryJobs = db.all(`SELECT t.id, t.base_head, json_extract(t.input_json, '$.waiting') AS waiting FROM agent_tasks t
+      WHERE t.role = 'memory_compactor' AND t.kind = 'background' AND (t.status IN ('pending','running')
+        OR EXISTS (SELECT 1 FROM proposal_queue q WHERE q.task_id = t.id AND q.status = 'queued'))`)
+      .filter(({ base_head }) => positions.has(String(base_head)));
+    if (memoryJobs.some(({ waiting }) => waiting !== 1)) {
+      if (shifted) waitForScene();
+      return;
+    }
+    const [queued] = memoryJobs.sort((a, b) => positions.get(String(a.base_head))! - positions.get(String(b.base_head))!);
+    const pathJson = JSON.stringify([...positions.keys()]);
+    let covered = -1;
+    for (const { from_node, to_node } of db.all(`SELECT from_node, to_node FROM memory_summaries
+      WHERE owner = 'world' AND level = 1 AND to_node IN (SELECT value FROM json_each(?))`, pathJson)) {
+      const end = positions.get(String(to_node))!;
+      if (end <= covered || !positions.has(String(from_node))) continue;
+      // Extractor scene beats summarize a single reply, not a covered L1 range. For a
+      // one-turn range, use the already committed compactor task as proof of its provenance.
+      if (path[end]!.parentId === from_node && !db.get(`SELECT 1 FROM agent_tasks t JOIN proposal_queue q ON q.task_id = t.id
+        WHERE t.role = 'memory_compactor' AND q.status IN ('applied', 'rebased')
+        AND json_extract(t.input_json, '$.from') = ? AND json_extract(t.input_json, '$.to') = ? LIMIT 1`, from_node!, to_node!)) continue;
+      covered = end;
+    }
+    const turns: { from: string; to: string }[] = [];
+    for (let i = covered + 1; i + 1 < path.length; i++) {
+      const user = path[i]!, reply = path[i + 1]!;
+      if (user.role === 'user' && reply.role === 'narrator' && !user.hidden && !reply.hidden) {
+        turns.push({ from: user.id, to: reply.id });
+        i++;
+      }
+    }
+    if (!shifted && !queued && turns.length < autoCompactionThreshold) return;
+    const aborted = new Set(db.all(`SELECT node_id FROM response_effects WHERE status = 'ineligible'
+      AND node_id IN (SELECT value FROM json_each(?))`, JSON.stringify(turns.map(({ to }) => to))).map(({ node_id }) => node_id));
+    const completed = turns.filter(({ to }) => !aborted.has(to));
+    if (!shifted && !queued && completed.length < autoCompactionThreshold) return;
+    const eligible = Math.min(autoCompactionThreshold, completed.length - keepRawTurns);
+    const sceneEndIdx = queued ? completed.findIndex(({ to }) => to === queued.base_head) : -1;
+    const needed = sceneEndIdx >= 0 ? Math.min(autoCompactionThreshold, sceneEndIdx + 1) : 1;
+    if (eligible < needed) {
+      // Wait until the marked scene has left the raw window, not just its first reply.
+      if (shifted) waitForScene();
+      return;
+    }
+    const range = { from: completed[0]!.from, to: completed[(queued ? needed : eligible) - 1]!.to, automatic: true };
+    const scope = 'memory_segment:' + range.from + ':' + range.to;
+    if (queued) {
+      const hash = inputHash(range), key = taskKey('memory_compactor', scope, hash);
+      if (db.get('SELECT id FROM agent_tasks WHERE idempotency_key = ?', key)) {
+        db.run("UPDATE agent_tasks SET status = 'superseded', updated_at = ? WHERE id = ? AND status = 'pending'", at(), queued.id!);
+      } else {
+        db.run(`UPDATE agent_tasks SET scope = ?, scope_key = ?, base_head = ?, base_seq = ?, input_hash = ?,
+          idempotency_key = ?, input_json = ?, updated_at = ? WHERE id = ? AND status = 'pending'`,
+        scope, scope, range.to, lastSeq(), hash, key, JSON.stringify(range), at(), queued.id!);
+      }
+    } else {
+      enqueueTask({ role: 'memory_compactor', scope, input: range, baseHead: range.to });
+    }
+    if (shifted && range.to !== active.id) waitForScene();
+  }
+  function completedL1(branch: ReturnType<typeof replay>, user: StoryNode) {
+    const deltaMoves = branch.deltas.some((delta) => delta.userNodeId === user.id && (delta.op.op === 'scene.shift'
+      || (delta.op.op === 'location.move' && delta.op.target === 'player')));
+    const shifted = !!user.parentId && deltaMoves && entity(replay(user.parentId).state, 'player')?.state.locationId
+      !== entity(branch.state, 'player')?.state.locationId;
+    scheduleL1(branch, shifted);
+  }
+  const runnableMemory = "(role <> 'memory_compactor' OR coalesce(json_extract(input_json, '$.waiting'), 0) = 0)";
   function recoverTasks() {
     const now = clock.now();
     const rows = db.all(`SELECT t.id, t.base_head, t.status, t.lease_until_ms, q.seq AS pending_proposal
@@ -521,7 +729,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     const limit = config.npcLife.globalPerHour;
     const now = clock.now();
     const canRunLife = limit === null || recentLifeCount(now) < limit;
-    const rows = db.all(`SELECT id, role, scope_key FROM agent_tasks WHERE kind = 'background' AND status = 'pending'
+    const rows = db.all(`SELECT id, role, scope_key FROM agent_tasks WHERE kind = 'background' AND status = 'pending' AND ${runnableMemory}
       ORDER BY priority ASC, created_at ASC, rowid ASC`);
     for (const row of rows) {
       const role = row.role as BackgroundRole;
@@ -567,7 +775,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     },
     hasWork(isOnline) {
       return !!db.get(`SELECT id FROM agent_tasks WHERE kind = 'background' AND (status = 'running'
-        OR (status = 'pending' AND (? OR role NOT IN ('npc_life', 'macro.location')))) LIMIT 1`, Number(isOnline));
+        OR (status = 'pending' AND ${runnableMemory} AND (? OR role NOT IN ('npc_life', 'macro.location')))) LIMIT 1`, Number(isOnline));
     },
   };
   function finishTask(task: Task, status: 'done' | 'failed' | 'superseded', output: unknown, error: string | null) {
@@ -593,7 +801,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       status, reason ?? null, nodeId ?? null, at(), row.seq!);
     return mergeDecision({ ...row, status, reason: reason ?? null });
   }
-  const movesActor = (op: DeltaOp) => op.op === 'location.move' || op.op === 'realm.set' || op.op === 'life.end';
+  const movesActor = (op: DeltaOp) => op.op === 'location.move' || op.op === 'scene.shift' || op.op === 'realm.set' || op.op === 'life.end';
   function rejectUnless(condition: unknown, reason: string): asserts condition {
     if (!condition) throw new WriteRejected(reason);
   }
@@ -632,29 +840,34 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     }
     rejectUnless(!taskEffect || source !== 'system' || !parsed.data.length, 'task_effect_forbidden');
     const selected = isExtraction ? pending() : undefined;
+    let extraction: z.output<typeof ExtractionSchema> | undefined;
     if (isExtraction) {
-      rejectUnless(selected && selected.nodeId === taskEffect.selected.nodeId && selected.ticket === taskEffect.selected.ticket, 'base_superseded');
+      rejectUnless(selected && selected.nodeId === row.base_head && selected.nodeId === taskEffect.selected.nodeId
+        && selected.userNodeId === taskEffect.selected.userNodeId && selected.ticket === taskEffect.selected.ticket, 'base_superseded');
       rejectUnless(!taskEffect.failure, taskEffect.failure ?? 'extraction_failed');
-      for (const op of parsed.data) rejectUnless((DELTA_POLICY[op.op] as readonly Source[]).includes(source), 'source_forbidden:' + op.op);
+      const decoded = ExtractionSchema.safeParse(taskEffect.draft);
+      rejectUnless(decoded.success, 'invalid_extraction_shape');
+      extraction = decoded.data;
     }
+    const droppedItems = extraction?.review?.droppedItems;
+    const onDrop = droppedItems && ((item: string, reason: string) => { droppedItems.push(item + ':' + reason); });
     // Finalizing travel from the player's own selected response closes that scene first.
     // The closure can only happen outside streaming; rejection rolls it back with the rest of the batch.
-    const travel = isExtraction ? parsed.data.find((op) => op.op === 'location.move' && op.target === 'player'
+    const travel = isExtraction && !onDrop ? parsed.data.find((op) => op.op === 'location.move' && op.target === 'player'
       && op.to !== entity(branchState, 'player')?.state.locationId) : undefined;
-    if (travel?.op === 'location.move' && !db.get("SELECT id FROM turn_runs WHERE status = 'streaming' LIMIT 1")) {
-      releaseSceneLocks(new Set(), travel.to);
-    }
+    if (travel?.op === 'location.move') releaseSceneLocks(new Set(), travel.to);
     const locked = new Set(db.all('SELECT entity_id FROM scene_locks').map(({ entity_id }) => String(entity_id)));
-    for (const op of parsed.data) if (movesActor(op) && deltaEntityIds(op).some((key) => locked.has(key))) {
-      throw new WriteRejected('scene_locked');
-    }
-    for (const op of parsed.data) rejectUnless((DELTA_POLICY[op.op] as readonly Source[]).includes(source), 'source_forbidden:' + op.op);
-
     const after = Number(row.base_seq);
     let rebased = baseSeason !== season;
     const usable: DeltaOp[] = [];
-    for (const op of parsed.data) {
-      const affected = deltaEntityIds(op);
+    const pick = (op: DeltaOp) => {
+      const checkSource = () => rejectUnless((DELTA_POLICY[op.op] as readonly Source[]).includes(source), 'source_forbidden:' + op.op);
+      if (isExtraction) checkSource();
+      const affected = deltaEntityIds(op, branchState);
+      // The selected reply may change its own finished stage. Other tasks still respect its locks.
+      const ownShift = isExtraction && (op.op === 'scene.shift' || (onDrop && op.op === 'location.move' && op.target === 'player'));
+      rejectUnless(ownShift || !movesActor(op) || !affected.some((key) => locked.has(key)), 'scene_locked');
+      if (!isExtraction) checkSource();
       if (op.op === 'overlay.set') {
         for (const { id, loreId } of branchState.entities) if (op.loreId === id || op.loreId === loreId) affected.push(id);
       }
@@ -667,16 +880,23 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         rejectUnless(!branch.deltas.some((d) => d.seq > after && d.source === 'judge' && d.op.op === 'flag.set' && d.op.key === op.key),
           'foreground_flag');
         usable.push(op);
-        continue;
+        return;
       }
       const staleOverlay = op.op === 'overlay.set' && branchState.overlays.some(
         (item) => item.loreId === op.loreId && item.field === op.field && (item.deltaSeq ?? 0) > after);
-      if (staleEntity || staleOverlay) {
+      const stalePact = op.op === 'pact.settle' && branchState.commitments?.some(({ id, updatedSeq }) => id === op.id && updatedSeq > after);
+      if (staleEntity || staleOverlay || stalePact) {
         const stackable = op.op === 'item.add' && catalog.itemGrade(op.item.id)?.stackable === true;
         rejectUnless(mergeKind(op, stackable) !== 'replace', 'stale_base');
         rebased = true;
       }
       usable.push(op);
+    };
+    for (const op of parsed.data) {
+      try { pick(op); } catch (error) {
+        if (!onDrop || !(error instanceof WriteRejected)) throw error;
+        onDrop(op.op, error.reason);
+      }
     }
     const deferred = new Set(usable.flatMap((op) => op.op === 'mood.shift' && locked.has(op.target) ? [op.target] : []));
     if (deferred.size) {
@@ -689,22 +909,35 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     rejectUnless(source !== 'extractor' || verdict, 'extraction_verdict_missing');
     const provenance = source === 'extractor' ? { kind: 'extractor' as const, verdict: verdict! }
       : source === 'system' ? { kind: 'system' as const } : { kind: source, scopeId };
-    const batch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: active, userNodeId: selected?.userNodeId ?? active,
-      at: stamp, catalog, pace, provenance });
-    const written = usable.length ? batch({ source, ops: usable, nodeId: active, ...(verdict ? { verdictId: verdict.id } : {}) }) : [];
+    const bindNode = selected?.nodeId ?? active;
+    const previousLocation = entity(branchState, 'player')?.state.locationId;
+    const beforeScene = isExtraction ? memorySceneKeys(branchState) : [];
+    const batch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: bindNode, userNodeId: selected?.userNodeId ?? active,
+      at: stamp, catalog, pace, provenance, onDrop });
+    const written = usable.length ? batch({ source, ops: usable, nodeId: bindNode, ...(verdict ? { verdictId: verdict.id } : {}) }) : [];
     switch (taskEffect?.kind) {
       case 'extraction': {
-        const draft = ExtractionSchema.safeParse(taskEffect.draft);
-        rejectUnless(draft.success, 'invalid_extraction_shape');
-        appendMemory(db, draft.data.memory, 'extractor', selected!.userNodeId, active, season, stamp, catalog);
-        finishExtraction(active, 'applied');
+        // Scene beats belong to memory only. Narrator floors stay verbatim for cached history.
+        appendMemory(db, extraction!.memory, 'extractor', selected!.userNodeId, bindNode, season, stamp, catalog,
+          { path: new Set(branch.path.map(({ id }) => id)), entities: [...beforeScene, ...memorySceneKeys(branchState)] }, onDrop);
+        finishExtraction(bindNode, 'applied', undefined, droppedItems);
         break;
       }
       case 'memory': {
         const path = branch.path.map(({ id }) => id);
         rejectUnless(path.includes(taskEffect.from) && path.includes(taskEffect.to)
           && path.indexOf(taskEffect.from) <= path.indexOf(taskEffect.to), 'base_superseded');
-        appendMemory(db, taskEffect.draft, 'memory_compactor', taskEffect.from, taskEffect.to, season, stamp, catalog);
+        const from = path.indexOf(taskEffect.from), to = path.indexOf(taskEffect.to);
+        const first = branch.path[from]!, last = branch.path[to]!;
+        const range = branch.path.slice(from, to + 1);
+        const entities = new Set([...memorySceneKeys(replay(first.parentId ?? first.id).state), ...memorySceneKeys(replay(last.id).state)]);
+        for (const floor of range) if (floor.speaker) entities.add(floor.speaker);
+        const input = typeof row.task_id === 'string' ? readTask(row.task_id)?.input as { automatic?: boolean } | undefined : undefined;
+        const draft = MemoryDraftSchema.parse(taskEffect.draft);
+        const scene = input?.automatic ? draft.summaries.find(({ level, owner }) => level === 1 && owner === 'world') : undefined;
+        rejectUnless(!input?.automatic || scene, 'missing_l1_summary');
+        appendMemory(db, scene ? { summaries: [scene] } : draft, 'memory_compactor', taskEffect.from, taskEffect.to,
+          last.seasonIndex, stamp, catalog, { path: new Set(path), entities: [...entities], compactedPath: range.map(({ id }) => id) });
         break;
       }
       case 'companion': publishCompanion(row, taskEffect, season, stamp, branch); break;
@@ -726,10 +959,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     }
     if (written.length) {
       materializeAcceptedDeltas(db, branchState, written);
-      if (written.some(({ op }) => movesActor(op))) releaseMissingLocks(branch);
+      if (written.some(({ op }) => op.op === 'scene.shift' || (isExtraction && branchState.scene && op.op === 'location.move' && op.target === 'player'))) {
+        refreshShiftLocks(branchState);
+      } else if (written.some(({ op }) => movesActor(op))) releaseMissingLocks(branch);
       branch.deltas.push(...written);
+      if (isExtraction && previousLocation !== entity(branchState, 'player')?.state.locationId) scheduleL1(branch, true);
     }
-    return decide(row, rebased ? 'rebased' : 'applied', undefined, active);
+    return decide(row, rebased ? 'rebased' : 'applied', undefined, bindNode);
   }
   function writeReport(scope: string, source: 'ambient' | 'life' | 'season', report: unknown, season: number, taskId: string, stamp: string) {
     // Multiple accepted completions may share a clock millisecond (especially with a replay clock).
@@ -747,6 +983,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const row = db.get(`SELECT q.* FROM proposal_queue AS q LEFT JOIN agent_tasks AS t ON t.id = q.task_id
         WHERE q.status = 'queued' AND (? OR t.role IS NULL OR t.role NOT IN ('npc_life', 'macro.location')
           OR json_extract(q.effects_json, '$.released') IS NOT NULL)
+        AND (q.source <> 'extractor' OR NOT EXISTS (SELECT 1 FROM turn_runs WHERE status = 'streaming'))
         ORDER BY CASE q.source WHEN 'extractor' THEN 0 WHEN 'system' THEN 1 WHEN 'steward' THEN 2 ELSE 3 END, q.seq LIMIT 1`,
       Number(online));
       if (!row) return undefined;
@@ -780,7 +1017,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     },
   });
   function guardLoreIds(userId: string): string[] {
-    const raw = db.get(`SELECT output_json FROM agent_tasks WHERE base_head = ? AND kind = 'front' AND role = 'probe.undercurrent'`, userId)?.output_json;
+    const raw = db.get(`SELECT output_json FROM agent_tasks WHERE base_head = ? AND kind = 'front' AND role = 'probe.undercurrent'
+      ORDER BY rowid DESC LIMIT 1`, userId)?.output_json;
     if (typeof raw !== 'string') return [];
     return z.array(LoreIdSchema).parse(JSON.parse(raw).lockedLoreIds ?? []);
   }
@@ -860,7 +1098,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     const delivery = actorDelivery(registered, branch, season, path, !!threadId);
     const { id } = registered;
     return {
-      actor: registered, ...delivery, memory: readMemory(db, branch.path, season), bonds: stateBonds(branch.state),
+      actor: registered, ...delivery, memory: readMemory(db, branch.path, season,
+        { locationId: registered.state.locationId, actorIds: [id, registered.loreId ?? id] }), bonds: stateBonds(branch.state),
       plan: latestReport('actor:' + id, season, path)?.intent,
       report: delivery.location ? latestReport(delivery.location, season, path)?.digest : undefined,
       locked: !!db.get('SELECT entity_id FROM scene_locks WHERE entity_id = ?', id),
@@ -943,11 +1182,18 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return [...result];
   }
   function frontEvidence(snap: ReadSnapshot, actors: readonly string[]): FrontEvidence {
-    const { locationId } = snap.state.scene;
+    const { locationId, subLocation } = snap.state.scene;
     const region = placeRegion(locationId, snap.state.scene.region)!;
     const season = snap.state.clock.seasonIndex;
     const here = sceneKey(locationId);
-    const path = activePathIds(snap.headNodeId);
+    const floors = pathFor(snap.headNodeId);
+    const lastReplyAt = floors.findLastIndex(({ role }) => role === 'narrator');
+    const previousUser = floors[lastReplyAt - 1];
+    // Compare with the last completed turn's starting scene, before its ruling or extraction could move the player.
+    const previous = previousUser?.role === 'user' && previousUser.parentId ? replay(previousUser.parentId).state : undefined;
+    const sceneEntered = !previous || entity(previous, 'player')?.state.locationId !== locationId
+      || (previous.scene?.subLocation ?? null) !== (subLocation ?? null);
+    const path = new Set(floors.map(({ id }) => id));
     const delivery = readNews(db, season, path);
     const localObservers = here && locationId ? [here, locationId] : [];
     const news = delivery.at({ region, realmRank: realmRank(snap.state.player.realm), ids: ['player', ...localObservers] });
@@ -963,7 +1209,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const plan = latestReport('actor:' + (snap.npcMeta?.[actor]?.entityId ?? actor), season, path);
       return plan?.intent ? [[actor, plan.intent] as const] : [];
     }));
-    return { news, localNews, jade, actorPlans, fortune: readArcs(db, season).filter(({ status }) => status !== 'resolved' && status !== 'dormant'),
+    return { news, localNews, jade, actorPlans, sceneEntered,
+      fortune: readArcs(db, season).filter(({ status }) => status !== 'resolved' && status !== 'dormant'),
       notes: db.all(`SELECT notes_json, base_head FROM agent_tasks WHERE kind = 'background' AND notes_json IS NOT NULL
         ORDER BY updated_at DESC, rowid DESC LIMIT 20`).flatMap(({ notes_json, base_head }) =>
         path.has(String(base_head)) ? JSON.parse(String(notes_json)) as Uncertainty[] : []),
@@ -1001,12 +1248,15 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (output.taint) db.run('UPDATE nodes SET taint = ? WHERE id = ?', output.taint, outputNodeId);
       db.run('INSERT INTO response_effects(node_id, status, accepted_text, segments_json) VALUES (?, ?, ?, ?)',
         outputNodeId, output.status === 'aborted' ? 'ineligible' : 'unselected', output.extractionText ?? output.canon, JSON.stringify(output.segments));
+      let selected: ReturnType<typeof replay> | undefined;
       if ((run.kind === 'normal' || run.kind === 'after_edit' || (run.kind === 'continue' && output.status === 'done')) && head() === run.fromHead) {
-        materialize(db, setHead(outputNodeId, clock.now()).state);
+        selected = setHead(outputNodeId, clock.now());
+        materialize(db, selected.state);
         if (output.status === 'done') noticeBrief(run.userNodeId, storyline.state.clock.seasonIndex);
       }
       db.run(`UPDATE turn_runs SET output_node = ?, status = ?, ttft_ms = ?, total_ms = ?, usage_json = ? WHERE id = ?`,
         outputNodeId, output.status, output.ttftMs ?? null, output.totalMs, output.usage ? JSON.stringify(output.usage) : null, run.id);
+      if (selected && output.status === 'done') completedL1(selected, user);
       annotate(run.id, (inspector) => {
         inspector.output = output.notes;
         if (output.usage) {
@@ -1028,6 +1278,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return db.transaction(() => {
       if (readRun(run.id)?.status !== 'streaming') return [];
       db.run("UPDATE turn_runs SET status = 'failed', total_ms = ?, ttft_ms = ? WHERE id = ?", totalMs ?? null, ttftMs ?? null, run.id);
+      const user = node(run.userNodeId);
+      if (!readVerdict(db, user.id) && !hasNarration(user.id)) {
+        cachedPath = undefined;
+        if (user.sealed) db.run('UPDATE nodes SET hidden = 1 WHERE id = ?', user.id);
+        else db.run("UPDATE nodes SET hidden = 1, taint = 'turn_failed' WHERE id = ?", user.id);
+        if (head() === user.id && user.parentId) materialize(db, setHead(user.parentId, clock.now(), false).state);
+      }
       if (notes) annotate(run.id, (snap) => { snap.output = notes; });
       return appendEvents(run.id, [{ event: 'error', data: error }]);
     });
@@ -1046,10 +1303,19 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     annotate(turnId, (inspector) => addUncertainty(inspector, { code: 'spoiler_term_hit',
       detail: '正文命中未解锁条目的明确密辛词。保留正文，抽取时跳过该句。', refs: refs.slice(0, 20) }));
   }
-  function finishExtraction(nodeId: string, status: 'applied' | 'rejected', reason?: string) {
+  function finishExtraction(nodeId: string, status: 'applied' | 'rejected', reason?: string, droppedItems: readonly string[] = []) {
     db.run('UPDATE response_effects SET status = ?, due_ms = NULL WHERE node_id = ?', status, nodeId);
     const turn = runForNode(nodeId);
-    if (turn) writeSummary(turn.id, { source: 'extractor', status: status === 'applied' ? 'accepted' : 'rejected', ...(reason ? { reason } : {}) });
+    if (!turn) return;
+    annotate(turn.id, (snap) => {
+      snap.stateWrites = [...snap.stateWrites ?? [], { source: 'extractor', status: status === 'applied' ? 'accepted' : 'rejected',
+        ...(reason ? { reason } : {}) }];
+      if (!droppedItems.length) return;
+      const notes: Uncertainty[] = [];
+      for (let i = 0; i < droppedItems.length; i += 20) notes.push({ code: 'extraction_item_dropped',
+        detail: '部分抽取提案缺少可靠正文依据或不符合账本规则，已逐项跳过。', refs: droppedItems.slice(i, i + 20) });
+      snap.uncertainties = [...snap.uncertainties ?? [], ...notes].slice(-32);
+    });
   }
   function frozenContext(userId: string): AssembledContext | undefined {
     const bytes = db.get('SELECT assembled_gz FROM turn_contexts WHERE user_node = ?', userId)?.assembled_gz;
@@ -1092,7 +1358,9 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const active = node(head());
       const sameTurn = row.parentId !== null && (row.parentId === active.id || row.parentId === active.parentId);
       if (row.role !== 'narrator' || !sameTurn) throw new EngineError('swipe_not_current', '该回复不属于当前回合。');
-      materialize(db, setHead(row.id, clock.now()).state);
+      const branch = setHead(row.id, clock.now());
+      materialize(db, branch.state);
+      if (row.parentId && runForNode(row.id)?.status === 'done') completedL1(branch, node(row.parentId));
       if (row.parentId) noticeBrief(row.parentId, row.seasonIndex);
     });
     return ok;
@@ -1102,6 +1370,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     db.transaction(() => {
       const row = currentNode(nodeId);
       if (row.role !== 'narrator' || row.content !== expected) throw moved();
+      cachedPath = undefined;
       db.run('UPDATE nodes SET content_canon = ?, edited = 1, taint = ? WHERE id = ?', canon, taint ?? row.taint, nodeId);
       db.run('UPDATE response_effects SET segments_json = ? WHERE node_id = ?', JSON.stringify(segments), nodeId);
     });
@@ -1110,6 +1379,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   function hide(nodeId: string, hidden: boolean) {
     observe();
     node(nodeId);
+    cachedPath = undefined;
     db.run('UPDATE nodes SET hidden = ? WHERE id = ?', Number(hidden), nodeId);
     return ok;
   }
@@ -1158,6 +1428,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     addBase(id(), targetNodeId, target, iso(now));
   }
   function sealPath(branch: ReturnType<typeof replay>) {
+    cachedPath = undefined;
     const season = branch.state.clock.seasonIndex;
     const ids = JSON.stringify(branch.path.filter((n) => n.seasonIndex === season).map(({ id }) => id));
     db.run('UPDATE nodes SET sealed = 1 WHERE sealed = 0 AND id IN (SELECT value FROM json_each(?))', ids);
@@ -1389,7 +1660,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         n.id, job.fromSeason, n.originScope, n.originRegion, n.scope, n.importance, n.text, n.omenText ?? null, n.minRealmRank, n.loreId ?? null, job.id, stamp);
         for (const step of outputs) {
           // Bind season memory to the path that the simulation actually committed.
-          appendMemory(db, step.memory, 'season_sim', job.head, close, job.fromSeason, stamp, catalog);
+          appendMemory(db, step.memory, 'season_sim', job.head, close, job.fromSeason, stamp, catalog,
+            { path: new Set([...branch.path.map(({ id }) => id), close]), entities: memorySceneKeys(branch.state) });
           for (const row of step.chronicle) db.run(`INSERT INTO chronicle(season_index, scope, title, text, job_id, created_at)
             VALUES (?, ?, ?, ?, ?, ?)`, job.fromSeason, row.scope, row.title, row.text, job.id, stamp);
           for (const jade of step.jade) {
@@ -1420,20 +1692,14 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (!row.parentId || row.role === 'system_note' || db.get('SELECT id FROM nodes WHERE parent_id = ?', nodeId)
         || db.get('SELECT id FROM verdicts WHERE user_node = ?', nodeId)
         || db.get('SELECT id FROM sim_jobs WHERE from_head = ?', nodeId)) {
-        throw new EngineError('sandbox_node_retained', '这楼有后续剧情或账本引用，不能物理删除。');
+        throw new EngineError('sandbox_node_retained', '这楼有后续剧情或账本引用，不能移出剧情树。');
       }
       if (head() === nodeId) materialize(db, setHead(row.parentId, clock.now()).state);
       db.run('DELETE FROM checkpoints WHERE node_id = ?', nodeId);
       db.run('DELETE FROM heads WHERE node_id = ? AND is_active = 0', nodeId);
-      db.run('DELETE FROM memory_facts WHERE node_id = ?', nodeId);
-      db.run('DELETE FROM memory_episodes WHERE node_id = ?', nodeId);
-      db.run('DELETE FROM memory_summaries WHERE sealed = 0 AND (from_node = ? OR to_node = ?)', nodeId, nodeId);
-      db.run('DELETE FROM immutable_bonds WHERE sealed = 0 AND source_node = ?', nodeId);
-      db.run('DELETE FROM state_deltas WHERE node_id = ?', nodeId);
-      db.run('UPDATE proposal_queue SET bind_node = NULL, status = ?, reason = ? WHERE bind_node = ?', 'rejected', 'base_superseded', nodeId);
-      db.run('DELETE FROM response_effects WHERE node_id = ?', nodeId);
-      db.run('DELETE FROM turn_runs WHERE output_node = ? OR user_node = ?', nodeId, nodeId);
-      db.run('DELETE FROM nodes WHERE id = ?', nodeId);
+      // The retired leaf is no longer navigable. Keep the original floor and every referenced ledger row.
+      cachedPath = undefined;
+      db.run("UPDATE nodes SET hidden = 1, taint = 'sandbox_retired' WHERE id = ? AND sealed = 0", nodeId);
       return ok;
     });
   }
@@ -1458,14 +1724,14 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     ownsNode: (nodeId: string) => Boolean(readNode(db, nodeId)),
     checkpoints: () => readCheckpoints(db), attempts: () => readAttempts(db), clockLedger: () => readClockLedger(db),
     cooldown: (gate: AttemptGate, season: number) => cooldownUntil(db, gate, season), verdict: (userId: string) => readVerdict(db, userId),
-    reserveNew, reserveReplay, freeze, finish, fail, pending, frozenContext, frozenBrief, frontTasks, frontEvidence,
+    reserveNew, reserveRetry, reserveReplay, freeze, finish, fail, pending, frozenContext, frozenBrief, frontTasks, frontEvidence,
     guardLoreIds, parentInspector, saveContext, writeSummary, markSpoiler,
     appendEvent: (turnId: string, item: StreamPayload) => appendEvents(turnId, [item])[0]!, history, inspector,
     select, editAnswer, hide, switchBranch, checkpoint,
     deleteSandboxLeaf, dial, prepareSeason, readJob, jobStatus, readPlan, savePlan, readStep, beginStep, finishStep, commitSeason, seasonBasis,
     telemetry, queue, deliver, beginPresence, updatePresence, markJade,
     merger: SaveMerger, taskStore, mergeBasis, lockScene, actorEvidence, actorLoreId, locationEvidence, activeTargets, backgroundNote,
-    backgroundLore: () => readMaterializedLore(db),
+    backgroundLore: () => ({ ...readMaterializedLore(db), search: loreSearchAt(head(), lastSeq()) }),
     publicGameState, setArcVisibility, openFortuneArc, markFortuneArc,
     mode: meta.mode,
     jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db),

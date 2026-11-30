@@ -105,6 +105,12 @@ export function upgradeSaveV3(db: Db, at = new Date().toISOString()): SaveMetada
   });
 }
 
+function ensureC5(db: Db) {
+  if (!db.all('PRAGMA table_info(agent_tasks)').some(({ name }) => name === 'input_json')) {
+    db.exec(readFileSync(new URL('save-c5.sql', import.meta.url), 'utf8'));
+  }
+}
+
 export function upgradeSaveV4(db: Db, at = new Date().toISOString()): SaveMetadata {
   at = TimestampSchema.parse(at);
   return db.transaction(() => {
@@ -130,8 +136,36 @@ export function upgradeSaveV4(db: Db, at = new Date().toISOString()): SaveMetada
       db.run("UPDATE save_meta SET value = '4' WHERE key = 'schema_version'");
       db.exec('PRAGMA user_version = 4');
     }
-    if (version === 3 || !db.all('PRAGMA table_info(agent_tasks)').some(({ name }) => name === 'input_json')) {
-      db.exec(readFileSync(new URL('save-c5.sql', import.meta.url), 'utf8'));
+    ensureC5(db);
+    return saveMetadata(db);
+  });
+}
+
+export function upgradeSaveV5(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 4) throw new Error('Initialize and upgrade the save to V4 before upgrading to V5');
+    if (version === 4) {
+      // V4 and the C5 addendum can share a version marker. Complete that addendum first.
+      ensureC5(db);
+      db.exec(readFileSync(new URL('save-v5.sql', import.meta.url), 'utf8'));
+      db.exec(`
+        INSERT INTO memory_fts(doc_ref, owner, text)
+          SELECT 'summary:' || id, owner, text FROM memory_summaries
+          UNION ALL SELECT 'episode:' || id, owner, text FROM memory_episodes
+          UNION ALL SELECT 'fact:' || id, subject, predicate || ' ' || object FROM memory_facts WHERE retracted = 0;
+        INSERT OR IGNORE INTO memory_entities
+          SELECT 'summary', id, owner, season_index FROM memory_summaries
+          UNION ALL SELECT 'episode', id, owner, season_index FROM memory_episodes
+          UNION ALL SELECT 'fact', id, subject, season_index FROM memory_facts WHERE retracted = 0
+          UNION ALL SELECT 'fact', id, object, season_index FROM memory_facts WHERE retracted = 0 AND length(object) <= 160;
+        INSERT INTO dynamic_lore_fts(rowid, lore_id, title, summary_compact, content_core, keys_text)
+          SELECT rowid, id, title, summary_compact, content_core, keys_json FROM dynamic_lore;
+      `);
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (5, ?)', at);
+      db.run("UPDATE save_meta SET value = '5' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 5');
     }
     return saveMetadata(db);
   });

@@ -10,10 +10,20 @@ import { ScopeIdSchema } from './scope.ts';
 
 const tokens = (min: number, max: number) => z.int().min(min).max(max);
 export const DEFAULT_MODEL_WINDOW_TOKENS = 1_000_000;
-export const DEFAULT_CHANNEL_CONCURRENCY = 32;
+export const DEFAULT_CHANNEL_CONCURRENCY = 12;
+export const DEFAULT_CHANNEL_DISPATCH_GAP_MS = 25;
 export const DEFAULT_BUDGET_CHARS = 15_000;
 export const MAX_ROLE_WINDOW_TOKENS = 2_000_000;
 export const ParallelLimitSchema = z.int().min(1).max(1_024);
+// Omitted policy fields remain omitted in stored and public channel settings.
+export const ChannelRatePolicySchema = z.strictObject({
+  maxConcurrent: ParallelLimitSchema.optional(),
+  minConcurrent: z.int().min(1).max(64).optional(),
+  initialConcurrent: z.int().min(1).max(256).optional(),
+  rpmLimit: z.int().min(1).max(60_000).nullable().optional(),
+  minDispatchGapMs: z.int().min(0).max(2_000).optional(),
+});
+export type ChannelRatePolicy = z.infer<typeof ChannelRatePolicySchema>;
 
 const modelTarget = z.strictObject({ channel: text, model: text });
 export const ProfileBindingSchema = modelTarget.extend({ fallback: z.array(modelTarget).default([]) });
@@ -102,13 +112,19 @@ export const usableInputWindow = (windowTokens: number, maxOutputTokens: number)
   Math.max(0, windowTokens - maxOutputTokens - Math.ceil(windowTokens / 50));
 
 const frontPipelinePatch = z.strictObject({
-  mode: z.enum(['wait_all', 'soft_deadline']).optional(),
-  safetyTimeoutMs: z.int().min(5_000).max(300_000).optional(),
+  mode: z.enum(['adaptive', 'wait_all', 'soft_deadline']).optional(),
+  safetyTimeoutMs: z.union([z.literal(0), z.int().min(5_000).max(3_600_000)]).optional(),
+  castTimeoutMs: z.union([z.literal(0), z.int().min(2_000).max(120_000)]).optional(),
+  loreStragglerGraceMs: z.int().min(500).max(30_000).optional(),
+  loreMinFloorMs: z.int().min(1_000).max(60_000).optional(),
   softDeadlineMs: z.int().min(0).max(30_000).optional(),
 });
 export const FrontPipelineConfigSchema = frontPipelinePatch.extend({
-  mode: frontPipelinePatch.shape.mode.default('wait_all'),
-  safetyTimeoutMs: frontPipelinePatch.shape.safetyTimeoutMs.default(30_000),
+  mode: frontPipelinePatch.shape.mode.default('adaptive'),
+  safetyTimeoutMs: frontPipelinePatch.shape.safetyTimeoutMs.default(0),
+  castTimeoutMs: frontPipelinePatch.shape.castTimeoutMs.default(0),
+  loreStragglerGraceMs: frontPipelinePatch.shape.loreStragglerGraceMs.default(2_500),
+  loreMinFloorMs: frontPipelinePatch.shape.loreMinFloorMs.default(4_500),
   softDeadlineMs: frontPipelinePatch.shape.softDeadlineMs.default(1_800),
 });
 export const RoleTuningSchema = z.strictObject({

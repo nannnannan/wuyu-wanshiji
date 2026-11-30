@@ -82,10 +82,13 @@ export function planMemory(
       const first = new Map<number, MemorySummary>();
       for (const summary of quarter) if (!first.has(summary.seasonIndex)) first.set(summary.seasonIndex, summary);
       const endBeforeWindow = windowStart === undefined ? -1 : positions.get(windowStart) ?? -1;
+      const multiTurn = ({ fromNode, toNode }: MemorySummary) => fromNode !== null && toNode !== null
+        && positions.get(toNode)! > positions.get(fromNode)! + 1;
       const adjacent = profile.binding === 'solo' || endBeforeWindow <= 0 ? [] : valid.filter((summary) => {
         const end = summary.toNode === null ? undefined : positions.get(summary.toNode);
         return summary.level === 1 && end !== undefined && end < endBeforeWindow;
-      }).sort((a, b) => positions.get(b.toNode!)! - positions.get(a.toNode!)! || b.id - a.id).slice(0, 1);
+      }).sort((a, b) => Number(multiTurn(b)) - Number(multiTurn(a))
+        || positions.get(b.toNode!)! - positions.get(a.toNode!)! || b.id - a.id).slice(0, 1);
       selected = [...year, ...first.values(), ...adjacent];
     }
     const timeFor = (summary: MemorySummary) => label(summaryKey(summary), stampAt(summary.toNode, summary.seasonIndex), 'day');

@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, SeasonSchema, SolarTermSchema, TimestampSchema } from './common.ts';
+import { NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, TimestampSchema } from './common.ts';
 import { CATEGORY_BODY_SCHEMAS } from './body.ts';
 import { RealmVisibilitySchema } from './realm.ts';
-import { RelationStageSchema } from './state.ts';
+import { BindRuleSchema, RelationStageSchema } from './state.ts';
 import { CANON_CATEGORY_CODES, RegionSchema } from './taxonomy.ts';
 import type { CategoryCode } from './taxonomy.ts';
 
@@ -14,13 +14,8 @@ export const MatchRuleSchema = z.strictObject({
   }).optional(),
 });
 export type MatchRule = z.infer<typeof MatchRuleSchema>;
-export const BindRuleSchema = z.strictObject({
-  locations: z.array(text).optional(), npcs: z.array(text).optional(),
-  seasons: z.array(SeasonSchema).optional(), solarTerms: z.array(SolarTermSchema).optional(),
-  events: z.array(text).optional(),
-  factions: z.array(text).optional(),
-});
-export type BindRule = z.infer<typeof BindRuleSchema>;
+export { BindRuleSchema } from './state.ts';
+export type { BindRule } from './state.ts';
 export const SecretGateSchema = z.strictObject({
   relationMin: RelationStageSchema.optional(), flags: z.array(text).optional(),
   profiles: z.array(ProfileIdSchema).optional(),

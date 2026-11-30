@@ -74,12 +74,50 @@ export const IntentProposalSchema = z.strictObject({
 });
 export const ExtractionSchema = z.strictObject({
   deltas: z.array(DeltaOpSchema).max(32).default([]), memory: MemoryDraftSchema.prefault({}),
+  // Present for V2 model drafts. Legacy injected extractors retain all-or-nothing batch validation.
+  review: z.strictObject({ droppedItems: z.array(z.string().min(1).max(160)).max(128) }).optional(),
 });
 export type ExtractionDraft = z.input<typeof ExtractionSchema>;
 export type ExtractionContext = {
   saveId: string; userNodeId: string; nodeId: string; input: string; answer: string; verdict: FrozenVerdict; snapshot: ReadSnapshot;
 };
 export type Extractor = (input: ExtractionContext, signal: AbortSignal) => ExtractionDraft | Promise<ExtractionDraft>;
+
+const extractionConfidence = z.number().min(0).max(1);
+const extractionRef = z.string().trim().min(1).max(160);
+const extractionText = (limit: number) => z.string().trim().min(1).max(limit);
+// A malformed item becomes a marker for the sanitizer, not a router-level failure of neighboring items.
+const extractionList = <T extends z.ZodType>(item: T, max: number) =>
+  z.array(item.nullable().catch(null)).max(max).nullable().catch(null);
+export const RawExtractionProposalSchema = z.object({
+  scene: z.object({
+    changed: z.boolean(),
+    movedToLocationId: extractionRef.nullable().optional(),
+    subLocation: extractionText(60).nullable().optional(),
+    enteredNpcIds: extractionList(extractionRef, 8).default([]), departedNpcIds: extractionList(extractionRef, 12).default([]),
+    companionNpcIds: extractionList(extractionRef, 6).optional(),
+    confidence: extractionConfidence, evidenceQuote: extractionText(160).optional(),
+  }).nullable().catch(null).optional(),
+  timeAdvanceShichen: z.int().min(0).max(12).nullable().catch(null).default(0),
+  stateProposals: extractionList(z.object({
+    op: DeltaOpSchema, confidence: extractionConfidence, evidenceQuote: extractionText(160).optional(),
+  }), 16).default([]),
+  memory: z.object({
+    sceneBeat: extractionText(300).nullable().catch(null).optional(),
+    episodes: extractionList(z.object({
+      owner: extractionRef, text: extractionText(400), importance: z.int().min(1).max(10), relatedIds: extractionList(extractionRef, 8).default([]),
+    }), 8).default([]),
+    facts: extractionList(z.object({
+      subject: extractionRef, predicate: extractionRef, object: extractionText(400),
+      supersedesFactId: z.int().positive().optional(), confidence: extractionConfidence,
+    }), 8).default([]),
+    hooks: extractionList(z.object({
+      action: z.enum(['open', 'progress', 'resolve']), hookId: extractionRef.optional(),
+      title: extractionText(80), summary: extractionText(300), relatedIds: extractionList(extractionRef, 8).default([]),
+    }), 4).default([]),
+  }).nullable().catch(null).prefault({}),
+});
+export type RawExtractionProposal = z.output<typeof RawExtractionProposalSchema>;
 
 export { ActorPlanSchema, ClaimSchema, ClusterRulingSchema, RegionDigestSchema, ScopeDirectiveSchema, ScopeReportSchema, WorldDigestSchema } from '@wuyu/shared';
 

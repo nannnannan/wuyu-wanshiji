@@ -22,9 +22,12 @@ export const ItemRefSchema = z.preprocess(normalizeNatalGrade, z.strictObject({
   id: text, count: positive.default(1), grade: TreasureGradeSchema.optional(), natal: z.boolean().optional(),
 }));
 export type ItemRef = z.infer<typeof ItemRefSchema>;
+export const ArtMasterySchema = z.strictObject({ id: text, mastery: z.int().min(1).max(100) });
+export type ArtMastery = z.infer<typeof ArtMasterySchema>;
 export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(input, 'realm', 'realmPhase', true), z.strictObject({
   realm: RealmStageSchema, realmPhase: RealmPhaseSchema.optional(), obsession: text, mood: MoodStateSchema, lifespanYears: index,
-  items: z.array(ItemRefSchema), locationId: text.nullable(),
+  items: z.array(ItemRefSchema), locationId: text.nullable(), arts: z.array(ArtMasterySchema).optional(),
+  region: RegionSchema.optional(), // Lore region for NPCs. Their current position is locationId.
   path: CultivationPathSchema.optional(), moodNote: text.optional(),
   alive: z.boolean().optional(),
 }));
@@ -37,14 +40,41 @@ export const BondDraftSchema = z.strictObject({
   summary: text.refine((value) => [...value].length <= 150),
 });
 export type BondDraft = z.infer<typeof BondDraftSchema>;
+export const BindRuleSchema = z.strictObject({
+  locations: z.array(text).optional(), npcs: z.array(text).optional(),
+  seasons: z.array(SeasonSchema).optional(), solarTerms: z.array(SolarTermSchema).optional(),
+  events: z.array(text).optional(), factions: z.array(text).optional(),
+});
+export type BindRule = z.infer<typeof BindRuleSchema>;
+export const DynamicLoreMetadataSchema = z.strictObject({
+  location_id: text.nullable(), faction_id: text.nullable(),
+  importance: z.enum(['S', 'A', 'B']), activation: z.enum(['bound', 'keyword']),
+  bind_json: BindRuleSchema, body_json: z.record(text, z.json()),
+}).partial();
+const dynamicPublicFields = DynamicLoreMetadataSchema.extend({
+  title: text, summary_compact: text.refine((value) => [...value].length <= 120),
+  content_core: text, keys: z.array(text),
+});
 export const DynamicLoreDraftSchema = z.strictObject({
-  category: CategoryCodeSchema, title: text, region: RegionSchema,
-  summary_compact: text.refine((value) => [...value].length <= 120),
-  content_core: text, keys: z.array(text).default([]),
+  ...dynamicPublicFields.shape, category: CategoryCodeSchema, region: RegionSchema,
+  keys: dynamicPublicFields.shape.keys.default([]),
 });
 export type DynamicLoreDraft = z.infer<typeof DynamicLoreDraftSchema>;
-export const OverlayFieldSchema = z.enum(['status', 'alive', 'realm', 'location_id', 'faction_id', 'content_note']);
+export const OverlayFieldSchema = z.enum([
+  'status', 'alive', 'realm', 'location_id', 'faction_id', 'content_note', 'title_alias', 'public_append', 'persona_shift',
+]);
 export type OverlayField = z.infer<typeof OverlayFieldSchema>;
+export const CommitmentOutcomeSchema = z.enum(['fulfilled', 'broken', 'expired']);
+const CommitmentDraftSchema = z.strictObject({
+  id: text.max(160), counterparty: EntityIdSchema, kind: z.enum(['promise', 'debt', 'rendezvous', 'quest']),
+  summary: text.refine((value) => [...value].length <= 240), dueSeason: index.nullable().optional(),
+  locationId: text.nullable().optional(),
+});
+export const CommitmentSchema = CommitmentDraftSchema.extend({
+  status: z.enum(['open', ...CommitmentOutcomeSchema.options]), openedSeason: index,
+  dueSeason: index.nullable(), locationId: text.nullable(), sourceNode: text, updatedSeq: positive,
+});
+export type Commitment = z.infer<typeof CommitmentSchema>;
 export const LifeEndCauseSchema = z.enum(['lifespan', 'sacrifice', 'battle']);
 export type LifeEndCause = z.infer<typeof LifeEndCauseSchema>;
 export const SourceSchema = z.enum(['extractor', 'judge', 'season_sim', 'system', 'sandbox', 'npc_life', 'steward']);
@@ -53,6 +83,9 @@ export type Source = z.infer<typeof SourceSchema>;
 const DeltaVariants = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('time.advance'), shichen: positive }),
   z.strictObject({ op: z.literal('location.move'), target: EntityIdSchema, to: text }),
+  z.strictObject({ op: z.literal('scene.shift'), locationId: text.optional(), subLocation: text.max(60).nullable().optional(),
+    enter: z.array(EntityIdSchema).max(8).optional(), leave: z.array(EntityIdSchema).max(12).optional(),
+    companions: z.array(EntityIdSchema).max(6).optional() }),
   z.strictObject({ op: z.literal('mood.shift'), target: EntityIdSchema, to: MoodStateSchema, why: text }),
   z.strictObject({ op: z.literal('relation.step'), a: EntityIdSchema, b: EntityIdSchema, dir: z.literal([1, -1]), why: text }),
   z.strictObject({ op: z.literal('item.add'), target: EntityIdSchema, item: ItemRefSchema, provenance: text }),
@@ -60,7 +93,11 @@ const DeltaVariants = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('realm.set'), target: EntityIdSchema, to: RealmStageSchema, phase: RealmPhaseSchema.optional() }),
   z.strictObject({ op: z.literal('flag.set'), key: text, value: FlagValueSchema }),
   z.strictObject({ op: z.literal('bond.add'), bond: BondDraftSchema }),
+  CommitmentDraftSchema.extend({ op: z.literal('pact.open') }),
+  z.strictObject({ op: z.literal('pact.settle'), id: CommitmentDraftSchema.shape.id, status: CommitmentOutcomeSchema }),
+  z.strictObject({ op: z.literal('art.learn'), target: EntityIdSchema, artId: text, mastery: ArtMasterySchema.shape.mastery.optional() }),
   z.strictObject({ op: z.literal('entity.spawn'), draft: DynamicLoreDraftSchema }),
+  z.strictObject({ op: z.literal('lore.evolve'), loreId: text, patch: dynamicPublicFields.partial() }),
   z.strictObject({ op: z.literal('overlay.set'), loreId: text, field: OverlayFieldSchema, value: z.string() }),
   z.strictObject({ op: z.literal('life.end'), cause: LifeEndCauseSchema, target: EntityIdSchema.optional() }),
 ]);
@@ -71,12 +108,17 @@ export const DeltaOpSchema = z.preprocess((input) => {
     return { ...input, value: normalizeLegacyRealm(input.value) };
   }
   return input;
-}, DeltaVariants);
+}, DeltaVariants.superRefine((op, ctx) => {
+  if (op.op === 'overlay.set' && op.field === 'public_append' && [...op.value].length > 600) {
+    ctx.addIssue({ code: 'custom', path: ['value'], message: 'public_append is limited to 600 characters' });
+  }
+}));
 export type DeltaOp = z.infer<typeof DeltaOpSchema>;
 
 export const DELTA_POLICY = {
   'time.advance':   ['extractor','judge','system'],
   'location.move':  ['extractor','judge','season_sim'],
+  'scene.shift':    ['extractor','judge'],
   'mood.shift':     ['judge','season_sim','npc_life'],
   'relation.step':  ['extractor','judge','season_sim','npc_life'],
   'item.add':       ['judge','season_sim'],
@@ -84,8 +126,12 @@ export const DELTA_POLICY = {
   'realm.set':      ['judge','season_sim'],
   'flag.set':       ['judge','season_sim','system','npc_life','steward'],
   'bond.add':       ['judge','season_sim'],
+  'pact.open':      ['extractor','judge','season_sim'],
+  'pact.settle':    ['extractor','judge','season_sim'],
+  'art.learn':      ['judge','season_sim'],
   'entity.spawn':   ['judge','season_sim'],
-  'overlay.set':    ['season_sim','system','sandbox','steward'],
+  'lore.evolve':    ['judge','season_sim'],
+  'overlay.set':    ['season_sim','system','sandbox','steward','extractor'],
   'life.end':       ['judge','season_sim'],
 } as const satisfies Readonly<Record<DeltaOp['op'], readonly Source[]>>;
 
@@ -142,6 +188,7 @@ export const WorldClockSchema = z.strictObject({
 export type WorldClock = z.infer<typeof WorldClockSchema>;
 export const SceneStateSchema = z.strictObject({
   id: text.optional(), region: RegionSchema, locationId: text.nullable(), npcIds: z.array(EntityIdSchema),
+  subLocation: text.max(60).nullable().optional(), companions: z.array(EntityIdSchema).optional(),
 });
 export type SceneState = z.infer<typeof SceneStateSchema>;
 // The hidden affinity number is never a public response field.

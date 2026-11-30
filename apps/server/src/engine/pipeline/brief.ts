@@ -16,10 +16,14 @@ export function freezeBrief(input: {
   const { strip } = guard;
   return NarratorBriefSchema.parse({
     v: 3, userNodeId, sceneEpoch, verdict: { verdict: verdict.ruling.verdict, guidance: strip(verdict.ruling.guidance) },
-    lore: rankPicks([...lore]), cast: cast.map(({ npcId, stance, desire, beat, emotion, withhold }) => ({
-      npcId, stance: strip(stance), desire: strip(desire), beat: strip(beat), emotion: strip(emotion),
-      withhold: typeof withhold === 'string' ? strip(withhold) : withhold.map(strip).filter(Boolean),
-    })),
+    lore: rankPicks([...lore]), cast: cast.map(({ npcId, stance, desire, beat, emotion, withhold, activeFacet, transitionTo, guardrailTopic, escalateFullPersona }) => {
+      const topic = guardrailTopic === undefined ? '' : strip(guardrailTopic).trim();
+      return { npcId, stance: strip(stance), desire: strip(desire), beat: strip(beat), emotion: strip(emotion),
+        withhold: typeof withhold === 'string' ? strip(withhold) : withhold.map(strip).filter(Boolean),
+        ...(activeFacet === undefined ? {} : { activeFacet }), ...(transitionTo === undefined ? {} : { transitionTo }),
+        ...(topic ? { guardrailTopic: topic } : {}), ...(escalateFullPersona === undefined ? {} : { escalateFullPersona }),
+      };
+    }),
     ambience: ambience && { sensory: strip(ambience.sensory), crowd: strip(ambience.crowd), weather: strip(ambience.weather),
       rumors: ambience.rumors.map(strip).filter(Boolean), offstage: ambience.offstage.map(strip).filter(Boolean) },
     recall: [...memory.callbacks, ...memory.continuity.map((text, i) => ({ ref: 'continuity:' + i, text, why: '前后照应' }))]

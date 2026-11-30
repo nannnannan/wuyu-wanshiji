@@ -8,10 +8,10 @@ import { LoreIdSchema, PublicLoreEntrySchema } from './lore.ts';
 import { CandidateSchema, InspectorDiffSchema, InspectorSnapshotSchema, VerdictSummarySchema } from './messages.ts';
 import { RealmVisibilitySchema } from './realm.ts';
 import {
-  BindingUpdateSchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema, ContextSettingsRequestSchema,
-  ContextSettingsResponseSchema, ParallelLimitSchema, ProfileBindingSchema, RoleSettingsResponseSchema,
+  BindingUpdateSchema, ChannelRatePolicySchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema, ContextSettingsRequestSchema,
+  ContextSettingsResponseSchema, ProfileBindingSchema, RoleSettingsResponseSchema,
 } from './settings.ts';
-import { CharacterDraftSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
+import { CharacterDraftSchema, SceneStateSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
 import { CategoryCodeSchema, RegionSchema } from './taxonomy.ts';
 
 export const HealthResponseSchema = z.strictObject({
@@ -41,7 +41,7 @@ export function modelWindowTokens(channel: { models?: readonly ChannelModel[] | 
 }
 export const ChannelConfigSchema = z.strictObject({
   id: text, kind: ProviderKindSchema, name: text.optional(),
-  baseUrl: publicUrl.optional(), models: z.array(ChannelModelSchema).optional(), maxConcurrent: ParallelLimitSchema.optional(),
+  baseUrl: publicUrl.optional(), models: z.array(ChannelModelSchema).optional(), ...ChannelRatePolicySchema.shape,
 });
 export type ChannelConfig = z.infer<typeof ChannelConfigSchema>;
 export const ChannelWriteSchema = ChannelConfigSchema.extend({
@@ -203,6 +203,7 @@ export const GlobalStreamEventSchema = z.discriminatedUnion('event', [
     completed: count, total: count,
   })),
   globalEvent('lore_revision', z.strictObject({ loreRevision: WorldRevisionSchema })),
+  globalEvent('state_updated', z.strictObject({ saveId: text, headNodeId: text, scene: SceneStateSchema })),
 ]);
 export type GlobalStreamEvent = z.infer<typeof GlobalStreamEventSchema>;
 
@@ -240,6 +241,7 @@ export const API_CONTRACTS = {
     stream: 'sse', response: TurnStreamEventSchema,
   },
   'POST /api/turns/:turnId/abort': { params: turnId, response: OkResponseSchema },
+  'POST /api/turns/:id/retry': { params: id, response: TurnCreateResponseSchema },
   'POST /api/nodes/:nodeId/swipe': { params: nodeId, response: TurnStartResponseSchema },
   'POST /api/nodes/:nodeId/select': { params: nodeId, response: OkResponseSchema },
   'POST /api/nodes/:nodeId/continue': { params: nodeId, response: TurnStartResponseSchema },

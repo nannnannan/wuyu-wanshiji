@@ -4,7 +4,7 @@ import { absoluteWorldTime, chineseNumber, relativeWorldTime, worldTimeLabel } f
 import { promptPath, readNode, readTree, readTreePath } from '../apps/server/src/domain/tree/index.ts';
 import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3 } from '../apps/server/src/infra/db/index.ts';
 import type { Db } from '../apps/server/src/infra/db/index.ts';
-import { readDatabaseVersion } from '../apps/server/src/infra/db/read/index.ts';
+import { readDatabaseVersion, SAVE_SCHEMA_VERSION } from '../apps/server/src/infra/db/read/index.ts';
 import { TreeSliceSchema } from '../packages/shared/src/index.ts';
 import { stamp } from './helpers.ts';
 import { s5, say, successful } from './s5-fixture.ts';
@@ -16,6 +16,25 @@ const at = (seasonIndex: number, dayInSeason: number, shichen: number) => ({ sea
 function oldSaveFixture(db: Db, version: 2 | 3) {
   db.transaction(() => {
     db.exec(`
+      DROP TRIGGER memory_summary_v5_insert; DROP TRIGGER memory_episode_v5_insert; DROP TRIGGER memory_fact_v5_insert;
+      DROP TRIGGER dynamic_lore_fts_v5_insert; DROP TRIGGER dynamic_lore_fts_v5_update; DROP TRIGGER dynamic_lore_fts_v5_delete;
+      DROP TABLE memory_hook_events; DROP TABLE memory_hooks; DROP TABLE memory_fact_retractions;
+      DROP TABLE memory_entities; DROP TABLE memory_fts; DROP TABLE dynamic_lore_fts;
+      DROP TABLE commitments; DROP TABLE scene_projection;
+      DROP INDEX idx_memory_l1_endpoint; DROP INDEX idx_chronicle_season;
+      ALTER TABLE dynamic_lore DROP COLUMN location_id; ALTER TABLE dynamic_lore DROP COLUMN faction_id;
+      ALTER TABLE dynamic_lore DROP COLUMN importance; ALTER TABLE dynamic_lore DROP COLUMN activation;
+      ALTER TABLE dynamic_lore DROP COLUMN bind_json; ALTER TABLE dynamic_lore DROP COLUMN body_json; ALTER TABLE dynamic_lore DROP COLUMN updated_node;
+      ALTER TABLE world_overlay RENAME TO world_overlay_new;
+      CREATE TABLE world_overlay (
+        lore_id TEXT NOT NULL, field TEXT NOT NULL CHECK (field IN ('status','alive','realm','location_id','faction_id','content_note')),
+        value TEXT NOT NULL, since_season_index INTEGER NOT NULL,
+        source TEXT NOT NULL CHECK (source IN ('season_sim','judge','reincarnation_leap','sandbox')),
+        delta_seq INTEGER, PRIMARY KEY (lore_id, field)
+      ) STRICT;
+      INSERT INTO world_overlay SELECT * FROM world_overlay_new;
+      DROP TABLE world_overlay_new;
+      DELETE FROM save_meta WHERE key = 'scene_projection_kind';
       DROP TABLE deferred_effects; DROP TABLE proposal_queue; DROP TABLE agent_tasks;
       DROP TABLE scene_locks; DROP TABLE turn_briefs; DROP TABLE scope_reports; DROP TABLE scope_directives;
       DROP TABLE season_clusters; DROP TABLE news_receipts; DROP TABLE news_ledger;
@@ -155,7 +174,7 @@ describe('P1 · save-v3 migration and node timestamps', () => {
     try {
       const saveId = f.save();
       const root = f.engine.getSave(saveId).activeHead!;
-      expect(f.raw(saveId, (db) => readDatabaseVersion(db, 'save'))).toBe(4);
+      expect(f.raw(saveId, (db) => readDatabaseVersion(db, 'save'))).toBe(SAVE_SCHEMA_VERSION);
       const turn = await say(f.engine, saveId, '三年后，我回到旧渡。');
       const before = f.raw(saveId, (db) => promptPath(readTreePath(db, turn.nodeId)));
       expect(before).toMatchObject([
@@ -197,7 +216,7 @@ describe('P1 · save-v3 migration and node timestamps', () => {
       expect(f.engine.getSave(saveId).activeHead).toBe(first.nodeId);
       const second = await say(f.engine, saveId);
       f.raw(saveId, (db) => {
-        expect(readDatabaseVersion(db, 'save')).toBe(4);
+        expect(readDatabaseVersion(db, 'save')).toBe(SAVE_SCHEMA_VERSION);
         expect(readNode(db, first.nodeId)).toMatchObject({ dayInSeason: null, shichen: null });
         expect(readNode(db, second.nodeId)).toMatchObject({ dayInSeason: 1, shichen: 0 });
       });

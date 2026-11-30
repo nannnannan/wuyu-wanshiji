@@ -29,13 +29,15 @@ export function matchesSecondary(entry: EntryLite, buffer: readonly ScanSegment[
   }
 }
 
-export interface KeywordEvidence { id: string; raw: number; primary: boolean; detail: string }
+export interface KeywordEvidence { id: string; raw: number; primary: boolean; generic: boolean; detail: string }
+const noPreference = new Set<string>();
 
-export function keywordMatches(view: LoreView, segments: readonly ScanSegment[]): KeywordEvidence[] {
-  const byId = new Map<string, Map<string, { match: KeyMatch; segment: ScanSegment }>>();
+export function keywordMatches(view: LoreView, segments: readonly ScanSegment[], preferred: ReadonlySet<string> = noPreference): KeywordEvidence[] {
+  const byId = new Map<string, Map<string, { match: KeyMatch; segment: ScanSegment; weight: number }>>();
   const normalized = segments.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
+  const scope = { preferred, commonLimit: 16 };
   for (const [i, segment] of normalized.entries()) {
-    for (const match of view.scan(segment.text)) {
+    for (const match of view.scan(segment.text, scope)) {
       const entry = view.get(match.id);
       if (!entry || entry.activation === 'manual' || entry.activation === 'vector_only' || !withinDepth(entry, segment)) continue;
       let spans = byId.get(match.id);
@@ -45,26 +47,41 @@ export function keywordMatches(view: LoreView, segments: readonly ScanSegment[])
       }
       const span = i + ':' + match.offset + ':' + match.length;
       const previous = spans.get(span);
-      if (!previous || base[match.kind] > base[previous.match.kind] || match.kind === 'primary') spans.set(span, { match, segment });
+      const weight = match.kind === 'regex' ? 1 : view.keywordWeight(match.key);
+      if (!previous || match.kind === 'primary' || base[match.kind] * weight > base[previous.match.kind] * previous.weight) {
+        spans.set(span, { match, segment, weight });
+      }
     }
   }
   const result: KeywordEvidence[] = [];
   for (const [id, spans] of byId) {
     if (!matchesSecondary(view.get(id)!, normalized)) continue;
     let raw = 0;
+    let weights = 0;
+    let strongestWeight = 0;
     let primary = false;
+    let generic = true;
     const details: string[] = [];
-    for (const { match, segment } of spans.values()) {
-      raw = Math.max(raw, base[match.kind]);
+    for (const { match, segment, weight } of spans.values()) {
+      const strength = base[match.kind] * weight;
+      if (strength > raw) { raw = strength; strongestWeight = weight; }
+      weights += weight;
+      generic &&= weight < 1;
       primary ||= match.kind === 'primary';
       if (details.length < 6) details.push(match.key + '@' + (segment.speaker ?? segment.kind) + '#' + segment.depth + ':' + match.offset);
     }
+    const score = raw + Math.max(0, weights - strongestWeight) * 0.1;
     result.push({
-      id, raw: Math.min(1.3, Math.round((raw + (spans.size - 1) * 0.1) * 100) / 100), primary,
+      id, raw: Math.min(1.3, weights === spans.size ? Math.round(score * 100) / 100 : score), primary, generic,
       detail: details.join(', ') + (spans.size > details.length ? ' (+' + (spans.size - details.length) + ')' : ''),
     });
   }
   return result.sort((a, b) => b.raw - a.raw || compareText(a.id, b.id));
+}
+
+export function matchesPrimaryTitle(entry: EntryLite, normalized: readonly ScanSegment[]): boolean {
+  const title = normalizeKey(entry.title);
+  return normalized.some((segment) => withinDepth(entry, segment) && segment.text.includes(title));
 }
 
 // The SQLite index tokenizes trigrams. Never send two-character words or user FTS syntax.

@@ -10,6 +10,8 @@ export interface ModelCall<T = unknown> {
   taskId?: string;
   /** Front structured lanes own one deadline, covering queueing, retries and the entire response. */
   deadlineOwner?: 'front';
+  /** A front lane can allow an in-flight response to finish without authorizing another network attempt. */
+  attemptLifecycle?: { canStart(): boolean; active(inFlight: boolean): void };
   /** Legacy telemetry label. Routing and fallback always use role. */
   profile?: ProfileId;
   messages: readonly CanonicalMessage[];
@@ -55,7 +57,7 @@ export type StreamEvent =
   | { type: 'stop'; reason: StopReason };
 
 export interface ToolOutput { name: string; input: unknown }
-export type ProviderEvent = StreamEvent | { type: 'tool'; tool: ToolOutput } | { type: 'tool_delta' };
+export type ProviderEvent = StreamEvent | { type: 'tool'; tool: ToolOutput } | { type: 'tool_delta' } | { type: 'reasoning' };
 export type StructuredMode = 'schema' | 'tools' | 'prompt';
 export interface WireStructure { mode: StructuredMode; name: string; schema: Record<string, unknown>; feedback?: string }
 

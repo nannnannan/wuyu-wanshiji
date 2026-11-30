@@ -18,7 +18,8 @@ export { groupTurns, planHistory, staircaseStart } from './history.ts';
 export type { MemoryNote } from './memory.ts';
 export { assertPurity, PurityViolation } from './purity.ts';
 export type { ScopedPart, ScopedWindow, WindowGrants, WindowRef } from './purity.ts';
-export { assembleFrontLayout, calendarStamp, frontContinuation, frontScenePrefix, loreRef, sceneActors, withFrontHint, withoutFrontHint } from './front.ts';
+export { assembleFrontLayout, calendarStamp, formatOverlayBanner, frontContinuation, frontScenePrefix, loreRef,
+  renderLoreAtGranularity, sceneActors, withFrontHint, withoutFrontHint } from './front.ts';
 export type { FrontLayoutInput } from './front.ts';
 
 const regions = { global: '五域', dongcang: '东苍', xihuang: '西荒', nanman: '南蛮', beihai: '北海', zhongtian: '中天' } as const;

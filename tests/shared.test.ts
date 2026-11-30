@@ -159,6 +159,7 @@ describe('State and context contracts', () => {
     const deltas: DeltaOp[] = [
       { op: 'time.advance', shichen: 1 },
       { op: 'location.move', target: 'player', to: 'loc.a' },
+      { op: 'scene.shift', locationId: 'loc.a', subLocation: '石桥', enter: ['npc.a'], leave: ['npc.b'], companions: [] },
       { op: 'mood.shift', target: 'player', to: '微澜', why: '一场雨' },
       { op: 'relation.step', a: 'a', b: 'b', dir: -1, why: '争执' },
       { op: 'item.add', target: 'player', item: { id: 'item.a', count: 1 }, provenance: '赠礼' },
@@ -166,10 +167,14 @@ describe('State and context contracts', () => {
       { op: 'realm.set', target: 'player', to: 'lianqi', phase: 'early' },
       { op: 'flag.set', key: 'flag', value: false },
       { op: 'bond.add', bond: { a: 'a', b: 'b', kind: 'first_meet', summary: '于渡口相逢' } },
+      { op: 'pact.open', id: 'pact.a', counterparty: 'npc.a', kind: 'rendezvous', summary: '秋分再见', dueSeason: 2 },
+      { op: 'pact.settle', id: 'pact.a', status: 'fulfilled' },
+      { op: 'art.learn', target: 'player', artId: 'art.a', mastery: 1 },
       { op: 'entity.spawn', draft: {
         category: 'npc_archetype', title: '一舟人', region: 'dongcang',
         summary_compact: '渡口舟人', content_core: '独自候潮', keys: ['舟人'],
       } },
+      { op: 'lore.evolve', loreId: 'dyn.lake', patch: { content_core: '湖边多了一座书院', importance: 'A', bind_json: { locations: ['loc.a'] } } },
       { op: 'overlay.set', loreId: 'loc.a', field: 'content_note', value: '' },
       { op: 'life.end', cause: 'battle' },
     ];
@@ -180,8 +185,9 @@ describe('State and context contracts', () => {
       expect(DELTA_POLICY[delta.op]).not.toContain('narrator');
     }
     expect(DELTA_POLICY['item.add']).toEqual(['judge', 'season_sim']);
+    expect(DELTA_POLICY['scene.shift']).toEqual(['extractor', 'judge']);
     expect(DELTA_POLICY['realm.set']).toEqual(['judge', 'season_sim']);
-    expect(DELTA_POLICY['overlay.set']).toEqual(['season_sim', 'system', 'sandbox', 'steward']);
+    expect(DELTA_POLICY['overlay.set']).toEqual(['season_sim', 'system', 'sandbox', 'steward', 'extractor']);
     expect(MoodStateSchema.options).toEqual(['澄明', '微澜', '偏执', '化魔', '圆融']);
     expect(RelationStageSchema.options).toContain('jiaoxin');
   });
@@ -247,7 +253,7 @@ describe('Transport contracts only', () => {
       'PUT /api/settings/context', 'PUT /api/settings/concurrency', 'POST /api/channels/:id/probe',
       'GET /api/profiles/:id/binding', 'PUT /api/profiles/:id/binding', 'POST /api/saves', 'GET /api/saves',
       'GET /api/saves/:id', 'GET /api/saves/:id/state', 'GET /api/saves/:id/tree', 'POST /api/saves/:id/turns',
-      'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/nodes/:nodeId/swipe',
+      'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/turns/:id/retry', 'POST /api/nodes/:nodeId/swipe',
       'POST /api/nodes/:nodeId/select', 'POST /api/nodes/:nodeId/continue', 'POST /api/nodes/:nodeId/edit',
       'POST /api/nodes/:nodeId/hide', 'POST /api/saves/:id/branches/switch', 'POST /api/saves/:id/checkpoints',
       'GET /api/inspector/:turnId', 'POST /api/lore/search', 'GET /api/lore/:id', 'POST /api/saves/:id/season/advance',
@@ -281,6 +287,8 @@ describe('Transport contracts only', () => {
       { event: 'jade', data: { id: 'jade', sender: 'npc.a', threadId: 'thread', seasonIndex: 0, content: '旧友问讯' } },
       { event: 'job_progress', data: { jobId: 'job', status: 'running', completed: 1, total: 3 } },
       { event: 'lore_revision', data: { loreRevision: 42 } },
+      { event: 'state_updated', data: { saveId: 'save', headNodeId: 'reply', scene: { locationId: 'loc.a', region: 'dongcang', npcIds: [],
+        subLocation: '石桥', companions: [] } } },
     ];
     for (const event of globals) expect(GlobalStreamEventSchema.parse(event)).toEqual(event);
     expect(GlobalStreamEventSchema.safeParse(events[0]).success).toBe(false);

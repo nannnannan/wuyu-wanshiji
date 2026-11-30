@@ -1,14 +1,14 @@
 import { z } from 'zod';
 import {
-  BindRuleSchema, CanonRefSectionSchema, CategoryCodeSchema, ContextFactSchema, LoreKeySchema, LoreRelationSchema, MatchRuleSchema,
+  BindRuleSchema, CanonRefSectionSchema, CategoryCodeSchema, ContextFactSchema, DynamicLoreMetadataSchema, LoreKeySchema, LoreRelationSchema, MatchRuleSchema,
   OverlayFieldSchema, RealmVisibilitySchema, RegionSchema, ScopeMemberSchema, ScopeSchema, SecretGateSchema, TimedRuleSchema,
 } from '@wuyu/shared';
 import type { CanonRefSection, ContextFact, LoreRelation, ProfileId, ReadSnapshot, Region, Scope, ScopeId, ScopeMember,
   ScopeMemberRole, SecretGate } from '@wuyu/shared';
-import { readLoreRevision } from '../../../infra/db/read/index.ts';
-import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
-import { compareText, KeywordAutomaton, normalizeKey } from './automaton.ts';
-import type { IndexedKey, KeyMatch } from './automaton.ts';
+import { literalFtsQuery, literalTrigramTerms, readLoreRevision, searchDynamicLore } from '../../../infra/db/read/index.ts';
+import type { DbReader, DbRow, DbValue, DynamicLoreSearch, ReadonlyDb } from '../../../infra/db/read/index.ts';
+import { commonTermWeights, compareText, KeywordAutomaton, MIN_FREQUENCY_CORPUS, normalizeKey, trigrams } from './automaton.ts';
+import type { IndexedKey, KeyMatch, KeywordScanScope } from './automaton.ts';
 import { secretGateOpens } from './secret-gate.ts';
 
 const liteSchema = z.strictObject({
@@ -29,13 +29,15 @@ export type DynamicLore = Readonly<z.infer<typeof dynamicSchema>>;
 const overlaySchema = z.strictObject({
   loreId: z.string().min(1), field: OverlayFieldSchema, value: z.string(), sinceSeasonIndex: z.int().nonnegative(),
 });
-const dynamicSchema = z.strictObject({
+const dynamicSchema = DynamicLoreMetadataSchema.extend({
   id: z.string().min(1), category: CategoryCodeSchema, title: z.string().min(1), region: RegionSchema,
   summary_compact: z.string().min(1).max(240), content_core: z.string().min(1), keys: z.array(z.string().min(2)),
 });
 export interface SaveLore {
   readonly dynamic?: readonly DynamicLore[];
   readonly overlays?: readonly LoreOverlay[];
+  /** Narrow save capability, optionally pinned to the projection this view was made from. */
+  readonly search?: DynamicLoreSearch;
 }
 export interface BoundHit { id: string; detail: string; scene: boolean }
 export interface FtsHit { id: string; raw: number }
@@ -58,12 +60,16 @@ function json(value: DbValue | undefined): unknown {
 }
 
 // These are materialized, current-head tables. A historical head needs an already replayed SaveLore.
-export function readSaveLore(db: ReadonlyDb): SaveLore {
+export function readSaveLore(db: DbReader): SaveLore {
+  const indexed = Number(db.get('PRAGMA user_version')?.user_version) >= 5;
+  const metadata = indexed ? ', location_id, faction_id, importance, activation, bind_json, body_json' : '';
   return {
-    dynamic: db.all('SELECT id, category, title, region, summary_compact, content_core, keys_json FROM dynamic_lore ORDER BY id')
-      .map(({ keys_json, ...row }) => dynamicSchema.parse({ ...row, keys: json(keys_json) })),
+    dynamic: db.all('SELECT id, category, title, region, summary_compact, content_core, keys_json' + metadata + ' FROM dynamic_lore ORDER BY id')
+      .map(({ keys_json, bind_json, body_json, ...row }) => dynamicSchema.parse({ ...row, keys: json(keys_json),
+        ...(indexed ? { bind_json: json(bind_json), body_json: json(body_json) } : {}) })),
     overlays: db.all('SELECT lore_id AS loreId, field, value, since_season_index AS sinceSeasonIndex FROM world_overlay ORDER BY lore_id, field')
       .map((row) => overlaySchema.parse(row)),
+    ...(indexed ? { search: (query, limit) => searchDynamicLore(db, query, limit) } : {}),
   };
 }
 
@@ -101,21 +107,68 @@ function append<K, V>(map: Map<K, V[]>, key: K, value: V): void {
   else map.set(key, [value]);
 }
 
+const activeBuckets = () => ({ locations: new Map<string, string[]>(), calendar: new Map<string, string[]>(),
+  rumors: new Map<Region, string[]>() });
+const calendarKey = (region: Region, kind: 'season' | 'term', value: number) => `${region}:${kind}:${value}`;
+
+function bucketActive(index: ReturnType<typeof activeBuckets>, entry: EntryLite): void {
+  if (entry.status !== 'canon' || entry.activation === 'manual' || entry.activation === 'vector_only') return;
+  const { id, category, region, location_id, bind_json: { seasons, solarTerms } } = entry;
+  if (location_id !== null) append(index.locations, location_id, id);
+  if (category === 'rumor_lore' || category === 'canon_prv') append(index.rumors, region, id);
+  if (category !== 'calendar_custom' && category !== 'secret_realm') return;
+  if (solarTerms?.length) {
+    for (const term of new Set(solarTerms)) append(index.calendar, calendarKey(region, 'term', term), id);
+  } else if (category === 'calendar_custom') {
+    for (const season of new Set(seasons)) append(index.calendar, calendarKey(region, 'season', season), id);
+  }
+}
+
+function* bodyTrigrams(db: ReadonlyDb): Iterable<Iterable<string>> {
+  // Read only what the public FTS index sees. Page the bodies so index construction does not retain the corpus prose.
+  for (let from: DbValue = null; ;) {
+    const page: DbRow[] = from === null
+      ? db.all('SELECT rowid, content_core FROM lore_fts_public_documents ORDER BY rowid LIMIT 256')
+      : db.all('SELECT rowid, content_core FROM lore_fts_public_documents WHERE rowid > ? ORDER BY rowid LIMIT 256', from);
+    for (const { content_core } of page) yield trigrams(String(content_core));
+    if (page.length < 256) break;
+    from = page.at(-1)!.rowid!;
+  }
+}
+
+function aliases(value: string): string[] {
+  let decoded: unknown = value;
+  if (value.startsWith('"') || value.startsWith('[')) {
+    try { decoded = JSON.parse(value); } catch { /* A plain title is also valid. */ }
+  }
+  return (Array.isArray(decoded) ? decoded : [decoded]).flatMap((key) => {
+    if (typeof key !== 'string') return [];
+    const text = normalizeKey(key.trim());
+    return [...text].length >= 2 && text.length <= 120 && !text.includes('\0') ? [text] : [];
+  }).slice(0, 8);
+}
+
 export interface LoreIndexOptions {
   bodyCacheSize?: number;
   approvedRegexKeys?: ReadonlySet<string>;
 }
+type PublicBody = { core: string; fields: Readonly<Record<string, unknown>> | undefined };
 export interface LoreView {
   readonly revision: number;
   assertRevision(): void;
   get(id: string): EntryLite | undefined;
   keys(id: string): readonly IndexedKey[];
-  scan(text: string): KeyMatch[];
+  scan(text: string, scope?: KeywordScanScope): KeyMatch[];
+  keywordWeight(term: string): number;
   constants(): readonly string[];
   bound(bindings: Bindings): BoundHit[];
+  atLocation(locationId: string): readonly string[];
+  calendar(region: Region, season: number, solarTerm: number): readonly string[];
+  rumors(region: Region): readonly string[];
   fts(phrases: readonly string[], limit?: number): FtsHit[];
   relations(id: string, sections?: readonly CanonRefSection[]): readonly RelationEdge[];
   publicBody(id: string): string | undefined;
+  publicBodyFields(id: string): Readonly<Record<string, unknown>> | undefined;
   secretUnlocked(id: string, snap: ReadSnapshot, profile: ProfileId): boolean;
   unlockedSecret(id: string, snap: ReadSnapshot, profile: ProfileId): string | undefined;
   scope(id: ScopeId): Readonly<Scope> | undefined;
@@ -131,18 +184,23 @@ export class LoreIndex {
   readonly #keys = new Map<string, IndexedKey[]>();
   readonly #constants: string[] = [];
   readonly #bounds = new Map<string, string[]>();
+  readonly #active = activeBuckets();
   readonly #relations = new Map<string, RelationEdge[]>();
-  readonly #bodyCache: Lru<string, string>;
+  readonly #bodyCache: Lru<string, PublicBody>;
   readonly #secretGates = new Map<string, SecretGate>();
   readonly #scopes = new Map<ScopeId, Readonly<Scope>>();
   readonly #children = new Map<ScopeId | null, Readonly<Scope>[]>();
   readonly #members = new Map<ScopeId, Readonly<ScopeMember>[]>();
   readonly #automaton: KeywordAutomaton;
+  readonly #keywordWeights: ReadonlyMap<string, number>;
+  readonly #trigramWeights: ReadonlyMap<string, number>;
   readonly #db: ReadonlyDb;
   readonly #core;
   readonly #secret;
   readonly #fts;
   readonly #ftsUnshadowed;
+  readonly #ftsCommon;
+  readonly #ftsCommonUnshadowed;
   readonly #facts;
 
   constructor(db: ReadonlyDb, options: LoreIndexOptions = {}) {
@@ -160,6 +218,7 @@ export class LoreIndex {
         has_secret: has_secret === 1,
       }), source: 'master' };
       this.#entries.set(entry.id, entry);
+      bucketActive(this.#active, entry);
       if (entry.activation === 'constant') this.#constants.push(entry.id);
       if (entry.category === 'sect_force') append(this.#bounds, bindKey('regionFactions', entry.region), entry.id);
       if (entry.activation === 'bound') {
@@ -171,7 +230,11 @@ export class LoreIndex {
     const keys = db.all('SELECT entry_id, key, kind, weight FROM lore_keys ORDER BY entry_id, kind, key')
       .map(({ entry_id, ...row }) => ({ ...LoreKeySchema.parse(row), id: z.string().parse(entry_id) }));
     for (const { id, key, kind } of keys) append(this.#keys, id, { id, key, kind });
-    this.#automaton = new KeywordAutomaton(keys, options.approvedRegexKeys);
+    this.#keywordWeights = commonTermWeights(this.#entries.size, this.#entries.size < MIN_FREQUENCY_CORPUS ? []
+      : [...this.#keys].filter(([id]) => this.#entries.get(id)?.status === 'canon')
+        .map(([, terms]) => terms.filter(({ kind }) => kind !== 'regex').map(({ key }) => normalizeKey(key))));
+    this.#trigramWeights = commonTermWeights(this.#entries.size, bodyTrigrams(db));
+    this.#automaton = new KeywordAutomaton(keys, options.approvedRegexKeys, 2, this.#keywordWeights);
     for (const row of db.all('SELECT src, dst, rel, weight, note FROM lore_relations ORDER BY src, dst, rel')) {
       const { src, dst, rel, weight }: LoreRelation = LoreRelationSchema.parse(row);
       if (weight <= 0) continue;
@@ -197,7 +260,7 @@ export class LoreIndex {
       const member = Object.freeze(ScopeMemberSchema.parse(row));
       append(this.#members, member.scope_id, member);
     }
-    this.#core = db.prepare('SELECT content_core AS core FROM lore_entries WHERE id = ?');
+    this.#core = db.prepare('SELECT content_core AS core, body_json FROM lore_entries WHERE id = ?');
     this.#secret = db.prepare(`SELECT body FROM lore_secrets AS s JOIN lore_entries AS e ON e.id = s.entry_id
       WHERE s.entry_id = ? AND e.status = 'canon' AND (SELECT value FROM meta WHERE key = 'lore_revision') = ?`);
     const ftsSql = `
@@ -207,6 +270,10 @@ export class LoreIndex {
     const rankFts = ' ORDER BY raw DESC, e.id LIMIT ?';
     this.#fts = db.prepare(ftsSql + ' AND e.id NOT IN (SELECT value FROM json_each(?))' + rankFts);
     this.#ftsUnshadowed = db.prepare(ftsSql + rankFts);
+    // Very common trigrams must not force SQLite to BM25-sort their entire posting list on every turn.
+    const boundedFts = ' ORDER BY lore_fts.rowid LIMIT ?';
+    this.#ftsCommon = db.prepare(ftsSql + ' AND e.id NOT IN (SELECT value FROM json_each(?))' + boundedFts);
+    this.#ftsCommonUnshadowed = db.prepare(ftsSql + boundedFts);
     this.#facts = db.prepare(`
       WITH focus AS (SELECT value FROM json_each(?))
       SELECT subject, predicate, object, entry_id AS entryId FROM canon_facts
@@ -219,21 +286,36 @@ export class LoreIndex {
     if (readLoreRevision(this.#db) !== this.revision) throw new Error('Lore revision changed; reload the index');
   }
 
-  view(save: SaveLore = {}): LoreView {
+  #readPublicBody(id: string): PublicBody | undefined {
+    if (!this.#entries.has(id)) return undefined;
+    const cached = this.#bodyCache.get(id);
+    if (cached) return cached;
+    const row = this.#core.get(id);
+    if (!row || typeof row.core !== 'string') throw new Error('Lore body is missing; reload the index');
+    const value = json(row.body_json);
+    const fields = value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.freeze(value as Record<string, unknown>) : undefined;
+    return this.#bodyCache.set(id, { core: row.core, fields });
+  }
+
+  view(save: SaveLore = {}, saveDbReader?: DbReader): LoreView {
     const dynamic = new Map<string, EntryLite>();
-    const bodies = new Map<string, string>();
+    const bodies = new Map<string, PublicBody>();
     const dynamicKeys = new Map<string, IndexedKey[]>();
+    const extraKeys = new Map<string, IndexedKey[]>();
+    const localBounds = new Map<string, string[]>();
     const overlayRows = new Map<string, LoreOverlay[]>();
     const merged = new Map<string, EntryLite>();
     for (const input of save.dynamic ?? []) {
       const row = dynamicSchema.parse(input);
       if (dynamic.has(row.id)) throw new Error('Duplicate dynamic lore ID');
       const previous = this.#entries.get(row.id);
-      const { keys, content_core, ...fields } = row;
-      bodies.set(row.id, content_core);
+      const { keys, content_core, body_json, ...fields } = row;
+      bodies.set(row.id, { core: content_core, fields: body_json && Object.keys(body_json).length ? Object.freeze(body_json) : undefined });
       dynamic.set(row.id, {
-        ...fields, source: 'dynamic', location_id: null, faction_id: null, importance: 'B', activation: 'keyword',
-        priority: 100, realm_visibility: previous?.realm_visibility ?? 0, bind_json: {}, match_json: {},
+        ...fields, source: 'dynamic', location_id: row.location_id ?? null, faction_id: row.faction_id ?? null,
+        importance: row.importance ?? 'B', activation: row.activation ?? 'keyword',
+        priority: 100, realm_visibility: previous?.realm_visibility ?? 0, bind_json: row.bind_json ?? {}, match_json: {},
         status: previous?.status ?? 'canon', has_secret: false, recursion: 'normal',
         group_key: null, group_priority: 0, group_override: 0, group_weight: 100, timed_json: {},
         flavor_prob: null, profiles: previous?.profiles ?? '*',
@@ -246,9 +328,14 @@ export class LoreIndex {
       const row = overlaySchema.parse(input);
       if (overlayRows.get(row.loreId)?.some(({ field }) => field === row.field)) throw new Error('Duplicate lore overlay field');
       append(overlayRows, row.loreId, row);
+      if (row.field === 'title_alias' && (dynamic.has(row.loreId) || this.#entries.has(row.loreId))) {
+        const existing = new Set((dynamicKeys.get(row.loreId) ?? this.#keys.get(row.loreId) ?? []).map(({ key }) => normalizeKey(key)));
+        extraKeys.set(row.loreId, [...new Set(aliases(row.value))].filter((key) => !existing.has(key))
+          .map((key) => ({ id: row.loreId, key, kind: 'alias' })));
+      }
     }
     for (const rows of overlayRows.values()) rows.sort((a, b) => compareText(a.field, b.field));
-    const ac = new KeywordAutomaton([...dynamicKeys.values()].flat());
+    const ac = new KeywordAutomaton([...dynamicKeys.values(), ...extraKeys.values()].flat(), undefined, 2, this.#keywordWeights);
     const shadows = JSON.stringify([...dynamic.keys()]);
     const get = (id: string): EntryLite | undefined => {
       const base = dynamic.get(id) ?? this.#entries.get(id);
@@ -264,6 +351,27 @@ export class LoreIndex {
       merged.set(id, entry);
       return entry;
     };
+    for (const id of dynamic.keys()) {
+      const entry = get(id)!;
+      if (entry.category === 'sect_force') append(localBounds, bindKey('regionFactions', entry.region), id);
+      if (entry.activation !== 'bound') continue;
+      for (const field of bindFields) {
+        const values = new Set<string | number>(entry.bind_json[field] ?? []);
+        const column = field === 'locations' ? entry.location_id : field === 'factions' ? entry.faction_id : null;
+        if (column) values.add(column);
+        for (const value of values) append(localBounds, bindKey(field, value), id);
+      }
+    }
+    const active = activeBuckets();
+    const reprojected = new Set([...dynamic.keys(), ...overlayRows.keys()]);
+    for (const id of reprojected) {
+      const entry = get(id);
+      if (entry) bucketActive(active, entry);
+    }
+    const bucket = <K>(key: K, master: ReadonlyMap<K, string[]>, local: ReadonlyMap<K, string[]>): readonly string[] => {
+      const fromMaster = master.get(key) ?? [];
+      return reprojected.size ? [...fromMaster.filter((id) => !reprojected.has(id)), ...(local.get(key) ?? [])] : fromMaster;
+    };
     const secretUnlocked = (id: string, snap: ReadSnapshot, profile: ProfileId) => {
       if (snap.loreRevision !== this.revision || dynamic.has(id)) return false;
       const entry = get(id);
@@ -276,12 +384,13 @@ export class LoreIndex {
       revision: this.revision,
       assertRevision: () => this.assertRevision(),
       get,
-      keys: (id) => dynamicKeys.get(id) ?? this.#keys.get(id) ?? [],
-      scan: (text) => {
+      keys: (id) => [...(dynamicKeys.get(id) ?? this.#keys.get(id) ?? []), ...(extraKeys.get(id) ?? [])],
+      scan: (text, scope) => {
         const normalized = normalizeKey(text);
-        const hits = this.#automaton.scan(normalized);
-        return dynamic.size === 0 ? hits : [...ac.scan(normalized), ...hits.filter(({ id }) => !dynamic.has(id))];
+        const hits = this.#automaton.scan(normalized, scope);
+        return dynamic.size === 0 && extraKeys.size === 0 ? hits : [...ac.scan(normalized, scope), ...hits.filter(({ id }) => !dynamic.has(id))];
       },
+      keywordWeight: (term) => this.#keywordWeights.get(term) ?? 1,
       constants: () => this.#constants.filter((id) => !dynamic.has(id)),
       bound: (b) => {
         const hits: BoundHit[] = [];
@@ -298,6 +407,7 @@ export class LoreIndex {
             for (const id of this.#bounds.get(bindKey(field, value)) ?? []) {
               if (!dynamic.has(id)) add(id, detail + ':' + value, scene);
             }
+            for (const id of localBounds.get(bindKey(field, value)) ?? []) add(id, detail + ':' + value, scene);
           }
         };
         if (b.locationId) {
@@ -316,34 +426,74 @@ export class LoreIndex {
         lookup('events', b.eventIds ?? [], 'event', false);
         if (b.regionFactions) {
           lookup('regionFactions', [b.regionFactions], 'region', true);
-          for (const row of dynamic.values()) {
-            if (row.region === b.regionFactions && row.category === 'sect_force') add(row.id, 'region:' + row.region, true);
-          }
         }
         return hits;
       },
+      atLocation: (id) => bucket(id, this.#active.locations, active.locations),
+      calendar: (region, season, solarTerm) => [
+        ...bucket(calendarKey(region, 'term', solarTerm), this.#active.calendar, active.calendar),
+        ...bucket(calendarKey(region, 'season', season), this.#active.calendar, active.calendar),
+      ],
+      rumors: (region) => bucket(region, this.#active.rumors, active.rumors),
       fts: (phrases, limit = 10) => {
         if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('Invalid lore FTS limit');
-        const terms = [...new Set(phrases.map((phrase) => phrase.trim()))]
-          .filter((phrase) => [...phrase].length >= 3 && !phrase.includes('\0'));
+        const terms = literalTrigramTerms(phrases);
         if (terms.length === 0) return [];
-        const query = terms.map((phrase) => '"' + phrase.replaceAll('"', '""') + '"').join(' OR ');
-        const rows = dynamic.size ? this.#fts.all(query, shadows, limit) : this.#ftsUnshadowed.all(query, limit);
-        return rows.map(({ id, raw }) => ({ id: z.string().parse(id), raw: z.number().parse(raw) }));
+        const byScore = (a: FtsHit, b: FtsHit) => b.raw - a.raw || compareText(a.id, b.id);
+        const search = (needles: readonly string[], common = false): FtsHit[] => {
+          const query = literalFtsQuery(needles);
+          const shadowed = common ? this.#ftsCommon : this.#fts;
+          const unshadowed = common ? this.#ftsCommonUnshadowed : this.#ftsUnshadowed;
+          const rows = dynamic.size ? shadowed.all(query, shadows, limit) : unshadowed.all(query, limit);
+          const master = rows.map(({ id, raw }) => ({ id: z.string().parse(id), raw: z.number().parse(raw) }));
+          if (common) master.sort(byScore);
+          if (dynamic.size === 0 && extraKeys.size === 0) return master;
+          const indexed = !dynamic.size ? [] : saveDbReader ? searchDynamicLore(saveDbReader, query, limit) : save.search?.(query, limit);
+          const normalized = needles.map(normalizeKey);
+          // Historical views search their own replayed cards, never the active branch's bodies.
+          const local = (indexed ?? [...dynamic.values()].flatMap((entry) => {
+            const fields = normalizeKey([entry.title, entry.summary_compact, bodies.get(entry.id)!.core,
+              ...(dynamicKeys.get(entry.id) ?? []).map(({ key }) => key)].join('\n'));
+            const raw = normalized.filter((needle) => fields.includes(needle)).length;
+            return raw ? [{ id: entry.id, raw }] : [];
+          }).sort(byScore)).filter(({ id }) => dynamic.get(id)?.status === 'canon');
+          const aliasHits = [...extraKeys].flatMap(([id, keys]) => get(id)?.status === 'canon'
+            && normalized.some((needle) => keys.some(({ key }) => key.includes(needle))) ? [{ id, raw: 1 }] : []);
+          if (!local.length && !aliasHits.length) return master;
+          // BM25 scores from different databases are not comparable. Favor save-local equal ranks.
+          const seen = new Set<string>();
+          return [aliasHits, local, master].flatMap((lane, source) => lane.map(({ id }, i) => ({ id, rank: i, source })))
+            .sort((a, b) => a.rank - b.rank || a.source - b.source || compareText(a.id, b.id))
+            .filter(({ id }) => !seen.has(id) && seen.add(id)).slice(0, limit).map(({ id, rank }) => ({ id, raw: 1 / (rank + 1) }));
+        };
+        if (!this.#trigramWeights.size) return search(terms);
+        const specific: string[] = [];
+        const broad: [string, number][] = [];
+        for (const term of terms) {
+          // A long phrase can be selective even if it includes a hot trigram. Its rarest trigram bounds its DF.
+          let weight = 0;
+          for (const gram of trigrams(term)) {
+            weight = Math.max(weight, this.#trigramWeights.get(gram) ?? 1);
+            if (weight === 1) break;
+          }
+          if (weight === 1) specific.push(term);
+          else broad.push([term, weight]);
+        }
+        if (!broad.length) return search(terms);
+        const best = new Map<string, FtsHit>();
+        for (const hit of specific.length ? search(specific) : []) best.set(hit.id, hit);
+        for (const [term, weight] of broad) for (const { id, raw } of search([term], true)) {
+          const weighted = raw * weight;
+          if (weighted > (best.get(id)?.raw ?? -Infinity)) best.set(id, { id, raw: weighted });
+        }
+        return [...best.values()].sort(byScore).slice(0, limit);
       },
       relations: (id, sections = ['index', 'public']) => dynamic.has(id) || get(id)?.status !== 'canon' ? []
         : (this.#relations.get(id) ?? []).filter((edge) => sections.includes(edge.section) && !dynamic.has(edge.id)
           && get(edge.id)?.status === 'canon'),
-      publicBody: (id) => {
-        const local = bodies.get(id);
-        if (local !== undefined) return local;
-        if (!this.#entries.has(id)) return undefined;
-        const cached = this.#bodyCache.get(id);
-        if (cached !== undefined) return cached;
-        const row = this.#core.get(id);
-        if (!row || typeof row.core !== 'string') throw new Error('Lore body is missing; reload the index');
-        return this.#bodyCache.set(id, row.core);
-      },
+      publicBody: (id) => bodies.get(id)?.core ?? this.#readPublicBody(id)?.core,
+      // A save-local override owns its whole public projection, not the shadowed master's fields.
+      publicBodyFields: (id) => dynamic.has(id) ? bodies.get(id)?.fields : this.#readPublicBody(id)?.fields,
       secretUnlocked,
       unlockedSecret: (id, snap, profile) => {
         if (!secretUnlocked(id, snap, profile)) return undefined;

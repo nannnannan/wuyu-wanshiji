@@ -69,6 +69,13 @@ export function stickyActive(entry: EntryLite, input: GateInput): boolean {
     && input.timing.current - history.streakStart <= turns;
 }
 
+export function calendarMatches(entry: EntryLite, season: ReadSnapshot['state']['clock']['season'],
+  term: ReadSnapshot['state']['clock']['solarTerm']): boolean {
+  const { seasons, solarTerms } = entry.bind_json;
+  return !!(solarTerms?.length || (entry.category === 'calendar_custom' && seasons?.length))
+    && (!seasons?.length || seasons.includes(season)) && (!solarTerms?.length || solarTerms.includes(term));
+}
+
 export function applyGates(entry: EntryLite, primary: boolean, input: GateInput) {
   const { req, snap, profile, view, timing } = input;
   const gates: GateResult[] = [];

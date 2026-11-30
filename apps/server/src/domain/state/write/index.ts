@@ -1,16 +1,17 @@
 import { randomBytes } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
-  DELTA_POLICY, DeltaOpSchema, RealmStageSchema, SourceSchema, TREASURE_GRADES, nextRealmStep,
+  DELTA_POLICY, DeltaOpSchema, isPlaceCategory, RealmStageSchema, SourceSchema, TREASURE_GRADES, nextRealmStep,
 } from '@wuyu/shared';
-import type { DeltaOp, Region, Source, TreasureGrade } from '@wuyu/shared';
+import type { Commitment, DeltaOp, DynamicLoreDraft, Region, Source, TreasureGrade } from '@wuyu/shared';
 import type { DbReader, DbValue } from '../../../infra/db/read/index.ts';
 import { advanceShichen, shichenOf } from '../../clock/index.ts';
 import { breakthroughAttemptKey, cooldownUntil, normalizeAttemptKey } from '../../ledger/index.ts';
 import type { AttemptGate, FrozenVerdict } from '../../ledger/index.ts';
 import { MemoryDraftSchema } from '../../memory/index.ts';
 import type { MemoryDraft } from '../../memory/index.ts';
-import { applyDelta, entity, itemGradeCeiling, lastDeltaSeq, orderedPair } from '../read/index.ts';
+import { applyDelta, entity, itemGradeCeiling, lastDeltaSeq, orderedPair, presentNpcEntityIds } from '../read/index.ts';
 import type { Pace, ReplayState, StoredDelta, StoredEntity } from '../read/index.ts';
 
 export { readPace } from '../read/index.ts';
@@ -26,6 +27,7 @@ export interface CatalogLookup {
   npc(id: string, at: string): StoredEntity | undefined;
   itemGrade(id: string): { grade: TreasureGrade; natal?: boolean; stackable?: boolean } | undefined;
   loreExists(id: string): boolean;
+  isArt?(id: string): boolean;
   conflictsWithCanon(subject: string, predicate: string, object: string): boolean;
 }
 export class WriteRejected extends Error {
@@ -46,13 +48,17 @@ type Provenance = { kind: 'judge'; verdict: FrozenVerdict; gate: AttemptGate | n
 interface BatchOptions {
   db: StateDb; state: ReplayState; pathDeltas: readonly StoredDelta[];
   nodeId: string; userNodeId: string; at: string; pace: Pace; catalog: CatalogLookup; provenance: Provenance;
+  onDrop?: DropItem | undefined;
 }
+type DropItem = (item: string, reason: string) => void;
 const opArray = z.array(DeltaOpSchema).max(32);
 const unlockOps = z.array(DeltaOpSchema);
 const seasonOps = z.array(DeltaOpSchema).max(512);
 const qualifiedItemIntent = new Set(['item_claim', 'duel', 'karma']);
 const keyPair = (a: string, b: string) => JSON.stringify(orderedPair(a, b));
-export function deltaEntityIds(op: DeltaOp): string[] {
+export function deltaEntityIds(op: DeltaOp, state?: Pick<ReplayState, 'scene'>): string[] {
+  if (op.op === 'scene.shift') return ['player', ...op.enter ?? [], ...op.leave ?? [], ...op.companions ?? state?.scene?.companions ?? []];
+  if (op.op === 'location.move' && op.target === 'player') return ['player', ...state?.scene?.companions ?? []];
   if ('target' in op && op.target !== undefined) return [op.target];
   if (op.op === 'relation.step') return [op.a, op.b];
   if (op.op === 'bond.add') return [op.bond.a, op.bond.b];
@@ -113,7 +119,18 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
   const written: StoredDelta[] = [];
   const touched = new Set<string>();
   let seq = lastDeltaSeq(db);
-  for (const proposed of parsed.data) {
+  const validPlace = (id: string) => catalog.locationRegion(id)
+    || state.dynamic.some((row) => row.id === id && isPlaceCategory(row.category));
+  const knownLore = (id: string) => state.dynamic.some((row) => row.id === id) || catalog.loreExists(id);
+  const checkLoreBindings = ({ location_id, faction_id, bind_json }: Pick<DynamicLoreDraft, 'location_id' | 'faction_id' | 'bind_json'>) => {
+    for (const location of [...location_id ? [location_id] : [], ...bind_json?.locations ?? []]) {
+      requireWrite(validPlace(location), 'unknown_lore_location');
+    }
+    for (const faction of [...faction_id ? [faction_id] : [], ...bind_json?.factions ?? []]) {
+      requireWrite(knownLore(faction), 'unknown_lore_faction');
+    }
+  };
+  const acceptOp = (proposed: DeltaOp) => {
     let op = proposed;
     requireWrite((DELTA_POLICY[op.op] as readonly Source[]).includes(source), 'source_forbidden:' + op.op);
     const hierarchy = provenance.kind === 'season_sim' && provenance.claims === true;
@@ -131,11 +148,13 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
     if (provenance.kind === 'extractor') {
       const { intent, ruling } = provenance.verdict;
       requireWrite(intent !== 'god_mode' && intent !== 'ooc', 'untrusted_intent');
+      if (opts.onDrop || op.op === 'scene.shift') requireWrite(ruling.verdict !== 'reject', 'verdict_does_not_allow_delta');
       if (op.op === 'time.advance' && intent === 'time_skip') {
         requireWrite(ruling.verdict === 'allow', 'judge_time_skip_not_allowed');
       }
       if (op.op === 'location.move' || op.op === 'item.remove') requireWrite(op.target === 'player', 'extractor_target_forbidden');
       if (op.op === 'relation.step') requireWrite(op.a === 'player' || op.b === 'player', 'extractor_relation_requires_player');
+      if (op.op === 'overlay.set') requireWrite(['title_alias', 'public_append', 'persona_shift'].includes(op.field), 'extractor_overlay_forbidden');
     }
     const resolved: StoredEntity[] = [];
     const getEntity = (id: string) => {
@@ -151,7 +170,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         const cap = Math.min(op.shichen, Math.max(0, pace.maxShichenPerTurn - shichen));
         const clock = advanceShichen(state.clock, cap, shichen, at);
         const allowed = shichenOf(clock) - shichenOf(state.clock);
-        if (allowed === 0) continue;
+        if (allowed === 0) return;
         shichen += allowed;
         op = { ...op, shichen: allowed };
         break;
@@ -159,8 +178,24 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       case 'location.move': {
         const { to } = op;
         getEntity(op.target);
-        requireWrite(catalog.locationRegion(to) || state.dynamic.some((row) => row.id === to && row.category === 'location_city'),
-          'unknown_location');
+        requireWrite(validPlace(to), 'unknown_location');
+        break;
+      }
+      case 'scene.shift': {
+        requireWrite(!op.locationId || validPlace(op.locationId), 'unknown_location');
+        const present = new Set(presentNpcEntityIds(state));
+        const entered = new Set(op.enter);
+        const departed = new Set(op.leave);
+        const validActor = (id: string) => id !== 'player' && !state.dynamic.some((row) => row.id === id && isPlaceCategory(row.category));
+        for (const id of entered) {
+          requireWrite(validActor(id) && !departed.has(id), 'invalid_scene_actor');
+          const row = getEntity(id);
+          requireWrite(row.state.alive !== false && !state.overlays.some((overlay) => (overlay.loreId === id || overlay.loreId === row.loreId)
+            && overlay.field === 'alive' && (overlay.value === '0' || overlay.value === 'false')), 'inactive_scene_actor');
+        }
+        for (const id of departed) requireWrite(validActor(id) && entity(state, id), 'unknown_scene_actor');
+        for (const id of op.companions ?? []) requireWrite(validActor(id) && !departed.has(id) && (present.has(id) || entered.has(id)),
+          'companion_not_in_scene');
         break;
       }
       case 'mood.shift': getEntity(op.target); break;
@@ -170,6 +205,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         const b = getEntity(op.b);
         if (source === 'extractor') {
           requireWrite(a.state.locationId !== null && a.state.locationId === b.state.locationId, 'extractor_relation_requires_scene');
+          if (state.scene) requireWrite(presentNpcEntityIds(state).includes(a.id === 'player' ? b.id : a.id), 'extractor_relation_requires_scene');
         }
         const key = keyPair(op.a, op.b);
         const used = relations.get(key) ?? 0;
@@ -224,25 +260,55 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         requireWrite(a !== b, 'bond_to_self');
         getEntity(a);
         getEntity(b);
-        if (sameAppend(state, op)) continue;
+        if (sameAppend(state, op)) return;
+        break;
+      }
+      case 'pact.open': {
+        const { id: pactId, counterparty, dueSeason, locationId } = op;
+        requireWrite(counterparty !== 'player' && !state.commitments?.some(({ id }) => id === pactId), 'invalid_or_duplicate_commitment');
+        getEntity(counterparty);
+        requireWrite(dueSeason == null || dueSeason >= currentSeason, 'past_commitment_due_season');
+        requireWrite(!locationId || validPlace(locationId), 'unknown_commitment_location');
+        break;
+      }
+      case 'pact.settle': {
+        const pactId = op.id;
+        requireWrite(state.commitments?.some(({ id, status }) => id === pactId && status === 'open'), 'commitment_not_open');
+        break;
+      }
+      case 'art.learn': {
+        const { artId } = op;
+        const art = state.dynamic.find(({ id }) => id === artId);
+        requireWrite(art ? art.category === 'art_technique' : (catalog.isArt?.(artId) ?? catalog.loreExists(artId)), 'unknown_art');
+        const prior = getEntity(op.target).state.arts?.find(({ id }) => id === artId);
+        if (prior && prior.mastery >= (op.mastery ?? 1)) return;
         break;
       }
       case 'entity.spawn': {
-        if (sameAppend(state, op)) continue;
+        checkLoreBindings(op.draft);
+        if (sameAppend(state, op)) return;
         const id = 'dyn.' + storyId(Date.parse(at)).toLowerCase();
         const playerLocation = entity(state, 'player')?.state.locationId ?? null;
-        const spawnLocation = hierarchy && playerLocation && catalog.locationRegion(playerLocation) !== op.draft.region ? null : playerLocation;
+        const spawnLocation = isPlaceCategory(op.draft.category)
+          || (hierarchy && playerLocation && catalog.locationRegion(playerLocation) !== op.draft.region) ? null : playerLocation;
         resolved.push({ id, loreId: id, kind: 'dynamic', name: op.draft.title, activeCircle: false,
           state: { realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', obsession: op.draft.summary_compact, lifespanYears: 80,
             locationId: spawnLocation }, updatedAt: at, updatedSeq: seq + 1 });
         break;
       }
+      case 'lore.evolve': {
+        const { loreId } = op;
+        requireWrite(state.dynamic.some(({ id }) => id === loreId), 'unknown_dynamic_lore');
+        requireWrite(Object.keys(op.patch).length > 0, 'empty_dynamic_lore_patch');
+        checkLoreBindings(op.patch);
+        break;
+      }
       case 'overlay.set': {
         const { loreId, field, value } = op;
-        requireWrite(catalog.loreExists(loreId) || state.dynamic.some(({ id }) => id === loreId), 'unknown_overlay_lore');
+        requireWrite(knownLore(loreId), 'unknown_overlay_lore');
         if (field === 'alive') requireWrite(value === '0' || value === '1' || value === 'true' || value === 'false', 'invalid_overlay_alive');
         if (field === 'realm') requireWrite(RealmStageSchema.safeParse(value).success, 'invalid_overlay_realm');
-        if (field === 'location_id') requireWrite(catalog.locationRegion(value), 'unknown_overlay_location');
+        if (field === 'location_id') requireWrite(validPlace(value), 'unknown_overlay_location');
         break;
       }
       case 'life.end':
@@ -258,19 +324,37 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         }
         break;
     }
-    const delta: StoredDelta = { seq: ++seq, nodeId, source, userNodeId, op, createdAt: at, resolved };
+    const delta: StoredDelta = { seq: seq + 1, nodeId, source, userNodeId, op, createdAt: at, resolved };
+    if (!resolved.length && (op.op === 'location.move' || (op.op === 'scene.shift' && state.scene))) {
+      const current = entity(state, op.op === 'location.move' ? op.target : 'player')?.state.locationId;
+      if (current === (op.op === 'location.move' ? op.to : op.locationId ?? current)) {
+        if (!state.scene) return;
+        // Probe the same reducer used for replay without changing entity versions or the ledger.
+        const preview = { ...state, scene: { ...state.scene }, entities: state.entities.map((row) => ({ ...row, state: { ...row.state } })) };
+        applyDelta(preview, delta);
+        const sceneFields = (scene: NonNullable<ReplayState['scene']>) => [scene.subLocation, scene.presentNpcIds, scene.companions];
+        if (isDeepStrictEqual(sceneFields(state.scene), sceneFields(preview.scene))) return;
+      }
+    }
+    seq = delta.seq;
     const onlineSource = source === 'npc_life' || source === 'steward' ? source : null;
     db.run(`INSERT INTO state_deltas(seq, node_id, season_index, source, op, payload_json, verdict_id, created_at, resolved_json)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`, seq, nodeId, currentSeason, onlineSource ? 'system' : source, op.op, JSON.stringify(op), verdict?.id ?? null, at,
     resolved.length ? JSON.stringify(resolved) : null);
     if (onlineSource) db.run('INSERT INTO state_delta_merge_sources(seq, source) VALUES (?, ?)', seq, onlineSource);
+    for (const key of [...deltaEntityIds(op, state), ...resolved.map(({ id }) => id)]) touched.add(key);
     applyDelta(state, delta);
-    for (const key of [...deltaEntityIds(op), ...resolved.map(({ id }) => id)]) touched.add(key);
     if (op.op === 'flag.set' && provenance.kind === 'npc_life') touched.add(provenance.scopeId);
     if (op.op === 'overlay.set') {
       for (const row of state.entities) if (row.id === op.loreId || row.loreId === op.loreId) touched.add(row.id);
     }
     written.push(delta);
+  };
+  for (const op of parsed.data) {
+    try { acceptOp(op); } catch (error) {
+      if (!opts.onDrop || !(error instanceof WriteRejected)) throw error;
+      opts.onDrop(op.op, error.reason);
+    }
   }
   for (const key of touched) {
     db.run(`INSERT INTO entity_versions(id, version) VALUES (?, 1)
@@ -300,10 +384,37 @@ function writeLife(db: StateDb, state: ReplayState) {
     state.life.end?.seasonIndex ?? null, state.life.end?.cause ?? null, state.life.no);
 }
 function writeSpawn(db: StateDb, row: ReplayState['dynamic'][number]) {
-  db.run(`INSERT OR IGNORE INTO dynamic_lore
-    (id, category, title, region, summary_compact, content_core, keys_json, promoted, created_node, created_season_index)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, row.id, row.category, row.title, row.region, row.summary_compact, row.content_core,
-  JSON.stringify(row.keys), Number(row.promoted), row.createdNode, row.createdSeasonIndex);
+  db.run(`INSERT INTO dynamic_lore
+    (id, category, title, region, summary_compact, content_core, keys_json, promoted, created_node, created_season_index,
+     location_id, faction_id, importance, activation, bind_json, body_json, updated_node)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET title=excluded.title, summary_compact=excluded.summary_compact, content_core=excluded.content_core,
+      keys_json=excluded.keys_json, promoted=excluded.promoted, location_id=excluded.location_id, faction_id=excluded.faction_id,
+      importance=excluded.importance, activation=excluded.activation, bind_json=excluded.bind_json, body_json=excluded.body_json,
+      updated_node=excluded.updated_node
+    WHERE dynamic_lore.updated_node IS NOT excluded.updated_node OR dynamic_lore.title <> excluded.title
+      OR dynamic_lore.summary_compact <> excluded.summary_compact OR dynamic_lore.content_core <> excluded.content_core
+      OR dynamic_lore.keys_json <> excluded.keys_json OR dynamic_lore.promoted <> excluded.promoted
+      OR dynamic_lore.location_id IS NOT excluded.location_id OR dynamic_lore.faction_id IS NOT excluded.faction_id
+      OR dynamic_lore.importance <> excluded.importance OR dynamic_lore.activation <> excluded.activation
+      OR dynamic_lore.bind_json <> excluded.bind_json OR dynamic_lore.body_json <> excluded.body_json`,
+  row.id, row.category, row.title, row.region, row.summary_compact, row.content_core,
+  JSON.stringify(row.keys), Number(row.promoted), row.createdNode, row.createdSeasonIndex, row.location_id ?? null,
+  row.faction_id ?? null, row.importance ?? 'B', row.activation ?? 'keyword', JSON.stringify(row.bind_json ?? {}),
+  JSON.stringify(row.body_json ?? {}), row.updatedNode ?? null);
+}
+export function writeSceneProjection(db: StateDb, state: ReplayState) {
+  const scene = state.scene;
+  db.run('UPDATE scene_projection SET sub_location = ?, present_npcs_json = ?, companions_json = ? WHERE id = 1',
+    scene?.subLocation ?? null, JSON.stringify(presentNpcEntityIds(state)), JSON.stringify(scene?.companions ?? []));
+  db.run(`INSERT INTO save_meta(key, value) VALUES ('scene_projection_kind', ?)
+    ON CONFLICT(key) DO UPDATE SET value=excluded.value`, !scene ? 'inferred' : scene.subLocation === undefined ? 'explicit_unset' : 'explicit');
+}
+function writeCommitment(db: StateDb, row: Commitment) {
+  db.run(`INSERT INTO commitments(id, counterparty, kind, summary, status, opened_season, due_season, location_id, source_node, updated_seq)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET status=excluded.status, updated_seq=excluded.updated_seq`,
+  row.id, row.counterparty, row.kind, row.summary, row.status, row.openedSeason, row.dueSeason, row.locationId, row.sourceNode, row.updatedSeq);
 }
 function writeBond(db: StateDb, row: ReplayState['bonds'][number]) {
   db.run(`INSERT OR IGNORE INTO immutable_bonds
@@ -314,9 +425,11 @@ function writeBond(db: StateDb, row: ReplayState['bonds'][number]) {
 /** Online merges already know the affected rows. Never rebuild the whole save in the stream's write transaction. */
 export function materializeAcceptedDeltas(db: StateDb, state: ReplayState, deltas: readonly StoredDelta[]): void {
   const ids = new Set<string>();
+  const sceneSeqs = new Set<number>();
   for (const { op, seq, resolved } of deltas) {
     for (const { id } of resolved) ids.add(id);
     if ('target' in op && op.target !== undefined) ids.add(op.target);
+    if (op.op === 'scene.shift' || (op.op === 'location.move' && op.target === 'player')) sceneSeqs.add(seq);
     if (op.op === 'time.advance') writeClock(db, state);
     if (op.op === 'life.end' && (!op.target || op.target === 'player')) writeLife(db, state);
     if (op.op === 'flag.set') db.run('INSERT INTO state_flags VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json',
@@ -336,12 +449,17 @@ export function materializeAcceptedDeltas(db: StateDb, state: ReplayState, delta
       ids.add(a); ids.add(b);
     }
     if (op.op === 'bond.add') writeBond(db, state.bonds.find(({ id }) => id === seq)!);
+    if (op.op === 'pact.open' || op.op === 'pact.settle') writeCommitment(db, state.commitments!.find(({ id }) => id === op.id)!);
     if (op.op === 'entity.spawn') {
       const id = resolved.find(({ kind }) => kind === 'dynamic')!.id;
       writeSpawn(db, state.dynamic.find((row) => row.id === id)!);
     }
+    if (op.op === 'lore.evolve') writeSpawn(db, state.dynamic.find(({ id }) => id === op.loreId)!);
   }
+  // A move can carry companions inherited from an earlier scene delta, not named in its own payload.
+  if (sceneSeqs.size) for (const row of state.entities) if (row.updatedSeq !== null && sceneSeqs.has(row.updatedSeq)) ids.add(row.id);
   for (const id of ids) writeEntity(db, entity(state, id)!);
+  writeSceneProjection(db, state);
 }
 
 export function materialize(db: StateDb, state: ReplayState): void {
@@ -354,6 +472,9 @@ export function materialize(db: StateDb, state: ReplayState): void {
     row.a, row.b, row.stage, row.affinity, row.notes, row.updatedSeq);
   db.run('DELETE FROM dynamic_lore WHERE id NOT IN (SELECT value FROM json_each(?))', ids(state.dynamic));
   for (const row of state.dynamic) writeSpawn(db, row);
+  db.run('DELETE FROM commitments');
+  for (const row of state.commitments ?? []) writeCommitment(db, row);
+  writeSceneProjection(db, state);
   db.run('DELETE FROM world_overlay');
   for (const row of state.overlays) db.run('INSERT INTO world_overlay VALUES (?, ?, ?, ?, ?, ?)',
     row.loreId, row.field, row.value, row.sinceSeasonIndex, row.source, row.deltaSeq);
@@ -364,23 +485,70 @@ export function materialize(db: StateDb, state: ReplayState): void {
   writeLife(db, state);
 }
 
-const protectedFact = /realm|境界|修为|突破|inventory|item|物品|loot|time|时钟|历法|clock|last_advance|season_index|verdict|裁[定决]|骰|entity\.spawn|flag\.set/i;
+const protectedFact = /realm|境界|修为|突破|inventory|item|物品|loot|time|时钟|历法|clock|last_advance|season_index|verdict|裁[定决]|骰|entity\.spawn|flag\.set|pact\.|commitment_status|承诺状态|履约状态|art\.learn|功法熟练/iu;
 export function appendMemory(db: StateDb, input: unknown, source: 'extractor' | 'season_sim' | 'memory_compactor',
-  from: string, to: string, season: number, at: string, catalog: CatalogLookup): void {
+  from: string, to: string, season: number, at: string, catalog: CatalogLookup,
+  scope: { path: ReadonlySet<string>; entities: readonly string[]; compactedPath?: readonly string[] }, onDrop?: DropItem): void {
   const decoded = MemoryDraftSchema.safeParse(input);
   requireWrite(decoded.success, 'invalid_memory_shape');
   const draft: MemoryDraft = decoded.data;
+  const compacted = source === 'memory_compactor' && (scope.compactedPath?.length ?? 0) > 2
+    ? JSON.stringify(scope.compactedPath) : undefined;
+  const link = (kind: 'summary' | 'episode' | 'fact', id: number | bigint, related: readonly string[] = []) => {
+    const keys = JSON.stringify([...new Set([...scope.entities, ...related])]);
+    db.run(`INSERT OR IGNORE INTO memory_entities(doc_kind, doc_id, entity_id, season_index)
+      SELECT ?, ?, value, ? FROM json_each(?)`, kind, String(id), season, keys);
+  };
   for (const row of draft.summaries) {
     requireWrite(source !== 'extractor' || row.level === 1, 'extractor_only_scene_summaries');
-    db.run(`INSERT INTO memory_summaries(level, owner, from_node, to_node, season_index, text, created_at)
+    const inserted = db.run(`INSERT INTO memory_summaries(level, owner, from_node, to_node, season_index, text, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?)`, row.level, row.owner, from, to, season, row.text, at);
+    link('summary', inserted.lastInsertRowid);
+    if (compacted !== undefined && row.level === 1 && row.owner === 'world') {
+      // A per-reply beat spans one direct user-to-narrator edge on the compacted path.
+      db.run(`UPDATE memory_summaries SET superseded_by = ?1
+        WHERE sealed = 0 AND level = 1 AND owner = 'world' AND superseded_by IS NULL AND id <> ?1
+          AND from_node IN (SELECT value FROM json_each(?2)) AND to_node IN (SELECT value FROM json_each(?2))
+          AND EXISTS (SELECT 1 FROM nodes AS reply JOIN nodes AS input ON input.id = reply.parent_id
+            WHERE reply.id = memory_summaries.to_node AND input.id = memory_summaries.from_node
+              AND reply.role = 'narrator' AND input.role = 'user')`, inserted.lastInsertRowid, compacted);
+    }
   }
-  for (const row of draft.facts) {
-    requireWrite(!protectedFact.test(row.predicate.normalize('NFKC')), 'state_fact_requires_ledger');
-    requireWrite(!catalog.conflictsWithCanon(row.subject, row.predicate, row.object), 'canon_fact_conflict');
-    db.run(`INSERT INTO memory_facts(subject, predicate, object, node_id, season_index, confidence)
+  for (const [index, row] of draft.facts.entries()) {
+    let denial = protectedFact.test(row.predicate.normalize('NFKC')) ? 'state_fact_requires_ledger'
+      : catalog.conflictsWithCanon(row.subject, row.predicate, row.object) ? 'canon_fact_conflict' : undefined;
+    if (!denial && row.supersedesFactId !== undefined) {
+      const prior = db.get('SELECT subject, predicate, node_id, season_index FROM memory_facts WHERE id = ? AND retracted = 0', row.supersedesFactId);
+      if (!prior || prior.subject !== row.subject || prior.predicate !== row.predicate || Number(prior.season_index) > season
+        || (prior.node_id !== null && !scope.path.has(String(prior.node_id)))
+        || db.all('SELECT by_node_id FROM memory_fact_retractions WHERE fact_id = ?', row.supersedesFactId)
+          .some(({ by_node_id }) => scope.path.has(String(by_node_id)))) denial = 'invalid_fact_supersession';
+    }
+    if (denial && onDrop) { onDrop('memory.facts[' + index + ']', denial); continue; }
+    requireWrite(!denial, denial ?? '');
+    const inserted = db.run(`INSERT INTO memory_facts(subject, predicate, object, node_id, season_index, confidence)
       VALUES (?, ?, ?, ?, ?, ?)`, row.subject, row.predicate, row.object, to, season, row.confidence);
+    link('fact', inserted.lastInsertRowid);
+    if (row.supersedesFactId !== undefined) db.run(`INSERT INTO memory_fact_retractions(fact_id, by_node_id, superseded_by_fact_id, created_at)
+      VALUES (?, ?, ?, ?)`, row.supersedesFactId, to, inserted.lastInsertRowid, at);
   }
-  for (const row of draft.episodes) db.run(`INSERT INTO memory_episodes(owner, node_id, season_index, text, importance, created_at)
-    VALUES (?, ?, ?, ?, ?, ?)`, row.owner, to, season, row.text, row.importance, at);
+  for (const row of draft.episodes) {
+    const inserted = db.run(`INSERT INTO memory_episodes(owner, node_id, season_index, text, importance, created_at)
+      VALUES (?, ?, ?, ?, ?, ?)`, row.owner, to, season, row.text, row.importance, at);
+    link('episode', inserted.lastInsertRowid, row.relatedIds);
+  }
+  for (const [index, hook] of (draft.hooks ?? []).entries()) {
+    const hookId = hook.hookId ?? (hook.action === 'open' ? storyId(Date.parse(at)) : undefined);
+    const prior = hookId && db.get('SELECT origin_node FROM memory_hooks WHERE id = ?', hookId);
+    const last = prior && db.all('SELECT node_id, status FROM memory_hook_events WHERE hook_id = ? ORDER BY seq DESC', hookId)
+      .find(({ node_id }) => scope.path.has(String(node_id)));
+    const allowed = !!hookId && (hook.action === 'open' ? !prior
+      : !!prior && scope.path.has(String(prior.origin_node)) && !!last && (last.status === 'open' || last.status === 'progressed'));
+    if (!allowed && onDrop) { onDrop('memory.hooks[' + index + ']', 'invalid_hook_transition'); continue; }
+    requireWrite(allowed, 'invalid_hook_transition');
+    if (hook.action === 'open') db.run(`INSERT INTO memory_hooks VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      hookId, hook.title, hook.summary, to, season, JSON.stringify([...new Set([...scope.entities, ...hook.relatedIds ?? []])]), at);
+    db.run(`INSERT INTO memory_hook_events(hook_id, node_id, status, note, created_at) VALUES (?, ?, ?, ?, ?)`,
+      hookId, to, { open: 'open', progress: 'progressed', resolve: 'resolved' }[hook.action], hook.summary, at);
+  }
 }

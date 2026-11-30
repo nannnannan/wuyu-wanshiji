@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
-import { ContextConfigSchema, NarratorBriefSchema, RecallSchema } from '../packages/shared/src/index.ts';
+import { ContextConfigSchema, NarratorBriefSchema, RecallSchema, roleWindowSettings } from '../packages/shared/src/index.ts';
 import type { AgentRole, NarratorBrief, SeedBundleInput } from '../packages/shared/src/index.ts';
 import { assembleFrontLayout, frontScenePrefix } from '../apps/server/src/context/layout/index.ts';
 import { seedWorldMaster } from '../apps/server/src/domain/lore/repository.ts';
@@ -71,7 +71,7 @@ function coverageBundle(cast: number, wide: boolean): SeedBundleInput {
 function defaultTape(call: ModelCall): Tape {
   switch (call.role) {
     case 'probe.lore': return { json: { picks: [...prompt(call).matchAll(/词条 ([a-z0-9_.-]+)【/gu)].map(([, id]) => ({
-      id, granularity: 1, relevance: id!.startsWith('front.irrelevant.') ? 0.34 : 0.9, why: '录制夹具相关度',
+      id, granularity: 3, relevance: id!.startsWith('front.irrelevant.') ? 0.34 : 0.9, why: '录制夹具相关度',
     })) } };
     case 'probe.undercurrent': return { json: under() };
     case 'probe.memory': return { json: { callbacks: [], continuity: [] } };
@@ -107,7 +107,8 @@ function fixture(options: {
   mkdirSync(dir);
   const replay = createCassetteFetch({ dir, mode: 'replay', fetch: network });
   const delay = (ms: number) => ms ? new Promise<void>((resolve) => clock.schedule(resolve, ms)) : Promise.resolve();
-  const router = { async call<T>(call: ModelCall<T>, opts?: RouteOptions): Promise<FinalResult<T>> {
+  const router = { ...(options.wide ? { budgetFor: (role: AgentRole) => ({ settings: roleWindowSettings(undefined, role) }) } : {}),
+    async call<T>(call: ModelCall<T>, opts?: RouteOptions): Promise<FinalResult<T>> {
     calls.push({ call, at: clock.now() - origin });
     const base = defaultTape(call);
     const item = options.tape?.(call, base) ?? base;
@@ -168,7 +169,7 @@ describe('C4 · fake clock + offline cassette foreground', () => {
       expect(new Set(laneCalls(f).map(({ at }) => at))).toEqual(new Set([0]));
       expect(laneCalls(f).every(({ call }) => call.deadlineOwner === 'front')).toBe(true);
       expect(f.calls.filter(({ call }) => call.role === 'probe.lore').map(({ call }) => call.scope)).toEqual(
-        ['lore_shard:beings', 'lore_shard:canon_prv', 'lore_shard:realm_force']);
+        ['lore_shard:unified']);
       expect(f.brief(first.userNodeId).cast).toHaveLength(9);
       const text = prompt(narratorCalls(f)[0]!.call);
       for (const id of npcs) expect(text).toContain('"npcId":"' + id + '"');
@@ -179,7 +180,7 @@ describe('C4 · fake clock + offline cassette foreground', () => {
   });
 
   it('waits for 300/900/2400 ms in parallel and skips the judge on a daily turn', async () => {
-    const f = fixture({ tape: (call, base) => ({ ...base, after: call.role === 'probe.memory' ? 300 : call.role === 'probe.lore' ? 900
+    const f = fixture({ frontPipeline: { mode: 'wait_all' }, tape: (call, base) => ({ ...base, after: call.role === 'probe.memory' ? 300 : call.role === 'probe.lore' ? 900
       : call.role === 'steward.scene' ? 2_400 : 0 }) });
     try {
       const start = await f.start(); await flush();
@@ -213,7 +214,7 @@ describe('C4 · fake clock + offline cassette foreground', () => {
   });
 
   it.each([30_000, 5_000])('cuts a 35-second lane at the configured %i ms safety deadline without stopping the narrator', async (ms) => {
-    const f = fixture({ ...(ms === 30_000 ? {} : { frontPipeline: { safetyTimeoutMs: ms } }),
+    const f = fixture({ frontPipeline: { safetyTimeoutMs: ms },
       tape: (call, base) => call.role === 'steward.scene' ? { ...base, after: 35_000 } : base });
     try {
       const start = await f.start(); await flush(); await f.clock.elapse(ms - 1);
@@ -222,6 +223,21 @@ describe('C4 · fake clock + offline cassette foreground', () => {
       expect(narratesAt(f)).toEqual([ms]);
       expect(f.calls.find(({ call }) => call.role === 'steward.scene')?.call.signal?.aborted).toBe(true);
       expect(f.brief(start.userNodeId).degraded).toEqual(['steward.scene:timeout']);
+    } finally { f.dispose(); }
+  });
+
+  it('registers no hard timer at zero and waits for a slow lane to finish on its own', async () => {
+    const f = fixture({ frontPipeline: { safetyTimeoutMs: 0 },
+      tape: (call, base) => call.role === 'steward.scene' ? { ...base, after: 35_000 } : base });
+    const schedule = vi.spyOn(f.clock, 'schedule');
+    try {
+      const start = await f.start(); await flush();
+      expect(schedule).toHaveBeenCalledExactlyOnceWith(expect.any(Function), 35_000);
+      await f.clock.elapse(34_999); expect(narratesAt(f)).toEqual([]);
+      await f.clock.elapse(1); await finished(f.engine, start);
+      expect(narratesAt(f)).toEqual([35_000]);
+      expect(f.calls.find(({ call }) => call.role === 'steward.scene')?.call.signal?.aborted).toBe(false);
+      expect(f.brief(start.userNodeId)).toMatchObject({ degraded: [], ambience: { sensory: ambiance.sensory } });
     } finally { f.dispose(); }
   });
 
@@ -258,8 +274,9 @@ describe('C4 · fake clock + offline cassette foreground', () => {
 
   it('writes late results to agent_tasks without mutating the gzip brief or rerunning any lane on swipe/continue', async () => {
     const late = '迟来的风声，不能改稿。';
-    const f = fixture({ tape: (call, base) => call.role === 'steward.scene' ? { after: 35_000, json: { ...ambiance, sensory: late } } :
-      call.role === 'probe.undercurrent' ? { json: under(poem) } : base });
+    const f = fixture({ frontPipeline: { safetyTimeoutMs: 30_000 },
+      tape: (call, base) => call.role === 'steward.scene' ? { after: 35_000, json: { ...ambiance, sensory: late } } :
+        call.role === 'probe.undercurrent' ? { json: under(poem) } : base });
     try {
       const start = await f.start(); await flush(); await f.clock.elapse(30_000);
       const node = await finished(f.engine, start);
@@ -283,15 +300,21 @@ describe('C4 · fake clock + offline cassette foreground', () => {
     } finally { f.dispose(); }
   });
 
-  it('uses complete granularity-3 bodies for all 40 relevant picks and sends no item below 0.35 even with room', async () => {
+  it('sends all 40 relevant picks, only the top three in full, and no item below 0.35 even with room', async () => {
     const f = fixture({ wide: true });
     try {
       const start = await f.say();
       const text = prompt(narratorCalls(f)[0]!.call);
       const placed = f.engine.inspector(start.turnId)?.candidates ?? [];
+      const fullIds = f.brief(start.userNodeId).lore.filter(({ granularity }) => granularity === 3).slice(0, 3).map(({ id }) => id);
+      expect(placed.filter(({ placed }) => placed?.slot === 'C' && placed.granularity === 3).map(({ id }) => id).sort()).toEqual(fullIds.sort());
       for (const id of high) {
-        expect(text).toContain(fullExcerpt(id));
-        expect(placed.find((item) => item.id === id)?.placed).toMatchObject({ granularity: 3, slot: 'C' });
+        if (fullIds.includes(id)) expect(text).toContain(fullExcerpt(id));
+        else {
+          expect(text).toContain('完整正文开始·' + id + '。');
+          expect(text).not.toContain('完整正文结尾·' + id + '。');
+        }
+        expect(placed.find((item) => item.id === id)?.placed).toMatchObject({ granularity: fullIds.includes(id) ? 3 : 2, slot: 'C' });
       }
       for (const id of low) {
         expect(text).not.toContain(fullExcerpt(id));
@@ -302,10 +325,10 @@ describe('C4 · fake clock + offline cassette foreground', () => {
   });
 
   it('falls back to evidence-scored lore instead of padding the budget with a season-only match', async () => {
-    const f = fixture({ wide: true, tape: (call, base) => call.scope === 'lore_shard:events' ? { error: 'parse' } : base });
+    const f = fixture({ wide: true, tape: (call, base) => call.scope === 'lore_shard:unified' ? { error: 'parse' } : base });
     try {
       const start = await f.say();
-      expect(f.brief(start.userNodeId).degraded).toEqual(['probe.lore#events:error']);
+      expect(f.brief(start.userNodeId).degraded).toEqual(['probe.lore#unified:error']);
       const picks = f.brief(start.userNodeId).lore.filter(({ id }) => high.includes(id));
       expect(picks.map(({ id }) => id)).toEqual(high);
       expect(picks.every(({ relevance, granularity }) => relevance >= 0.35 && granularity === 3)).toBe(true);
@@ -385,7 +408,7 @@ describe('C4 · fake clock + offline cassette foreground', () => {
         db.run("INSERT INTO scope_reports(scope,season_index,source,report_json,created_at) VALUES (?,0,'season',?,?)", scope,
           JSON.stringify({ scope, digest: '旧渡近日收网早。', offstage: ['船匠已经返家。'] }), stamp);
       });
-      await f.say('我望向西山院的渡口古谚。');
+      const turn = await f.say('我望向西山院的渡口古谚。');
       const frames = Object.fromEntries(f.calls.filter(({ call }) => call.role !== 'npc_intent').map(({ call }) => [call.role, prompt(call)]));
       for (const { call } of f.calls.filter(({ call }) => call.role === 'npc_intent')) {
         const id = actorId(call), text = prompt(call);
@@ -397,9 +420,14 @@ describe('C4 · fake clock + offline cassette foreground', () => {
           expect(text).not.toContain('同席人完整表层：' + other);
         }
       }
-      for (const { call } of f.calls.filter(({ call }) => call.role === 'probe.lore')) {
-        expect(prompt(call).includes(proverb)).toBe(call.scope === 'lore_shard:canon_prv');
-      }
+      const lore = f.calls.filter(({ call }) => call.role === 'probe.lore');
+      expect(lore.map(({ call }) => call.scope)).toEqual(['lore_shard:unified']);
+      expect(prompt(lore[0]!.call)).toContain(proverb);
+      expect(prompt(lore[0]!.call)).toContain('仅名片可见');
+      expect(prompt(lore[0]!.call)).not.toContain(otherLocationBody);
+      expect(f.brief(turn.userNodeId).lore.find(({ id }) => id === otherLocation)?.granularity).toBe(1);
+      expect(frames.narrator).toContain('【西山院】');
+      expect(frames.narrator).not.toContain(otherLocationBody);
       expect(frames['steward.scene']).not.toContain(otherLocationBody);
       expect(frames['steward.scene']).toContain('本地点已收到船期。');
       expect(frames['steward.scene']).toContain('旧渡近日收网早。');

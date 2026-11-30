@@ -1,5 +1,5 @@
 export { openWritableDb } from './node-sqlite.ts';
 export { migrateWorldMaster } from './migrations/master.ts';
-export { migrateSave, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4 } from './migrations/save.ts';
+export { migrateSave, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5 } from './migrations/save.ts';
 export type { SaveInitialization, SaveMetadata } from './migrations/save.ts';
 export type { Db, DbNamedBindings, DbRow, DbRunResult, DbStatement, DbValue } from './types.ts';

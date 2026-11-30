@@ -6,6 +6,8 @@ export { compareText, normalizeKey } from './automaton.ts';
 export type { IndexedKey, KeyMatch } from './automaton.ts';
 export { LoreIndex, readSaveLore } from './lore-index.ts';
 export type { Bindings, BoundHit, DynamicLore, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, RelationEdge, SaveLore } from './lore-index.ts';
+export { expandPersona, parsePersona, personaNamecard, personaPaletteStage, relationStageForActor, slicePersonaDynamic, slicePersonaStatic } from './persona-slicer.ts';
+export type { ParsedPersona, PersonaSlice } from './persona-slicer.ts';
 export { readSavePath } from './save-context.ts';
 export { createVectorRecall, requestVector, VectorMatrix } from './vector.ts';
 export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';

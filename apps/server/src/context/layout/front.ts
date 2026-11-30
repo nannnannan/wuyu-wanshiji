@@ -1,12 +1,17 @@
-import { roleWindowSettings } from '@wuyu/shared';
-import type { AssembledContext, CanonicalMessage, ContextRequest, InspectorSnapshot, NarratorBrief, PathNode, ReadSnapshot, SlotId, Uncertainty } from '@wuyu/shared';
-import type { LoreView } from '../../domain/lore/read/index.ts';
+import { narratorSoftExcerptTokens, normalizeLegacyRealmWithPhase, RealmPhaseSchema, roleWindowSettings } from '@wuyu/shared';
+import type { AssembledContext, CanonicalMessage, CategoryCode, ContextRequest, InspectorSnapshot, NarratorBrief, NpcIntent,
+  OverlayField, PathNode, ReadSnapshot, RelationStage, SlotId, Uncertainty } from '@wuyu/shared';
+import { compareText, expandPersona, parsePersona, personaNamecard, relationStageForActor, slicePersonaDynamic,
+  slicePersonaStatic } from '../../domain/lore/read/index.ts';
+import type { EntryLite, LoreView, PersonaSlice } from '../../domain/lore/read/index.ts';
+import { commitmentReminder } from '../../domain/memory/index.ts';
 import type { ContextDeps } from '../index.ts';
 import { activePath, currentInput, inactiveOverlay, isNpc, realmName } from '../activate/index.ts';
 import type { ActivationResult } from '../activate/index.ts';
-import { BudgetFloorError, chars, clampBudget } from '../budget/index.ts';
+import { BudgetFloorError, chars, clampBudget, clipText, cutPublic } from '../budget/index.ts';
 import { addUncertainty, hashContext, hashText, Timings } from '../inspector/index.ts';
 import { PROFILES } from '../profiles/index.ts';
+import { chooseResponder } from './director.ts';
 import { planHistory } from './history.ts';
 import { assertPurity } from './purity.ts';
 import type { WindowGrants, WindowRef } from './purity.ts';
@@ -31,10 +36,68 @@ export function calendarStamp({ state: { clock, scene } }: ReadSnapshot): string
     + shichen[clock.shichen] + '时；' + regions[scene.region];
 }
 
-type Part = { projection: string; text: string; refs: WindowRef[] };
+type Grade = 1 | 2 | 3;
+type Part = { projection: string; text: string; refs: WindowRef[]; granularity?: Grade };
+type Placed = { chars: number; slot: SlotId; granularity: Grade };
+type ActorCard = { stage: RelationStage; tier: 0 | 1 | 2; shown: PersonaSlice };
 type FixedPrefix = { Z1: CanonicalMessage; Z2: CanonicalMessage; messages: CanonicalMessage[];
   stableHash: NonNullable<InspectorSnapshot['cache']['stableHash']>; sceneEpoch: number;
-  stableLore: ReadonlyMap<string, { chars: number; slot: 'A' | 'B' }>; scope: string };
+  stableLore: ReadonlyMap<string, Placed>; actorCards: ReadonlyMap<string, ActorCard>; scope: string };
+
+const overlayLabels: Record<Exclude<OverlayField, 'persona_shift'>, string> = {
+  realm: '现境界', location_id: '现驻地', faction_id: '现所属', alive: '存亡', status: '现状态', content_note: '近况',
+  title_alias: '现称号', public_append: '公开续记',
+};
+const flat = (value: string) => value.replace(/\s+/gu, ' ').trim();
+const bannerAnd = (banner: string, card: string) => banner && card ? banner + '\n' + card : banner || card;
+
+export function formatOverlayBanner(id: string, view: LoreView): string {
+  const rows = view.overlays(id);
+  if (!rows.length) return '';
+  const notes = [...rows].sort((a, b) => compareText(a.field, b.field)).flatMap(({ field, value }) => {
+    if (field === 'persona_shift') return [];
+    let text = flat(value);
+    if (text.startsWith('"')) {
+      try { const decoded: unknown = JSON.parse(text); if (typeof decoded === 'string') text = flat(decoded); } catch { /* bare text */ }
+    }
+    if (field === 'location_id' || field === 'faction_id') {
+      const target = view.get(text);
+      if (target?.status === 'canon' && target.realm_visibility === 0
+        && (target.profiles === '*' || target.profiles.split(',').includes('narrator'))) text = target.title;
+    } else if (field === 'realm') {
+      const [major, phase] = text.split('/');
+      const step = normalizeLegacyRealmWithPhase(major), parsed = RealmPhaseSchema.safeParse(phase);
+      if (step && (phase === undefined || parsed.success)) text = realmName(step.major, parsed.data ?? step.phase);
+    } else if (field === 'alive') {
+      if (text === 'false' || text === '0') text = '已故，不得作为活人在场';
+      else if (text === 'true' || text === '1') text = '在世';
+    } else if (field === 'status' && text === 'destroyed') text = '已覆灭，不得视为仍存续';
+    const length = field === 'public_append' ? 600 : field === 'content_note' ? 120 : 72;
+    return [overlayLabels[field] + (field === 'content_note' || field === 'public_append' ? '：' : '=') + (clipText(text, length) || '未定')];
+  });
+  return notes.length ? '【现世变迁｜以此为准：' + notes.join('；') + '】' : '';
+}
+
+const emptySlice: PersonaSlice = { text: '', spans: [] };
+const actorHeading = (entry: EntryLite, stage: RelationStage) => '【' + entry.title + '】关系阶段：' + stage;
+const actorImportance = { S: 0, A: 1, B: 2 } as const;
+const personaShift = (view: LoreView, id: string) => view.overlays(id).find(({ field }) => field === 'persona_shift')?.value;
+
+function sceneActorCards(actors: readonly string[], snap: ReadSnapshot, view: LoreView): Map<string, ActorCard> {
+  const ordered = actors.flatMap((id) => {
+    const entry = view.get(id);
+    return entry && isNpc(entry) && entry.status === 'canon' ? [entry] : [];
+  }).sort((a, b) => Number(b.category === 'npc_core') - Number(a.category === 'npc_core')
+    || actorImportance[a.importance] - actorImportance[b.importance] || compareText(a.id, b.id));
+  // Only scene data determines Z2 membership. Turn-specific leads can be promoted in Z4, even in a crowd.
+  return new Map(ordered.map((entry, i) => {
+    const stage = relationStageForActor(snap, entry.id);
+    const tier = i < 3 && entry.category === 'npc_core' ? 2 : i < 4 ? 1 : 0;
+    const shown = tier === 0 ? emptySlice : slicePersonaStatic(parsePersona(entry.category, view.publicBody(entry.id) ?? ''),
+      tier, stage, view.publicBodyFields(entry.id), personaShift(view, entry.id));
+    return [entry.id, { stage, tier, shown }];
+  }));
+}
 
 /** Only identities, public cards and already-unlocked cards belong before BP2. No clock, input, scores or recent memories. */
 export function frontScenePrefix(snap: ReadSnapshot, deps: ContextDeps, actors: readonly string[], onViolation?: (note: Uncertainty) => void): FixedPrefix {
@@ -43,48 +106,62 @@ export function frontScenePrefix(snap: ReadSnapshot, deps: ContextDeps, actors: 
   const regionScope = 'region:' + region;
   const overview = view.scope(regionScope)?.lore_id;
   const scope = 'scene:' + (locationId ?? region);
+  const actorCards = sceneActorCards(actors, snap, view);
   const stableIds = new Set([locationId, overview, ...actors].filter((id): id is string => !!id));
   const constantIds = new Set(view.constants().filter((id) => {
     const row = view.get(id);
-    return row?.status === 'canon' && row.region === 'global' && row.realm_visibility === 0
+    return row?.status === 'canon' && !isNpc(row) && row.region === 'global' && row.realm_visibility === 0
       && (row.profiles === '*' || row.profiles.split(',').includes('narrator'));
   }));
   const lore = new Set([...stableIds, ...constantIds]);
-  const unlocked = new Set([...stableIds].filter((id) => view.secretUnlocked(id, snap, 'narrator')));
+  const unlocked = new Set([...stableIds].filter((id) => !actorCards.has(id) && view.secretUnlocked(id, snap, 'narrator')));
   const grants: WindowGrants = { lore, unlocked, scope: new Set([regionScope]) };
   const validate = (parts: Part[]) => assertPurity({ role: 'narrator', scope: { kind: 'scene', id: scope }, grants, parts },
     onViolation ? { onViolation } : {});
-  const stableLore = new Map<string, { chars: number; slot: 'A' | 'B' }>();
+  const stableLore = new Map<string, Placed>();
   const core: Part[] = [{ projection: 'z1', refs: [], text: [deps.z1Core, '【职责】' + PROFILES.narrator.instruction,
     deps.profileTemplates?.narrator ?? ''].filter(Boolean).join('\n') }];
   const scene: Part[] = [{ projection: 'stable_scene', refs: [{ kind: 'scope', id: regionScope }], text: '【场景与人物】' + regions[region] }];
   const card = (id: string, projection: string, withSecret: boolean): Part | undefined => {
     const entry = view.get(id);
     if (!entry || entry.status !== 'canon') return undefined;
+    const actor = actorCards.get(id);
+    const banner = projection === 'stable_scene' ? formatOverlayBanner(id, view) : '';
+    if (actor) {
+      if (!actor.tier) return undefined;
+      return { projection, refs: [loreRef(id)], granularity: actor.shown.text ? 2 : 1,
+        text: bannerAnd(banner, actorHeading(entry, actor.stage) + '\n' + (actor.shown.text || entry.summary_compact)) };
+    }
     const body = view.publicBody(id);
     if (!body) return undefined;
-    const secret = withSecret ? view.unlockedSecret(id, snap, 'narrator') : undefined;
-    return { projection, refs: secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)],
-      text: '【' + entry.title + '】\n' + body + (secret ? '\n已解锁里层：' + secret : '') };
+    const secret = withSecret && unlocked.has(id) ? view.unlockedSecret(id, snap, 'narrator') : undefined;
+    return { projection, refs: secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)], granularity: 3,
+      text: bannerAnd(banner, '【' + entry.title + '】\n' + body + (secret ? '\n已解锁里层：' + secret : '')) };
   };
   for (const id of [...constantIds].sort()) { const row = card(id, 'z1', false); if (row) core.push(row); }
   for (const id of stableIds) {
-    if (constantIds.has(id) || inactiveOverlay(view.overlays(id))) continue;
+    if (constantIds.has(id) && !actorCards.has(id)) {
+      const note = formatOverlayBanner(id, view);
+      if (note) scene.push({ projection: 'stable_scene', refs: [loreRef(id)], text: note });
+      continue;
+    }
+    if (inactiveOverlay(view.overlays(id))) continue;
     const row = card(id, 'stable_scene', true);
     if (row) scene.push(row);
   }
-  const render = (parts: Part[], slot: 'A' | 'B') => validate(parts).map(({ refs, text }) => {
+  const render = (parts: Part[], slot: 'A' | 'B') => validate(parts).map(({ refs, text, granularity = 3 }) => {
     const rendered = cleaner.prompt(text, 0);
     const id = refs.find((ref) => ref.kind === 'lore')?.id;
-    if (id && rendered) stableLore.set(id, { chars: chars(rendered), slot });
+    if (id && rendered && !stableLore.has(id)) stableLore.set(id, { chars: chars(rendered), slot, granularity });
     return rendered;
   }).join('\n');
   const Z1: CanonicalMessage = { kind: 'system', zone: 'Z1', text: render(core, 'A'), cacheBreakpoint: true };
   const Z2: CanonicalMessage = { kind: 'system', zone: 'Z2', text: render(scene, 'B'), cacheBreakpoint: true };
   const stableHash = { Z1: hashText(Z1.text), Z2: hashText(Z2.text) };
   // A branch-local scene identity, independent of turn counters and time. A visibility change also invalidates BP2.
-  const sceneEpoch = Number.parseInt(hashText(JSON.stringify([scope, region, actors, stableHash.Z2])).slice(7, 19), 16);
-  return { Z1, Z2, messages: [Z1, Z2], stableHash, sceneEpoch, stableLore, scope };
+  const castStages = [...actors].sort(compareText).map((id) => [id, actorCards.get(id)?.stage ?? relationStageForActor(snap, id)]);
+  const sceneEpoch = Number.parseInt(hashText(JSON.stringify([scope, region, castStages, stableHash.Z2])).slice(7, 19), 16);
+  return { Z1, Z2, messages: [Z1, Z2], stableHash, sceneEpoch, stableLore, actorCards, scope };
 }
 
 const injection = (label: Extract<CanonicalMessage, { kind: 'injection' }>['label'], text: string): CanonicalMessage =>
@@ -177,6 +254,79 @@ export interface FrontLayoutInput {
   uncertainties: Uncertainty[];
 }
 
+const factFields: Partial<Record<CategoryCode, Readonly<Record<string, string>>>> = {
+  law_cosmology: { principle: '法则', scope: '范围', limits: '边界' },
+  realm_tribulation: { signs: '征兆', lifespanYears: '寿数', trial: '关卡' },
+  obsession_heart: { motif: '执念', trigger: '触发', states: '心境', release: '转机' },
+  calendar_custom: { custom: '习俗', etiquette: '礼数' },
+  sect_force: { mandate: '宗旨', practice: '修行', customs: '门规', boundary: '边界' },
+  location_city: { landscape: '风貌', landmarks: '地标', livelihoods: '生计', hospitality: '接待' },
+  secret_realm: { window: '时机', dangers: '危险', resources: '资源' },
+  celestial_court: { office: '职司', jurisdiction: '辖域', duties: '职责', limits: '边界' },
+  underworld_reincarnation: { office: '职司', procedure: '流程', limits: '边界' },
+  spirit_beast: { habitat: '栖地', habits: '习性', bond: '结缘' },
+  art_technique: { grade: '品阶', path: '道途', effects: '效果', risks: '代价', practice: '修习' },
+  treasure_artifact: { grade: '品阶', effect: '效用', care: '养护', materials: '材质' },
+  herb_flora: { habitat: '产地', season: '时节', uses: '用途' },
+  material_ore: { origin: '产地', properties: '性质', processing: '处理', applications: '用途' },
+  pill_medicine: { grade: '品阶', effect: '效用', ingredients: '药材', limits: '禁忌' },
+  formation_array: { grade: '品阶', effect: '效用', anchor: '阵眼', exit: '出路', failure: '失效' },
+  talisman_puppet_gu: { grade: '品阶', purpose: '用途', method: '用法', boundary: '边界' },
+  natal_talent: { gift: '天赋', benefits: '长处', tradeoff: '代价' },
+  currency_trade: { unit: '币制' },
+  event_adventure: { trigger: '触发', choices: '选择', consequence: '后果' },
+  event_tianmo: { omens: '征兆', phases: '阶段', response: '应对', aftermath: '余波' },
+  rumor_lore: { teller: '消息来源', certainty: '可信度', rumor: '传闻', hook: '可追查' },
+};
+const translated: Readonly<Record<string, string>> = { zheng: '正道', mo: '魔道', neutral: '不分正魔',
+  unverified: '未经证实', contested: '说法不一', corroborated: '有旁证',
+  fanfa: '凡法', lingfa: '灵法', xuanfa: '玄法', daofa: '道法', xianfa: '仙法', taigu: '太古法' };
+
+function summarizeCategoryBody(category: CategoryCode, fields: Readonly<Record<string, unknown>> | undefined, limit: number): string {
+  if (!fields || limit < 1) return '';
+  const labels = factFields[category] ?? { belonging: '归属', categoryLabel: '类别' };
+  const digest = Object.entries(labels).flatMap(([key, label]): string[] => {
+    const value = fields[key];
+    const text = typeof value === 'string' ? flat(Object.hasOwn(translated, value) ? translated[value]! : value)
+      : typeof value === 'number' ? String(value) : Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string').join('、') : '';
+    return text ? [label + '：' + clipText(flat(text), 34)] : [];
+  });
+  return clipText(digest.join('；'), limit);
+}
+
+export function renderLoreAtGranularity(entry: EntryLite, grade: Grade, view: LoreView, secret?: string, secretOnly = false): string {
+  const { id, title, summary_compact: summary } = entry;
+  const banner = formatOverlayBanner(id, view);
+  const inner = secret ? '\n已解锁里层：' + secret : '';
+  const heading = '【' + title + '】';
+  if (secretOnly) return bannerAnd(banner, secret ? heading + inner : '');
+  if (grade === 1) return bannerAnd(banner, personaNamecard(title, summary, isNpc(entry) ? 120 : 130) + inner);
+  const body = view.publicBody(id) ?? '';
+  if (grade === 3) return bannerAnd(banner, heading + '\n' + body + inner);
+  const namecard = personaNamecard(title, summary, 100);
+  const excerpt = cutPublic(body, 260);
+  const facts = summarizeCategoryBody(entry.category, view.publicBodyFields(id), Math.min(105, 448 - chars(namecard) - chars(excerpt)));
+  return bannerAnd(banner, [namecard, facts, excerpt].filter(Boolean).join('\n') + inner);
+}
+
+const spotlightWords = /[问問]心[劫关關]|[问問]心(?:试炼|試煉)|(?:^|我(?:来|要|想|开始))[问問]心(?:[。！？.!?\s]|$)|\bwenxin\b|表白|告白|[结結]契|[结結]为道[侣侶]|缔结羁绊|\b(?:confession|bonding)\b/iu;
+const debutWords = /初[遇见見](?:首秀|特写|特寫|高光)|首次登场|初次登场|\bfirst[- ]encounter spotlight\b/iu;
+
+function personaSpotlight(ids: readonly string[], primary: string | undefined, cast: ReadonlyMap<string, NpcIntent>,
+  prefix: FixedPrefix, visibility: ReadSnapshot, path: readonly PathNode[], input: string): string | undefined {
+  if (!ids.length || ids.length > 2) return undefined;
+  const ordered = [...new Set([...(primary ? [primary] : []), ...ids])].filter((id) => prefix.actorCards.has(id));
+  const signaled = ordered.find((id) => cast.get(id)?.escalateFullPersona === true);
+  if (signaled) return signaled;
+  if (spotlightWords.test(input)) return ordered[0];
+  if (debutWords.test(input)) return ordered.find((id) => {
+    const alias = visibility.npcMeta?.[id]?.entityId ?? id;
+    return prefix.actorCards.get(id)?.stage === 'stranger'
+      && !path.some(({ speaker, addressedNpcId }) => speaker === id || speaker === alias || addressedNpcId === id || addressedNpcId === alias);
+  });
+  return undefined;
+}
+
 /** No private capability and no recall here: the frozen brief is the only dynamic evidence the main writer can select. */
 export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, deps: ContextDeps, front: FrontLayoutInput): AssembledContext {
   const times = new Timings(deps.measure);
@@ -190,30 +340,86 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const limit = Math.min(effectiveWindow, req.budgetChars ?? effectiveWindow);
   const notes = [...front.uncertainties];
   const note = (value: Uncertainty) => { notes.push(value); };
-  const placed = new Map<string, { chars: number; slot: SlotId }>(prefix.stableLore);
+  const placed = new Map(prefix.stableLore);
   const present = new Set(sceneActors(visibility, view));
   const clean = (text: string, depth = 0) => cleaner.prompt(text, depth);
   const location = scene.locationId ? view.get(scene.locationId)?.title : undefined;
-  const state = injection('state', clean('【当前状态，以此为准】' + calendarStamp(snap) + '；地点' + (location ?? '未定地点')
+  const moved = visibility.state.scene.locationId !== scene.locationId;
+  const newLocationOverlay = location && moved && scene.locationId ? formatOverlayBanner(scene.locationId, view) : '';
+  const arts = (player.arts ?? []).slice(0, 12).map(({ id, mastery }) => (view.get(id)?.title ?? id) + '（熟练度 ' + mastery + '）');
+  const stateText = '【当前状态，以此为准】' + calendarStamp(snap) + '；地点' + (location ?? '未定地点')
     + '；玩家道果：' + (snap.playerName ?? '玩家') + '／' + realmName(player.realm, player.realmPhase)
     + '／道心' + player.mood + '／执念「' + player.obsession + '」。\n'
+    + (arts.length ? '已学功法：' + arts.join('、') + '\n' : '')
+    + (newLocationOverlay ? newLocationOverlay + '\n' : '')
+    + (snap.memory?.commitments ?? []).map((pact) => commitmentReminder(pact) + '\n').join('')
     + brief.news.map(({ text }) => '已到达传闻：' + text + '\n').join('')
-    + brief.recall.map(({ text }) => '记忆回溯：' + text + '\n').join(''), 1));
+    + brief.recall.map(({ text }) => '记忆回溯：' + text + '\n').join('');
   const cast = assertPurity({ role: 'narrator', scope: { kind: 'scene', id: prefix.scope }, grants: { entity: present },
     parts: brief.cast.map((actor) => ({ projection: 'turn_brief_including_hint', refs: [{ kind: 'entity', id: actor.npcId }], actor })) },
   { onViolation: note });
-  const tail = injection('tail', clean(['【尾置指令】',
-    brief.verdict?.guidance ? '天道接梗：' + brief.verdict.guidance : '',
-    visibility.state.scene.locationId !== scene.locationId ? '地点已有裁定移转。以下氛围与人物意图属于移转前场景，不让原地人物自动跟随。' : '',
+  const byActor = new Map(cast.map(({ actor }) => [actor.npcId, actor]));
+  // A crash replay can use the parent as its visibility snapshot. The current input still belongs to snap's path.
+  const path = activePath(snap);
+  const rawInput = currentInput(req, snap);
+  const director = chooseResponder(req, visibility, PROFILES.narrator, view, path, rawInput, present);
+  const primary = director.main?.id;
+  const leads = new Set([primary, ...director.interjections.map(({ id }) => id)].filter(Boolean).slice(0, 3));
+  const spotlight = personaSpotlight([...present], primary, byActor, prefix, visibility, path, rawInput);
+  const actorGrants = { entity: present, lore: new Set(prefix.actorCards.keys()),
+    unlocked: new Set(spotlight && view.secretUnlocked(spotlight, visibility, 'narrator') ? [spotlight] : []) };
+  const actorText = (full: string | undefined) => assertPurity({ role: 'narrator', scope: { kind: 'scene', id: prefix.scope }, grants: actorGrants,
+    parts: [...present].flatMap((id): Part[] => {
+      const pinned = prefix.actorCards.get(id);
+      const actor = byActor.get(id);
+      const reaction = (beat: string) => '在场人物意图：' + JSON.stringify({ npcId: id, ...(beat ? { beat } : {}) });
+      const entity = { kind: 'entity', id } as const;
+      if (!pinned) return actor ? [{ projection: 'turn_brief_including_hint', text: reaction(actor.beat || actor.stance), refs: [entity] }] : [];
+      const entry = view.get(id);
+      if (!entry) return [];
+      const banner = formatOverlayBanner(id, view);
+      const tier = leads.has(id) || full === id ? 2 : pinned.tier ? 1 : 0;
+      if (!tier) return [{ projection: 'selected_public_and_unlocked', refs: [entity, loreRef(id)],
+        text: bannerAnd(banner, personaNamecard(entry.title, entry.summary_compact) + '\n' + reaction('')) }];
+
+      const persona = parsePersona(entry.category, view.publicBody(id) ?? '');
+      const secret = full === id && actorGrants.unlocked.has(id) ? view.unlockedSecret(id, visibility, 'narrator') : undefined;
+      const body = full === id ? expandPersona(persona, pinned.shown) : slicePersonaDynamic(persona, tier, pinned.stage, actor ?? {}).text;
+      const promoted = full !== id && tier > pinned.tier
+        ? slicePersonaStatic(persona, tier, pinned.stage, view.publicBodyFields(id), pinned.tier ? undefined : personaShift(view, id)).text
+        : full === id && !pinned.tier ? slicePersonaStatic(persona, 1, pinned.stage, view.publicBodyFields(id), personaShift(view, id)).text : '';
+      const intent = actor && tier === 2 ? (() => {
+        const { npcId, stance, desire, beat, emotion, withhold } = actor;
+        return '在场人物意图：' + JSON.stringify({ npcId, stance, desire, beat, emotion, withhold });
+      })() : reaction(clipText(flat(actor?.beat || actor?.stance || ''), 95));
+      return [{ projection: 'selected_public_and_unlocked', refs: [entity, loreRef(id), ...(secret ? [loreRef(id, 'unlocked')] : [])],
+        text: bannerAnd(banner, [pinned.tier ? '【' + entry.title + '】' : actorHeading(entry, pinned.stage), intent, promoted,
+          full === id && body ? '【人设全文补充｜后续阶段仅作底稿，当前关系以场景栏为准】' : '', body,
+          secret ? '已解锁里层：' + secret : ''].filter(Boolean).join('\n')) }];
+    }),
+  }, { onViolation: note }).map(({ text }) => text);
+  // The director material stays in the Z4 state injection, before Z5's playable input and short tail.
+  const stateFor = (full: string | undefined) => injection('state', clean([stateText.trimEnd(),
+    '【本轮导演简报】', moved ? '地点已有裁定移转。以下氛围与人物意图属于移转前场景，不让原地人物自动跟随。' : '',
     brief.ambience ? '此地此景：' + JSON.stringify(brief.ambience) : '',
-    ...cast.map(({ actor }) => '在场人物意图：' + JSON.stringify(actor)),
-    ...brief.arcClues.map(({ clue }) => '未明线索：' + clue), PROFILES.narrator.instruction,
+    ...actorText(full),
+    ...brief.arcClues.map(({ clue }) => '未明线索：' + clue),
+  ].filter(Boolean).join('\n'), 1));
+  const tail = injection('tail', clean(['【尾置指令】',
+    brief.verdict?.guidance ? '天道接梗：' + brief.verdict.guidance : '', PROFILES.narrator.instruction,
   ].filter(Boolean).join('\n')));
   const hint = brief.hint ? hintMessage(brief.hint) : undefined;
-  const fixed = prefix.Z1.text + prefix.Z2.text + state.text + tail.text + (hint?.text ?? '');
+  const original = clean(rawInput);
+  const fixedFor = (state: CanonicalMessage) => prefix.Z1.text + prefix.Z2.text + state.text + tail.text + (hint?.text ?? '');
+  let state = stateFor(spotlight);
+  let fixed = fixedFor(state);
+  if (spotlight && estimate(fixed + original) > limit) {
+    note({ code: 'focus_clamped', detail: '当前模型窗口放不下人物全文，保留当轮人设切片。', refs: [spotlight] });
+    state = stateFor(undefined);
+    fixed = fixedFor(state);
+  }
   const fixedCost = estimate(fixed);
   if (fixedCost > limit) throw new BudgetFloorError('front_required', 'A', chars(fixed));
-  const original = clean(currentInput(req, snap));
   let input = original;
   if (estimate(fixed + input) > limit) {
     const points = [...input];
@@ -227,20 +433,26 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     note({ code: 'input_clipped', detail: '本轮输入超过所选模型的可用窗口。' });
   }
   const fixedUsed = estimate(fixed + input);
-  const clamped = clampBudget({ ...settings, fixedUsed });
+  const focusTokens = deps.modelBudget?.narratorExcerptTokens ?? deps.modelBudget?.settings.focusTokens ?? narratorSoftExcerptTokens;
+  const clamped = clampBudget({ ...settings, focusTokens, fixedUsed });
   if (clamped.clampedTo !== undefined) note({ code: 'window_clamped_by_model', detail: '所选模型窗口小于设定，已按模型实际窗口缩减。' });
 
-  const ranked = [...brief.lore].sort((a, b) => b.relevance - a.relevance || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const ranked = [...brief.lore].sort((a, b) => b.relevance - a.relevance || compareText(a.id, b.id));
   const loreGrants = new Set(activation.ranked.map(({ id }) => id));
-  const unlocked = new Set(ranked.filter(({ id }) => loreGrants.has(id) && view.secretUnlocked(id, visibility, 'narrator')).map(({ id }) => id));
+  const unlocked = new Set(ranked.filter(({ id, granularity }) => granularity === 3 && loreGrants.has(id)
+    && view.secretUnlocked(id, visibility, 'narrator')).map(({ id }) => id));
   const excerpts: CanonicalMessage[] = [];
   const excluded: string[] = [];
   let loreCost = 0;
-  for (const { id } of ranked) {
+  let fullLore = 0;
+  const seen = new Set<string>();
+  for (const { id, granularity: requested } of ranked) {
+    if (!requested || seen.has(id) || present.has(id)) continue;
+    seen.add(id);
     const previous = placed.get(id);
     // Constant laws stay byte-identical in Z1. If a relevant constant has a newly opened inner part,
     // only that part goes into the dynamic tail, not a second copy of its public body.
-    if (previous && (previous.slot !== 'A' || !unlocked.has(id))) continue;
+    if (previous && (previous.slot !== 'A' || (!unlocked.has(id) && !view.overlays(id).length))) continue;
     if (!loreGrants.has(id)) {
       assertPurity({ role: 'narrator', scope: { kind: 'scene', id: prefix.scope }, grants: { lore: loreGrants },
         parts: [{ projection: 'selected_public_and_unlocked', refs: [loreRef(id)] }] }, { onViolation: note });
@@ -248,24 +460,26 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     }
     if (excluded.length) { excluded.push(id); continue; }
     const entry = view.get(id);
-    const body = previous ? '' : view.publicBody(id);
-    if (!entry || body === undefined) continue;
-    const secret = unlocked.has(id) ? view.unlockedSecret(id, visibility, 'narrator') : undefined;
-    if (previous && !secret) continue;
+    if (!entry || entry.status !== 'canon') continue;
+    const npc = isNpc(entry);
+    const granularity = npc ? 1 : requested === 3 && fullLore >= 3 ? 2 : requested;
+    const secret = !npc && unlocked.has(id) ? view.unlockedSecret(id, visibility, 'narrator') : undefined;
+    const rendered = renderLoreAtGranularity(entry, granularity, view, secret, !!previous);
+    if (!rendered.trim()) continue;
     const [piece] = assertPurity({ role: 'narrator', scope: { kind: 'scene', id: prefix.scope }, grants: { lore: loreGrants, unlocked },
-      parts: [{ projection: 'selected_public_and_unlocked', refs: previous ? [loreRef(id, 'unlocked')]
-        : secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)],
-        text: clean('【' + entry.title + '】\n' + body + (secret ? '\n已解锁里层：' + secret : ''), 1) }] }, { onViolation: note });
+      parts: [{ projection: 'selected_public_and_unlocked', refs: secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)],
+        text: clean(rendered, 1) }] }, { onViolation: note });
     if (!piece) continue;
     const cost = estimate(piece.text);
     if (loreCost + cost > Math.min(clamped.effectiveFocus, limit - fixedUsed)) { excluded.push(id); continue; }
     loreCost += cost;
+    if (!previous && granularity === 3) fullLore++;
     excerpts.push(injection('lore', piece.text));
-    placed.set(id, { chars: chars(piece.text), slot: 'C' });
+    placed.set(id, { chars: chars(piece.text), slot: 'C', granularity });
   }
   if (excluded.length) note({ code: 'focus_clamped', detail: '选中的词条超出聚焦预算，余下词条未发送。', refs: excluded.slice(0, 20) });
 
-  const historyPlan = planHistory(PROFILES.narrator, activePath(snap));
+  const historyPlan = planHistory(PROFILES.narrator, path);
   let stableEnd = historyPlan.turns.findIndex(({ key }) => key === historyPlan.stableKey);
   if (stableEnd >= 0) {
     const anchor = historyPlan.turns.slice(0, stableEnd + 1);
@@ -324,11 +538,11 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const inspector: InspectorSnapshot = {
     turnId: turnId ?? currentUserNodeId ?? req.headNodeId, profile: req.profile, seed: req.seed, contextHash, loreRevision: view.revision,
     budget: { total: a + b + c + d, A: [a, a], B: [b, b], C: [c, c], D: [d, d] },
-    context: { ...clamped, windowTokens: settings.windowTokens, focusTokens: settings.focusTokens, maxOutputTokens: settings.maxOutputTokens, fixedUsed },
+    context: { ...clamped, windowTokens: settings.windowTokens, focusTokens, maxOutputTokens: settings.maxOutputTokens, fixedUsed },
     timingsMs: times.values, candidates: [...new Set([...candidates.keys(), ...placed.keys()])].map((id) => {
       const placement = placed.get(id);
       const candidate = candidates.get(id) ?? { id, tier: 0 as const };
-      return { ...candidate, ...(placement ? { placed: { ...placement, granularity: 3 } } : { reason: excludedIds.has(id)
+      return { ...candidate, ...(placement ? { placed: placement } : { reason: excludedIds.has(id)
         ? 'focus_clamped' : 'reason' in candidate && candidate.reason ? candidate.reason : 'not_selected' }) };
     }),
     groups: activation.groups, indexLine: {}, vector: activation.vector,

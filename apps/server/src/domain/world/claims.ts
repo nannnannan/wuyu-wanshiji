@@ -16,6 +16,7 @@ export function claimEntityIds(op: DeltaOp): string[] {
   if ('target' in op) return [op.target];
   if (op.op === 'relation.step') return [op.a, op.b];
   if (op.op === 'bond.add') return [op.bond.a, op.bond.b];
+  if (op.op === 'pact.open') return [op.counterparty];
   return [];
 }
 
@@ -37,7 +38,10 @@ export function resourceKeys(op: DeltaOp, item: (id: string) => ItemRule | undef
     case 'flag.set': return ['flag:' + op.key];
     case 'relation.step': return ['rel:' + pair(op.a, op.b)];
     case 'bond.add': return ['bond:' + pair(op.bond.a, op.bond.b) + '|' + op.bond.kind];
-    case 'entity.spawn': case 'time.advance': return [];
+    case 'pact.open': case 'pact.settle': return ['pact:' + op.id];
+    case 'art.learn': return [ent(op.target, 'art:' + op.artId)];
+    case 'lore.evolve': return ['lore:' + op.loreId + ':dynamic'];
+    case 'scene.shift': case 'entity.spawn': case 'time.advance': return [];
   }
 }
 

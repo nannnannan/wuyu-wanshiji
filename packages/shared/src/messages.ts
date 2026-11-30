@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { BudgetCharsSchema, GenTypeSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, WorldRevisionSchema } from './common.ts';
-import { FlagValueSchema, StateSnapshotSchema } from './state.ts';
+import { CommitmentSchema, FlagValueSchema, StateSnapshotSchema } from './state.ts';
 import { CategoryCodeSchema, GranularitySchema, RegionSchema, SlotIdSchema } from './taxonomy.ts';
 import { AgentRoleSchema } from './agents.ts';
 
@@ -76,7 +76,8 @@ export const UncertaintyCodeSchema = z.enum([
   'vector_timeout', 'vector_unavailable', 'vector_not_configured',
   'region_downgrade', 'overlay_applied', 'budget_tight', 'core_trimmed', 'input_clipped',
   'unknown_reference', 'npc_state_missing', 'memory_index_truncated', 'time_anomaly',
-  'window_clamped_by_model', 'focus_clamped', 'cache_prefix_changed', 'purity_violation', 'spoiler_term_hit',
+  'window_clamped_by_model', 'focus_clamped', 'cache_prefix_changed', 'purity_violation', 'spoiler_term_hit', 'npc_intent_actor_mismatch',
+  'extraction_item_dropped',
 ]);
 export const UncertaintySchema = z.strictObject({
   code: UncertaintyCodeSchema,
@@ -110,7 +111,7 @@ export const InspectorSnapshotSchema = z.strictObject({
   front: z.strictObject({
     sceneEpoch: count,
     lanes: z.array(z.strictObject({
-      role: AgentRoleSchema, scope: text, outcome: z.enum(['ok', 'error', 'timeout', 'soft_deadline', 'aborted']),
+      role: AgentRoleSchema, scope: text, outcome: z.enum(['ok', 'error', 'timeout', 'soft_deadline', 'aborted', 'straggler_cutoff']),
       settledMs: count, stableHash: z.strictObject({ Z1: text, Z2: text.optional() }).optional(),
       cacheReadRatio: z.number().min(0).max(1).optional(),
     })),
@@ -161,7 +162,14 @@ export const ContextBondSchema = z.strictObject({
   seasonIndex: count.optional(),
 });
 export const ContextFactSchema = z.strictObject({
-  subject: text, predicate: text, object: text, nodeId: text.nullable().optional(), entryId: text.optional(),
+  id: positive.optional(), subject: text, predicate: text, object: text, nodeId: text.nullable().optional(), entryId: text.optional(),
+});
+export const MemoryEpisodeSchema = z.strictObject({
+  id: positive.optional(), owner: text, text, nodeId: text.nullable(), seasonIndex: count.optional(),
+});
+export const MemoryHookSchema = z.strictObject({
+  id: text, title: text, summary: text, originNode: text, seasonIndex: count, relatedIds: z.array(text),
+  status: z.enum(['open', 'progressed']),
 });
 export type TurnActivation = z.infer<typeof TurnActivationSchema>;
 export type MemorySummary = z.infer<typeof MemorySummarySchema>;
@@ -190,7 +198,9 @@ export const ReadSnapshotSchema = z.strictObject({
     bonds: z.array(ContextBondSchema).readonly().optional(),
     facts: z.array(ContextFactSchema).readonly().optional(),
     thread: z.array(PathNodeSchema.readonly()).readonly().optional(),
-    episodes: z.array(z.strictObject({ owner: text, text, nodeId: text.nullable(), seasonIndex: count.optional() })).readonly().optional(),
+    episodes: z.array(MemoryEpisodeSchema).readonly().optional(),
+    hooks: z.array(MemoryHookSchema).readonly().optional(),
+    commitments: z.array(CommitmentSchema).readonly().optional(),
     chronicle: z.array(z.strictObject({ region: RegionSchema, seasonIndex: count, text })).readonly().optional(),
     attempts: z.array(z.string()).readonly().optional(),
     priorSteps: z.array(z.string()).readonly().optional(),

@@ -121,7 +121,7 @@ it('freezes a soften verdict with no authoritative state changes when the actual
   } finally { game.cleanup(); }
 });
 
-it('enforces distinct measured per-channel peaks of 2, 50, and the unconfigured default of 32', async () => {
+it('enforces distinct measured per-channel hard caps of 2, 50, and the unconfigured default of 12', async () => {
   const gate = Promise.withResolvers<void>();
   const entered = new Map<string, number>();
   const running = new Map<string, number>();
@@ -136,18 +136,21 @@ it('enforces distinct measured per-channel peaks of 2, 50, and the unconfigured 
     running.set(id, running.get(id)! - 1);
     return openaiJson('排队成功');
   };
-  const router = new ModelRouter({ fetch, caps: offlineCaps(), channels: [channel('a', 2), channel('b', 50), channel('c')],
+  // Start above the cap and stop pacing here so the measured peak tests the hard cap, not slow start.
+  const channels = [channel('a', 2), channel('b', 50), channel('c')]
+    .map((row) => ({ ...row, initialConcurrent: 64, minDispatchGapMs: 0 }));
+  const router = new ModelRouter({ fetch, caps: offlineCaps(), channels,
     roles: { narrator: binding('a'), 'probe.lore': binding('b'), 'probe.memory': binding('c') } });
   const pending = ([['narrator', 7], ['probe.lore', 56], ['probe.memory', 38]] as const).flatMap(([role, count]) =>
     Array.from({ length: count }, () => router.call(call(role))));
   try {
-    await vi.waitFor(() => expect(Object.fromEntries(entered)).toEqual({ a: 2, b: 50, c: 32 }));
+    await vi.waitFor(() => expect(Object.fromEntries(entered)).toEqual({ a: 2, b: 50, c: 12 }));
   } finally { gate.resolve(); await Promise.all(pending); }
   expect(Object.fromEntries(entered)).toEqual({ a: 7, b: 56, c: 38 });
-  expect(Object.fromEntries(peak)).toEqual({ a: 2, b: 50, c: 32 });
+  expect(Object.fromEntries(peak)).toEqual({ a: 2, b: 50, c: 12 });
 });
 
-it('wakes already queued requests on a raised limit and drains before starting new ones on a lowered limit', async () => {
+it('wakes existing waiters when the floor is raised and drains before starting new ones when the ceiling is lowered', async () => {
   const gates = Array.from({ length: 5 }, () => Promise.withResolvers<void>());
   const started: number[] = [];
   const fetch: ModelFetch = async (_url, init) => {
@@ -157,13 +160,14 @@ it('wakes already queued requests on a raised limit and drains before starting n
     await gates[id]!.promise;
     return openaiJson('完成' + id);
   };
-  const router = new ModelRouter({ fetch, caps: offlineCaps(), defaults: binding('a'), channels: [channel('a')], concurrency: { perChannelDefault: 1 } });
+  const unpaced = { ...channel('a'), minDispatchGapMs: 0 };
+  const router = new ModelRouter({ fetch, caps: offlineCaps(), defaults: binding('a'), channels: [unpaced], concurrency: { perChannelDefault: 1 } });
   const pending = gates.map((_gate, i) => router.call(call('narrator', String(i))));
   try {
     await vi.waitFor(() => expect(started).toEqual([0]));
-    router.updateSettings({ concurrency: { perChannelDefault: 3 } });
+    router.updateSettings({ concurrency: { perChannelDefault: 3 }, channels: [{ ...unpaced, minConcurrent: 3 }] });
     await vi.waitFor(() => expect(started).toEqual([0, 1, 2]));
-    router.updateSettings({ channels: [channel('a', 1)] });
+    router.updateSettings({ channels: [{ ...unpaced, maxConcurrent: 1 }] });
     gates[0]!.resolve();
     gates[1]!.resolve();
     await Promise.all(pending.slice(0, 2));

@@ -1,7 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import {
-  DEFAULT_CHANNEL_CONCURRENCY, ModelCapsSchema, modelId, modelWindowTokens, ParallelLimitSchema, resolveRoleBinding,
-  roleForProfile, ROLE_SPECS, roleWindowSettings, upgradeLegacyBindings, usableInputWindow,
+  DEFAULT_CHANNEL_CONCURRENCY, ChannelRatePolicySchema, ModelCapsSchema, modelId, modelWindowTokens, ParallelLimitSchema, resolveRoleBinding,
+  narratorSoftExcerptTokens, roleForProfile, ROLE_SPECS, roleWindowSettings, upgradeLegacyBindings, usableInputWindow,
 } from '@wuyu/shared';
 import type {
   AgentRole, BindingSource, BindingTarget, ChannelProbeResponse, ChannelWrite, ConcurrencyConfig, ContextConfig,
@@ -15,7 +15,7 @@ import { openaiCompat } from './adapters/openai-compat.ts';
 import { observeScopedAttempt } from './attempt-scope.ts';
 import { CapsStore, requestUsed } from './caps.ts';
 import { createCassetteFetch } from './cassette.ts';
-import { PriorityQueue } from './queue.ts';
+import { isRateLimited, PriorityQueue } from './queue.ts';
 import { makeStructure, StructureFailure, structureModes, validateStructured } from './structured.ts';
 import { abortable, checkAbort, emptyUsage, RouterError } from './types.ts';
 import type {
@@ -29,6 +29,8 @@ const publicTarget = ({ channel, kind, model }: ModelSpec): ModelTarget => ({ ch
 const targetKey = (target: ModelTarget) => JSON.stringify([target.channel, target.kind, target.model]);
 type EventSink = (event: StreamEvent) => void;
 type RetryBudget = { transient: number; parameter: boolean };
+type AttemptOptions = { role?: AgentRole; mode?: StructuredMode | undefined; hasPublished?: (() => boolean) | undefined;
+  lifecycle?: ModelCall['attemptLifecycle'] };
 type RouterSettings = RoleBindings & {
   channels: ReadonlyMap<string, ChannelWrite>;
   context: ContextConfig | undefined;
@@ -37,6 +39,10 @@ type RouterSettings = RoleBindings & {
 };
 const bindingChain = ({ channel, model, fallback }: ProfileBinding): BindingTarget[] => [{ channel, model }, ...fallback];
 const newBudget = (): RetryBudget => ({ transient: 0, parameter: false });
+const laneTiers: Partial<Record<AgentRole, number>> = {
+  intent_gate: 0, tiandao_judge: 0, narrator: 0, npc_intent: 1, 'steward.scene': 1,
+  'probe.undercurrent': 2, 'probe.memory': 2, 'probe.lore': 3,
+};
 
 export interface AttemptRecord extends ModelTarget {
   profile: ProfileId;
@@ -61,8 +67,10 @@ export interface RouterOptions {
   fetch?: ModelFetch;
   caps?: CapsStore;
   concurrency?: number | Partial<ConcurrencyConfig>;
-  firstTokenMs?: number;
-  totalMs?: number;
+  /** Optional foreground deadline for the start of provider output. */
+  firstTokenMs?: number | undefined;
+  /** Optional background deadline, including queue time and retries for a target. */
+  totalMs?: number | undefined;
   now?: () => number;
   random?: () => number;
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
@@ -76,6 +84,7 @@ export interface EmbedOptions { priority?: Priority; signal?: AbortSignal }
 export interface ModelBudget {
   settings: RoleWindowSettings & { modelWindowTokens?: number };
   estimateInputTokens?: (text: string) => number;
+  narratorExcerptTokens?: number;
 }
 type SettingsUpdate = Pick<RouterOptions, 'channels' | 'defaults' | 'families' | 'roles' | 'bindings' | 'context' | 'roleTuning' | 'concurrency'>;
 
@@ -94,7 +103,7 @@ function retryAfter(res: Response): number | undefined {
   const raw = res.headers.get('retry-after')?.trim();
   if (!raw) return undefined;
   const ms = /^\d+(?:\.\d+)?$/u.test(raw) ? Number(raw) * 1000 : Date.parse(raw) - Date.now();
-  return Number.isFinite(ms) ? Math.max(0, Math.min(60_000, ms)) : undefined;
+  return Number.isFinite(ms) ? Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, ms)) : undefined;
 }
 
 export class ModelRouter {
@@ -103,8 +112,8 @@ export class ModelRouter {
   readonly #caps: CapsStore;
   readonly #queue: PriorityQueue;
   readonly #fetch: ModelFetch;
-  readonly #firstTokenMs: number;
-  readonly #totalMs: number;
+  readonly #firstTokenMs: number | undefined;
+  readonly #totalMs: number | undefined;
   readonly #now: () => number;
   readonly #random: () => number;
   readonly #sleep: NonNullable<RouterOptions['sleep']>;
@@ -114,15 +123,19 @@ export class ModelRouter {
   readonly #estimator = createTokenEstimator();
 
   constructor(options: RouterOptions = {}) {
-    this.#queue = new PriorityQueue((channel) => this.#settings.channels.get(channel)?.maxConcurrent ?? this.#settings.perChannelDefault);
+    this.#now = options.now ?? (() => performance.now());
+    this.#random = options.random ?? Math.random;
+    this.#queue = new PriorityQueue((id) => {
+      const channel = this.#settings.channels.get(id);
+      return { ...channel, maxConcurrent: channel?.maxConcurrent ?? this.#settings.perChannelDefault };
+    }, { now: this.#now, random: this.#random });
     this.updateSettings(options);
     this.#caps = options.caps ?? new CapsStore();
     this.#fetch = options.fetch ?? createCassetteFetch();
-    this.#firstTokenMs = options.firstTokenMs ?? 8000;
-    this.#totalMs = options.totalMs ?? 60_000;
-    if ([this.#firstTokenMs, this.#totalMs].some((ms) => !Number.isFinite(ms) || ms < 1 || ms > 2_147_483_647)) throw new RouterError('param');
-    this.#now = options.now ?? (() => performance.now());
-    this.#random = options.random ?? Math.random;
+    this.#firstTokenMs = options.firstTokenMs;
+    this.#totalMs = options.totalMs;
+    if ([this.#firstTokenMs, this.#totalMs].some((ms) => ms !== undefined
+      && (!Number.isInteger(ms) || ms < 1 || ms > 2_147_483_647))) throw new RouterError('param');
     this.#sleep = options.sleep ?? (async (ms, signal) => { await delay(ms, undefined, signal ? { signal } : {}); });
     this.#onAttempt = options.onAttempt;
     this.#onWarning = options.onWarning;
@@ -134,7 +147,8 @@ export class ModelRouter {
     const legacy = bindings && upgradeLegacyBindings(bindings);
     const perChannelDefault = (typeof concurrency === 'number' ? concurrency : concurrency?.perChannelDefault) ?? previous.perChannelDefault;
     if (!ParallelLimitSchema.safeParse(perChannelDefault).success
-      || channels?.some(({ maxConcurrent }) => maxConcurrent !== undefined && !ParallelLimitSchema.safeParse(maxConcurrent).success)) {
+      || channels?.some(({ maxConcurrent, minConcurrent, initialConcurrent, rpmLimit, minDispatchGapMs }) =>
+        !ChannelRatePolicySchema.safeParse({ maxConcurrent, minConcurrent, initialConcurrent, rpmLimit, minDispatchGapMs }).success)) {
       throw new RouterError('param');
     }
     this.#settings = {
@@ -188,12 +202,14 @@ export class ModelRouter {
   budgetFor(role: AgentRole): ModelBudget {
     const { context, channels } = this.#settings;
     const settings = roleWindowSettings(context, role);
+    const narratorExcerpt = role === 'narrator'
+      ? { narratorExcerptTokens: context?.roles.narrator?.focusTokens ?? narratorSoftExcerptTokens } : {};
     const binding = resolveRoleBinding(role, this.#settings)?.binding;
     const channel = binding && channels.get(binding.channel);
-    if (!binding || !channel) return { settings };
+    if (!binding || !channel) return { settings, ...narratorExcerpt };
     const modelWindow = modelWindowTokens(channel, binding.model);
     const target = { channel: binding.channel, kind: channel.kind, model: binding.model };
-    return { settings: { ...settings, ...(modelWindow === undefined ? {} : { modelWindowTokens: modelWindow }) },
+    return { ...narratorExcerpt, settings: { ...settings, ...(modelWindow === undefined ? {} : { modelWindowTokens: modelWindow }) },
       estimateInputTokens: (text) => this.estimateInputTokens(target, text) };
   }
 
@@ -306,7 +322,7 @@ export class ModelRouter {
     const spec = typeof target === 'string' ? this.#spec(target, options.model) : target;
     const caps = this.#caps.resolve(spec);
     const ping: ModelCall = { role: 'narrator', messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }],
-      stream: true, maxOutputTokens: 32, priority: 1, output: { type: 'text' },
+      stream: true, maxOutputTokens: 1024, priority: 1, output: { type: 'text' },
       sampling: { temperature: 0.3, topP: 0.8, topK: 16 }, ...(options.signal ? { signal: options.signal } : {}) };
     const started = this.#now();
     const basic = await this.#execute(ping, spec, newBudget(), undefined, undefined, undefined, false);
@@ -399,7 +415,7 @@ export class ModelRouter {
   }
 
   async #runTarget<T>(call: ModelCall<T>, spec: ModelSpec, publish?: EventSink, hasPublished?: () => boolean): Promise<FinalResult<T>> {
-    if (call.priority === 0) return this.#runModes(call, spec, publish, hasPublished);
+    if (call.priority === 0 || this.#totalMs === undefined) return this.#runModes(call, spec, publish, hasPublished);
     // Background work gets one total budget per target, including delays and structured-output fallback attempts.
     const deadline = new AbortController();
     const signal = call.signal ? AbortSignal.any([call.signal, deadline.signal]) : deadline.signal;
@@ -417,8 +433,9 @@ export class ModelRouter {
   async #runModes<T>(call: ModelCall<T>, spec: ModelSpec, publish?: EventSink, hasPublished?: () => boolean): Promise<FinalResult<T>> {
     const budget = newBudget();
     if (call.output.type === 'text') {
-      const result = await this.#execute(call, spec, budget, undefined, publish, hasPublished);
-      if (!isRefused(result.stopReason) && !result.text && result.stopReason !== 'length') throw new RouterError('parse');
+      const result = await this.#execute(call, spec, budget, undefined, publish, hasPublished, true, (partial) => {
+        if (!partial.text && partial.stopReason !== 'length') throw new RouterError('parse');
+      });
       return result as FinalResult<T>;
     }
     const output = call.output;
@@ -428,10 +445,11 @@ export class ModelRouter {
       for (let pass = 0; pass < (mode === 'prompt' ? 2 : 1); pass++) {
         const wire = makeStructure(output, mode, pass > 0 ? feedback : undefined);
         try {
-          const result = await this.#execute(call, spec, budget, wire);
+          let json!: T;
+          const result = await this.#execute(call, spec, budget, wire, undefined, undefined, true, async (partial) => {
+            json = await validateStructured(partial, output, mode);
+          });
           if (isRefused(result.stopReason)) return result as FinalResult<T>;
-          checkAbort(call.signal);
-          const json = await abortable(validateStructured(result, output, mode), call.signal);
           const { toolCalls: _tools, ...safe } = result;
           return { ...safe, json, structuredMode: mode };
         } catch (error) {
@@ -448,7 +466,7 @@ export class ModelRouter {
 
   async #execute(
     call: ModelCall, spec: ModelSpec, budget: RetryBudget, wire?: WireStructure, publish?: EventSink,
-    hasPublished?: () => boolean, observe = true,
+    hasPublished?: () => boolean, observe = true, verify?: (result: FinalResult) => Promise<void> | void,
   ): Promise<FinalResult> {
     return this.#retry(spec, call.priority, call.signal, budget, async (queueSignal) => {
       const adapter = adapters[spec.kind];
@@ -456,11 +474,17 @@ export class ModelRouter {
       let ttftMs: number | undefined;
       const partial: FinalResult = { ...resultFor('end'), target: publicTarget(spec) };
       let request: WireRequest | undefined;
+      let onWire = false;
+      let rateAfter: number | undefined;
       try {
         const execute = async (signal: AbortSignal, firstToken: () => void) => {
           const mark = () => { ttftMs ??= Math.max(0, this.#now() - started); firstToken(); };
           request = adapter.build({ ...call, signal }, spec, this.#caps.resolve(spec), wire);
+          if (call.attemptLifecycle?.canStart() === false) throw new RouterError('aborted');
+          call.attemptLifecycle?.active(true);
+          onWire = true;
           const response = await this.#send(request, adapter, signal);
+          rateAfter = retryAfter(response);
           if (!call.stream) {
             const result = adapter.final(await this.#readJson(response, signal));
             if (result.text || result.toolCalls?.length) mark();
@@ -478,15 +502,20 @@ export class ModelRouter {
             } else if (event.type === 'usage') partial.usage = event.usage;
             else if (event.type === 'tool') { mark(); tools.push(event.tool); }
             else if (event.type === 'tool_delta') mark();
+            else if (event.type === 'reasoning') firstToken();
             else { partial.stopReason = event.reason; stopped = true; }
           }
           if (!stopped) throw new RouterError('parse');
           if (tools.length) partial.toolCalls = tools;
         };
-        // Non-streaming C4 replies have no first token until the full JSON arrives. Do not
-        // cut them at the narrator's older 8s watchdog while the front deadline is still open.
+        // C4 owns the deadline for its non-streaming lanes, which have no first token before the full JSON.
         if (call.deadlineOwner === 'front') await execute(queueSignal, () => {});
         else await this.#timed(call.priority, queueSignal, execute);
+        if (verify && !isRefused(partial.stopReason)) {
+          checkAbort(queueSignal);
+          const verification = verify(partial);
+          if (verification) await abortable(verification, queueSignal);
+        }
         if (observe) this.#observe(call, spec, partial.usage, isRefused(partial.stopReason) ? 'refused' : 'ok', started, ttftMs);
         return partial;
       } catch (error) {
@@ -503,10 +532,11 @@ export class ModelRouter {
         if (failure instanceof StructureFailure) throw failure;
         throw new RouterError(failure.kind, {
           ...details, ...(learn ? { parameter } : {}),
+          ...(isRateLimited(failure) && rateAfter !== undefined ? { retryAfterMs: rateAfter } : {}),
           ...(failure.kind === 'aborted' || partial.text ? { partial: { ...partial, stopReason: 'aborted' } } : {}),
         });
-      }
-    }, wire?.mode, hasPublished);
+      } finally { if (onWire) call.attemptLifecycle?.active(false); }
+    }, { role: call.role, mode: wire?.mode, hasPublished, lifecycle: call.attemptLifecycle });
   }
 
   #observe(call: ModelCall, spec: ModelSpec, usage: Usage, status: AttemptRecord['status'], started: number, ttftMs?: number): void {
@@ -533,11 +563,21 @@ export class ModelRouter {
 
   async #retry<T>(
     spec: ModelSpec, priority: Priority, signal: AbortSignal | undefined, budget: RetryBudget,
-    task: (signal: AbortSignal) => Promise<T>, mode?: StructuredMode, hasPublished?: () => boolean,
+    task: (signal: AbortSignal) => Promise<T>, { role, mode, hasPublished, lifecycle }: AttemptOptions = {},
   ): Promise<T> {
     for (;;) {
       checkAbort(signal);
-      try { return await this.#queue.run(spec.channel, priority, task, signal); }
+      if (lifecycle?.canStart() === false) throw new RouterError('aborted');
+      try {
+        return await this.#queue.run(spec.channel, priority, task, signal, {
+          subPriority: role ? laneTiers[role] ?? 0 : 0,
+          retryRateLimit: (failure) => {
+            if (failure.kind !== 'retryable' || hasPublished?.() || budget.transient >= 2 || lifecycle?.canStart() === false) return false;
+            budget.transient++;
+            return true;
+          },
+        });
+      }
       catch (error) {
         const failure = safeError(error);
         if (signal?.aborted) throw failure;
@@ -547,7 +587,8 @@ export class ModelRouter {
           const rejectedMode = (mode === 'schema' && parameter === 'response_format') || (mode === 'tools' && parameter === 'tools');
           if (!rejectedMode && !budget.parameter && !hasPublished?.()) { budget.parameter = true; continue; }
         }
-        if (failure.kind === 'retryable' && !failure.details.timeout && !hasPublished?.() && budget.transient < 2) {
+        if (failure.kind === 'retryable' && !isRateLimited(failure) && !failure.details.timeout && !hasPublished?.()
+          && budget.transient < 2 && lifecycle?.canStart() !== false) {
           const backoff = 250 * 2 ** budget.transient++ * (0.75 + 0.5 * this.#random());
           try { await abortable(this.#sleep(Math.max(backoff, failure.details.retryAfterMs ?? 0), signal), signal); }
           catch (error) { throw signal?.aborted ? new RouterError('aborted') : safeError(error); }
@@ -559,18 +600,19 @@ export class ModelRouter {
   }
 
   async #timed<T>(priority: Priority, queueSignal: AbortSignal, task: (signal: AbortSignal, firstToken: () => void) => Promise<T>): Promise<T> {
-    const deadline = new AbortController();
-    const timeout = new RouterError('retryable', { timeout: priority === 0 ? 'first-token' : 'total' });
-    const signal = AbortSignal.any([queueSignal, deadline.signal]);
-    const timer = setTimeout(() => deadline.abort(timeout), priority === 0 ? this.#firstTokenMs : this.#totalMs);
+    const ms = priority === 0 ? this.#firstTokenMs : this.#totalMs;
+    const deadline = ms === undefined ? undefined : new AbortController();
+    const signal = deadline ? AbortSignal.any([queueSignal, deadline.signal]) : queueSignal;
+    const timer = deadline && setTimeout(() => deadline.abort(
+      new RouterError('retryable', { timeout: priority === 0 ? 'first-token' : 'total' })), ms);
     try {
       checkAbort(signal);
-      return await task(signal, () => { if (priority === 0) clearTimeout(timer); });
+      return await task(signal, () => { if (priority === 0 && timer !== undefined) clearTimeout(timer); });
     } catch (error) {
       if (queueSignal.aborted) throw new RouterError('aborted');
-      if (deadline.signal.aborted) throw timeout;
+      if (deadline?.signal.aborted) throw deadline.signal.reason;
       throw safeError(error);
-    } finally { clearTimeout(timer); }
+    } finally { if (timer !== undefined) clearTimeout(timer); }
   }
 
   async #send(request: WireRequest, adapter: ProviderAdapter, signal: AbortSignal): Promise<Response> {
@@ -585,7 +627,7 @@ export class ModelRouter {
     let body: unknown = raw;
     try { body = JSON.parse(raw) as unknown; } catch { /* Some compatible gateways return plain errors. */ }
     const error = adapter.classify(response.status, body);
-    const after = error.kind === 'retryable' ? retryAfter(response) : undefined;
+    const after = error.kind === 'retryable' || isRateLimited(error) ? retryAfter(response) : undefined;
     throw after === undefined ? error : new RouterError(error.kind, { ...error.details, retryAfterMs: after });
   }
 

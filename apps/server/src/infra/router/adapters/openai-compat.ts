@@ -11,7 +11,7 @@ const joinBlocks = (blocks: readonly { text: string }[]) => blocks.map(({ text }
 function usage(data: Obj): Usage {
   return {
     inputTokens: count(data.prompt_tokens), outputTokens: count(data.completion_tokens),
-    cacheReadTokens: count(obj(data.prompt_tokens_details).cached_tokens), cacheWriteTokens: 0,
+    cacheReadTokens: count(obj(data.prompt_tokens_details).cached_tokens) || count(data.prompt_cache_hit_tokens), cacheWriteTokens: 0,
   };
 }
 
@@ -68,6 +68,7 @@ async function* stream(response: Response, signal?: AbortSignal): AsyncGenerator
     if (!json) { reason ??= 'end'; break; }
     const choice = first(json.choices);
     const delta = obj(choice.delta);
+    if (str(delta.reasoning_content) || str(delta.reasoning)) yield { type: 'reasoning' };
     if (typeof choice.finish_reason === 'string' || str(delta.refusal)) {
       const next = stop(choice.finish_reason, delta.refusal);
       if (next === 'safety' || (reason !== 'refusal' && reason !== 'safety')) reason = next;

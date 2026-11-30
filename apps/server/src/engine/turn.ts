@@ -21,6 +21,7 @@ export interface TurnStore {
   head(): string;
   node(id: string): StoryNode;
   reserveNew(head: string, input: string, seedFor: (userNodeId: string) => number, editOf?: string, arcResponses?: readonly string[]): ReservedRun;
+  reserveRetry(turnId: string): ReservedRun;
   reserveReplay(nodeId: string, kind: 'swipe' | 'continue'): ReservedRun;
   freeze(run: ReservedRun, draft: VerdictDraft, brief?: (verdict: FrozenVerdict) => NarratorBrief): FrozenVerdict;
   verdict(id: string): FrozenVerdict | undefined;
@@ -158,6 +159,7 @@ export function createTurns(ports: TurnPorts) {
       const rows = writer.fail(run, problem, elapsed(), notes, ttftMs);
       unlock();
       ports.publish(run.id, rows);
+      ports.sceneChanged(saveId);
     };
     let writeNote: StateWrite | undefined;
     const gateNotes: Uncertainty[] = [];
@@ -313,6 +315,14 @@ export function createTurns(ports: TurnPorts) {
       return { turnId: run.id };
     } catch (error) { release(); throw error; }
   }
+  function retry(saveId: string, turnId: string): TurnCreateResponse {
+    const release = ports.acquire(saveId);
+    try {
+      const run = store(saveId).reserveRetry(turnId);
+      start(saveId, run, release);
+      return { turnId: run.id, userNodeId: run.userNodeId };
+    } catch (error) { release(); throw error; }
+  }
   async function edit(saveId: string, nodeId: string, input: string): Promise<NodeEditResponse> {
     if (!input.trim() || input.length > 32_000) throw invalidText();
     const writer = store(saveId);
@@ -333,7 +343,7 @@ export function createTurns(ports: TurnPorts) {
     } finally { release(); }
   }
   return {
-    create, regenerate, edit, scheduleSelected, flushSelected,
+    create, retry, regenerate, edit, scheduleSelected, flushSelected,
     abort(turnId: string) { active.get(turnId)?.controller.abort(); return ok; },
     wait(turnId: string) { return active.get(turnId)?.finished ?? Promise.resolve(); },
     close() {

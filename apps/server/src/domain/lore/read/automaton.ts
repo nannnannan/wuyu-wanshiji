@@ -4,6 +4,36 @@ export type KeyMatch = IndexedKey & { offset: number; length: number };
 export const normalizeKey = (text: string): string => text.normalize('NFC').toLowerCase();
 export const compareText = (a: string, b: string): number => a < b ? -1 : a > b ? 1 : 0;
 
+export const MIN_FREQUENCY_CORPUS = 200;
+
+export function commonTermWeights(docs: number, termsByDocument: Iterable<Iterable<string>>): Map<string, number> {
+  if (docs < MIN_FREQUENCY_CORPUS) return new Map();
+  const counts = new Map<string, number>();
+  for (const terms of termsByDocument) {
+    for (const term of new Set(terms)) counts.set(term, (counts.get(term) ?? 0) + 1);
+  }
+  const threshold = docs * 0.015;
+  for (const [term, df] of counts) {
+    if (df <= threshold) counts.delete(term);
+    else counts.set(term, Math.sqrt(threshold / df));
+  }
+  return counts;
+}
+
+export function* trigrams(text: string): Iterable<string> {
+  let a = '', b = '';
+  for (const c of normalizeKey(text)) {
+    if (a) yield a + b + c;
+    a = b;
+    b = c;
+  }
+}
+
+export interface KeywordScanScope {
+  readonly preferred: ReadonlySet<string>;
+  readonly commonLimit: number;
+}
+
 interface State {
   next: Map<string, number>;
   fail: number;
@@ -52,8 +82,11 @@ function compileApprovedPattern(pattern: string): RegExp {
 export class KeywordAutomaton {
   readonly #states: State[] = [{ next: new Map(), fail: 0, suffix: 0, keys: [] }];
   readonly #regex: { key: IndexedKey; pattern: RegExp }[] = [];
+  readonly #common: ReadonlyMap<string, number>;
 
-  constructor(keys: readonly IndexedKey[], approvedRegex?: ReadonlySet<string>, minLiteralLength: 1 | 2 = 2) {
+  constructor(keys: readonly IndexedKey[], approvedRegex?: ReadonlySet<string>, minLiteralLength: 1 | 2 = 2,
+    common: ReadonlyMap<string, number> = new Map()) {
+    this.#common = common;
     for (const key of keys) {
       if (key.kind === 'regex') {
         if (this.#regex.length >= 50) throw new Error('Lore index supports at most 50 regex keys');
@@ -90,7 +123,7 @@ export class KeywordAutomaton {
     }
   }
 
-  scan(normalizedText: string): KeyMatch[] {
+  scan(normalizedText: string, scope?: KeywordScanScope): KeyMatch[] {
     const hits: KeyMatch[] = [];
     let node = 0;
     for (let i = 0; i < normalizedText.length; i++) {
@@ -98,7 +131,15 @@ export class KeywordAutomaton {
       while (node && !this.#states[node]!.next.has(char)) node = this.#states[node]!.fail;
       node = this.#states[node]!.next.get(char) ?? 0;
       for (let current = node; current; current = this.#states[current]!.suffix) {
-        for (const key of this.#states[current]!.keys) {
+        const keys = this.#states[current]!.keys;
+        // Broad aliases are weak leads. Retain scene-relevant postings and a bounded, stable fallback.
+        const bounded = scope && keys.length > scope.commonLimit && this.#common.has(keys[0]!.key);
+        let remaining = scope?.commonLimit ?? 0;
+        for (const key of keys) {
+          if (bounded && !scope.preferred.has(key.id) && remaining-- <= 0) {
+            if (!scope.preferred.size) break;
+            continue;
+          }
           hits.push({ ...key, offset: i + 1 - key.key.length, length: key.key.length });
         }
       }
