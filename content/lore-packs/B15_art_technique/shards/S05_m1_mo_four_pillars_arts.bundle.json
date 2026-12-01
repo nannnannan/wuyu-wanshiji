@@ -3,6 +3,7 @@
     {
       "id": "art.xihuang.chixiao_chisha_halberd_basics",
       "title": "赤沙重戟桩",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
       "faction_id": "wy-v09-fac-012",
@@ -11,21 +12,27 @@
       "activation": "keyword",
       "priority": 68,
       "realm_visibility": 0,
-      "summary_compact": "赤霄魔殿外门入门戟桩，在断戟峡赤砂坪扛灌砂铁戟练腰胯沉劲，专重借风稳阵护背，未满十八岁火种堂学童禁修。",
-      "content_core": "赤沙重戟桩是西荒赤霄魔殿外门弟子与火种堂成年志愿入殿者必修的入门凡法戟桩，多在断戟峡北崖赤砂坪迎风演练。弟子需手托百二十斤灌砂铁戟，双足踩进半尺流沙，借西荒烈风压肩之势锤炼腰胯沉劲与呼吸节律。这套桩功不讲腾挪巧劲，专练大漠风沙里站定脚跟、替身后商队或同门挡住头一轮兽群冲撞的死力。炼气初期即可起手，每日练桩前须先饮半碗冷井淡盐水润喉，收桩后用粗布擦净铁杆余沙。殿规明定，火种堂未满十八岁的育孤学童严禁碰重戟，免得压伤骨节；大风沙暴天亦须停桩入棚，硬顶强风加练多半会震伤膝盖与脚踝旧筋。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.duanjixia_beilin_guanfang",
-          "loc.xihuang.chixiao_waifang_huanzhanting"
+      "summary_compact": "赤霄魔殿与胡杨孤灯堡共修的炼气凡法重戟桩，在断戟峡关坊外赤砂坪扛灌砂铁戟借风练沉劲，未满十八岁学童禁修。",
+      "content_core": "断戟峡碑林关坊外的赤砂坪每到日落便响起沉闷的顿杆声，那是炼气弟子扛着九十斤灌砂铁戟在站赤沙重戟桩。这门赤霄魔殿外门入门凡法桩功，西荒守水侠魔小宗胡杨孤灯堡亦一脉承习，旱年抢修暗井木闸、背扛条石清淤时最倚重这股腰胯沉劲。弟子肩扛重杆迎着干风扎稳半马步，麻绳磨过掌茧咯吱作响，专练十趾抠沙、借风卸力的护背桩势。门规订得极死：未满十八岁的火种堂学童骨骼未定，一概禁碰灌砂重戟；关坊碑林肃穆，只许在坊外赤砂坪起桩，绝不可在墓碑间拔兵吆喝。习桩贵在守住护城救民的苍生悲悯本心，若仗着臂力欺压过路驼夫，管事师兄当场卸其砂囊罚扫渠口三日。路过关坊时若递给坪上练桩人一碗盐枣凉茶，顺手替他们扶稳歪斜的戟尾，几句借风沉胯的实在窍门往往就在闲谈间落进耳里。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "在断戟峡关坊外赤砂坪肩扛九十斤灌砂铁戟，迎西荒晚风扎半马步吐纳，借风势磨炼腰胯沉劲与脚底抓沙功夫。",
+        "effects": [
+          "稳固炼气期下盘与肩背承重，风暴沙尘中挥持重兵不易失衡",
+          "熟悉顺风借力与侧身护背站位，利于护堤扛闸及挡开流沙碎石"
         ],
-        "factions": [
-          "wy-v09-fac-012",
-          "sect.xihuang.chixiao_ember_nursery_hall"
+        "risks": [
+          "未满十八岁骨骼未定者强练易伤腰椎与膝骨，火种堂明令禁修",
+          "失守护民本心或急躁硬顶狂风易致筋骨拉伤，受罚卸囊停练"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -39,7 +46,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤沙重戟桩",
@@ -47,55 +54,50 @@
           "weight": 1
         },
         {
-          "key": "赤霄入门戟桩",
+          "key": "灌砂戟桩",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "赤砂坪戟桩",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "每日寅末至辰初在流沙坪扛灌砂铁戟扎马，以沉肩坠肘对抗西荒烈风，配合慢吸长吐打牢腰胯下盘。",
-        "effects": [
-          "在流沙与劲风中稳住步法重心，接重器硬撞不易退滑",
-          "打通双肩与脊柱蛮劲，为后续修习赤霄高阶战戟打底"
-        ],
-        "risks": [
-          "沙暴天强行加桩易拉伤膝韧带与踝骨",
-          "年少骨质未定者提早扛重戟会落下脊柱暗疾"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_liejiu_fist_method",
       "title": "烈酒焚沙拳",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.chixiao_waifang_huanzhanting",
       "faction_id": "wy-v09-fac-012",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 70,
+      "priority": 68,
       "realm_visibility": 1,
-      "summary_compact": "赤霄外坊换盏亭广传的筑基灵法近身拳，饮半碗高粱烧起势催动臂上燥焰破妖兽厚甲，忌贪杯散劲且严禁酒后向凡民亮拳。",
-      "content_core": "烈酒焚沙拳是西荒赤霄外坊换盏亭一带最常见的魔道近身拳法，属筑基初期可修的灵法。出拳前修士通常只饮半碗西荒高粱烧，借烈酒辛气引动丹田燥火，再合着大漠干热灵气在双臂聚起暗红气浪。拳路直来直去，专砸荒兽硬鳞与劫道歹徒的护身铜甲，近身三步内爆发力极猛。外坊老教头常提醒弟子，这路拳只借半碗微醺起劲，贪杯喝到醉眼昏花反而气息散乱，出拳准头尽失。每次演练收功必须喝一碗苦荞凉茶压住喉头燥热，且换盏亭挂着明文木牌，凡借酒意朝凡人商旅或摊贩挥拳示威者，当场逐出外坊并登册通报四擘公所。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.chixiao_waifang_huanzhanting",
-          "loc.xihuang.cuiti_liejiu_fang"
+      "summary_compact": "赤霄外坊换盏亭广传的筑基灵法近身拳，铁砧问戟武堂亦有互参，饮半碗高粱烧催燥焰破甲，忌贪杯与向凡民亮拳。",
+      "content_core": "粗陶大碗里晃着半碗辛辣的西荒高粱烧，仰头咽下，酒火顺肩肘蹿上指节，才算真正起了烈酒焚沙拳的架势。这门筑基灵法近身拳广传于赤霄外坊换盏亭，常年共用校场拆招换药的铁砧问戟武堂也有不少弟子兼修互参。出拳时双臂带出焦热砂风，短距爆发刚猛，最擅近身震裂荒兽厚甲与砂岩硬壳。拳势虽显豪烈，骨子里却讲山河赤诚与四时惜物：高粱是绿洲寒泉辛苦浇出的粮谷，换盏亭刻石明文限定只准饮半碗醒劲，贪杯多喝反叫酒火冲散下盘步法；旱季草场枯焦，严禁在牧道旁胡乱泄焰，更绝不许酒后向凡民亮拳逞威。秋末换盏亭开坛新酿，肯端碗同铁砧武堂或赤霄拳师平分半盏、进红岩沙坪拆上三五招的过客，大多能听人亲口点破吐劲护腕的火候。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "饮半碗西荒高粱烧醒动胃火，引燥热灵劲沿肩臂贯入指节，在红岩沙坪对着沙袋与石桩反复练短距寸劲。",
+        "effects": [
+          "拳锋裹挟灼热砂风，近身爆发力强劲，专破荒兽硬甲与土石护壳",
+          "运劲起势迅捷，适合沙暴遇袭或狭窄岩道贴身格斗"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "贪杯超饮半碗必致下盘虚浮、灵气散乱，反伤自身腕骨经脉",
+          "燥火易燃枯草，旱季野外施拳须严控余焰，且宗规严禁酒后向凡民亮拳"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -109,7 +111,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "烈酒焚沙拳",
@@ -117,33 +119,21 @@
           "weight": 1
         },
         {
-          "key": "焚沙酒拳",
+          "key": "换盏焚沙拳",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "焚沙酒拳",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "先饮半碗西荒烈酒催动气血，以赤原燥灵气裹住双拳指节，连击赤砂木桩练出短促灼热拳风。",
-        "effects": [
-          "近身三步内爆发滚烫拳劲，可震裂妖兽厚甲与寻常盾牌",
-          "短途突袭起势极快，适合大漠客栈与狭巷贴身格斗"
-        ],
-        "risks": [
-          "饮酒过量会打乱灵气吐纳，反致出拳空门大露",
-          "收功后不饮凉茶散热，长久易生喉燥与烦躁火气"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_rongsha_bone_temper",
       "title": "熔砂淬骨法",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "secret.xihuang.chixiao_redflame_temper_gorge",
       "faction_id": "wy-v09-fac-012",
@@ -152,21 +142,30 @@
       "activation": "bound",
       "priority": 78,
       "realm_visibility": 2,
-      "summary_compact": "赤霄魔殿于熔砂淬骨峡修持的金丹玄法炼体诀，借赤砂热浪锻骨抗风沙重兵，单次限两炷香且出峡须浸绿洲冷水退温。",
-      "content_core": "熔砂淬骨法是西荒赤霄魔殿中坚弟子在熔砂淬骨峡洞天修习的玄法炼体魔诀，须达金丹初期方准入峡起修。行功时弟子褪去护甲，步入峡谷外段温热赤砂之中，以魔道内火牵引地底热浪反复温炙筋骨，再配合重呼吸将燥热压入骨髓化作韧劲。修成此法后，肉身对西荒罡风、流砂割擦与重戟震颤的耐受远胜寻常体修，硬接同阶兵刃余波也不易骨折。峡口执事长老定下铁律：每次入峡淬骨绝不超过两炷香，出峡后必须在当日赶回瑶光绿洲浅泉浸腕退温。若图快贪功连日熬烤，筋脉水分耗干变脆，轻则旧伤复发，重则直接诱发心火灼身。",
-      "bind_json": {
-        "locations": [
-          "secret.xihuang.chixiao_redflame_temper_gorge",
-          "loc.xihuang.duanjixia_beilin_guanfang"
+      "summary_compact": "赤霄魔殿于熔砂淬骨峡修持的金丹玄法炼体诀，神火百炼坊炉师亦常借参抗热，限两炷香且出峡须冷水退温。",
+      "content_core": "西荒赤霄熔砂淬骨峡洞天每逢午后热风穿壁，赤霄魔殿的金丹玄法炼体诀熔砂淬骨法便专借这股暖红流砂锻骨，神火百炼坊地火主炉与云舟总坞常年执锤的炼器大师亦曾借参其法，用来耐受紫金炉前的地火灼浪。修持时将臂膀至脊背沉入滚烫流砂，任粗砂打磨肌理、阳燥灵气渗入骨缝逼出陈寒，久炼可得能硬扛风沙重兵的厚实筋骨，且热力止于筋骸，不扰识海清明。无论正魔散修，只要在峡口接过一碗迎客酒、守住礼数，皆可入峡淬骨三日。然单次埋砂绝不可超过两炷香，出峡必须立刻浸入绿洲冷水池退去余温，强撑贪功极易烤伤骨膜。因出峡刹那周身酸软、心火易浮，西荒修士历来喜邀长情道侣或托命挚友守在峡口看香递水，借并肩长情的安稳心气定住燥焰。打算进峡淬骨前，备足凉湿布巾再约好信得过的同行人看香，远比孤身硬闯稳妥。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "午后入赤霄熔砂淬骨峡洞天，以暖红流砂埋身配烈风行气锻骨，严守两炷香时限，出峡立浸绿洲冷水池退温。",
+        "effects": [
+          "显著增强筋骨韧性与抗震力，能正面硬抗西荒重兵劈砸与飞沙割裂",
+          "提升躯壳对地火热浪与灼风的耐受度，护住丹田与识海免受酷暑侵扰"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "埋砂超逾两炷香或出峡未及时冷水退温，极易灼伤骨膜留下暗疾",
+          "淬骨刚毕时周身乏力且心火浮躁，无人守香看护易生走火差池"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "secret.xihuang.chixiao_redflame_temper_gorge"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -179,7 +178,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "熔砂淬骨法",
@@ -187,61 +186,50 @@
           "weight": 1
         },
         {
-          "key": "赤霄淬骨诀",
+          "key": "熔砂炼体诀",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "赤砂淬骨",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "赤霄护殿长老交接的封峡密录记载，峡底最深岩缝里嵌着一片黑红焦裂战痕，并非地火自然烧熔而成。每当西极星风转向骤紧，那道岩缝便会渗出微烫震颤，因此殿内只许众弟子在外段赤砂区修持，长年以青石封死内段岔口，严防年轻辈贸然触碰旧痕。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "于熔砂淬骨峡外段埋足赤砂，引地热与丹田烈焰逐节温锻骨骼，满两炷香即刻撤出并以绿洲活水冷却。",
-        "effects": [
-          "大幅提升筋骨抗击打与耐燥热能力，无惧西荒砂暴与重兵余震",
-          "气血受创后结痂回温较快，适合边关长时值守"
-        ],
-        "risks": [
-          "超限曝烤会令筋脉干脆发裂，大幅抬高心火灼身隐患",
-          "遇极寒冰系真元直透肺腑时，体表余热与寒气对冲极易内伤"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_duanfeng_halberd_array",
       "title": "横沙截风戟法",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.chiyuan_yanwu_gaotai",
       "faction_id": "wy-v09-fac-012",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 71,
+      "priority": 70,
       "realm_visibility": 2,
-      "summary_compact": "赤霄魔殿专克荒兽冲阵的金丹玄法群战戟诀，三至五人楔阵借沙风斜压卸力护镖，无风狭室威力锐减且须轮换顶前。",
-      "content_core": "横沙截风戟法是西荒赤霄魔殿针对大漠失智兽潮而创的玄法重戟战诀，常见于赤原英雄演武台演练，须金丹中期修为方可稳控戟势。这路戟法极少单打独斗，通常由三至五名魔修结成前尖后宽的楔阵，借风口横吹的砂流斜压戟杆，将荒兽奔袭的巨力偏引向两侧空沙，替身后凡人驼队与商旅撑开生路。法诀偏重开阔风道，一旦退进无风的石室或狭窄矿道，无法借风回旋，威力会当场减损三成。即便在旷野施展，每名顶前弟子连挥三十六记横扫后双腕必然酸胀发麻，阵中必须依鼓声轮换换位，绝不允许一人逞强死顶到底。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.chiyuan_yanwu_gaotai",
-          "loc.xihuang.zhenyue_guan"
+      "summary_compact": "赤霄魔殿与丹霞陨铁分坊护商共用的金丹玄法楔阵戟诀，三至五人借风斜压卸力抗荒兽，无风狭室威力锐减。",
+      "content_core": "三至五柄重戟斜插沙坪，头戟压低定桩，两翼顺着侧风抖杆切开沙幕，赤霄魔殿专克失智荒兽冲阵的金丹玄法群战戟诀横沙截风戟法，每年赤原英雄演武台大比总能赢来满场喝彩。丹霞陨铁分坊与护商修械所的押镖护卫亦常结此楔阵，护送星驼商队穿过西荒风沙谷，借风势把荒兽撞来的蛮力斜卸入沙地，既护商车又不易震裂虎口。此法极挑场地与人心呼应：进了无风狭室，借不到侧风流向，威力立减半数；头戟顶风承压最巨，阵中同袍每过一盏茶工夫便须喊号轮换。更有意思的是，并肩成阵的修士各人心火底色多有不同，丹砂金、晚霞绛或松烟墨同站一排，唯有细察身旁气息、把步点调匀成一股呼吸，长戟才不会互相磕绊。随丹霞分坊驼队过谷时，若有气力替伤员顶上一轮翼位，散阵喝茶间常能讨到半页标着风向记号的演武旧谱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "三至五名金丹修士于赤原英雄演武台迎侧风排楔形阵，反复演练头戟插沙卸力、两翼顺风斜压与喊号轮换。",
+        "effects": [
+          "合阵借西荒侧风斜向卸除荒兽冲撞蛮力，稳固护镖防线",
+          "戟幕截风分沙，可替后方驼队与低境同行人辟出避风通道"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "处于无风狭室或密闭洞穴中难以借风起势，阵法威力锐减半数以上",
+          "头戟承受冲击最重，若不按号轮换或同袍心火节律错乱，极易崩阵互撞"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -255,7 +243,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "横沙截风戟法",
@@ -263,55 +251,50 @@
           "weight": 1
         },
         {
-          "key": "截风楔戟",
+          "key": "截风楔阵戟",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "横沙戟阵",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "三至五人同持重戟迎风演练楔形换位，听木鼓节拍斜压借风，反复校准彼此戟尖护距。",
-        "effects": [
-          "有效偏转大群荒兽与重骑的正面冲锋巨力",
-          "在风口宽阔沙道为商队与受伤同门筑起稳固防线"
-        ],
-        "risks": [
-          "在无风室内或逼仄巷道施展时威力大减，容易被贴身破招",
-          "连挥三十六戟未及时换人顶前，极易震伤腕骨与肩袖"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_ember_shield_palm",
       "title": "赤盾护背掌",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.yaoguang_nancheng_jiyin",
       "faction_id": "wy-v09-fac-012",
       "alignment": "mo",
       "importance": "B",
       "activation": "keyword",
-      "priority": 62,
+      "priority": 58,
       "realm_visibility": 1,
-      "summary_compact": "赤霄护短门风凝成的筑基后期灵法守掌，掌心凝暗红盾幕挡流矢与术法余波，只卸直冲外力不防阴寒毒丝，接重击后半日难握细器。",
-      "content_core": "赤盾护背掌流传于瑶光绿洲南土城赤戟古垣一带，是赤霄魔殿外门与巡哨魔修极为看重的守势灵法，筑基后期即可修成。施展时修士错步抢到同门或无辜路人身侧，双掌向外一推，将厚重暗红魔元在身前三尺凝成半圆盾幕，硬吃流矢、飞石与失控术法余波。这路掌法体现赤霄护短性情，不求反伤对手，只求把身后人护严实。不过它界限分明：盾幕只卸正面直冲的刚猛外力，拦不住专钻经脉缝隙的阴寒毒针与无形丝线。每次硬扛同阶全力一击，施法者掌心都会泛起一层焦红热肿，至少半日之内捏不稳茶盏、握不住刻刀等精细器物。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.yaoguang_nancheng_jiyin",
-          "loc.xihuang.chixiao_waifang_huanzhanting"
+      "summary_compact": "赤霄护短门风所凝的筑基灵法守掌，神火灵枢匠师亦借其弧面卸力，只挡直冲外力不防阴毒，接重击后半日难握细器。",
+      "content_core": "绿洲南土城赤戟古垣下值夜的修士与边关义客，十有八九练过脱胎于赤霄护短门风的筑基后期灵法守掌赤盾护背掌；神火灵枢机关榫卯院修造深井风车与暗渠水闸的匠师也曾借其弧面卸力法门，挡开崩裂的碎石木屑。出掌时常侧身反手护住同行人后心，掌心瞬息凝出一面半尺厚、透着余烬微光的暗红盾幕，专卸流矢、飞石与直面扫来的术法余波。此掌严合敛火体面律：寻常饮茶走市，掌心不外露半点红晕，也无炙手热气，唯逢亲友遇险、护短执念骤起刹那才亮盾迎敌。其边界亦分明：只泄直冲刚力，挡不住阴寒毒丝与细针渗透，且硬接筑基巅峰重击之后，半日内指节酥麻发僵，连端茶盏、执笔绘符都难。岁末去赤戟古垣悬灯，帮土城老人拉住一匹受惊的挽马，守垣老修拍拍你肩膀，说不定就顺口讲透了掌背借弧卸劲的秘窍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "于赤戟古垣迎风反手推沙，练习平日深藏掌温、危急刹那旋腕化出弧形暗红盾幕的收放火候。",
+        "effects": [
+          "反手瞬凝暗红弧盾，稳稳挡开流矢、崩石与正面术法余波，护住身后同伴",
+          "平日掌温内敛不露流光，贴合西荒敛火体面习俗"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "只卸直冲外力，对阴寒毒丝、穿甲细针与渗透性阴煞防护极弱",
+          "硬接重击后半日内掌指酥麻发僵，难以握持细巧器具或执笔施符"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -325,7 +308,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤盾护背掌",
@@ -333,33 +316,21 @@
           "weight": 1
         },
         {
-          "key": "护背赤掌",
+          "key": "护背赤盾掌",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "赤霄守背掌",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "late",
-        "grade": "lingfa",
-        "practice": "以厚重魔元沉于劳宫穴，双掌交替迎击沙袋与抛掷铁丸，练就刹那凝盾与卸力转腰的本能。",
-        "effects": [
-          "刹那在身前凝出三尺暗红盾幕，挡下流矢、碎石与术法冲击波",
-          "起手极快，便于战乱中抢步护住身后同伴与凡民"
-        ],
-        "risks": [
-          "无法阻隔细微阴寒毒丝与神识穿刺类术法",
-          "硬接强击后双掌焦红麻木，半日内难以操持精细器物"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_tianzhu_falling_halberd",
       "title": "坠日劈沙戟",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
       "faction_id": "wy-v09-fac-012",
@@ -368,21 +339,27 @@
       "activation": "keyword",
       "priority": 80,
       "realm_visibility": 3,
-      "summary_compact": "赤霄魔殿内殿真传执掌的元婴道法战戟，借西荒落日阳燥之气高空斜劈破妖王罡壳，须阔野借势且每施一记须静坐敛息三日。",
-      "content_core": "坠日劈沙戟是西荒赤霄魔殿内殿真传与战堂长老方得修习的高阶道法，以元婴初期为入门门槛。此戟法讲究借天地大势，多趁黄昏落日斜照赤原之际催动阳燥灵气，施法者纵身跃上高崖或半空，双手轮转百斤重戟斜劈而下，滚烫气浪可将赤砂犁出十余丈深沟，专破妖王坚厚罡壳与巨岩阻障。此招极挑地利，在密林幽谷或水网交错的河滩根本展不开落势，强行挥砍只会折损大半威能。另有一条死规矩：此戟一发便牵动全身烈焰，每施展一次事后须闭门静坐敛息三日；若在半刻之内连劈两戟，燥火必逆冲灵台，轻则吐血昏厥，重则损及元婴根基。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.duanjixia_beilin_guanfang",
-          "loc.xihuang.chiyuan_yanwu_gaotai"
+      "summary_compact": "赤霄内殿真传元婴道法战戟，胡杨护渠剑塾长老亦承其压沙劈劲，须阔野借落日阳燥起势，每出一记静坐敛息三日。",
+      "content_core": "立在断戟峡碑林关坊外的高坡望大漠残阳斜沉，赤霄魔殿内殿真传方能体悟出元婴道法重戟坠日劈沙戟的压腕之势。早年曾有重伤的赤霄老戟师受胡杨护渠剑塾收留照料，临别将化繁为简的压沙劈劲留赠剑塾长老，至今剑塾宿老汛期拦阻大妖破渠时仍偶用此势。起戟须背靠阔野，引西荒落日阳燥之气凌空斜劈，重锋压下带起滚烫热浪，专破妖王坚厚的护体罡壳。此戟极重地势与克制：狭巷密林全然施展不开，每出一记沉戟之后，施法者必须静坐敛息整整三日，否则余燥反冲肺腑，轻则咳血，重则震损元婴根基。按西荒古风，授受此戟必循五式传灯古礼，先过护道问心关，确认承法者愿以重戟守渠托命、不以刚锋欺弱，前辈才肯相托借日真诀。清明正魔同道齐赴碑林拭碑洒酒，站在坡下安静观礼，偶能望见剑塾长老与赤霄真传隔崖试势。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "yuanying",
+        "grade": "daofa",
+        "practice": "于断戟峡碑林关坊外阔野遥观残阳，引西荒阳燥灵气贯注长戟，依传灯古礼问心稳气后方练高空斜劈。",
+        "effects": [
+          "借落日阳燥之势凌空斜劈，正面斩裂妖王护体罡壳与重甲阵壁",
+          "戟浪压沙成沟，危急时可横截溃堤凶兽护住绿洲渠口"
         ],
-        "factions": [
-          "wy-v09-fac-012",
-          "sect.xihuang.chixiao_duanji_stele_hall"
+        "risks": [
+          "极度依赖阔野天势，狭室密林中威力大损且易误伤同袍",
+          "每全力施出一记必须静坐敛息三日，强行连发必遭燥火反冲元婴"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -396,7 +373,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "坠日劈沙戟",
@@ -404,39 +381,21 @@
           "weight": 1
         },
         {
-          "key": "劈沙重戟",
+          "key": "坠日重戟",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "劈沙落日戟",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "先贤堂内库封存的最旧一卷石拓谱末页，用朱砂写着三行小字，记明此招最初并非用来斩敌立威，原型源自古时西荒矿山崩塌，一位战修借崖顶坠势硬劈巨岩救出被埋矿户的舍身一击；历代只口传内殿接班人，外碑从不镌刻这段来历。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "yuanying",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "practice": "于赤原黄昏立高崖借落日燥气凝于戟刃，反复磨合凌空下坠与收劲止焰的火候，忌在狭窄室内试招。",
-        "effects": [
-          "凌空斜劈带起十丈炽热气浪，可正面击穿妖王护体罡壳",
-          "可劈开塌方巨岩与坚冰阻障，在险境中强行开辟退路"
-        ],
-        "risks": [
-          "密林河网等逼仄地形难以起势，威力大打折扣",
-          "短时连发两戟极易引动心火逆冲，须每击后静养敛息三日"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_iron_oath_body",
       "title": "赤心铁骨诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.chiyan_xunshao_shibao",
       "faction_id": "wy-v09-fac-012",
@@ -445,20 +404,27 @@
       "activation": "keyword",
       "priority": 72,
       "realm_visibility": 4,
-      "summary_compact": "赤霄长老与边关巡哨魔修主修的化神道法护体功，以护短执念催内火温肋抗寒沙夹击，忌单人孤战开满境，战毕须同袍敲盂唤名定神。",
-      "content_core": "赤心铁骨诀是赤霄魔殿高阶巡哨长老常修的护体道法，化神初期方可驾驭。西荒边关极夜寒风与赤原昼间燥气反差悬殊，寻常法衣难以兼顾，修成此诀者以胸中护短执念点燃深红内火，沿肋骨与脊梁循环温养，令躯壳在寒砂与烈焰夹攻下不僵不脆，硬撑重伤仍能提戟断后。这套道法最凶险处在于心境牵引：功行全开时，战意高涨极易盖过痛觉与理智，让人忘却退路。因此赤岩双宗巡哨石堡早立联防旧例，凡催动此诀满境迎敌者，身侧必须留一名同袍待战事稍歇立刻敲响铜盂连唤本名定神，单人独行绝不可贸然开到极致。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.chiyan_xunshao_shibao",
-          "loc.xihuang.zhenyue_guan"
+      "summary_compact": "赤霄长老与边关巡哨主修的化神道法护体功，驼铃义勇武坊亦习其温肋法，忌孤战开满境，战毕须同袍敲盂唤名定神。",
+      "content_core": "熄火赤原冬夜的寒沙能把精铁刮出白霜，驻守赤岩双宗巡哨石堡的赤霄长老与边关巡哨魔修，全凭化神道法护体功赤心铁骨诀稳住血气；其外围温肋行气法亦流播至驼铃义勇武坊，助冬夜守更的体修替散户驼队抗寒。行功时以护短执念催动胸口内火，顺肋骨细纹铺开一层暗红暖甲，纵是冻透筋骨的沙暴与荒兽利爪夹击，一时也难破开护身血气。这门功法凶险处全在冷热两极：内火烧得太旺极易惹出心火灼身，战罢若图快以冰水强镇，又会憋成道心结霜，故习者必先熟读灼身与结霜辨症救治法。石堡早立铁律，严禁单人孤战开到满境；每逢苦战歇兵，必须由身旁同袍轻敲铜盂、连唤三声本名，再递上一碗滚热姜枣水，将游荡在血气里的战意安稳唤回。夜困沙海借宿石堡，帮值夜老修在炭炉上煨热一壶姜茶，火光摇曳间便能听见边关旧事与温肋调息诀窍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "huashen",
+        "grade": "daofa",
+        "practice": "于赤岩双宗巡哨石堡迎寒沙静坐，以护短执念温养胸肋内火，熟练辨识灼身与结霜初兆，战毕须借同袍敲盂唤名收功。",
+        "effects": [
+          "内火温肋成暗红护体血甲，顶住西荒极寒沙暴与高境荒兽合围利爪",
+          "外围温肋行气法可助守夜体修抗御荒原严寒，稳住长夜巡哨气血"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "单人孤战强开满境极易引爆心火灼身，强行冷水激镇又会诱发道心结霜",
+          "战后无人敲盂唤名定神，余留战意易致神识昏沉、敌我难辨"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -472,7 +438,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤心铁骨诀",
@@ -480,55 +446,50 @@
           "weight": 1
         },
         {
-          "key": "铁骨护脉诀",
+          "key": "温肋铁骨功",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "赤霄铁骨诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "huashen",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "practice": "于西荒昼夜温差剧烈的石堡迎风静坐，引丹田深红内火循肋脉周行，同时令同袍以铜盂声校定神识清醒度。",
-        "effects": [
-          "极端冷热交替与沙暴环境下稳住脏腑气血，肉身不僵不脆",
-          "重创之下仍可凭内火锁住生机，替战友断后脱险"
-        ],
-        "risks": [
-          "满境运功易被高亢战意掩盖伤痛，事后反噬沉重",
-          "缺乏同袍唤名定神时强开全境，易陷入亢奋难收之态"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.chixiao_blazing_banner_intent",
       "title": "赤原焚旗真意",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "secret.xihuang.xihuo_ember_stele_array",
       "faction_id": "wy-v09-fac-012",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 84,
+      "priority": 82,
       "realm_visibility": 5,
-      "summary_compact": "赤霄魔殿参悟熄火古原战碑所得的合体仙法残谱，引赤沙凝炽红战旗稳军心阻大妖，施法后须卧冷泉疗养三旬，私念逞强者反遭识海震伤。",
-      "content_core": "赤原焚旗真意是西荒赤霄魔殿仅存数页的仙法战意残谱，相传由历代殿主在熄火古原战神碑林观摩夜砂阵纹所悟，通常需达合体初期方有余力承受碑意反震。此法不化实体兵刃，施法者直接以炽烈魔道神念引动方圆数十里赤砂共鸣，在半空凝出一面猎猎作响的赤红战旗虚影。战旗立起后，旗下同袍与守关士卒可迅速压住慌乱、稳住阵脚，失智狂暴的妖尊兽潮也会受旗威所慑而攻势迟滞。此法代价极重：施法者须以自身神魂替旗下众人分担大半威压，战后整整三旬须卧于绿洲冷泉旁静养心脉；倘若起旗时心怀争名逞强之私念，战旗立散并倒卷灼伤神识。",
-      "bind_json": {
-        "locations": [
-          "secret.xihuang.xihuo_ember_stele_array",
-          "loc.xihuang.xihuo_chiyuan_shayi"
+      "summary_compact": "赤霄魔殿参悟熄火古原战神碑林所得合体仙法残谱，金阳淬沙枪院亦曾同参，凝炽红战旗稳军心，战后须冷泉疗养三旬。",
+      "content_core": "入夜后的熄火古原战神碑林脚下，赤沙会透出暖红古阵纹，赤霄魔殿宿老的合体仙法残谱赤原焚旗真意正是由此参悟而来；依正魔百年对剑约与守堤共难旧盟，金阳淬沙枪院的高境前辈亦曾获准同参碑前余意，借以淬炼护城枪魂。合体修士以神识合上碑林沉厚战意，抬手便能引动漫天赤砂凝成一面丈余高的炽红战旗。旗影笼罩之处，既能稳住溃散军心、正面抵住大妖威压，又能替重伤同袍分担半数寒煞。此法威力虽宏，代价却极苛刻：每显化一次战旗，施法者必须回绿洲冷泉静卧疗养整整三旬，期间灵力枯涸难御灵器；倘若怀着私念逞强或谋一己私权强催旗意，古原十万无名英灵留下的余煞立刻反震识海。修为未至合体的过客无须强求真谱，在古原外围替无名战碑扫去浮尘、贴近微温夜砂静听沙风，已能沾染几分守土护诺的铁血气韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "heti",
+        "grade": "xianfa",
+        "practice": "入夜于熄火古原战神碑林贴近暖红夜砂阵纹吐纳，借正魔共难旧约洗去私念，以合体神识引赤砂凝结战旗真意。",
+        "effects": [
+          "引赤砂化作炽红战旗凌空镇场，稳住溃散军心并正面阻截大妖威压",
+          "旗影余温护持阵中伤员，驱散西荒寒煞并提振正魔联防士气"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "每施法显旗一次必须回绿洲冷泉卧养三旬，期间灵力枯涸难御灵器",
+          "心存私念逞强强催旗意者，必遭古原战碑余煞剧烈震伤识海"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -542,7 +503,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤原焚旗真意",
@@ -550,33 +511,21 @@
           "weight": 1
         },
         {
-          "key": "焚旗战意",
+          "key": "焚旗残谱",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "古原赤旗意",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "heti",
-        "entryPhase": "early",
-        "grade": "xianfa",
-        "practice": "于熄火古原静夜临摹古碑战韵，将护守同袍之念与西荒赤砂灵气相合，严禁借私斗试演旗影。",
-        "effects": [
-          "在半空凝结赤红战旗虚影，迅速稳住守阵众人心神与队列",
-          "以堂堂战意震慑失智大妖群，迫使对方放缓狂攻节奏"
-        ],
-        "risks": [
-          "战后须卧冷泉疗养心脉三十日，期间不可再动高阶术法",
-          "心存私欲逞强者强行立旗，战旗反噬会重创识海"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_redcliff_tide_step",
       "title": "赤崖踏浪步",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.honglian_redcliff_tavern",
       "faction_id": "wy-v09-fac-015",
@@ -585,21 +534,27 @@
       "activation": "keyword",
       "priority": 68,
       "realm_visibility": 0,
-      "summary_compact": "红莲无羁谷外门与南港海客必修的炼气凡法步诀，赤足踩湿滑赤岩借浪反冲变向，风浪越急越稳，但在干燥平地步幅大减。",
-      "content_core": "赤崖踏浪步是南蛮红莲无羁谷外门弟子与归墟南港年轻水手最常修习的入门身法，炼气初期便可开练，属凡法。谷中旧规要求初学者前三个月必须脱鞋赤足，趁早晚涨落潮在赤崖酒肆下方湿滑的红褐海礁上踩浪腾挪，用脚掌直接感知浪头拍岩的反冲劲道，借力顺势拧腰换向。练熟之后，甲板剧烈颠簸或狂风卷雨时反而脚下生根、进退自如。这套步法的短板同样清楚：离了水汽与起伏浪势，在干燥平整的青石街或黄土官道上施展，步幅与灵巧度立减四成，且初学踏礁未摸准潮隙时极易打滑扭伤脚踝。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.honglian_redcliff_tavern",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "红莲无羁谷外门与南港海客必修的炼气凡法步诀，翠江净瘴竹筏门亦借其稳筏，赤足踩湿礁越急越稳，平地步幅大减。",
+      "content_core": "赤崖酒肆外那片覆满青苔与牡蛎壳的湿滑赤礁，晨昏总踩着一串光脚印，红莲无羁谷外门弟子与归墟南港海客必修的炼气凡法赤崖踏浪步就在浪花飞溅里练成。灵渊翠江畔的翠江净瘴竹筏门亦借此步改良出撑筏脚法，筏工踏在剧烈颠簸的湿竹排上穿行雾峡暗礁，全靠脚心那股借浪反冲的活劲稳住身形。这套步法与陆地轻功截然相反，忌穿厚底靴，专要赤足贴岩体察潮水拍岸的起落节拍，风浪越急、礁面越滑，反倒越能借着推力折转腾挪；一旦回到干燥平坦的官道石板，步幅立刻大减，远不如寻常行路步诀轻快。初学魔修常因顺着狂浪催气太急，练得脚底发烫、心头生燥，须即刻停步以冷井水浇洗双腕，再借松烟退火散步法缓行百步卸掉燥火。在赤崖酒肆点尾烤鱼，脱鞋跟老海客趟过三回退潮礁石，站稳便能赚碗热鱼汤与两句踩浪窍门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "赤足踏上赤崖酒肆外覆满青苔的湿滑海礁，随海浪拍岸起落练习脚心借力反冲，练毕若脚底生燥须冷井洗腕散步退火。",
+        "effects": [
+          "在湿滑礁石、颠簸竹筏与海船甲板上借浪稳身，风浪越急折转越灵活",
+          "助炼气期海客与采药筏工避开暗礁滑坠，适应江海雾峡险路"
         ],
-        "factions": [
-          "wy-v09-fac-015",
-          "sect.nanman.honglian_port_escort_court"
+        "risks": [
+          "离开水浪进入干燥平地后无力可借，步幅与速度大幅下降",
+          "借狂浪催气过急易触动灼身初兆，须立刻停步降温以防毒焰上冲"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -613,7 +568,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤崖踏浪步",
@@ -621,55 +576,50 @@
           "weight": 1
         },
         {
-          "key": "红莲踏潮步",
+          "key": "赤礁踏浪步",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "红莲踏浪步",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "头三个月赤足踩赤崖湿滑海礁，随涨落潮节奏借浪头回冲之势腾步转向，养成稳重心习惯。",
-        "effects": [
-          "在颠簸船板、雨滑礁石与急浪浅滩保持灵巧稳健步法",
-          "借风浪冲力瞬间横移，避开海兽扑咬与断缆抽打"
-        ],
-        "risks": [
-          "在干燥平坦内陆地面施展时难以借势，腾挪幅度明显缩水",
-          "初学急进易滑倒刮伤脚底或扭伤踝骨"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_lotus_ember_palm",
       "title": "炽莲分水掌",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.honglian_redcliff_tavern",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 71,
+      "priority": 68,
       "realm_visibility": 1,
-      "summary_compact": "红莲无羁谷以火驭水的筑基灵法战掌，拍海可劈开暗流替失控渔船引航并震退海妖，浅湾幼礁区严禁全力下拍。",
-      "content_core": "炽莲分水掌是南蛮红莲无羁谷以烈火驭海潮的招牌战掌，筑基初期可修，位列灵法。运掌时炽热灵气在双掌外缘旋出莲瓣热纹，却只温热澎湃而不焦枯干裂。一掌拍向汹涌海面，热劲顺水推开，可将奔腾暗流硬劈出数丈宽的平稳水巷，平日既用来近身震退闯港海妖，更常在台风将至时替断舵渔船劈浪引路回港。谷中护港堂对这路掌法立有护海规矩：在归墟南港浅湾与幼珊瑚礁带严禁全力向下拍水，免得热浪震碎幼礁、断了当地渔民来年收成；另每次连劈七掌之后双臂必然酸麻发胀，须收手用温黄酒揉按肩肘缓劲。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.honglian_redcliff_tavern",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "红莲无羁谷以火驭水的筑基灵法战掌，九歌竹韵小院亦参其拍浪节律，可劈暗流护航退海妖，浅湾幼礁区严禁全力下拍。",
+      "content_core": "涨潮时分，赤崖酒肆临海石壁常传出闷雷般的拍浪声，那是南蛮红莲无羁谷弟子在演练以火驭水的筑基灵法战掌炽莲分水掌。九歌竹韵小院的音律修士到南港采风记曲时，常爱听这门掌法击浪的炽烈节拍，将热腾腾的渔家韵律揉进安神渔号；正道同道若因久坐静室吹律生出味觉渐淡的早霜初兆，来赤崖边跟着练两趟分水掌、帮渔户扛筐晒网，往往能借人间烟火暖意化开胸中寒霜。实战时双掌蕴满温红莲焰斜拍海面，借水火激荡之力劈开旋涡暗流，既能替失控渔船强开水路引航，又能隔水震退贴船袭扰的海妖。南港海规对此掌立有一条铁律：浅湾育苗与幼礁繁衍区严禁全力下拍，免得沸腾气浪烫死礁底鱼卵与嫩珊瑚。暴风将至前替酒肆拉紧码头缆绳，红莲掌师喝高兴了，往往当场示范如何压住掌尾余焰、只劈暗流不伤船板。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "在赤崖酒肆临海石壁趁涨潮练掌，将温红莲焰收束于掌心斜拍海面，反复拿捏水火激荡却不烫损船板的力道。",
+        "effects": [
+          "斜拍海面劈开旋涡暗流，替风浪中失控的渔船与商舟强行引航",
+          "借水波传导灼热暗劲，隔水震退偷袭船底的近海妖物"
         ],
-        "factions": [
-          "wy-v09-fac-015"
+        "risks": [
+          "在浅湾幼礁区全力下拍会沸水伤及鱼苗珊瑚，触犯南港海规必受重罚",
+          "掌焰外泄过盛容易烧焦自家木船船舷，反令船只进水失衡"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -683,7 +633,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "炽莲分水掌",
@@ -691,33 +641,21 @@
           "weight": 1
         },
         {
-          "key": "分水赤掌",
+          "key": "红莲分水掌",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "分水莲焰掌",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "涉入齐腰深的海潮中反复推掌劈浪，体察热劲与水势交错的回弹力道，避免火气外泄伤及自身经脉。",
-        "effects": [
-          "在水面劈出数丈平稳通道，护送失控渔舟与小筏脱离旋涡",
-          "近身掌劲附带滚烫水汽冲击，能有效震退袭船海兽"
-        ],
-        "risks": [
-          "浅水幼礁区全力下拍会震毁海底珊瑚栖息地，触犯护港戒律",
-          "连续劈出七掌以上会导致双臂经络酸胀滞涩，需温酒推拿化解"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_coral_whip_scroll",
       "title": "赤珊卷涛鞭诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.nangang_sailor_stele_quay",
       "faction_id": "wy-v09-fac-015",
@@ -726,21 +664,27 @@
       "activation": "keyword",
       "priority": 70,
       "realm_visibility": 2,
-      "summary_compact": "红莲无羁谷南港分支与赤珊长鞭水寨共传的金丹玄法鞭诀，挥火炼赤藤索套缆救人并绕海妖，顺风省元、逆风力散且忌狭舱施展。",
-      "content_core": "赤珊卷涛鞭诀由归墟南港红莲无羁谷分支与赤珊长鞭水寨共同传承，属金丹初期玄法。修习者多取火炼老赤藤或嵌入红珊碎珠的柔韧灵索为兵，挥鞭成圆时带起一圈热雾水帘，既能凌空缠住脱锚飘远的商船缆绳，也能在飓风巨浪里一鞭套牢落水船员腰际将其稳稳拉回甲板，对付体型庞大的水兽则专绕其鳍肢借浪倾覆。此鞭最重借风走圆：顺着海风画弧可省三成真元，若顶着强逆风硬甩直抽，鞭势立散十之三四。又因长鞭展开需留足两丈回旋空间，水寨向来禁止弟子在低矮狭窄的底舱内亮鞭，以免误伤舱柱与同伴。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.nangang_sailor_stele_quay",
-          "loc.nanman.guixu_shipyard_docks"
+      "summary_compact": "红莲南港分支与避瘴守涛剑亭共传的金丹玄法鞭诀，挥火炼赤藤索套缆救人缠海妖，顺风轻元、逆风力散且忌狭舱施展。",
+      "content_core": "南海火炼赤藤浸过海桐油编成的长鞭柔韧耐盐，抖腕间鞭梢炸出点点赤火星光，这便是红莲无羁谷南港分支与海防正道小宗避瘴守涛剑亭共传的金丹玄法赤珊卷涛鞭诀。南港望归人龙碑栈的防波青石堤上，常能见红莲弟子与剑亭剑修迎风合练，长鞭甩入十丈狂涛既能稳准套住断缆救回落水船工，也能顺势缠锁偷袭船尾的海妖鳃裂。这门鞭诀极吃海风顺逆：顺风借势挥出，一鞭少耗三成真元且余劲绵长；顶着逆风硬甩则力散难控，进了狭窄船舱更会缚手缚脚。金丹修士初参借风运火时，若一时心绪浮躁撞上问心滞碍，依前六境缓退律，尽可收鞭退回碑栈吹海风歇息，请同袍引灯调顺呼吸再练，切忌逞强硬冲伤及气海。商船鸣螺归港的傍晚，提壶热姜茶去碑栈慰劳两派守堤人，一招在狂浪里极顶用的套缆活结手势便能到手。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "持桐油火炼赤藤长鞭立于望归人龙碑栈防波堤，顺着海风练抖腕套缆与卷浪缠妖，心浮时按前六境缓退律收鞭调息。",
+        "effects": [
+          "顺风挥鞭少耗真元，十丈浪涛间精准套缆救人或拖回失控小艇",
+          "赤火星火沿鞭身传导，缠锁近海妖兽鳃裂与触须使其难以脱身"
         ],
-        "factions": [
-          "wy-v09-fac-015",
-          "sect.nanman.redcoral_whip_fleet"
+        "risks": [
+          "逆风强挥力散难控，狭窄船舱与密林地形中极易自缠手脚",
+          "心境浮躁仍硬催金丹火劲，易引动问心滞碍并反震气海"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -754,7 +698,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤珊卷涛鞭诀",
@@ -762,56 +706,50 @@
           "weight": 1
         },
         {
-          "key": "卷涛赤鞭",
+          "key": "赤藤卷涛鞭",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "卷涛鞭诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "立于南港高礁迎风甩动浸油赤藤长鞭，以腕力带出贴水圆弧，并常练抛索套木桩以求急难救人准确。",
-        "effects": [
-          "风浪中远距勾住脱锚船缆或套救落水船员，化险为夷",
-          "借水火圆劲缠困海兽肢节，限制其掀翻船只的冲势"
-        ],
-        "risks": [
-          "强逆风中硬甩长鞭极易泄力失准，耗元骤增",
-          "狭窄船舱与密林树冠下施展易被遮挡缠挂，反露破绽"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_reef_dance_blade",
       "title": "赤崖潮舞刀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.guixu_south_port",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 70,
       "realm_visibility": 2,
-      "summary_compact": "脱胎于赤崖潮舞碑韵律的金丹后期玄法长刀诀，七刀连绵合大潮起落，心气敞亮越战越活，憋郁怀恨硬催反致刀路滞涩。",
-      "content_core": "赤崖潮舞刀是南蛮红莲无羁谷以赤崖潮舞碑韵律演化的长刀玄法，须金丹后期修为方能挥洒自如。刀法共分七叠，起刀宽阔洒脱，步法合着南溟大潮涨落节拍，七刀一气连贯斩出，热风卷着碎浪能把漫港浓雾与海妖群同时劈开。与寻常苦大仇深的猛刀迥异，这路刀法专挑心性：施刀者心胸越敞亮痛快，刀光转向越圆活难测；倘若有人怀着阴郁怨气咬牙硬催，灵气会在刀脊处频频滞涩，连贯七刀往往断在第四叠，严重时甚至会震裂自身刀刃。因此谷中长老传刀前，多先拉弟子在赤崖酒肆喝茶看潮，等心头郁气散了才肯教招。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.guixu_south_port",
-          "loc.nanman.honglian_redcliff_tavern"
+      "summary_compact": "脱胎于赤崖潮舞韵律的金丹后期玄法长刀诀，丹穴采蜜护林舍弟子亦常兼修，七刀合潮起落，心气敞亮越战越活。",
+      "content_core": "归墟南港退潮后的浅滩与临海酒棚间，常有人伴着咸湿渔歌挥动长刀，这套脱胎于南蛮赤崖潮舞碑韵律的金丹后期玄法刀诀名唤赤崖潮舞刀。丹穴采蜜护林舍常有弟子押送灵蜜药筐赴南港交割换货，久而久之也从红莲水手处学来这套疏朗刀法，返程入林既能劈荆斩藤、惊退毒兽，又能活络常年沾染林瘴的滞涩气血。全诀共七刀，步随潮起、刃合潮落，前刀余势未老，后刀已借回浪腰劲顺势递出，最讲胸怀敞亮与随性欢愉，心气越舒展，刀路越灵动绵密；倘若憋着怨怼郁结硬催刀劲，反倒招招滞涩、震痛虎口。五域不少寿元渐长、微感岁月倦怠的高境修士，途经归墟南港时也会买柄钝木长刀，赤脚踩进浅滩跟着渔歌练上七招，借此稳住人间锚点、排解光阴麻木。夜市散场前若见谁提木刀踏浪独舞，坐到船舷上拍板伴奏一曲，舞毕多半能多出一位痛快酒友。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "赤足立于归墟南港退潮浅滩，听海潮拍岸与渔歌节拍演练七刀连绵，讲究胸臆舒展、刃随腰转而非咬牙硬砍。",
+        "effects": [
+          "七刀连绵相生合于潮汐起落，久战借势不衰，善破群兽围攻与林藤阻路",
+          "畅快行刀可疏通林瘴郁气，常被高境修士用作稳住人间锚点的定心旧习"
         ],
-        "factions": [
-          "wy-v09-fac-015",
-          "sect.nanman.honglian_port_escort_court"
+        "risks": [
+          "心怀憋郁怨怼硬催刀劲时，七刀衔接立呈滞涩，极易震伤虎口与肩胛",
+          "脱离明快节拍陷入死磕硬拼，刀势失去借浪巧劲便流于寻常砍劈"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -825,7 +763,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤崖潮舞刀",
@@ -833,56 +771,53 @@
           "weight": 1
         },
         {
-          "key": "潮舞长刀",
+          "key": "潮舞七刀",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "南港潮舞刀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "late",
-        "grade": "xuanfa",
-        "practice": "对照赤崖潮舞碑刻纹，伴随大潮起落声连贯演练七叠长刀，重在吐气舒畅、身随潮转。",
-        "effects": [
-          "七刀连绵气势充沛，擅长海面群战破浪斩开迷雾",
-          "借潮势卸开敌手刚猛压迫，在围攻中游走突围"
-        ],
-        "risks": [
-          "心境憋闷含怨时催动刀诀极易气机滞涩，连招中断反震虎口",
-          "大开大合的刀路耗费体力较快，无补给长战难以为继"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_warm_current_breath",
       "title": "暖眼藏莲吐纳法",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "secret.nanman.nangang_warm_current_sea_cave",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "B",
       "activation": "bound",
-      "priority": 65,
+      "priority": 58,
       "realm_visibility": 1,
-      "summary_compact": "红莲弟子借南港暖眼珊瑚海窟修持的筑基灵法水下闭气诀，含温焰于肺腑可深潜半时辰抗海寒，不解山林毒瘴且水下斗法时限减半。",
-      "content_core": "暖眼藏莲吐纳法是红莲无羁谷专供采捞沉船货箱与检修海底航标的弟子修习的水下内功，筑基中期即可入门，属灵法。修习者须在南港暖眼珊瑚海窟借海底地热温流引气入肺，将一团温和红焰稳稳含于胸腹之间，下潜深海后可维持半个时辰不必浮水换气，同时隔开刺骨海寒与深水重压。此法用途明确却绝非万能：它只抗海寒与水压，对南蛮山林间的湿毒瘴气毫无化解之功。另须留意，若在水下遭遇妖兽被迫催动剧烈斗法，肺腑藏焰会迅速消耗，闭气时限立时缩短过半，水手下潜前皆须系好浮标绳以防误算归期。",
-      "bind_json": {
-        "locations": [
-          "secret.nanman.nangang_warm_current_sea_cave",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "红莲弟子借南港暖眼海窟浅礁暖流修持的筑基灵法水下闭气诀，亦备录圣庭议事林，可深潜半时辰抗海寒并温养器魂。",
+      "content_core": "退大潮露出南港暖眼珊瑚海窟外围浅礁暖流带时，顺着红莲灯标潜进微温海水的筑基弟子，运的正是红莲无羁谷灵法水下闭气诀暖眼藏莲吐纳法。这套调息韵律揉合了南溟灵水妖族的潮汐吐纳古礼，早年已在万妖圣庭五大瑞兽长老议事林的外事司备案互传。潜海前将一缕温润心火敛藏于肺腑之间，令胸腔长存微温，便能在深海寒流里安稳闭气半个时辰，采拾避寒海珠或下潜检修沉锚；温焰循脉周流时，还能顺势温养贴身佩戴的本命灵器，防海底阴寒冻伤初生器魂。然其界限分明：只抗海寒、不解山林毒瘴，水下若动灵力斗法，闭气时限立刻减半；且筑基弟子严禁越过外围灯标，擅闯元婴修士才敢进出的深层主窟。领了南港灯牌随红莲采珠船出海，守住半时辰潮窗不越界，回舱烤干衣裳时向老舵手讨教肺腑含温的换气口诀，对方绝不藏私。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "退大潮时依红莲灯标潜入暖眼珊瑚海窟外围浅礁暖流带，合潮汐节律敛藏温焰于肺腑闭气，潮窗将尽即刻浮出。",
+        "effects": [
+          "肺腑含温可于冰冷海水深潜闭气半个时辰，抵御海底寒流侵体",
+          "体内微温循脉流转，顺势温养贴身本命灵器并护持初生器魂"
         ],
-        "factions": [
-          "wy-v09-fac-015"
+        "risks": [
+          "水下剧烈动用灵力斗法会使闭气时限减半，贪恋海底易被涨潮暗流卷困",
+          "仅能抗御海寒，不解山林湿热毒瘴，且筑基期严禁越标闯入元婴主窟"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "secret.nanman.nangang_warm_current_sea_cave"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -895,7 +830,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "暖眼藏莲吐纳法",
@@ -903,56 +838,50 @@
           "weight": 1
         },
         {
-          "key": "藏莲闭气法",
+          "key": "藏莲闭气诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "暖眼吐纳法",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "于暖眼珊瑚海窟浅水处浸身吐纳，将一缕温润魔火敛于胸腹而不外泄，逐步延长水下潜息时间。",
-        "effects": [
-          "深海潜行可维持半个时辰无需换气，便于打捞沉船与检修航标",
-          "护住脏腑抵御海底暗流寒气与常规水压"
-        ],
-        "risks": [
-          "对南蛮密林毒瘴与腐气无防御作用，不可误作避毒诀使用",
-          "水下剧烈动手会令藏焰急耗，闭气时间立刻减半"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_unfettered_sea_seal",
       "title": "无羁截浪印",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.guixu_south_port",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 82,
+      "priority": 80,
       "realm_visibility": 3,
-      "summary_compact": "红莲无羁谷护港堂主专修的元婴中期道法海印，双掌按海化赤莲纹分流百丈疯浪护外港堤岸，大潮后须连歇七日禁再动重印。",
-      "content_core": "无羁截浪印是南蛮红莲无羁谷船契堂与护港大修士镇守归墟南港的核心道法，须元婴中期修为方可成型。每逢秋飓挟百丈疯浪扑向商港民堤，施法者立于防波石矶，双掌合印朝海面沉沉压下，炽热魔元顺海底暗流铺展成十余丈宽的赤红莲瓣光纹，避开与海威正面死顶，巧借斜角热浪把整堵浪墙一分为二，导流向港口两侧无人外礁。此印耗费真元与神魂极巨，元婴中期以下强行结印往往印未成而人先脱力堕海。红莲谷明令：凡在大潮中催动重印护堤者，事后至少连歇七日调养丹田，期间即便遇海盗挑衅，也由副手出面处置而不得再结大印。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.guixu_south_port",
-          "loc.nanman.nangang_sailor_stele_quay"
+      "summary_compact": "红莲无羁谷护港堂主专修的元婴道法海印，与建木试炼林司共守南港汛期，按海化莲纹分流疯浪，大潮后须歇七日。",
+      "content_core": "夏秋飓风卷着百丈黑浪直扑归墟南港外堤时，唯有立在潮头双掌平按海面的红莲护港堂主，能以元婴中期道法海印无羁截浪印硬劈狂澜。此印由红莲无羁谷与万妖圣庭建木试炼林司在南港汛期联防中共参共护，历届南下入世试炼的灵水大妖亦曾观摩其分流疯浪的法度。结印刹那丹田心火与灵气倾泻而出，在浪脊化开一面数十丈宽的炽红莲纹光印，将疯浪劈作左右两股泄向深海，保住港内千百渔舟与沿岸商栈。重印过后施印者筋脉空乏，必须连歇七日温养丹田，严禁期内再动重印。更要紧的是，按海瞬间心火剧烈外涌，合灵台相契界限既能与并肩守堤的挚友或联防大妖刹那共振借力，也最怕外人趁隙窥测灵台破绽，故施印须由信得过同袍护住背后。飓风挂起警螺的夜里，留在外港帮渔户加固缆桩、传递油灯，站在高堤上便能亲眼见证红莲堂主与妖族护港使联手按海的壮阔气象。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "yuanying",
+        "grade": "daofa",
+        "practice": "夏秋汛期立于归墟南港外堤观潮运印，以元婴灵力合炽烈心火双掌按海，常与建木试炼林司联防妖修演练共振借力。",
+        "effects": [
+          "双掌按海化开数十丈炽红莲纹光印，将百丈疯浪分流泄向深海护住港堤",
+          "危急守堤时可与相契同袍或联防大妖刹那灵台共振，倍增截浪稳堤之力"
         ],
-        "factions": [
-          "wy-v09-fac-015",
-          "sect.nanman.honglian_port_escort_court"
+        "risks": [
+          "大潮施印后筋脉空乏，必须连歇七日温养，强行再动重印必损元婴",
+          "结印刹那心火大盛外透，若背后无信得过同袍护法，易遭外敌窥测灵台破绽"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -966,7 +895,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "无羁截浪印",
@@ -974,62 +903,50 @@
           "weight": 1
         },
         {
-          "key": "截浪莲印",
+          "key": "红莲截浪印",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "护港截浪印",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "南港船契堂锁箱中夹着半幅旧年航录，写明多年前某场百年罕见的远洋黑潮夜里，老谷主独力压印几近溃散时，极深海底忽然回涌一股沉厚温流，稳稳托住了残缺的印脚；谷内长老揣测南溟深沟底下卧着古老镇海机关，却一直守口不向商帮船客提及。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "yuanying",
-        "entryPhase": "middle",
-        "grade": "daofa",
-        "practice": "于汛期大潮来临前观海纹走向，将炽热灵光按斜角铺入水面练习分流劲道，戒除硬碰硬的蛮压习气。",
-        "effects": [
-          "在海面铺开赤红莲瓣光纹，将扑港狂浪斜向分流至外礁",
-          "在海战中稳住己方云舟群水域，阻断海妖借浪掀船"
-        ],
-        "risks": [
-          "真元与神魂消耗极大，境界不足者强催易当场脱力坠海",
-          "连动重印不歇七日会伤及丹田经络，引发燥火反噬"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.honglian_crimson_tide_dominion",
       "title": "红莲焚海大诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.nanming_sea_altar",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 84,
+      "priority": 86,
       "realm_visibility": 5,
-      "summary_compact": "红莲无羁谷炼虚期仙法极传，炽焰铺海退兽潮并破极寒诡雾撑开十里晴空，极易引动傲气燥火，出招后须静听清泉潮声三日。",
-      "content_core": "红莲焚海大诀是南蛮红莲无羁谷极少数炼虚以上宿老方得获授的仙法大诀，传法前提苛刻：不仅要渡过三次以上外海生死巨劫，更须经长老会公议确证生平未曾欺凌弱小渔户。诀成施展之际，炽红魔元铺展海面，令数十里潮水蒸腾热雾，一举逼退失智深海妖潮，亦能在外海极寒诡雾压境时撑开方圆十里明朗晴空，为迷航云舟照出归港航道。此诀虽气象磅礴，反噬却来得刁钻：漫海烈焰极易点燃施法者胸中傲气与浮火，战后若不立刻撤回谷中清泉边静坐听潮三日，便会整夜灵台滚烫、难入静境，久而久之必误道途。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.nanming_sea_altar",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "南蛮红莲无羁谷炼虚期仙法极传，借南溟海坛潮热铺焰十里，退兽潮、破极寒诡雾护航商舟，忌滥伤生灵且出招后须静听清泉潮声三日敛燥。",
+      "content_core": "红莲焚海大诀是南蛮红莲无羁谷炼虚期镇谷仙法，起势依托归墟南港西端南溟神祭坛珊瑚礁高台的潮汐地热。每逢大暑飓雨或远海极寒诡雾逼近南溟航道，修成此诀的真传踏浪而起，引丹田赤焰顺浪脊铺展十里，蒸散冻雾、逼退失智海兽潮，给返港商船与渔筏撑出一片干爽晴空，海面只留咸湿热汽与灼红莲影。谷中与南蛮采药织锦诗礼世家素有护海互助旧约，门人常将余火焙干的粗海盐送去药坊烘草，也借世家云锦与清茶泄去体内火毒。此诀规矩极严，只许护航破雾、驱兽开道，严禁焚毁珊瑚渔场或压迫商旅；若有人恃火逞凶、残害生灵，立逐谷籍并押赴幽冥照心镜前共情静修。全力铺海极易勾动傲气燥火，收招后须卸兵登岸，辅以檐雨息莲心诀静听清泉潮声三日。游历炼虚修士若在大暑素祭前后往神祭坛添一盏引航素灯，偶可观见谷中长老演法遗留的半尺莲形水痕，参悟烈焰不灼海水的分寸。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "lianxu",
+        "grade": "xianfa",
+        "practice": "炼虚期真传于南溟神祭坛礁坪迎潮吐纳，以神识合海潮起伏温养赤莲心火，先练控焰贴水三寸不沸，再循潮汐地热逐层拓宽火势。",
+        "effects": [
+          "赤焰顺浪脊铺海十里，迅疾驱散远海极寒诡雾并撑开航道晴空",
+          "炽热莲纹威压可逼退扑港的失智海兽潮，护住商舟与近岸渔筏",
+          "收束余火可焙干潮湿灵药或烘干船舱浸水，兼顾海港民生所需"
         ],
-        "factions": [
-          "wy-v09-fac-015"
+        "risks": [
+          "全力铺海后极易引动心头傲气与脏腑燥火，须卸兵静听清泉潮声三日平息",
+          "失手纵火伤及渔场珊瑚或滥杀生灵，将触犯谷规并移送照心镜裁决"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1042,7 +959,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "红莲焚海大诀",
@@ -1052,55 +969,48 @@
         {
           "key": "焚海红莲诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
+        },
+        {
+          "key": "红莲铺海法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "lianxu",
-        "entryPhase": "early",
-        "grade": "xianfa",
-        "practice": "于南溟祭坛外海独观朝霞映潮，以炼虚神念统御水火沸腾而不伤海底生灵，须先过心性公议方可受传。",
-        "effects": [
-          "蒸发数十里海面成炽热雾墙，阻退大规模失智海兽潮",
-          "驱散逼近港口的极寒诡雾，撑开方圆十里晴空引渡迷航舟队"
-        ],
-        "risks": [
-          "极易助长胸中傲气与浮躁燥火，导致收功后彻夜灵台灼痛",
-          "出招后三日内若未入清泉静息听潮，易酿成严重心火失衡"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.niming_righteous_saber",
       "title": "逆命义刀诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.guyan_damo_kezhan",
       "faction_id": "sect.xihuang.redrock_sandblade_camp",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 73,
+      "priority": 74,
       "realm_visibility": 1,
-      "summary_compact": "西荒逆命义刀一脉与红岩赤刃营侠魔共修的筑基灵法护镖刀，前三式猛烈专断劫匪兵刃与妖兽腿筋，久战力竭故讲究护人脱险即收。",
-      "content_core": "逆命义刀诀流传于西荒孤烟大漠客栈周遭，由寒门逆命刀客与红岩赤刃营侠魔在百年护镖生涯中合创，筑基初期可修，属灵法。此刀不讲究门派仪轨，专挑实在招式：起手三刀借胸中一口不屈热气迅猛劈出，第一刀削劫匪兵刃、第二刀贴地扫荒兽腿筋、第三刀回身封退路，只为帮星驼商队与凡民盐米车撕开生路。刀谱里白纸黑字写着自知之明：全诀最凌厉的劲道全押在前三式，一旦拖成半个时辰以上的耗战，魔元后继乏力，极易被耐力长的对手反制。故逆命义刀行规从不鼓励死磕到底，护住人和货顺利冲出险谷便立刻鸣哨收刀。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.guyan_damo_kezhan",
-          "loc.xihuang.xingtuo_sandao_bujizhan"
+      "summary_compact": "西荒红岩赤刃营与逆命刀客共修的筑基灵法护镖刀，前三式猛烈专断劫匪兵刃与荒兽腿筋，久战力竭故铁律护人脱险即收，入栈不拔兵。",
+      "content_core": "黄昏胡杨直烟自孤烟大漠客栈屋顶升起时，西侧赤谷常飘来磨刀蘸油的沙沙脆响，那是红岩赤刃营与逆命刀客在温习筑基期灵法护镖刀，名曰逆命义刀诀。此刀脱胎于星驼险段护镖实斗，摒弃繁复花招，全凭前三刀的一往无前定胜负：首刀沉肩劈风截断流矢，次刀裹赤红心火崩碎劫匪兵刃，三刀贴地横扫斩断荒原凶兽腿筋，专为盐米凡民车队与小商队硬生生劈开生路。因前几式催火极猛，久战则气血空虚、刀势散乱，营中立下护得镖车脱险便立刻收刀撤步的铁规，绝不逞勇追杀。刀客进了孤烟客栈大门，纵有旧怨也须将刀连鞘反扣桌沿，恪守桌前不拔兵、醉后不伤人旧约；冬至寒夜返营，众人于檐下点亮青灯温酒，借红尘暖意化去刀锋余煞。往来游历者若愿随队押一趟三成市价的义镖，风沙夜同守篝火，老镖头常肯倾囊点拨前三刀的沉腕吐息窍门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期修者于黄昏沙坪背风立桩，先练沉腕劈沙稳住下盘，再以丹田烈火贯注前三刀发力，每日收刀后静坐调息防气血虚耗。",
+        "effects": [
+          "前三刀刚猛迅疾，专克劫匪兵刃、流矢与荒原凶兽扑击",
+          "在星驼险段狭道可迅速劈出退路，掩护凡民盐米车队脱险",
+          "顺沙势借风挥斩时，热浪可震散沙匪扬起的迷眼毒尘"
         ],
-        "factions": [
-          "sect.xihuang.redrock_sandblade_camp",
-          "sect.global.four_domains_mo_post_network"
+        "risks": [
+          "前段爆发极耗元气，缠斗超过十余息便气息涣散、后力不继",
+          "若战后贪杀恋战，燥烈刀意易反冲心脉，须及时赴绿洲冷泉退火"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1113,7 +1023,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "逆命义刀诀",
@@ -1121,33 +1031,21 @@
           "weight": 1
         },
         {
-          "key": "逆命义刀",
+          "key": "逆命刀法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
+        },
+        {
+          "key": "赤刃护镖刀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "持厚背沙刀在风沙道上反复演练起手连斩三式与护车撤步，重点打磨刹那提气与见机撤离的决断。",
-        "effects": [
-          "前三刀爆发迅猛，专擅截断劫道歹徒兵刃与拦路妖兽攻势",
-          "招式不挑刀材，寻常精铁厚刀亦可催出炽热破风刀芒"
-        ],
-        "risks": [
-          "劲道集中于前三式，陷入持久拉锯战时灵力接续困难",
-          "恋战贪功硬拼第四刀往后极易门户大开遭人反击"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.earthfire_furnace_fist",
       "title": "地火淬骨拳",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.danxia_huoyu_kuangji",
       "faction_id": "sect.xihuang.scarlet_furnace_fist_sect",
@@ -1156,21 +1054,27 @@
       "activation": "keyword",
       "priority": 64,
       "realm_visibility": 1,
-      "summary_compact": "丹霞岭炎炉赤拳门矿工侠魔所创的筑基中期灵法体修拳，借地热锻肩背可撑塌方木梁，费粮伤肤且双手厚茧难做精细活计。",
-      "content_core": "地火淬骨拳出自西荒千灯丹霞岭火玉矿集南坡的炎炉赤拳门，由常年下井采矿的体修魔门所创，筑基中期可修，属灵法。门人每日借地热矿洞的燥温灵气熬炼双肩、背肌与十指，拳路沉实笨重却劲透岩石，平日既能徒手搬运千斤火玉原石，更在矿洞塌方之际屡屡用来硬撑断梁、把受困矿工一个个托出井口。临敌动手时，拳风带着烤焦砾石的热气，专克轻浮花哨的身法。代价极实在：修此拳者气血消耗奇大，每顿饭量是常人三倍且须常备粗补草药，加之双掌常年结满干裂硬茧，穿针、画细符或拨弄琴弦这类精细活计一律做不来。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.danxia_huoyu_kuangji",
-          "loc.xihuang.shenhuo_wenquan_tangjie"
+      "summary_compact": "西荒丹霞火玉矿集炎炉赤拳门矿工侠魔创制的筑基灵法体修拳，借地热锻肩背可撑塌方木梁，费粮伤肤且双掌厚茧难做精细活计。",
+      "content_core": "千灯丹霞岭东麓的丹霞火玉矿集终日回荡着铁镐击石声，南坡炎炉赤拳门的矿工侠魔就着地热矿道的暖风，锤炼出这门筑基期灵法体修拳，唤作地火淬骨拳。练拳选在通风的废旧红岩矿道口，修者赤膊扎稳宽马步，引地下渗出的温热火脉气沉丹田，再一寸寸揉打肩胛、脊柱与双肘。炼成之后皮肉耐烫、肩背硬过熟铁，坑道一旦发生碎石塌方，拳师能以血肉脊背生生顶住千斤圆木，护住凡人矿工安全撤离巷道。此拳代价实打实摆在明面：极耗气血口粮，练完一趟须吞两大海碗滚烫羊肉粟米粥补元；长年借火淬打致掌背赤红起厚茧，难握绣针也干不了精雕细琢的巧活。门规铁令护脉轮采、绝不借拳力强掘地肺，平日切磋效仿东苍千镜水国对剑饮酒的雅风，只较劲力不损根基，收拳便同饮大碗凉茶。行客若在矿集帮手检修坑道木撑，常可换得老矿头亲授一堂引地热淬肩的实操门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期体修于通风地热矿道口赤膊扎桩，借赤岩余温缓慢拍打肩背肘腕，配厚实肉粥补益气血，忌贪猛引地火灼伤骨髓。",
+        "effects": [
+          "大幅夯实肩背脊柱筋骨，矿井塌方时可硬撑千斤木梁救人脱险",
+          "皮肤耐受红岩高温与火星飞溅，适宜在炼矿炉铺及炎热坑道久作",
+          "近身贴靠出拳沉重稳实，能震开矿道滚石与扑袭的低阶岩兽"
         ],
-        "factions": [
-          "sect.xihuang.scarlet_furnace_fist_sect"
+        "risks": [
+          "极耗日常气血与口粮，补给不足时强练易致瘦削内亏",
+          "双掌常年结厚硬赤茧，触觉迟钝，难胜任绘符、雕玉等精细活计"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1183,7 +1087,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "地火淬骨拳",
@@ -1191,56 +1095,50 @@
           "weight": 1
         },
         {
+          "key": "淬骨矿拳",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
           "key": "炎炉赤拳",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "于地热矿巷托举火玉石锁并击打热砂袋，以深长吐纳将地火余温引遍肩背与拳骨。",
-        "effects": [
-          "大幅增强双肩与双臂承重力，矿井救险时可徒手撑住塌落木石",
-          "近身重拳炽热沉雄，可震散低阶护体罡气"
-        ],
-        "risks": [
-          "气血损耗高，缺粮少药时强练容易亏空元气",
-          "双掌皮肤粗厚燥裂，无法兼修精细制符、抚琴或刺绣巧艺"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.fireboat_ranger_oar",
       "title": "火舟侠门燃篙破浪诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
       "faction_id": "sect.nanman.cuijiang_flame_raft_guild",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 74,
       "realm_visibility": 1,
       "summary_compact": "南蛮火舟侠门与翠江燃篙帮同源的筑基灵法篙战诀，铁头竹篙燃赤焰稳渡洪峰药筏并退水妖，满载干药船舱禁催全火防引燃货垛。",
-      "content_core": "火舟侠门燃篙破浪诀由南蛮水上火舟侠门与灵渊翠江燃篙帮共同承传，筑基初期可修，属灵法。门人以铁头老竹篙或火漆硬木长桨为兵，将炽热魔元灌至篙尖，激起一簇暴雨浇不灭的橘红火焰。险滩洪峰暴涨时，一篙点入激流，借水火相激的反推力便能把打横倾覆的运药竹筏强行掰正；遇拦江水妖抢船，则可点水腾身以燃篙连点其眼吻将其逼退。帮规对火候管得极严：这簇篙焰虽无惧风雨，却严禁在堆满干草药材与桐油桶的船舱内催动全火，一旦火星溅落货垛，整船生计顷刻化灰，违者须自掏腰包赔足货损。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.cuijiang_bamboo_raft_pier",
-          "loc.nanman.cuijiang_terraced_waterlanes"
+      "content_core": "灵渊翠江由峡入阔处险滩密布，翠江竹筏总埠下游石岸边，火舟侠门与翠江燃篙帮世代传习这门筑基期灵法篙战诀。帮中汉子手执桐油浸透、铁箍包头的老楠竹长篙，梅雨洪峰翻涌、暗礁难辨之际，将一缕炽烈赤焰顺双臂灌入铁头。篙尖点触江底青石，热劲激得江水闷响炸开白沫，借这股反推巧力既能把载满药材与行客的大竹筏稳稳拨出漩涡，又能挥篙甩出火弧，惊退伺机掀筏的失智水妖。诀法边界分明：船舱堆满干草药、云锦或油纸货垛时，行规严禁催动全火，只留三成暗劲点礁稳舵，防火星溅落烧毁整船货计；遇上急滩翻筏，铁律救人优先于捞货，赔清脚钱也绝不弃客不顾。冬日江雾漫岸，燃篙帮在总埠木桩点亮防风青灯，那份替夜航孤客照路的暖意，正应和东苍青霄山门冬夜添灯的厚道旧举。旅人若肯在汛期帮老筏工听江声辨暗礁，收工后围火烤笋饮米酒时，常能得授几手稳身借浪的撑篙步法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期修者踏浮木立于翠江浅滩，听水声练稳下盘，以浸桐油铁头楠竹篙反复演练点石导火与收焰留余三成火候。",
+        "effects": [
+          "铁头竹篙引赤焰点礁借力，洪峰急流中稳住大型客货竹筏不偏航",
+          "挥篙荡出灼热水汽与赤焰弧光，驱退潜伏暗涡的失智水妖",
+          "雨夜浓雾穿峡时可微燃篙尖作号灯，替前后同行船队照路报讯"
         ],
-        "factions": [
-          "sect.nanman.cuijiang_flame_raft_guild"
+        "risks": [
+          "满载干草药、油布与云锦时催动全火极易引燃货垛，帮规严禁逾矩",
+          "脱离江河激流于旱地施展，长篙笨重且无水汽反推，战力大幅折损"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1253,7 +1151,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "火舟侠门燃篙破浪诀",
@@ -1261,61 +1159,50 @@
           "weight": 1
         },
         {
-          "key": "火舟燃篙诀",
+          "key": "燃篙破浪诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "火舟侠门",
+          "key": "翠江燃篙诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "于翠江下游急滩持铁头赤竹篙逆流撑筏，练熟将魔火稳稳束在篙尖三寸而不蔓延烤焦竹身。",
-        "effects": [
-          "洪峰激流中借水火反推力稳正药筏与小舟，护人优先脱险",
-          "暴雨江面点水腾身，以不灭赤焰震退拦江袭舟水妖"
-        ],
-        "risks": [
-          "在满载干药材或油桶的舱面催动全火极易引燃船货",
-          "竹篙受热过度未及时蘸水冷却，数回合后即会脆裂折断"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.crimson_vine_miasma_blade",
       "title": "赤藤斩瘴刀法",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.jumang_vine_market",
       "faction_id": "sect.nanman.crimson_vine_blade_hamlet",
       "alignment": "mo",
       "importance": "B",
       "activation": "keyword",
-      "priority": 63,
+      "priority": 64,
       "realm_visibility": 0,
-      "summary_compact": "句芒林外缘绛藤斩瘴寨侠魔专修的炼气后期凡法辟路刀，涂赤藤油催热风散湿重山瘴，不斩高阶无形毒丝且刀口易钝须常磨。",
-      "content_core": "赤藤斩瘴刀法是南蛮句芒林外缘绛藤斩瘴寨侠魔为雨季采药队辟路而创的凡法刀诀，炼气后期即可掌握。用刀前须在宽背砍山刀上抹一层炒熟的赤藤籽油，再灌入微热魔元，每斜劈一刀便带出干燥热浪，把林间贴地聚拢的湿冷白瘴冲开一条可供喘息的窄道，顺手削断拦路荆棘与毒藤。此刀实用接地气，但寨里老刀客从不吹嘘它能克百毒：热风只散自然湿瘴与低阶毒雾，遇上高阶毒修暗布的无形寒毒细丝完全斩不断。另因热元反复烤炙刃口，连劈半日刀锋卷钝极快，出林行路者腰间必挂青石磨刀块随时修刃。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.jumang_vine_market",
-          "loc.nanman.qingming_shanshen_col"
+      "summary_compact": "南蛮句芒林外缘绛藤斩瘴寨侠魔专修的炼气期凡法辟路刀，涂赤藤油催热风散湿重山瘴，不斩高阶无形毒丝且刀口易钝须常磨。",
+      "content_core": "句芒银苔藤桥早市晨雾未散、鲜菌与药茶香正浓时，外缘赤岩藤崖上的绛藤斩瘴寨刀客便开始擦拭宽背柴刀。寨中专修的赤藤斩瘴刀法是一门踏实管用的炼气期凡法辟路刀：出山前先将赤藤籽冷榨的红油匀涂刃面，入林遇上沉闷湿冷的山瘴毒雾，催动一缕炼气微火引燃薄油，宽刃顺势横劈带起热风与草木焦香，生生撕开一条清爽小径，护送采药队与彩云山民平安过林。此刀门道浅显易学，局限也摆得明明白白：仅散寻常湿重山瘴，遇上高阶毒虫或妖兽吐出的无形毒丝便斩不断，切不可凭勇硬闯密林深处；且红油炙烤铁刃伤钢口，砍完半日山道刃口必卷钝发暗，回寨非得浸清水蘸细砂石重磨不可。寨规立明护林撒种旧训，斩断枯藤后须顺手播下新籽，遇心浮气躁时则静坐饮茶听弦，暗合东苍云裳倾心阙清琴抚燥的雅意。游历散修赶早市时拿一块耐热磨刀石换半葫芦赤藤油，常能跟寨中刀客讨教几招辨风辟瘴的实用刀路。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "初入炼气修者以宽背柴刀涂薄层赤藤油，借微火催风反复练习顺风斜劈与回刃收焰，收刀后必清水洗油、细石磨刃。",
+        "effects": [
+          "刃面赤藤油遇微火生发温热草木气流，迅速劈散湿重山瘴与晨间毒雾",
+          "顺藤道斩除挡路枯蔓与腐枝，替采药队和山民清出安稳林径",
+          "刀路朴实耗元甚少，炼气后期亦可连劈数里林路不至脱力"
         ],
-        "factions": [
-          "sect.nanman.crimson_vine_blade_hamlet"
+        "risks": [
+          "仅破寻常有形山瘴，对高阶妖兽或剧毒灵虫吐出的无形毒丝全无克制",
+          "赤藤油炙刃极损钢口，半日辟路后刀锋易钝卷刃，疏于打磨则难再出风"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1328,7 +1215,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤藤斩瘴刀法",
@@ -1336,57 +1223,50 @@
           "weight": 1
         },
         {
-          "key": "斩瘴藤刀",
+          "key": "斩瘴柴刀法",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
+        },
+        {
+          "key": "赤藤辟路刀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "lianqi",
-        "entryPhase": "late",
-        "grade": "fanfa",
-        "practice": "以赤藤油拭刀，在晨雾弥漫的林坡练习斜劈扇风之势，同时练就遇幼苗绕刃留根的收刀准头。",
-        "effects": [
-          "劈出干燥热风吹散雨季密林湿瘴，替采药队伍开辟安全通道",
-          "迅速斩断缠脚荆棘与低阶毒藤，兼顾开路与近身自保"
-        ],
-        "risks": [
-          "无法截断高阶毒修设下的无形细丝毒禁",
-          "热元烤刃极耗铁质，连砍半日刀口卷钝需随时停下磨刀"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.qingxi_nightlight_sword",
       "title": "青溪照夜剑馆残灯剑诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.qingxi_book_city",
       "faction_id": "sect.dongcang.inkfrost_blade_manor",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 74,
+      "priority": 75,
       "realm_visibility": 2,
-      "summary_compact": "东苍青溪照夜剑馆侠魔秘传的金丹玄法细剑诀，剑光暗红如夜巷残灯专攻影隙截匪护卷，烈日阔道威势大减，馆规严禁亮剑示威。",
-      "content_core": "青溪照夜剑馆残灯剑诀是东苍青溪书城一带重诺侠魔小门青溪照夜剑馆的镇馆玄法，常与邻近青竹古镇墨霜短刃庄互换护书心得，须金丹初期修为方可入门。剑馆弟子执窄锋乌铁剑，运功时剑身仅泛豆大暗红微芒，如深夜书巷檐下未熄的纸灯，不求白日炫目，专攻街巷灯影交界处的视线盲区，三步闪身截杀劫书剪径的夜匪。这套剑诀极度依赖夜色与借影步法，若在烈日当空的开阔官道正面对阵，暗芒无处藏锋，威力会减损三成以上。剑馆门匾后刻着死约：剑只为护孤本与解故友急难出鞘，凡平白拔剑吓唬书生匠户者，立废馆籍。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qingxi_book_city",
-          "loc.dongcang.qingzhu_paper_town"
+      "summary_compact": "东苍青溪照夜剑馆与墨霜短刃庄合传的金丹玄法细剑诀，剑光暗红如夜巷残灯专攻影隙截匪护卷，烈日阔道威势大减，馆规严禁亮剑示威。",
+      "content_core": "青溪书城清溪贯巷、松墨常润，城郊墨霜短刃庄与城内青溪照夜剑馆的侠魔同气连枝，合传这门金丹期玄法细剑诀。白日里门人多在溪畔捣竹抄纸、研墨装裱，待入夜受托护送珍本孤籍与名家书画穿行深巷时，才在袖底按稳乌鞘细剑。残灯剑诀不求雷霆声势，拔剑瞬间刃尖只吐出一豆暗红微芒，活脱深夜书肆檐角将熄未熄的残灯火苗。剑路专贴湿青石墙与檐影夹角斜出，无声挑落潜伏贼徒的暗器绊索，逼退觊觎古卷的宵小，却连木箱外覆的油纸也不惊动半分。此诀短板同样清晰：极赖夜色窄巷与廊柱暗影藏势，若置身烈日当空的阔道或旷野，暗红剑芒尽失遮掩，威力大减且不擅正面硬接重兵。馆中严立清规，严禁在书城酒肆拔剑示威、欺压寒门学子，习剑者更须涵养收放有度的气量，如西荒镇岳与赤霄岁末赠酒般止戈存敬。游历者若在雨夜帮书肆核校孤本或护送书箱过桥，偶有青袍剑客递来纸灯，顺势指点三式贴影截剑的起手腕法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期剑修入夜于窄巷檐影下独悬一盏孤灯练剑，练至剑尖暗红微芒与灯影合而不散，腕转无声、收发不惊尘墨。",
+        "effects": [
+          "暗红细剑芒借夜巷墙影掩藏轨迹，专攻影隙截断暗器与绊索",
+          "出剑极静极稳，近身护送孤本典籍与书画箱笼时不损纸墨",
+          "三式回灯点穴劲巧，可点麻贼徒手腕令其弃兵而不致闹市见血"
         ],
-        "factions": [
-          "sect.dongcang.inkfrost_blade_manor",
-          "wy-v09-fac-013"
+        "risks": [
+          "极度依赖夜色与狭窄巷影，烈日旷野下失去藏锋之利，威势大减",
+          "细剑质轻不耐重击，强撼重锤阔斧易遭震裂剑身、反伤经脉"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1399,7 +1279,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青溪照夜剑馆残灯剑诀",
@@ -1407,38 +1287,21 @@
           "weight": 1
         },
         {
-          "key": "青溪照夜剑馆",
+          "key": "残灯剑诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "残灯细剑诀",
+          "key": "照夜残灯剑",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "夜深在书城廊檐灯影间持乌铁细剑练借影错步，将炽热剑气敛成微红一点聚于剑尖。",
-        "effects": [
-          "夜巷与昏暗廊道中剑路隐蔽难测，擅长闪电截断劫匪攻势",
-          "剑气收束精微，打斗时不波及身旁书匣与寻常民宅木柱"
-        ],
-        "risks": [
-          "白昼强光开阔地难以隐锋，正面硬撼重兵明显吃亏",
-          "长时紧绷眼力在暗处寻隙，收功后易头晕目涩"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.bamboo_wind_intercept_sword",
       "title": "听竹截风剑",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.qingzhu_paper_town",
       "faction_id": "sect.dongcang.bamboo_shadow_sword_hermitage",
@@ -1447,21 +1310,27 @@
       "activation": "keyword",
       "priority": 65,
       "realm_visibility": 1,
-      "summary_compact": "东苍翠影听风剑庵侠魔所修的筑基中期灵法快剑，听竹风辨位挑偏暗器重剑，雷雨噪杂易乱耳力且不擅硬撼重锤。",
-      "content_core": "听竹截风剑是东苍扶风青原翠影听风剑庵传授的灵法短快剑诀，筑基中期可修。剑庵侠魔常年栖身竹海深处，练剑不倚蛮力压人，专借竹叶摇曳与穿林风声捕捉对手移动方位，剑尖微抖一挑，顺势把飞来的暗器、袖箭或凌厉剑锋拨偏寸许。整套剑招短促利落，剑气带一分温热内火，冬夜巡乡顺手替孤寡老屋补瓦放炭时也能驱寒护手。此剑的短板十分直观：极倚重耳力听风，遇上狂雷暴雨或喧闹集市，风声被巨响掩盖，截招准头便大打折扣；且剑身偏轻，遇上西荒重锤或大斧全力砸下，只能闪身避让而不可硬架。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qingzhu_paper_town",
-          "loc.dongcang.youyue_dark_peak_rim"
+      "summary_compact": "东苍翠影听风剑庵侠魔所修的筑基灵法快剑，听竹风辨位挑偏暗器重剑，雷雨噪杂易乱耳力且不擅硬撼重锤。",
+      "content_core": "青竹造纸古镇清溪边水力碓臼昼夜捣着竹浆，镇外深竹林里的翠影听风剑庵侠魔便伴着竹涛碓声，练就了筑基期灵法快剑听竹截风剑。修习此剑不急着挥刃，先闭目静立竹径听风，练到能在千竿竹叶摩擦与流水淙淙里，清晰辨出半息风压异动。一旦遇敌偷袭，手腕顺风一折，剑锋如韧竹受压骤弹，专以巧劲截偏飞镖暗器、擦开劈面重剑的侧锋，化险于毫秒之间。剑庵门风外冷内暖，严冬大雪压竹时，弟子常悄然下山替孤寡老屋补瓦放炭，放完炭包便隐入竹影不留姓名。快剑局限甚明：雷雨大作、瀑声雷声轰鸣噪杂时，耳力极易受扰而漏判风隙；剑势偏轻巧，若与巨斧重锤硬碰硬，虎口立震出血。庵规严禁在竹林喧哗私斗或乱斩春笋，连出快剑后亦须依清溪静坐吐纳泄燥，暗合西荒赤原战后绿洲退火营规的收心之理。旅人在古镇学抄宣纸、顺手帮老纸匠码齐晒干纸页后，偶能遇上路过的冷面剑客，获点拨两句听风卸力的步法窍门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期剑修于竹林溪畔闭目听叶辨风，每日先听竹涛半个时辰定神，再以细韧长剑演练顺风侧挑与借力卸锋。",
+        "effects": [
+          "凭耳力察知半息风向异动，于林间狭路精准截偏暗器飞针",
+          "剑势柔韧如青竹回弹，善以轻巧侧锋卸开重剑劈砍劲力",
+          "夜行林道与雪径巡守时，借听风识路可提前避开伏兵与落枝"
         ],
-        "factions": [
-          "sect.dongcang.bamboo_shadow_sword_hermitage"
+        "risks": [
+          "雷雨狂风或闹市瀑声噪杂时耳力受扰，辨位准度骤降",
+          "剑体轻细不擅硬撼重锤巨斧，强接蛮力极易震伤腕骨虎口"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1474,7 +1343,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "听竹截风剑",
@@ -1482,56 +1351,50 @@
           "weight": 1
         },
         {
-          "key": "翠影截风剑",
+          "key": "截风竹剑",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "听风截剑诀",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "闭目立于竹海风口听枝叶拂动辨别抛石来向，以窄剑轻挑卸力，练出先听后动的快截反应。",
-        "effects": [
-          "在林间与夜路精准挑飞暗器并偏转贴身快剑攻势",
-          "出手干脆收剑极快，兼有微温内火防冬夜指节僵冷"
-        ],
-        "risks": [
-          "雷鸣暴雨或极度嘈杂环境中耳力受扰，截招容易失准",
-          "剑体轻巧缺乏硬格底气，难以正面招架重锤巨戟猛砸"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.eastwave_unfettered_strike",
       "title": "东浪破礁掌",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.tingtao_gallery_street",
       "faction_id": "sect.dongcang.eastwave_unfettered_hall",
       "alignment": "mo",
       "importance": "B",
       "activation": "keyword",
-      "priority": 64,
+      "priority": 65,
       "realm_visibility": 1,
-      "summary_compact": "听涛城东浪无拘堂与红莲海客切磋演化的筑基后期灵法水岸掌，摇晃渔船上稳重心驱海兽，离水内陆耗元倍增且动静大难隐行藏。",
-      "content_core": "东浪破礁掌由东苍听涛城画舫街尾的东浪无拘堂所创，早年吸收了南蛮红莲无羁谷海客的踏潮心得，筑基后期可修，属灵法。堂中侠魔替小渔船押运鲜货出海，在湿滑剧烈晃动的船板上与近礁失智海兽交锋，练出借海潮推涌之势连环叠掌的绝活。一掌拍出，热劲与湿润海风撞出闷雷响声，能把扒住船舷的海兽震回浪里而不震散自家船板，收功后弟子多用温淡水洗净掌间海盐免生燥痒。此掌极吃水土：离了咸湿海风与水面借势，到了干旱内陆城池强行连拍，真元耗费足足翻倍；加之出掌声响沉闷响亮，丝毫不适合夜行潜伏或隐匿身形。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.tingtao_gallery_street",
-          "loc.dongcang.tingtao_port_city"
+      "summary_compact": "听涛城东浪无拘堂与南蛮红莲海客切磋演化的筑基灵法水岸掌，摇晃渔船上稳重心驱海兽，离水内陆耗元倍增且动静大难隐行藏。",
+      "content_core": "听涛城西听涛画舫街尾的湿滑礁坪上，海风常卷着咸雾与矿彩颜料香。东浪无拘堂的水战侠魔与乘船北来的南蛮红莲海客礁坪切磋，化用红莲乘潮借势之理，演化出筑基期灵法水岸掌法东浪破礁掌。出掌先合潮涌节拍，双足真元牢牢吸住摇晃的渔船甲板或青苔暗礁，旋即腰胯拧转，掌风裹挟温热赤劲与扑面水花轰然拍出。浪墙轰鸣碎成白沫，既能在骤雨大浪中压稳险些倾覆的小渔船，又能一掌震退趁夜撞船的失智近礁海兽。此掌极倚重近海湿气与浪势相助，一旦远赴干燥内陆，同等掌力所耗真元倍增，且出招水声如雷、动静浩大，绝难隐藏行迹。堂中规矩极贴近市井：护航鲜货渔船只收薄酬，礁坪练掌严禁溅湿画舫街老画师晾晒的宣纸矿彩画，救起落水船工先奉热姜汤不问来历，那股爽朗厚道与西荒望星镇驼铃留灯的夜驿古风一般无二。游人逛画街时若顺手帮渔船拽缆避浪，堂中汉子常邀客上礁坪试接两掌，指点晃船扎稳重心的吐纳窍门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期水战修者立于听涛礁坪或晃动渔舟甲板，迎潮扎步练就吸板定身之功，再合海浪拍岸节拍催动温热掌劲。",
+        "effects": [
+          "于剧烈颠簸的渔船甲板与湿滑礁石上牢稳重心，不易失足落水",
+          "掌劲借海浪水雾增幅，一掌可震退撞击船底的近礁失智海兽",
+          "急浪拍船时顺势挥掌拍散涌头，护住小渔舟与鲜货舱稳渡浅礁"
         ],
-        "factions": [
-          "sect.dongcang.eastwave_unfettered_hall"
+        "risks": [
+          "脱离水泽深入干旱内陆后无水势可借，催动掌法真元消耗倍增",
+          "出掌炸浪声势浩大，极易暴露行藏，且忌在画肆民居近侧随意施展"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1544,7 +1407,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "东浪破礁掌",
@@ -1552,57 +1415,50 @@
           "weight": 1
         },
         {
-          "key": "东浪叠掌",
+          "key": "破礁水岸掌",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "东浪护舟掌",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "late",
-        "grade": "lingfa",
-        "practice": "于海礁潮头或晃动旧渔船甲板练习连环叠掌，借海风湿气调和燥热掌劲，稳住下盘不倾。",
-        "effects": [
-          "颠簸船板与湿滑浅礁上稳住阵脚，连环震退扒船近礁海兽",
-          "掌劲收放有度，击退妖兽的同时尽量避免震裂木船船板"
-        ],
-        "risks": [
-          "深入干旱内陆施展时无法借水汽之势，真元消耗翻倍",
-          "出掌闷响动静极大，无法用于暗中潜行与悄声制敌"
-        ]
-      }
+      ]
     },
     {
       "id": "art.beihai.coldplain_guardian_spear",
       "title": "寒原护短盟裂冰枪诀",
+      "category": "art_technique",
       "region": "beihai",
       "location_id": "loc.beihai.north_iceplain_broken_halberd_camp",
       "faction_id": "sect.beihai.frostiron_spear_brotherhood",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 74,
+      "priority": 75,
       "realm_visibility": 2,
       "summary_compact": "北海寒原护短盟与冻土寒枪会共传的金丹玄法长枪诀，炽白内火刺冰掀翻雪原凶兽护极夜驿道，枪出必报号，战后须饮热汤防寒痹。",
-      "content_core": "寒原护短盟裂冰枪诀通行于北海北方冰原断戟旧营与苍雪驿道，由寒原护短盟诸寨与冻土寒枪会合力打磨而成，金丹初期可修，属玄法。极夜暴雪封路时，巡道侠魔提丈二寒铁长枪，将一缕炽白魔火逼聚枪尖，斜刺厚冰后猛抖枪杆回锋，瞬息震裂丈余冰面，将扑向驯鹿雪橇队的雪原凶兽掀翻截断。盟中守着两条硬话：其一，此枪专为护送孤旅与拼命保短所立，交手前必先亮名报号，绝不背刺无备之人；其二，寒夜久战极耗体内阳气，收枪入营后须立刻围火喝两大碗滚烫鹿骨汤驱寒，若仗着修为硬扛冷风，不出三年关节必生寒痹。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.north_iceplain_broken_halberd_camp",
-          "loc.beihai.polar_reindeer_postroad"
+      "content_core": "北海幽烛断崖以北千里，北方冰原断戟旧营西南雪脊终年狂风卷雪，寒原护短盟与冻土寒枪会在此共传金丹期玄法长枪诀，专守极夜暴雪中的驯鹿冰橇驿道。枪杆以冻土寒铁锻造并密缠粗麻防滑，遇雪原凶兽截道时，枪手催动丹田炽白内火直贯枪缨，沉腰猛扎坚冰冻土。滚烫热劲顺冰层暗纹轰然裂开，掀飞碎冰震翻扑来的冰熊雪狼，给后方避风的冰橇队和倒雪孤旅抢出安身空隙。会中枪规爽直敞亮：出枪交手前必先亮嗓报号，绝不借暴雪遮眼放暗枪，巡护驿道救人更不收分文银钱。极寒风口催发炽白内火，冷热骤冲最易伤及脉络，每场恶战收枪后须立刻回旧营背风石墙边，连灌两大碗滚烫鹿骨姜汤烤火活血，拖延不治便会寒痹入骨。枪客雪夜徒步背负冻僵旅人归营的踏实脾性，恰与南蛮丹穴药谷医修涉泥救疫的心火志遥相呼应。北上查探残烽台的旅人若在旧营多添几捆干桦柴，冻土枪客常愿陪练抖枪裂冰的发力门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期枪修于冰原风口握麻缠玄铁枪练抖腕扎冰，先养炽白内火贯通手臂，再循冰层纹理习得震裂冻土的借势手法。",
+        "effects": [
+          "炽白内火顺枪尖刺入坚冰冻土，震裂冰面掀翻扑袭的雪原凶兽",
+          "长枪横扫带起热浪破开雪幕，为极夜驯鹿冰橇驿道清出通路",
+          "枪缨余温可融化冻死车辙的坚冰，助受困商队脱出雪窝"
         ],
-        "factions": [
-          "sect.beihai.frostiron_spear_brotherhood",
-          "wy-v09-fac-014"
+        "risks": [
+          "极寒风雪中冷热真元剧烈冲撞，战后若不及时饮热汤烤火极易落寒痹",
+          "冻土裂冰反震力道沉猛，内火未聚便强刺厚冰易震伤双臂筋脉"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1615,7 +1471,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "寒原护短盟裂冰枪诀",
@@ -1623,38 +1479,21 @@
           "weight": 1
         },
         {
-          "key": "寒原护短盟",
+          "key": "裂冰枪诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "裂冰回锋枪",
+          "key": "寒原裂冰枪",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "于冻土冰脊持长枪练斜刺回抖，将炽白内火稳稳锁在枪尖三寸破冰而不散泄余温。",
-        "effects": [
-          "一枪震裂厚冰掀翻猛扑雪橇队的冰原凶兽，撕开脱险雪道",
-          "枪锋炽白内火可融开冰封车辙与积雪路障"
-        ],
-        "risks": [
-          "极夜寒风下久战急剧耗损阳气，收枪不饮热汤暖身易染寒痹",
-          "冰面震裂范围宽大，临近冰缝悬崖时须控准力道免塌自身立足处"
-        ]
-      }
+      ]
     },
     {
       "id": "art.beihai.polar_redlamp_flame_art",
       "title": "极夜赤灯封火诀",
+      "category": "art_technique",
       "region": "beihai",
       "location_id": "loc.beihai.shuanghua_ice_lantern_alley",
       "faction_id": "sect.beihai.aurora_shadow_lamp_sect",
@@ -1664,20 +1503,26 @@
       "priority": 65,
       "realm_visibility": 1,
       "summary_compact": "霜华不夜城极夜赤灯门匠作魔修传授的筑基灵法控火诀，束魔火入冰壳雕灯暖巷，遇凶弹指破冰成火环震退强徒，忌粮仓酒坊失手。",
-      "content_core": "极夜赤灯封火诀出自北海霜华不夜城冰灯夜集北巷的极夜赤灯门，筑基初期可修，属灵法。这门匠作魔修平日靠修砌暖烟道与雕制赤芯冰灯养家，便将控火诀窍融进防身术法：先把炽烈魔火收束成豆粒大小的赤红火芯，外层覆以耐寒坚冰，平日挂在巷口可照亮极夜整月不融；若遇恶客闹市欺行霸市，匠修弹指震碎冰壳，受压火芯刹那炸开成半丈宽的灼热火环，只把强徒掀退数步烧焦衣摆而不伤及街坊铺面。法诀重精微控温而轻狂暴焚烧，门中头一条戒律便是严禁在密闭粮仓、干柴棚或烈酒作坊内托冰芯试手，免得失控酿成火灾。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.shuanghua_ice_lantern_alley",
-          "loc.beihai.shuanghua_hotspring_street"
+      "content_core": "霜华不夜城西畔的霜华冰灯夜集与暖焰雕坊，极夜漫长时满街飘着松炭与糖炒栗子暖香，北巷极夜赤灯门的匠作魔修便将筑基期灵法极夜赤灯封火诀融进了寻常烟火气里。此诀精妙在刚火柔束：以细腻神识牵引一豆炽烈赤焰，稳稳悬封进雕好的厚实清冰灯罩当中，冰壁内侧覆着一层薄霜不化不裂，透出的赤红暖光却能把整条寒巷烘得融融暖和。门人平日靠它修缮烟道、雕琢赤芯冰灯养家糊口，极光冬夜常与凡人学徒同台比拼雕工；一旦街坊遇上强徒滋事，匠师弹指震碎随身冰壳，所封赤焰骤然化作一圈柔猛火环震退恶徒，护住市井公道又不熏黑两旁冰雕。控火最忌心浮失手，门规严禁在粮仓、干柴棚与酿酒坊旁试招或分神催焰，收工后众人围坐小炉慢煎热茶静心，正应南蛮万年古茶树荫煎茶解燥的温润脾性。冬夜游人逛冰灯街时若替北巷老匠人刨平几块棱角冰坯，常能学到束焰不融冰壁的巧劲，顺手获赠一盏可揣入袖口暖手的袖珍赤芯冰灯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "筑基期修者于极夜暖焰雕坊枯坐控火，先练掌心悬焰稳如针尖，再习以薄霜灵膜隔绝冰壳内壁，直至灯亮三日冰罩不融。",
+        "effects": [
+          "将炽烈魔火柔束于厚冰灯罩之中，雕成通明保暖的赤芯冰灯照暖寒巷",
+          "遇强徒行凶时弹指震碎冰壳，所封赤焰瞬间化环震退敌手护住街坊",
+          "借控火细劲可疏通冻堵烟道、焙干受潮鞋袜与冰雕修边，极利民生"
         ],
-        "factions": [
-          "sect.beihai.aurora_shadow_lamp_sect"
+        "risks": [
+          "神识稍有分神便致冰罩骤裂、赤焰外泄，严禁在粮仓、酒坊与柴棚施展",
+          "一次封火久持耗损心神甚巨，连雕数盏大灯后须静歇煎茶调息"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1690,7 +1535,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "极夜赤灯封火诀",
@@ -1698,57 +1543,50 @@
           "weight": 1
         },
         {
-          "key": "赤芯封火诀",
+          "key": "赤灯封火诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
+        },
+        {
+          "key": "冰罩封焰法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "于雕冰坊中先以神识压缩指尖魔火成豆大赤芯，再覆冰层稳控内外温差不炸不熄。",
-        "effects": [
-          "凝制耐寒不融的赤芯冰灯，供极夜街巷照明取暖与检修烟道",
-          "闹市护弱时弹指破冰化作短距火环，迅速震退滋事歹徒"
-        ],
-        "risks": [
-          "火候不稳在粮仓、酒肆或柴棚内爆裂极易引燃民宅",
-          "杀伤范围仅限近身半丈，缺乏远距攻伐之能"
-        ]
-      }
+      ]
     },
     {
       "id": "art.global.four_mo_hearth_cooling_chant",
       "title": "四擘松烟平火诀",
+      "category": "art_technique",
       "region": "global",
       "location_id": "loc.global.four_realm_passes_markets",
       "faction_id": "wy-v09-fac-011",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 82,
+      "priority": 85,
       "realm_visibility": 0,
-      "summary_compact": "魔道四擘盟约堂合定、四域魔门总驿免费抄赠的筑基灵法平火诀，借松烟清苦气与缓息导燥火归田，仅治早中期躁动，晚期须医修共治。",
-      "content_core": "四擘松烟平火诀由西荒赤霄、东苍幽月、北海孤星、南蛮红莲四擘盟约堂联合审定，经四域魔门互助总驿免费印册赠予各派魔修与寒门散修。此诀虽列筑基初期灵法，炼气后期亦可先学基础吐纳。每当魔修苦练猛功操之过急，出现口苦舌干、眼白微红与无名烦躁等心火灼身早中期征候，须立刻收刃入静，手边点一截粗制松烟墨条或松枝淡烟，借清苦烟气与七息缓吐将冲向眉心的燥火引回丹田化作平稳温流。册首红字标明适用边界：此诀只解早中期浮火躁郁，若已拖到晚期经脉焦裂、神思错乱，绝不可自恃硬扛，必须即刻送往百草药王谷医修或请正道清音冰泉协同救治。",
-      "bind_json": {
-        "locations": [
-          "loc.global.four_realm_passes_markets"
+      "summary_compact": "魔道四擘盟约堂合定、四域魔门总驿与雄关关市免费抄赠的筑基灵法平火诀，借松烟清苦气与缓息导燥火归田，仅治早中期躁动，晚期须医修共治。",
+      "content_core": "魔道功法以炽烈执念点燃心火，勇猛畅快之余最怕浮躁积郁灼伤经脉。魔道四擘盟约堂为此合议定稿，创出筑基期灵法正传四擘松烟平火诀，在四界通天雄关免税关市与四域魔门总驿常年备有雕版印本，无论正魔散修皆可免费抄录，并由五域百艺联合评鉴行会正式录谱存案。行功不择福地宝室：寻一处避风石阶或窗台，燃半寸寻常松烟香，待那缕清苦微涩的木烟入鼻，闭目合掌行四吸六呼缓息，把盘踞胸膈眉心的燥热浮火一缕缕引回丹田温养。初修魔门功法的弟子每日早晚诵行，可令神智清朗不陷狂躁；即便是正道刚猛战修，大战后抄本同修也大有裨益。经文开篇便写明界限：此诀唯治早中期心火浮躁，若因违背本心或强冲瓶颈致烈火焚脉至晚期，单靠松烟缓息无力回天，须即刻延请医修施针配药共治，切莫讳疾强忍。调息贵在坦诚直面执念，心怀虚饰者行气反滞，正合南蛮织星蛊寨星蝶验诚契所守的清朗真诚。游历者途经镇北冰关、落日剑关、青鸾渡关或断云关关市，去驿站茶棚讨碗粗茶即可手抄全诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "practice": "于避风静处点半寸清苦松烟香，合掌端坐行四吸六呼缓息，随松烟入鼻导引胸膈浮躁心火缓缓归入丹田温养。",
+        "effects": [
+          "借松烟清苦气与缓息节律抚平筑基至金丹期常见心火躁动",
+          "行功简便且免费普传，正魔散修于风雪驿站或战后营帐皆可随时修习",
+          "长期早晚诵行可稳固执念底色，降低练功走火与口角失控之虞"
         ],
-        "factions": [
-          "wy-v09-fac-011",
-          "sect.global.four_mo_guardian_oath_hall",
-          "sect.global.four_domains_mo_post_network"
+        "risks": [
+          "仅对早中期浮躁心火见效，晚期烈火焚脉单靠此诀无力回天，须医修共治",
+          "若修者心口不一、强行压抑真实执念，行气易滞于膻中引发胸闷"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1761,7 +1599,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "四擘松烟平火诀",
@@ -1771,54 +1609,48 @@
         {
           "key": "松烟平火诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
+        },
+        {
+          "key": "四擘平火法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "收起兵刃端坐窗下，置淡松烟于案前，按吸三停一吐七的节律逐寸导引眉心燥热回归下丹田。",
-        "effects": [
-          "及时平复早中期心火躁动，缓解口苦目赤与情绪易怒",
-          "四域魔门总驿免费流通，寒门无师散修亦可依册自救"
-        ],
-        "risks": [
-          "对晚期经脉焦裂或重度神思失常无效，误信硬扛会延误医治",
-          "行功中若强行兼催攻伐术法，导回丹田的余火会再次反冲"
-        ]
-      }
+      ]
     },
     {
       "id": "art.global.ember_lamp_mutual_guard",
       "title": "传灯分焰守心法",
+      "category": "art_technique",
       "region": "global",
       "location_id": "loc.global.four_realm_passes_markets",
       "faction_id": "wy-v09-fac-011",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 84,
+      "priority": 86,
       "realm_visibility": 3,
-      "summary_compact": "魔道四擘宿老所创的元婴道法双人稳心诀，知己同袍共点青灯分焰相照卸去炽烈浮火，须彼此心甘情愿，只定心神绝不渡夺修为。",
-      "content_core": "传灯分焰守心法是魔道四擘宿老为化解高阶魔修烈焰过盛之患而定的元婴道法，多在师徒、过命同袍、挚友或彼此敬重的正魔知己间施用。行法时两人隔案对坐，案中置一盏无油素青灯，各自引出一缕微温心火落入灯心相照而不相争，由心境沉稳的一方稳住灯焰节律，帮过热躁动的一方把积郁心头的浮火缓缓卸散。法本将两条底线列在最前：其一，必经双方心甘情愿、神识坦荡方能合焰，若有一方心怀猜忌或被迫勉强，青灯当场熄灭，两人同受头晕耳鸣反震；其二，此法只用来定心护脉，分毫不渡修为，任何试图借灯焰吸摄对方灵力的歪念都会立刻触发灯心自毁。",
-      "bind_json": {
-        "locations": [
-          "loc.global.four_realm_passes_markets"
+      "summary_compact": "魔道四擘宿老创制的元婴道法双人稳心诀，知己同袍共点青灯分焰相照卸去炽烈浮火，须彼此心甘情愿，只定心神绝不渡夺修为。",
+      "content_core": "魔道四擘宿老见高阶修士破境或血战后心火炽盛、独修松烟平火诀难尽泄其烈，遂在其根基之上共同推演出元婴期道法双人守心正传，定名传灯分焰守心法。四海云驿总栈与问道社总盟亦将要义录于《散修问道录》附卷，供远行同袍在四界通天雄关休整时对照参详。施法须由两位彼此托付信任的知己、同袍或道侣相对盘坐，中置一盏无纹素青油灯。心火过旺者引出一缕发烫浮焰点亮灯芯，另一人以自身清朗温润的真元轻护灯晕，借双焰相照卸去焦灼戾气，使紧绷的元婴神魂在暖黄灯影下安稳回落。灯案之间只闻灯花轻爆与平稳吐纳，温厚敞亮而无半点诡谲。此法铁律森严：双方必须全然心甘情愿，全程只定心神、绝不渡夺半分修为根基；凡心怀算计欲借分焰胁迫或窃取灵力者，青灯瞬间爆灭反灼施术者掌心，并由正魔共究其罪。其直率守望之风，恰与北海照心冰窟外雪夜暖亭卸兵添炭、不作虚套的旧规相通。风雪夜于关城驿站遇同道心火不稳，或与红颜知己青灯对坐，皆可共行此法平息暗伤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "yuanying",
+        "grade": "daofa",
+        "practice": "两位心意相通的元婴期修者相对盘坐，案置素青油灯，由浮火过盛者引焰点芯，伴护者以温润真元稳护灯晕半个时辰。",
+        "effects": [
+          "借双人共点青灯分焰相照，迅疾卸去元婴破境或恶战后独修难平的炽烈浮火",
+          "灯晕温养紧绷神魂，化解暗伤燥郁并增进同袍知己间生死相托的默契",
+          "不限正魔出身，正道战修与魔门道侣彼此信任时同样可并坐同修"
         ],
-        "factions": [
-          "wy-v09-fac-011",
-          "sect.global.four_mo_guardian_oath_hall"
+        "risks": [
+          "须双方全然心甘情愿且心无猜忌，稍存胁迫或窃夺修为念头便灯灭反噬掌心",
+          "若伴护者自身元气空虚或心火未平，强行分焰承压反会双双受灼"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1831,7 +1663,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "传灯分焰守心法",
@@ -1841,60 +1673,48 @@
         {
           "key": "分焰守心法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
+        },
+        {
+          "key": "青灯分焰诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "盟约堂密柜最底层收着一页泛黄旧笺，点出此法最早源自极北寒亭雪夜：一名身负炽火暗疾的魔门长老与一名清冷宿敌剑修被暴雪共困破亭，两人各分微温燃起破灯取暖，竟意外化解彼此积压多年的心脉旧创；后世魔门顾忌门户议论，在通行本里隐去了那位剑修的姓氏。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "yuanying",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "practice": "由两名互信修士隔素青灯静坐，各自剥离一缕微温心火共照灯心，以平稳吐纳引导燥焰逐步归宁。",
-        "effects": [
-          "显著化解元婴以上魔修炽烈过盛导致的心脉灼痛与神思躁乱",
-          "亦可在寒夜助道心微冷的知己回温，不损施助者自身根基"
-        ],
-        "risks": [
-          "任何勉强、隐瞒或猜忌都会令灯焰骤灭，令双方神识受震",
-          "绝无渡送或掠夺修为之用，心起贪念会触发灯心自毁反伤识海"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.oasis_coldspring_quenching",
       "title": "绿洲冷泉敛焰诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.yaoguang_tianchi_cheng",
       "faction_id": "wy-v09-fac-012",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 75,
       "realm_visibility": 2,
-      "summary_compact": "西荒赤霄魔殿与瑶光绿洲守军合用的金丹玄法战后退火诀，浅滩浸腕踝配三长一短吐息导走赤砂余燥，忌冬夜跳冰潭以免激生痹痛。",
-      "content_core": "绿洲冷泉敛焰诀是西荒赤霄魔殿战修与瑶光天池城绿洲守营合用的战后调息玄法，金丹初期即可修习。赤原大战或连日入峡淬骨归来，魔修经脉里往往滞留着化不开的赤砂干燥余火。行诀时须卸去重甲与长兵，赤足坐于冷沙泉浅滩，只将手腕与脚踝浸入流动活水，配合三长一短的吐息节奏，把筋骨缝隙里的滚烫火气顺着四肢末梢缓缓泄进泉水之中。守营老医反复叮嘱两条禁忌：其一，须选昼夜温差平缓的活泉浅滩，绝不可在寒冬深夜直接跳进刺骨死水冰潭，冷热猛冲极易落下终身风湿痹痛；其二，浸泉敛焰期间须喝温淡盐茶补津，不可豪饮冰酒。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "loc.xihuang.chixiao_waifang_huanzhanting"
+      "summary_compact": "西荒赤霄魔殿与瑶光绿洲守军、铁砧问戟武堂合用的金丹玄法战后退火诀，浅滩浸腕踝配三长一短吐息导走赤砂余燥，忌冬夜跳冰潭以免激生痹痛。",
+      "content_core": "西荒熄火赤原风沙滚烫、战事刚烈，赤霄魔殿弟子与瑶光天池城绿洲守军、铁砧问戟武堂重兵战修常年并肩巡防，合创出这门金丹期玄法战后退火诀，在天池三十六池暗渠外的浅滩胡杨林间处处可见修者演练。每当击退赤原荒兽潮，满身沙尘与滚烫战意的战修先在营口卸下重甲兵刃，赤足踏入及踝清凉沙泉，双腕轻浸浅滩流水，循三长一短的沉缓节律吐息，把淤积筋脉的赤砂余燥与灼热战气化作丝丝白雾顺泉水排散。水声潺潺、胡杨叶沙沙轻响，几炷香功夫便能让发红发烫的眼尾重归清亮。敛焰贵在缓导不激，营规严禁冬夜寒风刺骨时径直跳入深冷冰潭强压心火，免得寒热骤锁骨缝激生经年痹痛；退火三日内禁沾烈酒，只饮微咸冷沙泉配热馕养胃。正魔同泉退火、互换伤药的爽直气度，正与北海孤星魔宗大雪融路义举般刚烈而存厚道。游历者从大漠归来一身焦燥时，只要守住卸兵入泉、不浊饮水暗渠的规矩，便可在胡杨林畔随守军老卒同习此息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期战修于战后卸甲赤足立于绿洲浅滩冷沙泉，双腕微浸凉水，配合三长一短缓息将赤砂余燥化雾顺流导散。",
+        "effects": [
+          "平缓导走西荒恶战或连日跋涉积郁于经络中的赤砂燥气与灼热余火",
+          "稳住晚霞绛心火波澜，防止战后情绪亢奋失度或暗伤肺腑",
+          "正魔战修同泉敛焰、互换金疮药，维系西荒巡防营汛的袍泽旧谊"
         ],
-        "factions": [
-          "wy-v09-fac-012"
+        "risks": [
+          "冬夜严寒时切忌跳入深冷冰潭强行镇压燥火，寒热骤锁极易激生骨缝痹痛",
+          "退火三日内贪饮西荒淬体烈酒会令余燥反扑，反伤心脉"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1907,7 +1727,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "绿洲冷泉敛焰诀",
@@ -1917,54 +1737,48 @@
         {
           "key": "冷泉敛焰诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
+        },
+        {
+          "key": "瑶光退火诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "战后解甲坐于绿洲活泉浅滩，浸湿双腕与双踝，行三长一短慢息导引筋骨余燥泄入流水。",
-        "effects": [
-          "迅速卸去赤原激战与熔砂淬骨后滞留体内的干燥余火",
-          "防止晚霞绛烈火连日积郁转化为经脉灼伤"
-        ],
-        "risks": [
-          "冬夜贸然浸入刺骨死水冰潭会致冷热激冲，遗留顽固痹痛",
-          "敛焰时饮冰酒会阻滞气血回流，反令胸口闷堵"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.rain_lotus_soothing_breath",
       "title": "檐雨息莲心诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.honglian_redcliff_tavern",
       "faction_id": "wy-v09-fac-015",
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
-      "priority": 71,
+      "priority": 75,
       "realm_visibility": 2,
-      "summary_compact": "红莲无羁谷化解海战狂气与红莲反噬的金丹中期玄法静心诀，梅雨夜潮下煮苦茶叩盏调息收拢沸元，战阵急迫时分神强运反露破绽。",
-      "content_core": "檐雨息莲心诀是南蛮红莲无羁谷专为平抑海战狂气与高阶红莲火劲反噬而设的静心玄法，金丹中期可修。每逢南蛮梅雨季或夜潮初落，刚从远洋厮杀归来的谷中弟子便聚在赤崖酒肆宽檐下，亲手支小炭炉煮一壶粗叶苦丁茶，合着雨珠打檐的稀疏节拍用指节轻叩陶盏，借一收一放的听雨吐纳，把丹田里沸腾翻涌的烈焰真元稳稳收束归位。此诀最讲究境安神定：每次修持至少需在无杀机惊扰的屋檐或船舱里静坐半个时辰，方见灵台清凉；若在刀兵交接的战阵急迫关头贸然分神运转此诀，护身罡气会骤然稀薄，反给对手留下可乘之隙。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.honglian_redcliff_tavern",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "南蛮红莲无羁谷化解海战狂气与红莲反噬的金丹玄法静心诀，梅雨夜潮下煮苦茶叩盏调息收拢沸元，战阵急迫时分神强运反露破绽。",
+      "content_core": "归墟南港东侧红莲赤崖半腰的敞篷石壁酒肆终年飘着炭烤海鱼香与咸湿海气，红莲无羁谷弟子海战归来或施展高阶红莲火诀后，总爱在此避雨歇脚，所运正是化解海战狂气与红莲反噬的金丹期玄法静心诀，名曰檐雨息莲心诀，句芒林外的绛藤斩瘴寨侠魔也珍藏有谷中赠予的抄本。修习此诀最宜南蛮梅雨季或夜潮拍岸之际：坐于石檐下静听雨点敲打蕉叶与礁石，架一小泥炉慢煮老叶苦茶，指节随潮声轻叩粗陶茶盏，一叩一息之间，将丹田翻腾的沸元缓缓收拢凝实，化去喉间血腥焦苦与眼底傲戾。这份借烟火热茶调和烈性的心境，与北海霜华不夜城极夜暖炉解霜俗南北相映。诀法用途界限分明：专供战后安稳休整，若在战阵急迫、敌锋迫近之际分神强运，真元骤缓反会卖开致命破绽。赤崖酒肆石壁悬满海寇悬赏木牌与暗礁水文图，店中熟客自成默契，见有人持盏叩雨息莲，绝不劝斗酒也不寻衅打扰。旅人雨夜入肆点一尾烤鱼配壶苦茶，静听前辈叩盏节律，常能顺带请教收束沸元的吐纳火候与南溟近期海汛。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期修者于南蛮梅雨夜潮之际坐于檐下，慢煮老叶苦茶，指节随雨声潮韵轻叩粗陶茶盏调息，徐徐收拢沸腾真元。",
+        "effects": [
+          "平复海战血气狂涌，化解催动红莲烈焰功法后残留的燥热反噬",
+          "收拢涣散沸元归于丹田，令神识重返清明而不损魔门赤诚锐气",
+          "兼可舒缓南蛮湿热海风引发的心烦胸闷，助远海归客安眠养神"
         ],
-        "factions": [
-          "wy-v09-fac-015"
+        "risks": [
+          "须专心听雨叩盏方可归静，战阵急迫时分神强运致真元骤缓、破绽大露",
+          "若以烈酒代苦茶强行压息，酒火助澜反令沸元倒冲经络"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1977,7 +1791,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "檐雨息莲心诀",
@@ -1985,365 +1799,958 @@
           "weight": 1
         },
         {
-          "key": "息莲静心诀",
+          "key": "息莲心诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
+        },
+        {
+          "key": "叩盏息莲法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "于雨夜檐下或静锚舱内煮苦丁粗茶，随檐雨潮声轻叩茶盏定拍，缓缓收拢丹田沸腾灵气。",
-        "effects": [
-          "安抚远洋激战后的亢奋狂气，消解红莲火法余温燥热",
-          "恢复神识澄明，避免长年海战积出心火灼身暗患"
-        ],
-        "risks": [
-          "须静修半个时辰以上方显清凉，中途惊扰易致气息岔乱",
-          "临阵对敌时强行分神运此诀会使护体罡气漏出明显破绽"
-        ]
-      }
+      ]
     }
   ],
   "lore_relations": [
     {
       "src": "art.xihuang.chixiao_chisha_halberd_basics",
-      "dst": "wy-v09-fac-012",
-      "rel": "part_of",
-      "weight": 0.95,
-      "note": "赤霄魔殿外门与成年志愿入殿弟子必修的基础重戟桩功"
+      "dst": "sect.xihuang.hanhai_lone_lantern_pavilion",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "赤沙重戟桩亦由西荒守水侠魔小宗胡杨孤灯堡传承研习，旱年扛闸清渠多借此沉劲"
     },
     {
       "src": "art.xihuang.chixiao_chisha_halberd_basics",
-      "dst": "sect.xihuang.chixiao_ember_nursery_hall",
-      "rel": "related_to",
-      "weight": 0.8,
-      "note": "火种堂未满十八岁育孤学童严禁提前修习重戟桩"
+      "dst": "loc.xihuang.duanjixia_beilin_guanfang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤沙重戟桩常在断戟峡碑林关坊外围赤砂坪操练，关坊碑林内严禁喧哗拔兵"
+    },
+    {
+      "src": "art.xihuang.chixiao_chisha_halberd_basics",
+      "dst": "heart.global.mortal_compassion_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习赤沙重戟桩须守苍生悲悯与护城救疫本心，严禁仗力欺压过路凡民"
     },
     {
       "src": "art.xihuang.chixiao_liejiu_fist_method",
-      "dst": "wy-v09-fac-012",
-      "rel": "part_of",
-      "weight": 0.9,
-      "note": "赤霄外坊换盏亭广传的魔道近身拳法"
+      "dst": "sect.xihuang.ironanvil_duel_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "铁砧问戟武堂与赤霄魔殿共用校场拆招，门中重兵弟子常兼修互参烈酒焚沙拳"
+    },
+    {
+      "src": "art.xihuang.chixiao_liejiu_fist_method",
+      "dst": "loc.xihuang.chixiao_waifang_huanzhanting",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "烈酒焚沙拳广传于赤霄外坊换盏亭一带，亭石明定只准饮半碗高粱烧醒劲"
+    },
+    {
+      "src": "art.xihuang.chixiao_liejiu_fist_method",
+      "dst": "heart.global.mountains_rivers_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习烈酒焚沙拳须合山河赤诚与四时惜物执念，珍视粮酿且旱季绝不乱泄拳焰"
+    },
+    {
+      "src": "art.xihuang.chixiao_rongsha_bone_temper",
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "神火百炼坊地火主炉执锤器师常向赤霄借参熔砂淬骨法以耐受炉前地火热浪"
     },
     {
       "src": "art.xihuang.chixiao_rongsha_bone_temper",
       "dst": "secret.xihuang.chixiao_redflame_temper_gorge",
       "rel": "located_in",
-      "weight": 0.95,
-      "note": "须在赤霄熔砂淬骨峡洞天外段借地热赤砂修持"
+      "weight": 1,
+      "note": "熔砂淬骨法专借赤霄熔砂淬骨峡洞天的暖红流砂与烈风修持，限两炷香退温"
     },
     {
       "src": "art.xihuang.chixiao_rongsha_bone_temper",
-      "dst": "art.xihuang.oasis_coldspring_quenching",
-      "rel": "paired_with",
-      "weight": 0.92,
-      "note": "出峡淬骨后须配合绿洲冷泉敛焰诀及时导出筋骨余燥"
+      "dst": "heart.global.lifelong_companion_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "淬骨出峡周身乏力易躁，历来借长情道侣或挚友守香递水的并肩情意稳住心火"
     },
     {
       "src": "art.xihuang.chixiao_duanfeng_halberd_array",
-      "dst": "wy-v09-fac-012",
-      "rel": "part_of",
-      "weight": 0.9,
-      "note": "赤霄魔殿应对大漠兽潮与护送商队的楔形群战戟法"
+      "dst": "sect.xihuang.danxia_meteor_forge_branch",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "丹霞陨铁分坊与护商修械所的押镖护卫常结横沙截风戟法楔阵护送驼队抗兽"
+    },
+    {
+      "src": "art.xihuang.chixiao_duanfeng_halberd_array",
+      "dst": "loc.xihuang.chiyuan_yanwu_gaotai",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤原英雄演武台是每年演练并切磋横沙截风戟法楔形战阵的西荒大场"
+    },
+    {
+      "src": "art.xihuang.chixiao_duanfeng_halberd_array",
+      "dst": "heart.global.heartfire_spectrum_ext",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "楔阵同袍杂色心火各异，须顺着杂色心火谱规律彼此感应调匀呼吸方能成阵不散"
     },
     {
       "src": "art.xihuang.chixiao_ember_shield_palm",
-      "dst": "wy-v09-fac-012",
-      "rel": "part_of",
-      "weight": 0.88,
-      "note": "体现赤霄护短门风的守势挡箭掌法"
+      "dst": "sect.xihuang.shenhuo_cloudship_artisan_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "神火灵枢机关榫卯院修造深井水闸的匠师亦借参赤盾护背掌的弧面卸力法门防碎石"
+    },
+    {
+      "src": "art.xihuang.chixiao_ember_shield_palm",
+      "dst": "loc.xihuang.yaoguang_nancheng_jiyin",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "绿洲南土城赤戟古垣一带的守夜修士与边关义客常演练赤盾护背掌"
+    },
+    {
+      "src": "art.xihuang.chixiao_ember_shield_palm",
+      "dst": "heart.global.heartfire_concealment_etiquette",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "赤盾护背掌严合敛火体面律，平日掌温深藏不露红晕，唯危急护人刹那透光成盾"
     },
     {
       "src": "art.xihuang.chixiao_tianzhu_falling_halberd",
-      "dst": "sect.xihuang.chixiao_duanji_stele_hall",
-      "rel": "stewarded_by",
-      "weight": 0.92,
-      "note": "赤霄魔殿断戟先贤堂执掌内殿高阶战戟谱录与口传规矩"
+      "dst": "sect.xihuang.huyang_spring_guard_sect",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "胡杨护渠剑塾长老承袭赤霄老戟师旧赠的压沙劈劲，汛期偶用此势护渠拦兽"
     },
     {
       "src": "art.xihuang.chixiao_tianzhu_falling_halberd",
-      "dst": "wy-v04-pat-002",
-      "rel": "part_of",
-      "weight": 0.88,
-      "note": "归属兵戈战道魔门重戟支脉高阶道法"
+      "dst": "loc.xihuang.duanjixia_beilin_guanfang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "历代真传喜立于断戟峡碑林关坊外高坡遥观西荒落日揣摩坠日劈沙戟势"
+    },
+    {
+      "src": "art.xihuang.chixiao_tianzhu_falling_halberd",
+      "dst": "heart.global.five_lamp_rites",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "授受坠日劈沙戟必循五式传灯古礼与护道问心关，确认愿守渠托命方可承法"
+    },
+    {
+      "src": "art.xihuang.chixiao_iron_oath_body",
+      "dst": "sect.xihuang.camel_bell_escort_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "赤心铁骨诀的外围温肋行气法流播至驼铃义勇武坊，供冬夜守夜体修御寒护镖"
     },
     {
       "src": "art.xihuang.chixiao_iron_oath_body",
       "dst": "loc.xihuang.chiyan_xunshao_shibao",
-      "rel": "located_at",
-      "weight": 0.85,
-      "note": "赤岩双宗巡哨石堡魔修守险常备护体道法"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤岩双宗巡哨石堡驻守长老常以赤心铁骨诀抗寒沙夜袭并守战后敲盂唤名之律"
+    },
+    {
+      "src": "art.xihuang.chixiao_iron_oath_body",
+      "dst": "heart.global.heartfire_scorch_signs",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修持赤心铁骨诀必先精通灼身与结霜征候辨识及救治法，防冷热失衡伤及根本"
+    },
+    {
+      "src": "art.xihuang.chixiao_blazing_banner_intent",
+      "dst": "sect.xihuang.jinyang_sand_temper_pavilion",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "金阳淬沙枪院宿老依正魔旧约获准同参赤原焚旗真意碑前余韵以淬炼护城枪魂"
     },
     {
       "src": "art.xihuang.chixiao_blazing_banner_intent",
       "dst": "secret.xihuang.xihuo_ember_stele_array",
-      "rel": "derived_from",
-      "weight": 0.95,
-      "note": "由历代宿老在熄火古原战神碑林观碑参悟而成的仙法残谱"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤原焚旗真意源自参悟熄火古原战神碑林与入夜暖红阵纹留下的古战残谱"
+    },
+    {
+      "src": "art.xihuang.chixiao_blazing_banner_intent",
+      "dst": "heart.global.zheng_mo_redemption_pact",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "此真意维系于正魔百年对剑约与守堤共难旧盟，怀私念强催反遭古原英灵煞意震伤"
     },
     {
       "src": "art.nanman.honglian_redcliff_tide_step",
-      "dst": "wy-v09-fac-015",
-      "rel": "part_of",
-      "weight": 0.92,
-      "note": "红莲无羁谷外门入门踏潮步法"
+      "dst": "sect.nanman.cuijiang_bamboo_raft_sect",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "翠江净瘴竹筏门借参赤崖踏浪步改良撑筏脚法，驾湿竹长筏穿梭雾峡暗礁稳而不坠"
+    },
+    {
+      "src": "art.nanman.honglian_redcliff_tide_step",
+      "dst": "loc.nanman.honglian_redcliff_tavern",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "红莲无羁谷赤崖酒肆外覆满青苔的湿滑赤礁是海客与外门弟子晨昏练步常去之地"
+    },
+    {
+      "src": "art.nanman.honglian_redcliff_tide_step",
+      "dst": "heart.global.scorch_early_remedy",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "初学踏浪步借浪催气过急生燥时，须即刻以冷井洗腕与松烟退火散步法压住灼身初兆"
     },
     {
       "src": "art.nanman.honglian_lotus_ember_palm",
-      "dst": "wy-v09-fac-015",
-      "rel": "part_of",
-      "weight": 0.92,
-      "note": "红莲无羁谷以火驭水护船引航的招牌入门战掌"
+      "dst": "sect.nanman.jiuge_jade_flute_lane",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "九歌竹韵小院修士赴南港采风时亦参炽莲分水掌拍浪节律，融进安神渔号与回温俗务"
+    },
+    {
+      "src": "art.nanman.honglian_lotus_ember_palm",
+      "dst": "loc.nanman.honglian_redcliff_tavern",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤崖酒肆临海石壁涨潮时常有红莲弟子演练炽莲分水掌并指点过路海客控焰护船"
+    },
+    {
+      "src": "art.nanman.honglian_lotus_ember_palm",
+      "dst": "heart.global.frost_early_thaw",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "正修静坐听律遇结霜初兆时，常借赤崖练此暖掌与晒网烟火俗务化开胸中早霜"
     },
     {
       "src": "art.nanman.honglian_coral_whip_scroll",
-      "dst": "sect.nanman.redcoral_whip_fleet",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "赤珊长鞭水寨与南港红莲分支共传的水战救船鞭法"
+      "dst": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "避瘴守涛剑亭与红莲南港分支共护近海渔户，两派弟子同修赤珊卷涛鞭诀套缆救人"
+    },
+    {
+      "src": "art.nanman.honglian_coral_whip_scroll",
+      "dst": "loc.nanman.nangang_sailor_stele_quay",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "南港望归人龙碑栈的防波青石堤常有两派守堤人迎风合练赤珊卷涛鞭诀"
+    },
+    {
+      "src": "art.nanman.honglian_coral_whip_scroll",
+      "dst": "heart.global.nine_questions_heart_trial",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "初参鞭诀遇心浮问心滞碍时，依九境前六境缓退律收鞭歇栈并请同袍引灯调息"
     },
     {
       "src": "art.nanman.honglian_reef_dance_blade",
-      "dst": "sect.nanman.honglian_port_escort_court",
-      "rel": "derived_from",
-      "weight": 0.92,
-      "note": "脱胎于红莲无羁谷南港赤崖潮舞碑刻纹的长刀玄法"
+      "dst": "sect.nanman.danxue_honey_herb_lodge",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "丹穴采蜜护林舍赴南港交割灵蜜的护药弟子亦常兼修赤崖潮舞刀劈藤护担并活气血"
+    },
+    {
+      "src": "art.nanman.honglian_reef_dance_blade",
+      "dst": "loc.nanman.guixu_south_port",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤崖潮舞刀流行于归墟南港退潮浅滩与临海酒棚之间，渔歌伴刀声随处可见"
+    },
+    {
+      "src": "art.nanman.honglian_reef_dance_blade",
+      "dst": "heart.global.longevity_numbness_trial",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "长寿高境修士常借在浅滩伴渔歌练赤崖潮舞刀稳住人间锚点，排解长生光阴麻木"
+    },
+    {
+      "src": "art.nanman.honglian_warm_current_breath",
+      "dst": "sect.nanman.yaoting_five_elders_council",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "暖眼藏莲吐纳法揉合灵水妖族潮汐古礼，已在万妖圣庭五大瑞兽长老议事林备案互传"
     },
     {
       "src": "art.nanman.honglian_warm_current_breath",
       "dst": "secret.nanman.nangang_warm_current_sea_cave",
       "rel": "located_in",
-      "weight": 0.95,
-      "note": "借南港暖眼珊瑚海窟温流修习的水下闭气内功"
+      "weight": 1,
+      "note": "筑基弟子依红莲灯标于南港暖眼珊瑚海窟外围浅礁暖流带修持此吐纳闭气法"
+    },
+    {
+      "src": "art.nanman.honglian_warm_current_breath",
+      "dst": "heart.global.artifact_heart_nurturing",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "肺腑含温潜海时顺脉流转的微温，契合本命器魂养温律并护佑贴身灵器免受海寒"
     },
     {
       "src": "art.nanman.honglian_unfettered_sea_seal",
-      "dst": "wy-v09-fac-015",
-      "rel": "part_of",
-      "weight": 0.95,
-      "note": "红莲无羁谷护港堂主镇守归墟南港的分浪道法"
+      "dst": "sect.nanman.jianmu_trial_grove_office",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "红莲护港堂主与万妖圣庭建木试炼林司共守南港汛期联防，入世妖修常共参截浪印法"
+    },
+    {
+      "src": "art.nanman.honglian_unfettered_sea_seal",
+      "dst": "loc.nanman.guixu_south_port",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "无羁截浪印专为夏秋飓风大潮时镇守归墟南港外港防波堤与千百渔舟而设"
+    },
+    {
+      "src": "art.nanman.honglian_unfettered_sea_seal",
+      "dst": "heart.global.mutual_resonance_boundary",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "按海结印刹那心火剧烈外涌，合灵台相契界限既可与同袍共振借力亦须严防外人窥测"
+    },
+    {
+      "src": "art.xihuang.chixiao_chisha_halberd_basics",
+      "dst": "art.xihuang.chixiao_duanfeng_halberd_array",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "赤沙重戟桩练成的腰胯借风沉劲，是金丹期结楔阵演练横沙截风戟法的下盘根基"
+    },
+    {
+      "src": "art.xihuang.chixiao_duanfeng_halberd_array",
+      "dst": "art.xihuang.chixiao_tianzhu_falling_halberd",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "横沙截风戟法将群阵借风之势收束于一人独戟，高境真传可循此脉参悟坠日劈沙戟"
+    },
+    {
+      "src": "art.xihuang.chixiao_rongsha_bone_temper",
+      "dst": "art.xihuang.chixiao_iron_oath_body",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "熔砂淬骨法磨炼出的耐热硬骨，为化神期修持赤心铁骨诀以内火温肋夯实躯壳底子"
+    },
+    {
+      "src": "art.xihuang.chixiao_tianzhu_falling_halberd",
+      "dst": "art.xihuang.chixiao_blazing_banner_intent",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "坠日劈沙戟借西荒落日阳燥起势的战意，与熄火古原战碑上的赤原焚旗真意一脉相承"
+    },
+    {
+      "src": "art.xihuang.chixiao_liejiu_fist_method",
+      "dst": "art.xihuang.chixiao_ember_shield_palm",
+      "rel": "expands",
+      "weight": 1,
+      "note": "烈酒焚沙拳催动臂间燥焰的运劲法门，常与赤盾护背掌的弧面护短守势在赤霄外坊配对同练"
+    },
+    {
+      "src": "art.nanman.honglian_redcliff_tide_step",
+      "dst": "art.nanman.honglian_reef_dance_blade",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "赤崖踏浪步在湿滑赤礁上借浪反冲的步韵，正是金丹后期施展赤崖潮舞刀的脚下起拍"
+    },
+    {
+      "src": "art.nanman.honglian_lotus_ember_palm",
+      "dst": "art.nanman.honglian_unfettered_sea_seal",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "炽莲分水掌以火驭水劈开暗流的掌理，推演至元婴境方能化作分流百丈疯浪的无羁截浪印"
+    },
+    {
+      "src": "art.nanman.honglian_warm_current_breath",
+      "dst": "art.nanman.honglian_coral_whip_scroll",
+      "rel": "expands",
+      "weight": 1,
+      "note": "暖眼藏莲吐纳法涵养的肺腑温焰与闭气节律，常助南港守堤人稳住挥鞭救人时的风浪换气"
+    },
+    {
+      "src": "art.nanman.honglian_crimson_tide_dominion",
+      "dst": "sect.nanman.herb_brocade_clans",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "红莲门人常以大诀余火助南蛮采药织锦诗礼世家焙药，并借世家云锦与清茶平息火毒，两家护海互助"
+    },
+    {
+      "src": "art.nanman.honglian_crimson_tide_dominion",
+      "dst": "loc.nanman.nanming_sea_altar",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "红莲焚海大诀依托南溟神祭坛珊瑚礁高台的潮汐地热起势，大暑前后偶见演法水痕"
+    },
+    {
+      "src": "art.nanman.honglian_crimson_tide_dominion",
+      "dst": "heart.global.mirror_penance_sanction",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习红莲焚海大诀须守护航退兽底线，凡纵火伤生者依律押赴照心镜前共情静修"
     },
     {
       "src": "art.nanman.honglian_crimson_tide_dominion",
       "dst": "wy-v09-fac-015",
-      "rel": "part_of",
-      "weight": 0.95,
-      "note": "红莲无羁谷炼虚宿老最高水火仙法传承之一"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "南蛮红莲无羁谷炼虚期镇谷仙法极传，仅授心火稳固的真传弟子"
     },
     {
       "src": "art.nanman.honglian_crimson_tide_dominion",
       "dst": "art.nanman.rain_lotus_soothing_breath",
-      "rel": "paired_with",
-      "weight": 0.9,
-      "note": "施展红莲大诀后常借檐雨息莲心诀静息听潮平抑傲火"
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "全力施展红莲焚海大诀后极易引动燥火，须登岸辅以檐雨息莲心诀静息三日"
     },
     {
       "src": "art.xihuang.niming_righteous_saber",
       "dst": "sect.xihuang.redrock_sandblade_camp",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "红岩赤刃营与西荒逆命义刀侠魔共修的护镖短打刀法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "西荒红岩赤刃营与逆命刀客共修的护镖灵法刀诀，专护星驼险段商旅与凡民车队"
+    },
+    {
+      "src": "art.xihuang.niming_righteous_saber",
+      "dst": "loc.xihuang.guyan_damo_kezhan",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常于孤烟大漠客栈外沙坪演练，入栈须遵守桌前不拔兵与醉后不伤人旧约"
+    },
+    {
+      "src": "art.xihuang.niming_righteous_saber",
+      "dst": "heart.global.winter_lamp_echo",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "刀客冬至返营于檐下点亮青灯温酒，借冬夜青灯红尘暖意稳住刀锋余煞"
+    },
+    {
+      "src": "art.xihuang.niming_righteous_saber",
+      "dst": "art.xihuang.oasis_coldspring_quenching",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "险段激战后老镖头常领众赴瑶光绿洲，借冷泉敛焰诀排散前三刀激起的刀意余燥"
     },
     {
       "src": "art.xihuang.earthfire_furnace_fist",
       "dst": "sect.xihuang.scarlet_furnace_fist_sect",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "炎炉赤拳门矿工体修镇寨护井拳法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "丹霞岭炎炉赤拳门矿工侠魔创制的体修灵法拳，严守护脉轮采规矩"
+    },
+    {
+      "src": "art.xihuang.earthfire_furnace_fist",
+      "dst": "loc.xihuang.danxia_huoyu_kuangji",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常见于丹霞火玉矿集南坡通风地热矿道口，矿工借地热淬骨兼护坑道安全"
+    },
+    {
+      "src": "art.xihuang.earthfire_furnace_fist",
+      "dst": "heart.dongcang.mirror_water_sword_toast",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "门中切磋效仿千镜残碑镜水对剑饮酒旧规，只较劲力不损根基、收拳同饮凉茶"
+    },
+    {
+      "src": "art.xihuang.earthfire_furnace_fist",
+      "dst": "art.global.four_mo_hearth_cooling_chant",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "矿道借地热淬骨易生浮燥，炎炉赤拳门矿工早晚多诵四擘松烟平火诀清心导燥"
     },
     {
       "src": "art.nanman.fireboat_ranger_oar",
       "dst": "sect.nanman.cuijiang_flame_raft_guild",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "翠江燃篙帮与南蛮火舟侠门同源的铁篙破浪战法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "南蛮火舟侠门与翠江燃篙帮同源传习的篙战诀，行规严守救人优先于捞货"
+    },
+    {
+      "src": "art.nanman.fireboat_ranger_oar",
+      "dst": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "盛行于翠江竹筏总埠下游险滩石岸，梅雨汛期借铁头火竹篙稳渡药筏"
+    },
+    {
+      "src": "art.nanman.fireboat_ranger_oar",
+      "dst": "heart.dongcang.qingxiao_eave_lantern",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "冬夜江雾于总埠木桩点亮防风青灯照暖夜航孤客，遥应青霄山门冬夜添灯旧举"
     },
     {
       "src": "art.nanman.crimson_vine_miasma_blade",
       "dst": "sect.nanman.crimson_vine_blade_hamlet",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "绛藤斩瘴寨替采药队伍辟路散瘴的林间刀法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "句芒林外缘绛藤斩瘴寨侠魔专修的炼气期辟路刀法，恪守护林撒种旧训"
+    },
+    {
+      "src": "art.nanman.crimson_vine_miasma_blade",
+      "dst": "loc.nanman.jumang_vine_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常见于句芒银苔藤桥早市外缘赤岩藤崖，刀客晨间抹赤藤油替采药队劈瘴开路"
+    },
+    {
+      "src": "art.nanman.crimson_vine_miasma_blade",
+      "dst": "heart.dongcang.yunshang_qin_calming",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习赤藤斩瘴刀法忌燥热乱砍活树，寨中以茶与清弦平燥，暗合云裳倾心阙清琴抚燥礼"
     },
     {
       "src": "art.dongcang.qingxi_nightlight_sword",
       "dst": "sect.dongcang.inkfrost_blade_manor",
-      "rel": "allied_with",
-      "weight": 0.88,
-      "note": "青溪照夜剑馆与墨霜短刃庄在护送孤本差事中常互换剑刀心得"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "东苍青溪照夜剑馆与墨霜短刃庄合传的护卷细剑诀，白日抄纸研墨、夜间护送孤本"
+    },
+    {
+      "src": "art.dongcang.qingxi_nightlight_sword",
+      "dst": "loc.dongcang.qingxi_book_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "流传于青溪书城深巷书肆与墨坊之间，馆规严禁在书城酒肆亮剑示威"
+    },
+    {
+      "src": "art.dongcang.qingxi_nightlight_sword",
+      "dst": "heart.xihuang.oasis_wine_oath",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "习残灯细剑须戒傲存敬、止戈有度，心境气量遥承镇岳与赤霄岁末赠酒旧风"
     },
     {
       "src": "art.dongcang.bamboo_wind_intercept_sword",
       "dst": "sect.dongcang.bamboo_shadow_sword_hermitage",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "翠影听风剑庵侠魔修习的听风快截剑法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "东苍翠影听风剑庵侠魔所修的筑基快剑，冬夜常悄然巡乡替孤寡老屋补瓦放炭"
+    },
+    {
+      "src": "art.dongcang.bamboo_wind_intercept_sword",
+      "dst": "loc.dongcang.qingzhu_paper_town",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "剑修常伴青竹造纸古镇溪畔碓臼声与竹涛静立听风，禁在竹林喧哗私斗"
+    },
+    {
+      "src": "art.dongcang.bamboo_wind_intercept_sword",
+      "dst": "heart.xihuang.red_sand_scorch_cooling",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "连出快剑后须临溪静息退去浮燥，与西荒赤原战后绿洲退火营规异地同心"
     },
     {
       "src": "art.dongcang.eastwave_unfettered_strike",
       "dst": "sect.dongcang.eastwave_unfettered_hall",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "东浪无拘堂护渔驱兽的水岸叠掌"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "东苍听涛城东浪无拘堂水战侠魔演化的水岸掌法，专替小渔船护航驱海兽"
     },
     {
       "src": "art.dongcang.eastwave_unfettered_strike",
-      "dst": "art.nanman.honglian_redcliff_tide_step",
-      "rel": "derived_from",
-      "weight": 0.82,
-      "note": "东浪无拘堂早年与南蛮红莲海客切磋踏潮步法演化而成"
+      "dst": "loc.dongcang.tingtao_gallery_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "演练于听涛画舫街尾礁坪，堂规严禁掌风浪沫溅湿老画师晾晒的矿彩画卷"
+    },
+    {
+      "src": "art.dongcang.eastwave_unfettered_strike",
+      "dst": "heart.xihuang.camel_bell_lamp_trust",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "救起落水渔民先奉热姜汤而不问身世，江湖厚道遥应望星镇驼铃留灯夜驿古风"
+    },
+    {
+      "src": "art.dongcang.eastwave_unfettered_strike",
+      "dst": "art.nanman.honglian_crimson_tide_dominion",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "东浪无拘堂与红莲海客礁坪切磋论武，化用红莲乘潮借势之理演化成破礁掌"
     },
     {
       "src": "art.beihai.coldplain_guardian_spear",
       "dst": "sect.beihai.frostiron_spear_brotherhood",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "冻土寒枪会与寒原护短盟诸寨共传的极夜护道长枪诀"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "北海寒原护短盟与冻土寒枪会共传的玄法长枪诀，护极夜驯鹿冰橇驿道"
+    },
+    {
+      "src": "art.beihai.coldplain_guardian_spear",
+      "dst": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "多于北方冰原断戟旧营西南雪脊操演，战后必回旧营石墙背风处饮热汤防寒痹"
+    },
+    {
+      "src": "art.beihai.coldplain_guardian_spear",
+      "dst": "heart.nanman.mud_road_healer_vow",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "枪会雪夜徒步背负冻僵旅人回营不摆威风，踏实救人本心呼应丹穴药谷涉泥救疫心火志"
     },
     {
       "src": "art.beihai.polar_redlamp_flame_art",
       "dst": "sect.beihai.aurora_shadow_lamp_sect",
-      "rel": "practices",
-      "weight": 0.95,
-      "note": "极夜赤灯门将炽火封入冰罩雕灯兼护坊市的匠作诀窍"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "北海霜华不夜城极夜赤灯门匠作魔修传授的控火灵法，平日雕冰灯修烟道并护街坊公道"
+    },
+    {
+      "src": "art.beihai.polar_redlamp_flame_art",
+      "dst": "loc.beihai.shuanghua_ice_lantern_alley",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常见于霜华冰灯夜集与暖焰雕坊北巷，极光冬夜与凡人学徒同台竞工雕灯"
+    },
+    {
+      "src": "art.beihai.polar_redlamp_flame_art",
+      "dst": "heart.nanman.spring_tea_tree_solace",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "封火雕灯极耗心神，收工围炉慢煎热茶静心，正合万年古茶树荫煎茶静心俗"
     },
     {
       "src": "art.global.four_mo_hearth_cooling_chant",
-      "dst": "sect.global.four_domains_mo_post_network",
-      "rel": "stewarded_by",
-      "weight": 0.95,
-      "note": "经四域魔门互助总驿免费抄赠给各派魔修与散修自救平火"
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "经五域百艺联合评鉴行会录谱存案的魔道普传平火正法，正魔散修皆可据谱修习"
     },
     {
       "src": "art.global.four_mo_hearth_cooling_chant",
-      "dst": "heart.global.scorch_early_remedy",
-      "rel": "complements",
-      "weight": 0.92,
-      "note": "与灼身初兆松烟退火散步法互为吐纳与行步配套"
+      "dst": "loc.global.four_realm_passes_markets",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "在四界通天雄关免税关市与四域魔门总驿常年备有雕版印本，免费供过往修者抄录"
+    },
+    {
+      "src": "art.global.four_mo_hearth_cooling_chant",
+      "dst": "heart.nanman.star_butterfly_empathy",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "调息须坦诚直面执念不作虚饰，心境准则与织星蛊寨星蝶验诚契相通"
+    },
+    {
+      "src": "art.global.four_mo_hearth_cooling_chant",
+      "dst": "wy-v09-fac-011",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "魔道四擘盟约堂合定传世，列为四域魔门弟子化解早中期心火浮躁的必习正法"
     },
     {
       "src": "art.global.ember_lamp_mutual_guard",
-      "dst": "sect.global.four_mo_guardian_oath_hall",
-      "rel": "stewarded_by",
-      "weight": 0.95,
-      "note": "魔道四擘护世血誓盟约堂保存并审定此双人守心道法"
+      "dst": "sect.global.four_seas_cloud_post_network",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四海云驿总栈与问道社总盟录有经文要义，供远行元婴同袍与道侣对照参详"
     },
     {
       "src": "art.global.ember_lamp_mutual_guard",
-      "dst": "heart.global.heartfire_scorch_signs",
-      "rel": "complements",
-      "weight": 0.9,
-      "note": "针对高阶魔修烈火过盛的传灯相照稳心化解法门"
+      "dst": "loc.global.four_realm_passes_markets",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常见于四界通天雄关关城驿站风雪暖灯下，战后同袍知己相对点灯稳心"
+    },
+    {
+      "src": "art.global.ember_lamp_mutual_guard",
+      "dst": "heart.beihai.ice_cave_warm_pavilion",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "双人分焰守心讲究坦荡自愿、不作虚伪客套，风骨契合照心冰窟外雪夜暖亭旧规"
+    },
+    {
+      "src": "art.global.ember_lamp_mutual_guard",
+      "dst": "wy-v09-fac-011",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "魔道四擘宿老共议创制的元婴道法双人守心正传，严守只定心神不夺修为铁律"
+    },
+    {
+      "src": "art.global.ember_lamp_mutual_guard",
+      "dst": "art.global.four_mo_hearth_cooling_chant",
+      "rel": "expands",
+      "weight": 1,
+      "note": "承续四擘松烟平火诀独修缓息之理，推演为元婴境知己双人分焰互照的高阶守心法"
     },
     {
       "src": "art.xihuang.oasis_coldspring_quenching",
-      "dst": "heart.xihuang.red_sand_scorch_cooling",
-      "rel": "implements",
-      "weight": 0.95,
-      "note": "具体落实西荒赤原战后绿洲退火营规的浅泉敛焰吐纳法"
+      "dst": "sect.xihuang.ironanvil_duel_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "铁砧问戟武堂重兵战修与赤霄魔殿弟子共用演武场与冷泉浅滩，合修此诀退去战火"
+    },
+    {
+      "src": "art.xihuang.oasis_coldspring_quenching",
+      "dst": "loc.xihuang.yaoguang_tianchi_cheng",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "盛行于瑶光天池城三十六池暗渠外的浅滩胡杨林，击退荒兽潮后守军常聚此卸甲敛焰"
+    },
+    {
+      "src": "art.xihuang.oasis_coldspring_quenching",
+      "dst": "heart.beihai.snow_path_melting_mercy",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "正魔战修同泉退火护住仁厚底色，气度呼应孤星魔宗大雪融路义举"
+    },
+    {
+      "src": "art.xihuang.oasis_coldspring_quenching",
+      "dst": "wy-v09-fac-012",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "西荒赤霄魔殿与绿洲守军合定常修的战后退火正法，专化熄火赤原战后赤砂余燥"
+    },
+    {
+      "src": "art.nanman.rain_lotus_soothing_breath",
+      "dst": "sect.nanman.crimson_vine_blade_hamlet",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "句芒林外缘绛藤斩瘴寨侠魔亦珍藏谷中所赠抄本，雨夜煮苦茶调息以防刀意浮躁"
+    },
+    {
+      "src": "art.nanman.rain_lotus_soothing_breath",
+      "dst": "loc.nanman.honglian_redcliff_tavern",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常见于红莲无羁谷赤崖酒肆石檐下，海战归客听雨叩盏息莲，店中熟客默契不扰"
+    },
+    {
+      "src": "art.nanman.rain_lotus_soothing_breath",
+      "dst": "heart.beihai.aurora_frost_awakening",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "借石檐热茶与烟火微温抚平海战狂气，与霜华不夜城极夜暖炉解霜俗南北相映"
     },
     {
       "src": "art.nanman.rain_lotus_soothing_breath",
       "dst": "wy-v09-fac-015",
-      "rel": "part_of",
-      "weight": 0.92,
-      "note": "红莲无羁谷于赤崖酒肆传承的雨夜煮茶静心内法"
-    },
-    {
-      "src": "art.global.four_mo_hearth_cooling_chant",
-      "dst": "wy-v04-pat-010",
-      "rel": "part_of",
-      "weight": 0.85,
-      "note": "归属五域正典功法品目中的魔道通用灵法平火心诀"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "南蛮红莲无羁谷化解海战狂气与红莲火诀反噬的金丹期静心传承"
     }
   ],
   "canon_facts": [
     {
       "subject": "赤沙重戟桩",
-      "predicate": "年龄与天候禁律",
-      "object": "火种堂未满十八岁育孤学童严禁扛重戟练桩，大风沙暴天全员停桩入棚免伤膝骨",
+      "predicate": "修习禁令",
+      "object": "未满十八岁火种堂学童骨骼未定禁修此桩，且碑林关坊内严禁拔兵喧哗",
       "entry_id": "art.xihuang.chixiao_chisha_halberd_basics",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "烈酒焚沙拳",
+      "predicate": "饮酒与亮拳铁律",
+      "object": "起势限饮半碗高粱烧醒劲，忌贪杯散劲且严禁酒后向凡民亮拳",
+      "entry_id": "art.xihuang.chixiao_liejiu_fist_method",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "熔砂淬骨法",
-      "predicate": "淬骨时限与退温铁律",
-      "object": "每次入熔砂淬骨峡不得超过两炷香，出峡当日必回瑶光绿洲浅泉浸腕退温以防心火灼身",
+      "predicate": "淬骨时限与退温规矩",
+      "object": "单次埋入暖红流砂限两炷香，出峡须立即浸入绿洲冷水池退去余温",
       "entry_id": "art.xihuang.chixiao_rongsha_bone_temper",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "横沙截风戟法",
+      "predicate": "结阵条件与局限",
+      "object": "须三至五人成楔阵借侧风轮换顶前，无风狭室威力锐减半数以上",
+      "entry_id": "art.xihuang.chixiao_duanfeng_halberd_array",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤盾护背掌",
+      "predicate": "防护边界与余弊",
+      "object": "只卸直冲外力而不防阴寒毒丝，硬接重击后半日内指节发僵难握细器",
+      "entry_id": "art.xihuang.chixiao_ember_shield_palm",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "坠日劈沙戟",
-      "predicate": "施招间隔与地利限制",
-      "object": "须于阔野高崖借势，每施一记须闭门静坐敛息三日，严禁半刻内连劈两戟",
+      "predicate": "施展代价与承传礼制",
+      "object": "须阔野借落日阳燥起势并循传灯问心古礼授受，每出一记须静坐敛息三日",
       "entry_id": "art.xihuang.chixiao_tianzhu_falling_halberd",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "赤心铁骨诀",
+      "predicate": "开境忌讳与收功礼俗",
+      "object": "严禁单人孤战开满境，苦战歇兵须由同袍敲盂连唤三声本名并饮温姜水定神",
+      "entry_id": "art.xihuang.chixiao_iron_oath_body",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤原焚旗真意",
+      "predicate": "显旗代价与心性禁戒",
+      "object": "显化战旗后须卧绿洲冷泉疗养三旬，怀私念逞强强催者反遭古原战碑余煞震伤识海",
+      "entry_id": "art.xihuang.chixiao_blazing_banner_intent",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤崖踏浪步",
+      "predicate": "地形特性",
+      "object": "须赤足贴湿滑赤礁借浪反冲，风浪越急越稳，回到干燥平地则步幅大减",
+      "entry_id": "art.nanman.honglian_redcliff_tide_step",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "炽莲分水掌",
-      "predicate": "护海禁区规约",
-      "object": "归墟南港浅湾与幼珊瑚礁带严禁全力向下拍水，免得热劲震碎幼礁毁坏渔场",
+      "predicate": "海规禁区",
+      "object": "可拍海劈暗流护航并震退海妖，但浅湾育苗与幼礁繁衍区严禁全力下拍",
       "entry_id": "art.nanman.honglian_lotus_ember_palm",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "赤珊卷涛鞭诀",
+      "predicate": "风势与场地边界",
+      "object": "顺风挥赤藤长鞭少耗真元，逆风力散且忌狭窄船舱施展",
+      "entry_id": "art.nanman.honglian_coral_whip_scroll",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤崖潮舞刀",
+      "predicate": "行刀心境要求",
+      "object": "七刀连绵合大潮起落，心气敞亮越战越活，憋郁怨怼硬催反致刀路滞涩",
+      "entry_id": "art.nanman.honglian_reef_dance_blade",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "暖眼藏莲吐纳法",
-      "predicate": "适用界限",
-      "object": "只抗深海寒流与常规水压、不解南蛮密林毒瘴，且水下剧烈斗法时闭气时限立减过半",
+      "predicate": "深潜界限",
+      "object": "含温焰于肺腑可抗海寒深潜半时辰，不解山林毒瘴，水下斗法时限减半且筑基禁入元婴主窟",
       "entry_id": "art.nanman.honglian_warm_current_breath",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "无羁截浪印",
+      "predicate": "重印休养与护法铁律",
+      "object": "按海分流百丈疯浪后须连歇七日禁再动重印，结印时须由信得过同袍护背防窥灵台",
+      "entry_id": "art.nanman.honglian_unfettered_sea_seal",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "红莲焚海大诀",
+      "predicate": "施展边界与战后静修",
+      "object": "南蛮红莲无羁谷炼虚期仙法仅准护航退兽与破散极寒诡雾，严禁滥伤渔场生灵，出招后须卸兵静听清泉潮声三日平息傲气燥火",
+      "entry_id": "art.nanman.honglian_crimson_tide_dominion",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "逆命义刀诀",
+      "predicate": "战法特点与收刀铁律",
+      "object": "西荒红岩赤刃营所修筑基期护镖灵法专重前三刀猛烈断兵截兽，久战力竭故铁律护得商队凡民脱险即收刀撤步",
+      "entry_id": "art.xihuang.niming_righteous_saber",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "地火淬骨拳",
+      "predicate": "淬体效用与代价边界",
+      "object": "丹霞火玉矿集炎炉赤拳门借通风地热矿道淬炼肩背以撑塌方木梁，费粮伤肤且双掌厚茧难做精细活计，严禁强掘地肺",
+      "entry_id": "art.xihuang.earthfire_furnace_fist",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "火舟侠门燃篙破浪诀",
-      "predicate": "船舱控火禁令",
-      "object": "篙尖赤焰虽不畏暴雨，但严禁在满载干药材与油桶的船舱内催动全火以防引燃货垛",
+      "predicate": "行船火候与救人铁律",
+      "object": "翠江燃篙帮以铁头竹篙引赤焰稳渡洪峰药筏并驱退水妖，满载干药船舱禁催全火防引燃货垛，遇翻筏救人优先于捞货",
       "entry_id": "art.nanman.fireboat_ranger_oar",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "赤藤斩瘴刀法",
+      "predicate": "辟瘴机理与使用局限",
+      "object": "绛藤斩瘴寨宽背柴刀涂赤藤油借微火催热风劈散湿重山瘴，不克高阶无形毒丝且刃口易钝须常磨，辟路须顺手撒种护林",
+      "entry_id": "art.nanman.crimson_vine_miasma_blade",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "青溪照夜剑馆残灯剑诀",
-      "predicate": "出鞘底线",
-      "object": "剑只为护孤本与解故友急难出鞘，平白亮剑吓唬凡民书生者立废馆籍",
+      "predicate": "剑路特征与馆规禁令",
+      "object": "青溪书城侠魔所传金丹玄法细剑诀吐暗红微芒专攻夜巷影隙截匪护卷，烈日阔道威势大减，馆规严禁闹市亮剑示威",
       "entry_id": "art.dongcang.qingxi_nightlight_sword",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "听竹截风剑",
+      "predicate": "听风辨位与环境局限",
+      "object": "翠影听风剑庵筑基快剑凭耳力听竹风挑偏暗器与重剑侧锋，雷雨噪杂易乱耳力且不擅硬撼重锤，禁在竹林喧哗私斗",
+      "entry_id": "art.dongcang.bamboo_wind_intercept_sword",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "东浪破礁掌",
+      "predicate": "水岸特性与离水损耗",
+      "object": "听涛城东浪无拘堂水岸灵法掌可在摇晃渔船上稳重心驱海兽，离水深入干旱内陆则耗元倍增且掌声浩大难隐行藏",
+      "entry_id": "art.dongcang.eastwave_unfettered_strike",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "寒原护短盟裂冰枪诀",
-      "predicate": "战礼与驱寒旧规",
-      "object": "交手必先亮名报号不背刺无备之人，极夜收枪后须立刻围火饮热鹿骨汤防寒痹",
+      "predicate": "护道规矩与防痹温养",
+      "object": "北海冻土寒枪会以炽白内火刺冰掀翻雪原凶兽护极夜驿道，出枪必先报号绝不暗袭，战后须及时饮热汤烤火防寒痹入骨",
       "entry_id": "art.beihai.coldplain_guardian_spear",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "极夜赤灯封火诀",
+      "predicate": "控火妙用与防火禁忌",
+      "object": "霜华不夜城极夜赤灯门将炽烈赤焰束入清冰灯罩暖巷并可破冰成火环震退强徒，门规严禁于粮仓酒坊与柴棚失手施展",
+      "entry_id": "art.beihai.polar_redlamp_flame_art",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "四擘松烟平火诀",
-      "predicate": "救治范围边界",
-      "object": "经四域魔门总驿免费抄赠，仅解早中期心火躁动，晚期经脉焦裂须延医或借正道清音冰泉共治",
+      "predicate": "普传规制与治燥界限",
+      "object": "魔道四擘合定并在四界雄关关市与魔门总驿免费抄赠的筑基平火正法，借松烟清苦气与缓息仅治早中期躁动，晚期须医修共治",
       "entry_id": "art.global.four_mo_hearth_cooling_chant",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "传灯分焰守心法",
-      "predicate": "自愿与禁掠修为底线",
-      "object": "必经双方心甘情愿、神识坦荡方能合焰稳心，只定心神绝不渡夺修为，起贪念即触发灯心自毁",
+      "predicate": "双人互照铁律",
+      "object": "魔道四擘宿老所创元婴道法须知己同袍心甘情愿共点素青灯分焰卸燥，全程只定心神绝不渡夺修为，存私胁迫即灯灭反噬",
       "entry_id": "art.global.ember_lamp_mutual_guard",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "绿洲冷泉敛焰诀",
+      "predicate": "战后退火法度与禁忌",
+      "object": "赤霄魔殿与瑶光绿洲守军合用的金丹退火玄法须卸甲于浅滩浸腕踝配三长一短吐息导燥，严禁冬夜跳深冷冰潭及三日内饮烈酒",
+      "entry_id": "art.xihuang.oasis_coldspring_quenching",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "檐雨息莲心诀",
+      "predicate": "静息场景与战阵禁区",
+      "object": "红莲无羁谷金丹静心玄法宜于梅雨夜潮檐下煮苦茶叩盏调息收拢沸元，化解海战狂气与红莲反噬，战阵急迫时分神强运反露破绽",
+      "entry_id": "art.nanman.rain_lotus_soothing_breath",
+      "functional": true,
+      "locked": false
     }
   ]
 }

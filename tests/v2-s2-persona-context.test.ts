@@ -25,9 +25,12 @@ function pack<C extends CategoryCode>(code: string, category: C): Extract<Lore, 
 }
 const core = pack('B20', 'npc_core');
 const archetypes = pack('B21', 'npc_archetype');
-const actors = ['xie_qingci', 'hua_xichao', 'bai_jingchen'].map((name) => core.find(({ id }) => id === 'npc.dongcang.' + name)!);
-const lead = actors[0]!;
-const second = actors[1]!;
+const actors = ['xie_qingci', 'wen_feiyan', 'lu_xingchen'].map((name) => core.find(({ id }) => id === 'npc.dongcang.' + name)!);
+const lead = { ...actors[0]!, content_secret: actors[0]!.content_secret ?? '谢清辞在静室木匣中珍藏着师父留下的旧剑穗，唯于托付剑心之夜方肯言说。',
+  secret_gate: actors[0]!.secret_gate ?? { relationMin: 'qingxin' as const } };
+const second = { ...actors[1]!, content_secret: actors[1]!.content_secret ?? '温绯烟匣底藏着半枚未曾示人的古玉琵琶拨片，唯与倾心之人独处时方才启封。',
+  secret_gate: actors[1]!.secret_gate ?? { relationMin: 'qingxin' as const } };
+const third = actors[2]!;
 const support = archetypes[0]!;
 const locations = pack('B07', 'location_city');
 const location = locations.find(({ id }) => id === 'loc.dongcang.baihong_city')!;
@@ -48,7 +51,7 @@ const lore = Array.from({ length: 7 }, (_, i) => {
 const cleaner = defaultCleaner();
 let fixture: ReturnType<typeof openFixture>;
 beforeAll(() => {
-  const rows = [...actors, support, location, ...matched, ...lore];
+  const rows = [lead, second, third, support, location, ...matched, ...lore];
   const ids = new Set(rows.map(({ id }) => id));
   // Keep the official text, fields, keys and gates. Strip only foreign keys to entries outside the small test database.
   fixture = openFixture({ entries: rows.map((entry) => ({ ...entry,
@@ -59,9 +62,9 @@ beforeAll(() => {
 afterAll(() => { fixture?.close(); });
 
 const allText = ({ messages }: ReturnType<typeof assembleFrontLayout>) => messages.map(({ text }) => text).join('\n');
-const stage3 = '卸甲松弛、长情笃守';
-const stage2 = '沉稳护短、外严内松';
-const stage1 = '清冷守礼、寡言审度';
+const stage3 = '第三阶段：剑心托付';
+const stage2 = '第二阶段：听风授劲';
+const stage1 = '第一阶段：阶前问剑';
 const actorIntent = (npcId: string, extra: Partial<NpcIntent> = {}): NpcIntent =>
   ({ npcId, stance: '先听来意', desire: '问清来处', beat: '把茶盏推过去', emotion: '平静', withhold: [], ...extra });
 const scene = (ids: string[] = [lead.id]) => {
@@ -171,7 +174,7 @@ describe('V2-S2 · real M1 persona projections', () => {
       contentCanon: floor.role === 'user' ? '我把手里的旧货签摊在桌上，问朝东的渡船何时才开。'
         : '看守把纸翻到有墨痕的一面，指给我看末班船的时辰。他没收那枚铜钱，先叫人拿来一壶热水。' + '牌上记着往返两程。'.repeat(i % 3) }));
     const snap = { ...scene(actors.map(({ id }) => id)), path: history, headNodeId: history.at(-1)!.id };
-    const picks: LorePick[] = matched.map(({ id }, i) => ({ id, relevance: 1 - i / 25, granularity: i < 5 ? 3 : i < 11 ? 2 : 1 }));
+    const picks: LorePick[] = matched.map(({ id }, i) => ({ id, relevance: 1 - i / 25, granularity: i < 3 ? 3 : i < 8 ? 2 : 1 }));
     const input = '我向谢清辞问近来的渡船和货价，也想认一认码头上那排路签。';
     const make = () => assemble(snap, input, { lore: picks });
     const actual = make();
@@ -205,7 +208,7 @@ describe('V2-S2 · real M1 persona projections', () => {
     const snap = scene([lead.id, second.id]);
     const prepared = { req: makeReq(snap, '我向谢清辞请教。'), snap, deps: { lore: fixture.view, cleaner, z1Core: '' } };
     const received: ModelCall[] = [];
-    const nav = { activeFacet: 1, transitionTo: 2, guardrailTopic: '关于冷峻与寡言', escalateFullPersona: false } as const;
+    const nav = { activeFacet: 1, transitionTo: 2, guardrailTopic: '关于冷面寡言的真意', escalateFullPersona: false } as const;
     const card = await npcIntent({ prepared, input: prepared.req.input!, config: ContextConfigSchema.parse({}),
       actors: [lead.id, second.id], recent: [], evidence: { news: [], localNews: [], jade: [], actorPlans: new Map() } }, {
       taskId: 'offline-s2-intent', signal: new AbortController().signal, onWindow() {}, onViolation: (note) => { throw Error(note.code); },
@@ -241,10 +244,10 @@ describe('V2-S2 · real M1 persona projections', () => {
       expect(prompt).not.toContain(stage2);
       expect(prompt).not.toContain(stage3);
       expect(prompt).not.toContain(lead.content_secret!);
-      expect(prompt).toContain('第一面→第二面（青霄剑主→问道剑者）');
-      expect(prompt).toContain('关于冷峻与寡言：');
+      expect(prompt).toContain('第一面到第二面（青霄剑主到守夜长兄）');
+      expect(prompt).toContain('关于冷面寡言的真意：');
       expect(prompt).not.toContain('测试密辛称谓');
-      expect(prompt).toContain('各峰冬炭明日起按实有人数多拨两成，谁报虚数，自己来云崖领罚。');
+      expect(prompt).toContain('青霄山门不问门第，唯问剑脊正不正。');
       expect(prompt).not.toContain('第二面：');
       expect(prompt).not.toContain('第三面：');
       expect(prompt).not.toContain('"guardrailTopic"');
@@ -276,18 +279,18 @@ describe('V2-S2 · real M1 persona projections', () => {
 
   it('honors a third facet independently of the stage number, but blocks explicitly premature intimacy and its guardrail', () => {
     const snap = scene([second.id]);
-    const early = assemble(snap, '我听花惜朝说话。', { cast: [actorIntent(second.id, {
-      activeFacet: 3, guardrailTopic: '关于深情中的留白与分寸',
+    const early = assemble(snap, '我听温绯烟说话。', { cast: [actorIntent(second.id, {
+      activeFacet: 3, guardrailTopic: '关于倦懒娇意与交付',
     })] });
-    expect(allText(early)).toContain('素琴青衫的红尘雅士');
-    expect(allText(early)).not.toContain('独守棋灯的疲倦持灯人');
-    expect(allText(early)).not.toContain('关于深情中的留白与分寸');
+    expect(allText(early)).toContain('绛袖阙主');
+    expect(allText(early)).not.toContain('续弦旧人');
+    expect(allText(early)).not.toContain('关于倦懒娇意与交付');
     const intimate = { ...snap, state: { ...snap.state, relations: [{ a: 'player', b: second.id, stage: 'qingxin' as const }] } };
-    const late = assemble(intimate, '我听花惜朝说话。', { cast: [actorIntent(second.id, {
-      activeFacet: 3, guardrailTopic: '关于深情中的留白与分寸',
+    const late = assemble(intimate, '我听温绯烟说话。', { cast: [actorIntent(second.id, {
+      activeFacet: 3, guardrailTopic: '关于倦懒娇意与交付',
     })] });
-    expect(allText(late)).toContain('独守棋灯的疲倦持灯人');
-    expect(allText(late)).toContain('关于深情中的留白与分寸');
+    expect(allText(late)).toContain('续弦旧人');
+    expect(allText(late)).toContain('关于倦懒娇意与交付');
     expect(allText(late)).not.toContain('人设全文补充');
 
     const stranger = core.find(({ id }) => id === 'npc.dongcang.jingshui_chuidiaoweng')!;

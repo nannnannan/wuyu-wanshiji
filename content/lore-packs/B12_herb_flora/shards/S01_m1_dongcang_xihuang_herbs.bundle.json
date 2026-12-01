@@ -3,6 +3,7 @@
     {
       "id": "herb.dongcang.qinglian_lingmi_lineage",
       "title": "青莲灵米与稼穑农桑谱",
+      "category": "herb_flora",
       "region": "dongcang",
       "location_id": "loc.dongcang.qinglian_rice_polders",
       "faction_id": null,
@@ -11,194 +12,27 @@
       "activation": "bound",
       "priority": 78,
       "realm_visibility": 0,
-      "summary_compact": "东苍景明古朝与扶风青原的灵稻主粮谱系，含三系良种选育法、四域轮作农书《四时耕植要略》与稼穑祠春社祈谷旧礼，严守留种养地之规。",
-      "content_core": "青莲灵米是东苍景明古朝、千镜水国与扶风青原一带的看家灵粮，米粒修长泛淡青色，蒸熟后清香微甜，性甘平。凡人常食可稳固筋骨、冬月少生寒疾，炼气与筑基修士食之则缓补气血，不留丹毒。老农按水土深浅将青莲灵米分作三系选育：浅沙圩田种早熟清香的青尖系，厚淤平畴种粒大浆足的玉莲系，低洼易涝洲地种深根抗倒伏的晚荷系。三系耕作皆遵古传农书《四时耕植要略》：雨水润青芽前后浸种，立夏插秧，小满灵穗盈时看水控肥，霜降秋实敛后开镰；每连种三季必改种一茬紫云英或黄豆翻压绿肥，冬月蓄深水泡田回土力，田间严禁施用透支地脉的催熟烈药。凡景明水乡与扶风田社，村口多立简朴土瓦稼穑祠，供奉挽裤捧穗的稼穑老翁泥像或素木牌位。每年春社动犁前，全村长幼齐备清茶、新穗与净水素祭，老农领诵留地养种古谚，不杀牲、不焚纸钱，也不向官府报批；乡里凡遇灾荒，富户仓廪依社约先平价借出留种谷，待来年秋熟按原斗归还。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qinglian_rice_polders",
-          "loc.dongcang.jingming_royal_capital",
-          "wy-v07-geo-008",
-          "wy-v07-geo-009"
-        ],
-        "seasons": [
-          0,
-          1,
-          2
-        ],
-        "solarTerms": [
-          1,
-          6,
-          7,
-          17
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 10,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "青莲灵米与稼穑农桑谱",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "青莲灵米",
-          "kind": "alias",
-          "weight": 0.95
-        },
-        {
-          "key": "四时耕植要略",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "稼穑祠春社",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": "太微万象录阁所存农桑密卷载明，乡野供奉的稼穑老翁并非五域土生先贤，原是一位误入此界的异乡布衣农师。他未曾攀附任何高门仙府，只挑旧竹担赤足行遍东洲肥壤、西漠暗渠、南岭梯坡与北原寒垄，将异界轮茬培肥心得化入五域灵土气候，又暗中嘱托首批农修弟子在东苍圩田与西荒绿洲两处分窖封存耐旱备荒母种。此项跨域救荒窖藏录由润脉司与景明旧仓老掌库隔代口授，寻常官吏与宗门外客皆无从知晓。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍千镜水国与景明古朝冲积沙洲圩田、扶风青原沿溪平畴，须依托活水木翻车灌溉与深厚灵淤。",
-        "season": "雨水润青芽浸种、立夏插秧、小满灵穗盈管水、霜降秋实敛开镰；收三季须轮作豆科绿肥并蓄冬水养田。",
-        "nature": "性甘平无毒，米浆温润易化，凡人常食壮筋骨，炼气筑基修士日常佐膳可缓补气血且不生燥火。",
-        "uses": [
-          "脱壳蒸饭或煮荷叶新米粥，作东苍仙凡日常主粮与秋收待客之膳",
-          "按青尖、玉莲、晚荷三系留穗选种，每五年引入烟渚野穗母稻复壮种性",
-          "稻秆编草鞋苫屋顶或切碎沤肥回田，谷壳作茶焙坊与酒坊垫料"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.jingshui_lingcha",
-      "title": "镜水灵茶",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.jingshui_tea_roastery",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 70,
-      "realm_visibility": 0,
-      "summary_compact": "东苍千镜水国南坡临湖茶园名产，谷雨灵茶香卯时竹剪采芽、松木暗火三揉三焙，性凉微甘，可静照思绪安抚浮躁，脾胃虚寒者忌空腹浓饮。",
-      "content_core": "镜水灵茶长在东苍千镜水国南坡临湖的缓丘茶园里，常年吸纳镜湖晨雾与温润湖风，茶树矮壮、叶片肥厚泛浅翠。茶园行规卡得极严：雨水润青芽时只许松土培肥与剪去枯枝，绝不提前掐芽；须等到谷雨灵茶香前后的晴晨卯时，由采茶人握青竹剪轻剪一芽一叶，忌用铁器免带腥涩。鲜叶送入镜水茶焙坊后，以陈年干松木暗火慢烘，经三揉三焙方得条索匀紧的成茶。镜水灵茶性凉味甘、尾韵带清苦，用山泉或雨水烹煮，茶面澄静如镜，低阶修士打坐前啜饮一盏可压住浮躁杂念，寻常书生饮之也能醒神清目。茶虽清雅却有忌口：体寒腹泻或刚冒风寒者不宜空腹饮头道浓茶，须配两块姜糖米糕。茶农每年立秋后便封园养树，每枝必留老叶护根，不采冬芽。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.jingshui_tea_roastery",
-          "loc.dongcang.canglan_immortal_city",
-          "wy-v07-geo-008"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          1,
-          5
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "镜水灵茶",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "谷雨镜茶",
-          "kind": "alias",
-          "weight": 0.8
-        },
-        {
-          "key": "三揉三焙茶",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
+      "summary_compact": "景明王城圩田与扶风青原的灵稻主粮谱系，记三系选育法与《四时耕植要略》四域轮作养地规矩，兼传稼穑祠春社祈谷旧俗。",
+      "content_core": "景明王城外沧澜支流冲积出的青莲灵米圩田间，木制水车终日翻起细浪，滋养着东苍最负盛名的灵稻谱系。当地农修与老把式世代分系留种：耐涝早熟的「白露梗」保夏口粮，粒长带荷香的「青莲长穗」供日常蒸炊，偶从镜水沉星渊外围镜廊浅滩寻得的母本「星露稻」则留作杂交提纯。选种时以微温心火醒芽、单穗挑拣，脱壳后的灵米青白透亮，炊熟满灶清香，凡人日食可壮筋骨，炼气与筑基修士食之亦能稳固气血。乡老案头传抄的《四时耕植要略》详载四域土宜：东苍雨水润青芽浸种、立夏插秧、小满灵穗盈管水、霜降秋实敛开镰，连收三季必翻种紫云英与青豆压青，入冬蓄浅水冻泥培肥；卷末兼录西荒绿洲暗渠、南蛮梯田截流与北海耐寒麦垄培土法，严戒催熟耗地。村口泥瓦稼穑祠供奉挽裤脚、背歪草帽的无名稼穑老翁泥像，春社开犁前乡亲奉素茶与去岁头穗，齐诵「莫忘疏沟蓄春水，留得地力养来年」。秋收时过路人卷袖搭手割一垄稻，祠前便管一碗新米荷叶粥，还能向守祠老农请教辨土选种的活法。",
       "content_secret": null,
       "secret_gate": null,
-      "category": "herb_flora",
       "body_json": {
-        "habitat": "东苍千镜水国南坡临湖缓丘茶园，喜晨雾湿气与排水通畅的砂质青壤。",
-        "season": "谷雨灵茶香卯时采头春一芽一叶，小满前可收二茬粗叶；雨水期禁早摘，立秋后封园留叶护根。",
-        "nature": "性微寒、味甘后清苦，清肝安神、涤荡浮躁，然体寒胃弱者忌空腹浓饮。",
+        "habitat": "东苍景明古朝青莲灵米圩田冲积沙洲与扶风青原活水肥田，镜水沉星渊外围镜廊星沙浅滩偶育野生母本星露稻。",
+        "season": "雨水润青芽浸种、立夏插秧、小满灵穗盈管水、霜降秋实敛开镰；连收三季须轮作豆科绿肥并蓄冬水养田。",
+        "nature": "米粒青白晶润，性平味甘带淡荷香，温和滋养凡人筋骨，亦助低境修士稳固气血而不燥。",
         "uses": [
-          "冲泡清饮，作沧澜仙城茶会、书院讲学与道友叙旧常备名茶",
-          "低阶修士吐纳前小盏啜饮，平复灵力初行时的心气浮躁",
-          "二茬老叶晒制粗茶饼，平价售予过往船工、挑夫与沿江凡人茶摊"
+          "蒸炊日常主粮与秋收新米荷叶粥，兼顾凡尘温饱与炼气筑基修士日常固本",
+          "按《四时耕植要略》留存三系单穗母种，调配四域水土改良薄田",
+          "春社稼穑祠祈谷仪俗中奉作头穗供品，维系乡里水利轮作旧约",
+          "秋收时过客助耕换取热粥与母种见闻，亦可向守祠老农讨教辨土门道"
         ]
-      }
-    },
-    {
-      "id": "herb.dongcang.qingming_jianzhu",
-      "title": "青冥听风剑竹",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.zhuhai_tingfeng_station",
-      "faction_id": "wy-v09-fac-003",
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 66,
-      "realm_visibility": 0,
-      "summary_compact": "东苍青冥剑域山谷连片灵竹，立秋剑风清后竹节微鸣，竿韧可制练剑木刃与竹廊梁柱，嫩笋鲜甜入春膳，山门与山民共守砍三留七竹契。",
-      "content_core": "青冥听风剑竹漫生于东苍青冥剑域白虹城北麓与竹海听风驿一带的湿润山谷，竹节细长直挺，表皮青碧带银霜，每逢山风穿林便发出清脆金石余响。立春灵脉醒至清明寄青灯间破土的春笋脆嫩微甘，性微寒，剥壳焯水可煮春笋灵米粥，须先去涩汁免寒胃。入秋遇立秋剑风清，三年以上的老竹水分渐收、竹骨最为坚韧，此时方准进林伐竿。伐下的老竿经清水浸漂七日、阴棚风干一季，外皮防潮不裂，可削成初学剑修对练用的不开锋竹剑、剑鞘与云驿挡风廊柱，竹心还能削丝编织轻便斗笠。青霄剑宗外门与山脚竹农立有百年共守竹契：每片竹坡按年轮伐，只砍三成三年以上老竹、留七成壮竹护坡，严禁砍伐当年新抽青竿，也禁在春笋破土期入深谷挖绝冬鞭。",
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.zhuhai_tingfeng_station",
-          "loc.dongcang.baihong_city",
-          "wy-v07-geo-007"
-        ],
-        "seasons": [
-          0,
-          2
-        ],
-        "solarTerms": [
-          0,
-          4,
-          12
+          "loc.dongcang.qinglian_rice_polders"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -211,7 +45,138 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲灵米与稼穑农桑谱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青莲灵米",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "四时耕植要略",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "稼穑老翁农谱",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.jingshui_lingcha",
+      "title": "镜水灵茶",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.jingshui_tea_roastery",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "东苍千镜水国南坡临湖茶园名茶，谷雨卯时竹剪采芽、松木暗火三揉三焙，汤澄味凉甘，静神解躁而虚寒者忌空腹浓饮。",
+      "content_core": "谷雨灵茶香当日卯时，千镜水国南坡还浸在湖雾里，茶女便挎篮提着细竹剪走进红砂梯垄，采收一年中最金贵的镜水灵茶。雨水节嫩芽刚露尖时，满坡插竹签禁采，必得等到谷雨晨露未散，只剪一芽一叶，断口绝不沾铁腥。鲜叶趁凉送入临湖青瓦的镜水茶焙坊，取晾足两年的陈松木炭煨暗火，经摊青、轻揉与三度慢焙，成茶卷成细针，干闻带湖岸青苔与松烟清气。小满前再收一茬粗叶供脚夫解渴，立秋后即封园培土护根；镜水沉星渊中层倒悬水廊石隙里，偶也冒出几丛芽尖泛水光的野生老株。沸水冲泡，汤色澄碧映出人影，入口微苦而喉底随即返甘，能抚平长途焦躁与吐纳余火，静饮半盏常叫人想起心头久放的旧诺。脾胃虚寒者忌空腹浓饮，须配两块热米糕或姜片。谷雨前后到焙坊搭手拣茶挑梗，老师傅常赠一包头春，顺口聊些沧澜春航与水国近事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍千镜水国南坡临湖红砂梯级茶园，镜水沉星渊中层倒悬水廊灵脉石隙偶育野生老茶株。",
+        "season": "谷雨灵茶香卯时采头春一芽一叶，小满前可收二茬粗叶；雨水期禁早摘，立秋后封园留叶护根。",
+        "nature": "性凉味微苦回甘，茶汤澄碧带松烟青苔气，能清心安躁、映照牵挂，脾胃虚寒者忌空腹浓饮。",
+        "uses": [
+          "以山泉或接竹槽春雨冲泡，安抚长途奔波与修行吐纳后的浮躁心气",
+          "充作千镜水国待客与沧澜斗茶分盏俗主茶，常佐鲜菱或热米糕调和寒性",
+          "谷雨前后来镜水茶焙坊帮工拣茶，可换得炭焙头春并打听水路航讯"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.jingshui_tea_roastery"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水灵茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "镜水雨前芽",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "千镜炭焙茶",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.qingming_jianzhu",
+      "title": "青冥听风剑竹",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhuhai_tingfeng_station",
+      "faction_id": "wy-v09-fac-003",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "东苍青冥剑域连片灵竹，夏夜应风微鸣，秋后依砍三留七旧契伐老竿制练剑木刃与驿廊梁柱，早笋鲜甜可入春膳。",
+      "content_core": "青冥剑域通往千镜水国的山隘两侧，青冥听风剑竹连绵成海，竹海听风驿那排挡风不隔人声的青竹廊柱便取材于此；东溟扶桑神墟沉海碑外殿湿台石缝间，也偶见数丛耐咸成活的珍品移株。此竹竿身笔直、节间微空，立春灵脉醒至清明寄青灯时，山民只在疏林边掘取冒尖早笋，剥壳焯水后鲜甜脆嫩，配腊肉炖锅极香。到了小暑流萤渡夏夜，山风穿过林梢，竹节空腔随萤群起落发出细密清鸣，老驿卒靠听竹声缓急就能断出明晨山隘起不起横风。立秋剑风清至霜降秋实敛间，青霄剑宗巡山弟子与山民按「砍三留七」竹契联合伐竹，只砍三年以上色转青灰的老竿，当年新竹与盘根母鞭一概禁动。老竿削皮阴干后柔韧抗劈，既可刨作初学剑招的练手木刃，又能编担篓、修屋梁。夏夜落脚听风驿，过客拿一把粗盐或新茶，常能跟老驿卒换截自带天然风孔的旧竹节削笛或配作剑鞘内衬。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍青冥剑域山隘谷地与竹海听风驿周边竹海，东溟扶桑神墟沉海碑外殿灵脉石台偶育耐咸珍株。",
+        "season": "立春灵脉醒至清明寄青灯采疏林早笋，立秋剑风清至霜降秋实敛伐三年以上老竿；当年新竹与母鞭一律禁动。",
+        "nature": "嫩笋甘鲜平润，三年老竿青灰坚韧、节腔应风清鸣，耐弯折而不易脆裂。",
+        "uses": [
+          "青霄剑宗外门与散修削制练剑木刃、剑鞘内衬，兼作听风驿挡风廊柱与山民担篓",
+          "早春掘疏林鲜笋入膳，小暑夏夜在竹海听风驿借竹鸣预判山隘风向",
+          "游历者以茶盐向驿卒换取带天然风孔的老竹节，削制短笛或随身记风竹筒"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhuhai_tingfeng_station"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青冥听风剑竹",
@@ -224,42 +189,797 @@
           "weight": 0.85
         },
         {
-          "key": "青冥春笋",
+          "key": "青冥剑竹",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍青冥剑域背风山谷与山隘坡地，根系交错固土，耐轻霜而不耐长涝。",
-        "season": "立春灵脉醒至清明寄青灯采疏林早笋，立秋剑风清至霜降秋实敛伐三年以上老竿；当年新竹与母鞭一律禁动。",
-        "nature": "竹笋性微寒甘脆，竹沥性寒清热化痰，老竿木性刚柔并济、耐潮防虫。",
-        "uses": [
-          "削制初阶剑修对练木剑、竹鞘及山驿避风廊柱",
-          "鲜笋焯水去涩后煮粥炒腊肉，作东苍早春常见家常菜",
-          "火烤嫩竹截段滴取竹沥，供药铺清肺化痰或止咽喉燥痛"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.dongcang.qingzhu_xuanzhi_bamboo",
       "title": "青溪柔骨宣竹",
+      "category": "herb_flora",
       "region": "dongcang",
       "location_id": "loc.dongcang.qingzhu_paper_town",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 56,
+      "priority": 48,
       "realm_visibility": 0,
-      "summary_compact": "东苍扶风青原青竹造纸古镇特产细皮柔竹，小满截嫩竿水碓捣浆抄作扶风灵宣，吸墨匀润且可载初阶符纹，沤塘须避活溪免污下游水。",
-      "content_core": "青溪柔骨宣竹生于东苍扶风青原南缘清溪两岸的沙壤缓滩，竿细皮薄、纤维绵长，不像青冥剑竹那般刚硬，专作造纸上品原料。每年小满灵穗盈前后，当年生嫩竹刚展叶而竿骨未完全木化，青竹造纸古镇的匠户便趁早露截竿剥青，扎捆泡入石灰草木灰沤塘二十余日，再借沿溪水力石碓昼夜春捣成雪白竹浆，混入少许野生杨桃藤滑液，抄帘晒在白墙上便成“扶风灵宣”。此纸质地温润细密，吸墨不晕，青溪书城与景明王城的学子用来写诗临帖，炼气、筑基符师也常购作入门练手符纸；然纸力终究有限，难承金丹以上高阶阵符雷火。古镇行规要求所有沤竹灰塘一律筑在远离主溪的石砌沉沙池内，废浆澄净方准归田肥桑，绝不直排入溪。",
+      "summary_compact": "扶风青原青竹造纸古镇特产薄皮柔竹，小满截嫩竿避溪沤浆、水碓捣绒抄制扶风灵宣，吸墨匀润且可载入门符纹。",
+      "content_core": "清溪水声混着水力碓臼的闷响，昼夜绕过扶风青原南缘的青竹造纸古镇，白墙晒纸坪背后便是一望无际的青溪柔骨宣竹。这种竹子节长皮薄，风过时梢头弯垂却不断，青冥听竹剑谷小洞天溪畔灵脉丰沛，偶也长出纤维细白柔韧的珍株。镇上造纸人家世代守林：每逢小满灵穗盈至芒种，嫩竹将老未硬、纤维最有韧劲，匠人方入林轮截，每丛采伐不过四成，留足壮竿养鞭过冬。砍回的嫩竿去青劈片，必须搬到远离活溪的石砌沤塘拌石灰浸软，绝不让碱浆渗进清溪污了下游农家饮水，再借水碓捣烂成绒，兑入杨桃藤汁晃帘抄纸。待立秋剑风清后，燥爽秋风吹干晒坪宣页，揭下的扶风灵宣绵软洁白、着墨匀润，既供青溪书城刊书题诗，也能稳载入门符纹的朱砂灵笔。旅人逛古镇，掏几文铜钱就能借纸坊竹帘亲手抄张带暗竹影的宣页留念，顺手帮师傅翻晒纸排，还能讨几片夹香干竹叶作书签。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍扶风青原南缘青竹造纸古镇清溪沿岸沙壤，青冥听竹剑谷小洞天灵脉溪畔偶育玉白珍株。",
+        "season": "小满灵穗盈至芒种截采将老未硬之嫩竹竿，每丛轮截不逾四成，留壮竹养鞭过冬。",
+        "nature": "竹皮薄软、长纤维洁白匀细，耐石灰沤煮与水碓久捣，成纸吸墨润泽且耐灵朱笔意。",
+        "uses": [
+          "抄制扶风灵宣供青溪书城与景明王城印书作画，立秋秋风晒干后为采买旺季",
+          "裁切作入门符纸，承载温和朱砂灵墨而不易焦裂",
+          "游历者花数文钱可在古镇纸坊亲手抄纸留念，或托匠师夹晒竹叶书签"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.qingzhu_paper_town",
-          "loc.dongcang.qingxi_book_city"
+          "loc.dongcang.qingzhu_paper_town"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "青溪柔骨宣竹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "柔骨宣竹",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "扶风灵宣竹",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.fufeng_songyan_pine",
+      "title": "扶风墨松脂木",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.mofang_academy_quarter",
+      "faction_id": "wy-v09-fac-004",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "青溪书城西郊老松林风落松明与自然松脂，霜降拾采暗窑烧烟制青松墨，研墨清香定神，严禁剥活皮伐母松。",
+      "content_core": "青溪书城西郊墨坊书院坊背倚一片百年苍松林，树干龟裂处经秋霜凝出琥珀色厚脂，风折坠地的老松枝心浸满赤褐油脂，墨工统称扶风墨松脂木；扶风墨云竹涧洞天寒崖峭壁间偶生凝脂野松，松气愈加清透。太虚书院外院与街区百年墨坊共立护林石碑：每年霜降秋实敛至立冬藏灵息间，匠人与寒士背篓进林，只拾自然风落的松明枯枝与树皮外溢的泪状松脂，刀剥活树皮或私伐母松者一律逐出墨坊并罚补种松苗。松明归坊后送入长砖暗窑慢烧收烟，扫下细乌松烟，兑熬化鹿胶与少许冰片反复千杵捶实，入木模压成的青松墨乌润泛紫，久置不裂。案头加水轻研，淡松香散开，可替苦读寒士与凝神修士驱走昏倦。冬至千镜琉璃青灯夜俗临近时，坊人还会取陈松脂掺蜂蜡搓作长明灯芯，焰稳少烟。过客帮书院抄书勘误或替墨坊分拣松明，除润笔外常能换得半锭老窑青松墨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍青溪书城西郊墨坊书院坊百年老松林，扶风墨云竹涧洞天灵脉寒崖偶生清香凝脂古松。",
+        "season": "霜降秋实敛至立冬藏灵息林间拾取风落松明与自然溢脂；禁剥活皮、禁伐母松。",
+        "nature": "木芯富脂、松香清冽不呛喉，烧烟极细，制墨定神解倦，掺蜡燃灯火稳少烟。",
+        "uses": [
+          "百年墨坊暗窑收烟捶制青松墨，供太虚书院学子抄经作画与修士静心绘阵图",
+          "冬至千镜琉璃青灯夜俗前掺蜡制耐风灯芯，照亮临水廊檐归途",
+          "游历者替书院勘误古籍或帮坊间分拣松明，可换老窑松烟墨并讨教鉴墨手艺"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.mofang_academy_quarter"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "扶风墨松脂木",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "扶风松明",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青松墨脂",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.bailu_jiuye_reed",
+      "title": "白鹭九节清苇",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.reed_marsh_fishing_shoal",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "千镜水国苇荡垂钓洲多年生清苇，春夏封洲护水鸟，寒露后收秆编席、挖根解暑，旧苇秆兼供青溪蒙童开笔试写。",
+      "content_core": "春夏水鸟筑巢孵雏时节，千镜水国深处的苇荡垂钓洲水口总早早挂起一面芦草封洲牌，连进洲的老渔翁也只摇木橹缓行、禁开灵舟法阵，护的正是满洲挺直九节、白穗蓬松的白鹭九节清苇；幽月暗峰映月寒潭浅岸石泥里，偶也生着几簇根节更莹白的耐寒珍苇。须等到寒露雁南渡至霜降秋实敛，苇穗转黄、候鸟南飞后，水乡渔户才按片轮割老苇秆并起挖鲜苇根，每次挖根必留下一半健壮地下鞭根固沙护洲。鲜苇根味甘性寒，切片煎汤能消夏日暑热烦渴与肺燥轻咳；晒透的老秆柔韧耐潮，破篾编作防雨茶席和渔舟顶篷经年不霉。谷雨前后扶风青原行青溪开笔启蒙礼，乡塾先生常将旧年干苇秆斜削成苇笔供蒙童在沙盘试写姓名，散学再分一盏淡苇根茶润喉。过客摇木橹进洲替渔户捆苇补席，往往能讨得几支顺手苇笔与一把晒干苇根傍身。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍千镜水国苇荡垂钓洲淤泥浅滩，幽月暗峰映月寒潭浅水岸畔偶生耐寒莹白珍株。",
+        "season": "寒露雁南渡至霜降秋实敛收老苇秆与鲜苇根；春夏水鸟孵雏期封洲禁伐，挖根必留半数健鞭护洲。",
+        "nature": "鲜苇根甘寒利水、清热生津，老苇秆柔韧防潮，久浸湖水不易霉朽。",
+        "uses": [
+          "鲜苇根煎汤消解夏日暑热燥渴与肺热轻咳，适合舟客与暑天赶路人饮用",
+          "老苇秆编织防雨茶席、船篷顶与盛鱼草篓，维系千镜水国水乡生计",
+          "旧苇秆削作沙盘苇笔用于青溪开笔启蒙礼，过客助渔民捆苇可讨苇笔与干根"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.reed_marsh_fishing_shoal"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "白鹭九节清苇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九节清苇",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "水国清苇根",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.qinglian_xueou",
+      "title": "青莲冰丝雪藕",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qinglian_rice_polders",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "青莲灵米圩田外塘伴生九孔雪藕，夏摘嫩荷叶包粥、秋徒手摸藕留芽，生食凉血熟炖健脾，蜜渍雪藕亦为合卺吉菜。",
+      "content_core": "围绕青莲灵米圩田蓄水护堤的活水外塘里，与灵稻同饮沧澜清水的正是九孔雪白、折断牵细丝的青莲冰丝雪藕；星观云峰斗转星坪星水镜池浅泥中，偶也育出几株灵气更醇的晶莹珍藕。塘边农家采荷挖藕全凭手脚功夫：小暑流萤渡时只摘外圈舒展的嫩荷叶，垫蒸笼或裹青莲新米熬荷叶粥，留住塘心花叶护藕；待到白露至霜降秋实敛，藕节沉泥饱满，挖藕人挽裤赤足下塘，靠脚底探准藕身走向，顺泥徒手轻掏而出。乡规严禁铁锹乱翻伤坏嫩芽，每塘至少留足三成健壮藕鞭芽头过冬，来年荷香不断。雪藕洗净生切薄片，脆甜多汁，能凉血止烦；切块文火慢炖排骨或莲子，便转为绵粉温润，健脾润肺最养老人稚童。景明古朝办画舫合卺礼，船厨必上一碟桂花蜜渍冰丝雪藕，取长情相牵之吉。游历者秋日路过圩田，脱靴跟农人下塘学摸一截完整九孔藕，既能现嚼解渴，也能托塘边茶棚炖一罐热藕汤暖身。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍青莲灵米圩田外圈活水护塘，星观云峰斗转星坪星水镜池浅泥中偶育珍品藕株。",
+        "season": "小暑流萤渡摘外圈嫩荷叶，白露至霜降秋实敛徒手摸挖熟藕；禁铁锹乱翻，每塘留三成藕鞭芽头过冬。",
+        "nature": "藕身九孔雪白、折断丝连，生食性凉脆甜可清烦凉血，熟炖转温润粉糯能健脾养肺。",
+        "uses": [
+          "小暑摘外圈嫩荷叶裹煮青莲新米粥，清暑生香且不误秋藕结实",
+          "秋日生切佐茶清口或文火慢炖温润藕汤，兼顾凡人食补与行旅暖胃",
+          "蜜渍冰丝雪藕作景明画舫合卺礼吉菜，旅人秋访圩田可下塘学摸藕换热汤"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qinglian_rice_polders"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲冰丝雪藕",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冰丝雪藕",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九孔雪藕",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.youyue_hanlan",
+      "title": "幽月凝露寒兰",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": "wy-v09-fac-013",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 1,
+      "summary_compact": "幽月暗峰背阴岩隙银瓣灵兰，白露至秋分月圆夜玉匙收露、只剪二侧瓣，清心压燥火，寒体单服易畏冷须配姜枣。",
+      "content_core": "寻常日子走过扶风青原西麓幽月暗峰外缘的月影林，背阴岩隙间丛生的幽月凝露寒兰全无异香，唯独白露至秋分月圆晴夜，银瓣花心才缓缓凝出一粒晶冷玉露；青莲烟渚水稻福地深雾里的湿石坡上，偶也能寻见野生灵株。幽月魔阁守山弟子与采药人恪守旧例：暮起月白石灯亮时，持素玉小匙轻舀花露，再以竹剪取外侧两片老侧瓣，严禁碰伤花葶或挖动地下根块，未经通传更不得越过界碑闯入内峰试剑坪。寒兰性寒清冽，取露点唇或干瓣煎汁敷脉，能迅速镇压行气急躁生出的心火燥意与经脉刺痛，但体虚畏寒者单服易致手足发凉，须配两片老姜与红枣调和。听涛渔村办完朔望敬海礼、遇上秋海闷热风期，常有老舵手托人到山脚冷月茶棚求购干瓣泡水定神。守礼过客月圆夜歇在冷月茶棚，用一壶好酒或东海细盐，便可向值守弟子换取一小瓶鲜收寒兰露。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍扶风青原西麓幽月暗峰外缘月影林背阴岩隙，青莲烟渚水稻福地深雾湿石坡偶育野生灵株。",
+        "season": "白露至秋分月圆晴夜以玉匙收露并剪外侧两片侧瓣，花葶与地下根块严禁损伤。",
+        "nature": "性寒清冽微苦，月圆花心凝露可压心火燥郁与经脉灼刺，体寒气弱者忌单服，须配姜枣调和。",
+        "uses": [
+          "修士行气偏燥或心火上涌时点唇饮露、药汁外敷，平息经脉刺痛",
+          "供听涛渔村远航舵手与夜行旅人泡水定神，缓解海风闷热带来的烦躁",
+          "月圆夜于冷月茶棚守礼歇脚，可用佳酿或东海细盐向值守弟子换一小瓶寒兰玉露"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youyue_dark_peak_rim"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽月凝露寒兰",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "凝露寒兰",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "幽月寒兰露",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.canglan_biyu_waterchestnut",
+      "title": "沧澜碧玉菱角",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.huafang_canal_wharf",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "千镜水国运河与浅湾脆甜灵菱，处暑至白露木盆手摘熟果留早果自播，生嚼止渴熟煮健脾，为沧澜斗茶常用茶点。",
+      "content_core": "画舫运河埠连通景明王城、沧澜仙城与青溪书城，客船主航道外侧的缓水浅湾里，每逢盛夏便铺满叶盘翠亮的沧澜碧玉菱角；就连北边苍龙南坡松雪回音涧下游的清润水潭，也偶生着壳色深绿的清甜野菱。采菱手艺轻灵：处暑至白露暑气稍退，采菱女坐进圆口大木盆，划水穿梭菱叶间，掀翻菱盘专摘双角饱满的翠壳嫩菱；寒露前再采一轮黑壳老菱晒干磨粉备冬。运河船埠共同守着留种旧规，只采满壳熟果，青嫩早果一律不动，任其秋深沉泥自播，来年浅湾才会叶密果丰。嫩菱指甲一掐便破，雪白果肉生嚼脆甜凉爽，最解行舟燥渴；老菱加盐慢煮则肉粉香糯，能补脾充饥。沧澜仙城与千镜水畔行沧澜斗茶分盏俗时，第二巡配茶果盘少不了一碟剥净的碧玉鲜菱，借菱肉清甘引出镜水灵茶的幽香。傍晚在画舫运河埠候船，花几文铜钱买一荷叶包带露嫩菱，边剥边听老船工闲叙航讯与水乡诗会，最是消夏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍千镜水国画舫运河埠周边缓水浅湾，苍龙南坡松雪回音涧下游温润水潭偶育深翠野菱。",
+        "season": "处暑至白露手摘翠壳嫩菱，寒露前收老菱；只摘满壳熟果，留青嫩早果沉泥自播。",
+        "nature": "嫩菱性凉脆甜、生津止渴，老菱煮熟性平粉糯、健脾益胃，不易滞气。",
+        "uses": [
+          "作为沧澜斗茶分盏俗第二巡佐茶鲜果，清甜脆口相衬镜水灵茶回甘",
+          "老菱晒干磨粉或盐水慢煮，供往来运河客船与水乡人家充作干粮",
+          "旅人傍晚于画舫运河埠买一包带露嫩菱，可向老船工打听运河夜航与诗会消息"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.huafang_canal_wharf"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧澜碧玉菱角",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "碧玉菱角",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "沧澜嫩菱",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.tingtao_haixing_kelp",
+      "title": "东溟星纹海带",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.fuxiao_shell_shoal",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "听涛城拂晓拾贝浅滩潮间带灵藻，雨水护苗、夏汛退潮割上叶留假根，叶背泛银盐纹，炖汤补盐化痰，见红旗必撤滩。",
+      "content_core": "听涛城东崖瞭望台一升红旗、三声木梆敲响，拂晓拾贝浅滩上的赶海人不管篓满篓空都得立时撤上高坡，午潮扑岸极快，退潮玄礁上刚割下的东溟星纹海带最讲究赶早不贪多。这种厚叶褐绿的潮间带灵藻叶背结有细密银白盐斑，日光照过泛出碎星微芒；近旁拂晓听潮海蚀岩窟深水灵脉处，常长出逾丈宽润的珍品老叶。渔村养滩重节候：雨水润青芽时春潮转暖，海带孢子萌发攀住湿礁抽生嫩芽，村老便沿礁立木桩封滩护苗。直到小满灵穗盈至大暑沧涛涌的朔望大退潮，赶海人与低境散修才背竹篓踏沙入水，拿骨刀只割上段宽叶，稳稳留住贴石假根附着盘与基部幼芽，严禁铁铲连根刮秃礁盘。此藻性咸寒，摊在鹅卵石上晒干卷束，切丝炖海鱼汤既鲜又补出海耗损的盐气，兼有软坚化痰之效。旅人拂晓结伴赶海，帮渔妇翻晒海带或搭手观潮，常能换得一束干星纹藻与一碗热鱼汤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍听涛城东拂晓拾贝浅滩潮间玄岩礁盘，拂晓听潮海蚀岩窟深水灵脉偶育宽润老株。",
+        "season": "小满灵穗盈至大暑沧涛涌朔望大退潮时手割上段宽叶，留假根附着盘与幼芽，见退滩红旗须即撤。",
+        "nature": "叶厚色褐绿、背带银白星状盐纹，性咸寒，能软坚化痰并补充远航渔民体中盐气。",
+        "uses": [
+          "渔家晒干切丝同海鱼慢炖，补益出海耗损的盐气并舒缓咽喉痰结",
+          "初春雨水润青芽立桩护苗、夏汛朔望退潮割叶，构成听涛城近海赶海生计",
+          "游历者拂晓赶海或帮渔户晒藻望潮，可换得鲜干海带并向老渔民讨教潮信规律"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.fuxiao_shell_shoal"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "东溟星纹海带",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星纹海带",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星纹灵藻",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.shanlin_shanhu_moss",
+      "title": "珊林润潮玉藓",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.shanlin_outer_post",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 1,
+      "summary_compact": "东溟龙宫外殿珊林驿避水岩壁湿藓，谷雨抽绒、夏汛玉板轻刮表层，甘寒生津可愈海盐蚀皮与浅海微毒，禁碰活珊瑚。",
+      "content_core": "东溟近岸碧波之下，东溟龙宫外殿珊林驿的避水光幕辟出干爽迎宾茶厅，光幕外沿长年被温润海汽浸濡的死礁石壁上，密铺着一层淡青细绒、指触微凉的珊林润潮玉藓；内陆镜水沉星渊外围镜廊潮石缝里，因暗水脉相通，偶也生出同源灵藓。每逢谷雨灵茶香后海温回暖，玉藓趁春潮滋出鲜亮新绒，驿中水吏先巡壁画定采界；待立夏至大暑沧涛涌间，持避水符登记入驿的陆客与海医方准采收。行规严苛而明晰：须拿圆口素玉薄板轻刮死礁表层三分绒叶，留足底层藓根休养再生，绝不许触碰或折损半寸活珊瑚株，违例者立刻请出外殿并停绝海陆互市。玉藓性甘寒生津，捣烂调净露敷在皮肤上，能速愈长期出海招致的海盐蚀皮、礁刺红肿与浅海微毒，干品少量泡水亦可清燥，体寒者不宜久饮。陆客携扶风书画或东苍新茶赴珊林驿平价易货，临走常向守碑水吏换两小匣玉藓膏，留作远航外海的随身应急良药。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东溟近岸龙宫外殿珊林驿外围避水死礁岩壁，镜水沉星渊外围镜廊潮湿石隙偶生同源灵藓。",
+        "season": "立夏至大暑沧涛涌间用玉板轻刮表层三分，留底层藓根休养；严禁触碰活珊瑚株。",
+        "nature": "绒叶淡青凉润，性甘寒生津，外敷解盐蚀与浅海微毒效验显著，体虚畏冷者忌久饮。",
+        "uses": [
+          "捣烂配清露外敷，医治海风盐碱蚀皮、礁石划伤与浅海毒刺红肿",
+          "与东溟龙宫外殿海吏以茶米书画平价互易，备作近海与外海远行外伤药膏",
+          "游历者持避水符访珊林驿茶厅时，可向水吏学辨死礁玉藓与受护活珊瑚界限"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.shanlin_outer_post"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "珊林润潮玉藓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "润潮玉藓",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "龙宫外殿玉藓",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "title": "云裳秋露丹桂",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.dongzhu_branch_courtyard",
+      "faction_id": "wy-v09-fac-019",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "东竹别院与水乡广栽的橙红灵桂，源自云裳倾心阙赠苗，秋晨铺布摇收落花禁折枝，酿糖露佐米糕兼作雅香，绝无媚效。",
+      "content_core": "白露至秋分晴晨露气刚收，扶风青原东竹别院的青竹庭隅便铺开细棉素布，花匠轻扶树干摇落橙红满地的云裳秋露丹桂，绝不攀折半根嫩枝。此桂原是当年云裳倾心阙赠与东苍水乡的良种，今已广栽于水乡宅院与别院石坪旁；镜水沉星渊中层倒悬水廊湿崖上，偶也觅得瓣厚香清的野株。养桂功夫全在夏护秋收：小暑流萤渡暑雨充沛时正是花芽分化当口，院中人只勤除杂草、疏浅沟防涝，待萤光掠过树冠便知今秋花势旺衰；晚秋花谢后再修枯叉、培腐叶土护根越冬。丹桂性温芳馨，拣去花蒂拌清糖封坛腌成琥珀桂露，淋在热腾腾的青莲米糕上甜润不腻，阴干后亦可作薰衣书囊的清雅香底，唯求舒怀解闷，全无半点迷魂媚俗之效。进东竹别院须先在竹门卸下兵刃，秋晨陪石坪阵师对弈一局，常能分得一碟淋满新桂露的糯米糕。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍扶风青原东竹别院竹隅与水乡人家宅院，镜水沉星渊中层倒悬水廊灵脉崖隙偶育野株。",
+        "season": "白露至秋分晴晨铺布轻摇收自然落花，严禁攀折花枝，晚秋修剪枯枝培肥护根。",
+        "nature": "花色橙红、香气清朗绵长，性温芳馨，舒怀解闷，全无迷魂媚俗效用。",
+        "uses": [
+          "去蒂加清糖腌酿秋露桂蜜，佐青莲灵米糕或温茶成水乡秋日茶点",
+          "阴干作书囊衣笥清雅薰香基底，亦可赠友寄托秋思与安宁祝愿",
+          "秋晨卸兵入东竹别院对弈听风，可与阵师花匠分尝新酿丹桂蜜糕"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.dongzhu_branch_courtyard"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "云裳秋露丹桂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "秋露丹桂",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "云裳丹桂",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.canglong_xuesong_needle",
+      "title": "苍龙南坡雪松针",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhenbei_south_slope_town",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "镇北冰关南麓驿镇高山雪松灵针，立秋巡林标株、深冬覆霜后拾风落新枝，温辛驱寒活血，煎茶熏靴并严禁剪幼松顶芽。",
+      "content_core": "东苍东北苍龙绝岭南坡山风凛冽，镇北冰关南麓驿镇背后的高山针叶林里，密生着针厚色翠、入冬挂银霜的苍龙南坡雪松；东溟扶桑神墟沉海碑外殿冷润石台间，亦偶见数株移生石缝的矮干珍株。山镇采针不乱时序：立秋剑风清后早霜渐落，守林人与老药工先行巡山，清理倒伏枯木并在健壮老松树干系红绳标记；直到小雪至大寒守春归期间，针叶覆霜蓄足辛温松油，方准背筐捡拾风吹断落的新枝，或拿钝剪轻取成年老松外缘一两成侧梢，护林铁规严禁动剪幼松顶芽，免得损了防风树冠。雪松针性温微辛，搓开即泛清爽松脂香，洗净轻焙后与生姜红枣同煎，汤热辛香，轮值换防的东苍剑修与北海雪族最爱喝上一大碗驱寒活血。行脚客淌雪进镇后，还可把湿透的皮靴草鞋架在松针暗火盆旁熏烘，既去湿气又除冻疮寒痹。商旅在此换棉袍、寄轻车备越雪线时，顺手替灶房拾两捆风落松枝，店家照例白添一壶滚热驱寒松茶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍东北苍龙绝岭南坡镇北冰关南麓高山针叶林，东溟扶桑神墟沉海碑外殿冷石台偶育矮干珍松。",
+        "season": "小雪至大寒守春归覆霜后捡拾风落新枝，或轻剪成年松树外缘侧梢一两成；禁剪幼松顶芽。",
+        "nature": "松针肥厚带霜香，性温微辛，能驱除高山风寒、活络气血并熏散鞋履潮寒。",
+        "uses": [
+          "配老姜红枣煎煮雪松驱寒茶，供镇北冰关轮值东苍剑修与北海雪族暖身活血",
+          "暗火慢燃干松针熏烘湿靴棉袜，防寒气入骨并驱散山林湿痹",
+          "越雪线商旅在南麓驿镇拾落枝交灶房，可换热茶并打听冰关风雪路况"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhenbei_south_slope_town"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍龙南坡雪松针",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "苍龙雪松针",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "冰关驱寒松针",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.songyin_qinggeng_mulberry",
+      "title": "松阴青桑灵叶",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.songyin_foot_fair",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "东苍松阴山麓桑园厚叶灵桑，春采嫩叶留顶三叶饲灵蚕织衣衬，霜降后收霜打老叶明目清肝，小集奉茶亭常备桑茶。",
+      "content_core": "初一十五的松阴山麓小集上，桑妇摊前那摞轻暖透气的素面蚕丝帕与法衣里衬，全靠东苍东南向阳桑园里连片栽种的松阴青桑灵叶喂养灵蚕缫成；青冥听竹剑谷小洞天溪岸灵气充盈，偶也长出粗干厚叶的野生老桑。山民采桑严守两季规矩：清明寄青灯至谷雨灵茶香间，晨露散尽后逐枝轻摘嫩春叶饲蚕，掐断叶柄便沁出清甜白汁，但每条新梢必定留下枝顶三片嫩叶保其抽条，绝不贪多捋秃枝干。到了霜降秋实敛，老桑叶经头茬寒霜打过，村人才采下深绿厚叶摊在竹匾里阴干，性微寒甘苦，沸水焖泡能清肝明目、疏解风热眼涩。冬至千镜琉璃青灯夜俗通宵护灯时，水乡坊老常煮上一大壶暖润霜桑茶替值夜人提神润目。赶集过客行到集尾免费奉茶亭可先喝盏热桑茶，若带几卷入门剑谱抄本或山盐，还能找桑妇换方轻软耐穿的青桑蚕丝帕。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍东南松阴山麓小集周边向阳桑园，青冥听竹剑谷小洞天灵脉溪岸偶育粗干野生老桑。",
+        "season": "清明寄青灯至谷雨灵茶香采春叶饲蚕，须留枝顶三叶；霜降秋实敛经霜后收老桑叶阴干入药。",
+        "nature": "春叶肥嫩清甜最宜育灵蚕，经霜老叶性微寒甘苦，可清肝明目、散解风热目涩。",
+        "uses": [
+          "春采嫩叶饲喂灵蚕，缫织透气耐穿的素面法衣里衬与轻软丝帕",
+          "霜降后阴干老桑叶泡茶，缓解读经练剑或冬至守灯后的眼目干涩",
+          "初一十五逛松阴山麓小集可在免费奉茶亭品饮，并以抄本或山盐换取青桑蚕丝"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.songyin_foot_fair"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "松阴青桑灵叶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "松阴青桑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "霜打青桑叶",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.xingguan_yeguang_fern",
+      "title": "星观夜明石蕨",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.xingguan_cloud_peak",
+      "faction_id": "wy-v09-fac-017",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 48,
+      "realm_visibility": 1,
+      "summary_compact": "星观云峰铜仪背阴湿岩细羽灵蕨，春秋分晴夜叶脉泛淡银微光，干叶研粉调入夜观星图墨，仅限外用禁内服、留根护石。",
+      "content_core": "青冥剑域与千镜水国交界的星观云峰高入云雾，天机星阵阁主坛九座浑天铜仪基座的背阴湿岩缝间，密生着细羽层叠的星观夜明石蕨；扶风墨云竹涧洞天滴水岩壁上，也偶能见到叶脉光晕更清朗的野生珍株。此蕨平日呈深褐青色毫不显眼，唯有春分与秋分晴夜沐过清冷星露，叶脉才会浮出一层淡银微光，映得石缝清幽可辨。阵阁执事采药分寸极严：只在春秋分晴夜后三日内，持竹剪轻剪外圈舒展的老羽叶，每株采量不得超过三成，严禁抠动紧扣岩面的抱石根茎。干叶碾作细粉，调进扶风松烟胶墨便成夜观星图墨，暗夜里摊开星轨图与沿海潮历，墨迹自带温润银芒而不刺目。须留意蕨粉性寒涩且含微毒，只能外用调墨或点绘阵盘刻度，切忌入口内服。青溪开笔启蒙礼前后，阵阁偶赠乡塾几匣淡光蕨墨点亮星象挂图助蒙童识北斗。外客携亲历水文山川实录上峰借问天象，也可顺道向管墨执事换一小撮夜明蕨墨绘记夜路舆图。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍星观云峰天机星阵阁浑天铜仪背阴湿石缝，扶风墨云竹涧洞天滴水岩壁偶育明脉珍株。",
+        "season": "春分与秋分晴夜后三日内轻剪外圈老羽叶，严禁拔动抱石根茎，每株限剪三成。",
+        "nature": "细羽叶脉于春秋分星夜泛淡银微光，干粉性寒涩带微毒，仅限外用调墨绘阵，严禁内服。",
+        "uses": [
+          "干叶研粉调入松烟胶墨制成夜观星图墨，供天机星阵阁暗夜校勘星轨与潮历",
+          "涂绘观星铜仪与便携阵盘刻度，并在青溪开笔启蒙礼时作乡塾天文挂图微光墨",
+          "外客携亲历水文实录上峰问天象，可向管墨执事换取少量夜明蕨墨绘记夜行舆图"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.xingguan_cloud_peak"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "星观夜明石蕨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夜明石蕨",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星图夜明蕨",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "herb.dongcang.qinglian_fudi_wildrice",
+      "title": "烟渚野穗母稻",
+      "category": "herb_flora",
+      "region": "dongcang",
+      "location_id": "secret.dongcang.qinglian_lotus_mist_hollow",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "东苍青莲烟渚水稻福地浅水自生的野生青莲稻祖系，小满至芒种赤脚手捋留三成养鸟，每五年供景明圩田复壮种性。",
+      "content_core": "千镜水国青莲圩田外缘的浅水苇荡常年浮着薄雾与藕泥清气，烟渚野穗母稻便生在及膝温水间。稻秆细韧挂淡青霜粉，穗头不密却粒粒饱实，谷壳微泛荷绿，指腹搓去秕壳能闻见冷莲叶混着湿泥的爽气。景明圩田连种五载青莲灵米后气脉渐弱，田头老把式与炼气灵植师总要趁小满水盈、芒种潮稳时撑窄篷乌木船入洲采种，借野稻祖系为新田复壮。入洲须守旧约：不可穿鞋踏烂藕泥，也不许挥镰猛割，须挽裤赤脚涉水，托浅竹盘顺穗轻捋熟谷，且每片浅湾至少留三成饱穗供秋来候鸟啄食自播。扶风青原西侧幽月暗峰的映月寒潭边，偶有候鸟衔落谷粒生出耐寒变种，米气更冷冽。逢景明画舫合卺礼，水乡人家常扎几束野稻青穗悬于船檐，或磨米入酿讨个根脉清健的好意头。散修若肯脱靴帮农家捋满两筐种谷，老农多会留一壶温米酒，顺道指点苇荡深处避开暗涡的水路。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "东苍千镜水国青莲烟渚水稻福地浅水藕泥滩，偶由候鸟带籽落生于幽月暗峰映月寒潭湿湾。",
+        "season": "小满灵穗盈至芒种水位最稳时赤脚涉水手捋熟谷，留三成以上成熟稻穗养候鸟自播。",
+        "nature": "性平微润，谷壳泛淡青莲气，祖系种性极韧，耐涝抗退化。",
+        "uses": [
+          "每隔五年供景明圩田混播复壮青莲灵米种性",
+          "新米蒸饭或入酿供景明画舫合卺礼设席",
+          "干青穗扎红麻悬船檐或农仓作丰登祈祝"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "secret.dongcang.qinglian_lotus_mist_hollow"
         ],
         "seasons": [
           1
@@ -285,63 +1005,61 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
-          "key": "青溪柔骨宣竹",
+          "key": "烟渚野穗母稻",
           "kind": "primary",
           "weight": 1
         },
         {
-          "key": "扶风灵宣",
+          "key": "烟渚母稻",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "造纸柔竹",
+          "key": "青莲野稻",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍扶风青原清溪两岸冲积沙壤，喜温润活水与散射日光。",
-        "season": "小满灵穗盈至芒种截采将老未硬之嫩竹竿，每丛轮截不逾四成，留壮竹养鞭过冬。",
-        "nature": "竹皮柔韧纤维长，成纸性微温、吸墨匀净，不耐烈火与高阶雷法灵压。",
-        "uses": [
-          "水碓捣浆抄制扶风灵宣，供应青溪书城书肆、太虚书院与景明王城",
-          "裁切作炼气与筑基符师初阶练笔符纸及寻常镇宅平安符纸",
-          "竹梢细枝扎成帚具，供晒纸坊清扫青砖地与晾纸木架"
-        ]
-      }
+      ]
     },
     {
-      "id": "herb.dongcang.fufeng_songyan_pine",
-      "title": "扶风墨松脂木",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.mofang_academy_quarter",
-      "faction_id": "wy-v09-fac-004",
+      "id": "herb.xihuang.huyang_lingmu",
+      "title": "胡杨固沙灵木",
+      "category": "herb_flora",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
+      "faction_id": null,
       "alignment": "none",
-      "importance": "B",
+      "importance": "A",
       "activation": "bound",
-      "priority": 56,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "东苍扶风青原老松林所产松明枯枝与自然松脂，霜降后采收烧制清香青松墨，研墨提神定心，林规严禁剥活树皮与伐百年母松。",
-      "content_core": "扶风青原西麓至墨坊书院坊外的浅丘上绵延着大片古松林，林中百年老松树干龟裂、枝叶青苍，风过时满坡皆是清冽松香。松林所产并非伐木取料，而是霜降秋实敛至立冬藏灵息间，匠人循林捡拾的自然枯落松明枝、雷击老杈与树皮缝隙凝结的琥珀色老松脂。墨坊将老松明入土窑微火闷烧，取最细一缕轻烟，拌入骨胶、冰片与几滴清溪露水千杵成锭，便是太虚书院与书画剑族世代常用的“扶风青松墨”。此墨性凉带微香，久研不滞笔，文修抄录典籍或绘制山河小景时闻之神清气爽，也能轻缓眼目疲劳；松脂另可熬制止血生肌松香膏，治山行擦伤裂口。太虚书院与墨坊匠户共定护林约：绝不许割剥活松取脂，更禁砍伐百年母松，捡柴亦只收坠地干枝。",
+      "summary_compact": "西荒胡杨古渠镇与赤沙天河沿岸千年耐旱巨木，秋分金叶漫野、立冬后公议仅收风倒老干，木质抗火耐沙蚀，嫩心可入酒引。",
+      "content_core": "沿赤沙天河暗渠分流口走近胡杨古渠镇，老远先看见成片拧着粗壮铁干的胡杨林。胡杨固沙灵木深根能探进地下十余丈坎儿灵渠外渗的潮土，树皮皲裂成深褐鳞甲，任烈风卷沙拍打只作沉闷干响，经百年不朽。秋分整片林带翻作澄金叶海，风过树冠的沙沙声盖过驼铃，全镇悬灯赏秋，却无一人敢携斧靠近活树。直待立冬树液归根、灵息沉敛，镇中长老方邀木匠与商帮公议清林，只准拖运自然风倒的老干与断枝，收一截枯干须补栽三株幼苗并入水契记账。老干木心紧实，经沙火慢烘不裂不起黑烟，极耐风沙磨蚀，最宜削作防风灯罩、车辕与剑鞘内衬；千灯丹霞崖心温炉洞天岩缝偶生矮株老树，木纹透赤金，常被炉匠收作嵌炉压木。风倒木芯偶存一缕微苦回甘的嫩心，天池酒坊取之入淬体古酒引气；绿洲冠笄授鞭礼上十六岁儿女获赠的短鞭木柄，亦多用这风干老胡杨。行客若遇风沙帮护林队扶苗清渠，往往能换得几块好木料。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒胡杨古渠镇坎儿灵渠外带与赤沙天河沿岸沙洲，千灯丹霞崖心温炉洞天背风岩隙偶生赤纹矮株。",
+        "season": "秋分赏金叶护林，立冬藏灵息后经公议采收自然风倒老干与枯枝；活树禁伐，收一枯干须补栽三株幼苗。",
+        "nature": "性温沉韧，根系深锁流沙，风干老木抗火耐沙蚀，枯干嫩心带微苦清香。",
+        "uses": [
+          "雕作胡杨防风灯罩、星驼车辕与耐沙器柄",
+          "风倒老木嫩心入天池淬体古酒作定香酒引",
+          "削制绿洲冠笄授鞭礼短鞭手柄与炉坊压木"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.mofang_academy_quarter",
-          "loc.dongcang.qingxi_book_city",
-          "wy-v07-geo-009"
+          "loc.xihuang.huyang_guqu_zhen"
         ],
         "seasons": [
           2,
           3
         ],
         "solarTerms": [
-          17,
+          15,
           18
         ]
       },
@@ -361,60 +1079,60 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
-          "key": "扶风墨松脂木",
+          "key": "胡杨固沙灵木",
           "kind": "primary",
           "weight": 1
         },
         {
-          "key": "扶风青松墨",
+          "key": "固沙胡杨",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "老松明",
+          "key": "胡杨风倒木",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍扶风青原西麓浅丘砂岩坡地，耐贫瘠旱风，老松林龄多逾百年。",
-        "season": "霜降秋实敛至立冬藏灵息林间拾取风落松明与自然溢脂；禁剥活皮、禁伐母松。",
-        "nature": "松烟墨性清凉提神，自然松脂性温燥湿、拔毒止血，外敷忌用于大面积溃烂创口。",
-        "uses": [
-          "土窑闷烟千杵成锭，制扶风青松墨供书院学子与书画剑修日常研墨",
-          "净松脂配麻油蜂蜡熬膏，外敷治砍竹拾柴所致裂口擦伤",
-          "枯松针晒干装枕，气味清雅助眠，防夏夜蚊蚋近床"
-        ]
-      }
+      ]
     },
     {
-      "id": "herb.dongcang.bailu_jiuye_reed",
-      "title": "白鹭九节清苇",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.reed_marsh_fishing_shoal",
+      "id": "herb.xihuang.yaoguang_shaji_berry",
+      "title": "瑶光金籽沙棘",
+      "category": "herb_flora",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.huyang_guqu_zhen",
       "faction_id": null,
       "alignment": "none",
-      "importance": "B",
+      "importance": "A",
       "activation": "bound",
-      "priority": 54,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "东苍千镜水国浅滩多年生清苇，苇根性寒利水退暑热，老秆编防雨茶席与船篷，春夏水鸟筑巢期封洲禁割，寒露后方准轮片收苇。",
-      "content_core": "白鹭九节清苇成片生长在东苍千镜水国苇荡垂钓洲与白鹭古渡一带的浅水沙洲，茎秆修直，成熟时恰好分出九道淡青苇节，秋风一吹雪白苇花翻涌如浪。苇荡既是水乡天然护堤，也是白鹭与野鸭繁育栖息之地，乡约明确立夏至处暑水鸟孵雏期一律封洲禁割，渔舟摇木橹过荡也须放轻声响。待寒露雁南渡至霜降秋实敛，水鸟陆续迁飞、苇叶转黄，农渔人家才下浅水收割老秆，并顺手挖取水底肥白嫩苇根。鲜苇根味甘性寒，洗净切段煎汤可清肺胃郁热、解盛夏船工中暑烦渴，也能替炼气初阶修士缓去炼丹房熏出的口干燥火，但脾胃虚寒便溏者忌多饮。晒干的九节苇秆韧而不脆，剥皮劈篾可编防水船篷、茶席与农家炕席，苇花晒透装被既轻且暖。",
+      "summary_compact": "西荒绿洲外带沙坡密根刺灌木，秋分至霜降经初霜轻敲采橙黄熟果，榨浆解燥渴、籽油愈皲裂，乡约严禁砍枝掘根。",
+      "content_core": "未挨初霜前，瑶光金籽沙棘酸涩得发麻，必得等到秋分过后、霜降清冷晨霜压透沙坡，矮刺灌丛间密密串满的黄豆大浆果才转作透亮橘金。它遍栽在胡杨古渠镇与瑶光绿洲道外侧，看着矮拙，地底根须却织成坚韧网垫，牢牢拉住暗渠外带的松沙，防冬春流沙掩埋渠口。采果人戴厚羊皮手套，在丛底铺开粗白布，以细柳条轻敲枝背震落熟果，乡约明禁砍枝图快，更绝不容人掘根当柴。鲜果捣浆兑凉井水，喝一口便压下走漠的焦喉干渴；晒干果籽冷榨出的澄黄籽油抹在风沙吹裂的手背与唇角，一夜收口不痛，星驼商队出关常备小陶罐。金阳赤壁晨曦剑坪洞天向阳岩隙偶生野生赤籽株，剑修晨练后嚼数粒极清口燥。西荒行赤沙归风送行礼时，亲友围坐篝火温酒，常碾几粒干沙棘入碗，酸香散去胸口闷郁。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒胡杨古渠镇外带沙坡与坎儿暗渠防沙带，金阳赤壁晨曦剑坪洞天向阳岩隙偶生赤籽野株。",
+        "season": "秋分至霜降秋实敛经初霜后轻敲采熟果；严禁砍枝采果或掘根作柴。",
+        "nature": "性温味酸微甘，果浆生津解燥，金黄籽油润肤敛裂，灌丛深根固沙。",
+        "uses": [
+          "鲜果捣浆兑井水作大漠行客解渴凉饮",
+          "果籽榨油外涂愈合风沙皲裂与冻伤口裂",
+          "干果碾末入赤沙归风送行礼温酒散郁"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.reed_marsh_fishing_shoal",
-          "loc.dongcang.bailu_ferry_crossing"
+          "loc.xihuang.huyang_guqu_zhen"
         ],
         "seasons": [
           2
         ],
         "solarTerms": [
+          15,
           16,
           17
         ]
@@ -435,911 +1153,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "白鹭九节清苇",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "九节苇根",
-          "kind": "alias",
-          "weight": 0.8
-        },
-        {
-          "key": "千镜苇席",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍千镜水国浅水淤泥洲与江湾河滩，根茎交织能稳沙护堤。",
-        "season": "寒露雁南渡至霜降秋实敛收老苇秆与鲜苇根；春夏水鸟孵雏期封洲禁伐，挖根必留半数健鞭护洲。",
-        "nature": "苇根性寒味甘，清热生津、利水除烦，体寒便溏者忌单味久服。",
-        "uses": [
-          "鲜苇根配淡竹叶煎凉茶，解夏秋暑热烦渴与船工劳乏口燥",
-          "老苇秆劈篾编织防水船篷、画舫遮阳帘与素雅茶席",
-          "晒干苇花填作冬衣夹层与薄枕芯，轻软避潮"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.qinglian_xueou",
-      "title": "青莲冰丝雪藕",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.qinglian_rice_polders",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 55,
-      "realm_visibility": 0,
-      "summary_compact": "东苍青莲灵米圩田外塘伴生九孔雪藕，小暑采嫩荷叶包粥、白露至霜降挖藕，生食清脆凉血、熟炖健脾润肺，挖藕须留莲鞭芽头养来年。",
-      "content_core": "青莲冰丝雪藕种在东苍青莲灵米圩田外圈的浅水蓄塘里，与青莲灵米同饮沧澜支流肥淤，既替稻田蓄水调温，又供水乡四时鲜食。小暑流萤渡时田塘荷叶舒展翠绿，农妇清早只摘外圈微卷嫩叶，拿来裹青莲新米蒸荷叶粥，满屋清香不腻；白露过后塘水转凉，一直到霜降秋实敛，采藕汉子赤脚下泥摸挖九孔雪藕。刚出泥的雪藕表皮洁白微泛青晕，掰断后细丝连绵，生吃脆甜微寒、解燥止渴，最宜盛夏初秋佐茶；放进砂锅同筒骨或红枣慢炖则转作甘温健脾，老弱病后冲泡雪藕粉糊尤为滋养。水乡老把式传下规矩：摸藕绝不用铁锹乱翻，免得扎伤淤泥里的连根藕鞭，且每塘必留三成健壮主鞭与芽头越冬，来年清明一过便能自行抽箭复青。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qinglian_rice_polders",
-          "loc.dongcang.jingming_royal_capital"
-        ],
-        "seasons": [
-          1,
-          2
-        ],
-        "solarTerms": [
-          10,
-          14,
-          17
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "青莲冰丝雪藕",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "九孔雪藕",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "圩田藕粉",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍景明古朝与千镜水国圩田外围蓄水浅塘，泥层细肥、水流平缓。",
-        "season": "小暑流萤渡摘外圈嫩荷叶，白露至霜降秋实敛徒手摸挖熟藕；禁铁锹乱翻，每塘留三成藕鞭芽头过冬。",
-        "nature": "生藕性寒清热生津，熟藕与藕粉转甘温健脾润肺，生食过量易致胃寒隐痛。",
-        "uses": [
-          "嫩荷叶包蒸青莲灵米粥，鲜藕凉拌、桂花蜜酿或炖汤入日常水乡家宴",
-          "老藕磨浆沉淀晒制雪藕粉，供产妇、病后凡人及炼气耗神修士冲饮调养",
-          "秋后莲蓬剥收莲子晒干，去苦心入安神甜汤"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.youyue_hanlan",
-      "title": "幽月凝露寒兰",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.youyue_dark_peak_rim",
-      "faction_id": "wy-v09-fac-013",
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 68,
-      "realm_visibility": 1,
-      "summary_compact": "东苍幽月暗峰背阴岩隙银瓣灵兰，白露至秋分月圆夜花心凝露，性寒清心可压心火燥意与经脉刺痛，采时只收花露与外侧两瓣、寒体须配姜枣。",
-      "content_core": "幽月凝露寒兰零星生于东苍扶风青原西侧幽月暗峰外缘的背阴湿岩隙间，叶片深绿细长，花瓣如霜银薄玉。平时只在山雾中静静吐香，待白露至秋分月圆之夜，花心会聚出一两滴微凉澄露。此兰性偏寒、气清而不烈，幽月魔阁药堂将其与寻常甘草、老姜片配伍，可替筑基至元婴境战修平息练功过急引出的心火燥意，也能舒缓强行催动魔道真元后留下的经脉刺痛。因东苍正魔向来同守济世底线，青霄剑宗或散修若遇心火焦灼求药，凭手帖到暗峰外缘药棚亦能平价换得两份兰露。采药规矩极严：须用素玉匙轻舀花露，顶多剪取外侧两片将谢侧瓣，绝不可折断花葶或刨动根块；原本畏寒手脚冰冷的修士，单服寒兰易生胸闷乏力，必配温热红枣姜汤同服。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.youyue_dark_peak_rim",
-          "secret.dongcang.youyue_crescent_shadow_pool"
-        ],
-        "seasons": [
-          2
-        ],
-        "solarTerms": [
-          14,
-          15
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "幽月凝露寒兰",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "幽月寒兰露",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "银瓣静心兰",
-          "kind": "alias",
-          "weight": 0.75
-        }
-      ],
-      "content_secret": "幽月魔阁药庐旧簿藏有一页残注，记明暗峰寒兰最早系古时一位护徒老魔长于断崖凿引冷泉移栽驯化。残注警示后辈执事：冷露滴在心火灼身者腕口固然能立时压退躁热，若全凭寒气连压三日而无人围炉闲谈相伴，燥焰转冷反易催生孤寂沉郁之病，是以阁中传方从来将寒兰露与滚烫老姜蜜茶并碗端上。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍幽月暗峰外缘背阴湿冷岩隙，依冷雾而生，畏强日直晒。",
-        "season": "白露至秋分月圆晴夜以玉匙收露并剪外侧两片侧瓣，花葶与地下根块严禁损伤。",
-        "nature": "性寒味清苦，镇心火燥热、缓经脉灼痛，寒体或久病虚弱者忌单服，须佐姜枣调和。",
-        "uses": [
-          "滴入温茶或配伍宁神汤药，平复战修冲境失衡所致心火浮躁",
-          "晒干侧瓣碾末调清泉外敷，消解火系术法轻度灼伤后的经脉刺热",
-          "幽月魔阁外棚平价济换予过往散修与受躁火困扰的正道门人"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.canglan_biyu_waterchestnut",
-      "title": "沧澜碧玉菱角",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.huafang_canal_wharf",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 54,
-      "realm_visibility": 0,
-      "summary_compact": "东苍千镜水国运河与浅湾水面特产脆甜灵菱，处暑至白露由木盆手摘，生嚼清凉止渴、熟煮健脾，画舫诗会常佐镜水茶，采菱须留青嫩早果自播。",
-      "content_core": "沧澜碧玉菱角漂生在东苍画舫运河埠外侧的静水支汊与缓流湖湾，小满灵穗盈前后水面铺满翠绿菱盘，细白小花贴水开放。待处暑至白露，菱角饱满坠水，当地采菱妇人与少女坐进圆木盆里，双手拨水轻翻菱叶，专掐壳呈碧玉色、角尖圆钝的熟菱。刚洗净的嫩菱皮薄汁足，生嚼脆甜微凉，最解夏末秋初江上闷热，沧澜仙城画舫诗会常以井水冰镇鲜菱配镜水灵茶；等到霜降老菱壳黑肉粉，入锅加盐水煮透则转甘平健脾，挑夫船工买上一捧揣在怀里最顶饿。生菱终究偏凉，寒胃孩童或夜饮烈酒后不宜连吃太多。采菱老例只摘饱满熟果，青嫩小果与裂盘残菱一律放归湖水，沉泥后便是来年开春的新种。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.huafang_canal_wharf",
-          "loc.dongcang.canglan_immortal_city"
-        ],
-        "seasons": [
-          2
-        ],
-        "solarTerms": [
-          13,
-          14
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "沧澜碧玉菱角",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "碧玉嫩菱",
-          "kind": "alias",
-          "weight": 0.8
-        },
-        {
-          "key": "水国菱角",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍千镜水国运河静水支汊与浅湖缓湾，避开画舫主航道免受船桨搅断。",
-        "season": "处暑至白露手摘翠壳嫩菱，寒露前收老菱；只摘满壳熟果，留青嫩早果沉泥自播。",
-        "nature": "生菱性微凉甘脆生津，熟老菱性平健脾益气，脾虚畏寒者忌生食过量。",
-        "uses": [
-          "井水冰镇鲜菱剥食，作画舫诗会、茶肆雅集清口果品",
-          "盐水煮老菱或晒干磨菱角粉，作船工脚夫干粮与秋日点心",
-          "老菱壳晒干煎水熏洗，民间用以轻缓手足夏末湿痒"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.tingtao_haixing_kelp",
-      "title": "东溟星纹海带",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.fuxiao_shell_shoal",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 55,
-      "realm_visibility": 0,
-      "summary_compact": "东苍听涛城南浅海礁滩潮间带灵藻，大退潮时手割上段宽叶，叶背带银白盐纹，性咸寒软坚化痰，渔家炖鱼汤补盐气，严禁连根铲刮礁盘。",
-      "content_core": "东溟星纹海带附生在东苍听涛城南拂晓拾贝浅滩外侧的暗礁潮间带，浸润沧澜大江入海淡咸交汇水脉，叶片宽厚柔滑，晒干后背面会析出一层细碎银白盐晶，故得星纹之名。小满灵穗盈至大暑沧涛涌间，每逢朔望大退潮，听涛城渔民与低阶散修便趁海崖红旗未升前踏礁采收。采藻严守老规矩：只用弯背竹刀割取中上段成熟宽叶，下方贴紧礁石的假根附着盘与嫩幼芽一律不动，这样隔两轮大潮又能抽新叶。星纹海带性咸寒，渔村灶头常洗去浮盐后同鲜海鱼、嫩豆腐慢炖一锅白汤，既补海风吹损的津液盐气，也替常年吐纳燥热的炼气修士软坚化痰；听涛城丹药铺另收干净晒带作凉性药引。若遇崖头升起涨潮红旗，滩上采藻人必须立刻撤回高堤，绝不贪多恋礁。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.fuxiao_shell_shoal",
-          "loc.dongcang.tingtao_port_city",
-          "wy-v07-geo-010"
-        ],
-        "seasons": [
-          1
-        ],
-        "solarTerms": [
-          7,
-          11
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "东溟星纹海带",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "星纹海带",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "听涛灵藻",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍听涛城南浅海礁滩咸淡交汇潮间带，贴附玄色海礁生长。",
-        "season": "小满灵穗盈至大暑沧涛涌朔望大退潮时手割上段宽叶，留假根附着盘与幼芽，见退滩红旗须即撤。",
-        "nature": "性咸寒滑润，软坚化痰、利水消肿，脾胃虚寒及低寒体质者宜配老姜同炖。",
-        "uses": [
-          "渔家与港口客栈洗盐炖海鱼汤、拌醋丝，补充常年出海消耗的盐气津液",
-          "听涛城药铺作清热软坚凉性药引，调和燥热矿药偏性",
-          "晒干边角碎叶沤作近海沙地果园天然海肥"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.shanlin_shanhu_moss",
-      "title": "珊林润潮玉藓",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.shanlin_outer_post",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 56,
-      "realm_visibility": 1,
-      "summary_compact": "东苍东溟外殿珊林驿外围避水岩壁淡青湿藓，夏汛时轻刮死礁表层，性甘寒生津，敷涂可愈海盐蚀皮与浅海微毒，龙宫外殿严禁碰触活珊瑚。",
-      "content_core": "珊林润潮玉藓生长在东苍东溟外殿珊林驿外围的避水光幕边缘与海底死礁背阴岩面，绒毛细软呈淡青玉色，日夜受东溟清潮浸润。立夏至大暑沧涛涌海流温润时，藓层长至半指厚，驻驿海族药侍与获准下潜的陆上筑基采药师可持玉刮板，只沿无生气的死礁边缘轻刮表层三分，底层菌丝与活珊瑚礁盘一律严禁触碰。润潮玉藓性甘寒、自带清凉黏液，研捣成膏外敷可迅速舒缓远海船工脸手被咸风烈日蚀裂的痛痒，也能拔除低阶毒水母或浅礁刺鱼留下的局部水毒；熬成清汁漱口则能止暑热口疮，但内服偏寒不宜过半盏。陆客在珊林驿常拿扶风宣纸、青松墨或镜水灵茶平价换取小罐玉藓膏，凡私折活珊瑚者，外殿会收回避水清珠并停易三季。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.shanlin_outer_post",
-          "secret.dongcang.fusang_stele_dragon_court"
-        ],
-        "seasons": [
-          1
-        ],
-        "solarTerms": [
-          6,
-          11
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "珊林润潮玉藓",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "润潮玉藓膏",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "东溟海藓",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍东溟外殿珊林驿外围海底死礁与避水光幕边缘冷湿岩壁。",
-        "season": "立夏至大暑沧涛涌间用玉板轻刮表层三分，留底层藓根休养；严禁触碰活珊瑚株。",
-        "nature": "性甘寒清润，凉血护皮、解浅海微毒，以捣泥外敷为主，内服过量易寒胃。",
-        "uses": [
-          "研膏外敷治海员咸风裂皮、烈日晒伤与浅礁毒刺红肿",
-          "淡汁漱口缓暑热口疮，供近海渔镇与跑船散修随身常备",
-          "珊林驿内与陆上书画、灵茶平价互易的东溟常规海药"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.yunshang_huaxiang_osmanthus",
-      "title": "云裳秋露丹桂",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.dongzhu_branch_courtyard",
-      "faction_id": "wy-v09-fac-019",
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 65,
-      "realm_visibility": 0,
-      "summary_compact": "东苍东竹别院与水乡宅院广栽的橙红灵桂，白露至秋分铺素布轻摇收落花、严禁折枝，性温芳馨，酿糖露配米糕并作雅香基底，绝无迷魂媚效。",
-      "content_core": "云裳秋露丹桂在东苍扶风东竹别院、沧澜仙城水巷与景明王城老宅院墙边随处可见，树冠圆润，白露至秋分间缀满橙红细花，微风一起整条青石巷都漫着清甜暖香。此桂原经云裳倾心阙香师与水乡园匠数百年共育，花期长而香气温婉不冲鼻。采花必选晴晨露水初散之时，在树下铺开干净细麻素布，拿软竹竿轻晃主枝承接自然抖落的新花，严禁折断花枝免伤来年花芽。鲜花拣去花梗后，一部分铺白糖腌进青瓷坛酿作桂花糖露，浇在青莲米糕、雪藕汤或温热甜酒酿里满口秋意；另一部分阴干入云裳倾心阙雅香方，作书房、茶室安神解郁的清雅底香。须知云裳雅香一脉向来专守两情相悦清正门风，此桂只具温中散寒、舒缓倦意之效，绝无半点迷魂媚俗药性。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.dongzhu_branch_courtyard",
-          "loc.dongcang.jingming_royal_capital",
-          "loc.dongcang.canglan_immortal_city"
-        ],
-        "seasons": [
-          2
-        ],
-        "solarTerms": [
-          14,
-          15
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 7,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "云裳秋露丹桂",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "秋露丹桂",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "桂花糖露",
-          "kind": "alias",
-          "weight": 0.75
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍东竹别院、景明古朝宅院与千镜水国向阳河岸，喜肥沃微酸疏松土。",
-        "season": "白露至秋分晴晨铺布轻摇收自然落花，严禁攀折花枝，晚秋修剪枯枝培肥护根。",
-        "nature": "性温味辛甘，温中散寒、醒脾舒怀，气韵清雅平和，阴虚火旺易口燥者少食甜酿。",
-        "uses": [
-          "白糖腌渍酿桂花糖露，配青莲米糕、雪藕羹与冬夜温酒",
-          "阴干入云裳倾心阙雅香基底，置书斋茶案舒缓劳倦、清净室气",
-          "鲜花配淡茶冲泡秋桂茶，作东苍秋日走亲访友伴手小礼"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.canglong_xuesong_needle",
-      "title": "苍龙南坡雪松针",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.zhenbei_south_slope_town",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 55,
-      "realm_visibility": 0,
-      "summary_compact": "东苍北缘镇北冰关南坡高山针叶林灵松针，小雪至大寒覆霜后拾风落新枝或剪外缘侧梢，性温微辛驱山寒活血，关镇用以煎驱寒茶与熏烘湿靴。",
-      "content_core": "苍龙南坡雪松针产自东苍北缘镇北冰关南坡驿镇往上的高山雪松林，背靠苍龙绝岭风雪，松针比平地松树更粗短油亮，冬月覆霜后气味尤烈。小雪至大寒守春归期间，南坡寒风常折落外围新梢，镇北驿镇的猎户、脚夫与驻关散修便上坡捡拾风落鲜枝，必要时只剪取成年大树外缘一两成侧梢，幼松顶芽一律禁剪以免树干长歪。新鲜雪松针洗去霜尘后，切寸段加两片陈皮、红糖急火滚煮，茶色微黄、辛香暖胃，翻越苍龙岭前灌上一壶热松针茶，能驱散山岚寒湿并活通手足末端气血；但高热口渴或素有燥咳者不宜饮用。驿镇客栈还习惯把晒干的落松针添进炭盆，既散满屋清冽松香，又能顺带烘烤行客被雪水浸湿的布靴与护腿。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.zhenbei_south_slope_town",
-          "secret.dongcang.canglong_pine_echo_ravine"
-        ],
-        "seasons": [
-          3
-        ],
-        "solarTerms": [
-          19,
-          23
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "苍龙南坡雪松针",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "雪松驱寒茶",
-          "kind": "alias",
-          "weight": 0.8
-        },
-        {
-          "key": "冰关松针",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍北缘苍龙绝岭南坡雪线以下高山针叶林，耐严寒强风。",
-        "season": "小雪至大寒守春归覆霜后捡拾风落新枝，或轻剪成年松树外缘侧梢一两成；禁剪幼松顶芽。",
-        "nature": "性温味苦微辛，祛风散寒、通络活血，实热燥咳者忌服。",
-        "uses": [
-          "配陈皮红糖煎热茶，供翻越镇北冰关的旅人、商队与低阶体修驱寒防冻",
-          "晒干松针入火盆微熏，祛除山驿屋舍湿寒并烘干行旅鞋袜",
-          "捣碎浸烈酒外搓，缓山风久吹所致膝踝酸僵"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.songyin_qinggeng_mulberry",
-      "title": "松阴青桑灵叶",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.songyin_foot_fair",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 54,
-      "realm_visibility": 0,
-      "summary_compact": "东苍东南松阴山麓桑园厚叶灵桑，清明后采嫩叶饲灵蚕织法衣里衬，霜降后收霜打老叶清肝明目，采春叶须留枝顶三叶保抽条。",
-      "content_core": "松阴青桑灵叶种在东苍东南松阴山麓小集周边的梯形桑园里，树干矮实便于采摘，叶片厚润带浅青叶脉。这株桑树一岁两用，皆系山民与中小诗剑山门的贴身生计：清明寄青灯至谷雨灵茶香间，桑农提竹筐采摘鲜嫩青叶，回家切细饲喂温顺灵蚕，所吐细丝柔韧透气，织成的素绸既供景明衣铺裁春衫，也售予山门裁缝作轻便法袍内衬；待到霜降秋实敛后，清晨经白霜轻打的老桑叶性寒转和，摘下阴干后便是松阴小集最抢手的“霜桑清目茶”。文修熬夜抄经、符师久盯朱砂细纹以致眼目干涩发红，取霜桑叶配野菊花沸水泡饮并熏目，常能立感清凉松快。桑农采春叶必留每枝顶端三片嫩叶不摘，否则桑树失气难抽夏条，来年蚕季便会减产。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.songyin_foot_fair",
-          "loc.dongcang.duanyun_pass_market"
-        ],
-        "seasons": [
-          0,
-          2
-        ],
-        "solarTerms": [
-          4,
-          5,
-          17
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "松阴青桑灵叶",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "霜桑清目茶",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "松阴灵桑",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍东南松阴山麓向阳缓坡桑园，土层深厚且背北风。",
-        "season": "清明寄青灯至谷雨灵茶香采春叶饲蚕，须留枝顶三叶；霜降秋实敛经霜后收老桑叶阴干入药。",
-        "nature": "霜桑叶性微寒甘苦，疏风散热、清肝明目，体虚畏冷者不宜连续多日浓饮。",
-        "uses": [
-          "春嫩叶饲喂灵蚕吐丝，织轻便春衫与修界法袍透气内衬",
-          "霜打老叶配野菊泡茶熏眼，治熬夜读卷、画符所致目赤干涩",
-          "初夏紫熟桑椹鲜食或酿微甜桑椹果醋，作松阴小集时令小货"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.xingguan_yeguang_fern",
-      "title": "星观夜明石蕨",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.xingguan_cloud_peak",
-      "faction_id": "wy-v09-fac-017",
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 57,
-      "realm_visibility": 1,
-      "summary_compact": "东苍星观云峰背阴湿石缝细羽灵蕨，春秋分晴夜叶脉泛淡银微光，天机星阵阁取干叶研粉调入夜观星图墨，仅限外用禁内服，剪老羽留根抱石。",
-      "content_core": "星观夜明石蕨贴生在东苍星观云峰山道两侧的背阴湿石缝里，株矮如掌，羽状细叶平素呈暗青色，唯有春分与秋分晴朗无云之夜吸纳高空星辉后，叶脉会显出一层柔和不刺眼的淡银冷光。天机星阵阁的算阵弟子与寒门绘师常于春秋分过后三日内，用细铜剪只剪取每簇外圈最老的三四片羽叶，绝不扯动紧抱岩石的绒状根茎，以免山泉冲空石缝。老叶阴干后置于石臼轻研成粉，按比例混入清松墨与少许云母水，用来勾勒夜间校星阵图与云舟夜航图卷：在暗室里线条微亮清晰，既不需另燃明火扰乱观星眼力，也不伤阵盘灵纹。此蕨性平微苦却含轻度滑肠草汁，药堂标明只供绘墨外用、严禁煎汤内服，误食易致腹痛轻泻。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.xingguan_cloud_peak",
-          "secret.dongcang.xingguan_astrolabe_terrace"
-        ],
-        "seasons": [
-          0,
-          2
-        ],
-        "solarTerms": [
-          3,
-          15
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "星观夜明石蕨",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "夜明石蕨",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "星图夜光粉",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍星观云峰半腰至峰顶背阴湿石缝，喜山岚冷露与清朗高空星辉。",
-        "season": "春分与秋分晴夜后三日内轻剪外圈老羽叶，严禁拔动抱石根茎，每株限剪三成。",
-        "nature": "性平微苦，含轻滑草汁，仅作绘墨荧光外材，不可内服以免腹痛轻泻。",
-        "uses": [
-          "阴干研粉调入青松墨，供天机星阵阁绘制夜观星盘图与云舟夜航图",
-          "细粉涂饰观星台石阶边角，晴夜辨路而不扰观星视力",
-          "干叶夹入典籍防纸蠹虫蛀，清微苦气不染书页"
-        ]
-      }
-    },
-    {
-      "id": "herb.dongcang.qinglian_fudi_wildrice",
-      "title": "烟渚野穗母稻",
-      "region": "dongcang",
-      "location_id": "secret.dongcang.qinglian_lotus_mist_hollow",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 66,
-      "realm_visibility": 0,
-      "summary_compact": "东苍青莲烟渚水稻福地浅水自生的野生青莲稻祖系，小满至芒种采种供景明圩田每五年复壮种性，入洲须赤脚手摘并留三成养候鸟。",
-      "content_core": "烟渚野穗母稻长在东苍千镜水国青莲烟渚水稻福地外缘的浅苇滩水间，穗头不如圩田大田那般硕长饱满，谷壳却带着一抹细密紫红稻芒，根系扎入泥底极深。它产谷不多、脱壳费力，农人从不拿来直接填腹，但因历经百代自然风浪，抗涝、抗倒伏与耐贫瘠的韧性远胜大田选育稻种。每逢小满灵穗盈至芒种福地水位最稳时，景明圩田与扶风青原各村推举出的老农和炼气灵植师会结伴赤脚涉水入洲，逐穗查看紫芒饱满的熟谷，只取作下一轮五年复壮青莲灵米种性的母本。烟渚福地自古立有护鸟留种铁律：入洲一律赤脚缓行、禁开舟阵与猛烈水法，只许徒手轻捋熟粒，整片野稻田至少留足三成成熟谷穗给迁徙水鸟与田鼠啄食，让野种借鸟粪与活水自然散播，保住东苍百里稻乡的活根苗。",
-      "bind_json": {
-        "locations": [
-          "secret.dongcang.qinglian_lotus_mist_hollow",
-          "loc.dongcang.qinglian_rice_polders"
-        ],
-        "seasons": [
-          1
-        ],
-        "solarTerms": [
-          7,
-          8
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "烟渚野穗母稻",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "紫芒野稻",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "青莲母稻",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "东苍青莲烟渚水稻福地浅苇滩缓水区，半野生繁衍，泥沙混淤、水位随季涨落。",
-        "season": "小满灵穗盈至芒种水位最稳时赤脚涉水手捋熟谷，留三成以上成熟稻穗养候鸟自播。",
-        "nature": "谷粒糙实微涩、性甘平，不作直接口粮，胜在耐涝抗病与种性刚韧。",
-        "uses": [
-          "每五年与青莲灵米三系杂交复壮，防止大田良种连栽退化",
-          "农修弟子观摩野稻深根耐涝性状，修订地方水利排涝农录",
-          "秋后自然留穗滋养东苍水国候鸟，维持稻田啄虫生态链"
-        ]
-      }
-    },
-    {
-      "id": "herb.xihuang.huyang_lingmu",
-      "title": "胡杨固沙灵木",
-      "region": "xihuang",
-      "location_id": "loc.xihuang.huyang_guqu_zhen",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 72,
-      "realm_visibility": 0,
-      "summary_compact": "西荒瑶光绿洲道与赤沙天河沿岸千年耐旱巨木，秋分金叶如海、立冬后仅收风倒枯干，木质抗火耐沙蚀，嫩心入酒引，绿洲严守禁伐活树铁律。",
-      "content_core": "胡杨固沙灵木扎根在西荒瑶光绿洲道、胡杨古渠镇与赤沙天河暗渠沿岸的沙碱硬土上，主根直透地下数丈汲取暗河水气，挡风锁沙，是瀚海诸国与星驼商道赖以存身的活城墙。每到秋分，百里胡杨换作通透金叶，胡杨古渠镇便点起金海灯庆祝安度风沙季。此木生长期极慢，木质细密沉实，耐碱、耐烈火烘烤且不易遭砂砾磨裂，自然枯倒的老干经去皮阴干两年，可造坎儿灵渠防渗闸板、耐烧夜行火把、星驼硬木驼鞍与兵器握柄；春末风吹落的少许嫩枝髓心性微温带苦香，洗净晒干还是天池淬体烈酒坊调和酒烈的老药引。西荒大小绿洲与瀚海诸国共刻护木石碑：活胡杨一枝严禁砍伐，凡经公议采收自然枯木者，必在暗渠湿边补栽三株胡杨幼苗并浇活三季。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.huyang_guqu_zhen",
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "wy-v07-geo-012"
-        ],
-        "seasons": [
-          2,
-          3
-        ],
-        "solarTerms": [
-          15,
-          18
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": null,
-      "group_priority": 0,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "胡杨固沙灵木",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "胡杨灵木",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "胡杨嫩心",
-          "kind": "alias",
-          "weight": 0.75
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒瑶光绿洲道、赤沙天河沿岸及坎儿暗渠外缘沙碱地，深根固沙、耐盐碱酷旱。",
-        "season": "秋分赏金叶护林，立冬藏灵息后经公议采收自然风倒老干与枯枝；活树禁伐，收一枯干须补栽三株幼苗。",
-        "nature": "木质致密抗火防沙蚀，嫩心性温微苦可敛酒燥，树脂胡杨碱清热解毒但忌大量生吞。",
-        "uses": [
-          "枯老树干裁制坎儿暗渠水闸、星驼鞍架、耐风沙车轴与神火坊刀枪木柄",
-          "枯枝作星漠夜市与商队夜营长明火把，燃烟清淡不呛眼",
-          "自然风落嫩心晒干入天池淬体烈酒作调和药引"
-        ]
-      }
-    },
-    {
-      "id": "herb.xihuang.yaoguang_shaji_berry",
-      "title": "瑶光金籽沙棘",
-      "region": "xihuang",
-      "location_id": "loc.xihuang.huyang_guqu_zhen",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 67,
-      "realm_visibility": 0,
-      "summary_compact": "西荒绿洲沙坡与暗渠外带栽植的深根刺灌木，秋分至霜降结橙黄酸果，榨汁解大漠干渴、籽油愈风沙皲裂，护沙乡约严禁连根掘拔灌丛。",
-      "content_core": "瑶光金籽沙棘成带栽种在西荒胡杨古渠镇、瑶光绿洲道沙坡与坎儿暗渠迎风外缘，枝密带硬刺、根瘤肥沃，乡里相传其最早的耐旱母苗正是稼穑老翁游历西荒时同绿洲水匠一齐挑育出来的。入秋经秋分至霜降秋实敛，细枝上密密串起橙黄透亮的酸浆果，经头场寒霜轻打后涩味减半、酸甜生津。绿洲牧人与妇人戴厚羊皮手套，垫木盘轻敲枝条摇落熟果，绝不连枝砍截。鲜果洗净捣汁兑天池井水与少许红糖，是商队渡漠解干渴、防唇裂喉痛的救命饮子；剩籽晒干石磨压出的金黄沙棘油性温润肌，涂抹在手背冻裂或沙风磨破的皮肉上收口极快。空腹胃酸偏多者不宜生嚼过多鲜果。绿洲各镇严定护坡规：连根掘拔沙棘灌丛挖柴者，罚修暗渠沙墙一月。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.huyang_guqu_zhen",
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "loc.xihuang.xingtuo_sandao_bujizhan"
-        ],
-        "seasons": [
-          2
-        ],
-        "solarTerms": [
-          15,
-          17
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 7,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "瑶光金籽沙棘",
@@ -1347,48 +1161,46 @@
           "weight": 1
         },
         {
-          "key": "沙棘果饮",
+          "key": "金籽沙棘",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "固沙沙棘",
+          "key": "瑶光沙棘油",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒瑶光绿洲道迎风沙坡与坎儿暗渠外侧防沙带，耐旱耐风沙、根系自带肥土根瘤。",
-        "season": "秋分至霜降秋实敛经初霜后轻敲采熟果；严禁砍枝采果或掘根作柴。",
-        "nature": "果性温味酸涩，生津止渴、健脾消食；籽油性平润肌愈裂，胃酸偏重者忌空腹多嚼鲜果。",
-        "uses": [
-          "鲜果捣汁兑糖作商队渡漠解渴饮，防干风喉痛与口唇皲裂",
-          "果籽榨取金黄沙棘油，外涂治风沙磨伤、轻度烫红与冬手冻裂",
-          "成带栽植于沙坡固沙护渠，阻挡流沙填埋绿洲水井与麦田"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.hongsha_gaoliang",
       "title": "赤沙耐旱红高粱",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.cuiti_liejiu_fang",
       "faction_id": null,
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 66,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "西荒瑶光天池南岸沙壤坡地耐旱红穗主粮，芒种点播、秋分收割，性温健脾，供磨耐饥商队干饼与酿造淬体古酒，沙地须隔年轮作沙豆养肥。",
-      "content_core": "赤沙耐旱红高粱种在西荒瑶光天池南岸至瀚海月牙王城外围的向阳沙壤坡地上，秆粗叶厚，耐烈日而不挑深水，单靠暗渠渗水与夏雨便能灌浆饱满。芒种前后点播下籽，待秋分高粱穗沉甸甸压弯紫红秆头，农人挥镰割穗铺在夯土晒场脱粒。此粮颗粒紧实微带涩香，性温燥、益气暖胃：凡人商旅将其磨粉混麦面烤成厚实干饼，揣在驼囊里十天不馊且极顶饿；更有名的是送入天池淬体烈酒坊，配天池底水与胡杨嫩心入地火温窖发酵蒸馏，酿成西荒武者与战修最爱的淬体古酒。因高粱性温微涩，体热便秘者不宜连日单吃干粱饭，常配绿洲鲜瓜或清菜汤同食。当地农约讲究沙地不连榨，每收两季高粱必歇地一季或间种耐旱沙豆，秆梢留茬防冬风刮走表土。",
+      "summary_compact": "西荒瑶光天池南岸沙壤坡地耐旱红穗主粮，芒种点播、秋分收割留高茬，性温健脾，供烙商队干饼与酿淬体古酒。",
+      "content_core": "瑶光天池南岸地势偏高的沙壤坡地上，一过芒种便见农人顺浅沟点播赤沙耐旱红高粱。这粮种耐瘠耐旱，纵然撞上夏至赤霄燃时节的干热沙风，秆芯依旧笔直，只在午后最烈时微卷叶片保水；待秋分前后，沉甸甸的暗红穗头压弯秆梢，风吹整坡沙沙作响，散出干爽谷香。收割严守老辈耕作定例：镰刀须离地留尺高硬茬阻挡冬沙，连种两季必得轮种耐旱沙豆或休地一季养肥，防止沙壤失劲板结。红高粱粗磨烙成的干饼焦香耐存，塞进羊皮囊走半月戈壁不馊不硬，性温健脾，最合凡人驼夫与炼气体修充饥。更大宗的新粮则直接送入天池淬体烈酒坊，汲天池底水、配风倒胡杨嫩心封坛入地火温窖，酿成辣而不燥的淬体古酒；赤霄熔砂淬骨峡洞天边缘的热砂坎上偶长野红高粱，粒小皮厚，酒坊掌柜肯出高价收来作引曲。过客若在秋收时帮酒坊过筛扬糠，常能讨得一壶头道新酿，顺便探听今岁各商帮的酒粮行情。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒瑶光天池南岸沙壤高坡与天池淬体烈酒坊周遭粮田，赤霄熔砂淬骨峡洞天热砂坎偶生野株。",
+        "season": "芒种点播、秋分穗头沉红时收割，收两季须轮种耐旱沙豆或休地一季，留高茬防冬沙。",
+        "nature": "性温味甘微涩，粒实耐储，入脾胃生暖劲，经曲发酵后酒势醇烈不燥。",
+        "uses": [
+          "天池淬体烈酒坊酿造淬体古酒的核心粮底",
+          "粗磨烙制大漠商队耐饥干饼与行军炒面",
+          "收割留下的高粱硬茬防冬风吹蚀沙壤田"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.cuiti_liejiu_fang",
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "loc.xihuang.hanhai_yueya_wangcheng"
+          "loc.xihuang.cuiti_liejiu_fang"
         ],
         "seasons": [
           1,
@@ -1396,6 +1208,7 @@
         ],
         "solarTerms": [
           8,
+          9,
           15
         ]
       },
@@ -1404,8 +1217,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 8,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1415,7 +1228,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤沙耐旱红高粱",
@@ -1423,47 +1236,46 @@
           "weight": 1
         },
         {
-          "key": "红沙高粱",
+          "key": "赤沙红高粱",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "酿酒红粱",
+          "key": "淬体酒粮",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒瑶光天池南岸与瀚海绿洲向阳沙壤坡地，耐烈日微旱、忌积水久涝。",
-        "season": "芒种点播、秋分穗头沉红时收割，收两季须轮种耐旱沙豆或休地一季，留高茬防冬沙。",
-        "nature": "性温味甘微涩，温中益气、暖胃抗饥，素有内热燥结者宜配瓜汤蔬食同用。",
-        "uses": [
-          "供应天池淬体烈酒坊酿造淬体古酒，温润凡武与低阶战修筋骨",
-          "磨粉掺麦面烙制耐存行旅干饼，作星驼商队跨漠主粮",
-          "粗壮高粱秆捆扎绿洲防风沙障、农舍屋顶垫层与扫帚"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.tianchi_migu_date",
       "title": "天池蜜晶红枣",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.yaoguang_tianchi_cheng",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 55,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒瑶光三十六池暗渠灌溉绿洲枣林所产大枣，白露至秋分打枣晾晒，果肉凝蜜晶，性温甘补气血，商队揣袋防寒夜失温，忌生食过量助湿生痰。",
-      "content_core": "天池蜜晶红枣产自西荒瑶光天池城周边与三十六座翡翠天池暗渠浸润的老枣林。西荒白昼日头灼烈、入夜砂面骤冷，极大温差让枣果糖分沉实，处暑果皮泛深红，等到白露至秋分，枣农在树下摊开羊毛毡，拿轻杆抖落熟透大枣，顺着干热西风在平顶土屋上自然阴晒半月，掰开枣肉常可见细密琥珀色蜜晶。此枣性温味甘，补中益气、养血安神，星驼商队和孤身夜行散修惯常在腰间挂一布袋，夜寒肚空时嚼上三五颗立添暖意；绿洲妇人也爱拿蜜晶红枣同麦仁熬粥，给老弱与刚愈风寒的旅人补力气。但红枣甘腻助湿，积食腹胀或牙痛上火者不宜一次猛吃，每顿三五颗最合度。老枣树冬月须清剪枯刺、埋施羊粪堆肥，不许用重铁钩拉断挂果老枝。",
+      "summary_compact": "西荒瑶光天池城暗渠枣林所产大枣，白露至秋分轻杆抖落晾晒，果肉凝蜜晶补气血，商队揣袋防寒夜失温。",
+      "content_core": "商队离开瑶光天池城前，总爱往怀里塞满两布袋天池蜜晶红枣。这枣产自三十六池暗渠浇灌的绿洲枣园，入夏碎黄枣花香透半条驼街，行至处暑云天阔时节，圆枣先从向阳面晕开胭脂红，白露到秋分便彻底熟透。枣农打枣讲究手劲，只拿轻韧细竹竿贴枝微颤抖落熟果，摊在夯土平顶屋面借干爽秋风晒满七日，绝不许使铁钩硬拽折伤果枝；冬月落叶后还须修枯刨沟，埋入羊粪与渠泥养根。晾透的大枣外皮微皱红亮，掰开果肉拉得出琥珀色脆甜糖丝，嚼在口中甘厚润咽，寒夜守篝火吃上几颗，胸腹立时生暖；唯鲜枣甘腻，忌空腹生食过量，免得助湿生痰闷住经络。胡杨古渠树心甘泉洞外缘沙窝偶有百年野枣，蜜晶凝得更实。过客若趁白露登屋顶帮主家翻枣席，临走多会获赠一把新霜干枣。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒瑶光天池城三十六池暗渠灌溉枣园，胡杨古渠树心甘泉洞外沿沙窝偶生百年野枣。",
+        "season": "处暑转红、白露至秋分轻杆抖落熟枣并屋顶风干；禁铁钩折枝，冬月修枯埋肥。",
+        "nature": "性温味甘厚，风干后果肉凝琥珀蜜晶，补气暖脾，生食过量易助湿生痰。",
+        "uses": [
+          "商队与旅修揣袋干嚼防寒夜失温补气血",
+          "切丁配热奶茶、燕麦粥与边塞酥饼提甘香",
+          "去核配姜片甘草煎汤暖胃驱沙夜风寒"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "loc.xihuang.huyang_guqu_zhen"
+          "loc.xihuang.yaoguang_tianchi_cheng"
         ],
         "seasons": [
           2
@@ -1479,8 +1291,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1490,7 +1302,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "天池蜜晶红枣",
@@ -1500,127 +1312,53 @@
         {
           "key": "蜜晶红枣",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "瑶光大枣",
+          "key": "瑶光干枣",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒瑶光绿洲道暗渠沿岸老枣林，喜强日照、昼夜大温差与排水良好沙壤。",
-        "season": "处暑转红、白露至秋分轻杆抖落熟枣并屋顶风干；禁铁钩折枝，冬月修枯埋肥。",
-        "nature": "性温味甘，补中益气、养血暖身，生食过量易助湿生痰或致腹胀。",
-        "uses": [
-          "干枣作星驼商队、巡漠修士随身能量干果，寒夜嚼食回暖",
-          "配红高粱或麦仁熬甜粥，调养绿洲老弱、妇孺与轻伤散修气血",
-          "去核切丝佐茶砖同煮，缓解西荒粗茶涩口之感"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.shamo_bingtang_melon",
       "title": "瀚海沙蜜灵瓜",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.sanshiliu_chi_tuoshi",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 54,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒瀚海绿洲沙地借助暗渠渗水培育的厚皮甜瓜，小暑至大暑皮热瓤凉、汁甘解燥，瓜皮晒干可腌菜或喂星驼，寒夜行漠者忌空腹多食。",
-      "content_core": "瀚海沙蜜灵瓜铺藤长在西荒三十六池驼铃大集外围与瀚海诸国沙地瓜田里，依靠坎儿暗渠地下微渗清泉滋养。小暑流萤渡至大暑沧涛涌间正午日头最毒时，瓜皮晒得烫手，一刀破开里头橙红瓜瓤却带着沙底清凉，汁水清甜润喉，一牙下肚立解长途风沙燥渴。厚实的青纹外皮既耐驼队麻袋颠簸，能完好从瑶光运到熄火赤原边镇，切下来的瓜青皮也不浪费，绿洲人家惯常刨去硬壳切丝晒干，冬天泡发腌作爽口小菜，碎皮则拌草料赏给负重星驼。瓜性微寒利尿，寒夜宿沙或脾胃素寒者不可空腹贪多，免得半夜腹痛泄泻。瓜农老规矩是每亩瓜地必挑头藤最早坐稳的十来个壮瓜挂红布留种，绝不卖与过路客商，以保沙蜜瓜年年甜脆不退化。",
+      "summary_compact": "西荒三十六池驼铃大集沙地厚皮甜瓜，小暑至大暑皮热瓤凉、甘汁解燥，每亩留头藤壮瓜育种，寒夜忌空腹多食。",
+      "content_core": "西荒小暑至大暑正午黄沙烫脚，三十六池驼铃大集摊头上摆的瀚海沙蜜灵瓜却偏偏皮热瓤凉。拿弯刀顺橄榄形厚皮的瓜蒂轻剖，咔嚓一声脆裂，满掌立时沾上清凉蜜汁，闻着带青草微香，咽下直落肺腑解尽沙燥。这瓜长在大集外围的向阳沙畦里，贴地伏着毛茸茸的粗绿瓜藤，全靠地下暗渠微渗潮气吊着润气。瓜农守着一条老规：每亩地必挑出头藤最壮实、网纹最匀的十余枚好瓜留在藤上熟透收籽，任谁出高价也不卖；地窖阴存的晚熟瓜能放到秋分澄霄明时节，正是集市烤肉摊边解腻的好果。赤沙天河古渡沉沙水府下游的潮沙浅滩偶能寻到漂籽自生的野瓜，皮偏青，汁水尤清。吃剩的厚瓜皮削去硬绿外衣晒干，既能腌咸菜佐粥，也能切碎拌草喂星驼；唯有寒夜走漠时切忌空腹猛吃，免得凉气坠腹招致寒绞。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒三十六池驼铃大集外围暗渠渗水沙畦，赤沙天河古渡沉沙水府下游潮滩偶生漂籽野瓜。",
+        "season": "小暑流萤渡至大暑沧涛涌采摘熟瓜，每亩须留头藤壮瓜十余枚育种不售。",
+        "nature": "性凉味甘清，皮厚锁水耐颠簸，正午摘下犹皮热瓤凉，寒夜空腹忌多食。",
+        "uses": [
+          "盛夏驼市与绿洲歇脚时剖食解燥生津",
+          "厚瓜皮刨晒作腌菜咸条或切碎喂养星驼",
+          "地窖存至秋分澄霄明时节佐烤肉炙宴解腻"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.sanshiliu_chi_tuoshi",
-          "loc.xihuang.hanhai_yueya_wangcheng"
+          "loc.xihuang.sanshiliu_chi_tuoshi"
         ],
         "seasons": [
-          1
+          1,
+          2
         ],
         "solarTerms": [
           10,
-          11
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "瀚海沙蜜灵瓜",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "沙蜜灵瓜",
-          "kind": "alias",
-          "weight": 0.85
-        },
-        {
-          "key": "瀚海甜瓜",
-          "kind": "alias",
-          "weight": 0.7
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒瀚海诸国绿洲外缘透气沙田，引坎儿暗渠浅渗浇灌、忌地表大水漫灌。",
-        "season": "小暑流萤渡至大暑沧涛涌采摘熟瓜，每亩须留头藤壮瓜十余枚育种不售。",
-        "nature": "性微寒味甘，清暑解燥、生津利尿，夜寒露宿或脾胃虚寒者忌空腹多吃。",
-        "uses": [
-          "盛夏驼市与孤烟客栈切牙鲜食，作西荒迎客消暑佳果",
-          "瓜瓤晒制筋道瓜脯，方便跨漠商队与边关驿卒常年携带",
-          "青皮切丝晒干腌咸菜，余皮拌草料喂养星驼补水"
-        ]
-      }
-    },
-    {
-      "id": "herb.xihuang.xingtuo_gancao_root",
-      "title": "星驼沙坡甘草",
-      "region": "xihuang",
-      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
-      "faction_id": null,
-      "alignment": "none",
-      "importance": "B",
-      "activation": "bound",
-      "priority": 57,
-      "realm_visibility": 0,
-      "summary_compact": "西荒星驼商道沙丘背风坡深根甘草，霜降至立冬挖老侧根留主根填沙，味甘性平调和诸药，含服润沙尘燥咳，每片沙坡限采三成休挖三年。",
-      "content_core": "星驼沙坡甘草散生在西荒星驼商道甘泉补给站沿线的背风沙坡与半固定沙丘上，地上细叶羽状、紫花小巧，地下长根却能扎透丈余旱沙。待霜降秋实敛至立冬藏灵息，地上茎叶彻底枯黄、药气尽归根部，采药客才沿坡寻株开挖。合礼的采法是顺侧掘土，只切取粗老肥黄的侧生横根，主直根一律不动，割完立刻把湿润底沙回填压实，好让草根借沙墒越冬复发。沙坡甘草味甘性平，晒干切片含在嘴里，能迅速滋润被风沙呛干发哑的嗓子，也是大漠行医解轻度食毒、调和诸般烈性火药的百搭国老；但水肿腹胀者忌大剂久服。商道共水碑旁另刻护草条约：每片沙坡分作三段轮采，每次限采三成老根后便插木牌休坡三年，严禁成片翻沙掘净以免沙丘重新游走掩埋商道。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.xingtuo_sandao_bujizhan",
-          "loc.xihuang.guyan_damo_kezhan"
-        ],
-        "seasons": [
-          2,
-          3
-        ],
-        "solarTerms": [
-          17,
-          18
+          11,
+          15
         ]
       },
       "match_json": {
@@ -1639,7 +1377,82 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "瀚海沙蜜灵瓜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沙蜜灵瓜",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "瀚海甜瓜",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "herb.xihuang.xingtuo_gancao_root",
+      "title": "星驼沙坡甘草",
+      "category": "herb_flora",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "西荒星驼商道背风沙坡深根甘草，霜降至立冬侧挖老横根、留主根回填湿沙，味甘性平调和诸药，每坡限采三成休挖三年。",
+      "content_core": "星驼商道甘泉补给站的木棚下，常年摆着免费粗陶大茶桶，桶底总沉着几截拍扁的星驼沙坡甘草。刨开站外背风沙坡三尺黄沙，灰绿细羽叶底下盘着红褐表皮、断面金黄的直长老根，便是行商药铺都离不了的常备草药。待霜降过后至立冬枝叶枯黄，根中甘气沉淀最足，采药人顺坡斜挖，只截外侧长成的老横根，绝不伤中央主根，挖毕立刻回填湿沙踩实；每片沙坡严限采收三成，插上刻年月的胡杨木牌休挖三年，贪挖毁坡者会被商道联保拒发水契。天柱赤脉风啸枪林谷背风砾石带偶生野甘草，根条格外紧实。小雪落银梢时节干风卷沙，边关军民与过路驼帮最爱切两片含在舌下，甘津化开能很快缓住吸沙干咳，煎药时投几片也能调和峻烈药势。过路散修若顺手帮水驿扶正沙坡休挖木牌，驿卒常会赠一小捆阴干切片。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒星驼商道甘泉补给站背风沙坡，天柱赤脉风啸枪林谷外围砾石带偶生紧实野根。",
+        "season": "霜降秋实敛至立冬藏灵息侧挖老横根、留主根回填湿沙；每坡限采三成并插牌休挖三年。",
+        "nature": "味甘性平，根皮红褐、断面金黄，既可调和诸药烈性，又能润喉缓沙尘燥咳。",
+        "uses": [
+          "切片含服缓解大漠干风沙尘引起的喉燥咳嗽",
+          "入丹方药汤调和烈性主药防灼伤经脉",
+          "拍扁投入商道水驿大茶桶与边塞咸茶同熬"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.xingtuo_sandao_bujizhan"
+        ],
+        "seasons": [
+          2,
+          3
+        ],
+        "solarTerms": [
+          17,
+          18,
+          19
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B12_herb_flora",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星驼沙坡甘草",
@@ -1649,46 +1462,47 @@
         {
           "key": "沙坡甘草",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "商道甘草片",
+          "key": "星驼甘草根",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒星驼商道沿线背风沙坡与半固定沙丘，深根锁沙、耐寒旱。",
-        "season": "霜降秋实敛至立冬藏灵息侧挖老横根、留主根回填湿沙；每坡限采三成并插牌休挖三年。",
-        "nature": "性平味甘，益气和中、润肺止咳、调和诸药烈性，水湿壅盛浮肿者忌大剂久服。",
-        "uses": [
-          "生切片含服，润解星驼商队与过漠旅人风沙燥咳、喉哑失声",
-          "蜜炙入丹方与汤药，缓和西荒大温大燥矿草偏性",
-          "枯茎收拢铺压流沙，协助补给站巩固沙丘迎风坡面"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.xihuo_chiyan_grass",
       "title": "熄火赤焰锻脉草",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.xihuo_chiyuan_shayi",
       "faction_id": "wy-v09-fac-012",
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 68,
+      "priority": 72,
       "realm_visibility": 1,
-      "summary_compact": "西荒熄火赤原热砂脉缝隙暗红剑叶草，夏至前后采叶留地下红茎，性大温刚烈，经沙焙去燥法炮制后入药浴通瘀活络，未制生服易灼喉诱躁火。",
-      "content_core": "熄火赤焰锻脉草生于西荒熄火赤原热砂地脉交错的砾石缝隙中，叶片狭长挺立如短剑，通体暗红带金脉，夏至前后叶尖微烫手心。它药性大温偏烈，切忌生嚼或直接煎水吞服，否则不仅灼伤咽喉胃腑，还会替炼气、筑基修士勾起心火烦躁。赤霄魔殿药师与镇岳武院老军医共传一套“沙焙去燥法”：先用冷赤沙文火隔锅慢炒半个时辰，再拌入少许甘草水喷润阴干，褪去表层燥火后，方能投入温水药桶供体修与战修浸浴。泡浴半刻可化开练枪搏杀积下的陈年瘀血、活络紧绷筋骨，元婴以下修士比武疗伤尤宜，但皮肤破口流血时禁浸药浴，免生火毒溃痛。采药者须持长柄石剪只剪地上熟叶，地下纠结如铁丝的赤红根茎严禁翻挖，每处热砂缝一岁只剪一茬。",
+      "summary_compact": "西荒熄火赤原热砂缝暗红剑叶草，夏至前后剪叶留根、年限一茬，须经沙焙去燥入药浴通瘀活络，未制生服易灼喉诱躁火。",
+      "content_core": "跨过熄火赤原北驿界石往南，赤砂缝隙里丝丝冒着地底余热，缝边立着成簇暗红剑叶硬草，热风吹过叶片相擦沙沙作响，正是西荒体修求之不得的熄火赤焰锻脉草。它专借热砂地脉生长，夏至到小暑叶背透出朱砂细筋时药气最足，采者戴厚布石棉手套齐根上两寸剪取熟叶，留地下赤红根茎蓄力，每处热脉一年仅许剪一茬，由赤霄魔殿巡沙弟子与北驿老卒同验封记。熄火古原战神碑林与夜砂阵纹外围的赤砂隙里偶生双穗老株，药劲尤厚。此草性大温刚烈，绝不可未制生嚼或直煎内服，否则烈气直冲喉脉，轻则口舌起泡，重则引动心火躁怒。地道炮制须用沙焙去燥法：以净热细砂文火反复炒退浮火，再配甘草与井水煎作深红浴汤，浸洗后筋骨暖透，极善散去陈年战伤瘀结与寒沙湿痛。冬至胡杨木灯守夜俗前夕，驿站常备焙妥草包换与巡夜体修驱寒。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒熄火赤原北驿以南热砂地脉缝隙，熄火古原战神碑林与夜砂阵纹外围偶生双穗老株。",
+        "season": "夏至至小暑流萤渡剪取地上暗红成熟叶片，留地下赤红根茎，每处热脉一年仅剪一茬。",
+        "nature": "性大温刚烈，未经沙焙去燥严禁生服，炮制后药力沉暖通瘀。",
+        "uses": [
+          "经沙焙去燥法炮制后煎汤药浴通瘀活络、散旧伤寒痛",
+          "配甘草与高粱酒调作体修练功后的温筋擦洗液",
+          "冬至守夜前夕供巡沙体修与戍卒外敷护膝驱寒"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.xihuo_chiyuan_shayi",
-          "loc.xihuang.chixiao_waifang_huanzhanting",
-          "wy-v07-geo-013"
+          "loc.xihuang.xihuo_chiyuan_shayi"
+        ],
+        "factions": [
+          "wy-v09-fac-012"
         ],
         "seasons": [
           1
@@ -1714,7 +1528,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "熄火赤焰锻脉草",
@@ -1722,53 +1536,55 @@
           "weight": 1
         },
         {
-          "key": "赤焰锻脉草",
+          "key": "锻脉草",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "沙焙锻脉浴",
+          "key": "赤原锻脉草",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒熄火赤原热砂地脉外泄砾石缝隙，常伴暖红沙脉零星成丛。",
-        "season": "夏至至小暑流萤渡剪取地上暗红成熟叶片，留地下赤红根茎，每处热脉一年仅剪一茬。",
-        "nature": "性大温辛烈，须经赤沙文火慢焙与甘草水喷润去燥后外用，禁生服及创口破皮时浸浴。",
-        "uses": [
-          "炮制后入温汤药浴，为镇岳武院、赤霄魔殿及散修体修散瘀活络",
-          "少许制草配伍温经药膏，外贴愈风寒湿痹所致肩背老伤",
-          "干叶碎末作赤原驿站冬夜暖足泡脚草包，微用量驱彻骨沙寒"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.duanji_suoyang_root",
       "title": "断戟峡铁骨锁阳",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.duanjixia_beilin_guanfang",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 55,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒断戟峡砾石滩寄生于红柳根际的紫褐肉质灵茎，立春至清明采半出土老株切片阴干，性温强筋骨，边卒常泡烈酒驱旧伤，采后必覆沙护红柳根。",
-      "content_core": "断戟峡铁骨锁阳生在西荒断戟峡碑林关坊外围的风蚀砾石滩上，自身无绿叶，专寄生在耐旱红柳的地下粗根侧旁，靠吸取红柳余气缓慢膨大。每年立春灵脉醒至清明寄青灯间，沙面冻土初松，紫褐色肉质柱茎刚顶裂干沙冒出寸许芽尖，边关采药人便循着红柳老丛轻拨浮沙，只选半出土的粗壮老株切取上段，留芽根与寄主红柳主根完整，随后立时覆沙踩实。采回的锁阳洗净沙粒、趁鲜切厚片阴干，肉质断面红褐油润。此药性温味甘涩，补益肝肾、强健腰膝筋骨，驻守断戟峡与镇岳关的老卒和凡武硬汉极喜取几片浸入高粱烈酒，冬夜小酌一杯驱散长年风沙积下的腰腿酸冷。阴虚内热、口干舌红或正患高热者忌服，以免火上添燥。",
+      "summary_compact": "西荒断戟峡砾石滩寄生于红柳根际的紫褐肉质灵茎，立春至清明采半出土壮株并覆沙护柳，性温强筋骨，边卒常泡烈酒驱旧伤。",
+      "content_core": "每逢立春化冻，断戟峡碑林关坊外的老红柳根盘底下，就会顶破砾石沙皮拱出几截紫褐粗壮的肉质灵茎，顶生鳞片花穗，捏着硬实带土腥味，边关守卒都叫它断戟峡铁骨锁阳。它本身不长绿叶，全凭寄生在红柳老根际汲取微潮地气成活，立春到清明间半截出土时药力最沉。采药老手顺着沙面微裂的弧纹寻株，只用骨刀削取半出土壮株上段，下段留泥续根，采完立刻捧湿沙严实覆回红柳根盘，护住寄主来年再生。熄火古原中层赤沙试锋阵域背风沙坎偶见泛铜光的百年老茎，筋络硬韧。铁骨锁阳切薄片阴干后微苦涩，性温而擅强筋骨、固元气，关坊戍卒与散修最爱投几片泡进高粱烈酒，封坛半月便成琥珀药酒，阴寒夜里抿一小口，旧伤暗痛能松快大半。立秋断戟峡碑林洒酒祭仪时，常有老兵提一壶锁阳酒入峡，先敬旧袍泽，再邀同道共饮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒断戟峡碑林关坊外风蚀砾石滩红柳根际，熄火古原中层赤沙试锋阵域沙坎偶生老株。",
+        "season": "立春灵脉醒至清明寄青灯采半出土壮株上段，采后即刻覆沙护住寄主红柳根系。",
+        "nature": "性温味甘微苦涩，紫褐肉质坚实，强健筋骨并缓陈年寒湿旧伤。",
+        "uses": [
+          "切片阴干浸入高粱烈酒酿成边卒驱伤药酒",
+          "配红枣与羊肉慢炖补益严冬守关体耗",
+          "立秋断戟峡碑林洒酒祭仪携酒敬祭旧袍泽"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.duanjixia_beilin_guanfang",
-          "loc.xihuang.zhenyue_guan"
+          "loc.xihuang.duanjixia_beilin_guanfang"
         ],
         "seasons": [
           0
         ],
         "solarTerms": [
           0,
+          1,
+          2,
+          3,
           4
         ]
       },
@@ -1788,7 +1604,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "断戟峡铁骨锁阳",
@@ -1798,51 +1614,51 @@
         {
           "key": "铁骨锁阳",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "边关锁阳酒",
+          "key": "断戟锁阳",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒断戟峡外围砾石沙滩，专寄生于盐碱红柳根际，离寄主则不生。",
-        "season": "立春灵脉醒至清明寄青灯采半出土壮株上段，采后即刻覆沙护住寄主红柳根系。",
-        "nature": "性温味甘微涩，补益筋骨、温驱寒湿旧伤，阴虚火旺及实热便秘者忌用。",
-        "uses": [
-          "阴干厚片浸入高粱烈酒，供边关老卒与体修冬夜小饮舒腰膝风湿",
-          "同羊肉红枣慢炖汤，补益长途巡沙或严冬值守后的体力损耗",
-          "配伍常规固本丹药作辅材，平价售于断戟峡关坊药铺"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.chisha_hongliu_twig",
       "title": "赤沙天河红柳枝",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.chisha_gudu_fang",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 54,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒赤沙天河两岸盐碱滩紫红灌木，立秋后剪当年生细韧枝条，枝皮性温透疹发汗，剥皮细枝作大漠炙烤羊肉清香签材，护滩严禁断根毁丛。",
-      "content_core": "赤沙天河红柳枝丛生在西荒赤沙天河古渡坊上下游的盐碱河滩与湿沙坎边，春夏抽满细碎淡紫花穗，细枝泛着暗润紫红，汛期能死死兜住松散河岸不被洪水冲垮。入秋立秋剑风清之后，当年新抽枝条渐趋紧韧，渡坊居民与牧人只选拇指粗细以下的一年生外围枝轻剪三成，粗老主干与贴水根盘坚决不碰。带皮嫩枝性平微温、解表透疹，绿洲凡人孩童初染风寒或出疹不透时，老医婆常取鲜红柳嫩梢煎水轻擦手背额角助发微汗，体虚多汗者则不适用。到了渡口夜市与商队营火旁，剥去外皮的湿润红柳细枝更是炙烤肥羊肉的绝佳木签：炭火一烘，红柳木芯渗出淡淡清木香，恰好解去大漠绵羊膻气，连过路修士歇脚也要买两串配饼下酒。",
+      "summary_compact": "西荒赤沙天河两岸盐碱滩紫红灌木，立秋至白露限剪三成外围当年生细枝，枝皮透疹发汗，剥皮作大漠烤肉清香签材。",
+      "content_core": "出昆仑西麓越过赤沙天河古渡坊，两岸盐碱滩上绵延数里紫红灌木，细长柔韧的枝梢迎风拂出一层淡紫灰雾，正是守堤定沙的赤沙天河红柳枝。红柳极耐碱卤大旱，春末抽絮，入夏枝色转深红，直待立秋至白露枝条收紧、木香沉实，渡口民夫方才持短剪采收当年生外围细枝，每丛剪量绝不逾三成，主干与深扎碱泥的护岸根盘严禁砍掘。极西坠星古界残陆星桥奇花与远征碑林的风口石阶畔，亦生着几株先贤远征留下的古红柳，枝色深紫且寒夜不凋。红柳紫皮性温，煎汤内服或外洗皆能透疹发汗、驱散戈壁夜露风寒；放到市井烟火里，剥皮细枝更是大漠炙肉绝配，串起切块羊肉架上红炭，炙烤间枝心渗出清冽木香，化去膻腻，傍晚常飘满整条古渡街。寒露星驼出关挂铃礼前夜，驼帮最爱围着红柳烤肉摊办壮行宴，落座拼酒便能打听到上游水势与沙道近况。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒赤沙天河古渡坊两岸盐碱河滩，坠星古界残陆星桥奇花与远征碑林风口石阶偶见先贤遗植。",
+        "season": "立秋剑风清至白露剪取当年生外围细枝不逾三成；主干与护岸根盘严禁砍掘。",
+        "nature": "枝皮性温微辛，可发汗透疹，木心受火渗淡雅清香且韧不易折。",
+        "uses": [
+          "剥皮细枝作大漠炭火炙烤羊肉清香签材",
+          "红柳紫皮煎汤透疹发汗、解戈壁夜寒初感",
+          "柔韧枝条编织防沙草格与渡口护堤柴捆"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.chisha_gudu_fang",
-          "loc.xihuang.sanshiliu_chi_tuoshi"
+          "loc.xihuang.chisha_gudu_fang"
         ],
         "seasons": [
           2
         ],
         "solarTerms": [
           12,
+          13,
           14
         ]
       },
@@ -1862,7 +1678,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤沙天河红柳枝",
@@ -1870,48 +1686,46 @@
           "weight": 1
         },
         {
-          "key": "红柳烤签",
+          "key": "天河红柳枝",
           "kind": "alias",
           "weight": 0.8
         },
         {
-          "key": "天河红柳",
+          "key": "红柳烤肉签",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒赤沙天河两岸盐碱滩与湿沙坎，耐盐耐淹、护岸稳沙。",
-        "season": "立秋剑风清至白露剪取当年生外围细枝不逾三成；主干与护岸根盘严禁砍掘。",
-        "nature": "嫩枝皮性平微温，疏风解表、透疹发汗，表虚自汗者忌频用。",
-        "uses": [
-          "鲜嫩枝叶煎汤外擦或微饮，助绿洲孩童风寒透疹发微汗",
-          "剥皮湿细枝穿串炭烤大漠羊肉，借天然木香解膻增味",
-          "韧枝编织运瓜大筐、护渠梢料与驼队遮阳棚架"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.danxia_huozao_fruit",
       "title": "丹霞火髓石榴",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 55,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒千灯丹霞岭避风赤岩梯田红玉灵榴，秋分至寒露果皮微裂露晶籽，甘酸生津润炉火燥喉，榴皮晒干可涩肠止泻，采果禁折短果刺。",
-      "content_core": "丹霞火髓石榴栽在西荒千灯丹霞岭避风赤岩梯田与千灯石窟守灯旧巷后坡，饮的是丹霞崖缝引出的清凉细泉，沐的是赤壁漫反射的暖阳。每年秋分至寒露雁南渡，枝头浑圆厚皮的大石榴自然裂出一道细纹，露出里头晶莹如赤玉的饱满果籽。石榴籽味甘酸、性温平，汁液清润回甘，神火城终日守着风箱的打铁力工、炼器学徒与攀壁添油的守灯石匠，下工最爱剥一颗慢慢嚼汁，既解炉火烤干的咽喉涩痛，又能开胃消乏；晒干的厚石榴皮性温酸涩，煎汤可止行旅水土不服引起的轻度泄泻，然大便干结者忌服榴皮。赤岩梯田土薄水贵，果农用陶罐滴灌保墒，采摘时必用小剪齐蒂剪下，绝不手扯折断明年还要开花的短结果刺。",
+      "summary_compact": "西荒千灯石窟守灯旧巷避风赤岩梯田红玉灵榴，秋分至寒露齐蒂剪采，甘酸生津润炉火燥喉，干榴皮可涩肠止泻。",
+      "content_core": "秋分一过，千灯石窟守灯旧巷后坡的避风赤岩梯田里，一树树丹霞火髓石榴胀得绯红微裂，露出里头晶亮红玉果籽。老石榴树贴着温热丹霞石壁扎根，入夏开花漫岭赤云，到寒露前后才彻底挂满甜汁。采果须持小铁剪齐果蒂利落剪下，最忌徒手硬拽折断枝上短果刺，因来年花芽全凭这些不起眼的短刺萌发。坠星漠缘磁砂落星洼外围红砾坡地偶见几株野火髓石榴，吸了微弱星砂铁气，籽色偏暗紫，酸味更醒神。石榴籽嚼开甘酸盈口，吞咽时咽喉清凉回暖，极解神火城炉匠与过漠商客的炉火燥渴；剥下的厚果皮洗净晒干收入药匣，性温味涩，煎汤能稳住水土不服引起的泄泻。瑶光与丹霞一带行绿洲冠笄授鞭礼时，女家常在贺礼布包里添两枚红亮石榴，祝愿门户清朗兴旺。秋日路过守灯旧巷，若帮守灯石匠提两桶井水浇崖畔老树，常能得一兜刚裂口的新榴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒千灯石窟守灯旧巷避风丹霞赤岩梯田，坠星漠缘磁砂落星洼红砾坡偶生野株。",
+        "season": "秋分至寒露雁南渡果皮微裂时齐蒂剪采，禁拉扯折断短果刺。",
+        "nature": "果籽性平味甘酸生津，干果皮性温味涩，善润炉火燥喉并固肠止泻。",
+        "uses": [
+          "鲜食晶籽或榨汁缓解炉坊高温与大漠干渴",
+          "晒干榴皮煎汤治水土不服与寒凉腹泻",
+          "作为绿洲冠笄授鞭礼贺礼果品讨吉庆彩头"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.qiandeng_shiku_shoudengxiang",
-          "loc.xihuang.shenhuo_cheng_bailianfang",
-          "wy-v07-geo-014"
+          "loc.xihuang.qiandeng_shiku_shoudengxiang"
         ],
         "seasons": [
           2
@@ -1926,8 +1740,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1937,7 +1751,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "丹霞火髓石榴",
@@ -1947,52 +1761,57 @@
         {
           "key": "火髓石榴",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "丹霞石榴皮",
+          "key": "千灯灵榴",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒千灯丹霞岭避风赤岩梯田与石巷背风坡，靠崖泉陶罐滴灌。",
-        "season": "秋分至寒露雁南渡果皮微裂时齐蒂剪采，禁拉扯折断短果刺。",
-        "nature": "果籽甘酸温润生津，干果皮酸涩收敛止泻，内热燥结者忌服榴皮。",
-        "uses": [
-          "鲜籽嚼汁或榨鲜露，替神火城铁匠与守灯石匠润解炉火咽燥",
-          "干石榴皮煎水治旅人过漠饮生水所致轻度泄泻",
-          "红艳熟果于秋分置千灯石窟茶案敬献守灯先辈，礼毕分赠巷邻孩童"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.shenhuo_wenquan_moss",
       "title": "神火温泉石花菜",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.shenhuo_wenquan_tangjie",
       "faction_id": "wy-v09-fac-018",
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 56,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒神火城地热温泉浅石槽长年润生的淡黄软苔，小寒至立春地热最稳时效佳，性平微凉，捣泥外敷急镇炉火轻度烫伤红肿，每槽轮采半边休七日。",
-      "content_core": "神火温泉石花菜生在西荒神火城力工温泉街地热泉眼溢出的浅石槽边沿，常年泡在温热矿泉薄水里，质感软滑如绒，呈淡黄微琥珀色，带着淡淡硫泉清气。虽然四季都能长成，但以小寒幽梅绽至立春灵脉醒间地热泉压最平稳时黏液最厚、药力最匀。此苔性平偏凉、润燥消肿，神火百炼坊的打铁学徒与铸兵古族年轻匠人案头常备一小罐：干活不慎被飞溅火星或热钳燎出轻度红肿烫泡，立刻捞一撮鲜石花菜配麻油捣泥厚敷，半刻便能退去火辣灼痛并减水泡破溃；若遇深层皮肉焦伤，仍须即刻送医堂清创，不可单靠冷苔硬敷。温泉街各池立有轮采木牌，每道浅石槽每次只允许刮取半边表苔，留另一边自然复生七日后方准换侧采收，并严禁把洗铁油污倒入泉槽。",
+      "summary_compact": "西荒神火城力工温泉街浅石槽润生的淡黄软苔，小寒至立春地热最稳效佳，捣泥外敷急镇炉火轻度烫伤红肿，轮刮休七日。",
+      "content_core": "神火城力工温泉街两侧的条石引水槽里，地热泉水终年浮着浅淡硫磺白雾，浅槽内壁贴生一层滑润厚实的淡黄软苔，当地匠人唤作神火温泉石花菜。它四季皆长，尤以小寒至立春地表寒气封顶、地热泉温最匀的数十日里胶质丰厚，清镇药效最稳。温泉街看槽老妇立有死规矩：每口石槽轮刮半边，留另半边静养复生七日，且严禁铁匠带油污鞋袜或皂沫踏进采苔槽，污槽者须罚停浴半月并挑清泉洗壁。瑶光天池水底灵眼洞窟的水火交融石壁上偶有野生石花菜附生，色泛青玉，凉润劲更足。采下的石花菜漂净硫气，性平微凉，放入陶臼捣成黏滑青黄泥厚敷伤处，能极快镇住神火百炼坊学徒与打铁力工被飞溅火星烫出的轻度红肿，也可兑温水润洗风沙磨破的肩背。西荒行赤沙归风送行礼后，匠户归家常煮一撮石花菜淡汤净手拭面，洗净火灰疲乏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒神火城力工温泉街地热浅石槽，瑶光天池水底灵眼洞窟水火交融石壁偶见青玉变种。",
+        "season": "四季可收而以小寒幽梅绽至立春灵脉醒效佳；每槽轮刮半边、留半边复生七日，禁油污入槽。",
+        "nature": "性平微凉，胶质滑润，漂去硫气后外敷退热消肿不留燥疤。",
+        "uses": [
+          "捣泥外敷急镇炉火飞溅所致的轻度烫伤红肿",
+          "兑温水润洗打铁力工与矿夫磨破的肩背手掌",
+          "晒干少量煮淡汤供赤沙归风送行礼后净手解乏"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.shenhuo_wenquan_tangjie",
-          "loc.xihuang.shenhuo_cheng_bailianfang"
+          "loc.xihuang.shenhuo_wenquan_tangjie"
+        ],
+        "factions": [
+          "wy-v09-fac-018"
         ],
         "seasons": [
-          3,
-          0
+          0,
+          1,
+          2,
+          3
         ],
         "solarTerms": [
           22,
+          23,
           0
         ]
       },
@@ -2012,7 +1831,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "神火温泉石花菜",
@@ -2020,47 +1839,49 @@
           "weight": 1
         },
         {
-          "key": "温泉石花苔",
+          "key": "温泉石花菜",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "百炼烫伤膏",
+          "key": "镇烫软苔",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒神火城地热温泉溢出浅石槽边沿，需洁净温矿活水长年浸润。",
-        "season": "四季可收而以小寒幽梅绽至立春灵脉醒效佳；每槽轮刮半边、留半边复生七日，禁油污入槽。",
-        "nature": "性平微凉滑润，清火消肿、急镇轻度烫伤，深层焦创仍须医堂清创，不作内服。",
-        "uses": [
-          "捣泥配麻油外敷，作神火百炼坊与铸兵古族学徒急治火星烫伤常备药",
-          "晒干研细入润手膏，防铁匠冬日反复冷热浸手生皴裂",
-          "淡泉水漂洗净苔可作温泉街汤馆清热敷面泥，消沙风日晒红痛"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.jinyang_chenxi_tea",
       "title": "金阳赤壁晨曦茶",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.jinyang_feng_jianping",
       "faction_id": "wy-v09-fac-006",
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 65,
+      "priority": 72,
       "realm_visibility": 1,
-      "summary_compact": "西荒昭阳剑阁金阳峰背风岩阶岩茶，清明至谷雨借破晓晨曦采白毫嫩芽、赤岩热板轻炒，性微温带岩韵，舒解剑修沙尘闷郁，正午烈日禁采。",
-      "content_core": "金阳赤壁晨曦茶生于西荒瑶光城外金阳峰半腰背风岩阶间，由昭阳剑阁门人引山腹暗泉蓄槽照料，茶株矮劲，叶片厚带细密金白绒毫。清明寄青灯至谷雨灵茶香间，剑阁外门弟子每日天刚破晓便挎竹篓沿岩阶轻采初展嫩芽，趁日头未高、岩气尚凉时收工；一过辰末便停手，正午烈日下采摘会使茶芽发焦带苦涩。鲜芽不进铁锅，直接铺在日晒温热的平整赤岩薄板上轻手抖炒杀青，再用素棉纸包入干燥陶罐贮存。冲出的茶汤澄亮如琥珀，带着西荒岩骨温香与清冽回甘，性微温而不燥，昭阳剑修护送星驼商队连月顶风沙归山后，饮上一壶最能解胸口尘闷、明目定神。因岩阶茶树稀少，每株一春只采新芽三成，过客登迎客剑坪讨茶，剑阁照例奉新泡一盏却极少整罐外卖。",
+      "summary_compact": "西荒昭阳剑阁金阳峰背风岩阶岩茶，清明至谷雨破晓采白毫嫩芽、赤岩热板轻炒，微温带岩韵，舒解剑修沙尘闷郁。",
+      "content_core": "清明至谷雨的破晓到辰末，昭阳剑阁金阳峰背风岩阶上最忙的便是抢采金阳赤壁晨曦茶。这茶借瑶光天池清晨水汽与赤壁微暖长成矮壮老丛，春芽披细密银白毫毛，必得趁朝阳刚照亮崖顶、露珠未干透时轻捏一芽一叶，每株限采三成；一过正午烈日晒烫崖石便立刻封园禁采，免得叶气转焦发苦。鲜芽不入铁锅，直接摊在日照微温的净赤岩热板上，由剑阁管事徒手轻抖炒青，成茶条索紧结泛褐金毫，冲泡后汤色澄黄透亮，入口微温且带干爽岩韵。千灯丹霞崖心温炉洞天石窗边偶生几丛孤株，焙出茶汤多一缕暖火甜香。巡沙护商归来的昭阳弟子与远来客卿在金阳峰迎客剑坪落剑歇脚时，清沙水亭常奉此茶一盏，能很快舒解风沙积下的胸闷烦郁；待夏至赤霄燃炉火蒸腾，各脉修士也喜揣一小锡罐随行清神解燥。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒昭阳剑阁金阳峰迎客剑坪上方背风赤岩茶阶，千灯丹霞崖心温炉洞天石窗偶生孤株。",
+        "season": "清明寄青灯至谷雨灵茶香破晓至辰末轻采春芽，每株限采三成，正午烈日禁采。",
+        "nature": "性微温而气清爽，借赤岩热板轻炒带独特岩韵，舒郁润喉不伤胃气。",
+        "uses": [
+          "金阳峰清沙水亭待客与剑修巡沙归来舒解闷郁",
+          "夏至赤霄燃时节供炉坊匠师与体修冲饮清神解燥",
+          "赠予西荒正魔同道作论剑访友雅礼"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.jinyang_feng_jianping",
-          "secret.xihuang.jinyang_sunflare_sword_cliff"
+          "loc.xihuang.jinyang_feng_jianping"
+        ],
+        "factions": [
+          "wy-v09-fac-006"
         ],
         "seasons": [
           0
@@ -2075,8 +1896,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 7,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2086,7 +1907,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "金阳赤壁晨曦茶",
@@ -2094,54 +1915,58 @@
           "weight": 1
         },
         {
-          "key": "金阳晨曦茶",
+          "key": "晨曦岩茶",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "昭阳岩茶",
+          "key": "金阳晨曦茶",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒昭阳剑阁金阳峰背风赤岩阶缝，引山腹暗泉滴润、晨沐初阳而午避酷晒。",
-        "season": "清明寄青灯至谷雨灵茶香破晓至辰末轻采春芽，每株限采三成，正午烈日禁采。",
-        "nature": "性微温味甘醇带岩韵，醒神明目、舒解风沙沉郁，失眠易躁者入夜不宜浓饮。",
-        "uses": [
-          "赤岩热板杀青冲泡，供昭阳剑阁迎客剑坪待客及剑修护商归来解乏",
-          "微润茶气配剑修破晓调息，辅助涤除心神阴郁滞气",
-          "二茬粗叶压制轻便岩茶饼，赠予常年同行商队老驼头沿途煮饮"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.wangxing_shacong_herb",
       "title": "望星沙葱灵蔬",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "loc.xihuang.wangxing_zhen_yeshi",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 54,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒坠星西极漠边缘沙砾雨后骤发的翠绿细茎野蔬，小满至大暑稀雨后齐沙半寸割叶、禁拔鳞茎，性温辛香开胃，星漠夜市腌配烤饼与炙肉。",
-      "content_core": "望星沙葱灵蔬零星潜伏在西荒坠星西极漠东缘望星镇外围的银黑沙砾之下，平时不见草影，唯有小满灵穗盈至大暑沧涛涌间落下极稀罕的一场过云急雨后，半日工夫便在湿沙间蹿出一簇簇细圆翠绿的空心嫩茎，远远飘着清爽葱辣香。望星镇菜农与夜市小贩见雨停便拎竹篮出镇，用窄刃小镰离沙面半寸齐齐割取鲜嫩绿茎，绝不用手连根硬拔，地下休眠的白色小鳞茎留守沙层，下一场雨还能再发。此蔬性温味辛甘，开胃醒脾、微散大漠夜间寒湿：撒盐加陈醋急腌两刻钟，脆辣解腻，配星漠夜市热烤麦饼、炭炙羊肉再合适不过，也能切碎拌进清汤面里提鲜。目赤发炎或胃脘灼痛者少吃生辛，可改作滚汤微烫后入口。",
+      "summary_compact": "西荒望星镇外沙砾雨后骤发的翠绿细茎野蔬，小满至大暑稀雨后离沙半寸割茎、禁拔鳞茎，辛香开胃，星漠夜市腌配炙肉。",
+      "content_core": "望星镇外坠星西极漠边缘的荒砾沙丘平日寸草难生，唯独小满至大暑间偶有一阵急雨掠过，沙表刚透潮色，半日内便会骤冒一片细长翠绿的空心嫩茎，迎风散出清冽葱辛，当地人称作望星沙葱灵蔬。它全凭沙底深埋的乳白小鳞茎熬过长年大旱，镇民采蔬严守老例：雨歇半日内离沙面半寸利落平割绿茎，绝不许连根拔起地下鳞茎，否则次年整片沙坡便成光滩。金阳赤壁晨曦剑坪洞天润湿石阶角也偶长成丛野生沙葱，茎叶更脆嫩。鲜沙葱性温辛香，生嚼微辣脆爽，望星镇与星漠夜市的琉璃灯摊主最拿手的是拿粗盐与老陈醋浅腌半盏茶，配刚出炉的焦香麦饼与红柳炙羊肉，一口解腻开胃，连辟谷已久的筑基修士逛夜市也常忍不住坐下来点上一碟。待处暑云天阔秋风起，摊主将余蔬阴干成葱花装油纸包，专供远行驼队熬肉汤提鲜。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒望星镇外坠星西极漠边缘砾石沙丘，金阳赤壁晨曦剑坪洞天湿润石阶角偶生脆嫩野丛。",
+        "season": "小满灵穗盈至大暑沧涛涌稀雨过后半日内离沙半寸割茎，严禁拔起地下鳞茎。",
+        "nature": "性温味辛香脆嫩，雨后骤发，生食开胃解腻，阴干后香味耐久。",
+        "uses": [
+          "粗盐老醋浅腌作星漠夜市烤饼与红柳炙肉配菜",
+          "处暑前后晒成干葱花供商队大漠熬汤提鲜",
+          "捣汁微敷舒缓戈壁蚊虻叮咬红痒"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.wangxing_zhen_yeshi",
-          "loc.xihuang.xijimo_xingfeng_shiying"
+          "loc.xihuang.wangxing_zhen_yeshi"
         ],
         "seasons": [
-          1
+          1,
+          2
         ],
         "solarTerms": [
           7,
-          11
+          8,
+          9,
+          10,
+          11,
+          13
         ]
       },
       "match_json": {
@@ -2149,8 +1974,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 6,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2160,7 +1985,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "望星沙葱灵蔬",
@@ -2170,49 +1995,47 @@
         {
           "key": "望星沙葱",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
           "key": "星漠腌沙葱",
           "kind": "alias",
-          "weight": 0.7
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒坠星西极漠东缘望星镇外围沙砾滩，平素地下鳞茎休眠，遇夏雨骤发。",
-        "season": "小满灵穗盈至大暑沧涛涌稀雨过后半日内离沙半寸割茎，严禁拔起地下鳞茎。",
-        "nature": "性温味辛香，开胃解腻、散大漠夜寒，目赤实热及胃痛者忌生食过量。",
-        "uses": [
-          "盐醋急腌作凉拌小菜，配星漠夜市烤麦饼与红柳炙肉解油腻",
-          "切末撒入热羊肉汤或面汤提鲜驱夜寒",
-          "多收鲜茎加粗盐揉紧入陶坛腌咸沙葱，供望星镇居民储度冬春缺菜季"
-        ]
-      }
+      ]
     },
     {
       "id": "herb.xihuang.starbridge_xinghui_flower",
       "title": "坠星残陆星辉花",
+      "category": "herb_flora",
       "region": "xihuang",
       "location_id": "secret.xihuang.starfall_bridge_flora_steles",
       "faction_id": null,
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 70,
+      "priority": 72,
       "realm_visibility": 2,
-      "summary_compact": "西荒坠星古界残陆星桥岩隙异色奇花，晴夜星辉凝桥时金丹以上修士方可观采，性凉润神缓星阵神识倦胀，只许轻拈将落外瓣、折梗即被守碑阵送返。",
-      "content_core": "坠星残陆星辉花零落盛开在西荒极西坠星古界残陆星桥两侧的青灰奇岩隙间，五瓣修长如星芒，白日收拢呈浅灰，待晴朗无云之夜星辉凝成登临光桥，花苞才徐徐舒展，花蕊散出细密淡蓝冷光尘。因星桥罡风凛冽，唯有金丹及以上修士稳住神识方能踏桥观花；炼气、筑基修士纵使在望星镇屋顶远眺，也只能辨出悬陆边缘几点幽蓝微芒。此花性凉润神，干瓣极轻，入静心线香或取半瓣佐温白开水冲饮，可缓和长年推演星阵、参悟古碑留下的识海发胀与眉心刺痛，但体寒灵脉滞涩者不可多饮。残陆古碑前早由历代巡游前辈立下默契与警示：过客每人顶多轻拈一两片自然松动将落的外瓣留念入药，谁若贪心折断花梗或试图整株移盆，悬陆守碑古阵会立刻激发柔风将人送回西极漠地面。",
+      "summary_compact": "西荒坠星古界残陆星桥岩隙异色奇花，晴夜星辉凝桥时金丹以上修士方可观采，性凉润神缓星阵倦胀，仅许轻拈将落外瓣。",
+      "content_core": "坠星西极漠上空的悬浮残陆只在晴夜借星辉凝出虚实相间的星桥，沿着桥阶步入远征碑林，石缝砂砾间栖着一丛丛异色奇花，花瓣半透，映着天外冷光呈银蓝与淡紫交叠，便是金丹以上修士方可近观的坠星残陆星辉花。白昼它紧拢花萼藏进碎石，唯有晴夜星桥稳固时缓缓舒展，尤以春分、秋分澄霄明及冬至岁灯夜开得最盛，凑近能闻见冷雪混着金属微尘的清冽气息。采瓣受碑林古阵严加约束：登陆修士每人每夜限轻拈一两片边缘将落的外瓣，若起贪念折断花梗、掘移根株或欲强收灵袋，守碑古阵立时生光将违者送返望星镇外沙丘，半年内再难踏上星桥。赤霄熔砂淬骨峡洞天嵌有陨星碎岩的缝隙里偶见细小变种，花色偏赤紫。星辉花瓣性凉润神，含在唇边或入清茶轻泡，可缓和长久参悟星阵引发的神识倦胀；凡晨晓星桥将散前，采花客皆须循规携瓣撤返。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "habitat": "西荒坠星古界残陆星桥奇花与远征碑林石缝砂砾，赤霄熔砂淬骨峡洞天陨星碎岩隙偶生赤紫小株。",
+        "season": "晴夜星辉凝桥时舒展，以春秋分与冬至岁灯夜最盛；每人限拈一两片自然将落外瓣，折梗移株即被古阵送离。",
+        "nature": "性凉清澈，花瓣半透映银紫星光，善润识海、平息参阵推演后的神识倦胀。",
+        "uses": [
+          "含服将落外瓣或清茶轻泡舒缓推演星阵引起的神识倦胀",
+          "配安神清露研磨作金丹修士绘制星纹阵图的定神引墨",
+          "随身封存玉匣供长夜观星冥想时静心凝念"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "secret.xihuang.starfall_bridge_flora_steles",
-          "loc.xihuang.wangxing_guanxingtai_qun"
+          "secret.xihuang.starfall_bridge_flora_steles"
         ],
         "seasons": [
           0,
-          1,
           2,
           3
         ],
@@ -2238,7 +2061,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B12_herb_flora",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "坠星残陆星辉花",
@@ -2246,246 +2069,995 @@
           "weight": 1
         },
         {
-          "key": "星辉奇花",
+          "key": "残陆星辉花",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         },
         {
-          "key": "星桥蓝蕊花",
+          "key": "星桥落瓣",
           "kind": "alias",
-          "weight": 0.75
+          "weight": 0.8
         }
-      ],
-      "content_secret": "太微古卷零星残简记明，悬陆星辉花本非五域本土物种，而是太古跨海征程随营携行的安魂药花。当年滞留残陆的远征旧部于断石旁撒下最后半袋花籽，令其吸纳孤星碎尘繁衍至今；其微蓝蕊粉对异界虚无沉寂余波具极细阻隔之效，唯有兼通星海旧历的观星司掌卷执事知晓此花实乃他乡归路遗株。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "herb_flora",
-      "body_json": {
-        "habitat": "西荒坠星古界悬浮残陆星桥两侧青灰奇岩隙间，吸纳高空星辉与孤陆微尘而生。",
-        "season": "晴夜星辉凝桥时舒展，以春秋分与冬至岁灯夜最盛；每人限拈一两片自然将落外瓣，折梗移株即被古阵送离。",
-        "nature": "性凉清润识海，舒缓推演星阵与久悟碑文之神识倦胀，寒体脉滞者忌频服。",
-        "uses": [
-          "取半片干瓣泡清泉缓饮，助金丹以上阵修与星算修士养神退倦",
-          "细瓣入宁神雅香，置观星台静室定心稳息",
-          "残陆守碑过客珍藏一片落瓣作登临星桥的纪念风物"
-        ]
-      }
+      ]
     }
   ],
   "lore_relations": [
     {
       "src": "herb.dongcang.qinglian_lingmi_lineage",
       "dst": "wy-v05-era-017",
-      "rel": "derived_from",
-      "weight": 0.98,
-      "note": "承续稼穑老翁选育青莲灵米谱系、四域轮作农书与稼穑祠春社祈谷旧礼"
+      "rel": "expands",
+      "weight": 1,
+      "note": "细化稼穑老翁遗风下的青莲灵米三系选育、四域轮作农书与稼穑祠春社祈谷仪俗"
     },
     {
       "src": "herb.dongcang.qinglian_lingmi_lineage",
       "dst": "loc.dongcang.qinglian_rice_polders",
-      "rel": "grown_at",
-      "weight": 0.95,
-      "note": "青莲灵米三系核心产区位于景明王城外青莲灵米圩田"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青莲灵米主产于景明王城外青莲灵米圩田冲积沙洲，设木车引水与乡里稼穑祠"
     },
     {
-      "src": "herb.dongcang.qinglian_fudi_wildrice",
-      "dst": "herb.dongcang.qinglian_lingmi_lineage",
-      "rel": "rejuvenates",
-      "weight": 0.92,
-      "note": "每五年采烟渚野穗母稻复壮大田青莲灵米三系抗涝耐瘠种性"
+      "src": "herb.dongcang.qinglian_lingmi_lineage",
+      "dst": "secret.dongcang.jingshui_outer_star_shoal",
+      "rel": "produces",
+      "weight": 1,
+      "note": "镜水沉星渊外围镜廊星沙浅滩灵脉偶育野生母本星露稻供圩田提纯留种"
+    },
+    {
+      "src": "herb.dongcang.qinglian_lingmi_lineage",
+      "dst": "custom.dongcang.term_yushui",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "青莲灵米顺应雨水润青芽浸种选芽并依二十四灵节气轮作养田"
     },
     {
       "src": "herb.dongcang.jingshui_lingcha",
       "dst": "loc.dongcang.jingshui_tea_roastery",
-      "rel": "processed_at",
-      "weight": 0.95,
-      "note": "谷雨卯时采芽后入镜水茶焙坊以松木暗火三揉三焙"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "镜水灵茶生于千镜水国南坡临湖茶园并在镜水茶焙坊经松炭三揉三焙成茶"
+    },
+    {
+      "src": "herb.dongcang.jingshui_lingcha",
+      "dst": "secret.dongcang.jingshui_mid_reflection_corridor",
+      "rel": "produces",
+      "weight": 1,
+      "note": "镜水沉星渊中层倒悬水廊灵脉石隙偶育芽尖泛水光的野生老茶株"
     },
     {
       "src": "herb.dongcang.jingshui_lingcha",
       "dst": "custom.dongcang.term_guyu",
-      "rel": "harvested_in",
-      "weight": 0.9,
-      "note": "谷雨灵茶香为镜水灵茶头春嫩芽核心采收节气"
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "镜水灵茶严守雨水禁采旧规，至谷雨灵茶香卯时竹剪采摘头春一芽一叶"
+    },
+    {
+      "src": "herb.dongcang.qingming_jianzhu",
+      "dst": "loc.dongcang.zhuhai_tingfeng_station",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青冥听风剑竹漫生青冥剑域山隘并直接取材搭建竹海听风驿挡风竹廊"
+    },
+    {
+      "src": "herb.dongcang.qingming_jianzhu",
+      "dst": "secret.dongcang.fusang_stele_dragon_court",
+      "rel": "produces",
+      "weight": 1,
+      "note": "东溟扶桑神墟沉海碑外殿湿润石台灵脉偶育耐咸成活的剑竹珍株"
+    },
+    {
+      "src": "herb.dongcang.qingming_jianzhu",
+      "dst": "custom.dongcang.term_xiaoshu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "小暑流萤渡夏夜山风穿林令剑竹空节清鸣，老驿卒听竹鸣可辨山隘风向"
     },
     {
       "src": "herb.dongcang.qingming_jianzhu",
       "dst": "wy-v09-fac-003",
-      "rel": "stewarded_by",
-      "weight": 0.88,
-      "note": "青霄剑宗外门与山民共守青冥竹海砍三留七护林竹契"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "青霄剑宗与山民共守砍三留七竹契，采老竿制门中练剑木刃"
+    },
+    {
+      "src": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "dst": "loc.dongcang.qingzhu_paper_town",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青溪柔骨宣竹沿青竹造纸古镇清溪两岸成片生长，为水碓抄纸主料"
+    },
+    {
+      "src": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "dst": "secret.dongcang.qingming_bamboo_sword_hollow",
+      "rel": "produces",
+      "weight": 1,
+      "note": "青冥听竹剑谷小洞天灵脉溪畔偶育纤维更细韧的玉白柔骨宣竹珍株"
+    },
+    {
+      "src": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "dst": "custom.dongcang.term_liqiu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "立秋剑风清后秋风燥爽宜于白墙晒纸，扶风灵宣迎来书坊符铺采买旺季"
+    },
+    {
+      "src": "herb.dongcang.fufeng_songyan_pine",
+      "dst": "loc.dongcang.mofang_academy_quarter",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "扶风墨松脂木采自墨坊书院坊背倚的百年苍松林，就近入砖窑暗烧收烟"
+    },
+    {
+      "src": "herb.dongcang.fufeng_songyan_pine",
+      "dst": "secret.dongcang.fufeng_ink_mist_pavilion",
+      "rel": "produces",
+      "weight": 1,
+      "note": "扶风墨云竹涧洞天灵脉寒崖间偶生清冽凝脂老松"
+    },
+    {
+      "src": "herb.dongcang.fufeng_songyan_pine",
+      "dst": "custom.dongcang.folk_glass_suideng",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "冬至千镜琉璃青灯夜俗前坊间取陈松脂掺蜂蜡搓作耐风长明灯芯"
     },
     {
       "src": "herb.dongcang.fufeng_songyan_pine",
       "dst": "wy-v09-fac-004",
-      "rel": "stewarded_by",
-      "weight": 0.85,
-      "note": "太虚书院与墨坊匠户共护扶风古松林并制青松墨"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "太虚书院外院与百年墨坊共立护林石碑，护养松林并研青松墨供学子抄经"
+    },
+    {
+      "src": "herb.dongcang.bailu_jiuye_reed",
+      "dst": "loc.dongcang.reed_marsh_fishing_shoal",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "白鹭九节清苇密生千镜水国苇荡垂钓洲浅滩，春夏封洲护水鸟筑巢"
+    },
+    {
+      "src": "herb.dongcang.bailu_jiuye_reed",
+      "dst": "secret.dongcang.youyue_crescent_shadow_pool",
+      "rel": "produces",
+      "weight": 1,
+      "note": "幽月暗峰映月寒潭浅岸灵脉偶育根节莹白的耐寒清苇"
+    },
+    {
+      "src": "herb.dongcang.bailu_jiuye_reed",
+      "dst": "custom.dongcang.folk_kai_bi_tea",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "青溪开笔启蒙礼常用旧年干清苇秆削作沙盘苇笔并配淡苇根茶润喉"
+    },
+    {
+      "src": "herb.dongcang.qinglian_xueou",
+      "dst": "loc.dongcang.qinglian_rice_polders",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青莲冰丝雪藕伴生于青莲灵米圩田外圈活水护塘，秋日赤足徒手摸挖"
+    },
+    {
+      "src": "herb.dongcang.qinglian_xueou",
+      "dst": "secret.dongcang.xingguan_astrolabe_terrace",
+      "rel": "produces",
+      "weight": 1,
+      "note": "星观云峰斗转星坪星水镜池浅泥灵脉偶育晶莹九孔雪藕珍株"
+    },
+    {
+      "src": "herb.dongcang.qinglian_xueou",
+      "dst": "custom.dongcang.folk_water_wedding",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "景明画舫合卺礼必设桂花蜜渍冰丝雪藕，取藕断丝连与长情相守之吉"
+    },
+    {
+      "src": "herb.dongcang.youyue_hanlan",
+      "dst": "loc.dongcang.youyue_dark_peak_rim",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "幽月凝露寒兰丛生于幽月暗峰外缘月影林背阴岩隙，冷月茶棚可守礼换露"
+    },
+    {
+      "src": "herb.dongcang.youyue_hanlan",
+      "dst": "secret.dongcang.qinglian_lotus_mist_hollow",
+      "rel": "produces",
+      "weight": 1,
+      "note": "青莲烟渚水稻福地深雾湿石坡灵脉偶育野生幽月凝露寒兰"
+    },
+    {
+      "src": "herb.dongcang.youyue_hanlan",
+      "dst": "custom.dongcang.folk_tingtao_sea_rite",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "听涛渔村朔望敬海礼后秋海燥热，舵手常求购寒兰干瓣泡水定神"
     },
     {
       "src": "herb.dongcang.youyue_hanlan",
       "dst": "wy-v09-fac-013",
-      "rel": "tended_by",
-      "weight": 0.9,
-      "note": "幽月魔阁于暗峰背阴岩隙采收寒兰露配伍调和战修心火"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "幽月魔阁守山弟子看护月影林寒兰并严守只收露瓣不伤根茎之例"
+    },
+    {
+      "src": "herb.dongcang.canglan_biyu_waterchestnut",
+      "dst": "loc.dongcang.huafang_canal_wharf",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "沧澜碧玉菱角铺满画舫运河埠外侧缓水浅湾，处暑至白露乘木盆手摘"
+    },
+    {
+      "src": "herb.dongcang.canglan_biyu_waterchestnut",
+      "dst": "secret.dongcang.canglong_pine_echo_ravine",
+      "rel": "produces",
+      "weight": 1,
+      "note": "苍龙南坡松雪回音涧下游温润水潭灵脉偶育深翠清甜野菱"
+    },
+    {
+      "src": "herb.dongcang.canglan_biyu_waterchestnut",
+      "dst": "custom.dongcang.folk_tea_gathering",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "沧澜斗茶分盏俗第二巡常设剥净碧玉鲜菱作佐茶清甜鲜果"
+    },
+    {
+      "src": "herb.dongcang.tingtao_haixing_kelp",
+      "dst": "loc.dongcang.fuxiao_shell_shoal",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东溟星纹海带附生于听涛城拂晓拾贝浅滩潮间玄岩礁盘"
+    },
+    {
+      "src": "herb.dongcang.tingtao_haixing_kelp",
+      "dst": "secret.dongcang.tinghai_dawn_shell_grotto",
+      "rel": "produces",
+      "weight": 1,
+      "note": "拂晓听潮海蚀岩窟深水灵脉偶育宽润丈余的星纹海带珍株"
+    },
+    {
+      "src": "herb.dongcang.tingtao_haixing_kelp",
+      "dst": "custom.dongcang.term_yushui",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "雨水润青芽春潮回暖促海带孢子萌发附礁，渔村此时立桩封滩护苗"
+    },
+    {
+      "src": "herb.dongcang.shanlin_shanhu_moss",
+      "dst": "loc.dongcang.shanlin_outer_post",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "珊林润潮玉藓生于东溟龙宫外殿珊林驿避水死礁岩壁，严禁触碰活珊瑚"
+    },
+    {
+      "src": "herb.dongcang.shanlin_shanhu_moss",
+      "dst": "secret.dongcang.jingshui_outer_star_shoal",
+      "rel": "produces",
+      "weight": 1,
+      "note": "镜水沉星渊外围镜廊潮湿石缝因暗水脉相通偶育同源润潮玉藓"
+    },
+    {
+      "src": "herb.dongcang.shanlin_shanhu_moss",
+      "dst": "custom.dongcang.term_guyu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "谷雨灵茶香后近海回温促玉藓抽生新绒，驿中水吏据此巡壁画定夏汛采界"
+    },
+    {
+      "src": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "dst": "loc.dongcang.dongzhu_branch_courtyard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "云裳秋露丹桂广栽于扶风青原东竹别院竹隅与水乡人家宅院"
+    },
+    {
+      "src": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "dst": "secret.dongcang.jingshui_mid_reflection_corridor",
+      "rel": "produces",
+      "weight": 1,
+      "note": "镜水沉星渊中层倒悬水廊灵脉湿崖偶育瓣厚香清的野生丹桂"
+    },
+    {
+      "src": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "dst": "custom.dongcang.term_xiaoshu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "小暑流萤渡暑雨充沛时丹桂分化花芽，院中花匠疏沟护根以望秋花旺衰"
     },
     {
       "src": "herb.dongcang.yunshang_huaxiang_osmanthus",
       "dst": "wy-v09-fac-019",
-      "rel": "cultivated_by",
-      "weight": 0.88,
-      "note": "云裳倾心阙香师与水乡园匠共育清雅秋露丹桂入雅香与甜酿"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "云裳秋露丹桂良种源自云裳倾心阙赠苗传艺，唯取清雅舒怀之意"
+    },
+    {
+      "src": "herb.dongcang.canglong_xuesong_needle",
+      "dst": "loc.dongcang.zhenbei_south_slope_town",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "苍龙南坡雪松针产于镇北冰关南麓驿镇背后高山针叶林"
+    },
+    {
+      "src": "herb.dongcang.canglong_xuesong_needle",
+      "dst": "secret.dongcang.fusang_stele_dragon_court",
+      "rel": "produces",
+      "weight": 1,
+      "note": "东溟扶桑神墟沉海碑外殿冷润石台灵脉偶育耐风矮干珍松"
+    },
+    {
+      "src": "herb.dongcang.canglong_xuesong_needle",
+      "dst": "custom.dongcang.term_liqiu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "立秋剑风清后关隘初霜渐起，守林人与药工巡林系绳标株为深冬采针备料"
+    },
+    {
+      "src": "herb.dongcang.songyin_qinggeng_mulberry",
+      "dst": "loc.dongcang.songyin_foot_fair",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "松阴青桑灵叶连片栽于东苍东南松阴山麓小集周边向阳桑园"
+    },
+    {
+      "src": "herb.dongcang.songyin_qinggeng_mulberry",
+      "dst": "secret.dongcang.qingming_bamboo_sword_hollow",
+      "rel": "produces",
+      "weight": 1,
+      "note": "青冥听竹剑谷小洞天灵脉溪岸偶育枝干粗壮的野生老桑"
+    },
+    {
+      "src": "herb.dongcang.songyin_qinggeng_mulberry",
+      "dst": "custom.dongcang.folk_glass_suideng",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "冬至千镜琉璃青灯夜俗通宵守灯，水乡长老常煮霜打青桑茶助坊民明目提神"
+    },
+    {
+      "src": "herb.dongcang.xingguan_yeguang_fern",
+      "dst": "loc.dongcang.xingguan_cloud_peak",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星观夜明石蕨丛生于星观云峰浑天铜仪基座背阴湿岩缝隙"
+    },
+    {
+      "src": "herb.dongcang.xingguan_yeguang_fern",
+      "dst": "secret.dongcang.fufeng_ink_mist_pavilion",
+      "rel": "produces",
+      "weight": 1,
+      "note": "扶风墨云竹涧洞天滴水岩壁灵脉偶育羽脉银芒更清朗的野生珍株"
+    },
+    {
+      "src": "herb.dongcang.xingguan_yeguang_fern",
+      "dst": "custom.dongcang.folk_kai_bi_tea",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "青溪开笔启蒙礼前后天机星阵阁偶赠淡光蕨粉墨点亮乡塾星象启蒙挂图"
     },
     {
       "src": "herb.dongcang.xingguan_yeguang_fern",
       "dst": "wy-v09-fac-017",
-      "rel": "utilized_by",
-      "weight": 0.85,
-      "note": "天机星阵阁取夜明石蕨老羽研粉调墨绘夜观星盘图"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "天机星阵阁专人按春秋分星夜限剪老羽叶调配夜观星图墨"
+    },
+    {
+      "src": "herb.dongcang.qinglian_xueou",
+      "dst": "herb.dongcang.qinglian_lingmi_lineage",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "青莲冰丝雪藕伴生于青莲灵米圩田外塘，嫩荷叶常裹青莲新米熬清香荷叶粥"
+    },
+    {
+      "src": "herb.dongcang.canglan_biyu_waterchestnut",
+      "dst": "herb.dongcang.jingshui_lingcha",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "沧澜斗茶分盏俗以碧玉鲜菱清甜配镜水灵茶微苦回甘，相得益彰"
+    },
+    {
+      "src": "herb.dongcang.xingguan_yeguang_fern",
+      "dst": "herb.dongcang.fufeng_songyan_pine",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "星观夜明石蕨干叶细粉须调入扶风青松墨胶，方成暗夜观星不刺目的夜明墨"
+    },
+    {
+      "src": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "dst": "herb.dongcang.fufeng_songyan_pine",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "柔骨宣竹抄制的扶风灵宣与扶风青松墨共撑青溪书城笔墨文房生计"
+    },
+    {
+      "src": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "dst": "herb.dongcang.qinglian_lingmi_lineage",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "秋露丹桂腌制的琥珀糖露常淋于青莲灵米糕上，成东苍水乡秋日家常甜点"
+    },
+    {
+      "src": "herb.dongcang.qinglian_fudi_wildrice",
+      "dst": "secret.dongcang.qinglian_lotus_mist_hollow",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "烟渚野穗母稻生于青莲烟渚水稻福地浅水藕泥滩，为景明圩田每五年复壮种性的野生祖系"
+    },
+    {
+      "src": "herb.dongcang.qinglian_fudi_wildrice",
+      "dst": "secret.dongcang.youyue_crescent_shadow_pool",
+      "rel": "produces",
+      "weight": 1,
+      "note": "幽月暗峰映月寒潭湿湾偶由候鸟衔籽长出耐寒变种烟渚野穗母稻"
+    },
+    {
+      "src": "herb.dongcang.qinglian_fudi_wildrice",
+      "dst": "custom.dongcang.folk_water_wedding",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "景明画舫合卺礼常以烟渚野穗母稻青穗悬檐或磨米入酿讨根脉清健彩头"
     },
     {
       "src": "herb.xihuang.huyang_lingmu",
       "dst": "loc.xihuang.huyang_guqu_zhen",
-      "rel": "grown_at",
-      "weight": 0.95,
-      "note": "胡杨固沙灵木为胡杨古渠镇与瑶光绿洲道防风锁沙根基"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "胡杨固沙灵木成林于胡杨古渠镇坎儿灵渠外带，深根护沙且严禁伐活树"
+    },
+    {
+      "src": "herb.xihuang.huyang_lingmu",
+      "dst": "secret.xihuang.qiandeng_cliff_ember_grotto",
+      "rel": "produces",
+      "weight": 1,
+      "note": "千灯丹霞崖心温炉洞天背风岩缝偶育赤金纹矮株胡杨固沙灵木"
+    },
+    {
+      "src": "herb.xihuang.huyang_lingmu",
+      "dst": "custom.xihuang.folk_oasis_coming_age",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "绿洲冠笄授鞭礼所授短鞭手柄多取经年风干的胡杨老木削制"
     },
     {
       "src": "herb.xihuang.yaoguang_shaji_berry",
-      "dst": "wy-v05-era-017",
-      "rel": "derived_from",
-      "weight": 0.9,
-      "note": "西荒耐旱固沙沙棘旧脉相传源出稼穑老翁游历绿洲挑育"
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "瑶光金籽沙棘遍栽于胡杨古渠镇外带沙坡以密根护渠锁沙"
+    },
+    {
+      "src": "herb.xihuang.yaoguang_shaji_berry",
+      "dst": "secret.xihuang.jinyang_sunflare_sword_cliff",
+      "rel": "produces",
+      "weight": 1,
+      "note": "金阳赤壁晨曦剑坪洞天向阳岩隙偶生果色偏赤的野生瑶光金籽沙棘"
+    },
+    {
+      "src": "herb.xihuang.yaoguang_shaji_berry",
+      "dst": "custom.xihuang.folk_bonfire_funeral",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "赤沙归风送行礼围炉温酒时亲友常碾干沙棘入碗散去胸口闷郁"
     },
     {
       "src": "herb.xihuang.hongsha_gaoliang",
       "dst": "loc.xihuang.cuiti_liejiu_fang",
-      "rel": "supplied_to",
-      "weight": 0.95,
-      "note": "赤沙耐旱红高粱直供天池淬体烈酒坊酿造淬体古酒"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤沙耐旱红高粱主产于天池淬体烈酒坊南岸沙壤高坡，专供酿酒烙饼"
+    },
+    {
+      "src": "herb.xihuang.hongsha_gaoliang",
+      "dst": "secret.xihuang.chixiao_redflame_temper_gorge",
+      "rel": "produces",
+      "weight": 1,
+      "note": "赤霄熔砂淬骨峡洞天边缘热砂坎偶长粒小皮厚的野红高粱作酿酒引曲"
+    },
+    {
+      "src": "herb.xihuang.hongsha_gaoliang",
+      "dst": "custom.xihuang.term_xiazhi",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "赤沙耐旱红高粱经夏至赤霄燃干热沙风历练拔节，秋分沉穗入坊"
+    },
+    {
+      "src": "herb.xihuang.tianchi_migu_date",
+      "dst": "loc.xihuang.yaoguang_tianchi_cheng",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "天池蜜晶红枣产自瑶光天池城三十六池暗渠灌溉的绿洲枣园"
+    },
+    {
+      "src": "herb.xihuang.tianchi_migu_date",
+      "dst": "secret.xihuang.huyang_ancient_well_sanctuary",
+      "rel": "produces",
+      "weight": 1,
+      "note": "胡杨古渠树心甘泉洞外缘沙窝偶育百年野株天池蜜晶红枣"
+    },
+    {
+      "src": "herb.xihuang.tianchi_migu_date",
+      "dst": "custom.xihuang.term_chushu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "天池蜜晶红枣逢处暑云天阔转红上糖，继而白露打枣屋顶风干"
+    },
+    {
+      "src": "herb.xihuang.shamo_bingtang_melon",
+      "dst": "loc.xihuang.sanshiliu_chi_tuoshi",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "瀚海沙蜜灵瓜产于三十六池驼铃大集外围暗渠渗水沙畦"
+    },
+    {
+      "src": "herb.xihuang.shamo_bingtang_melon",
+      "dst": "secret.xihuang.chisha_sunken_ferry_ruin",
+      "rel": "produces",
+      "weight": 1,
+      "note": "赤沙天河古渡沉沙水府下游潮沙浅滩偶生漂籽野株瀚海沙蜜灵瓜"
+    },
+    {
+      "src": "herb.xihuang.shamo_bingtang_melon",
+      "dst": "custom.xihuang.term_qiufen",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "地窖阴存的晚熟瀚海沙蜜灵瓜至秋分澄霄明仍供星漠夜市炙肉解腻"
+    },
+    {
+      "src": "herb.xihuang.xingtuo_gancao_root",
+      "dst": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星驼沙坡甘草广生于星驼商道甘泉补给站绵延背风沙坡"
+    },
+    {
+      "src": "herb.xihuang.xingtuo_gancao_root",
+      "dst": "secret.xihuang.tianzhu_windcarved_spear_valley",
+      "rel": "produces",
+      "weight": 1,
+      "note": "天柱赤脉风啸枪林谷外围砾石带偶育根条紧实的野星驼沙坡甘草"
+    },
+    {
+      "src": "herb.xihuang.xingtuo_gancao_root",
+      "dst": "custom.xihuang.term_xiaoxue",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "小雪落银梢干风卷沙时边关军民与驼帮常含服甘草老根切片润燥止咳"
     },
     {
       "src": "herb.xihuang.xihuo_chiyan_grass",
-      "dst": "wy-v09-fac-012",
-      "rel": "processed_by",
-      "weight": 0.88,
-      "note": "赤霄魔殿与镇岳武院共传沙焙去燥法炮制赤焰锻脉草入药浴"
+      "dst": "loc.xihuang.xihuo_chiyuan_shayi",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "熄火赤焰锻脉草生于熄火赤原北驿以南热砂缝隙，由赤霄魔殿与北驿共验限采"
+    },
+    {
+      "src": "herb.xihuang.xihuo_chiyan_grass",
+      "dst": "secret.xihuang.xihuo_ember_stele_array",
+      "rel": "produces",
+      "weight": 1,
+      "note": "熄火古原战神碑林与夜砂阵纹外围热砂缝偶育药劲更厚的双穗锻脉草"
+    },
+    {
+      "src": "herb.xihuang.xihuo_chiyan_grass",
+      "dst": "custom.xihuang.folk_poplar_suideng",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "西荒胡杨木灯守夜俗前夕驿站常备焙妥锻脉草包换予巡夜体修驱寒"
+    },
+    {
+      "src": "herb.xihuang.duanji_suoyang_root",
+      "dst": "loc.xihuang.duanjixia_beilin_guanfang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "断戟峡铁骨锁阳生于断戟峡碑林关坊外砾石滩老红柳根际"
+    },
+    {
+      "src": "herb.xihuang.duanji_suoyang_root",
+      "dst": "secret.xihuang.xihuo_mid_scarlet_trial",
+      "rel": "produces",
+      "weight": 1,
+      "note": "熄火古原中层赤沙试锋阵域背风沙坎偶见泛铜光的百年铁骨锁阳"
+    },
+    {
+      "src": "herb.xihuang.duanji_suoyang_root",
+      "dst": "custom.xihuang.folk_duanji_stele_wine",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "断戟峡碑林洒酒祭仪上老兵常携泡足一夏的铁骨锁阳烈酒敬祭旧袍泽"
+    },
+    {
+      "src": "herb.xihuang.chisha_hongliu_twig",
+      "dst": "loc.xihuang.chisha_gudu_fang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "赤沙天河红柳枝绵延于赤沙天河古渡坊两岸盐碱河滩，守堤护岸"
+    },
+    {
+      "src": "herb.xihuang.chisha_hongliu_twig",
+      "dst": "secret.xihuang.starfall_bridge_flora_steles",
+      "rel": "produces",
+      "weight": 1,
+      "note": "坠星古界残陆星桥奇花与远征碑林石阶风口留有先贤移栽的深紫古红柳"
+    },
+    {
+      "src": "herb.xihuang.chisha_hongliu_twig",
+      "dst": "custom.xihuang.folk_camel_bell_farewell",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "星驼出关挂铃礼前夜驼帮常围红柳枝炙羊肉摊设壮行宴话水路风信"
+    },
+    {
+      "src": "herb.xihuang.danxia_huozao_fruit",
+      "dst": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "丹霞火髓石榴栽于千灯石窟守灯旧巷后坡避风赤岩梯田"
+    },
+    {
+      "src": "herb.xihuang.danxia_huozao_fruit",
+      "dst": "secret.xihuang.starfall_outer_iron_sand_basin",
+      "rel": "produces",
+      "weight": 1,
+      "note": "坠星漠缘磁砂落星洼外围红砾坡地偶育籽色偏紫的野火髓石榴"
+    },
+    {
+      "src": "herb.xihuang.danxia_huozao_fruit",
+      "dst": "custom.xihuang.folk_oasis_coming_age",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "绿洲冠笄授鞭礼女家贺礼布包常添两枚丹霞火髓石榴祝愿兴旺清朗"
     },
     {
       "src": "herb.xihuang.shenhuo_wenquan_moss",
-      "dst": "wy-v09-fac-018",
-      "rel": "utilized_by",
-      "weight": 0.88,
-      "note": "神火百炼坊学徒案头常备温泉石花菜捣泥急镇轻度烫伤"
+      "dst": "loc.xihuang.shenhuo_wenquan_tangjie",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "神火温泉石花菜长年润生于神火城力工温泉街条石引水浅槽"
+    },
+    {
+      "src": "herb.xihuang.shenhuo_wenquan_moss",
+      "dst": "secret.xihuang.yaoguang_underpool_jade_cavern",
+      "rel": "produces",
+      "weight": 1,
+      "note": "瑶光天池水底灵眼洞窟水火交融石壁偶附生青玉色野生石花菜"
+    },
+    {
+      "src": "herb.xihuang.shenhuo_wenquan_moss",
+      "dst": "custom.xihuang.folk_bonfire_funeral",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "赤沙归风送行礼后神火匠户归家常煮石花菜淡汤净手拭面洗去火灰"
     },
     {
       "src": "herb.xihuang.jinyang_chenxi_tea",
-      "dst": "wy-v09-fac-006",
-      "rel": "tended_by",
-      "weight": 0.9,
-      "note": "昭阳剑阁门人于金阳峰背风岩阶照料并破晓采炒晨曦茶"
+      "dst": "loc.xihuang.jinyang_feng_jianping",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "金阳赤壁晨曦茶产自昭阳剑阁金阳峰迎客剑坪上方背风岩阶"
+    },
+    {
+      "src": "herb.xihuang.jinyang_chenxi_tea",
+      "dst": "secret.xihuang.qiandeng_cliff_ember_grotto",
+      "rel": "produces",
+      "weight": 1,
+      "note": "千灯丹霞崖心温炉洞天石窗边偶生带暖火香的孤株晨曦茶"
+    },
+    {
+      "src": "herb.xihuang.jinyang_chenxi_tea",
+      "dst": "custom.xihuang.term_xiazhi",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "夏至赤霄燃炉火蒸腾时西荒各脉修士常携金阳赤壁晨曦茶冲饮清神解燥"
+    },
+    {
+      "src": "herb.xihuang.wangxing_shacong_herb",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "望星沙葱灵蔬雨后骤发于望星镇外荒砾沙丘并直供星漠夜市腌配"
+    },
+    {
+      "src": "herb.xihuang.wangxing_shacong_herb",
+      "dst": "secret.xihuang.jinyang_sunflare_sword_cliff",
+      "rel": "produces",
+      "weight": 1,
+      "note": "金阳赤壁晨曦剑坪洞天湿润石阶角偶生脆嫩野生望星沙葱灵蔬"
+    },
+    {
+      "src": "herb.xihuang.wangxing_shacong_herb",
+      "dst": "custom.xihuang.term_chushu",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "处暑云天阔秋风起时望星摊主将余存沙葱阴干成花供驼队熬汤提鲜"
     },
     {
       "src": "herb.xihuang.starbridge_xinghui_flower",
       "dst": "secret.xihuang.starfall_bridge_flora_steles",
-      "rel": "grown_at",
-      "weight": 0.95,
-      "note": "星辉花仅生于坠星古界残陆星桥奇岩隙间并受守碑古阵护持"
+      "rel": "located_in",
+      "weight": 1,
+      "note": "坠星残陆星辉花栖于残陆星桥奇花与远征碑林石缝，受古阵护持限拈落瓣"
+    },
+    {
+      "src": "herb.xihuang.starbridge_xinghui_flower",
+      "dst": "secret.xihuang.chixiao_redflame_temper_gorge",
+      "rel": "produces",
+      "weight": 1,
+      "note": "赤霄熔砂淬骨峡洞天陨星碎岩缝偶生花色偏赤紫的细小星辉花变种"
+    },
+    {
+      "src": "herb.xihuang.starbridge_xinghui_flower",
+      "dst": "custom.xihuang.term_qiufen",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "秋分澄霄明晴夜星桥稳固时坠星残陆星辉花开得最盛，引金丹客登临观采"
+    },
+    {
+      "src": "herb.xihuang.duanji_suoyang_root",
+      "dst": "herb.xihuang.chisha_hongliu_twig",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "铁骨锁阳须寄生于红柳老根际方能成活，采茎后必覆沙护柳以保来年生机"
+    },
+    {
+      "src": "herb.xihuang.yaoguang_shaji_berry",
+      "dst": "herb.xihuang.huyang_lingmu",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "金籽沙棘多栽于胡杨防风林外带沙坡，借巨木挡烈风、以密根联手锁住流沙"
+    },
+    {
+      "src": "herb.xihuang.hongsha_gaoliang",
+      "dst": "herb.xihuang.huyang_lingmu",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "天池淬体烈酒坊酿古酒以赤沙红高粱为粮底，常佐风倒胡杨嫩心引气定香"
+    },
+    {
+      "src": "herb.xihuang.wangxing_shacong_herb",
+      "dst": "herb.xihuang.chisha_hongliu_twig",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "望星夜市摊主常以腌沙葱佐红柳枝炙烤羊肉，辛香与木香相衬解腻开胃"
     }
   ],
   "canon_facts": [
     {
-      "subject": "青莲灵米",
-      "predicate": "耕作与轮作铁律",
-      "object": "按青尖、玉莲、晚荷三系因水土选种，每连收三季必轮作豆科绿肥并蓄冬水养田，严禁施用透支地脉的催熟烈药",
+      "subject": "青莲灵米与稼穑农桑谱",
+      "predicate": "耕植留种铁规",
+      "object": "东苍圩田连收三季青莲灵米必轮作豆科绿肥并蓄冬水养田，严守单穗留种与春社稼穑祠祈谷旧礼",
       "entry_id": "herb.dongcang.qinglian_lingmi_lineage",
       "functional": true,
-      "locked": true
-    },
-    {
-      "subject": "稼穑祠春社祈谷礼",
-      "predicate": "民间仪俗边界",
-      "object": "东苍水乡春社动犁前以清茶、新穗与净水素祭稼穑老翁，不杀牲、不焚纸钱，亦不须官府报批",
-      "entry_id": "herb.dongcang.qinglian_lingmi_lineage",
-      "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "镜水灵茶",
-      "predicate": "采焙时令与规矩",
-      "object": "雨水期只培土禁早摘，须谷雨卯时竹剪采一芽一叶并以陈松暗火三揉三焙，立秋封园留老叶护根",
+      "predicate": "采焙时令与饮忌",
+      "object": "雨水期禁早摘，谷雨卯时竹剪采头春一芽一叶经松木暗火三揉三焙，脾胃虚寒者忌空腹浓饮",
       "entry_id": "herb.dongcang.jingshui_lingcha",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "青冥听风剑竹",
-      "predicate": "护林竹契",
-      "object": "青霄剑宗外门与山民共守砍三留七之约，立秋后仅伐三年以上老竿，严禁砍当年新竹及春笋期挖绝冬鞭",
+      "predicate": "护林采伐契约",
+      "object": "青霄剑宗与山民共守砍三留七竹契，立秋至霜降只伐三年以上老竿，当年新竹与母鞭一律禁动",
       "entry_id": "herb.dongcang.qingming_jianzhu",
       "functional": true,
       "locked": false
     },
     {
+      "subject": "青溪柔骨宣竹",
+      "predicate": "采竹沤浆规矩",
+      "object": "小满至芒种每丛轮截不逾四成嫩竿，石灰沤塘须避开活溪以防浊浆污染下游农家饮水",
+      "entry_id": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "扶风墨松脂木",
+      "predicate": "采脂护林戒律",
+      "object": "霜降至立冬仅拾风落松明与自然溢脂暗烧青松墨，太虚书院与百年墨坊严禁剥活皮或伐母松",
+      "entry_id": "herb.dongcang.fufeng_songyan_pine",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "白鹭九节清苇",
+      "predicate": "护鸟轮收规制",
+      "object": "春夏水鸟孵雏期苇荡垂钓洲封洲禁伐，寒露至霜降轮片收割老苇并必留半数健壮地下鞭根护洲",
+      "entry_id": "herb.dongcang.bailu_jiuye_reed",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青莲冰丝雪藕",
+      "predicate": "采挖留芽旧规",
+      "object": "白露至霜降须赤足徒手摸挖熟藕、严禁铁锹乱翻，每口外塘必留三成健壮藕鞭芽头过冬",
+      "entry_id": "herb.dongcang.qinglian_xueou",
+      "functional": true,
+      "locked": false
+    },
+    {
       "subject": "幽月凝露寒兰",
-      "predicate": "采收与配伍禁忌",
-      "object": "月圆夜只以玉匙收花露并剪外侧两瓣、不动花葶根块，畏寒体质者不可单服，须配姜枣汤调和",
+      "predicate": "收露采瓣与配伍限制",
+      "object": "仅白露至秋分月圆晴夜玉匙收露并剪外侧两片侧瓣、禁损花葶根块，体寒者须配姜枣同服",
       "entry_id": "herb.dongcang.youyue_hanlan",
       "functional": true,
       "locked": false
     },
     {
+      "subject": "沧澜碧玉菱角",
+      "predicate": "采菱留种常规",
+      "object": "处暑至白露乘木盆手摘满壳熟菱，青嫩早果一律留在藤上沉泥自播以保来年丰收",
+      "entry_id": "herb.dongcang.canglan_biyu_waterchestnut",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "东溟星纹海带",
+      "predicate": "割叶护礁与避潮规矩",
+      "object": "夏汛朔望大退潮只用骨刀割上段宽叶留假根幼芽，见东崖瞭望台升红旗鸣梆须立刻撤滩",
+      "entry_id": "herb.dongcang.tingtao_haixing_kelp",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "珊林润潮玉藓",
+      "predicate": "外殿采藓红线",
+      "object": "夏汛持避水符仅许用玉板轻刮死礁表层三分绒叶留根休养，东溟龙宫外殿严禁触碰活珊瑚株",
+      "entry_id": "herb.dongcang.shanlin_shanhu_moss",
+      "functional": true,
+      "locked": false
+    },
+    {
       "subject": "云裳秋露丹桂",
-      "predicate": "雅香品性边界",
-      "object": "只具温中散寒与舒怀安神清雅之效，绝无迷魂媚俗药性，采花须铺素布轻摇承落而禁折花枝",
+      "predicate": "采花礼俗与药性边界",
+      "object": "白露至秋分晴晨铺素布轻摇收自然落花、严禁攀折花枝，酿露作香仅求舒怀解闷而绝无迷魂媚效",
       "entry_id": "herb.dongcang.yunshang_huaxiang_osmanthus",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "苍龙南坡雪松针",
+      "predicate": "深冬采梢护林规矩",
+      "object": "小雪至大寒覆霜后拾风落新枝或轻剪老松外缘一两成侧梢煎茶熏靴，严禁动剪幼松顶芽",
+      "entry_id": "herb.dongcang.canglong_xuesong_needle",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "松阴青桑灵叶",
+      "predicate": "两季分采规矩",
+      "object": "清明至谷雨采春叶饲灵蚕须留枝顶三叶保抽条，霜降经霜后采老桑叶阴干泡茶清肝明目",
+      "entry_id": "herb.dongcang.songyin_qinggeng_mulberry",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "星观夜明石蕨",
+      "predicate": "采羽与外用禁令",
+      "object": "春秋分晴夜后三日内每株限剪三成外圈老羽叶且禁动抱石根茎，干粉带微毒仅限调墨外用严禁内服",
+      "entry_id": "herb.dongcang.xingguan_yeguang_fern",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "烟渚野穗母稻",
-      "predicate": "复壮与护鸟规矩",
-      "object": "小满至芒种入洲采种须赤脚手捋熟粒并至少留三成成熟谷穗养候鸟，每五年与景明青莲灵米复壮种性",
+      "predicate": "采种规矩",
+      "object": "小满至芒种入青莲烟渚须赤脚涉水手捋熟谷，并留三成以上饱穗供候鸟自播",
       "entry_id": "herb.dongcang.qinglian_fudi_wildrice",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "胡杨固沙灵木",
-      "predicate": "绿洲护木铁律",
-      "object": "西荒活胡杨一枝严禁砍伐，经公议采收自然枯木者须在暗渠湿边补栽三株幼苗并浇活三季",
+      "predicate": "护林铁律",
+      "object": "西荒绿洲严禁采伐活树，立冬后经公议仅收风倒枯干且每收一干须补栽三株幼苗",
       "entry_id": "herb.xihuang.huyang_lingmu",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "瑶光金籽沙棘",
+      "predicate": "采收边界",
+      "object": "秋分至霜降经初霜后铺布轻敲采落熟果，乡约严禁砍枝采果或掘根作柴",
+      "entry_id": "herb.xihuang.yaoguang_shaji_berry",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤沙耐旱红高粱",
+      "predicate": "轮作耕制",
+      "object": "秋分收割留尺高硬茬防冬沙，连种两季须轮种耐旱沙豆或休地一季养肥",
+      "entry_id": "herb.xihuang.hongsha_gaoliang",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "天池蜜晶红枣",
+      "predicate": "采晒与禁忌",
+      "object": "白露至秋分轻杆抖落屋顶风干，禁铁钩折枝，干枣补气血而鲜枣忌过量生食",
+      "entry_id": "herb.xihuang.tianchi_migu_date",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "瀚海沙蜜灵瓜",
+      "predicate": "留种与食忌",
+      "object": "小暑至大暑采瓜每亩必留头藤壮瓜十余枚育种不售，寒夜行漠忌空腹多食",
+      "entry_id": "herb.xihuang.shamo_bingtang_melon",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "星驼沙坡甘草",
-      "predicate": "轮采休坡规矩",
-      "object": "霜降至立冬只侧挖老横根、留主根回填湿沙，每片沙坡限采三成后插牌休挖三年防流沙再起",
+      "predicate": "休挖公约",
+      "object": "霜降至立冬侧挖老横根留主根回填湿沙，每坡限采三成并插木牌休挖三年",
       "entry_id": "herb.xihuang.xingtuo_gancao_root",
       "functional": true,
       "locked": false
     },
     {
       "subject": "熄火赤焰锻脉草",
-      "predicate": "炮制去燥铁律",
-      "object": "药性大温辛烈严禁生服，须经赤沙文火慢焙与甘草水喷润去燥后入药浴外用，创口破皮时禁浸",
+      "predicate": "炮制与采限",
+      "object": "每处热脉夏至前后年限剪叶一茬留地下红茎，须经沙焙去燥法炮制外浴禁生服",
       "entry_id": "herb.xihuang.xihuo_chiyan_grass",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "断戟峡铁骨锁阳",
+      "predicate": "寄生护根",
+      "object": "立春至清明仅切半出土壮株上段，采毕即刻覆沙护住寄主红柳根盘",
+      "entry_id": "herb.xihuang.duanji_suoyang_root",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "赤沙天河红柳枝",
+      "predicate": "护滩限剪",
+      "object": "立秋至白露限剪当年生外围细枝不逾三成，主干与护岸根盘严禁砍掘",
+      "entry_id": "herb.xihuang.chisha_hongliu_twig",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "丹霞火髓石榴",
+      "predicate": "采摘护芽",
+      "object": "秋分至寒露果皮微裂时须齐蒂剪采，严禁徒手拉扯折断来年结果短刺",
+      "entry_id": "herb.xihuang.danxia_huozao_fruit",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "神火温泉石花菜",
+      "predicate": "轮槽养苔",
+      "object": "每口温泉浅石槽轮刮半边留半边复生七日，严禁油污皂沫入槽",
+      "entry_id": "herb.xihuang.shenhuo_wenquan_moss",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "金阳赤壁晨曦茶",
+      "predicate": "采炒时窗",
+      "object": "清明至谷雨仅于破晓至辰末轻采春芽不逾三成并赤岩热板炒青，正午烈日禁采",
+      "entry_id": "herb.xihuang.jinyang_chenxi_tea",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "望星沙葱灵蔬",
+      "predicate": "留鳞采割",
+      "object": "小满至大暑稀雨后半日内离沙半寸平割绿茎，严禁拔起地下鳞茎",
+      "entry_id": "herb.xihuang.wangxing_shacong_herb",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "坠星残陆星辉花",
-      "predicate": "登临采摘边界",
-      "object": "金丹及以上修士晴夜登星桥方可观采，每人限轻拈一两片将落外瓣，折梗或整株移盆会被守碑古阵送返漠面",
+      "predicate": "守阵采规",
+      "object": "晴夜星桥凝成时金丹以上修士每人限拈一两片将落外瓣，折梗移株即被古阵送离",
       "entry_id": "herb.xihuang.starbridge_xinghui_flower",
       "functional": true,
-      "locked": true
+      "locked": false
     }
   ]
 }

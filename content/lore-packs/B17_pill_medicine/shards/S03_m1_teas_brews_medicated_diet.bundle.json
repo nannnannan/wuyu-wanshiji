@@ -3,6 +3,7 @@
     {
       "id": "pill.dongcang.jingshui_spring_whisked_tea",
       "title": "镜水春焙清茗",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.jingshui_tea_roastery",
       "faction_id": "sect.dongcang.jingshui_tea_merchant_guild",
@@ -11,13 +12,30 @@
       "activation": "bound",
       "priority": 74,
       "realm_visibility": 0,
-      "summary_compact": "东苍千镜水国以谷雨头批镜水灵茶配青瓷盏三注煎点的日常灵茗，清凉微甘，能定神澄思，体寒者忌空腹饮头道浓汤。",
-      "content_core": "镜水春焙清茗产自东苍千镜水国镜水茶焙坊与沧澜沿岸茶肆，取当年谷雨灵茶香前后竹剪采收的镜水灵茶一芽一叶，先以松炭暗火三揉三焙锁住湖雾青气，再由茶工配青莲澄泥灵瓷土烧制的薄胎青瓷盏冲泡。老茶客认准三注活水之法：山泉或雨水初沸即离火，先温盏润芽，再沿盏壁缓注醒叶，第三注汤面澄静映人，方算成盏。炼气与筑基修士打坐前啜饮一盏，能压下奔波后的燥气，让识海转清；寻常书生、船工晨间饮之，亦可醒目解困。镜水茶商与画舫船帮在沧澜斗茶分盏俗里常以春焙清茗定当年新茶成色，唯重火候匀净，不许掺入香精或催灵药粉。此茗性偏凉，脾胃虚寒、刚淋冷雨或冬夜空腹者不宜直饮头道浓汤，茶肆多半会随盏搭两块暖胃姜糖米糕；若茶汤隔夜失温，清气散尽只剩苦涩，便不再待客。",
+      "summary_compact": "东苍千镜水国镜水茶焙坊以谷雨头批镜水灵茶配青瓷盏三注煎点的凡法日常灵茗，常佐青莲灵米温糕调寒定神，体寒者忌空腹独饮头道浓汤。",
+      "content_core": "谷雨灵茶香当日卯时，东苍千镜水国南坡临湖的镜水茶焙坊炉火不熄，整条青石水巷都飘着鲜茶青与陈松木炭的清甜焦香。镜水茶商与画舫船帮世代传承的日常灵茗镜水春焙清茗，专选头批竹剪手采的镜水灵茶一芽一叶，经松木暗火三揉三焙卷成细针，再置青瓷敞口茶盏中以湖心活水三注煎点。点茶分寸全在三注水温：头注轻润醒叶，二注绕壁激出青苔与松烟清芬，三注点定汤面，使澄碧茶色静静照见檐影与饮茶人眉眼。因镜水灵茶茶性偏凉，茶商船帮自古定下规矩：凡点春焙清茗，案头必配一碟刚揭笼屉的青莲灵米温糕或炒香的青莲灵米脆米作佐茶底点，借景明圩田灵米的温和米气护住脾胃，无论凡人纤夫还是炼气散修都能安稳受用。茶汤入口微苦，旋即在喉底化作清凉甘甜，能澄净奔波思绪、抚平吐纳浮火。体寒胃弱者切忌空腹独饮头道浓汤，必先垫食热糕。谷雨前后游历镜水茶焙坊与沧澜仙城，帮老茶师挑拣茶梗或搭平价夜渡画舫，常能讨得一盏头春清茗，顺口听船老大聊聊沿岸义茶棚与春航近讯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "谷雨卯时竹剪头批镜水灵茶一芽一叶",
+          "千镜水国湖心活水",
+          "佐茶温胃的景明青莲灵米温糕或炒脆米"
+        ],
+        "preparation": "取晾足两年陈松木炭暗火三揉三焙的头春镜水灵茶，投温烫青瓷敞口盏，分三度水温环壁注水煎点，佐热蒸青莲灵米糕同奉。",
+        "sensation": "汤色澄碧映影，入口先感清冽微苦，两息后舌底涌出凉甘，松烟与荷米余香相叠，烦闷焦躁随之平落。",
+        "limits": [
+          "茶性偏凉，脾胃虚寒者切忌晨起空腹独饮头道浓汤，须先佐热灵米糕或姜片",
+          "雨水节嫩芽未足时禁采早芽，立秋后封园不再焙制春茗",
+          "茶商船帮明禁囤积春茗哄抬市价，沿岸义茶棚只供过客解渴不许整桶舀走"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.jingshui_tea_roastery",
-          "loc.dongcang.canglan_immortal_city",
-          "wy-v07-geo-008"
+          "loc.dongcang.canglan_immortal_city"
         ],
         "factions": [
           "sect.dongcang.jingshui_tea_merchant_guild"
@@ -30,13 +48,10 @@
           5
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 74,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -46,7 +61,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "镜水春焙清茗",
@@ -54,40 +69,21 @@
           "weight": 1
         },
         {
-          "key": "春焙清茗",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "镜水三注茶",
+          "key": "镜水春茗",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "三注镜水清茶",
+          "kind": "alias",
+          "weight": 0.75
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "谷雨头批镜水灵茶春芽",
-          "东苍山泉水或春雨活水",
-          "青莲澄泥青瓷茶盏"
-        ],
-        "preparation": "青瓷盏以沸水温透，投茶后松炭沸水稍晾三息，沿壁三注缓冲，首注润芽出香，次注澄汤，三注即饮。",
-        "sensation": "入口先微苦，喉底随即生出清冽湖雾回甘，胸口浮躁渐平，双目转明。",
-        "limits": [
-          "茶性偏凉，脾胃虚寒或初受风寒者忌空腹饮头道浓茶，须佐姜糖米糕",
-          "只宜现冲现饮，隔夜冷汤清气尽失且伤胃气",
-          "严禁掺入催灵香粉充作高阶灵茶售卖"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.dongcang.lotus_dew_rice_congee",
       "title": "荷露青莲养气膳",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.qinglian_rice_polders",
       "faction_id": null,
@@ -96,8 +92,27 @@
       "activation": "bound",
       "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "东苍圩田水乡盛夏应时药膳，以青莲灵米、冰丝雪藕与荷叶晨露合蒸慢熬，温润补益脾胃气血，不留丹毒，隔宿失露即失效。",
-      "content_core": "荷露青莲养气膳是东苍青莲灵米圩田与景明水乡在立夏至大暑间最受敬重的时令药膳。主料取早熟清香的青尖系青莲灵米，配切丁的青莲冰丝雪藕与去壳沧澜碧玉菱角，另在天明未出日头前，以瓷碗轻接鲜荷叶心滚聚的晨露作底汤。厨人先将青莲灵米用井水淘净泡半个时辰，铺入鲜荷叶包紧，架在陶甑上以稻壳文火蒸透，再兑入荷露与藕丁略焖出浆，揭盖时满院皆是荷风稻香。凡人夏日农忙或苦夏食欲不振，吃上一碗便觉胃肠熨帖、四肢恢复气力；炼气与筑基修士长途跋涉或刚结束闭关吐纳，以此膳替代辟谷丹，可温和补回耗损的气血，且完全不留丹毒燥火。此膳讲求鲜采鲜食，荷露离叶过午即散失灵润，若留到隔夜回锅再蒸，藕丁发绵、灵气尽散，只能作寻常米粥果腹，不再具养气之功。",
+      "summary_compact": "东苍青莲灵米圩田盛夏应时凡法药膳，按天机星阵阁节气历以青莲灵米、雪藕、荷叶晨露慢熬并点镜水茶汁，温润养脾无丹毒，隔宿失露即失效。",
+      "content_core": "立夏至大暑间，东苍景明王城外的青莲灵米圩田木制水车吱呀翻浪，田埂荷叶连天，水乡农家与河埠客舍灶头总熬着应时凡法药膳荷露青莲养气膳。这道药膳的采露与起锅时令经天机星阵阁星观主坛节气推演院按二十四灵节气细校，记入水乡传抄的农膳历中：必趁寅末卯初日头未燥时，轻抖荷叶心收齐清凉晨露，拌洗青白晶润的青莲灵米，下锅铺进薄切冰丝雪藕，以稻草柴灶文火慢煨至米油稠亮；临起锅前沿锅沿轻点半盏冷浸镜水灵茶清汁，霎时压去盛夏闷腻，把满室荷香与米甘全数勾出。盛进粗瓷大碗，米粒绵软微透翠光，入口温润清甜，凡人常食可健脾长力，炼气修士佐餐亦能平和滋养气血，全无丹毒积留。唯独讲究当餐趁热食尽：一旦放凉隔宿或晨露灵韵散去，养气之效便归于寻常白粥。盛夏路过青莲灵米圩田或画舫运河埠，只要挽袖替农人照看片刻水车或扶正田埂，稼穑乡祠前便管一海碗热气腾腾的荷露青莲养气膳，还能向守祠老农请教轮作养地的农谚。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "景明圩田青莲灵米",
+          "千镜水国薄切冰丝雪藕",
+          "小满至大暑卯初收集的新鲜荷叶晨露",
+          "冷浸镜水灵茶清汁半盏"
+        ],
+        "preparation": "以荷叶晨露淘洗青莲灵米，铺冰丝雪藕入陶锅文火慢煨至米油稠滑，起锅前沿锅边轻点冷浸镜水灵茶汁激香，趁热盛碗。",
+        "sensation": "粥稠米糯带脆嫩藕香，咽下后腹胃温软舒适，唇齿留有清荷与淡茶余甘，暑气困乏随之消解。",
+        "limits": [
+          "须当餐趁热食用，隔宿或荷叶晨露灵气散失后仅余寻常米粥饱腹之用",
+          "须依天机星阵阁节气时令于盛夏采露烹制，秋冬无鲜荷晨露难复原效",
+          "属温和日常食养，不能替代急症疗伤的丹丸"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.qinglian_rice_polders",
@@ -114,13 +129,10 @@
           11
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 72,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -130,7 +142,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "荷露青莲养气膳",
@@ -138,41 +150,21 @@
           "weight": 1
         },
         {
-          "key": "荷露养气膳",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "青莲荷露膳",
+          "key": "青莲养气粥",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "圩田荷叶灵米膳",
+          "kind": "alias",
+          "weight": 0.75
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "青尖系青莲灵米",
-          "青莲冰丝雪藕丁",
-          "沧澜碧玉菱角仁",
-          "卯时鲜采荷叶晨露"
-        ],
-        "preparation": "灵米淘浸后裹以鲜荷叶，稻壳暗火陶甑蒸熟，再兑卯时荷露、藕丁与菱角仁温火焖至微稠。",
-        "sensation": "米浆滑糯清甜，藕丁脆嫩带荷香，落腹温润舒展，暑倦随之退去。",
-        "limits": [
-          "荷露晨采午散，须当日现蒸现食，隔夜回锅则失养气之效",
-          "只供缓补脾胃与日常气血，不能替代重伤止血疗伤丹药",
-          "连日过食冰镇冷膳易滞中焦，应趁微温进食"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.dongcang.songyin_mulberry_crane_soup",
       "title": "松荫青桑润肺羹",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.songyin_foot_fair",
       "faction_id": "sect.dongcang.songyin_crane_tea_lodge",
@@ -181,8 +173,27 @@
       "activation": "keyword",
       "priority": 64,
       "realm_visibility": 0,
-      "summary_compact": "东苍松荫养鹤茶庐立秋时节熬制的清润羹汤，用青桑灵叶、苍龙雪松针与秋梨缓炖，止秋燥润肺喉，寒咳痰白者须加生姜减凉。",
-      "content_core": "松荫青桑润肺羹出自东苍松荫养鹤茶庐，每逢立秋剑风清后、山林昼燥夜凉之际，山脚市集与茶庐灶上便会支起砂锅慢炖。主料选用霜降前未老化的松阴青桑灵叶，搭苍龙南坡雪松针嫩梢三钱，再配去核脆白梨与少量野花清蜜。炖制时忌铁锅直煮，须以粗砂吊子隔水缓煨两个时辰，先熬出松针与青桑的淡碧清汁，临起锅前才下梨块与清蜜，免得久沸毁去梨香。炼气中期修士御风赶路或习剑吞吐燥风，喉间发干微哑时饮下一盅，能迅速生津润肺、缓和肺经紧涩；常年朗声授课的书院先生与凡人驿卒亦常买来润嗓。需留心的是，此羹本性清凉偏润，只对秋燥干咳、咽干舌燥对症；若是风寒外感、咳痰清稀发白之人，直接饮用反会助长肺寒，必须加两片老姜同沸，且不可连饮超过三日。",
+      "summary_compact": "东苍松荫养鹤茶庐立秋时节慢炖的灵法药羹，合青桑灵叶、苍龙雪松针、秋梨与青冥听风剑竹竹茹，清润止秋燥，寒咳痰白者须加老姜减凉。",
+      "content_core": "立秋山风渐干，东苍东南松阴山麓小集外缘的松荫养鹤茶庐里，几只白鹤在竹匾旁啄食松子，青瓦灶间则架起大砂锅，文火慢炖灵法时令羹汤松荫青桑润肺羹。茶庐门人晨起练完清风剑诀，便摘取背阴老桑树上的青桑灵叶，拾回自然风落的苍龙雪松嫩针，削净本地脆甜秋梨块，更添一味关键辅料：取按砍三留七旧契伐回的青冥听风剑竹，刮下青嫩竹茹连同竹节渗出的清甜竹沥同锅缓熬两个时辰。掀开砂锅盖，松针清苦裹着熟梨甜香随白雾漫出半里。羹汤淡碧微稠，入口柔滑生津，顺喉润开干涩肺腑，极合秋日练剑吐纳致口干喉燥的炼气弟子，也最慰藉翻岭赶集的脚夫山民。此羹整体偏凉清润，凡受凉寒咳、咯痰清白者切忌照原方直饮，灶头老师傅必现拍三片老生姜下锅煮沸减凉和胃。每逢初一、十五松阴山麓小集开市，集尾免费奉茶亭皆支锅施羹；游历者若替茶庐翻晒半筐松萝茶青或拾把松枝，不光能多添半碗梨肉稠羹，还能向养鹤弟子讨教几句立秋润肺吐纳诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "ingredients": [
+          "东苍背阴老桑青桑灵叶",
+          "苍龙南坡风落雪松嫩针",
+          "本地脆甜秋梨",
+          "依砍三留七旧契伐取的青冥听风剑竹青嫩竹茹与竹沥"
+        ],
+        "preparation": "将青桑灵叶与雪松针纱布包扎，同切块秋梨及青冥剑竹竹茹入大砂锅，山泉文火缓炖两个时辰，临起锅前淋入竹沥搅匀。",
+        "sensation": "汤色淡碧清亮，入口滑润回甘，松针清香夹着梨肉鲜甜，数口下肚便觉咽喉清凉舒泰、胸中秋燥顿消。",
+        "limits": [
+          "药性偏凉，受风寒咳或咯痰清白者必须加三片老生姜复沸减凉后方可饮用",
+          "须于立秋至霜降燥气盛时现炖现饮，久置冷汤易伤脾胃",
+          "剑竹取材须严守砍三留七旧契，严禁乱伐幼竹取沥"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.songyin_foot_fair",
@@ -199,13 +210,10 @@
           17
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 64,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -215,7 +223,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "松荫青桑润肺羹",
@@ -225,38 +233,19 @@
         {
           "key": "青桑润肺羹",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "松针桑叶羹",
+          "key": "养鹤茶庐秋梨羹",
           "kind": "alias",
-          "weight": 0.8
+          "weight": 0.75
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "松阴青桑灵叶",
-          "苍龙南坡雪松针嫩梢",
-          "去核脆白梨与山野清蜜"
-        ],
-        "preparation": "避铁器，以粗砂锅文火先煮桑叶松针出碧汤，滤渣后再下梨块微沸，离火晾至温热调蜜。",
-        "sensation": "汤汁清亮微黏，带淡松香与梨甜，咽下后喉间燥痒渐息，呼吸转顺。",
-        "limits": [
-          "寒咳痰稀白者忌原方直饮，须添老姜两片缓凉",
-          "雪松针用量不可过三钱，多放则味涩碍胃",
-          "只作润肺护嗓食养，不治内脏破裂或寒毒入肺"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.dongcang.youyue_orchid_moon_brew",
       "title": "幽月寒兰清酿",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.youyue_dark_peak_rim",
       "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
@@ -265,29 +254,43 @@
       "activation": "bound",
       "priority": 75,
       "realm_visibility": 1,
-      "summary_compact": "东苍幽月魔阁月会兑诺与镜水对剑所饮冷香兰花清酿，以幽月凝露寒兰入曲，可平降心火燥焰，酒性偏冷，每席三盏为止。",
-      "content_core": "幽月寒兰清酿是东苍幽月魔阁暗峰月会与镜水对剑饮酒规里最讲体面的清冽佳酿。酿酒师取幽月暗峰背阴崖畔的幽月凝露寒兰花露，配陈年冷泉与轻曲青莲米，封入玄石窖静酿满两载，开坛酒液澄澈泛微银光，冷香扑鼻而不刺喉。魔道修士平时性情炽烈、易在激斗或守诺动念后生出心火燥焰，小酌两盏幽月寒兰清酿，便能顺着经脉压住浮火，令神思复归清明冷静，因此暗峰重诺契堂立约、旧友冰释对饮时常以小瓷杯慢斟。此酒虽度低不易醉人，寒意却沉得深，阁中早有明规：同席每人至多三盏，严禁劝酒灌饮；冬夜空腹贪杯或本就体质偏寒者饮之，半刻后易觉指尖发僵、胸口泛冷，须配炭烤肉干或姜醋热汤解寒。若是已显道心结霜冷兆的修士，更应避开此酿，免得寒上加寒。",
+      "summary_compact": "东苍幽月魔阁月会兑诺与镜水对剑所饮灵法冷香清酿，以寒兰入曲、青溪柔骨宣竹灵宣滤糟编笼沉潭冷窖，善平心火燥焰，酒性偏冷每席三盏为止。",
+      "content_core": "东苍扶风青原西麓的幽月暗峰外缘，暮色初合时月白石灯依次亮起，幽月魔阁重诺契堂每逢月会兑诺或邀正魔故友镜水对剑，席间必启一坛灵法佳酿幽月寒兰清酿。酒曲采自暗峰背阴冷崖的幽月凝露寒兰花瓣，拌入糯灵米与山涧冷泉发酵。滤糟与藏窖极见水陆匠心：酿好的新酒须透过青溪柔骨宣竹抄制的厚韧扶风灵宣双层慢滤，去尽米渣浑气而留全冷香；封进素白瓷坛后，再以青溪柔骨宣竹劈成的细青篾编笼箍紧，沉入银月地下河支潭底的冷窖陈藏一整年。启泥倾入白玉小盏，酒色清透微泛月白，冷冽幽兰暗香随晚风散开。浅呷一口，辛辣极淡而清芬直透灵台，专能平降筑基修士切磋或静修后翻腾的心火燥焰，令人既沉静又清醒。此酿酒性偏冷，重诺契堂席间立有铁规：不论修为高下，每席至多三盏，贪杯多饮反易寒气滞腹、误了次日行功。过客若在界碑外冷月茶棚守礼歇脚，或受邀旁观中秋暗峰月下剑会，凭一诺履约之信或捎去几包听涛海港咸梅干果，往往能获执事赐饮一盏，细听重诺簿上的侠义旧事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "幽月暗峰冷崖凝露寒兰花瓣",
+          "东苍糯灵米与银月寒潭山泉",
+          "滤酒封笼所用的青溪柔骨宣竹扶风灵宣与细青篾"
+        ],
+        "preparation": "以寒兰花瓣制曲发酵糯灵米，借青溪柔骨宣竹抄制的扶风灵宣双层滤清，入素瓷坛封口后以柔骨竹篾编笼，沉入银月地下河支潭底冷窖陈酿一年。",
+        "sensation": "入口冷滑不烈，幽兰清芬直入灵台，躁动心火迅速平顺落定，咽后喉间留一缕清冷甘韵。",
+        "limits": [
+          "酒性偏冷，重诺契堂明定每席三盏为止，贪饮极易寒气郁腹损及行功",
+          "脾胃畏寒或刚愈风寒者忌饮，须佐温热咸梅或姜茶解冷",
+          "未经通传不得擅闯内峰试剑坪讨酒，仅限界碑外冷月茶棚或获邀月会时品饮"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.youyue_dark_peak_rim",
           "loc.dongcang.canglan_immortal_city"
         ],
         "factions": [
-          "sect.dongcang.youyue_darkpeak_oath_court",
-          "wy-v09-fac-013"
+          "sect.dongcang.youyue_darkpeak_oath_court"
         ],
         "seasons": [
           2,
           3
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 75,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -297,7 +300,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "幽月寒兰清酿",
@@ -307,44 +310,19 @@
         {
           "key": "寒兰清酿",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "幽月兰酿",
+          "key": "暗峰冷兰酒",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.75
         }
-      ],
-      "content_secret": "暗峰深窖石壁夹层里常年藏着七坛不贴封签的暖窖孤本，由老守窖以陈年丹桂蜜与温泉调去兰花寒性，专留给心绪失温、快要生出冷硬疏离之兆的同门在偏院私下共温。此事不入阁规册页，也从不摆上明面议事长桌。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "幽月凝露寒兰晨露",
-          "暗峰背阴冷泉水",
-          "轻曲青莲灵米"
-        ],
-        "preparation": "轻曲灵米低温慢酵三十日，榨出清酒后兑入寒兰花露，封泥入玄石地窖静藏两载。",
-        "sensation": "酒液清冷透亮，入口幽兰暗香散开，咽下后眉心燥热迅速退却，神台清明。",
-        "limits": [
-          "每席三盏为止，严禁斗酒强灌",
-          "酒性偏冷，冬夜空腹饮用易致手足发僵，须佐热食",
-          "已有道心结霜冷兆者禁饮此酒"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.dongcang.yunshang_osmanthus_honey_wine",
       "title": "云裳秋露丹桂醴",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.dongzhu_branch_courtyard",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
@@ -353,16 +331,33 @@
       "activation": "keyword",
       "priority": 66,
       "realm_visibility": 1,
-      "summary_compact": "东苍云裳倾心阙以秋露丹桂配糯灵米封缸三载酿就的琥珀甜醴，常用于画舫合卺与红尘雅集，温润怡情但后劲绵长。",
-      "content_core": "云裳秋露丹桂醴源自东苍云裳倾心阙红尘礼乐院，多在景明画舫合卺礼与仲秋雅集上款待宾客。每逢霜降前后，院中酿师在晨雾未散时轻摇桂树，以细纱兜接自然飘落的云裳秋露丹桂，择净花梗后拌入蒸熟的晚荷系糯灵米与甜酒药，封入薄釉陶缸，埋于竹林荫下静酿满三年。启封时酒色呈暖琥珀色，举盏即见桂花细瓣沉浮，香甜绵柔而不腻口。筑基修士与同行道友小酌半壶，能舒缓连月奔波积下的紧绷心神，令话匣松快，却绝无惑乱神智或强催情欲的邪效，院规也严禁借酒失礼。需留神的是，此醴入口甘甜似蜜露，极易让人低估酒力，若当解渴凉水连喝三四大碗，半个时辰后后劲涌上头顶，炼气与筑基修士也会面颊发烫、步履发飘，故画舫夜宴常以浅口玉勺分斟，半醺即止。",
+      "summary_compact": "东苍云裳倾心阙以秋露丹桂、糯灵米与扶风墨松脂封缸三载酿就的灵法琥珀甜醴，常用于画舫合卺、红尘雅集与东竹别院对弈小酌，温润而绵长。",
+      "content_core": "东苍南陲青冥云嶂暖谷中的云裳倾心阙红尘礼乐院，每逢霜降桂影满阶，门人便拂下带清露的金黄丹桂，配景明糯灵米与暖谷温泉合酿灵法甜酒云裳秋露丹桂醴。酒液入釉坛封泥前，酿酒师必在油纸坛口细涂一层天然琥珀松脂锁香：这松脂专拾自青溪西郊老林自然风落的扶风墨松脂木，恪守绝不剥活树皮的护林旧约，封窖静置三载，使桂花蜜韵与极淡松木幽香浑成一味。启坛斟盏，酒色呈透亮琥珀，挂壁绵稠，入口甘润暖心，毫无烈酒呛喉之感，能轻轻舒开旅途疲惫与郁结心绪，常现于画舫运河埠的合卺喜席与红尘琴棋雅集。云裳弟子往来扶风青原时，也常拎一小坛赴东竹别院，依规在竹牌坊下卸兵寄架，与棋客对坐青石棋坪浅斟慢弈。此醴初尝温甜极易多饮，后劲却绵长沉厚，筑基修士连饮过半斤亦会微醺嗜睡，临行远游或夜值护阵前切忌贪盏。行客若在东竹别院陪老棋手拆完一局残棋，或在红尘雅集抚琴助兴，常能分得一杯暖润甜醴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "青冥云嶂暖谷秋露金桂",
+          "景明糯灵米与暖谷温泉",
+          "封坛锁香用的扶风墨松脂木自然风落琥珀松脂"
+        ],
+        "preparation": "以秋露丹桂拌糯灵米入暖谷泉水发酵滤净，釉坛口蒙油纸并涂扶风风落琥珀松脂封隙，置阴凉地窖静藏三载方启。",
+        "sensation": "酒液琥珀透亮，入口蜜甜柔顺，桂花暖香夹带一丝松脂清韵，胸间郁气悄然松散，回味绵长微醺。",
+        "limits": [
+          "初入口温甜不呛而醉意后发绵长，赶夜路、值守法阵或御剑远行前切忌贪杯",
+          "封坛松脂只取风落枯枝外溢老脂，严禁刀剥活松皮取脂",
+          "主舒情怡神，不可当作化解剧烈火毒或重伤的医丹"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.dongzhu_branch_courtyard",
           "loc.dongcang.huafang_canal_wharf"
         ],
         "factions": [
-          "sect.dongcang.yunshang_qingxin_main",
-          "wy-v09-fac-019"
+          "sect.dongcang.yunshang_qingxin_main"
         ],
         "seasons": [
           2
@@ -371,13 +366,10 @@
           17
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 66,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -387,7 +379,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "云裳秋露丹桂醴",
@@ -397,38 +389,19 @@
         {
           "key": "秋露丹桂醴",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "丹桂甜醴",
+          "key": "云裳丹桂甜酒",
           "kind": "alias",
-          "weight": 0.8
+          "weight": 0.75
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "云裳秋露丹桂鲜瓣",
-          "晚荷系糯灵米",
-          "东苍甜酒曲与竹涧泉水"
-        ],
-        "preparation": "纱布兜接落桂去梗，拌入温润糯灵米饭与甜曲封入薄釉陶缸，竹林阴窖陈酿三载后滤清。",
-        "sensation": "酒体澄亮暖甜，桂香绕齿，落肚化开融融暖意，肩颈紧绷渐松。",
-        "limits": [
-          "甜润易入口却后劲绵长，不可当凉水牛饮",
-          "只供怡情雅聚，绝无迷魂惑心之效，违者逐出礼乐院",
-          "湿热生痰或宿醉未醒者不宜续饮"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.dongcang.taixu_pine_ink_tea",
       "title": "墨坊松烟醒神茶",
+      "category": "pill_medicine",
       "region": "dongcang",
       "location_id": "loc.dongcang.mofang_academy_quarter",
       "faction_id": "sect.dongcang.taixu_academy_library_chronicles",
@@ -437,16 +410,33 @@
       "activation": "keyword",
       "priority": 65,
       "realm_visibility": 0,
-      "summary_compact": "东苍墨坊书院坊抄经修史与青溪开笔启蒙礼常用粗陶醒神茶，取老松嫩叶与清苇芯慢煎，清目驱困而不透支元神，子时后忌浓饮。",
-      "content_core": "墨坊松烟醒神茶是东苍墨坊书院坊与太虚书院山海修史局案头最寻常的一壶清苦茶。原料并不昂贵，只采扶风墨松脂木林缘春季抽出的嫩松尖，搭配白鹭九节清苇的洁白芦芯，经炭火轻焙去生青味后装入竹筒备用。茶水房烧水必用旧陶铫，水滚下叶再文火沸上十息，滤入粗瓷大碗，端上书案时隐约透出一缕老松与新墨交织的清气。学子校勘典籍、画符写简或参与青溪开笔启蒙礼时，抿上两口便能驱散午后昏沉、让眼目久视不涩，且不像烈性提神丹丸那样透支元神。书院宿儒常叮嘱新生：此茶只宜白昼与戌时前佐读，若是子时过后还连灌浓汤硬熬通宵，茶里芦芯清气会让人头脑发亮、整夜难眠，次日听讲反倒精神涣散，故茶水房每至亥末便熄炭撤锅。",
+      "summary_compact": "东苍墨坊书院坊抄经修史与青溪蒙童开笔礼常用的粗陶凡法醒神茶，取老松嫩叶配白鹭九节清苇鲜芯慢煎，清目驱困不透支元神，子时后忌浓饮。",
+      "content_core": "青溪书城西郊的墨坊书院坊，卯时刚过便响起石臼杵捣松烟的闷声与太虚书院外院竹楼的晨读声。案前抄经修史的寒士、夜研青松墨的老匠人与赴青溪开笔启蒙礼的蒙童，手边常摆着一把滚热的粗陶大壶，里面煎的正是凡法日常灵茶墨坊松烟醒神茶。用料简朴却讲究时令：采西郊百年苍松霜后老松嫩叶洗净浮尘，配寒露雁南渡后自千镜水国苇荡采回的白鹭九节清苇鲜苇芯，采苇严守春夏封洲护水鸟、挖根必留半鞭固洲的乡约，同投粗陶壶中以文火慢煎半刻。成汤呈浅琥珀色，飘着松针清苦与芦苇甘鲜，与街巷松烟陈纸气浑然相契。热饮半盏，伏案久读攒下的昏沉立时散开，眼目清亮、落笔沉稳；最可贵处在于药性平正，只借清芬提神，绝不暗中透支炼气修士或凡人学子的元神精气。书院老先生素有茶戒：白日与傍晚温饮最宜，子时过后切忌浓煎连灌，以免心神过清反伤夜眠。旅人到墨坊书院坊帮藏书竹楼勘校残志或蘸溪试墨，守楼师兄常会顺手斟上一碗热醒神茶，并借出外院抄录木牌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "青溪西郊百年苍松霜后老松嫩叶",
+          "寒露后按约采收的白鹭九节清苇鲜苇芯",
+          "青溪活水"
+        ],
+        "preparation": "将洗净老松嫩叶与剖开的鲜清苇芯同入粗陶大壶，注青溪活水文火慢煎半刻，滤叶留清汤趁温斟饮。",
+        "sensation": "汤色浅琥珀微透，入口清苦带芦苇微甜，热饮半盏即觉眉心一醒、眼目清朗，神思澄明而不躁热。",
+        "limits": [
+          "子时过后切忌浓煎连饮，否则神思过清难安夜眠",
+          "采收白鹭九节清苇须严守春夏封洲护鸟、寒露后挖根留半鞭的乡约",
+          "仅舒缓伏案疲倦与轻度困顿，不能强撑连日不眠透支心血"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.mofang_academy_quarter",
           "loc.dongcang.qingzhu_paper_town"
         ],
         "factions": [
-          "sect.dongcang.taixu_academy_library_chronicles",
-          "wy-v09-fac-004"
+          "sect.dongcang.taixu_academy_library_chronicles"
         ],
         "seasons": [
           0,
@@ -454,13 +444,10 @@
           3
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 65,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -470,7 +457,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "墨坊松烟醒神茶",
@@ -480,61 +467,51 @@
         {
           "key": "松烟醒神茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "书院松苇茶",
+          "key": "太虚粗陶醒神茶",
           "kind": "alias",
-          "weight": 0.8
+          "weight": 0.75
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "扶风墨松嫩尖",
-          "白鹭九节清苇嫩芯",
-          "东苍甘甜井水"
-        ],
-        "preparation": "嫩松尖轻焙去青涩，与清苇嫩芯同入陶铫滚沸十息，滤渣后入粗瓷碗温饮。",
-        "sensation": "茶汤浅黄微苦，夹着淡松烟清气，饮罢困意顿退，双目清亮不干涩。",
-        "limits": [
-          "子时后过饮易令人彻夜清醒难眠，须在亥末前停盏",
-          "只驱困明目，不能替代打坐调息补回元神损耗",
-          "忌取带脂老松枝入锅，免生焦苦涩喉"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.tianchi_body_tempering_liquor",
       "title": "天池赤粱淬体烧",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.cuiti_liejiu_fang",
       "faction_id": "sect.xihuang.chixiao_duanji_stele_hall",
       "alignment": "mo",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 80,
       "realm_visibility": 1,
-      "summary_compact": "西荒天池淬体烈酒坊以赤沙红高粱与铁骨锁阳三蒸三窨的烈烧，御寒活血、助体修淬炼筋骨，凡人须兑温水浅抿，心火灼身者禁饮。",
-      "content_core": "天池赤粱淬体烧产于西荒天池淬体烈酒坊，是镇岳关守军、赤霄魔殿弟子与星驼商队过冬备战的硬通名酿。酒坊选用赤沙耐旱红高粱作基粮，经三蒸三窨拔出烈酒头，再按老方浸入断戟峡铁骨锁阳切片与瑶光雪水调和度温，封入厚泥大坛陈放满一年方许启封。倒碗时酒花细密、烈香冲鼻，筑基体修在风沙夜巡或高强度演武后饮上一小碗，酒液入喉滚烫，随即化作一股浑厚暖流沿四肢百骸散开，可活血通络、加快肌肉酸胀复原，也是镇岳与赤霄百年岁末赠酒俗、断戟峡碑林洒酒祭仪里的常备之酒。此酒药性刚烈，凡人商旅绝不可整碗干吞，须以三份温水兑淡浅抿暖身；炼气初学多饮易致血气冲顶、鼻腔渗热；凡已显心火灼身躁兆或外伤流血未止者，一滴皆不可沾唇。",
+      "summary_compact": "西荒天池淬体烈酒坊以赤沙红高粱、胡杨嫩心与锁阳三蒸三窨的地火烈烧，供筑基体修御寒活血，凡人须兑温水浅抿，心火灼身者禁饮。",
+      "content_core": "瑶光天池南岸的天池淬体烈酒坊常年飘着焦粱与老木香，天池赤粱淬体烧便是坊中压窖的灵法烈酿。酒师取天池深井冷泉，将秋分收割的赤沙耐旱红高粱拌入晒干铁骨锁阳三蒸三窨，待粮醅微烫时添一撮风倒胡杨固沙灵木的微苦嫩心作引气酒引，封入厚胎粗陶坛，埋进地火温窖连陈三季方才启泥。酒液倾碗呈澄亮琥珀色，挂壁泛细密赤珠，入口辣意如干柴遇火，随即化作沉实暖流顺筋膜落向四肢百骸，散去大漠夜寒，也能抚平连番淬骨后的筋脉僵涩。赤霄魔殿断戟先贤堂每逢岁末演武烈酒礼与燃砂试锋旧制，必提前向坊中定坛，先倾头碗敬守堤同舟纪英烈青铜名册，再邀同门与过路豪杰并桌共饮，不问正魔门第。筑基期体修可净饮一小粗碗；炼气新手与凡人武夫须兑半碗温井水缓抿，心火炽盛、经脉新裂或带热毒者一概禁饮，此烧只助淬炼活血，不能接续断骨。行客若趁秋收替酒坊扛粮试窑温，酒师多肯舀半瓢头道窖心烧相待，顺口讲些断戟峡演武旧闻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "赤沙耐旱红高粱",
+          "风倒胡杨固沙灵木嫩心",
+          "西荒沙地铁骨锁阳干片",
+          "瑶光天池深井冷泉"
+        ],
+        "preparation": "红高粱与锁阳拌泉水三蒸三窨，趁醅温掺入胡杨嫩心引气起酵，入粗陶坛泥封埋地火温窖陈酿三季。",
+        "sensation": "酒色澄黄泛红珠，焦粱杂着清苦木气，初喉烈如火石，入腹化作稳暖热流透达筋骨。",
+        "limits": [
+          "筑基体修每晚限饮一小粗碗，炼气修士与凡人须对半兑温水浅抿",
+          "心火灼身、经脉新裂或身染热毒者严禁饮用",
+          "仅可御寒活血与辅助淬体，不能替代接骨疗伤灵丹"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.cuiti_liejiu_fang",
-          "loc.xihuang.duanjixia_beilin_guanfang",
-          "loc.xihuang.zhenyue_guan"
-        ],
-        "factions": [
-          "sect.xihuang.chixiao_duanji_stele_hall",
-          "wy-v09-fac-012"
-        ],
-        "seasons": [
-          2,
-          3
+          "loc.xihuang.cuiti_liejiu_fang"
         ]
       },
       "match_json": {
@@ -542,8 +519,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 82,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -553,7 +530,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "天池赤粱淬体烧",
@@ -563,64 +540,50 @@
         {
           "key": "赤粱淬体烧",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "西荒淬体烈酒",
+          "key": "天池淬体酒",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "赤沙耐旱红高粱",
-          "断戟峡铁骨锁阳切片",
-          "瑶光天池融雪净水"
-        ],
-        "preparation": "红高粱大曲三蒸三窨取清冽酒心，浸入晒干锁阳切片封坛静养一年，启封滤渣装壶。",
-        "sensation": "入口辛辣滚烫，落腹转作浑厚暖意遍走四肢，筋骨乏累与塞外寒气迅速消散。",
-        "limits": [
-          "心火灼身未退或外伤失血未止者严禁饮用",
-          "凡人须以三倍温水兑淡浅尝，切忌整碗干饮",
-          "体修每日至多两小碗，过量反致气血翻涌伤及经脉"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.poplar_jujube_honey_drink",
       "title": "胡杨天池蜜枣饮",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.huyang_guqu_zhen",
       "faction_id": "sect.xihuang.hanhai_canal_guardian_guild",
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 73,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "西荒胡杨古渠镇家喻户晓的酸甜防燥蜜饮，以天池蜜晶红枣、金籽沙棘与坎儿井凉泉熬成，生津解渴补液，湿热牙痛者宜兑淡少糖。",
-      "content_core": "胡杨天池蜜枣饮是西荒胡杨古渠镇与瀚海绿洲道家家户户备在陶罐里的日常灵饮。主料用天池蜜晶红枣去核切丝，配捣碎滤籽的瑶光金籽沙棘果浆，再借坎儿井冰凉暗渠水文火慢熬成浓稠枣蜜，饮前添凉泉或温水化开，水面常漂两滴胡杨秋晨挂枝甘露提香。西荒昼间烈日灼沙、空气干裂，凡人牧民、护渠工与低阶散修在戈壁行路半日，常觉口唇干裂、头昏乏力，喝下一大碗胡杨天池蜜枣饮，沙棘的酸爽立时催出津液，红枣的温和甜气随后稳住胃腹气力。远行驼队多把枣蜜装在双层陶瓶里随鞍携带，遇上乏水荒驿，挖一勺化进水囊便能压住苦碱井水味。此饮老少咸宜，但枣糖稠厚，素有内热口疮、牙龈肿痛或腹胀积食者须多兑清水冲淡，且陶瓶开封后若沾生水，三日内便会发酸起泡。",
+      "summary_compact": "西荒胡杨古渠镇与瀚海护渠义社常备的凡法防燥蜜饮，用瑶光金籽沙棘与天池蜜晶红枣配坎儿井凉泉熬滤，生津解渴，湿热牙痛者宜兑淡少糖。",
+      "content_core": "胡杨古渠镇依赤沙天河暗渠分流口而建，风沙刚歇，渠口茶棚的大铜壶便飘出酸甜果香，里头熬的正是胡杨天池蜜枣饮。镇民与瀚海护渠与胡杨义社的灶手将天池蜜晶红枣剖核撕肉，入地下坎儿灵渠汲来的清冽雪水文火慢煮出稠甘枣汤，离灶稍凉后再绞入初霜轻敲采得的瑶光金籽沙棘鲜浆，隔细麻布滤净籽壳，盛在粗瓷大瓮里借井气拔凉。饮液呈透亮橘金色，入口先是沙棘清冽的果酸破开满口沙尘干涩，后味转作红枣绵厚甘甜，能快速补液生津、缓和旱风裂唇与奔波倦意。春秋清淤护渠时，义社总挑担送到暗渠井口供水工畅饮；秋分金海夜满镇悬灯，街摊则配热馕论碗平售。此饮属日常凡法调养，无法弥补斗法折损的真气，也难解重度中暑；湿热牙痛或胃泛酸水之人须多兑清泉、减半枣浆。旅人若肯搭手清掏一段淤塞支渠或补栽几株胡杨幼苗，义社便会灌满一只牛皮水囊相赠，顺手签给沿途水驿的补水竹牌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "瑶光金籽沙棘鲜果浆",
+          "天池蜜晶红枣肉",
+          "坎儿灵渠地下雪水"
+        ],
+        "preparation": "红枣剖核入雪水文火熬出浓汤，放至微温后调入现榨沙棘果浆，以细麻布滤去渣籽并入井水瓮拔凉。",
+        "sensation": "色如琥珀暖橘，酸爽开胃后返枣蜜清甘，润过干裂咽喉且不黏腻滞口。",
+        "limits": [
+          "湿热牙痛、胃酸泛涌者须兑入倍量清水且少加枣糖",
+          "鲜榨沙棘浆忌久置暴晒，隔日泛苦发涩即须倒弃",
+          "属凡法生津防燥之饮，不可替代聚气回元丹药"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.huyang_guqu_zhen",
-          "loc.xihuang.yaoguang_tianchi_cheng",
-          "loc.xihuang.sanshiliu_chi_tuoshi"
-        ],
-        "factions": [
-          "sect.xihuang.hanhai_canal_guardian_guild"
-        ],
-        "seasons": [
-          1,
-          2
-        ],
-        "solarTerms": [
-          13,
-          15
+          "loc.xihuang.huyang_guqu_zhen"
         ]
       },
       "match_json": {
@@ -628,8 +591,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 73,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -639,7 +602,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "胡杨天池蜜枣饮",
@@ -647,69 +610,62 @@
           "weight": 1
         },
         {
-          "key": "胡杨蜜饮",
+          "key": "胡杨蜜枣饮",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "天池沙棘枣饮",
+          "key": "沙棘蜜枣饮",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "天池蜜晶红枣",
-          "瑶光金籽沙棘果浆",
-          "胡杨树荫秋露与坎儿井凉泉"
-        ],
-        "preparation": "红枣去核与沙棘浆文火慢熬收膏，晾凉后滴入胡杨秋露封瓶，饮时按一比五兑水调匀。",
-        "sensation": "酸甜鲜润，果香爽利，入喉即刻润开干涩喉管，暑燥倦意大减。",
-        "limits": [
-          "内热口疮、牙痛或脾胃胀满者须稀释减甜饮用",
-          "浓缩枣膏忌沾生水，开封受潮三日即发酵变酸",
-          "只作生津解渴与防燥补液，不具解毒或疗伤之功"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.xingtuo_licorice_sand_tea",
       "title": "星驼沙坡甘草茶",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.xingtuo_sandao_bujizhan",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 65,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒星驼商道补给站大铁壶常年滚煮的护嗓润肺茶，以沙坡甘草与红柳嫩枝熬制，人驼共饮祛沙尘燥气，过夜即弃不留宿汤。",
-      "content_core": "星驼沙坡甘草茶是西荒星驼商道甘泉补给站进门头一碗免费热茶。商道常年刮黄沙，驼夫与押镖散修走完一天沙梁，嗓子里满是尘土涩味，补给站掌柜便把晒透切薄的星驼沙坡甘草，配两小截剥皮的赤沙天河红柳枝，投入灶台大铜壶里滚水煮沸，再转炭火微温。茶汤呈浅褐色，入口甘甜带一点微涩木香，喝下两碗能清喉去沙尘、缓和干咳，还能调和塞外偏硬的井水，减少行旅腹泻。最显西荒人情味的是，补给站外槽里也会顺手兑进半桶温凉甘草茶给踏沙灵驼润口，老驼闻见甘草味便知歇脚处到了，常主动放慢脚步。此茶极重现煮现喝，若留在铁铜壶里过夜，甘草发黏且带金属腥味，补给站每日寅时必倒净旧汤刷壶重煮，从不拿隔夜茶糊弄远客。",
+      "summary_compact": "星驼商道甘泉补给站大铁壶昼夜滚煮的润肺护嗓茶，合沙坡甘草、红柳嫩枝与炒红高粱同熬，人驼共饮祛风沙燥气，过夜即弃。",
+      "content_core": "西荒星驼商道甘泉补给站立着共水石碑与定风星铁铃校音柱，石碑北侧土灶上坐着一口熏得乌亮的大铁壶，天未放亮便滚起星驼沙坡甘草茶。茶方由观星古教西漠星台的司历星祝按节候勘定，以霜降后侧挖留根的星驼沙坡甘草切片为主，佐一把嫩红柳枝，再抓两捧铁锅干焙过的赤沙耐旱红高粱炒米同煮。炒高粱既能压住大漠井水微涩的碱味，也能托暖商队空瘪的胃囊；风沙狂作的春月加重红柳清肺，深秋寒夜则多添炒米暖身。茶汤呈浅褐透亮色，闻着有熟谷与草木清甜，灌下两粗碗便能化去喉间沙尘黏痰，嗓子不再发哑。补给站守着断水免费取水的旧规，远道行商与散修随手自舀不收分文，驼夫还可将温凉茶脚倒进木槽给星驼润喉顺气。唯有一条死规矩：入夜熄灶后余汤必倾入红柳根土，绝不留宿再热，因隔夜甘草汤发闷伤脾。候车修辕时坐在铁壶边歇脚，最易听见商帮议论前路风沙改道与星台夜间指路灯讯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "星驼沙坡甘草老横根切片",
+          "赤沙耐旱红高粱干炒米",
+          "西荒红柳嫩枝梢",
+          "补给站甘泉井水"
+        ],
+        "preparation": "红高粱先下干铁锅文火焙出焦香，再与甘草片、红柳嫩枝同入大铁壶滚水煎煮两刻，随节气微调配比。",
+        "sensation": "茶汤浅褐清透，焦谷香裹着草根自然回甜，润喉化沙痰而不腻口。",
+        "limits": [
+          "茶汤须当日饮尽，隔夜发闷易滞脾胃，入夜须全数倾弃",
+          "体虚浮肿或连日多饮者不宜贪浓，宜与清水间隔服用",
+          "仅作行漠润肺护嗓日常义茶，无解毒疗伤之效"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.xingtuo_sandao_bujizhan",
-          "loc.xihuang.chisha_gudu_fang"
-        ],
-        "seasons": [
-          0,
-          1,
-          2,
-          3
+          "loc.xihuang.xingtuo_sandao_bujizhan"
         ]
       },
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 65,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -719,7 +675,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星驼沙坡甘草茶",
@@ -729,69 +685,55 @@
         {
           "key": "沙坡甘草茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "商道红柳甘草汤",
+          "key": "星驼甘草茶",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "星驼沙坡甘草干片",
-          "赤沙天河红柳去皮嫩枝",
-          "补给站净滤甘泉水"
-        ],
-        "preparation": "甘草片与红柳嫩枝入净铜壶冷水下锅，旺火煮沸后转小火煨一刻钟，滤渣温饮。",
-        "sensation": "汤色澄褐，甘味绵和夹着淡木香，咽下后咽喉沙尘干痒渐缓。",
-        "limits": [
-          "须当日现煮现饮，过夜茶汤发黏带腥味即弃用",
-          "下肢水肿或湿重腹满者忌连日浓饮甘草汤",
-          "只用于润嗓调水土，不能解剧毒或治风沙外伤"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.jinyang_dawn_cliff_tea",
       "title": "金阳赤壁晨露茶",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.jinyang_feng_jianping",
       "faction_id": "sect.xihuang.jinyang_sand_temper_pavilion",
       "alignment": "zheng",
       "importance": "A",
       "activation": "keyword",
-      "priority": 71,
+      "priority": 72,
       "realm_visibility": 1,
-      "summary_compact": "西荒金阳峰剑坪与赤原退火营常备的粗陶闷泡浓茶，取金阳赤壁晨曦茶焙制，先苦后回烈甘，可收束练枪后奔涌真气，午暑忌干嚼浓叶。",
-      "content_core": "金阳赤壁晨露茶盛行于西荒金阳淬沙枪院与熄火赤原战后绿洲退火营，专配刚烈路数的剑修与枪修收功静气。茶料取长在金阳峰向阳赤壁石缝里的金阳赤壁晨曦茶，趁破晓未晒透时采叶炭炒，冲泡不用精巧细瓷，反要用厚壁粗陶罐滚水闷上二十息，逼出饱满岩韵。茶汤橙红透亮，初入口苦得直冲舌根，待三息后喉底泛起烈而清亮的回甘，顺着任督二脉压住演武后翻腾的刚猛真气，防止热气冲顶诱发心火躁动。赤原北驿与退火营里，巡逻归营的修士多半卸甲坐在风口，慢慢喝完一陶罐，等额角细汗落定才回帐安歇。需注意的是，此茶劲道足，午后酷暑或体燥口干时绝不可直接干嚼茶叶，否则半日内易生口舌溃疡；未修真气的凡人孩童也不宜饮头道浓汤。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.jinyang_feng_jianping",
-          "loc.xihuang.xihuo_chiyuan_shayi"
+      "summary_compact": "金阳淬沙枪院与金阳峰迎客剑坪常备的粗陶闷泡浓茶，取赤壁晨曦茶配天池蜜晶红枣同闷，先苦后烈甘，收束练枪奔涌真气，午暑忌干嚼浓叶。",
+      "content_core": "瑶光天池北岸金阳峰迎客剑坪南麓，金阳淬沙枪院的弟子每逢清晓埋温热赤沙淬臂、收完百趟短枪后，总要围着清沙水亭边的炭炉倒一碗金阳赤壁晨露茶。制茶须赶在红岩赤壁晨雾未散时采老枝顶芽，摊在热砂石盘上慢焙至叶卷带焦边，装入无釉粗陶罐沸水闷泡，同时投入两枚划开皮肉的天池蜜晶红枣。蜜枣晶甜顺着热气化进浓茶，恰好折去重焙茶汤的燥涩，又不掩赤壁茶自带的硬朗劲道。闷足一刻钟启盖，汤色深如古铜，头口直冲舌根的苦意凛冽利落，咽下三息却从喉底翻出长久烈甘，顺手将练枪时散在双臂经脉的燥热真气收束归返丹田，叫人呼吸立刻沉稳下来。此茶合筑基境及久练体术者收功慢饮，午后酷暑绝不可图省事干嚼焙茶浓叶，否则易生口疮、心悸失眠；真气枯竭或内腑震伤仍须服正经疗伤丹药。来访游侠落剑入坪观摩喂招，若肯帮寒门少年抬两桶清水净手，教头多会递上一罐刚闷好的热茶，顺便点拨几手短枪立桩要诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "金阳赤壁晨曦老树茶芽",
+          "天池蜜晶红枣两枚",
+          "天池北麓清沙泉水"
         ],
-        "factions": [
-          "sect.xihuang.jinyang_sand_temper_pavilion",
-          "wy-v09-fac-006"
-        ],
-        "seasons": [
-          0,
-          2
+        "preparation": "晨雾初歇采芽摊热砂盘焙至脆卷，连同划口蜜晶红枣投入粗陶茶罐，沸泉严盖闷泡一刻钟后滤饮。",
+        "sensation": "茶汤深铜透亮，入喉焦苦锐利，三息后回甘如烈泉涌上舌底，双臂燥气渐归平稳。",
+        "limits": [
+          "午暑炎热时严禁干嚼浓焙茶叶，违者易心悸上火、口舌起疮",
+          "睡前两个时辰不宜浓饮，免扰夜息吐纳",
+          "长于练功收气稳脉，不具备补足亏空灵力或疗愈重伤之功"
         ]
       },
+      "bind_json": {},
       "match_json": {
         "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 71,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -801,7 +743,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "金阳赤壁晨露茶",
@@ -809,67 +751,62 @@
           "weight": 1
         },
         {
-          "key": "赤壁晨露茶",
+          "key": "金阳晨露茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "金阳退火茶",
+          "key": "赤壁晨露茶",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "金阳赤壁晨曦茶炭焙叶",
-          "西荒清冽山井水",
-          "厚壁粗陶闷茶罐"
-        ],
-        "preparation": "粗陶罐沸水烫热，投足量炭焙茶，滚水冲满加盖闷二十息，倾出橙红浓汤趁温缓饮。",
-        "sensation": "初口苦烈醒神，三息后喉间涌起清亮回甘，胸腹奔腾的燥热真气随之收稳。",
-        "limits": [
-          "午后酷暑忌干嚼茶叶，免致口舌生疮",
-          "未习吐纳的凡人孩童与体虚老人不宜饮头道浓汤",
-          "只能收束演武余躁，不可代替重度心火灼身静修汤药"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.wangxing_mutton_scallion_pot",
       "title": "望星沙葱铁锅药膳",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.wangxing_zhen_yeshi",
       "faction_id": null,
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 66,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "西荒望星镇星漠夜市入夜起灶的滋补大锅膳，以踏崖岩羊肋肉配望星沙葱与红柳枝慢煨，暖腹驱夜寒，病后肠胃虚弱者宜撇油喝清汤。",
-      "content_core": "望星沙葱铁锅药膳是西荒望星镇与星漠夜市每逢日落挂灯后最先飘香的热食。西荒昼热夜寒，入夜后星漠风冷刺骨，夜市灶主便架起厚底生铁大锅，将天柱踏崖岩羊带骨肋肉焯水去腥，投入掰段的赤沙红柳枝、青盐与几片干沙坡甘草，以胡杨枯枝慢火煨足两个时辰，待肉酥汤白，临出锅才撒入大把洗净切寸的望星沙葱灵蔬激出辛鲜香气。炼气散修、押运商旅与登台观星的客人们围炉分碗，先喝一口滚烫奶白羊汤，再啃软烂羊肉配烤馕，不到一盏茶工夫就能把白日晒透又入夜受凉折腾出的疲乏补回来，手脚整夜温热。此膳滋补偏厚，若是大病初愈、脾胃尚弱或素来血脂偏滞之人，夜市老摊主都会特意提醒只撇去浮油喝半碗清汤配沙葱，切莫趁夜猛啃肥肉免生积食。",
+      "summary_compact": "望星镇星漠夜市入夜起灶的凡法暖身大锅膳，以岩羊肋肉配望星沙葱、红柳枝与沙蜜瓜干慢煨，驱夜寒暖腹，病后胃弱者宜撇油喝清汤。",
+      "content_core": "日落后的望星镇与星漠夜市寒气骤降，青石长街挑起琉璃风灯，巷口几口厚底大铁锅便滋滋翻起白气，锅里炖着最聚人气的望星沙葱铁锅药膳。这道火候原是瀚海护渠与胡杨义社的水工夜巡归镇后摸索出来并传进夜市的：锅底先码一层剥皮鲜红柳枝托肉防焦，放进切大块的踏崖岩羊肋肉，倒井水滚撇浮沫，下大把刚拔的细嫩望星沙葱，出锅前再丢进几片晒干的瀚海沙蜜灵瓜干吊清甜、化羊脂油腻。掀开木盖，沙葱清辛混着淡淡瓜甜扑满半条灯街，汤色奶白不浊，肋肉一扯脱骨，喝两口热汤，自胃底散出的暖意很快通到冻僵的指尖，最宜赶完星漠夜路或守完暗渠的人补足脚力。此膳属温厚凡法食补，抵得住大漠夜风，化不开真元冻伤；大病初愈或肠胃偏弱者切忌直接大嚼肥肋，嘱咐灶主撇净上层浮油、舀清汤泡热饼便刚好。围着铁锅矮凳拼桌吃肉，常能听见陨铁客与护渠汉子闲聊星桥登临规矩与近夜星尘铁砂动向。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "踏崖岩羊带骨肋肉",
+          "西荒鲜拔望星沙葱",
+          "瀚海沙蜜灵瓜干薄片",
+          "去皮鲜红柳垫锅枝"
+        ],
+        "preparation": "红柳枝铺铁锅底防焦，入岩羊肋肉焯水慢煨两个时辰，临起锅投望星沙葱与沙蜜灵瓜干微滚提鲜解腻。",
+        "sensation": "汤色澄白泛葱绿，肉软脱骨，沙葱清辛里藏着一丝瓜干甘爽，下肚后遍体回暖。",
+        "limits": [
+          "病后肠胃虚弱者须撇尽汤面羊油，只饮清汤佐干饼，切忌贪食肥肉",
+          "伏暑酷热白昼不宜多吃，免生内燥口渴",
+          "仅能驱散大漠夜寒与补充体力，不可治疗阴寒法术所致经脉冻伤"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.wangxing_zhen_yeshi",
-          "loc.xihuang.wangxing_guanxingtai_qun"
-        ],
-        "seasons": [
-          2,
-          3
+          "loc.xihuang.wangxing_zhen_yeshi"
         ]
       },
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 66,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -879,7 +816,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "望星沙葱铁锅药膳",
@@ -887,72 +824,57 @@
           "weight": 1
         },
         {
-          "key": "沙葱铁锅药膳",
+          "key": "望星沙葱锅",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "星漠沙葱羊汤",
+          "key": "沙葱岩羊药膳",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "fanfa",
-        "ingredients": [
-          "天柱踏崖岩羊肋肉",
-          "望星沙葱灵蔬",
-          "赤沙红柳枝、沙坡甘草与塞外青盐"
-        ],
-        "preparation": "岩羊肉冷水焯净，配红柳枝与青盐入厚底铁锅慢煨两个时辰至汤白肉酥，起锅撒入鲜望星沙葱略焖。",
-        "sensation": "汤浓不膻，沙葱辛鲜提味，热汤落腹立时驱走戈壁夜寒，浑身回暖踏实。",
-        "limits": [
-          "大病初愈或肠胃积弱者须撇油喝清汤，忌夜食厚腻肥肉",
-          "夏季伏天燥热者不宜连夜进补，免致上火生疹",
-          "忌以野死病羊充数，夜市摊主须留牧户宰杀凭证备查"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.xihuang.danxia_pomegranate_fire_brew",
       "title": "丹霞火髓石榴醪",
+      "category": "pill_medicine",
       "region": "xihuang",
       "location_id": "loc.xihuang.shenhuo_wenquan_tangjie",
       "faction_id": "sect.xihuang.shenhuo_bailian_main",
       "alignment": "zhongli",
       "importance": "B",
       "activation": "keyword",
-      "priority": 68,
+      "priority": 62,
       "realm_visibility": 2,
-      "summary_compact": "西荒神火城匠师出炉泡汤后佐餐的红宝石果醪，以火髓石榴配温泉石花菜同酿，补火行元气而压燥热，炼气新手多饮易经脉发胀。",
-      "content_core": "丹霞火髓石榴醪是西荒神火百炼坊炼器师与力工温泉街老汤客偏爱的一味佐餐灵醪。神火城地火长燃，匠师连日守炉打铁极耗火行真气与体液，若单饮烈酒容易燥上加燥，温泉街酒肆便创出这味果醪：将成熟的丹霞火髓石榴剥取饱满朱红果粒，轻轻压汁保留果肉清香，混入洗净切碎的神火温泉石花菜胶质与淡麦曲，置于微温石室缓酿四十九日。成醪色泽如红宝石般透润，入口先是石榴酸甜烈香，咽下后火髓暖气迅速补回守炉耗散的元气，石花菜微凉润泽的胶质又紧随其后护住咽喉与脉络，使人通体舒泰而不口干。此醪灵力充沛，最合筑基后期至金丹修士及常年淬体打铁的匠师泡汤后小酌一二两；炼气境新手或未修火行吐纳者贪饮半杯以上，往往半刻便面红耳热、经脉鼓胀，须立刻停盏喝凉开水缓气。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.shenhuo_wenquan_tangjie",
-          "loc.xihuang.shenhuo_cheng_bailianfang",
-          "loc.xihuang.qiandeng_shiku_shoudengxiang"
+      "summary_compact": "神火百炼坊匠师于力工温泉街泡汤佐餐的玄法果醪，合火髓石榴、温泉石花菜与沙坡甘草慢酿，补火行元气而压燥，炼气新手多饮易胀脉。",
+      "content_core": "神火百炼坊地火主炉每日歇锤后，灰头土脸的锻师与云舟木匠常结伴走进神火城力工温泉街，洗透一身铁屑烟灰，再倚着热茶壁廊要一盅丹霞火髓石榴醪。酿法由百炼坊历代炉首传下，选丹霞赤壁向阳坡熟透裂口的火髓石榴，手剥红籽轻轻捣汁，兑入温泉石壁采下的脆嫩石花菜，再浸入切片星驼沙坡甘草老根，装进细砂陶瓮搁在温泉暖汽窖中缓酿两月。石花菜的清凉胶质裹住石榴炽热火息，甘草则把两股药性调得圆顺不冲。启瓮斟入厚口小瓷盅，醪液浓红亮泽，入口酸甜微带汽泡脆感，滑入丹田后散开一团温润火元，能替金丹匠师补回守炉耗损的火行元气，又不会勾起焦躁炉火气。此醪药力偏厚，属玄法火行佳酿，金丹境每晚浅酌一盅为度，不可与烈烧混饮；炼气新手若是贪嘴多喝两口，火元壅滞经脉，极易鼻热发胀。在壁廊里替老匠师顺手添一壶白水、陪听半段说书，往往能聊出坊中凡铁灵金炉谱的门道，甚至托人引荐验看随身受损兵器。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "ingredients": [
+          "丹霞赤壁熟裂火髓石榴籽",
+          "神火城天然温泉石花菜",
+          "星驼沙坡甘草老横根"
         ],
-        "factions": [
-          "sect.xihuang.shenhuo_bailian_main",
-          "wy-v09-fac-018"
-        ],
-        "seasons": [
-          2,
-          3
+        "preparation": "火髓石榴手剥轻捣取原汁，同洗净石花菜与甘草片入砂陶瓮，置于温泉余汽暖窖中避光缓酿六十日。",
+        "sensation": "醪汁深红凝亮，微带细密果泡，入口甘酸清润，咽下后丹田泛起平稳火暖而不焦渴。",
+        "limits": [
+          "金丹修士每日至多饮一小盅，切忌与高度烧酒同席混喝",
+          "炼气新手仅可浅尝一两口解味，多饮易致火气顶脉、经络发胀",
+          "重在调补守炉耗损的火行元气，无法平复走火入魔的狂暴灵火"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 68,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -962,7 +884,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "丹霞火髓石榴醪",
@@ -972,64 +894,51 @@
         {
           "key": "火髓石榴醪",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "神火石榴灵醪",
+          "key": "丹霞石榴醪",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "ingredients": [
-          "丹霞火髓石榴鲜粒",
-          "神火温泉石花菜",
-          "西荒淡麦曲与山泉水"
-        ],
-        "preparation": "火髓石榴压汁不去细络，与温化后的石花菜胶、淡麦曲入温石室缓酿四十九日，滤出红亮果醪。",
-        "sensation": "酸甜鲜冽，喉润而不干，入腹先涌一股暖热火元，随即被温润凉意稳住，疲劳顿消。",
-        "limits": [
-          "炼气境新手贪饮半杯以上易经脉发胀、面红耳热",
-          "须待泡汤出浴拭干后再慢酌，禁在滚烫汤池中畅饮免致眩晕",
-          "石榴籽硬涩带火毒，压汁时忌碾碎果核"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.qinglian_lotus_medicated_congee",
       "title": "青莲净瘴药粥",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.qinglian_water_town",
       "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 75,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "南蛮青莲水镇渡口与净瘴灯巡队晨出常食温软药粥，以净瘴水莲莲子配少许苦根熬煮，化湿闷挡轻瘴，不代重毒解药。",
-      "content_core": "青莲净瘴药粥是南蛮青莲水镇沿河早市与灵渊青莲宗净瘴灯巡队清晨出门前的寻常早膳。灶上用当地软香新稻作底，投入去芯的青莲净瘴水莲莲子与切碎的鲜嫩莲梗，再撒入极少许晒干碾细的免诊清暑苦根末，借竹柴缓火熬到米粒开花、汤面泛起淡青润光。南蛮春夏水汽蒸腾，河岸林边晨雾里常夹杂湿热轻瘴，过路脚夫、采药人与巡灯弟子一早吃上一碗温热药粥，清甜里透出的一线微苦立时化开胸口湿闷，稳护脾胃与肺气，寻常湿岚轻瘴便不易钻进身子。青莲水镇的老粥铺讲究留一锅给渡口无钱买药的远行穷客平价盛碗，绝不抬价惜米。需牢记的是，药粥只起日常防轻瘴、祛湿暑之效，若要深入毒虫密集的老林深泽，或已中蛇瘴剧毒，仍须按医嘱服食专方避瘴丹与解毒药剂，切不可仗着喝过早粥就孤身涉险。",
+      "summary_compact": "青莲水镇渡口与净瘴灯巡队晨出常食的凡法药粥，以翠江青香米、净瘴水莲老莲子与苦根熬煮，化湿闷挡轻瘴，不代重毒解药。",
+      "content_core": "寅末卯初，青莲水镇的岔湾还笼着乳白水雾，莲叶茶棚与渡口早摊已挂起明价竹牌，砂锅里咕嘟作响的便是青莲净瘴药粥。灵渊青莲宗的净瘴灯巡弟子每日泛舟提灯清雾前，多在埠头喝上一大碗定脾护气。粥底选用翠江梯田青香米，配秋收晒存的青莲净瘴水莲老莲子，依宗规只采老熟莲子与晨间将谢外瓣，绝不挖毁池中主藕；再切两薄片山间苦根同入宽口瓦锅，小火熬到米粒绽开却仍清润不糊，起锅前撒入两片鲜莲外瓣借热气逼出冷香。盛入白瓷碗中，粥面泛着淡淡浅青，入口软滑微苦，咽下很快透出莲子清甘，能把南蛮晨雾压在胸口的湿闷化开，挡住河湾浅层轻瘴引起的头晕倦怠。此粥属凡法日用食疗，对深沼剧毒与蚀骨重瘴无能为力，中重毒仍须立服专方解药；脾胃虚寒者忌放凉再食，趁热配一碟脆姜芽更妥帖。外域旅人趁早赴渡口喝粥，常能撞见刚收灯归岸的巡河弟子，打听今日翠江哪段航道最先放行免费竹筏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "青莲净瘴水莲老莲子与将谢外瓣",
+          "翠江梯田青香米",
+          "南蛮山野清苦根薄片",
+          "青莲岔湾清晨井泉"
+        ],
+        "preparation": "青香米淘净配老莲子、苦根入瓦锅小火慢熬至粒绽不糊，离火前落入鲜莲外瓣盖焖半刻。",
+        "sensation": "粥体浅青温软，清苦莲香先醒神，回味甘润，食后胸口湿滞顿轻。",
+        "limits": [
+          "仅可化湿闷与抵御浅水轻瘴，不可代替深林重毒或蚀骨瘴气的解毒丹药",
+          "脾胃偏寒者须趁热食用，放凉后苦寒偏重易致腹鸣",
+          "熬粥取材严守水莲采约，绝不以活藕入锅"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.qinglian_water_town",
-          "loc.nanman.cuijiang_terraced_waterlanes"
-        ],
-        "factions": [
-          "sect.nanman.qinglian_miasma_lamp_patrol",
-          "wy-v09-fac-007"
-        ],
-        "seasons": [
-          0,
-          1
-        ],
-        "solarTerms": [
-          6,
-          8
+          "loc.nanman.qinglian_water_town"
         ]
       },
       "match_json": {
@@ -1037,8 +946,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 75,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1048,7 +957,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青莲净瘴药粥",
@@ -1058,64 +967,50 @@
         {
           "key": "青莲药粥",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
           "key": "净瘴莲子粥",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "青莲净瘴水莲莲子与嫩梗",
-          "免诊清暑苦根微末",
-          "南蛮早香稻米与活溪水"
-        ],
-        "preparation": "莲子去苦芯与新稻同下陶锅文火熬至米烂，临起锅前下嫩莲梗与一撮苦根末略搅即成。",
-        "sensation": "粥稠清香，初尝米甜莲糯，尾韵带一丝清苦，胸口湿热闷气随热汗轻散。",
-        "limits": [
-          "仅防湿热轻瘴与暑闷，不能替代深泽重瘴避瘴丹或蛇毒解药",
-          "苦根末切忌多放，过量则味苦伤胃、致人腹泻",
-          "脾胃大寒滑泄者应去苦根，仅食白莲糯粥"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.baihua_nectar_amber_brew",
       "title": "丹穴百花回春蜜酿",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.danxue_honey_orchard",
       "faction_id": "sect.nanman.danxue_amber_apiary_sect",
       "alignment": "zheng",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 80,
       "realm_visibility": 1,
-      "summary_compact": "南蛮丹穴百花酿蜜院以灵蜂余蜜自然发酵的澄黄蜜酿，温润补回损耗生机与奔波疲乏，严禁熏巢夺蜜，忌滚水冲兑。",
-      "content_core": "丹穴百花回春蜜酿是南蛮百花回春蜜林坞与丹穴百花酿蜜院闻名四域的柔和灵酿。每年芒种药香浓前后，栖居林坞的丹穴百花灵蜂群采尽回春蜜藤花与百药山花，酿成金黄澄澈的头茬灵蜜。酿蜜院世代严守采蜜留巢铁规：只取蜂群主动让出、封盖满盈的余蜜三成，留足七成给蜂群育雏越冬，绝不点烟熏巢或惊扰蜂王。取出的灵蜜不经烈火煎煮，只兑入清甜山涧泉水装进素陶瓮，借谷中清风与天然花酵母静置酿满百日，便得琥珀色低度蜜酿。筑基修士长途行旅、救疫守夜或消耗过多灵力后，慢饮一小盏，暖甜药气顺着四肢温和化开，可稳补损耗生机、舒展沉重疲乏，凡人老幼浅尝半匙也能安睡养颜。此酿极畏高温，严禁用滚烫沸水冲兑或火上直烧，否则回春花韵尽毁、仅余甜酸水味；每坛开封后须阴凉覆布，十日内饮完为佳。",
+      "summary_compact": "丹穴百花酿蜜院取灵蜂余蜜配莲叶清瘴茶冷浸发酵的灵法蜜酿，温润补生机与解疲乏，严禁熏巢夺蜜，忌滚水冲兑。",
+      "content_core": "丹穴药谷东侧的百花回春蜜林坞四季花潮不断，丹穴百花酿蜜院的修者与百族蜂农共生于林间，每年依花期移箱酿成丹穴百花回春蜜酿。采蜜铁戒刻在坞口木牌上：入林禁明火艾烟，严禁熏巢驱蜂，摇蜜必在巢脾留足四成余蜜作蜂群过冬口粮。取下的成熟百花灵蜜不经煎熬，只用冷水慢浸好的莲叶清瘴茶液按比例调匀，注入阔口青釉坛置阴凉岩洞自然起酵，借荷叶微苦收住百花浓甜，兼带一缕散湿清气。开坛时澄黄如凝珀，花香层叠清扬，抿一口温润顺喉，疲乏酸沉的四肢与久行损耗的生机很快缓过气来，筑基修士灵力干涩时浅饮半杯尤为受用，青鸾百药城亦常收它作和丸药引。切忌以滚沸开水冲兑，高温会烫死鲜活花灵，令蜜酿发酸失韵；炼气旅人宜取半匙兑凉泉慢饮，且此酿长于养元回力，不能接骨止血或解烈性奇毒。外客若入坞前自觉熄灯灭香、帮蜂农挪移花季木箱，常能以百药城平价买走一扁陶瓶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "百花回春蜜林坞灵蜂成熟余蜜",
+          "莲叶清瘴茶冷浸茶液",
+          "丹穴向阳花谷天然花酵"
+        ],
+        "preparation": "恪守留四成蜂粮之戒摇取余蜜，与冷浸莲叶清瘴茶液调匀入青釉坛，于阴凉石窟自然缓酵两月澄清。",
+        "sensation": "液色澄黄透亮，花香与荷叶清气相叠，入口丝滑清甜，后韵爽净，周身倦乏渐消。",
+        "limits": [
+          "严禁以滚水冲泡或入锅久煮，高温会毁去花灵令蜜酿变酸",
+          "炼气境与凡人宜取半匙兑凉山泉水稀释饮用，免甜润壅气",
+          "重在温补生机与舒缓疲乏，不可替代外伤止血丹或解毒圣药"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.danxue_honey_orchard",
-          "loc.nanman.danxue_herb_drying_terrace",
-          "wy-v07-geo-017"
-        ],
-        "factions": [
-          "sect.nanman.danxue_amber_apiary_sect",
-          "wy-v09-fac-016"
-        ],
-        "seasons": [
-          0,
-          1
-        ],
-        "solarTerms": [
-          8
+          "loc.nanman.danxue_honey_orchard"
         ]
       },
       "match_json": {
@@ -1123,8 +1018,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 82,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1134,7 +1029,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "丹穴百花回春蜜酿",
@@ -1144,68 +1039,56 @@
         {
           "key": "百花回春蜜酿",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "丹穴百花蜜酿",
+          "key": "丹穴蜜酿",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "丹穴百花灵蜂三成余蜜",
-          "回春蜜藤花瓣露",
-          "丹穴山涧清泉水"
-        ],
-        "preparation": "取封盖余蜜兑山泉入素陶瓮，借自然花酵阴凉静酿百日，滤净蜜蜡后封入细颈青陶壶。",
-        "sensation": "蜜香清透带淡淡果酸，入口柔滑不腻，腹中渐起温和生机，周身倦意徐徐化开。",
-        "limits": [
-          "严禁熏烟夺巢取蜜，违者遭酿蜜院与百草药王谷共拒",
-          "忌滚水冲兑或架火烧煮，高温会毁去回春药性",
-          "湿痰壅盛或消渴症患者不宜频饮"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.qingluan_ember_ginger_broth",
       "title": "青鸾赤姜祛湿药膳",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.qingluan_pass_market",
       "faction_id": "sect.nanman.baiyao_free_clinic_hall",
       "alignment": "zheng",
       "importance": "B",
       "activation": "keyword",
-      "priority": 64,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "南蛮青鸾渡关东市梅雨季常食温补汤膳，用青鸾赤皮药姜与灵鹿甘蕨草同炖，发微汗散山岚湿寒而不燥喉，阴虚盗汗者宜减姜量。",
-      "content_core": "青鸾赤姜祛湿药膳是南蛮青鸾渡关东市与药王义诊堂雨季门前最暖人的平价药膳。南蛮春夏多连绵透骨山雨，采药人与过关散修涉溪钻林归来，常觉腰膝酸重、胃口泛凉。摊主将洗净带皮拍松的青鸾岭赤皮药姜，同焯去青涩的灵鹿甘蕨草嫩茎、几块走地山鸡骨或菌菇一起放进土陶罐，慢火滚出金红微辣的清汤。赤皮药姜辛温发汗却不呛喉，灵鹿甘蕨草的柔甜汁水恰好裹住姜辣，趁热连汤带菜吃下一大碗，额角与脊背随即透出一层舒坦微汗，关节里的山岚潮寒便散去大半。药王义诊堂的大夫常嘱咐来客：淋雨受湿后喝一碗最对症，且饭后半刻莫急着迎冷风；若是本就阴虚火旺、夜间易盗汗或咽喉红肿者，点膳时应嘱厨人减半药姜，只多取甘蕨草清汤温饮。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.qingluan_pass_market",
-          "loc.nanman.linglu_spring_rest"
+      "summary_compact": "青鸾渡关东市梅雨季常食的凡法祛湿汤膳，用青香米油托底炖青鸾赤皮药姜与灵鹿甘蕨草，发微汗散山岚湿寒而不燥喉，阴虚盗汗者宜减姜量。",
+      "content_core": "横断万药岭梅雨连绵时，青鸾渡关东市的公秤长棚下总是雾气沾衣，西荒来的驼客刚踏进南蛮最容易关节发沉。棚边热汤灶便依青鸾百药城药王义诊堂贴出的惠民方子，日日现炖青鸾赤姜祛湿药膳。灶手不拿白水硬煮，先用翠江梯田青香米慢滚出清薄柔滑的米油汤底，再把洗净切片的青鸾赤皮药姜与鲜采灵鹿甘蕨草嫩芽投进去，文火再煨一刻。有了青香米油护住咽喉，赤皮药姜那股辛暖不再呛嗓灼胃，甘蕨草的柔甜更把药气引向肩背四肢。趁热喝完一陶碗，额头与后背很快渗出一层细密微汗，淋雨涉岭攒下的山岚湿寒随之散开，身子轻快不少。此膳为凡法雨季常补，阴虚盗汗、口干舌红或风热外感者须嘱咐摊主减半姜片；若已染重寒湿痹或瘴疟高热，不可光靠汤膳硬扛，须早赴药王义诊堂领竹签诊治。在雨棚下同西荒商队拼桌喝汤，常能顺道打听两域铁器果干的公秤换价。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "青鸾赤皮药姜鲜片",
+          "灵鹿甘蕨草嫩芽",
+          "翠江梯田青香米清米油",
+          "万药岭山泉"
         ],
-        "factions": [
-          "sect.nanman.baiyao_free_clinic_hall"
-        ],
-        "seasons": [
-          0,
-          1
+        "preparation": "青香米先煮取清润米油作底，入切薄的赤皮药姜与灵鹿甘蕨草文火慢炖一刻，微沸即盛。",
+        "sensation": "汤汁淡黄微稠，姜香辛暖顺口，米油滑润护嗓，饮毕额背微汗舒畅。",
+        "limits": [
+          "阴虚盗汗、舌红少津或热症在身者应减半姜量或暂忌饮用",
+          "喝后发微汗须避当风直吹，免受二次寒邪",
+          "属雨季食疗祛湿汤膳，重症湿痹与瘴疟须赴义诊堂对症用药"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 64,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1215,7 +1098,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青鸾赤姜祛湿药膳",
@@ -1223,74 +1106,57 @@
           "weight": 1
         },
         {
-          "key": "赤姜祛湿药膳",
+          "key": "青鸾赤姜汤",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "青鸾赤姜蕨汤",
+          "key": "赤姜祛湿药膳",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "青鸾岭赤皮药姜",
-          "灵鹿甘蕨草嫩茎",
-          "南蛮山野菌菇与净泉水"
-        ],
-        "preparation": "赤皮药姜带皮拍松入陶罐先煮出辛香，再下焯净的甘蕨草与鲜菌滚沸一刻钟，加少许细盐趁热盛碗。",
-        "sensation": "汤味辛甜柔和，不呛喉管，落腹暖意透背，微汗一出便觉四肢轻快。",
-        "limits": [
-          "阴虚盗汗、咽喉肿痛或目赤燥热者须减半姜量",
-          "热饮发微汗后半刻忌吹冷穿堂风，免再度受凉",
-          "只祛山岚表湿，不治沉疴寒毒或经脉淤损"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.shengchun_ancient_tea_infusion",
       "title": "生春古树青露茶",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.qingluan_cloud_post_hall",
       "faction_id": "sect.nanman.baicao_yaowang_main",
       "alignment": "zheng",
       "importance": "A",
       "activation": "keyword",
-      "priority": 76,
+      "priority": 72,
       "realm_visibility": 2,
-      "summary_compact": "南蛮百草药王谷以春分古茶树自落青露嫩芽轻浸的清心灵茗，抚平急躁火气、理顺卡顿杂念，年产极稀，只待有缘客清饮一盏。",
-      "content_core": "生春古树青露茶出自南蛮丹穴万年茶树灵脉庇佑下的万灵生春谷，亦偶见于百药城四海云驿分馆待客清室。每年春分万灵苏前后，树冠垂落带着灵露的生春青茶露芽，百草药王谷弟子只以素布承接树灵自赠的落芽，绝不攀枝硬掐。鲜芽阴干微焙后，须借山涧活泉烧至蟹眼微沸即离火，入白瓷盖碗轻浸十息。茶汤碧绿明澈，茶雾散开时隐隐有雨后古林草木清气。金丹及以下修士若因闭关急躁、医案久思不解或与人争执而生出浮火，在古茶树荫下静饮一盏，杂念便会随着清香渐渐沉静，原本缠成死结的念头多能顺出头绪。正因芽叶全凭古树心意自落，年产不过数斤，药王谷立规只供有缘过客或奔忙救疫的医修现场清饮一盏，严禁整罐打包转售，也绝不拿来换取重宝人情。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.qingluan_cloud_post_hall",
-          "secret.nanman.shengchun_equinox_market",
-          "wy-v07-geo-017"
+      "summary_compact": "百草药王谷以春分古茶树自落青露嫩芽配断云岭雾崖茶引泡的玄法灵茗，于百药城四海云驿分馆待有缘客清饮，抚平急躁火气、理顺杂念。",
+      "content_core": "青鸾百药城西街的四海云驿分馆兼设问道社茶楼，楼上靠窗小案偶有百草药王谷丹房与神农残方院送来的蜡封竹筒，里面珍藏着生春古树青露茶。每年春分清晓，谷中弟子遵采三留七古律，在丹穴百年古茶树下铺净布承接晨风自然吹落的青露嫩芽，绝不伸手掐折活梢，一年所得不过寥寥数两。因嫩芽娇嫩易散气，茶执事点茶前必先用竹炭慢焙的断云岭雾崖茶温盏铺底，再以刚起蟹眼的山泉轻浸嫩芽十息即出汤，借崖茶沉稳炭香托出古芽清气。茶汤澄作嫩春碧色，雾气飘着湿润青苔与新叶幽香，啜下满口轻灵，能将金丹修士冲击瓶颈时攒下的急躁心火缓缓平伏，把缠绕不休的杂念理清几分。此茶不标灵石价码，只待在茶楼辨药清谈中拿出真知灼见或呈上外域实证药记的有缘客清饮一盏，不论正魔出身。须知它只助静心明神，不能凭空推升修为，也化不去深结已久的心魔；沸水滚泡则会烫伤芽灵，徒留涩味。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "ingredients": [
+          "百草药王谷春分自落古树青露嫩芽",
+          "断云岭雾崖茶竹炭老叶底引",
+          "丹穴晨汲活泉水"
         ],
-        "factions": [
-          "sect.nanman.baicao_yaowang_main",
-          "wy-v09-fac-016"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          3
+        "preparation": "先以断云岭雾崖茶温润青瓷盏作底引，再投自落青露嫩芽，以蟹眼初沸泉水轻浸十息即滤出清饮。",
+        "sensation": "汤色澄碧如初春溪水，苔露幽香入鼻，口感清润无滞，饮毕烦躁杂念徐徐平落。",
+        "limits": [
+          "年产极稀不售斤两，仅于问道社茶楼待有缘客单盏清饮",
+          "忌用滚沸老水久闷，违者芽灵散失、茶汤转苦涩",
+          "善平急躁火气与理顺杂念，无法强破境界瓶颈或根除深重执念心魔"
         ]
       },
+      "bind_json": {},
       "match_json": {
         "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 76,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1300,7 +1166,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "生春古树青露茶",
@@ -1308,72 +1174,62 @@
           "weight": 1
         },
         {
-          "key": "古树青露茶",
+          "key": "生春青露茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "万灵生春青茶",
+          "key": "古树青露茶",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "ingredients": [
-          "春分树灵自落生春青茶露芽",
-          "丹穴山涧活泉水"
-        ],
-        "preparation": "泉水烧至蟹眼微沸即离火，白瓷盖碗轻浸十息出汤，禁久闷沸滚免烫老嫩芽。",
-        "sensation": "茶汤碧润鲜活，古木清气直沁肺腑，心头急躁与卡顿杂念随之松开。",
-        "limits": [
-          "只接古树自落露芽，严禁攀折活枝采青",
-          "年产极稀，只待客现场清饮一盏，绝不整罐兜售",
-          "茶效偏静心解郁，不能凭此强行破境"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.caiyun_five_herb_rice_feast",
       "title": "彩云五色药草糯饭",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.caiyun_ten_tribes_street",
       "faction_id": "sect.nanman.bonfire_flute_wanderers",
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 65,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "南蛮彩云十族坊街节庆现蒸五色药香糯饭，以五色染饭草与银背香艾取汁浸蒸，健脾醒胃兼驱蚊虫，糯米顶饱忌冷食过量。",
-      "content_core": "彩云五色药草糯饭是南蛮彩云十族坊街春分花鼓祭与彩云芦笙对歌定情俗里最喜庆的时令药膳。各寨阿婆采回新鲜彩云五色染饭草，洗净捣出青红黄白紫五色草汁，再在蒸笼底层垫上晒过半日的潭畔银背香艾，把浸满草汁的山糯米分格入竹甑，架在火塘上慢蒸出锅。掀开竹盖时五色分明、草香与艾香扑面而来，食客常手捏成团配烤菌干或山椒同吃。此饭借五色草木温润脾胃，还能在盛夏山林露宿时借体表淡淡草艾气减少蚊蚋毒虫叮咬，很受往来南蛮的炼气散修与凡人旅商欢迎。十族乡老总会顺口提醒远方客：糯米饭看着清爽却极顶饱，热吃香软易化，放凉后米粒变硬极难克化，孩童与原本脾胃积食之人切莫图新鲜连吃几大团冷饭，更不可在吃撑后急着下溪游水。",
+      "summary_compact": "彩云百族邦十部花街与炽火芦笙社节庆现蒸的五色药香竹筒糯饭，用青冥萤节灵竹与五草浸蒸，健脾醒胃兼驱蚊蚋，糯米顶饱忌冷食过量。",
+      "content_core": "彩云百族邦十部花街三里长廊逢节便鼓声不断，竹筒染饭坊前木笼白汽腾腾，龙凤同春潭畔的炽火芦笙社燃起火坪迎客时，也总蒸上满满几架彩云五色药草糯饭。各部巧手将山坡糯米分浸在枫叶黑汁、密蒙花黄、苏木绛红、蓝草青紫与银背香艾碧汁里过夜，待米粒吸透药草色泽，装入依十伐补七古约采下的新鲜青冥萤节灵竹筒，芭蕉叶塞口上炭架慢蒸。竹节内壁蓄满的微甜竹沥随热气渗进饭芯，剖开竹筒那一刻，五色糯米晶亮弹韧，艾香混着清甜竹气四溢。趁热抓食可健脾醒胃，叫湿热天里没胃口的行客吃得舒坦，吃完体表留着淡淡药草余香，夜间绕火坪听芦笙也不易招寻常蚊蚋叮咬。此饭属凡法风物药膳，防得住山野蚊虫，却挡不了有毒灵虫；糯米黏实顶饱，切忌放冷硬吞或深夜贪食过量，以免积食腹胀。旅人在花街接住一首对歌，或随炽火芦笙社铜管火调拍掌起舞，常能获赠一节刚破开的滚烫竹筒饭。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "青冥萤节灵竹新鲜竹筒",
+          "五色染饭药草与银背香艾汁",
+          "南蛮山坡圆粒糯米",
+          "鲜芭蕉封口叶"
+        ],
+        "preparation": "糯米分浸五色草木与香艾鲜汁一夜，沥水填入青冥萤节灵竹筒，封芭蕉叶架木炭慢蒸至竹沥透入米芯。",
+        "sensation": "五色分明油亮，艾草清香裹着甘润竹沥，入口软韧带回甜，食后脾胃安暖。",
+        "limits": [
+          "糯米黏实顶饱，须趁热适量食用，切忌冷食过量导致积食腹胀",
+          "所散艾香仅驱寻常山野蚊蚋，无法防范灵智毒虫与荒兽",
+          "伐竹须守十伐补七乡约，不得滥砍嫩笋幼竹"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.caiyun_ten_tribes_street",
-          "loc.nanman.caiyun_bonfire_plaza"
-        ],
-        "factions": [
-          "sect.nanman.bonfire_flute_wanderers"
-        ],
-        "seasons": [
-          0,
-          1
-        ],
-        "solarTerms": [
-          3
+          "loc.nanman.caiyun_ten_tribes_street"
         ]
       },
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 65,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1383,7 +1239,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "彩云五色药草糯饭",
@@ -1393,71 +1249,59 @@
         {
           "key": "五色药草糯饭",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "南蛮五色药饭",
+          "key": "彩云五色糯饭",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "彩云五色染饭草鲜汁",
-          "潭畔银背香艾",
-          "南蛮山坡软糯米"
-        ],
-        "preparation": "糯米分五份以各色草汁浸泡两时辰，竹甑底铺银背香艾，分格旺汽蒸熟趁热食。",
-        "sensation": "米粒软韧油亮，草木清香夹着淡淡艾气，下肚饱腹暖胃，周身带微香防蚊。",
-        "limits": [
-          "糯米性黏顶饱，放冷变硬难克化，孩童与积食者忌冷食贪多",
-          "仅驱寻常林间蚊蚋，对毒蜂妖虫无效",
-          "须用鲜草现捣取汁，禁以矿石颜料冒充染色"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.nanman.honglian_lychee_ember_wine",
       "title": "赤崖暖潮丹荔烧",
+      "category": "pill_medicine",
       "region": "nanman",
       "location_id": "loc.nanman.honglian_redcliff_tavern",
       "faction_id": "sect.nanman.honglian_port_escort_court",
       "alignment": "mo",
       "importance": "B",
       "activation": "bound",
-      "priority": 68,
+      "priority": 62,
       "realm_visibility": 1,
-      "summary_compact": "南蛮红莲无羁谷赤崖酒肆招待归港水手的果香烈烧，以南港暖潮丹荔配百药陈皮老茶砖同酿，驱海风湿冷，出海值夜前禁饮。",
-      "content_core": "赤崖暖潮丹荔烧是南蛮红莲无羁谷赤崖酒肆与归墟南港海贸船行会最对水手胃口的归港酒。酒肆在初夏收来饱满的南港暖潮丹荔，去壳去核连汁带肉入缸初酵，再切进几片陈年百药陈皮老茶砖增香压腻，以红泥小灶单锅蒸馏出澄亮烈烧。刚从咸湿海雾里靠岸的水手与散修推门坐下，斟上一小海碗，荔枝的清甜果香先扑上来，紧接着陈皮老茶的微辛顺着胸膛烧下去，不到半刻就能逼出钻进筋骨缝里的潮冷海湿，喝完神思依旧爽利，不似劣酒那般发闷上头。红莲无羁谷南港船契堂虽向来性子豪爽，在饮酒一事上却卡着一条硬规：归港歇息尽可痛快对饮，凡当夜排班值守桅楼、掌舵出港或检修云舟水密舱的船工，出航前四个时辰一概禁沾赤崖暖潮丹荔烧，违者立扣当航押金。",
+      "summary_compact": "红莲无羁谷赤崖酒肆招待归港水手与游侠的果香烈烧，合暖潮丹荔、陈皮老茶砖与听礁芦根同酿，驱海风湿冷，出海值夜前禁饮。",
+      "content_core": "归墟南港东侧红莲赤崖半腰，红莲无羁谷赤崖酒肆四面迎风，炭烤海鱼的焦香总伴着赤崖暖潮丹荔烧的酒雾往崖外飘。此烧原是红莲无羁谷南港船契堂替远航护船归来的门人、水手与外海游侠预备的压惊灵法烧酒。酿坊选南港暖潮催熟的厚肉丹荔去核捣醅，掺入碾碎的百药陈皮老茶砖，下甑前再兑进霜降后采掘的翠江听礁芦根清煎汁。芦根清肺生津，正好化去丹荔积郁的甜燥，叫咸风吹哑嗓子的船工喝着顺畅；两度过甑后酒液亮如红茶，初闻是熟荔枝的鲜润果甜，吞落却腾起一股干脆烈劲，配着焦香烤鱼很快把钻进骨缝的海风湿冷逼出体外。酒肆门框刻着船契堂铁律：唯有收锚归港、交完水文簿后方许开坛畅饮，凡明日要出海或当晚值夜掌舵者一滴不售，违者停发护航船契。炼气宾客宜就着热鱼汤慢抿，莫逞强干碗。同靠在暗礁水文图下独酌的老船长分一壶丹荔烧，常能讨来避开外海诡潮的偏航老话。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "归墟南港暖潮鲜丹荔",
+          "百药陈皮老茶砖碎末",
+          "翠江听礁芦根清煎汁"
+        ],
+        "preparation": "丹荔去核捣醅拌陈皮老茶砖碎末，调入翠江听礁芦根汁封坛起酵，两度慢火过甑取中段果香烈烧。",
+        "sensation": "酒色赤金透亮，荔枝甜香融着陈皮老韵，入喉爽烈不呛肺，四肢海湿寒气立消。",
+        "limits": [
+          "出海登船前与当夜值班掌舵者严禁饮用，酒肆凭船契堂班次核验拒售",
+          "炼气境修士与酒量浅者须佐热汤慢饮，忌空腹连灌",
+          "专于驱散海风湿冷与安神解乏，不能化解深海毒瘴或水兽寒毒"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.honglian_redcliff_tavern",
-          "loc.nanman.guixu_south_port",
-          "loc.nanman.nangang_sailor_stele_quay"
-        ],
-        "factions": [
-          "sect.nanman.honglian_port_escort_court",
-          "sect.nanman.guixu_south_port_shipping_guild"
-        ],
-        "seasons": [
-          1,
-          2,
-          3
+          "loc.nanman.honglian_redcliff_tavern"
         ]
       },
       "match_json": {
-        "scanDepth": 3,
+        "scanDepth": 4,
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 68,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1467,7 +1311,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "赤崖暖潮丹荔烧",
@@ -1477,63 +1321,50 @@
         {
           "key": "暖潮丹荔烧",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "赤崖荔枝陈皮烧",
+          "key": "赤崖丹荔烧",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "南港暖潮丹荔鲜肉",
-          "百药陈皮老茶砖薄片",
-          "南蛮山泉与米曲"
-        ],
-        "preparation": "丹荔去核连汁拌米曲初酵十五日，投入陈皮老茶砖片小灶单锅蒸馏，静置两月去火气。",
-        "sensation": "果香清烈，入口甜润随即转辛暖，海风湿寒与肩背酸僵迅速散开。",
-        "limits": [
-          "依南港船契堂硬规，出航掌舵、值夜瞭望前四个时辰严禁饮用",
-          "荔枝性温，素有实热咽痛或眼赤者只宜浅尝一两",
-          "不可在醉酒状态下动用火系灵法，免生燥气反冲"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.hanmei_fallen_petal_brew",
       "title": "寒梅渡踏雪落瓣酿",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.hanmei_ancient_plum_grove",
       "faction_id": "sect.beihai.hanmei_snow_scroll_pavilion",
       "alignment": "zheng",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 80,
       "realm_visibility": 1,
-      "summary_compact": "北海寒梅渡只取青布承接自然落瓣、埋雪窖三冬酿成的冷香温酿，助修士在严寒中稳脉防僵，严禁攀折活梅入酒。",
-      "content_core": "寒梅渡踏雪落瓣酿是北海寒梅渡古梅林、寒梅问雪书剑舍与寒梅映星剑斋最珍视的冬日名酿。每年小寒幽梅绽前后，雪风掠过古梅林，酿师只沿着林间空地铺开素净青布，静候风吹落下的寒梅渡雪瓣古梅花瓣，决不摇树，更严禁攀折半截活枝。收齐落瓣后，配苍雪耐寒青燕麦曲与冰涧融水封入黑陶坛，深埋在背风雪窖里历经三个严冬方才起坛。启封时冷梅幽香透雪而出，酒色淡金清澈，刚沾唇觉得清冽爽口，咽入腹中却立时化作一股绵长暖意护住丹田与四肢，让严寒中守渡练剑的筑基修士经脉保持柔韧不僵。寒梅渡诸斋立有同盟明约：凡来客以踏雪问剑或清谈结交，茶寮常温一壶相赠；若有人偷折梅枝私酿，一经查实，整个寒梅渡所有剑馆与船渡一律闭门拒客。此酒贵在徐饮暖脉，连灌过量反易令外寒乘酒汗钻入毛孔。",
+      "summary_compact": "寒梅问雪书剑舍守采瓣不折枝约，以青布承落梅、霜芦清汤为引埋雪窖三冬酿成的灵法温酿，助修士严寒中稳脉防僵，严禁攀折活梅。",
+      "content_core": "玄冰裂谷口三百株古梅在小寒映着蓝冰盛放，寒梅问雪书剑舍十六名修者护林守津，年年守着一条老规矩酿造寒梅渡踏雪落瓣酿：只许趁雪风摇枝时在树下摊青布承接自然飘落的梅瓣，绝不攀折半寸活枝。拾净的落瓣配北地白雪糯粟，再兑一小盏小雪冻滩割得的寒海明珠霜芦根清汤作解寒酒引，入细颈白瓷坛封蜡，外裹霜芦秆编成的防冻厚席，深埋古梅林后雪窖静陈三冬方启。出窖倾杯泛着极浅的樱粉澄光，闻着是冷冽干净的雪梅暗香，落肚却漾开绵长柔暖，帮筑基修士在暴雪严寒里守住经脉柔韧，不叫灵力随寒风滞涩发僵，且酒气清正不昏头脑。寒梅渡石阶旁的热雪茶棚每冬启封待客，无论正道游侠还是途经的孤星魔宗剑客，只要不折梅伤树，皆可围炉温饮。切忌直接捧冰坛空腹冷灌，须坐温水铜壶温至微热再饮，炼气行者一次以一小玉盅为限；它只稳寒脉，化不开极渊彻骨冰毒。若肯留一首真意剑诗或帮书剑舍修补防风篱，舍主多会另赠一小壶三冬陈酿带路上御寒。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "寒梅渡小寒青布承接自然落梅瓣",
+          "寒海明珠霜芦根清煎引汤",
+          "北海白雪糯粟与融雪净水"
+        ],
+        "preparation": "青布只收风吹自然落瓣，合糯粟与霜芦根清汤入瓷坛蜡封，外裹寒海霜芦草席深埋雪窖陈酿三冬。",
+        "sensation": "酒液淡粉澄明，初闻冷梅清韵，温饮入腹柔和暖润，寒风中筋脉舒展不僵、神智清明。",
+        "limits": [
+          "酿造严守采瓣不折枝旧约，凡攀折活梅者永拒入棚赐饮",
+          "严禁开窖后直接空腹冰饮，须隔温水暖至微烫慢酌，炼气境限饮一小盅",
+          "善在严寒中稳脉防僵，不可替代化解极渊寒毒或冰霜蚀骨伤的灵丹"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.beihai.hanmei_ancient_plum_grove",
-          "loc.beihai.hanmei_cliff_teahouse",
-          "wy-v07-geo-023"
-        ],
-        "factions": [
-          "sect.beihai.hanmei_snow_scroll_pavilion",
-          "sect.beihai.plumfrost_sword_pavilion"
-        ],
-        "seasons": [
-          3
-        ],
-        "solarTerms": [
-          22
+          "loc.beihai.hanmei_ancient_plum_grove"
         ]
       },
       "match_json": {
@@ -1541,8 +1372,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 82,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1552,7 +1383,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "寒梅渡踏雪落瓣酿",
@@ -1562,61 +1393,51 @@
         {
           "key": "踏雪落瓣酿",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "寒梅雪窖酿",
+          "key": "寒梅落瓣酒",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "寒梅渡古梅自然落瓣",
-          "苍雪耐寒青燕麦酒曲",
-          "冰涧澄净融雪水"
-        ],
-        "preparation": "青布承接风吹落瓣去萼，拌青燕麦曲与冰涧水封入黑陶坛，深埋雪窖陈酿三冬滤清。",
-        "sensation": "初口冷香清幽，落腹转成绵密丹田暖流，僵冷指节与经脉随之柔活。",
-        "limits": [
-          "严禁攀折活梅枝或摇树震花入酿，违者遭寒梅渡诸斋共拒",
-          "只宜室内避风温饮，饮后微汗时忌冒风雪疾行免招寒邪",
-          "须存满三冬方可启坛，未满期酒气辛杂且无暖脉之效"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.zhaoxin_everwarm_snow_tea",
       "title": "照心暖亭松炭雪茶",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.zhaoxin_everwarm_pavilion",
       "faction_id": "sect.beihai.taiwei_ice_palace_vigil",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 78,
+      "priority": 72,
       "realm_visibility": 1,
-      "summary_compact": "北海太微玄冰宫照心冰窟外暖亭轮值炭火热茶，以暖泉雪芽茶配冷香雪兰现煎，出窟三息内护脉回温，凉透后反增胃冷。",
-      "content_core": "照心暖亭松炭雪茶是北海照心冰窟外不熄暖亭一年四季从未断过烟火的接风热茶。太微玄冰宫守窟轮值弟子与前来冰窟自省的外客，在极寒冰廊里待久了极易气血凝滞、神思发冷，步出洞口时暖亭炭炉上总备着一壶刚滚的雪茶。茶底取霜华暖泉雪芽茶七分，只搭一叶照心冷香雪兰提神，以鲲鹏铁皮寒松老炭在铜炉下慢火微沸，冲出的茶汤澄金透亮，兰香清润却不带寒刺。出窟之人双掌捧住热瓷杯，小口慢啜三息，一股平稳暖气便从心口散向指尖，有效防止冰窟寒气拖累生出道心结霜滞涩之患，也不收外客分文茶资。暖亭执事总会在递盏时叮嘱一句：此茶全凭滚热之气化开雪兰寒韵，须趁烫缓饮；若放任茶汤彻底凉透再喝，兰叶冷气反占上风，饮后胃腹发寒，宁可倒掉重添热茶。",
+      "summary_compact": "太微玄冰宫守窟轮值于照心冰窟外暖亭以寒松炭昼夜现煎的灵法热茶，合暖泉雪芽与冷香雪兰，出窟三息护脉回温，凉透反增胃冷。",
+      "content_core": "玄冰裂谷深处的照心冰窟风口外立着一座无名石砌暖亭，太微玄冰宫守窟轮值弟子依暖亭雪茶百味录昼夜看炉，铁釉陶壶里长年滚着照心暖亭松炭雪茶。亭中泥炉专烧冬季择枯倒老株炼成的鲲鹏铁皮寒松炭，炭质沉密、火候稳实不冒呛烟，细火慢烘间还透出一缕清凛松脂香。守炉人取冰下暖泉活水，先煎暖泉雪芽茶出底韵，将沸时落两瓣冷香雪兰，搁在滚烫白炭灰上养住热气，确保无论子夜还是风雪晦冥，推帘入亭总能喝到烫口新茶。刚从照心冰窟步出的筑基修士若在三息内趁热咽下两口，微苦清冽的兰雪香会引着温流沿脊背沉下，迅速融开四肢冻滞，也能防长久冰坐引来道心结霜的冷木感。暖亭不分正魔，入亭解剑共坐泥炉旁便同饮一盏；唯有一忌须记牢：此茶必趁滚热喝完，一旦放凉，雪兰本性转寒，喝下反倒胃冷腹沉，且它只作护脉回温，治不了冰窟深处玄霜裂脉重伤。若在炉边同守窟弟子交换一则外域见闻，偶能翻阅几页暖亭雪茶百味录旧札。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "北海暖泉雪芽茶嫩叶",
+          "玄冰谷冷香雪兰干瓣",
+          "鲲鹏铁皮寒松枯木松炭",
+          "冰下暖泉活水"
+        ],
+        "preparation": "以枯倒鲲鹏铁皮寒松所炼无烟松炭守稳泥炉暗火，活泉先煎雪芽茶，临沸入冷香雪兰瓣坐热灰保温现斟。",
+        "sensation": "茶气杂着清净松炭暖韵与幽冷兰香，烫口入喉三息即化暖流循脊走脉，指节僵木顿解。",
+        "limits": [
+          "必须趁热现饮，凉透后冷香雪兰寒气反客为主，饮之易致胃冷不适",
+          "入亭正魔行者须收兵共饮，严禁亭内拔剑相向或泼毁不熄泥炉",
+          "仅具出窟护脉回温与防道心结霜之效，不治重度寒毒与灵脉冻裂"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.beihai.zhaoxin_everwarm_pavilion",
-          "loc.beihai.hanmei_cliff_teahouse",
-          "wy-v07-geo-023"
-        ],
-        "factions": [
-          "sect.beihai.taiwei_ice_palace_vigil",
-          "wy-v09-fac-009"
-        ],
-        "seasons": [
-          2,
-          3
+          "loc.beihai.zhaoxin_everwarm_pavilion"
         ]
       },
       "match_json": {
@@ -1624,8 +1445,8 @@
         "speaker": "any"
       },
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 78,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1635,7 +1456,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "照心暖亭松炭雪茶",
@@ -1643,71 +1464,59 @@
           "weight": 1
         },
         {
-          "key": "暖亭松炭雪茶",
+          "key": "松炭雪芽茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
           "key": "照心雪茶",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "霜华暖泉雪芽茶",
-          "照心冷香雪兰干叶一片",
-          "暖亭松炭活沸净雪水"
-        ],
-        "preparation": "铁皮寒松炭火将净雪水烧沸，铜壶先投暖泉雪芽微煮五息，离火覆入一片冷香雪兰即滤出热汤。",
-        "sensation": "汤色澄金，清兰幽香伴着热流直暖心脉，出窟冻僵的手足与滞涩思绪很快舒展开来。",
-        "limits": [
-          "必须趁热小口慢饮，彻底凉透后雪兰冷气转盛反伤胃寒",
-          "冷香雪兰每壶限放一片，多加则寒气过重掩去暖泉茶温",
-          "只护出窟回温与防初兆结霜，重度道心结霜仍须同门长久传灯相伴"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.cangxue_oat_berry_porridge",
       "title": "苍雪赤霜燕麦暖粥",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.foxlight_snow_shelter",
       "faction_id": "sect.beihai.cangxue_shrine_keepers",
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 67,
+      "priority": 52,
       "realm_visibility": 0,
-      "summary_compact": "北海苍雪暖庐火塘常熬的谷果热粥，以青燕麦与灯狐赤霜果慢炖，酸甜耐饥御严寒，只采落果或三成余果留足灯狐越冬口粮。",
-      "content_core": "苍雪赤霜燕麦暖粥是北海苍雪古部火塘、雪原灯狐避风庐与驯鹿冰橇驿道最踏实的救寒热膳。原料取碾去粗壳的苍雪耐寒青燕麦，配洗净捏破的灯狐引路赤霜果，添融雪水挂在火塘铁吊锅里文火熬足一个时辰，出锅前拌一匙驯鹿鲜奶或少许粗盐。粥色微红浓稠，酸甜里透着麦香，迷途雪客、冰橇驿夫和低阶散修冒雪进来，端起大木碗吸溜喝下，滚烫厚实的谷果暖气立时填满肚腹，足以撑过半日风雪路程。雪原部族与狐灯引雪清修社世世代代恪守一条人狐共生旧约：熬粥所用的赤霜果只许拾取雪地自然落果，或在向阳枝头采摘不超过三成的余果，务必留足七成挂枝供雪原引路灯狐与寒禽越冬。若遇雪夜灯狐循香蹲在棚外，守庐人也会盛一小木碟温粥放在石阶上相谢。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.foxlight_snow_shelter",
-          "loc.beihai.polar_reindeer_postroad",
-          "wy-v07-geo-022"
+      "summary_compact": "北海雪原避风石寮与苍雪火塘常煨的谷果热粥，以青燕麦、灯狐赤霜果合沧冥海钟石耳慢熬，酸甜耐饥御严寒，采果须留七成予灯狐越冬。",
+      "content_core": "北海暴雪腹地的雪原灯狐引归避风石寮里，铜风铃被朔风摇得叮当响，靠墙暖石槽上常架着一口黑铁深锅，煨的便是苍雪守祠与火塘结社传下的苍雪赤霜燕麦暖粥。这锅粥用料实诚：脱壳青燕麦耐煮出稠浆，严霜打透的灯狐赤霜果捏破添酸甜，再抓一小把泡发切丝的沧冥海钟石耳同煨，融雪水和一撮粗盐足矣。火塘老歌者教人看火候，沸开后改松炭暗火焖满半个时辰，掀盖时谷香裹着浆果甜气扑在脸上，石耳煮出的清润胶质把滚粥裹得滑厚。趁热喝完两碗，干裂的嗓子先被石耳润开，随即厚实暖意沉到小腹，足够凡人或炼气游历者在风雪里硬撑三四个时辰，却不乱催灵力。守祠结社定有死规矩：采赤霜果只许拾雪面落果或枝头三成余果，余下七成必留作橘尾灯狐越冬口粮；借锅吃饱的旅人临行须给石槽添块耐烧炭或留点干肉，替后头循灯狐尾光摸来的迷路人续住火种。大雪封道时在石寮里帮巡山老猎添把柴、共分这锅热粥，往往能换来几句极北雪坡的避风抄近门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "北海脱壳青燕麦",
+          "严霜打透的灯狐赤霜落果",
+          "泡发切细丝的沧冥海钟石耳",
+          "融雪清水与少许粗盐"
         ],
-        "factions": [
-          "sect.beihai.cangxue_shrine_keepers",
-          "sect.beihai.foxlight_snow_watch_order"
-        ],
-        "seasons": [
-          3
+        "preparation": "青燕麦先以融雪水淘洗入黑铁深锅大火煮沸，改暗炭慢焖半个时辰至米油起稠，再下捏破的赤霜果肉与切丝沧冥海钟石耳续煨一刻钟，临起锅撒少许粗盐提鲜。",
+        "sensation": "入口滚烫绵密，酸甜果汁混着清厚谷香，石耳微滑胶质抚平被雪风呛干的咽喉，下腹迅速升起沉稳暖劲，顶饿御寒且性平不燥。",
+        "limits": [
+          "采摘灯狐赤霜果只取雪面落果或枝头三成余果，严禁摘尽断绝灯狐越冬口粮",
+          "仅作御寒充饥与润肺日常药膳，不含破境或疗治重伤之效",
+          "借用避风石寮火塘煮粥后须添炭留干粮，不得熄灭暖石槽余火"
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.beihai.foxlight_snow_shelter"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 67,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1717,7 +1526,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "苍雪赤霜燕麦暖粥",
@@ -1725,73 +1534,59 @@
           "weight": 1
         },
         {
-          "key": "赤霜燕麦暖粥",
+          "key": "赤霜燕麦粥",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "苍雪火塘暖粥",
+          "key": "灯狐暖粥",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "苍雪耐寒青燕麦",
-          "灯狐引路赤霜果落果",
-          "雪原融雪水与少许驯鹿奶"
-        ],
-        "preparation": "青燕麦浸泡后与捏破的赤霜果入火塘铁吊锅慢熬成稠粥，离火调入温驯鹿奶或粗盐。",
-        "sensation": "酸甜醇厚，滚烫顶饱，咽下后腹中久暖不散，风雪冻饿立时缓和。",
-        "limits": [
-          "赤霜果只许拾落果或采向阳枝三成，绝不截断灯狐越冬口粮",
-          "果核微硬不易嚼化，给幼童老人食用前须先挑净果籽",
-          "只供耐寒充饥与补气力，不治重度冻伤坏疽"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.shuanghua_hotspring_kelp_stew",
       "title": "霜华暖汤星鲸藻煲",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.shuanghua_warm_bath_alley",
       "faction_id": "sect.beihai.beiming_fishery_escort_guild",
       "alignment": "none",
       "importance": "B",
       "activation": "bound",
-      "priority": 66,
+      "priority": 52,
       "realm_visibility": 0,
-      "summary_compact": "北海霜华不夜城汤池巷与烤鱼棚冬夜常炖的鲜热砂锅煲，用星鲸长带藻与温脉青苔同煨，舒筋散寒解关节阴痛，须先泡淡咸霜。",
-      "content_core": "霜华暖汤星鲸藻煲是北海霜华不夜城南坊民用汤池烤鱼棚在极夜长冬里最旺人气的一锅热膳。北溟护渔商社的船工与寒海采珠户整日在刺骨冰海劳作，晚间泡过地热汤池，最爱围着碳炉点一砂锅滚沸的星鲸藻煲。主料是晒干卷束的北溟星鲸长带藻，先用淡温水反复泡发两时辰洗去厚重咸霜，剪段后与贴着玄冥地热温泉石缝采来的玄冥温脉青苔、冻海白鱼骨同入厚砂锅，加姜片旺火滚白再转小火慢炖。汤面浮着细碎翠苔与金黄鱼油，鲜得极醇厚，一口热汤配软弹海藻下肚，能舒展久浸冰水落下的腰背酸痛与关节阴寒，炼气修士亦借其温和海灵气补足气血。烤鱼棚老掌柜总按规矩提醒：长带藻未经充分泡洗则盐分过重，素有肾水偏盛、面足浮肿的客人只宜浅尝几箸海藻，不可连喝浓汤。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.shuanghua_warm_bath_alley",
-          "loc.beihai.shuanghua_hotspring_street",
-          "loc.beihai.beiming_starwhale_tide_deck"
+      "summary_compact": "霜华不夜城南坊汤池烤鱼棚冬夜常煨的砂锅鲜煲，以泡淡咸霜的星鲸长带藻、温脉青苔与薄片余温参同炖，专散水手散修筋骨湿寒。",
+      "content_core": "冬夜的霜华不夜城南坊白雾氤氲，北溟护渔商社的破冰舟夫刚从民用汤池里泡透出来，肩上搭着自带的粗布干巾，脚下已熟门熟路转进隔壁烤鱼棚，冲灶台喊一锅霜华暖汤星鲸藻煲。粗陶砂锅在炭炉上咕嘟作响，锅底是寒海白鱼骨熬出的乳白浓汤，主菜取近海捞起的星鲸长带藻与岩隙温脉青苔，临封盖前还要切入两薄片断戟寒原余温参的细侧须借暖。星鲸长带藻刚离海面时凝满厚白盐霜，棚主绝不偷懒，必先用温融雪水连换三盆、逐条搓洗泡淡咸涩，再裁成巴掌宽的长带入锅，与鱼骨慢煨满两个时辰。开盖时鲜气直往鼻尖钻，藻叶厚实弹牙，汤色微泛淡琥珀光；连喝两大碗后背心渗出细汗，涉冰水落下的膝肘阴痛和僵硬肩颈渐渐松开，凡夫与炼气散修同食皆安。若是贪省事没泡净盐霜，整锅汤便咸苦呛喉、徒增燥渴；本身火气偏旺的食客须提前叮嘱灶头撇去余温参片。冷夜里肯在烤鱼棚同桌拼上一煲，顺手递壶热茶，护渔商社的老把式多半乐意抖落几条近海浮冰变道与灵鱼汛期的实在消息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "ingredients": [
+          "去净盐霜的星鲸长带藻",
+          "北海岩隙温脉青苔",
+          "薄切两片断戟寒原余温参侧须",
+          "寒海白鱼骨高汤与姜蒜"
         ],
-        "factions": [
-          "sect.beihai.beiming_fishery_escort_guild"
-        ],
-        "seasons": [
-          3
-        ],
-        "solarTerms": [
-          20
+        "preparation": "星鲸长带藻先用温融雪水换洗浸泡三道搓去咸霜切宽条；鱼骨熬白后下藻带、温脉青苔及极薄两片余温参须，入粗陶砂锅微炭慢煨两个时辰。",
+        "sensation": "汤汁乳白泛淡琥珀泽，鲜醇厚重不带海腥，藻叶脆滑耐嚼，饮后自腰背泛出持久微汗，能松解久涉寒海积攒的筋骨僵痛。",
+        "limits": [
+          "星鲸长带藻下锅前必须泡淡海盐白霜，否则咸涩齁喉反招内燥",
+          "余温参侧须只宜薄放两片提暖，体质虚热或肺燥者须去参饮清汤",
+          "不夜城南坊汤池食棚守平价市井旧规，不得仗修为强占炭炉包锅"
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_warm_bath_alley"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 66,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1801,7 +1596,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "霜华暖汤星鲸藻煲",
@@ -1811,70 +1606,57 @@
         {
           "key": "星鲸藻煲",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "不夜城海藻温脉煲",
+          "key": "南坊暖汤藻煲",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "泡淡咸霜的北溟星鲸长带藻",
-          "玄冥温脉青苔",
-          "寒海白鱼骨与老姜片"
-        ],
-        "preparation": "长带藻温水泡洗去咸霜，鱼骨煎香冲沸水滚白，入海藻与温脉青苔砂锅慢炖半个时辰。",
-        "sensation": "汤色乳白鲜醇，海藻滑韧微弹，暖意直渗关节筋骨，冰海湿寒渐消。",
-        "limits": [
-          "星鲸长带藻须先温水泡洗去咸霜，未淡洗直接下锅则咸涩伤肾",
-          "水肿或肾水偏盛者忌多饮浓汤",
-          "玄冥温脉青苔只采石缝厚毡表层，禁刮净苔基"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.halberd_ember_root_spirit",
       "title": "断戟余温参烈酿",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.north_iceplain_broken_halberd_camp",
       "faction_id": "sect.beihai.guxing_stargaze_stele_court",
       "alignment": "mo",
       "importance": "A",
       "activation": "bound",
-      "priority": 75,
+      "priority": 65,
       "realm_visibility": 2,
-      "summary_compact": "北海孤星魔宗与寒原守卫巡夜归营共饮的赤琥珀药烈酒，以断戟余温参配雪骨接筋藤浸成，活血愈冻伤，每夜限饮二两。",
-      "content_core": "断戟余温参烈酿是北海断戟寒原营地与孤星魔宗幽烛观星碑院巡夜归来共温的药浸烈酒。酿制时选用寒原冻土裂隙长成的断戟寒原余温参侧根切片，搭配守关雪族晒干捶软的守关雪骨接筋藤，浸入高粱与青燕麦合酿的纯冽原烧里，在幽烛玄岩暖室静浸半年以上。启坛时酒液呈透亮琥珀赤色，带参根辛甜与松脂烈气。金丹及筑基体修冒着暴雪巡完冰原、或受了冻裂磕碰伤回营，烘热一小锡壶饮下二两，胸腹间的暖流可稳稳守住三四个时辰不散，还能显著加速冻疮淤血活络愈合。孤星魔宗融雪旧司与守关世家对这味烈酿立有两条死规：一则采参必留完整主根与嫩芽，严禁连窝掘尽；二则药力炽盛，即便金丹修士每夜也限饮二两，贪杯猛灌不仅灼伤脾胃，还会引动旧伤心火躁起。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.north_iceplain_broken_halberd_camp",
-          "loc.beihai.snowguard_canglong_camp",
-          "loc.beihai.youzhu_basalt_lantern_pillars"
+      "summary_compact": "孤星魔宗幽烛碑院与断戟旧营守夜武人归营共饮的赤琥珀烈酿，以余温参须、雪骨接筋藤合雪芽粗茶封窖浸成，祛冻伤淤血，每夜严限二两。",
+      "content_core": "幽烛断崖以北千里的北方冰原断戟旧营与冻土烽台，石墙被朔风磨得发白。夜巡归营的孤星魔宗幽烛观星碑院门人与守哨武人卸下冰甲，头一件事便是敲开泥封，各斟一小碗断戟余温参烈酿。此酿承孤星北冥御寒旧方：寒露后顺暖红冻土残茎采下断戟寒原余温参侧须，绝不动主根，洗净浮泥连同雪骨接筋藤浸入北海老烧酒；封泥前投入一把铁皮松火焙透的霜华暖泉雪芽茶粗叶，借温润茶性收住参根里那股带冷铁气的刚猛燥火，埋入暖土浅窖静候整冬。启坛时酒液浓稠如熔炼赤琥珀，初口辛辣呛人，随即滚烫劲力顺经脉散开，化开冻僵血淤、续接冻裂筋络，尾韵浮起一缕松烟雪芽茶甘压住酒气上冲。营中定有铁戒：金丹修士每夜严限二两，超饮必致气血逆冲灼脉；低境旅人须以温水对半冲淡，出哨前滴酒不沾。风雪夜宿旧营递束干薪，守营老哨常分你半碗热酒，顺手教你认墙上冰裂避险口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "ingredients": [
+          "寒露采收的断戟寒原余温参侧须",
+          "北海雪骨接筋藤干段",
+          "铁皮松火焙制的霜华暖泉雪芽茶粗叶",
+          "北海高度陈年高粱烧酒"
         ],
-        "factions": [
-          "sect.beihai.guxing_stargaze_stele_court",
-          "sect.beihai.snowguard_clan_alliance",
-          "wy-v09-fac-014"
-        ],
-        "seasons": [
-          3
+        "preparation": "余温参侧须刷净阴干切寸段，与雪骨接筋藤共入北海老烧酒浸渍，临封坛加一把霜华暖泉雪芽茶粗叶收束参燥，厚泥封口埋于暖红冻土浅窖陈酿一冬。",
+        "sensation": "酒液呈浓稠赤琥珀色，入口辛辣凛冽带隐约铁矿微气，落腹迅速化作奔涌暖流贯通四肢百骸，散冻伤淤血而尾调浮起温和松茶回甘。",
+        "limits": [
+          "每夜严限二两，超饮易引气血暴冲、经脉灼痛",
+          "金丹以下修士未经温水对半稀释不得直饮，巡夜出哨与御寒赶路前禁饮",
+          "采挖断戟寒原余温参严守留主根之戒，只取寒露后外延侧须"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.beihai.north_iceplain_broken_halberd_camp"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 75,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1884,7 +1666,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "断戟余温参烈酿",
@@ -1894,78 +1676,53 @@
         {
           "key": "余温参烈酿",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "寒原接筋参酒",
+          "key": "旧营守夜烈酒",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "冰原老窖最深处压着十二坛从未启封的旧岁封坛，泥底暗刻往昔长眠雪原战友的故里小名；每逢极光垂落深冬亥夜，未动的酒面会应着北溟寒渊最底层的微弱地脉搏动漾开细纹。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "ingredients": [
-          "断戟寒原余温参侧根片",
-          "守关雪骨接筋藤干段",
-          "青燕麦高粱高度原烧"
-        ],
-        "preparation": "余温参侧根切片阴干，同捶软的雪骨接筋藤入陶坛倾满高度原烧，玄岩暖室封浸半年滤清。",
-        "sensation": "酒体赤亮烈香，落肚热浪沉实绵长，冻僵淤痛的肢体迅速回温舒络。",
-        "limits": [
-          "每夜限饮二两，过量灼伤脾胃并易勾起心火躁动",
-          "采挖余温参只取侧根，严禁毁挖主根母株",
-          "炼气新手与未愈内出血伤患一律禁饮"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.beihai.aurora_lotus_dew_tea",
       "title": "极光冰莲凝露饮",
+      "category": "pill_medicine",
       "region": "beihai",
       "location_id": "loc.beihai.ice_marrow_dew_workshop",
       "faction_id": "sect.beihai.taiwei_plum_ferry_outpost",
       "alignment": "zheng",
       "importance": "A",
       "activation": "keyword",
-      "priority": 76,
+      "priority": 65,
       "realm_visibility": 3,
-      "summary_compact": "北海万年玄冰髓凝露采收坊以破晓三成极光冰莲露配凝露晶调和的高阶灵饮，先寒后春、澄明识海，金丹以下未经稀释易寒闭经脉。",
-      "content_core": "极光冰莲凝露饮出自北海万年玄冰髓凝露采收坊，多在极光踏雪论道会或元婴修士闭关自省前奉作清饮。原料极讲究分寸：坊中采露人须在极光渐褪的破晓时分，以温润玉勺从极光冰莲花心轻舀不超过三成的凝露，严禁沾染铁器或折损花茎；取回后盛入极光凝露晶雕成的小盏，略兑温化净雪水调匀即成，全程无需灶火煎煮。元婴以上修士轻啜半盏，入口瞬间冰凉透顶，三息后寒意骤化作一缕清冽生机直上灵台，能把长年苦修沉积的疲浊与执拗杂念涤荡干净，令识海如雪后晴空般明朗。正因莲露寒精太纯，金丹及以下未经冰系心法打底的修士若冒然整盏吞服，极易被纯净寒气锁闭经脉半日、口不能言，确需饮用时须由坊师以十倍温热泉水稀释，且一次不可超过三钱。",
-      "bind_json": {
-        "locations": [
-          "loc.beihai.ice_marrow_dew_workshop",
-          "loc.beihai.jiyuan_lotus_view_terrace",
-          "secret.beihai.beiming_aurora_ice_lotus_valley"
+      "summary_compact": "万年玄冰髓凝露采收坊与太微玄冰宫寒梅渡外坪奉客的高阶灵饮，取三成破晓极光冰莲露合木蜡微焰温盏调成，先寒后春、澄明识海。",
+      "content_core": "北冥雪国冰川谷缘的万年玄冰髓凝露采收坊里，天将亮未亮时最为静谧。坊内采露师手执白玉浅勺，依轮采保脉章程只从极光冰莲花心轻承三成破晓凝露，随即连同少许凝露晶与融化的冰髓清泉盛入薄玉壶。冰川极风极易把刚采下的灵露冻失活韵，采收坊与太微玄冰宫寒梅渡外坪的茶师便用雪灯凝脂灌木压榨的素白木蜡封住壶口保温，分斟前再点一盏防风木蜡小烛隔盘微炙玉盏底，借那一丝极柔暖的草木脂香化开冰露锋棱。斟出的灵饮清透泛淡青微晕，端近鼻端唯觉雪后梅气；入口第一息清寒彻齿，下一刻却在眉心与丹田融作融雪春风，把元婴修士长年闭关或推演剑意积下的识海沉浊涤荡干净，令剑念明朗而不起躁火。采收坊与寒梅渡外坪共立两条严规：每朵冰莲绝不采逾三成，否则莲心枯萎、次岁不生；金丹及以下修士未经温泉十倍稀释切不可直饮，以免寒劲闭塞经脉。若在寒梅渡外坪赴极光问剑礼且点到为止，或替采收坊押送封寒玉盒过冰阶，常能获奉半盏稀释温饮，顺势向守坪剑师讨教凝神收剑的窍门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "yuanying",
+        "grade": "daofa",
+        "ingredients": [
+          "破晓三成极光冰莲凝露",
+          "万年玄冰髓伴生凝露晶",
+          "雪灯凝脂灌木素白木蜡烛温盏引香",
+          "融化冰髓清泉"
         ],
-        "factions": [
-          "sect.beihai.taiwei_plum_ferry_outpost",
-          "wy-v09-fac-009"
-        ],
-        "seasons": [
-          3
-        ],
-        "solarTerms": [
-          20
+        "preparation": "破晓前用白玉浅勺轻承极光冰莲三成花心露，兑冰髓清泉与碎凝露晶装入玉壶，以雪灯凝脂素蜡封口防冻，饮前燃木蜡小烛隔玉盘微温盏底后徐徐分斟。",
+        "sensation": "液面映淡青极光微晕，入口先觉清寒透齿，须臾间转为春风解冻般的澄澈暖意直透识海，令疲惫神念重归明静。",
+        "limits": [
+          "金丹及以下修士未经温泉水十倍稀释严禁直饮，违之易致极寒闭脉",
+          "单株极光冰莲每季采露不得超过三成，且采雪灯木蜡须徒手轻捋、严禁折枝",
+          "忌以烈火猛煮或铁铜器盛装，以免败坏清寒灵韵"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 76,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1975,7 +1732,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "极光冰莲凝露饮",
@@ -1985,68 +1742,56 @@
         {
           "key": "冰莲凝露饮",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "极光莲露茶",
+          "key": "寒梅渡极光饮",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "yuanying",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "ingredients": [
-          "破晓玉勺所采极光冰莲三成凝露",
-          "极光凝露晶雕琢玉盏",
-          "温化净雪泉水"
-        ],
-        "preparation": "禁火烹与铁器，将破晓鲜采莲露直接滴入极光凝露晶盏，佐微温净雪水轻旋调匀即饮。",
-        "sensation": "初口冰彻灵台，三息后骤转清冽春气，识海疲浊与缠绕杂念随之明净。",
-        "limits": [
-          "金丹以下无冰系吐纳根基者忌原露直服，须以十倍暖泉稀释且限三钱",
-          "采露严守采三留七古规，禁铁器、禁折茎、禁掘根",
-          "离极光凝露晶盏超过一炷香则寒精涣散，效用大减"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.zhongtian.wangchuan_qingchen_tea_brew",
       "title": "忘川清尘五韵茶汤",
+      "category": "pill_medicine",
       "region": "zhongtian",
       "location_id": "loc.zhongtian.wangchuan_qingchen_teahouse",
       "faction_id": null,
       "alignment": "difu",
       "importance": "S",
       "activation": "bound",
-      "priority": 86,
+      "priority": 78,
       "realm_visibility": 0,
-      "summary_compact": "中天忘川清尘茶轩奉予亡魂与访客的慈悲茶汤，分甘苦清暖淡五韵自愿择饮，只涤戾气苦痛、永不抹杀深情羁绊，生人忌贪杯。",
-      "content_core": "忘川清尘五韵茶汤由中天昆仑地府忘川清尘茶轩煎制，采忘川清尘茶母株嫩芽，借银江净气与彼岸花圃晨露调出甘、苦、清、暖、淡五韵茶汤。四域乡野偶有误传将其当作抹尽记忆的断情汤，实则大谬：地府慈悲法度明载，清尘茶从不强迫灌饮，也绝不抹去亡魂心底珍重的亲情、师恩与挚爱羁绊；它只应饮者自愿择取对应茶韵，缓缓洗去临终惊惶、锥心怨戾与沉重痛楚，让故人带着清明温和的记忆安心踏上后续驿程。若亡魂怀有未解深冤，茶轩掌盏便只奉半盏暖韵抚稳心神，立即核转相关渡魂驿馆复核，不令含冤糊涂赴渡。偶有高阶生人游历或奉命入茶轩叙旧，掌盏至多斟半盏淡韵或清韵款待，叮嘱不可贪杯连饮，否则生魂过于松沉易生困倦，归阳时须静坐两日方能提振精神。",
-      "bind_json": {
-        "locations": [
-          "loc.zhongtian.wangchuan_qingchen_teahouse",
-          "loc.zhongtian.wangchuan_first_ferry_station",
-          "loc.zhongtian.wangchuan_sansheng_ferry_terrace"
+      "summary_compact": "忘川清尘茶轩奉予过路亡魂与访客的慈悲茶汤，分甘苦清暖淡五韵自愿择饮，只涤病痛戾气而永不抹杀挚爱羁绊，生人切忌贪杯。",
+      "content_core": "忘川渡魂驿道中段临水扎着一圈疏朗竹篱，里头便是青灯微暖的忘川清尘茶轩。轩中青铜炭炉昼夜不断，温煮的正是以轩后坡忘川清尘茶母株银霜新芽焙成的五韵茶汤。水汲昆仑深泉，茶引取江岸晚霞彼岸花晨雾将散时的自然落露；那株茶母离了忘川水雾三日便枯，因此这盏真味世间只此一轩。茶汤按火候与配露深浅分作甘、苦、清、暖、淡五韵，摆在素瓷小盏里任过客与亡魂自愿择饮，茶轩绝不强劝：甘韵松解临终病痛，苦韵洗尽怨怼戾气，清韵安止惊悸噩梦，暖韵烘散孤行寒意，淡韵留给愿携前尘轻装入轮回的人。无论择哪一韵，清尘茶只涤折磨魂灵的苦毒恶气，永不抹去生平挚爱、师长恩义与深情相约。魔道四擘护世血誓盟约堂亦珍藏其五韵茶谱抄本，用以提点门人斩除暴戾魔障时仍要守住人间真情。元婴以上生人偶经此轩可浅呷一两口定神明心，若贪杯多饮，易令神魂困倦发沉、忘却近三日琐事，须候江风吹透方醒。路过竹篱不妨停脚替炭炉添水续炭，选一韵细品，顺便听守轩老人闲话渡客留在盏边的零星托付。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "yuanying",
+        "grade": "xianfa",
+        "ingredients": [
+          "忘川清尘茶母株银霜嫩芽",
+          "忘川晚霞彼岸花自然晨落露",
+          "昆仑深泉清冽活水"
         ],
-        "seasons": [
-          0,
-          1,
-          2,
-          3
+        "preparation": "取轩后母株银霜芽就江雾轻焙，按甘苦清暖淡五韵调配彼岸花晨露多寡，以昆仑深泉入青铜炭炉文火温煎，绝不强逼急沸。",
+        "sensation": "茶气淡如江畔晚霞薄雾，五韵各显甘润、清苦、澄澈、温厚或淡远，入喉轻轻拂去惊悸怨痛，心底挂念之人与旧誓反而愈发清晰温热。",
+        "limits": [
+          "亡魂与访客一律自愿择韵饮用，茶轩严禁强灌或代人抉择",
+          "茶母株离忘川江雾三日即枯，严禁盗挖外移，外带干茶亦失五韵真效",
+          "生人止宜浅尝一两口静心，贪杯过量会致魂魄昏沉、暂忘近三日琐事"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_qingchen_teahouse"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 86,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2056,7 +1801,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "忘川清尘五韵茶汤",
@@ -2064,72 +1809,59 @@
           "weight": 1
         },
         {
-          "key": "清尘五韵茶汤",
+          "key": "清尘五韵茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
           "key": "忘川清尘茶汤",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "yuanying",
-        "entryPhase": "early",
-        "grade": "xianfa",
-        "ingredients": [
-          "忘川清尘茶母株灵芽",
-          "忘川银江澄清净气水",
-          "忘川晚霞彼岸花晨露"
-        ],
-        "preparation": "依饮者心境自选甘苦清暖淡五韵之一，素陶壶慢温银江水浸出茶芽，轻点对应花露成汤。",
-        "sensation": "温润如故乡灶火，咽下后锥心痛楚与浮躁戾气渐渐剥落，所念之人与温情旧事反倒更加清晰柔和。",
-        "limits": [
-          "全凭亡魂自愿择饮，绝不强灌，亦绝不抹除深情羁绊",
-          "身负未雪深冤者仅予暖韵定神并转驿核查，不直接劝饮渡河",
-          "生人访客限啜半盏清淡韵，过饮易致生魂倦怠两日"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.zhongtian.yundu_star_dew_nectar",
       "title": "云渡迎新星露仙饮",
+      "category": "pill_medicine",
       "region": "zhongtian",
       "location_id": "loc.zhongtian.yundu_welcome_tea_street",
       "faction_id": "wy-v09-fac-027",
       "alignment": "tianting",
       "importance": "S",
       "activation": "bound",
-      "priority": 84,
+      "priority": 78,
       "realm_visibility": 9,
-      "summary_compact": "中天云渡仙坊迎新茶街款待初升新仙与来客的接风灵饮，拼配星露茶与四域乡井清茶，平顺转化仙气并留存乡土滋味，凡躯须减星露。",
-      "content_core": "云渡迎新星露仙饮是中天归墟云渡云渡仙坊迎新茶街按迎新三礼奉上的头盏接风饮。凡渡劫功成、初登人仙的新晋仙人步下星桥，多伴经脉初转仙灵之气时的虚浮与远离故土的恍惚；迎新茶肆的茶博士便先问明新仙出身何域，取出当年采制的云渡迎新星露茶，以星桥流露浸润，再按来客家乡拼入一撮东苍镜水、西荒晨曦、南蛮生春或北海暖泉的凡尘乡茶，缓斟入素白玉杯。新仙饮罢一盏，体内奔涌未稳的仙灵之气立时平顺归流，渡劫余疲随之消退，舌尖却仍留着一缕熟悉的水土茶香，暗合云渡不惊雅约念旧不忘本的仪度。茶街坊规同时严明界限：若有下界高阶游历者偶经仙坊，茶博士必将星桥流露减至一成并佐清泉冲淡，严禁以满盏高阶仙露强灌凡躯，免得灵压过重反伤肉身经络。",
-      "bind_json": {
-        "locations": [
-          "loc.zhongtian.yundu_welcome_tea_street",
-          "wy-v06-rlm-010"
+      "summary_compact": "中天云渡仙坊迎新茶街免费款待新晋人仙与来客的接风灵饮，以星露茶拼四域乡茶点彼岸暖露，平顺化雷燥并留住故土滋味。",
+      "content_core": "踏入中天底层云渡仙坊的星玉长街，檐下悬着四域各色旧样式纸灯，茶肆木案前蒸腾的接风茶香最先迎住风尘仆仆的新晋人仙。这盏云渡迎新星露仙饮不收分文，茶博士先问来客故里在何方，再从星玉土坡采下的云渡迎新星露茶里撮出一半，按籍贯现拼东苍青莲叶、西荒沙枣芽、南蛮雨雾茶或北海暖泉雪芽，最后在滚沸星泉里点入三滴忘川晚霞彼岸花的自然晨露。端盏凑近，故乡灶头草木香扑面而来；饮下后清凉星气顺经脉平淌，将渡劫初登中天残留的雷火燥气安稳化为纯和仙元，那三滴彼岸花露又把下界亲朋的温热记忆牵在舌尖，免得新仙一离尘寰便觉清冷孤绝。不论正道仙客、轮休换防的巡天微服使，还是奉四擘肃纪执法公所之命赴中天交接赤心清理帖文牒的魔门长老，坐上长凳一概同礼奉茶，公所也将此接风茶规记入新晋仙修赴中天仪册。若有低境凡躯旅伴随行，茶肆掌柜必减掉七成星露、改以乡茶为主，防过盛仙气胀伤气海。初抵云渡时不妨报出乡井地名讨一杯现拼茶，一边顺气解燥，一边托茶肆信驿寄封家书回四域。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "renxian",
+        "grade": "daofa",
+        "ingredients": [
+          "云渡仙坊星玉土坡所产云渡迎新星露茶",
+          "按来客原籍现拼的四域乡井清茶",
+          "三滴忘川晚霞彼岸花晨露",
+          "中天星泉活水"
         ],
-        "factions": [
-          "wy-v09-fac-027"
-        ],
-        "seasons": [
-          0,
-          1,
-          2,
-          3
+        "preparation": "依来客乡贯将云渡迎新星露茶与四域故土茶叶对半拼配，星泉活水九分沸高冲激香，出汤前滴入三滴忘川晚霞彼岸花晨露轻搅即奉。",
+        "sensation": "茶汤清亮泛细碎星芒，先闻故土山川熟识草木香，入口温润清甜，迅即抚平渡劫残余雷燥，令初证人仙的仙元流转平顺妥帖。",
+        "limits": [
+          "人仙以下凡躯或低境同行者饮用必须减去七成星露，防仙气过盛胀损气海",
+          "迎新茶街免费接风之饮限每人初入坊市两盏，禁止囤积转卖牟利",
+          "采摘彼岸花露只承晨雾自然滴落之露，严禁折茎入茶"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 84,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2139,7 +1871,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "云渡迎新星露仙饮",
@@ -2147,70 +1879,58 @@
           "weight": 1
         },
         {
-          "key": "迎新星露仙饮",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "云渡仙露",
+          "key": "迎新星露饮",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "云渡接风茶",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "renxian",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "ingredients": [
-          "云渡迎新星露茶芽",
-          "归墟云渡星桥净流露",
-          "依客籍拼配的四域乡井清茶"
-        ],
-        "preparation": "依来客出身取对应四域乡茶一撮作底，覆星露茶芽，以微温星桥流露慢注素玉杯。",
-        "sensation": "星露清润轻盈，乡茶尾韵质朴悠长，初升虚浮之气立稳，远游心绪归安。",
-        "limits": [
-          "严禁以满盏星露强灌未成仙的凡躯，下界访客须将星露减至一成兑淡",
-          "迎新头盏由仙坊免费奉客，严禁茶肆以星露成色分客贵贱",
-          "只助平顺转气与安抚渡劫余疲，不增额外仙道修为"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.zhongtian.kunlun_wenxin_snow_tea",
       "title": "昆仑问心雪涧清茗",
+      "category": "pill_medicine",
       "region": "zhongtian",
       "location_id": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
       "faction_id": null,
       "alignment": "zhongli",
       "importance": "A",
       "activation": "bound",
-      "priority": 77,
+      "priority": 65,
       "realm_visibility": 0,
-      "summary_compact": "中天昆仑半山问心亭与青灯茶驿供过客自煎自洗的清苦雪涧茗，助修士停步照见本心真愿，不设茶资，只忌斗狠砸盏。",
-      "content_core": "昆仑问心雪涧清茗产于中天昆仑半山问心亭石刻坪与山麓青灯茶驿一带。茶驿旁长年备有干洁柴薪、粗陶小炉与装满昆仑问心雪涧茶的素竹罐，凡登阶过客无论出身正道、魔道还是无门散修，皆可自舀涧边清雪泉水起火烹茶。此茶焙火极轻，沸水冲下汤色清浅如玉，第一口清苦涩舌，须静等两息才从喉底返出一线透亮甘味。化神前后或面临破境抉择的修士，常在石刻坪上独坐慢煎一壶：水声渐响、苦甘交替之间，人容易停下匆忙脚步，自己分辨眼下执着的究竟是本心真愿，还是被旁人目光架上去的虚荣意气。青灯茶驿自古不收茶资、不设侍童，只立一条木牌规矩：客来自己烧水洗盏，临走归位留净水给后来人；谁若带着争强斗狠之心拍桌砸盏惊扰亭中清静，茶驿石门便会在其下回登阶时紧闭谢客。",
-      "bind_json": {
-        "locations": [
-          "loc.zhongtian.kunlun_wenxinting_stele_terrace",
-          "loc.zhongtian.kunlun_foothill_lamp_tea_post",
-          "loc.zhongtian.qinglian_ancient_steps_slope"
+      "summary_compact": "昆仑半山问心亭与青灯茶驿供过客自煎自洗的清苦雪涧茗，不收茶资，助化神前后迷惘修士停步照见本心真愿，唯禁斗狠砸盏。",
+      "content_core": "昆仑天墟北麓半山云雾间，素木问心亭立在历代石刻坪旁，南栏下正好望见问道原坛场。亭中长案常年摆着泥火炉、粗陶吊壶、青竹瓢与一只盖紧的锡茶罐，装的便是昆仑问心雪涧清茗。茶青取雪涧悬崖老枞，拼入少许太微青灯院凡春茶落枝老叶轻炭焙成，不设茶僮也不收茶资；来客不论正道名宿还是魔门独行客，都须自己提瓢舀雪水、生松炭煎滚细品，离亭前刷净陶碗原样放回。四域魔门互助总驿与逆命引路馆的路引笺尾，也常抄着此亭煎茶清规，嘱托逆命游侠上山前停步歇脚。茶汤清碧，初啜满口凛冽清苦，含停三息后舌底漫出细长甘凉，专压化神修士执念缠结时的浮火，让人对着云海问清当初为何求道。低境过客浅抿两口亦能醒神，忌空腹猛灌寒胃；亭内铁律是禁斗狠、禁震碎粗陶茶器，摔破者须亲手补烧一盏留予后来人。路过石刻坪时停步拨旺余炭煎一壶茶，常在读碑间偶遇同来歇脚的高人闲叙。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "huashen",
+        "grade": "daofa",
+        "ingredients": [
+          "昆仑半山雪涧野生老枞茶青",
+          "太微青灯院凡春茶落枝老叶",
+          "问心亭侧雪涧活泉水"
         ],
-        "seasons": [
-          0,
-          1,
-          2,
-          3
+        "preparation": "过客自汲雪涧活水入粗陶吊壶，燃松炭慢火煮沸，撮取锡罐内拼焙干茶投壶轻焖十息，自斟自饮，离亭前以涧水净盏归位。",
+        "sensation": "茶汤清碧透亮，入口先觉凛冽清苦直透灵台，停顿三息后甘凉自舌根生发，能平息急躁执念，助人沉心照见本愿。",
+        "limits": [
+          "亭中不设茶资但须自煎自洗，严禁私携锡罐茶叶整罐带走",
+          "问心亭石刻坪内禁止斗狠争锋与震碎陶盏，损器者须亲手补烧一盏归还",
+          "茶性偏清寒，低境修士及凡人不宜空腹连饮三盏以上，以免寒伤脾胃"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 77,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2220,7 +1940,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "昆仑问心雪涧清茗",
@@ -2228,68 +1948,54 @@
           "weight": 1
         },
         {
-          "key": "问心雪涧清茗",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "昆仑半山雪涧茶",
+          "key": "问心雪涧茗",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "问心亭清茗",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "huashen",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "ingredients": [
-          "昆仑问心雪涧茶轻焙叶",
-          "昆仑半山清雪涧泉水"
-        ],
-        "preparation": "过客自汲涧水，以枯枝粗陶小炉缓火煮沸，轻投雪涧茶闷五息出汤，饮毕亲手洗盏归位。",
-        "sensation": "先清苦微涩，两息后甘韵透出，纷乱意气渐歇，本心所念清晰浮现。",
-        "limits": [
-          "茶驿自助不收茶资，饮毕须洗净茶具留柴与水给后来人",
-          "忌带斗狠争胜之心在问心亭畔喧哗砸盏",
-          "茶叶离开昆仑雪涧水土后清苦韵减半，不作外带奇货"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.zhongtian.taiwei_hearth_spring_tea",
       "title": "太微青灯院凡春煎茶",
+      "category": "pill_medicine",
       "region": "zhongtian",
       "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
       "faction_id": "wy-v09-fac-027",
       "alignment": "tianting",
       "importance": "A",
       "activation": "keyword",
-      "priority": 79,
+      "priority": 65,
       "realm_visibility": 9,
-      "summary_compact": "中天太微星穹青灯小院以粗陶炭炉慢煎凡尘春茶的守心饮，化解古仙岁月麻木疏离感，禁以仙法瞬沸催熟。",
-      "content_core": "太微青灯院凡春煎茶是中天太微星穹青灯小院守灯与仙骄思过时必行的一道质朴茶事。小院不摆琼浆玉液，只用院中移栽驯养的太微青灯院凡春茶，配一只烧得发黑的粗陶火炉与细竹炭，由饮茶人亲手扇风候水，听着水声从微响到滚沸，再缓缓倾入厚瓷茶碗。此茶并无惊天动地的灵力增幅，妙处全在平淡绵实的青草气与烟火温热：长寿的地仙、天仙在高空静坐千载，容易染上对尘世悲欢日渐迟钝的麻木疏离，按煎茶守灯仪亲手守着一壶凡春茶烧开、趁热啜饮，便能把冷下去的人情温度重新招回心口。小院规矩极严：煎茶人必须手执蒲扇竹夹耐心静候，严禁偷懒动用仙法瞬沸催水；凡以灵火强催滚开的茶汤，春芽青香一散而空，只剩满口干涩苦水，恰成仙心浮躁的明证。",
-      "bind_json": {
-        "locations": [
-          "loc.zhongtian.taiwei_lantern_courtyard"
+      "summary_compact": "中天太微星穹青灯小院以粗陶炭炉慢煎的守心茶饮，合凡间老春茶与少许星露茶慢煨而成，化解古仙岁月麻木，严禁仙法瞬沸催熟。",
+      "content_core": "中天顶层太微星穹深处有座农家样式的青灯小院，石阶边生着七株寻常山村移来的老春茶。每逢巡天天仙换防或巡天微服使微服归来，守灯古尊便邀人围坐矮石桌前，拨旺熏黑的粗陶炭炉，架素瓦壶慢煎太微青灯院凡春煎茶。茶叶清明顺时手采，日晒轻炒保留凡间春山草木本味，遇星穹长夜或远客来访时，才酌情添入一小撮云渡迎新星露茶轻拼提清气。煎茶法度最磨性子：只烧干松炭，听瓦壶底由细沙声渐响成松风蟹眼泡，足足守满两刻钟方许出汤，院中严禁施展仙诀瞬沸催熟，也不准以神通真火逼香。九大圣手公证院的百艺圣手曾登院品茶，将这套慢火守心规矩记入高境养心雅谱。茶汤浅黄清暖，端在手里烫指尖，咽下后满口晒过日头的春叶甘香，能把人仙以上历劫万载渐生的岁月麻木与高处冷淡轻轻揉化，叫人重新记起烟火人间的冷暖重量。低境修士若蒙准入座，切忌贪饮过半盏，以免内含的一缕星露余韵引致微醺。进院时少说虚话，安静帮炉膛续两根松枝、守完一壶水沸，往往更能换来守院古仙一句实打实的修行提点。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "renxian",
+        "grade": "xianfa",
+        "ingredients": [
+          "青灯小院檐下清明手采太微青灯院凡春茶",
+          "少许云渡迎新星露茶轻拼",
+          "清冽山泉水与干松木炭"
         ],
-        "factions": [
-          "wy-v09-fac-027"
-        ],
-        "seasons": [
-          0,
-          3
+        "preparation": "凡春茶主叶轻拼数片云渡迎新星露茶，盛素瓦壶坐于粗陶松炭炉上文火慢煎两刻钟，候水声转柔、茶香自然透瓦方熄火斟碗。",
+        "sensation": "汤色淡黄明净，携春山日晒草木暖气与淡淡炭火烟息，小口啜饮可温柔化解长生岁月积聚的麻木疏离，令心神重新安稳落回人间实感。",
+        "limits": [
+          "煎煮全程严禁动用仙法瞬沸或灵火催香，失了守候火候则茶韵全散",
+          "小院春茶严守清明顺时手采，禁以催生法诀逆时逼芽",
+          "未证人仙的客座修士只宜浅饮半盏，多饮易被星露清气熏至微醺困倦"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 79,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2299,7 +2005,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "太微青灯院凡春煎茶",
@@ -2307,76 +2013,59 @@
           "weight": 1
         },
         {
-          "key": "青灯院凡春煎茶",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "太微守灯煎茶",
+          "key": "青灯院凡春茶",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "太微凡春煎茶",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "每逢冬至前十日，小院值守老人会托便船从下界最寻常的早茶铺换回两包粗梗旧叶掺入陶罐，这笔零碎采买绝不上报星穹司库账簿，只为让久别尘世的古仙嗅到一丝市井柴烟。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "renxian",
-        "entryPhase": "early",
-        "grade": "xianfa",
-        "ingredients": [
-          "太微青灯院凡春茶嫩芽",
-          "星穹引露净水",
-          "粗陶炭炉与细竹炭"
-        ],
-        "preparation": "亲手扇炭候水，听风声水响渐沸后投茶缓煎十息，倾入素瓷厚碗趁温慢啜。",
-        "sensation": "质朴青草香裹着炭炉烟火温气，咽下后久积的空寂迟钝渐退，尘世冷暖复归鲜明。",
-        "limits": [
-          "严禁动用仙法灵火瞬沸催茶，否则茶香全失、尽成涩水",
-          "仅作守心抗麻与思过静气之用，不增修为亦不疗重伤",
-          "同席对饮须各自亲手添炭候水，不可差遣仆役代煎"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.waihai.stargull_citrus_anti_seasick_tea",
       "title": "星鸥白冠醒航茶",
+      "category": "pill_medicine",
       "region": "global",
       "location_id": "loc.waihai.near_archipelago_star_gull_isles",
       "faction_id": null,
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 78,
+      "priority": 65,
       "realm_visibility": 0,
-      "summary_compact": "无尽外海近洋海舟穿越浓雾狂浪的压舱醒航茶，取星鸥白冠花干落瓣配少许海盐琉璃微末冲泡，止晕船驱咸雾昏沉，严禁折采活花。",
-      "content_core": "星鸥白冠醒航茶是无尽太古外海近洋群岛往来商舟、渔船与探海散修舱里必压箱底的防晕醒神灵饮。茶料严守四海远航船帮铁规：只从星鸥航标屿礁畔拾取离风自然枯落的星鸥衔航白冠花干瓣，绝不攀礁掐折盛放活株；归舟后按十瓣花干配一粒米大的星鸥礁海盐琉璃微末，装进蜡封竹筒防潮。外海起浓雾、涌浪颠簸难行时，船舱水手与初出海的炼气修士最易头晕目眩、胃腹翻涌，此时用船载淡水煮沸冲泡一壶，清冽似柑橘的海风花香立时盖住舱内腥闷，微咸清茶下肚既稳住内耳眩晕、止住干呕，又补回被烈风抽干的津液。老船长总会反复交代新水手：此茶里的海盐琉璃微末切不可多放，过咸反伤咽喉，喝完半刻最好含一口清水漱口；若敢违约去折活花配茶，回港后归墟南港与听涛城全帮船队一律拒载。",
-      "bind_json": {
-        "locations": [
-          "loc.waihai.near_archipelago_star_gull_isles",
-          "loc.waihai.outer_sea_mist_stele_reef",
-          "wy-v07-geo-027"
+      "summary_compact": "外海近洋群岛星鸥航标屿与海舟常备的压舱醒航茶，取白冠花干落瓣配星萼干萼、橘皮与海盐琉璃微末冲泡，止晕船驱咸雾昏沉。",
+      "content_core": "无尽外海近洋岛链以群栖白星鸥的星鸥航标屿为首，过路海舟泊岸校盘、汲满蓄雨淡水后，水手头一桩要紧事便是往甲板伙房的大锡罐里续满星鸥白冠醒航茶。这味压舱茶配方朴素管用，已被五域百艺联合评鉴行会收进外海行舟实用茶谱：只捡白星鸥筑巢礁坪下随海风自然飘落的星鸥白冠花干瓣，搭晒透的陈橘皮碎，讲究些的老船长还会掺入几片换自望星孤岛的遗族孤岛星萼茶花干萼，滚水冲泡前用指尖拈极少一点海盐琉璃微末点进壶口，盖焖半柱香便装入防洒木壶递上甲板。狂浪颠船、咸湿海雾糊得人头昏眼涨时，仰脖灌下两口热茶，微苦柑香混着清冽花气直通鼻窍，一点海盐回甘立时稳住翻腾胃腑，扫去昏沉犯恶，炼气水手与随船凡人都能敞开喝。近洋诸船立着绝不能破的海上死戒：严禁攀礁折采活的星鸥白冠花，惊飞白星鸥等于自砸航标；海盐微末亦不可贪手多撒，咸气过重反招出海渴症。泊舟航标屿核对漂木海图板时，顺手替岛上守灯老舵工捡一篮落花换两壶现泡醒航茶，常能顺口打听到前方暗流与雾礁的最新变动。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "ingredients": [
+          "星鸥航标屿自然飘落的星鸥白冠花干瓣",
+          "遗族孤岛星萼茶花阴干花萼数片",
+          "晒干陈橘皮碎",
+          "极微量海盐琉璃细末与蓄雨淡水"
         ],
-        "seasons": [
-          0,
-          1,
-          2,
-          3
+        "preparation": "干落花瓣、陈橘皮碎与少量星萼干萼同置粗陶大壶，冲入沸腾蓄雨淡水，临盖前点入指尖少许海盐琉璃微末焖足半柱香，滤渣分装木壶带至甲板热饮。",
+        "sensation": "茶汤清亮泛浅柑色，微苦柑皮香裹着清爽花气与一丝轻淡海盐回甘，入腹迅速定住晕浪呕意，驱散久吸咸雾导致的头昏眼涩。",
+        "limits": [
+          "严禁攀礁折采活株星鸥白冠花，惊扰筑巢白星鸥者将被近洋诸舟拒载拒补给",
+          "海盐琉璃微末只宜点极微量，过咸会加重远航口渴与唇干",
+          "仅缓解晕船与海雾昏沉，不可替代祛瘴药饮或解毒灵丹"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:outer_sea_voyage",
-      "group_priority": 78,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2386,7 +2075,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星鸥白冠醒航茶",
@@ -2396,73 +2085,57 @@
         {
           "key": "白冠醒航茶",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "外海防晕柑香茶",
+          "key": "星鸥压舱茶",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "ingredients": [
-          "星鸥衔航白冠花自然干落瓣",
-          "星鸥礁海盐琉璃微末",
-          "远航船载净淡水"
-        ],
-        "preparation": "蜡封竹筒取出干花瓣与米粒大海盐琉璃微末，入带盖瓷壶以沸淡水闷浸五息滤饮。",
-        "sensation": "清冽柑香扑鼻，微咸回甘，翻涌的胃气与昏沉眩晕很快平复。",
-        "limits": [
-          "严禁攀礁折采活花入茶，违者遭归墟南港与听涛城船帮全线拒载",
-          "海盐琉璃微末不可过量，饮后须以淡水漱口免盐涩伤喉",
-          "只解晕船呕恶与雾闷昏沉，不能辟除深海重毒海瘴"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.waihai.dongming_tide_lotus_miasma_drink",
       "title": "东溟潮镜辟海瘴饮",
+      "category": "pill_medicine",
       "region": "global",
       "location_id": "loc.waihai.dongming_outer_tide_market",
       "faction_id": "sect.waihai.dongming_four_seas_halls",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "bound",
-      "priority": 79,
+      "priority": 65,
       "realm_visibility": 1,
-      "summary_compact": "东溟外海潮信海市与远洋船队常备清瘴凉饮，取潮镜海莲净叶露配避瘴暖眼海灵藻调煎，化腐礁湿瘴与海雾眼涩，不代重毒解丹。",
-      "content_core": "东溟潮镜辟海瘴饮流传于东溟龙宫外海潮信海市与归墟南港远洋海贸船队，是穿越浅礁潮雾带时保平安的常备灵饮。主料用东溟潮镜海莲成熟外叶晨间渗出的净叶露，配洗净切丝的避瘴暖眼海灵藻，以淡水微沸轻煮成碧青清汁，晾凉后灌入防震青竹水囊，随身挂在腰间即可按时啜饮。外海低潮期腐礁常蒸腾冷咸海瘴，普通船客吸久了胸闷气短、双目被咸雾熏得干涩发花；喝下两口东溟潮镜辟海瘴饮，微凉甘润的藻汁迅速顺着肺脉化开湿毒瘴气，还能让刺痛流泪的双眼重归清润。东溟龙宫巡海卫在海市分发此饮时总要讲明界限：此方专克腐礁湿瘴与潮雾浅毒，若船队偏航误入外海浊流重毒区，或遭失智黑鳞巨鳗毒液溅伤，区区清瘴凉饮绝撑不住，必须立即服下高阶解毒丹并全速撤回安全航标线。",
-      "bind_json": {
-        "locations": [
-          "loc.waihai.dongming_outer_tide_market",
-          "loc.waihai.sunken_godcity_coral_reefs",
-          "loc.nanman.guixu_south_port",
-          "wy-v07-geo-027"
+      "summary_compact": "东溟外海潮信海市与远洋船队常备清瘴凉饮，以潮镜海莲净叶露、避瘴海灵藻合指星兰自落花瓣轻煎，化腐礁湿瘴与海雾眼涩。",
+      "content_core": "半月大潮退开珊瑚沙洲，东溟龙宫外海潮信海市刚撑起帆棚，东溟龙宫四海分殿外殿管事摆出的青布凉饮摊前便排起长队，远洋船客提着竹筒争相换购东溟潮镜辟海瘴饮。这味淡碧凉饮由外殿按古方统煎，主引采自环礁满潮月夜凝成的东溟潮镜海莲净叶露，配淘净海沙的避瘴暖眼海灵藻，临离火前撒几片迷雾礁指星兰大潮后自落的淡青花瓣。珊瑚沙滤净的淡水微沸即离炭火，放凉灌入烤蜡青竹筒，舱底阴凉处可存十日不败。海舟穿腐礁湿雾、咸风熏得眼涩胸闷时痛饮半筒，清凉药汁夹着海莲素香入喉，眼眶先觉温润舒展，滞留肺腑的潮湿瘴气随之化散，筑基修士与老舵手皆视作常备。龙宫与商船共守明规：潮镜海莲每季采露限三成，指星兰唯拾落瓣、严禁拔移活株；此饮只清日常海雾湿瘴，绝不能替代重毒解丹，中海妖奇毒仍须即刻服专药救治。大潮赶市时拿陆上茶饼或淡水桶换几筒凉饮，常能向管事打听环礁潮汛与沉海古碑拓片风声。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "东溟潮镜海莲满潮月夜净叶清露",
+          "淘净海沙的避瘴暖眼海灵藻",
+          "迷雾礁指星兰大潮后自然飘落的淡青花瓣",
+          "珊瑚沙滤净的清甜淡水"
         ],
-        "factions": [
-          "sect.waihai.dongming_four_seas_halls",
-          "sect.waihai.dragon_court_sea_patrol",
-          "wy-v09-fac-024"
-        ],
-        "seasons": [
-          0,
-          1,
-          2
+        "preparation": "滤净淡水煮开避瘴暖眼海灵藻片刻，转微沸兑入潮镜海莲净叶清露并轻撒指星兰落瓣，随即离火放凉，灌入蜡封青竹筒避日保存。",
+        "sensation": "饮汁淡碧清透，入口微凉爽滑带海莲素香，先解咸雾熏出的双目干涩酸痛，再化开腐礁湿瘴郁结带来的胸闷倦怠。",
+        "limits": [
+          "只清外海日常潮雾与腐礁湿瘴，绝不可代替重毒或海妖奇毒解丹",
+          "潮镜海莲每季限采三成，迷雾礁指星兰严禁拔移或折采活花、只许拾取落瓣",
+          "启封竹筒后须于两日内饮尽，烈日曝晒变温则清瘴效力大减"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:outer_sea_voyage",
-      "group_priority": 79,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2472,7 +2145,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "东溟潮镜辟海瘴饮",
@@ -2482,69 +2155,57 @@
         {
           "key": "潮镜辟海瘴饮",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "东溟海莲清瘴饮",
+          "key": "东溟清瘴凉饮",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "ingredients": [
-          "东溟潮镜海莲净叶露",
-          "避瘴暖眼海灵藻细丝",
-          "滤净淡水"
-        ],
-        "preparation": "海灵藻洗去泥沙切丝入淡水微沸三息，离火晾温后兑入潮镜海莲净叶露摇匀，装青竹水囊。",
-        "sensation": "微凉鲜甜带淡淡海藻清韵，胸口瘴闷渐开，受咸雾熏涩的双目转趋清润。",
-        "limits": [
-          "仅克外海腐礁湿瘴与潮雾浅毒，对浊流重毒或海兽剧毒无效",
-          "竹囊开封后须三日内饮尽，海风日晒变浑发酸即弃",
-          "虚寒泄泻之人饮前宜隔热水略温，忌冰凉直灌"
-        ]
-      }
+      ]
     },
     {
       "id": "pill.waihai.exile_star_calyx_voyage_brew",
       "title": "孤岛星萼定晕暖醪",
+      "category": "pill_medicine",
       "region": "global",
       "location_id": "loc.waihai.starroad_exile_stargazing_isle",
       "faction_id": "sect.waihai.stargazer_exile_elders",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "bound",
-      "priority": 78,
+      "priority": 65,
       "realm_visibility": 1,
-      "summary_compact": "望星孤岛遗族与极海渔灯港秘传低度草花暖醪，以星萼茶花配夜灯浮蕾酿成，深海寒潮中稳眩晕暖四肢，值班瞭望前禁饮。",
-      "content_core": "孤岛星萼定晕暖醪由无尽外海星路遗族望星孤岛长老会与极海渔灯避风港老船长代代相传，专供深海长夜与狂涛寒潮中的远洋修士和海员定神暖身。酿法温和细腻：采晒干的遗族孤岛星萼茶花萼瓣，配两朵去湿阴干的极海夜灯浮蕾，加淡麦曲与雨水封入小口厚瓷壶，在避风岩洞缓酵两月滤清。成醪呈淡银琥珀色，酒度极低却自带沉稳花香；当海舟在无星浓暗的深浪里剧烈起伏、寒潮湿冷浸透棉袍时，筑基修士与老水手呷上一小口，内耳晃荡的眩晕感便很快收稳，冰凉四肢泛起温和暖意，且头脑保持清亮不发懵。渔灯港避风规矩卡得清楚：此醪只能作深海抗寒定晕的压舱小酌，严禁大碗豪饮，也绝不准给未满十六岁的少年船工服用；凡要交班攀上桅顶瞭望或掌舵避礁的船员，登岗前半个时辰一律停杯。",
-      "bind_json": {
-        "locations": [
-          "loc.waihai.starroad_exile_stargazing_isle",
-          "loc.waihai.far_sea_lantern_haven",
-          "wy-v07-geo-027"
+      "summary_compact": "望星孤岛遗族长老会秘传的低度草花暖醪，以阴干星萼茶花、夜灯浮蕾配潮镜海莲露醇酿，深海寒潮中定眩晕暖四肢，值班瞭望前禁饮。",
+      "content_core": "远海星辉澄澈的望星孤岛上，星路遗族守着异于五域的观星历法，也守着令极海渔灯港老舵手念念不忘的孤岛星萼定晕暖醪。古方由望星孤岛遗族长老会掌管，守礼远客只要带上五域灵茶或素帛，便能平和换得两小坛登船。每逢无云星夜，岛民候遗族孤岛星萼茶花舒展银丝花萼，黎明前轻采熟萼阴干，连同海面夜灯浮蕾与耐盐小谷入陶缸生醪；起泡将成时点入数滴旧约换自东溟龙宫的东溟潮镜海莲清露，压住醪汁躁沸发酸，封入海石凉窖静养满月。启坛酒醪泛淡靛微琥珀光，飘着细碎银白花丝，度数很低，温热后啜一小盏甜绵顺喉。深海寒潮压境、巨浪掀得人天旋地转时，换班退下甲板喝完半盏，翻腾眩晕立时稳住，柔暖劲力漫至冻僵指尖，筑基修士御浪耗神的疲惫也能舒展大半。全海共认一条船戒：值班瞭望、掌舵观星前严禁沾唇，因醪中柔劲易催人眼皮发沉误了夜航。携新茶按旧约拜会望星孤岛长老会，在观星石台下共饮微温暖醪，偶能听族老轻吟几段外海古星谣。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "entryRealm": "zhuji",
+        "grade": "lingfa",
+        "ingredients": [
+          "黎明前采收阴干的遗族孤岛星萼茶花熟萼",
+          "远海夜灯浮蕾",
+          "望星孤岛耐盐小谷酿制米醪",
+          "东溟潮镜海莲清露数滴"
         ],
-        "factions": [
-          "sect.waihai.stargazer_exile_elders"
-        ],
-        "seasons": [
-          2,
-          3
+        "preparation": "耐盐小谷蒸熟拌曲入陶缸生醪，投阴干星萼茶花熟萼与夜灯浮蕾同酿，起泡将成时点入数滴东溟潮镜海莲清露防躁沸发酸，封入海石凉窖醇化一月。",
+        "sensation": "酒醪色呈淡靛微琥珀，悬浮银白细花丝，度数低而温甜柔滑，热饮能迅速稳住深海巨浪所致的眩晕呕意，并向冻僵四肢送去持久柔暖。",
+        "limits": [
+          "值班瞭望、掌舵辨星及御浪操帆前严禁饮用，免受柔醇睡意误事",
+          "仅凭五域茶帛等礼货向望星孤岛遗族平和换取，严禁私闯观星石台强索",
+          "单次温饮不宜超过二两，以免微醺沉睡耽误寒潮换防"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle"
+        ]
       },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:outer_sea_voyage",
-      "group_priority": 78,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2554,7 +2215,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B17_pill_medicine",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "孤岛星萼定晕暖醪",
@@ -2564,748 +2225,1036 @@
         {
           "key": "星萼定晕暖醪",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "极海渔灯定晕醪",
+          "key": "望星孤岛暖醪",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "pill_medicine",
-      "body_json": {
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "ingredients": [
-          "遗族孤岛星萼茶花干萼",
-          "极海夜灯浮蕾干花",
-          "淡麦曲与积蓄天雨水"
-        ],
-        "preparation": "星萼茶花干萼与夜灯浮蕾拌淡麦曲兑雨水入厚瓷壶，避风岩洞缓酵两月滤净封蜡。",
-        "sensation": "花香清稳带微甜酒气，入口温顺不冲脑，深浪眩晕渐定，手足寒意随暖流消散。",
-        "limits": [
-          "限小口浅酌定晕，严禁大碗痛饮或给未满十六岁少年船工服用",
-          "登桅瞭望或掌舵避礁前半个时辰必须停饮",
-          "夜灯浮蕾每壶限用两朵，过量易使人困倦嗜睡"
-        ]
-      }
+      ]
     }
   ],
   "lore_relations": [
     {
       "src": "pill.dongcang.jingshui_spring_whisked_tea",
-      "dst": "herb.dongcang.jingshui_lingcha",
-      "rel": "brewed_from",
+      "dst": "sect.dongcang.jingshui_tea_merchant_guild",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "镜水春焙清茗以谷雨头批镜水灵茶为正宗茶底"
+      "note": "镜水春焙清茗由镜水茶商与画舫船帮定规煎点并平价流布水乡"
     },
     {
       "src": "pill.dongcang.jingshui_spring_whisked_tea",
-      "dst": "ore.dongcang.qinglian_river_porcelain_clay",
-      "rel": "uses_material",
-      "weight": 0.8,
-      "note": "配青莲澄泥灵瓷土所制薄胎青瓷盏以稳茶温茶色"
+      "dst": "loc.dongcang.jingshui_tea_roastery",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "镜水春焙清茗以镜水茶焙坊松木暗火三揉三焙新茶现点"
     },
     {
       "src": "pill.dongcang.jingshui_spring_whisked_tea",
-      "dst": "custom.dongcang.folk_tea_gathering",
-      "rel": "supports_custom",
-      "weight": 0.9,
-      "note": "沧澜斗茶分盏俗中用于评定当年新茶焙火与水工"
+      "dst": "loc.dongcang.canglan_immortal_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "沧澜仙城临湖茶楼与斗茶雅集常行镜水春焙清茗三注点茶礼"
+    },
+    {
+      "src": "pill.dongcang.jingshui_spring_whisked_tea",
+      "dst": "herb.dongcang.qinglian_lingmi_lineage",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "镜水春焙清茗按茶规必佐青莲灵米温糕或炒脆米温胃调寒"
+    },
+    {
+      "src": "pill.dongcang.jingshui_spring_whisked_tea",
+      "dst": "herb.dongcang.jingshui_lingcha",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "镜水春焙清茗主茶取谷雨卯时竹剪采收的镜水灵茶一芽一叶"
+    },
+    {
+      "src": "pill.dongcang.lotus_dew_rice_congee",
+      "dst": "sect.dongcang.tianji_xingzhen_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "荷露青莲养气膳的采露与盛夏时令由天机星阵阁节气推演院校勘传录"
+    },
+    {
+      "src": "pill.dongcang.lotus_dew_rice_congee",
+      "dst": "loc.dongcang.qinglian_rice_polders",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "荷露青莲养气膳盛行于景明王城外青莲灵米圩田水乡与乡祠"
+    },
+    {
+      "src": "pill.dongcang.lotus_dew_rice_congee",
+      "dst": "herb.dongcang.jingshui_lingcha",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "荷露青莲养气膳临起锅点入半盏冷浸镜水灵茶清汁祛暑提香"
     },
     {
       "src": "pill.dongcang.lotus_dew_rice_congee",
       "dst": "herb.dongcang.qinglian_lingmi_lineage",
-      "rel": "uses_herb",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以早熟清香的青尖系青莲灵米为药膳主粮"
-    },
-    {
-      "src": "pill.dongcang.lotus_dew_rice_congee",
-      "dst": "herb.dongcang.qinglian_xueou",
-      "rel": "uses_herb",
-      "weight": 0.9,
-      "note": "佐青莲冰丝雪藕丁与鲜荷晨露同焖以益气消暑"
+      "note": "荷露青莲养气膳主粮取景明圩田所产青莲灵米"
     },
     {
       "src": "pill.dongcang.songyin_mulberry_crane_soup",
-      "dst": "herb.dongcang.songyin_qinggeng_mulberry",
-      "rel": "uses_herb",
+      "dst": "sect.dongcang.songyin_crane_tea_lodge",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "取霜前松阴青桑灵叶与雪松针嫩梢炖制润肺羹"
+      "note": "松荫青桑润肺羹由松荫养鹤茶庐立秋时节慢炖施奉"
     },
     {
       "src": "pill.dongcang.songyin_mulberry_crane_soup",
-      "dst": "custom.dongcang.term_liqiu",
-      "rel": "supports_custom",
-      "weight": 0.8,
-      "note": "立秋剑风清时节东苍山坊防秋燥伤喉的应季食养"
+      "dst": "loc.dongcang.songyin_foot_fair",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "初一十五松阴山麓小集集尾奉茶亭常支锅热施松荫青桑润肺羹"
+    },
+    {
+      "src": "pill.dongcang.songyin_mulberry_crane_soup",
+      "dst": "herb.dongcang.qingming_jianzhu",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "松荫青桑润肺羹添入青冥听风剑竹青嫩竹茹与竹沥清润化燥"
     },
     {
       "src": "pill.dongcang.youyue_orchid_moon_brew",
-      "dst": "herb.dongcang.youyue_hanlan",
-      "rel": "brewed_from",
+      "dst": "sect.dongcang.youyue_darkpeak_oath_court",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以幽月凝露寒兰晨露入米酒地窖静藏两载酿成"
+      "note": "幽月寒兰清酿由幽月魔阁暗峰月会与重诺契堂酿制并立三盏席规"
     },
     {
       "src": "pill.dongcang.youyue_orchid_moon_brew",
-      "dst": "heart.dongcang.mirror_water_sword_toast",
-      "rel": "accompanies_rite",
-      "weight": 0.9,
-      "note": "暗峰月会兑诺与镜水对剑饮酒规常备之降燥清酿"
-    },
-    {
-      "src": "pill.dongcang.yunshang_osmanthus_honey_wine",
-      "dst": "herb.dongcang.yunshang_huaxiang_osmanthus",
-      "rel": "brewed_from",
+      "dst": "loc.dongcang.youyue_dark_peak_rim",
+      "rel": "located_in",
       "weight": 1,
-      "note": "取霜降云裳秋露丹桂落瓣拌糯灵米封缸三载酿成"
+      "note": "幽月寒兰清酿沉藏银月潭冷窖并于幽月暗峰外缘冷月茶棚及月会启封"
+    },
+    {
+      "src": "pill.dongcang.youyue_orchid_moon_brew",
+      "dst": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "幽月寒兰清酿借青溪柔骨宣竹所制扶风灵宣滤糟并以细竹篾编笼沉潭"
     },
     {
       "src": "pill.dongcang.yunshang_osmanthus_honey_wine",
-      "dst": "custom.dongcang.folk_water_wedding",
-      "rel": "supports_custom",
-      "weight": 0.85,
-      "note": "景明画舫合卺礼与红尘礼乐院仲秋雅集常备甜醴"
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "云裳秋露丹桂醴由云裳倾心阙红尘礼乐院封缸三载酿就"
+    },
+    {
+      "src": "pill.dongcang.yunshang_osmanthus_honey_wine",
+      "dst": "loc.dongcang.dongzhu_branch_courtyard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "云裳弟子常携云裳秋露丹桂醴赴东竹别院卸兵对弈浅酌"
+    },
+    {
+      "src": "pill.dongcang.yunshang_osmanthus_honey_wine",
+      "dst": "loc.dongcang.huafang_canal_wharf",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "画舫运河埠合卺画舫与红尘雅集常启封云裳秋露丹桂醴"
+    },
+    {
+      "src": "pill.dongcang.yunshang_osmanthus_honey_wine",
+      "dst": "herb.dongcang.fufeng_songyan_pine",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "云裳秋露丹桂醴封坛锁香须涂扶风墨松脂木天然风落琥珀松脂"
+    },
+    {
+      "src": "pill.dongcang.taixu_pine_ink_tea",
+      "dst": "sect.dongcang.taixu_academy_library_chronicles",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "墨坊松烟醒神茶为太虚书院抄经修史与蒙童开笔礼常用清茶"
+    },
+    {
+      "src": "pill.dongcang.taixu_pine_ink_tea",
+      "dst": "loc.dongcang.mofang_academy_quarter",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "墨坊松烟醒神茶终日滚煎于墨坊书院坊藏书竹楼与老墨坊案头"
     },
     {
       "src": "pill.dongcang.taixu_pine_ink_tea",
       "dst": "herb.dongcang.bailu_jiuye_reed",
-      "rel": "uses_herb",
-      "weight": 0.9,
-      "note": "以白鹭九节清苇嫩芯配扶风嫩松尖煎汤醒神明目"
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "墨坊松烟醒神茶以寒露后采收的白鹭九节清苇鲜芯同老松嫩叶慢煎"
     },
     {
-      "src": "pill.dongcang.taixu_pine_ink_tea",
-      "dst": "custom.dongcang.folk_kai_bi_tea",
-      "rel": "supports_custom",
-      "weight": 0.85,
-      "note": "青溪开笔启蒙礼与太虚书院抄经修史常备案头清茶"
+      "src": "pill.xihuang.tianchi_body_tempering_liquor",
+      "dst": "sect.xihuang.chixiao_duanji_stele_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "赤霄魔殿断戟先贤堂岁末演武烈酒礼与燃砂试锋常定此烧为礼酒"
+    },
+    {
+      "src": "pill.xihuang.tianchi_body_tempering_liquor",
+      "dst": "loc.xihuang.cuiti_liejiu_fang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "天池淬体烈酒坊地火温窖封坛主酿与日常沽饮招牌"
+    },
+    {
+      "src": "pill.xihuang.tianchi_body_tempering_liquor",
+      "dst": "herb.xihuang.huyang_lingmu",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "酿制天池赤粱淬体烧须取风倒胡杨固沙灵木嫩心作引气酒引"
     },
     {
       "src": "pill.xihuang.tianchi_body_tempering_liquor",
       "dst": "herb.xihuang.hongsha_gaoliang",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以赤沙耐旱红高粱三蒸三窨拔出淬体烈酒基液"
-    },
-    {
-      "src": "pill.xihuang.tianchi_body_tempering_liquor",
-      "dst": "herb.xihuang.duanji_suoyang_root",
-      "rel": "uses_herb",
-      "weight": 0.95,
-      "note": "浸入断戟峡铁骨锁阳切片以增活血淬筋之效"
-    },
-    {
-      "src": "pill.xihuang.tianchi_body_tempering_liquor",
-      "dst": "heart.xihuang.oasis_wine_oath",
-      "rel": "accompanies_rite",
-      "weight": 0.9,
-      "note": "镇岳与赤霄百年岁末赠酒俗及碑林洒酒祭仪主用名烧"
+      "note": "以天池南岸赤沙耐旱红高粱三蒸三窨成酒醅主粮"
     },
     {
       "src": "pill.xihuang.poplar_jujube_honey_drink",
-      "dst": "herb.xihuang.tianchi_migu_date",
-      "rel": "brewed_from",
+      "dst": "sect.xihuang.hanhai_canal_guardian_guild",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以天池蜜晶红枣配瑶光金籽沙棘慢熬成防燥枣蜜饮"
+      "note": "瀚海护渠与胡杨义社春秋清淤护渠及驿站待行旅常备此饮"
+    },
+    {
+      "src": "pill.xihuang.poplar_jujube_honey_drink",
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "胡杨古渠镇渠口茶棚与秋分金海夜街摊家喻户晓的防燥蜜饮"
     },
     {
       "src": "pill.xihuang.poplar_jujube_honey_drink",
       "dst": "herb.xihuang.yaoguang_shaji_berry",
-      "rel": "uses_herb",
-      "weight": 0.9,
-      "note": "借金籽沙棘酸爽浆汁生津解渴并压住戈壁碱水味"
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "熬制胡杨天池蜜枣饮须调入初霜轻敲采得的瑶光金籽沙棘鲜浆"
+    },
+    {
+      "src": "pill.xihuang.poplar_jujube_honey_drink",
+      "dst": "herb.xihuang.tianchi_migu_date",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "以天池蜜晶红枣剖核慢熬稠甘枣汤作蜜饮底味"
+    },
+    {
+      "src": "pill.xihuang.xingtuo_licorice_sand_tea",
+      "dst": "sect.xihuang.guanxing_desert_observatories",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "观星古教西漠星台司历星祝依节候勘校茶方配比供商道行旅润肺"
+    },
+    {
+      "src": "pill.xihuang.xingtuo_licorice_sand_tea",
+      "dst": "loc.xihuang.xingtuo_sandao_bujizhan",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星驼商道甘泉补给站共水石碑旁大铁壶白日常滚的免费义茶"
+    },
+    {
+      "src": "pill.xihuang.xingtuo_licorice_sand_tea",
+      "dst": "herb.xihuang.hongsha_gaoliang",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "茶中配干炒赤沙耐旱红高粱米以压井水土碱涩味并暖空腹"
     },
     {
       "src": "pill.xihuang.xingtuo_licorice_sand_tea",
       "dst": "herb.xihuang.xingtuo_gancao_root",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以星驼沙坡甘草与红柳嫩枝滚煮供商旅人驼清尘润嗓"
-    },
-    {
-      "src": "pill.xihuang.xingtuo_licorice_sand_tea",
-      "dst": "beast.xihuang.xihuang_star_camel",
-      "rel": "supports_being",
-      "weight": 0.85,
-      "note": "补给站外槽亦兑温凉甘草茶为星驼商道踏沙灵驼润口"
+      "note": "以霜降后侧挖留根的星驼沙坡甘草老片为主料润嗓化痰"
     },
     {
       "src": "pill.xihuang.jinyang_dawn_cliff_tea",
-      "dst": "herb.xihuang.jinyang_chenxi_tea",
-      "rel": "brewed_from",
+      "dst": "sect.xihuang.jinyang_sand_temper_pavilion",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以金阳赤壁晨曦茶炭焙叶粗陶闷泡，供枪剑修士收功静气"
+      "note": "金阳淬沙枪院弟子晨练埋沙淬骨与短枪后借此茶收束燥热真气"
     },
     {
       "src": "pill.xihuang.jinyang_dawn_cliff_tea",
-      "dst": "heart.xihuang.red_sand_scorch_cooling",
-      "rel": "supports_custom",
-      "weight": 0.9,
-      "note": "西荒赤原战后绿洲退火营收束刚猛余躁的常备浓茶"
+      "dst": "loc.xihuang.jinyang_feng_jianping",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "金阳峰迎客剑坪清沙水亭与枪院南麓演武炭炉常备粗陶闷茶"
+    },
+    {
+      "src": "pill.xihuang.jinyang_dawn_cliff_tea",
+      "dst": "herb.xihuang.tianchi_migu_date",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "闷泡重焙赤壁茶须投划口天池蜜晶红枣以甘润折去焦涩"
     },
     {
       "src": "pill.xihuang.wangxing_mutton_scallion_pot",
-      "dst": "herb.xihuang.wangxing_shacong_herb",
-      "rel": "uses_herb",
+      "dst": "sect.xihuang.hanhai_canal_guardian_guild",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以望星沙葱灵蔬激出岩羊骨汤辛鲜，驱散星漠夜寒"
+      "note": "瀚海护渠与胡杨义社水工夜巡暗渠后改良火候并传至望星夜市"
     },
     {
       "src": "pill.xihuang.wangxing_mutton_scallion_pot",
-      "dst": "beast.xihuang.tianzhu_iron_ram",
-      "rel": "uses_material",
-      "weight": 0.9,
-      "note": "选用牧户合规出栏的天柱踏崖岩羊肋肉慢煨滋补"
-    },
-    {
-      "src": "pill.xihuang.danxia_pomegranate_fire_brew",
-      "dst": "herb.xihuang.danxia_huozao_fruit",
-      "rel": "brewed_from",
+      "dst": "loc.xihuang.wangxing_zhen_yeshi",
+      "rel": "located_in",
       "weight": 1,
-      "note": "以丹霞火髓石榴汁补回神火城匠师守炉耗散的火行元气"
+      "note": "望星镇与星漠夜市入夜点灯后人气最盛的大铁锅暖腹药膳"
+    },
+    {
+      "src": "pill.xihuang.wangxing_mutton_scallion_pot",
+      "dst": "herb.xihuang.shamo_bingtang_melon",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "起锅前下晒干瀚海沙蜜灵瓜薄片清解羊脂油腻并吊汤甜"
     },
     {
       "src": "pill.xihuang.danxia_pomegranate_fire_brew",
-      "dst": "herb.xihuang.shenhuo_wenquan_moss",
-      "rel": "uses_herb",
-      "weight": 0.85,
-      "note": "掺神火温泉石花菜胶质缓和石榴火燥，令果醪润喉不干"
+      "dst": "sect.xihuang.shenhuo_bailian_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "神火百炼坊历代炉首传下供匠师歇锤后调补火行元气的秘酿"
+    },
+    {
+      "src": "pill.xihuang.danxia_pomegranate_fire_brew",
+      "dst": "loc.xihuang.shenhuo_wenquan_tangjie",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "神火城力工温泉街热茶壁廊与石池畔按盅斟售的佐餐果醪"
+    },
+    {
+      "src": "pill.xihuang.danxia_pomegranate_fire_brew",
+      "dst": "herb.xihuang.xingtuo_gancao_root",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "酿瓮浸入星驼沙坡甘草老根以甘平调和石榴烈火息与石花菜凉性"
+    },
+    {
+      "src": "pill.nanman.qinglian_lotus_medicated_congee",
+      "dst": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "灵渊青莲宗净瘴灯巡弟子晨出泛舟清雾前常食此粥定脾护气"
+    },
+    {
+      "src": "pill.nanman.qinglian_lotus_medicated_congee",
+      "dst": "loc.nanman.qinglian_water_town",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青莲水镇渡口早市与莲叶茶棚挂竹牌明价供应的晨间药粥"
     },
     {
       "src": "pill.nanman.qinglian_lotus_medicated_congee",
       "dst": "herb.nanman.qinglian_miasma_lotus",
-      "rel": "uses_herb",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "取青莲净瘴水莲莲子与嫩梗熬粥护脾胃防轻瘴"
+      "note": "取秋收青莲净瘴水莲老莲子与晨摘将谢外瓣入粥而不掘主藕"
     },
     {
       "src": "pill.nanman.qinglian_lotus_medicated_congee",
-      "dst": "herb.nanman.mianzhen_bitter_root",
-      "rel": "uses_herb",
-      "weight": 0.8,
-      "note": "佐极少许免诊清暑苦根微末以化南蛮春夏湿热闷气"
+      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "选用煮粥不糊且温养脾胃的翠江梯田青香米作药粥主米"
     },
     {
       "src": "pill.nanman.baihua_nectar_amber_brew",
-      "dst": "herb.nanman.baihua_nectar_vine",
-      "rel": "brewed_from",
+      "dst": "sect.nanman.danxue_amber_apiary_sect",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以回春蜜藤花蜜与山泉自然发酵百日而成琥珀蜜酿"
+      "note": "丹穴百花酿蜜院严守留足蜂粮之戒依花期移箱采余蜜酿成"
     },
     {
       "src": "pill.nanman.baihua_nectar_amber_brew",
-      "dst": "beast.nanman.spring_blossom_spirit_bees",
-      "rel": "sustained_by",
-      "weight": 0.95,
-      "note": "严守只取丹穴百花灵蜂群三成封盖余蜜、绝不熏巢之约"
+      "dst": "loc.nanman.danxue_honey_orchard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "百花回春蜜林坞石窟缓酵窖藏并向青鸾百药城平价供应"
+    },
+    {
+      "src": "pill.nanman.baihua_nectar_amber_brew",
+      "dst": "herb.nanman.qinglian_eave_dew_tea",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "以莲叶清瘴茶冷浸液调和灵蜜，收甜腻而添散湿清韵"
     },
     {
       "src": "pill.nanman.qingluan_ember_ginger_broth",
-      "dst": "herb.nanman.qingluan_pass_ember_ginger",
-      "rel": "uses_herb",
+      "dst": "sect.nanman.baiyao_free_clinic_hall",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以青鸾岭赤皮药姜辛温发微汗祛除南蛮梅雨山岚湿寒"
+      "note": "青鸾百药城药王义诊堂梅雨季向寒门旅人与行商公开施传的祛湿汤方"
     },
     {
       "src": "pill.nanman.qingluan_ember_ginger_broth",
-      "dst": "herb.nanman.linglu_sweet_fern",
-      "rel": "uses_herb",
-      "weight": 0.85,
-      "note": "配灵鹿甘蕨草嫩茎柔化姜辣，使汤膳温润不呛喉"
+      "dst": "loc.nanman.qingluan_pass_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青鸾渡关东市公秤雨棚旁热灶常备以舒缓跨域客商山岚湿寒"
+    },
+    {
+      "src": "pill.nanman.qingluan_ember_ginger_broth",
+      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "先以翠江梯田青香米熬清润米油汤底托住赤皮药姜辛烈不呛嗓"
     },
     {
       "src": "pill.nanman.shengchun_ancient_tea_infusion",
-      "dst": "herb.nanman.shengchun_tea_dew_bud",
-      "rel": "brewed_from",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "只取春分树灵自落之生春青茶露芽蟹眼水轻浸"
+      "note": "百草药王谷丹房与神农残方院依采三留七律珍藏收采的清心灵茗"
     },
     {
       "src": "pill.nanman.shengchun_ancient_tea_infusion",
-      "dst": "heart.nanman.spring_tea_tree_solace",
-      "rel": "supports_custom",
-      "weight": 0.9,
-      "note": "呼应万年古茶树荫煎茶静心俗，只待有缘客清饮一盏"
+      "dst": "loc.nanman.qingluan_cloud_post_hall",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "百药城四海云驿分馆问道社茶楼岁存微量专待辨药有缘客单盏清饮"
+    },
+    {
+      "src": "pill.nanman.shengchun_ancient_tea_infusion",
+      "dst": "herb.nanman.duanyun_windbell_oolong",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "点茶前以竹炭慢焙的断云岭雾崖茶温盏作底引以托古树青露清气"
     },
     {
       "src": "pill.nanman.caiyun_five_herb_rice_feast",
-      "dst": "herb.nanman.caiyun_five_hue_dye_leaf",
-      "rel": "uses_herb",
+      "dst": "sect.nanman.bonfire_flute_wanderers",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "以彩云五色染饭草现捣鲜汁浸糯米蒸成五色节庆药饭"
+      "note": "炽火芦笙社节庆火坪起舞待客常蒸此五色竹筒糯饭分飨四邻"
     },
     {
       "src": "pill.nanman.caiyun_five_herb_rice_feast",
-      "dst": "custom.nanman.folk_antiphonal_betrothal",
-      "rel": "supports_custom",
-      "weight": 0.85,
-      "note": "彩云芦笙对歌定情俗与十族春分花鼓祭常备节令药膳"
+      "dst": "loc.nanman.caiyun_ten_tribes_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "彩云百族邦十部花街竹筒染饭坊招牌风物，常作对歌赠礼"
+    },
+    {
+      "src": "pill.nanman.caiyun_five_herb_rice_feast",
+      "dst": "herb.nanman.qingming_lantern_bamboo",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "须用依十伐补七古约所采青冥萤节灵竹作蒸筒，借甘甜竹沥润米芯"
     },
     {
       "src": "pill.nanman.honglian_lychee_ember_wine",
-      "dst": "herb.nanman.nangang_warm_tide_lychee",
-      "rel": "brewed_from",
+      "dst": "sect.nanman.honglian_port_escort_court",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "取南港暖潮丹荔鲜果配陈皮老茶砖同酿，助水手驱海湿"
+      "note": "红莲无羁谷南港船契堂迎候护航归港水手与游侠的压惊驱寒烧酒"
     },
     {
       "src": "pill.nanman.honglian_lychee_ember_wine",
-      "dst": "herb.nanman.qingluan_post_amber_tea",
-      "rel": "uses_herb",
-      "weight": 0.85,
-      "note": "投入百药陈皮老茶砖薄片压腻增辛，使烈烧爽利不上头"
-    },
-    {
-      "src": "pill.beihai.hanmei_fallen_petal_brew",
-      "dst": "herb.beihai.hanmei_frost_plum",
-      "rel": "brewed_from",
+      "dst": "loc.nanman.honglian_redcliff_tavern",
+      "rel": "located_in",
       "weight": 1,
-      "note": "只取青布承接之寒梅渡雪瓣古梅自然落瓣雪窖三冬酿成"
+      "note": "红莲无羁谷赤崖酒肆敞篷石壁间佐炭烤海鱼最畅销的果香烈烧"
+    },
+    {
+      "src": "pill.nanman.honglian_lychee_ember_wine",
+      "dst": "herb.nanman.cuijiang_raft_reed_root",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "入甑前添翠江听礁芦根清煎汁调醅，生津护肺兼化丹荔甜燥"
     },
     {
       "src": "pill.beihai.hanmei_fallen_petal_brew",
-      "dst": "custom.beihai.folk_plum_ferry_tea",
-      "rel": "supports_custom",
-      "weight": 0.9,
-      "note": "与寒梅渡踏雪奉茶俗共构寒梅古渡冬日待客风物"
+      "dst": "sect.beihai.hanmei_snow_scroll_pavilion",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "寒梅问雪书剑舍修者守采瓣不折枝约埋雪窖三冬酿成此温酿"
+    },
+    {
+      "src": "pill.beihai.hanmei_fallen_petal_brew",
+      "dst": "loc.beihai.hanmei_ancient_plum_grove",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "寒梅渡古梅林与剑诗渡津热雪茶棚逢冬启窖待正魔往来行客"
+    },
+    {
+      "src": "pill.beihai.hanmei_fallen_petal_brew",
+      "dst": "herb.beihai.frostsea_pearl_reed",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "以寒海明珠霜芦编席护窖防冻并取少许芦根清汤作解海寒酒引"
     },
     {
       "src": "pill.beihai.zhaoxin_everwarm_snow_tea",
+      "dst": "sect.beihai.taiwei_ice_palace_vigil",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "太微玄冰宫守窟轮值弟子依暖亭雪茶百味录昼夜现煎此护脉热茶"
+    },
+    {
+      "src": "pill.beihai.zhaoxin_everwarm_snow_tea",
+      "dst": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "照心冰窟外不熄暖亭泥炉昼夜常备以迎候出窟的正魔旅人"
+    },
+    {
+      "src": "pill.beihai.zhaoxin_everwarm_snow_tea",
+      "dst": "herb.beihai.kunpeng_ironbark_pine",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "暖亭泥炉必烧枯倒鲲鹏铁皮寒松炼成的耐燃无烟松炭以稳茶火"
+    },
+    {
+      "src": "pill.beihai.cangxue_oat_berry_porridge",
+      "dst": "sect.beihai.cangxue_shrine_keepers",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "苍雪赤霜燕麦暖粥由苍雪守祠与火塘结社世代传煮并定下采果留七成旧规"
+    },
+    {
+      "src": "pill.beihai.cangxue_oat_berry_porridge",
+      "dst": "loc.beihai.foxlight_snow_shelter",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "苍雪赤霜燕麦暖粥常煨于雪原灯狐引归避风石寮暖石槽火塘之上"
+    },
+    {
+      "src": "pill.beihai.cangxue_oat_berry_porridge",
+      "dst": "herb.beihai.cangming_bell_moss",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "熬制苍雪赤霜燕麦暖粥须配泡发切丝的沧冥海钟石耳增稠润喉"
+    },
+    {
+      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
+      "dst": "sect.beihai.beiming_fishery_escort_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "霜华暖汤星鲸藻煲由北溟护渔商社水手与舟夫代代沿袭作冬夜祛寒食方"
+    },
+    {
+      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
+      "dst": "loc.beihai.shuanghua_warm_bath_alley",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "霜华暖汤星鲸藻煲常见于不夜城南坊民用汤池烤鱼棚冬夜炭炉"
+    },
+    {
+      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
+      "dst": "herb.beihai.halberd_ember_root",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "煨制霜华暖汤星鲸藻煲须入两薄片断戟寒原余温参侧须提暖散寒"
+    },
+    {
+      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
+      "dst": "pill.beihai.cangxue_oat_berry_porridge",
+      "rel": "seasonal_echo",
+      "weight": 0.85,
+      "note": "同为北海严冬御寒药膳，一解海岸渔夫湿冷筋痛，一供冰原避风石寮充饥暖腹"
+    },
+    {
+      "src": "pill.beihai.halberd_ember_root_spirit",
+      "dst": "sect.beihai.guxing_stargaze_stele_court",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "断戟余温参烈酿由孤星魔宗幽烛观星碑院与融雪旧司依北冥御寒旧方浸酿"
+    },
+    {
+      "src": "pill.beihai.halberd_ember_root_spirit",
+      "dst": "loc.beihai.north_iceplain_broken_halberd_camp",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "断戟余温参烈酿窖藏并共饮于北方冰原断戟旧营与冻土烽台"
+    },
+    {
+      "src": "pill.beihai.halberd_ember_root_spirit",
       "dst": "herb.beihai.shuanghua_spring_tea",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以霜华暖泉雪芽茶作温底并配一片照心冷香雪兰现煎"
-    },
-    {
-      "src": "pill.beihai.zhaoxin_everwarm_snow_tea",
-      "dst": "heart.beihai.ice_cave_warm_pavilion",
-      "rel": "accompanies_rite",
-      "weight": 0.95,
-      "note": "落实照心冰窟外雪夜暖亭旧规，护出窟修士三息回温"
-    },
-    {
-      "src": "pill.beihai.cangxue_oat_berry_porridge",
-      "dst": "herb.beihai.cangxue_snow_oat",
-      "rel": "uses_herb",
-      "weight": 1,
-      "note": "以苍雪耐寒青燕麦与灯狐赤霜果落果火塘慢熬成暖粥"
-    },
-    {
-      "src": "pill.beihai.cangxue_oat_berry_porridge",
-      "dst": "beast.beihai.snowfield_lantern_fox",
-      "rel": "coexists_with",
-      "weight": 0.9,
-      "note": "严守人狐共生留果旧约，保障雪原引路灯狐越冬口粮"
-    },
-    {
-      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
-      "dst": "herb.beihai.beiming_whale_kelp",
-      "rel": "uses_herb",
-      "weight": 1,
-      "note": "以泡淡咸霜之北溟星鲸长带藻与温脉青苔同炖驱冰海关节寒"
-    },
-    {
-      "src": "pill.beihai.shuanghua_hotspring_kelp_stew",
-      "dst": "heart.beihai.aurora_frost_awakening",
-      "rel": "supports_custom",
-      "weight": 0.85,
-      "note": "契合霜华不夜城极夜暖炉解霜俗的冬夜烟火热膳"
+      "note": "封坛浸制断戟余温参烈酿须投入霜华暖泉雪芽茶粗叶收束参根刚猛燥气"
     },
     {
       "src": "pill.beihai.halberd_ember_root_spirit",
       "dst": "herb.beihai.halberd_ember_root",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以断戟寒原余温参侧根与守关雪骨接筋藤浸入高度原烧"
-    },
-    {
-      "src": "pill.beihai.halberd_ember_root_spirit",
-      "dst": "herb.beihai.snowguard_bone_vine",
-      "rel": "uses_herb",
-      "weight": 0.9,
-      "note": "配守关雪骨接筋藤助冰原巡卫活血舒络、加快冻伤愈合"
+      "note": "断戟余温参烈酿以寒露所采断戟寒原余温参侧须作活血祛冻伤核心主药"
     },
     {
       "src": "pill.beihai.aurora_lotus_dew_tea",
-      "dst": "herb.beihai.aurora_ice_lotus",
-      "rel": "brewed_from",
+      "dst": "sect.beihai.taiwei_plum_ferry_outpost",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "取极光冰莲破晓玉勺三成晨露调和，涤荡元婴以上识海疲浊"
+      "note": "极光冰莲凝露饮由太微玄冰宫寒梅渡外坪茶师依极光问剑礼规程奉客"
     },
     {
       "src": "pill.beihai.aurora_lotus_dew_tea",
-      "dst": "ore.beihai.aurora_condensation_dew_crystal",
-      "rel": "uses_material",
-      "weight": 0.9,
-      "note": "须以极光凝露晶雕盏盛饮，免寒精逸散"
+      "dst": "loc.beihai.ice_marrow_dew_workshop",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "极光冰莲凝露饮采收调配于万年玄冰髓凝露采收坊"
+    },
+    {
+      "src": "pill.beihai.aurora_lotus_dew_tea",
+      "dst": "herb.beihai.icelantern_wax_shrub",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "调和极光冰莲凝露饮依托雪灯凝脂灌木素白木蜡封口保温并微焰炙暖玉盏底"
+    },
+    {
+      "src": "pill.zhongtian.wangchuan_qingchen_tea_brew",
+      "dst": "sect.global.four_mo_guardian_oath_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "忘川清尘五韵茶汤茶谱亦存录于魔道四擘护世血誓盟约堂以戒门人祛戾留情"
+    },
+    {
+      "src": "pill.zhongtian.wangchuan_qingchen_tea_brew",
+      "dst": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "忘川清尘五韵茶汤专煎并奉饮于忘川渡魂驿道临水竹篱的忘川清尘茶轩"
     },
     {
       "src": "pill.zhongtian.wangchuan_qingchen_tea_brew",
       "dst": "herb.zhongtian.wangchuan_qingchen_bud",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "取忘川清尘茶母株灵芽配彼岸花晨露调出五韵茶汤"
+      "note": "煎制忘川清尘五韵茶汤须取轩后坡忘川清尘茶母株银霜嫩芽为主茶"
     },
     {
       "src": "pill.zhongtian.wangchuan_qingchen_tea_brew",
-      "dst": "underworld.zhongtian.qingchen_tea_blends_and_wounds",
-      "rel": "implements",
-      "weight": 0.95,
-      "note": "细化清尘茶五韵饮法、自愿原则与生人浅啜限制"
+      "dst": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "调配清尘五韵茶汤须承接忘川晚霞彼岸花晨雾自然落露作引"
     },
     {
-      "src": "pill.zhongtian.wangchuan_qingchen_tea_brew",
-      "dst": "wy-v02-rel-011",
-      "rel": "expands",
-      "weight": 0.9,
-      "note": "承接正典地府慈悲法度，澄明清尘茶只涤戾痛不抹深情"
+      "src": "pill.zhongtian.yundu_star_dew_nectar",
+      "dst": "sect.global.four_mo_discipline_tribunal",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四擘肃纪执法公所将云渡迎新星露仙饮接风茶礼记入新晋仙修赴中天仪册"
+    },
+    {
+      "src": "pill.zhongtian.yundu_star_dew_nectar",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "云渡迎新星露仙饮免费奉于中天底层云渡仙坊迎新茶街各处悬灯茶肆"
+    },
+    {
+      "src": "pill.zhongtian.yundu_star_dew_nectar",
+      "dst": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "点制云渡迎新星露仙饮须滴入忘川晚霞彼岸花晨露以牵住人间乡井旧忆"
     },
     {
       "src": "pill.zhongtian.yundu_star_dew_nectar",
       "dst": "herb.zhongtian.yundu_star_spring_tea",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以云渡迎新星露茶拼配四域乡井清茶制成迎新接风饮"
+      "note": "云渡迎新星露仙饮以云渡迎新星露茶为主茶现拼四域故土清茶"
     },
     {
       "src": "pill.zhongtian.yundu_star_dew_nectar",
-      "dst": "court.zhongtian.yundu_welcome_teahouse_charter",
-      "rel": "implements",
+      "dst": "pill.zhongtian.taiwei_hearth_spring_tea",
+      "rel": "ripples_to",
       "weight": 0.9,
-      "note": "落实云渡仙坊迎新茶肆头盏免资奉客与凡躯减露坊规"
-    },
-    {
-      "src": "pill.zhongtian.yundu_star_dew_nectar",
-      "dst": "wy-v02-rel-007",
-      "rel": "expands",
-      "weight": 0.85,
-      "note": "以乡茶拼露呼应云渡不惊雅约念旧守度之精神"
+      "note": "云渡迎新接风茶与太微青灯院凡春煎茶一初登一守岁，共护仙修不失人间烟火情味"
     },
     {
       "src": "pill.zhongtian.kunlun_wenxin_snow_tea",
-      "dst": "herb.zhongtian.kunlun_wenxin_snow_tea",
-      "rel": "brewed_from",
+      "dst": "sect.global.four_domains_mo_post_network",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "采昆仑问心雪涧茶轻焙叶，由过客自汲涧水煎饮照心"
+      "note": "四域魔门互助总驿与逆命引路馆于赴昆仑路引笺尾抄赠此亭自煎清规"
     },
     {
       "src": "pill.zhongtian.kunlun_wenxin_snow_tea",
-      "dst": "wy-v06-rlm-009",
-      "rel": "expands",
-      "weight": 0.85,
-      "note": "补足昆仑半山问心亭与青灯茶驿自助煎茶清规"
+      "dst": "loc.zhongtian.kunlun_wenxinting_stele_terrace",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "昆仑问心雪涧清茗常备于昆仑半山问心亭石刻坪供往来过客自煎自洗"
+    },
+    {
+      "src": "pill.zhongtian.kunlun_wenxin_snow_tea",
+      "dst": "herb.zhongtian.taiwei_hearth_tea",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "昆仑问心雪涧清茗以雪涧老枞拼焙少许太微青灯院凡春茶落枝老叶成汤"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_hearth_spring_tea",
+      "dst": "sect.global.notary_nine_sages_court",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "九大圣手公证院百艺圣手登院品鉴后录此慢火守心茶规作高境养心雅范"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_hearth_spring_tea",
+      "dst": "loc.zhongtian.taiwei_lantern_courtyard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "太微青灯院凡春煎茶以粗陶松炭炉慢煎于太微星穹青灯小院石桌旁"
+    },
+    {
+      "src": "pill.zhongtian.taiwei_hearth_spring_tea",
+      "dst": "herb.zhongtian.yundu_star_spring_tea",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "太微青灯院凡春煎茶遇星穹长夜或远客换防时酌拼少许云渡迎新星露茶提韵"
     },
     {
       "src": "pill.zhongtian.taiwei_hearth_spring_tea",
       "dst": "herb.zhongtian.taiwei_hearth_tea",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以太微青灯院凡春茶粗陶炭炉慢煎，消解古仙麻木疏离"
-    },
-    {
-      "src": "pill.zhongtian.taiwei_hearth_spring_tea",
-      "dst": "court.zhongtian.taiwei_lantern_courtyard_etiquette",
-      "rel": "implements",
-      "weight": 0.95,
-      "note": "对应太微青灯小院煎茶守灯仪与禁以仙法瞬沸之规"
+      "note": "太微青灯院凡春煎茶以小院檐下清明顺时手采的凡春茶为主叶"
     },
     {
       "src": "pill.waihai.stargull_citrus_anti_seasick_tea",
-      "dst": "herb.waihai.stargull_beacon_blossom",
-      "rel": "brewed_from",
+      "dst": "sect.global.hundred_arts_evaluation_guild",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "仅取星鸥衔航白冠花干落瓣冲泡，护远洋海舟醒航止晕"
+      "note": "星鸥白冠醒航茶经五域百艺联合评鉴行会审录为外海近洋行舟实用茶方"
     },
     {
       "src": "pill.waihai.stargull_citrus_anti_seasick_tea",
-      "dst": "ore.waihai.star_gull_salt_glass",
-      "rel": "uses_material",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星鸥白冠醒航茶采瓣补水于外海近洋群岛与星鸥航标屿并常备海舟甲板"
+    },
+    {
+      "src": "pill.waihai.stargull_citrus_anti_seasick_tea",
+      "dst": "herb.waihai.exile_star_calyx",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "远航老船长配制星鸥白冠醒航茶常掺入遗族孤岛星萼茶花干萼倍增止晕稳神之效"
+    },
+    {
+      "src": "pill.waihai.stargull_citrus_anti_seasick_tea",
+      "dst": "pill.waihai.exile_star_calyx_voyage_brew",
+      "rel": "ripples_to",
       "weight": 0.85,
-      "note": "佐米粒大星鸥礁海盐琉璃微末补津液、压舱中腥闷"
+      "note": "近洋海舟饮星鸥白冠醒航茶过雾后，深入远海寒潮常换饮孤岛星萼定晕暖醪续航"
+    },
+    {
+      "src": "pill.waihai.dongming_tide_lotus_miasma_drink",
+      "dst": "sect.waihai.dongming_four_seas_halls",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "东溟潮镜辟海瘴饮由东溟龙宫四海分殿外殿管事按古方统煎供给商船"
+    },
+    {
+      "src": "pill.waihai.dongming_tide_lotus_miasma_drink",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东溟潮镜辟海瘴饮于半月大潮时在东溟龙宫外海潮信海市青布凉饮棚现易"
+    },
+    {
+      "src": "pill.waihai.dongming_tide_lotus_miasma_drink",
+      "dst": "herb.waihai.mist_reef_compass_bloom",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "煎制东溟潮镜辟海瘴饮须撒迷雾礁指星兰大潮后自落花瓣以醒目辨雾"
     },
     {
       "src": "pill.waihai.dongming_tide_lotus_miasma_drink",
       "dst": "herb.waihai.dongming_tide_mirror_lotus",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "取东溟潮镜海莲净叶露调和海灵藻，专克外海腐礁湿瘴"
+      "note": "东溟潮镜辟海瘴饮以东溟潮镜海莲满潮月夜净叶清露为清瘴主引"
     },
     {
-      "src": "pill.waihai.dongming_tide_lotus_miasma_drink",
-      "dst": "herb.nanman.bizhang_sea_fennel_kelp",
-      "rel": "uses_herb",
-      "weight": 0.9,
-      "note": "配避瘴暖眼海灵藻清润受咸雾熏涩的船员双目"
+      "src": "pill.waihai.exile_star_calyx_voyage_brew",
+      "dst": "sect.waihai.stargazer_exile_elders",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "孤岛星萼定晕暖醪由望星孤岛遗族长老会掌管古方并与守礼来客以茶帛平和互换"
+    },
+    {
+      "src": "pill.waihai.exile_star_calyx_voyage_brew",
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "孤岛星萼定晕暖醪酿制醇化于远海星路遗族望星孤岛海石凉窖"
+    },
+    {
+      "src": "pill.waihai.exile_star_calyx_voyage_brew",
+      "dst": "herb.waihai.dongming_tide_mirror_lotus",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "酿制孤岛星萼定晕暖醪须滴入旧约换来的东溟潮镜海莲清露防酒醪躁沸发酸"
     },
     {
       "src": "pill.waihai.exile_star_calyx_voyage_brew",
       "dst": "herb.waihai.exile_star_calyx",
-      "rel": "brewed_from",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "以遗族孤岛星萼茶花干萼酿制深海定晕暖醪"
-    },
-    {
-      "src": "pill.waihai.exile_star_calyx_voyage_brew",
-      "dst": "herb.waihai.far_sea_lantern_bud",
-      "rel": "uses_herb",
-      "weight": 0.85,
-      "note": "佐两朵极海夜灯浮蕾稳神驱寒，供极海寒潮远航小酌"
+      "note": "孤岛星萼定晕暖醪以黎明前采收阴干的遗族孤岛星萼茶花熟萼为核心主料"
     }
   ],
   "canon_facts": [
     {
       "subject": "镜水春焙清茗",
-      "predicate": "冲泡与忌口边界",
-      "object": "青瓷盏三注活水现冲现饮，体寒者忌空腹饮头道浓汤，隔夜冷汤弃用",
+      "predicate": "饮茶规矩",
+      "object": "以谷雨头批镜水灵茶青瓷盏三注煎点，佐青莲灵米温糕调寒，脾胃虚寒者忌空腹独饮头道浓汤",
       "entry_id": "pill.dongcang.jingshui_spring_whisked_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "荷露青莲养气膳",
-      "predicate": "时效铁律",
-      "object": "荷露卯时采收当日现蒸现食，隔夜回锅则灵露散失不再具养气之功",
+      "predicate": "时令药效",
+      "object": "盛夏采荷叶晨露合青莲灵米、冰丝雪藕与镜水茶汁慢熬，温润补脾不留丹毒，隔宿失露即失效",
       "entry_id": "pill.dongcang.lotus_dew_rice_congee",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "松荫青桑润肺羹",
-      "predicate": "体质界限",
-      "object": "专治秋燥干咳润嗓，风寒稀白痰咳者须加老姜两片缓凉方饮",
+      "predicate": "体质禁忌",
+      "object": "立秋以青桑灵叶、雪松针、秋梨与青冥剑竹竹茹慢炖止燥，寒咳痰白者须加老生姜复沸减凉",
       "entry_id": "pill.dongcang.songyin_mulberry_crane_soup",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "幽月寒兰清酿",
-      "predicate": "暗峰饮酒规",
-      "object": "降燥清心但酒性偏冷，同席三盏为止，严禁劝灌且道心结霜者禁饮",
+      "predicate": "饮席限度",
+      "object": "酒性偏冷善平心火燥焰，重诺契堂月会与镜水对剑明定每席三盏为止，多饮易寒气滞腹",
       "entry_id": "pill.dongcang.youyue_orchid_moon_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "云裳秋露丹桂醴",
-      "predicate": "礼乐院禁令",
-      "object": "仅作怡情雅聚甜醴，绝无迷魂惑心邪效，后劲绵长须浅酌半醺即止",
+      "predicate": "酿藏特征",
+      "object": "以秋露丹桂配糯灵米并用风落扶风松脂封坛陈藏三载，初尝温甜而醉意绵长，远行守阵前忌贪盏",
       "entry_id": "pill.dongcang.yunshang_osmanthus_honey_wine",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "墨坊松烟醒神茶",
-      "predicate": "饮用时辰",
-      "object": "驱困明目不透支元神，书院茶房亥末撤锅，子时后过饮易致彻夜难眠",
+      "predicate": "饮用时限",
+      "object": "老松嫩叶合白鹭九节清苇鲜芯慢煎，清目驱困而不透支元神，子时过后切忌浓煎连饮",
       "entry_id": "pill.dongcang.taixu_pine_ink_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "天池赤粱淬体烧",
-      "predicate": "饮用红线",
-      "object": "体修御寒活血烈酒，凡人须三倍温水兑淡浅抿，心火灼身未退者严禁沾唇",
+      "predicate": "饮用规矩与禁忌",
+      "object": "以赤沙红高粱、锁阳与风倒胡杨嫩心封地火温窖三季酿成，凡人与炼气须兑温水浅抿，心火灼身或经脉新裂者禁饮",
       "entry_id": "pill.xihuang.tianchi_body_tempering_liquor",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "胡杨天池蜜枣饮",
-      "predicate": "贮存与稀释",
-      "object": "浓缩枣蜜忌沾生水防酸败，内热口疮牙痛者须多兑清水减甜饮用",
+      "predicate": "配伍与饮用宜忌",
+      "object": "以天池蜜晶红枣熬汤配初霜瑶光金籽沙棘鲜浆与坎儿井凉泉滤成，日常生津防燥，湿热牙痛者宜兑淡少糖",
       "entry_id": "pill.xihuang.poplar_jujube_honey_drink",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "星驼沙坡甘草茶",
-      "predicate": "驿站茶规",
-      "object": "人驼共饮祛沙尘，补给站每日寅时倒净宿汤刷壶重煮，绝不留隔夜茶",
+      "predicate": "补给站供茶旧规",
+      "object": "由甘泉补给站大铁壶昼夜滚煮，合沙坡甘草、红柳嫩枝与炒红高粱供人驼免费润肺护嗓，入夜余汤必倾不留宿",
       "entry_id": "pill.xihuang.xingtuo_licorice_sand_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "金阳赤壁晨露茶",
-      "predicate": "退火边界",
-      "object": "粗陶闷泡收束演武刚猛余躁，午后酷暑忌干嚼浓叶免生口疮",
+      "predicate": "功用与禁忌",
+      "object": "以赤壁晨曦老茶配划口天池蜜晶红枣入粗陶罐闷泡，先苦后烈甘，可收束练枪奔涌真气，午暑严禁干嚼浓叶",
       "entry_id": "pill.xihuang.jinyang_dawn_cliff_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "望星沙葱铁锅药膳",
-      "predicate": "夜市进食规",
-      "object": "星漠夜市入夜驱寒滋补药膳，大病初愈肠胃虚弱者宜撇油喝清汤",
+      "predicate": "食补特点与忌口",
+      "object": "望星镇星漠夜市入夜起灶以岩羊肋肉、望星沙葱、红柳枝与沙蜜灵瓜干慢煨，驱夜寒暖腹，病后胃弱者宜撇油饮清汤",
       "entry_id": "pill.xihuang.wangxing_mutton_scallion_pot",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "丹霞火髓石榴醪",
-      "predicate": "境界门槛",
-      "object": "宜筑基后期至金丹修士及匠师出浴后小酌，炼气新手多饮半杯易经脉发胀",
+      "predicate": "适用境界与上限",
+      "object": "以火髓石榴、温泉石花菜与沙坡甘草在温泉暖窖慢酿而成，供金丹匠师歇锤补火行元气而压燥，炼气新手多饮易经脉发胀",
       "entry_id": "pill.xihuang.danxia_pomegranate_fire_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "青莲净瘴药粥",
-      "predicate": "防瘴界限",
-      "object": "日常化湿闷挡轻瘴，不能替代深泽重瘴专方避瘴丹或蛇毒解药",
+      "predicate": "取材戒律与效用边界",
+      "object": "仅取青莲净瘴水莲老莲子与将谢外瓣配翠江青香米、苦根熬粥而不掘主藕，可化湿闷挡轻瘴，不可代替重毒解药",
       "entry_id": "pill.nanman.qinglian_lotus_medicated_congee",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "丹穴百花回春蜜酿",
-      "predicate": "采酿铁规",
-      "object": "只取灵蜂三成封盖余蜜、绝不熏烟夺巢，且忌用滚水冲兑免毁药性",
+      "predicate": "采酿铁戒与冲饮禁忌",
+      "object": "须留足四成越冬蜂粮、严禁熏巢夺蜜，取余蜜配莲叶清瘴茶冷浸自然发酵，补回损耗生机，严忌滚水冲兑",
       "entry_id": "pill.nanman.baihua_nectar_amber_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "青鸾赤姜祛湿药膳",
-      "predicate": "体质调减",
-      "object": "梅雨祛山岚表湿，阴虚盗汗或咽肿者须减半赤皮药姜，饮后忌吹冷风",
+      "predicate": "梅雨季配伍与宜忌",
+      "object": "以翠江青香米油作汤底慢炖青鸾赤皮药姜与灵鹿甘蕨草，发微汗散山岚湿寒而不燥喉，阴虚盗汗者宜减姜量",
       "entry_id": "pill.nanman.qingluan_ember_ginger_broth",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "生春古树青露茶",
-      "predicate": "采赠旧约",
-      "object": "只承春分古树自落露芽，年产极稀，只待有缘客现场清饮一盏绝不整罐兜售",
+      "predicate": "采制与品饮规矩",
+      "object": "春分只承古茶树自落青露嫩芽，以断云岭雾崖茶温盏作底引蟹眼泉轻浸，不售斤两只待问道社茶楼有缘客清饮一盏",
       "entry_id": "pill.nanman.shengchun_ancient_tea_infusion",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "彩云五色药草糯饭",
-      "predicate": "制食禁忌",
-      "object": "必用鲜五色草汁现捣现蒸，禁矿石假染，糯米放冷变硬忌孩童与积食者贪食",
+      "predicate": "风物蒸制与忌口",
+      "object": "以五色染饭草与香艾浸糯米入青冥萤节灵竹筒炭蒸，健脾醒胃兼驱寻常蚊蚋，糯米顶饱切忌冷食过量",
       "entry_id": "pill.nanman.caiyun_five_herb_rice_feast",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "赤崖暖潮丹荔烧",
-      "predicate": "南港禁航酒令",
-      "object": "归港驱海湿果香烈烧，凡当夜值守桅楼或掌舵出港者出航前四时辰严禁沾唇",
+      "predicate": "港肆禁饮铁律",
+      "object": "以暖潮丹荔、百药陈皮老茶砖与翠江听礁芦根汁同酿驱海风湿冷，船契堂明令出海前与夜班掌舵者严禁饮用",
       "entry_id": "pill.nanman.honglian_lychee_ember_wine",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "寒梅渡踏雪落瓣酿",
-      "predicate": "护梅同盟约",
-      "object": "只铺青布接自然落瓣埋雪窖三冬酿成，偷折活梅私酿者遭寒梅渡诸斋共拒",
+      "predicate": "采瓣古约与温饮规矩",
+      "object": "严守采瓣不折枝旧约只收青布落梅，配霜芦根引与霜芦席埋雪窖三冬酿成，严寒中温饮稳脉防僵且不问正魔",
       "entry_id": "pill.beihai.hanmei_fallen_petal_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "照心暖亭松炭雪茶",
-      "predicate": "趁热饮用律",
-      "object": "出冰窟三息内趁烫慢啜护脉回温，凉透则雪兰冷气转盛反伤胃寒",
+      "predicate": "煎饮要诀与亭规",
+      "object": "以枯倒鲲鹏铁皮寒松炭守炉现煎暖泉雪芽与冷香雪兰，出窟三息趁热护脉回温，凉透反增胃冷，正魔入亭解剑共饮",
       "entry_id": "pill.beihai.zhaoxin_everwarm_snow_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "苍雪赤霜燕麦暖粥",
-      "predicate": "人狐留果约",
-      "object": "熬粥仅拾落果或采向阳枝三成余果，必留七成挂枝供雪原灯狐越冬",
+      "predicate": "采果留冬铁规",
+      "object": "采摘灯狐赤霜果只许拾雪面落果或枝头三成余果，余下七成必留予雪原灯狐越冬，借锅旅人临行须添炭续火",
       "entry_id": "pill.beihai.cangxue_oat_berry_porridge",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "霜华暖汤星鲸藻煲",
-      "predicate": "泡淡与忌口",
-      "object": "星鲸长带藻须先温水泡洗去厚重咸霜，水肿肾盛者忌多饮浓汤",
+      "predicate": "泡淡制法与祛寒功效",
+      "object": "星鲸长带藻下锅前须以温融雪水换泡三道搓净咸霜，合温脉青苔与两薄片余温参须慢煨两时辰以解北海筋骨阴痛",
       "entry_id": "pill.beihai.shuanghua_hotspring_kelp_stew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "断戟余温参烈酿",
-      "predicate": "采参限量规",
-      "object": "只切余温参侧根禁掘母株，药力炽盛每夜限饮二两，炼气新手禁饮",
+      "predicate": "限饮与采参红线",
+      "object": "孤星碑院与断戟旧营守夜烈酿每夜严限二两、出哨前禁饮，且采挖余温参严守留主根只取侧须之戒",
       "entry_id": "pill.beihai.halberd_ember_root_spirit",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "极光冰莲凝露饮",
-      "predicate": "境界稀释规",
-      "object": "元婴以上直饮澄明识海，金丹以下无冰系根基者须十倍暖泉稀释且限三钱",
+      "predicate": "轮采保脉与饮用门槛",
+      "object": "极光冰莲每季采露不得逾三成，金丹及以下修士未经温泉十倍稀释切忌直饮此饮以免极寒闭脉",
       "entry_id": "pill.beihai.aurora_lotus_dew_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "忘川清尘五韵茶汤",
-      "predicate": "慈悲自愿律",
-      "object": "分甘苦清暖淡五韵由亡魂自愿择饮，只涤戾气痛楚、绝不抹杀深情羁绊",
+      "predicate": "五韵自愿与留情铁律",
+      "object": "忘川清尘茶分甘苦清暖淡五韵供自愿择饮，只涤病痛怨戾而永不抹杀生平挚爱羁绊，生人贪杯易暂忘近三日琐事",
       "entry_id": "pill.zhongtian.wangchuan_qingchen_tea_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "云渡迎新星露仙饮",
-      "predicate": "凡躯减露规",
-      "object": "迎新头盏拼乡茶稳仙气，下界未成仙访客饮用须由茶博士将星露减至一成",
+      "predicate": "接风拼茶与减露规矩",
+      "object": "云渡迎新茶街免费以星露茶现拼来客四域乡茶化解登仙雷燥，凡躯与低境同行者须减去七成星露防胀伤气海",
       "entry_id": "pill.zhongtian.yundu_star_dew_nectar",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "昆仑问心雪涧清茗",
-      "predicate": "茶驿自助规",
-      "object": "不设茶资由过客自汲涧水煎饮洗盏，严禁带斗狠之心在问心亭畔砸盏喧哗",
+      "predicate": "无资自煎与亭内禁律",
+      "object": "昆仑半山问心亭雪涧清茗不设茶资、由过客自舀雪水自煎自洗，唯严禁亭内斗狠砸盏",
       "entry_id": "pill.zhongtian.kunlun_wenxin_snow_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "太微青灯院凡春煎茶",
-      "predicate": "守炉禁瞬沸",
-      "object": "须亲手扇炭候水以消古仙岁月麻木，严禁动用仙法瞬沸催熟茶汤",
+      "predicate": "慢煎守心禁规",
+      "object": "太微青灯小院须以粗陶松炭炉慢煎凡春茶满两刻钟以抚古仙岁月麻木，严禁动用仙法瞬沸或灵火催香",
       "entry_id": "pill.zhongtian.taiwei_hearth_spring_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "星鸥白冠醒航茶",
-      "predicate": "外海护花铁规",
-      "object": "只拾星鸥白冠花自然干落瓣配微量海盐琉璃冲泡，违约折活花者遭船帮全线拒载",
+      "predicate": "护鸥采瓣海规",
+      "object": "冲泡星鸥白冠醒航茶只许拾取自然飘落的干花瓣，严禁攀礁折采活花惊散星鸥航标屿白星鸥",
       "entry_id": "pill.waihai.stargull_citrus_anti_seasick_tea",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "东溟潮镜辟海瘴饮",
-      "predicate": "辟瘴界限",
-      "object": "专克腐礁湿瘴与潮雾浅毒，误入外海浊流重毒区仍须急服高阶解毒丹并撤离",
+      "predicate": "清瘴边界与保株之规",
+      "object": "东溟潮镜辟海瘴饮只化日常腐礁湿瘴与海雾眼涩而不可代替重毒解丹，采莲限三成且指星兰严禁拔移活株",
       "entry_id": "pill.waihai.dongming_tide_lotus_miasma_drink",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "孤岛星萼定晕暖醪",
-      "predicate": "远洋值班停杯规",
-      "object": "低度草花暖醪仅限深海小口定晕，严禁未成年船工服用且登桅掌舵前半时辰停饮",
+      "predicate": "夜航禁饮船戒",
+      "object": "望星孤岛星萼定晕暖醪专供寒潮换班后温饮定晕暖身，值班瞭望与掌舵观星前严禁沾唇",
       "entry_id": "pill.waihai.exile_star_calyx_voyage_brew",
       "functional": true,
-      "locked": true
+      "locked": false
     }
   ]
 }

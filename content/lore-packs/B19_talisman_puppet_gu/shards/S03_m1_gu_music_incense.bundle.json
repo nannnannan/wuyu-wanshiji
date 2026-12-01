@@ -3,6 +3,7 @@
     {
       "id": "craft.nanman.xingdie_pulse_healing_gu",
       "title": "星蝶探脉共生蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
@@ -11,30 +12,32 @@
       "activation": "bound",
       "priority": 82,
       "realm_visibility": 1,
-      "summary_compact": "南蛮织星灵蛊宗以星蝶银露兰温养的伴生灵蝶，凭同心契互选落肩，能轻触寸口探察陈年暗伤并温润经络，每次诊脉后须歇足半日。",
-      "content_core": "星蝶探脉共生蛊出自南蛮句芒林织星灵蛊寨，是织星灵蛊宗代代相传的诊伤伴生蛊艺，面向筑基以上修习灵虫共生的修士与医者。幼蝶破茧后只食星蝶银露兰朝露与织星月纹桑嫩芽，翅面泛出清浅蓝银微光，长到指节宽时便在寨中选伴礼上自行飞落有缘人发间或袖口。行诊时，灵蝶轻伏病者手腕或旧伤处，借细密鳞粉感应经脉淤阻与暗裂，并以温润生机顺着经络缓步抚过，多半能替经年落下的刀剑暗伤松开三成僵滞。此蛊只管探脉与缓痛，不能凭空接续断骨，也不能替代清瘴丹药化解猛毒。每诊治三位伤客，灵蝶翅色便会转暗，养蛊人须立即请它回竹笼饮露歇息半日，不得催促连诊。织星灵蛊宗明文立规，星蝶全凭自愿结伴，绝不可用铁钩禁符强捉强配，若养蛊人失信虐待，星蝶会在次日清晨自行飞返句芒林。",
+      "summary_compact": "织星灵蛊宗星蝶共生院以银露兰与蝉蜕清韵温养的伴生灵蝶，凭同心契互选落肩，轻触寸口即可探察陈年暗伤并温润经络，每次诊脉后须歇半日。",
+      "content_core": "南蛮织星灵蛊寨星蝶织丝坊后的竹廊里，常有掌心大小的靛蓝灵蝶歇在花架上，翅面洒满银白星点，这便是织星灵蛊宗星蝶共生院引以为傲的星蝶探脉共生蛊。灵蝶自幼饮星蝶银露兰晨露长大，结茧时养蛊弟子会在竹筐畔放几枚九歌枫露蝉灵夏末自然褪落的清音玉蝉蜕，令它羽化后的翅脉生就极细的听韵微纹，能敏锐分辨人体气血深处细若游丝的滞涩杂音。它不认血契强驯，只与心性温和者立同心伴生契互选落肩。每有背负陈年剑气暗伤、经络积寒的修士前来求诊，只要静坐伸腕，星蝶便轻盈落于寸口，翅尖漫出清凉兰香与微光，把隐伏多年的暗结一一显形，并送入一缕柔润灵露舒缓脉壁紧绷，替后续煎药调理省去大半弯路。远客登门求诊无须重金，奉一壶山泉鲜露或帮竹楼修补几只晾茧竹匾即可。星蝶每次探脉耗神甚巨，诊完一人必回兰架歇足半日，若遇满身戾气或妄图强抓炼毒者，它立时振翅远避，绝不近身。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "daofa",
+        "materials": [
+          "星蝶银露兰晨露",
+          "九歌枫露蝉灵自然蜕落的清音玉蝉蜕",
+          "句芒林清竹暖茧筐",
+          "同心伴生愿契"
+        ],
+        "method": "以银露兰蜜温养幼蝶，茧期伴置清音玉蝉蜕涵养翅脉听韵之敏，成蝶后由养蛊者与灵蝶互选定下同心伴生契。",
+        "purpose": "轻落求诊者寸口探查隐蔽陈年暗伤与经络淤滞，同时释放柔和星露微温舒缓气血紧绷，辅助医修精准配药。",
+        "boundary": "全凭互选共生，严禁强迫契约或驱使害人；每次诊脉后须休养半日复元，仅司探脉温润之助，不能单凭蝶力续断骨或解剧毒。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.zhixing_gu_village",
-          "loc.nanman.baicao_free_clinic_square"
-        ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main",
-          "wy-v09-fac-020"
-        ],
-        "seasons": [
-          0,
-          1,
-          2
+          "loc.nanman.zhixing_gu_village"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 12,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -44,7 +47,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星蝶探脉共生蛊",
@@ -52,70 +55,55 @@
           "weight": 1
         },
         {
-          "key": "探脉星蝶",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "星蝶诊伤",
+          "key": "星蝶共生蛊",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "探脉星蝶",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "织星灵蛊寨最年长的护林长老手抄竹卷中记着一段少人知晓的旧察：极少数活过两甲子的古脉蓝银蝶，在伏身替元婴以上强者巡查旧创时，偶会对藏在识海深处的陈年冰寒异隙生出本能避让，翅尖微颤三息后便默默退回袖口。历代寨主只把这等异兆当作林木地气警讯暗录于青竹密档，嘱咐后人遇此情状先奉温茶稳住来客情绪，切莫当面惊呼追问。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "daofa",
-        "materials": [
-          "织星灵蝶共生群自愿落肩的成龄幼蝶",
-          "星蝶银露兰晨露",
-          "织星月纹桑嫩芽",
-          "透气素竹细编栖笼"
-        ],
-        "method": "在选伴礼上静坐递出盛满兰露的竹叶，待幼蝶自行停驻并轻触指腹，以温和灵息互递心念缔结伴生之约，平日每日辰时换露添叶、入夜悬笼檐下受风。",
-        "purpose": "探察修士与凡人经脉间的陈年淤结与隐蔽暗伤，以柔润木气舒缓筋骨僵滞，并提醒医者避开脆弱经络下药。",
-        "boundary": "全凭灵蝶自愿互选，严禁强捉禁锢或喂食烈毒；只探伤缓痛不具接骨攻伐之效，连诊三人须歇半日，违约苛待则伴生契自解。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.zhimeng_lull_silk_gu",
       "title": "织梦灵丝安眠蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 78,
+      "priority": 80,
       "realm_visibility": 0,
-      "summary_compact": "南蛮织星灵蛊寨星蝶织丝坊独有的安眠丝蛊，吞食月纹桑叶吐出微温银丝，缝入枕囊可抚平奔波受惊者的浅眠噩梦，严禁借丝窥探梦境。",
-      "content_core": "织梦灵丝安眠蛊养在南蛮织星灵蛊寨星蝶织丝坊的敞轩竹架上，与探脉星蝶同宗异工，凡炼气期学徒亦可照章照料。此蛊形如半寸白玉蚕，专食经月光润透的织星月纹桑老叶，秋分前后吐出细柔微温的织梦灵丝。寨中女修将新丝与晒干的生春青茶露芽一道缝进粗布枕囊，留给夜宿蛊寨的疲惫旅人或刚历险境的伤客枕卧，多半能让辗转难眠之人安稳睡足三个时辰，晨起头脑清亮而不昏沉。此丝只抚躁动心神，无法医治重创外伤，也挡不住神魂高阶威压。织丝坊立下铁规，绝不允许借灵丝附着神念窥看枕客梦中隐私，更禁修改他人记忆；凡取丝须等白蚕自然结成空茧羽化离去后方可收拢，绝不沸水煮茧伤生。",
+      "summary_compact": "织星灵蛊寨星蝶织丝坊独有的安眠丝蛊，食润有丹穴玉髓药菌露的月纹桑叶吐出微温银丝，缝入枕囊可抚平奔波噩梦，严禁借丝窥探梦境。",
+      "content_core": "走进织星灵蛊寨星蝶织丝坊背阴静室，满屋只听见细碎沙沙的啃叶声，一排排楠竹浅匾里栖着拇指粗细、通体莹白半透的织梦灵丝安眠蛊。织星灵蛊宗星蝶共生院的养蚕弟子每日辰时采摘带露月纹桑叶，轻洒几滴冷水浸出的丹穴玉髓药菌清汁喂养。药菌生于丹穴暖露药窟，性平和而能固元安脉，经安眠蛊化入腹中，吐出的织梦灵丝便自带贴肤微温与淡雅菌桑清香。丝团送去木楼织机慢织成素绢，缝作旅人枕囊、眼罩或斗篷内衬，夜里枕着它听雨入睡，能把常年奔波受惊落下的浅眠多梦轻轻抚平，醒来眉宇清明不觉昏沉。远游修士若捎来几片依规留座采摘的丹穴玉髓药菌，或陪寨中阿婆听一曲安神山歌，便能求得一枚巴掌大的绣花安眠丝囊。宗门立有铁戒，织梦灵丝只许用来安抚倦眠，绝不可织成窥梦丝探人隐私心事；养蚕静室亦忌浓烟喧哗，每次收丝必留足越冬护茧丝给虫群休养生息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "xuanfa",
+        "materials": [
+          "月纹灵桑鲜叶",
+          "冷浸丹穴玉髓药菌清露",
+          "南蛮旧楠竹浅匾",
+          "净水素纱遮光帘"
+        ],
+        "method": "于背阴清净竹室以丹穴玉髓药菌清露润湿月纹桑叶喂育丝蛊，待其饱食自吐微温银丝，再轻手绕筒送往稳张木织机缓织成绢。",
+        "purpose": "产出自带安神丝韵的织梦灵丝，缝制枕囊与随行寝具以抚平游历者受惊失眠与夜间浅梦。",
+        "boundary": "严禁借灵丝窥探或牵引他人梦境；安眠蛊畏明火烟熏与剧烈灵压惊扰，收丝须留足越冬护茧，不可涸尽丝囊。"
+      },
       "bind_json": {
         "locations": [
           "loc.nanman.zhixing_gu_village"
-        ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main"
-        ],
-        "seasons": [
-          2
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -125,7 +113,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "织梦灵丝安眠蛊",
@@ -133,63 +121,55 @@
           "weight": 1
         },
         {
-          "key": "织梦丝蛊",
+          "key": "织梦安眠蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "安眠枕囊丝",
+          "key": "安眠丝蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "xuanfa",
-        "materials": [
-          "织星月纹桑老叶",
-          "织梦灵丝空茧",
-          "生春青茶露芽干叶",
-          "素麻细布囊"
-        ],
-        "method": "在通风竹轩铺设干爽桑叶任白蚕自食吐丝，待蚕化蛾破茧飞入林间后，以温山泉漂洗空茧抽丝，拌入茶芽缝成枕囊。",
-        "purpose": "替失眠多梦、受惊焦躁或长途倦乏的行旅稳固浅睡心神，使其一夜安眠而不生药石倦意。",
-        "boundary": "严禁煮茧杀蚕，严禁向灵丝掺入窥梦神念或改易他人记忆；枕囊受潮发霉后效用即失，须晾晒更换。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.yaocan_herb_sorting_gu",
       "title": "青囊辨草药蚕蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.danxue_herb_drying_terrace",
       "faction_id": "sect.nanman.baicao_yaowang_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
+      "priority": 68,
       "realm_visibility": 0,
-      "summary_compact": "百草药王谷与织星灵蛊宗合育的翠绿小蚕，在丹穴晒药云台轻爬药匾辨识陈潮霉变与形似毒草，畏浓烟且午时必眠。",
-      "content_core": "青囊辨草药蚕蛊由南蛮百草药王谷药师与织星灵蛊宗采药弟子共同培育，常随采药篓往来丹穴晒药云台与青鸾百药城药铺。成蚕不过麦粒大小，通体青翠，额前有两根极细的玉色触须。晒药或收货时，药师只需将药蚕轻放在竹匾边缘，它沿药草慢爬一圈，遇到药性完好且火候合度的青鸾朱心参或赤皮药姜便安稳卷身不动，若触到外貌酷似却夹带腐霉或误采的麻痹毒茎，就会立刻翘起前半身连点竹篾三下示警。药蚕天生喜清静山风，一闻烈酒辛辣或炭炉浓烟便缩入药囊闭气，每日午时日头最毒时还要睡足半个时辰，老药农从不拿它赶夜工，拣完十匾草药必喂两滴甘露奖赏。",
+      "summary_compact": "百草药王谷与织星灵蛊宗合育的翠绿辨药小蚕，凭五音鹤翎轻挑巡爬丹穴晒药云台药匾，专辨陈潮霉变与形似毒草，畏浓烟且午时必眠。",
+      "content_core": "青鸾百药城东北的丹穴晒药云台铺开百亩梯田，暖风吹过甘草与艾叶香气扑鼻，竹匾间常有几尾翠绿滚圆的小蚕慢悠悠爬行，名为青囊辨草药蚕蛊，由百草药王谷丹房与神农残方院携手织星灵蛊宗合育。药蚕身软娇嫩，药童挪动它从不用手指硬捏，总执一根九歌五音溪鹤春分自然蜕落的五音鹤翎轻轻托起，以免伤及它口器旁细腻的辨气绒毛。每逢山民背来成筐野生草根，药蚕落匾绕行一圈，遇上晒透洁净的良药便舒展身子稳步爬过，碰见内芯受潮霉变的陈药则歪头绕避，若混进形貌相近的钩吻毒草，它立时昂起前半截身子发出细微哒哒轻响示警，帮药师与散修避开无数误服惨祸。行脚修士只要守住入谷卸兵旧规，或在山雾骤起哨响时顺手帮晒药台拉一把油纸药帘，药童便乐意借出药蚕替你验清随身采来的草药。小蚕最怕炭火浓烟与烈性熏香，且每日午时必定蜷进鲜叶里安眠一个时辰，强行拨醒反会失了辨味准头。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "lingfa",
+        "materials": [
+          "无毒鲜嫩甘草嫩芽",
+          "九歌五音溪鹤自然蜕落的五音鹤翎",
+          "丹穴晒药云台细编竹匾",
+          "洁净山露桑叶"
+        ],
+        "method": "自卵孵化即以纯正无霉的百草嫩芽喂养，借五音鹤翎轻拂转匾以免惊损嗅觉绒毛，顺其天性甄别药材生熟霉毒。",
+        "purpose": "在晒药分拣与义诊配药前快速辨识潮湿霉变药材与混杂其中的形似毒草，护佑药师与采药人用药安稳。",
+        "boundary": "严禁投喂生剧毒草测试耐毒力，极畏浓烟焦炭气味；每日午时必眠不可惊扰，且无法分辨经过丹火炼成丸散的成药毒性。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.danxue_herb_drying_terrace",
-          "loc.nanman.qingluan_baiyao_city"
-        ],
-        "factions": [
-          "sect.nanman.baicao_yaowang_main",
-          "sect.nanman.zhixing_linggu_main"
+          "loc.nanman.danxue_herb_drying_terrace"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -199,7 +179,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青囊辨草药蚕蛊",
@@ -207,66 +187,55 @@
           "weight": 1
         },
         {
-          "key": "辨草药蚕",
+          "key": "辨草药蚕蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "药匾青蚕",
+          "key": "青囊药蚕",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "lingfa",
-        "materials": [
-          "灵鹿甘蕨草嫩叶",
-          "免诊清暑苦根清露",
-          "无漆竹编药盒",
-          "山泉湿苔垫"
-        ],
-        "method": "日常以甘蕨嫩叶与湿苔养在随身竹盒，验药前净手去酒气，让药蚕自匾缘缓步爬过草药堆，观其触须停顿与叩篾动作辨别优劣。",
-        "purpose": "在晒药与坊市收药时快速筛出受潮霉变、年份虚报或混入杂毒的草药，减少义诊堂配药差错。",
-        "boundary": "只辨药材真伪干湿，不解已入人体的奇毒；畏惧呛烟酒气，午时休眠不可惊扰，单日验药不过十匾。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.cuijiang_pathfinder_firefly_gu",
       "title": "翠江夜渡寻踪萤蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.cuijiang_bamboo_raft_pier",
       "faction_id": "sect.nanman.cuijiang_bamboo_raft_sect",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 72,
+      "priority": 70,
       "realm_visibility": 0,
-      "summary_compact": "翠江净瘴竹筏门与夜萤灵虫结伴的领航萤蛊，雾夜悬于竹篙前照出暗礁与瘴气浅滩，只引水路山径，不作私窥寻人工具。",
-      "content_core": "翠江夜渡寻踪萤蛊由南蛮翠江净瘴竹筏门筏师从翠江渡夜萤灵虫中温和引育，常见于翠江竹筏总埠与避瘴渔埠的夜航船头。每盏苇草小灯笼里栖着五至七只金腹萤蛊，平素停在湿润莲叶上啜饮江露，行船入雾时便打开苇盖，任萤蛊飞到竹篙前方两丈处结成一线柔光。江面平安时萤光呈暖金色；若前方水面藏有急流暗礁，萤群会分散绕圈盘旋；若低洼芦苇间聚起沉重瘴气，腹光立刻转为淡青并压低飞行高度。山区走失的采药客也可在衣领别一只萤蛊，顺着它偏爱的洁净风道走出迷雾谷。竹筏门规重申，萤蛊只辨地气风向与水路险阻，严禁借它嗅沾私物追踪他人行藏，暴雨骤降时须立刻收进防风苇笼避寒。",
+      "summary_compact": "翠江净瘴竹筏门以清暑苦根露温养的夜渡萤蛊，雾夜随竹笛悬飞撑篙前方，光色变幻照出暗礁与瘴气浅滩，只引水路山径绝不私窥寻人。",
+      "content_core": "灵渊翠江由峡入阔处的翠江竹筏总埠，每逢夏秋夜雾锁江，赶运急药的长筏离岸前，翠江净瘴竹筏门的筏工总会在桐油竹篙梢头解开一只翠竹小筒，放出三五只尾灯如豆的翠江夜渡寻踪萤蛊。小萤平时栖在拭过免诊清暑苦根淡汁的青竹节里，既解酷暑燥热又耐江面湿瘴，听见门人吹响低沉的净瘴竹笛声便齐齐飞出，距筏首两丈贴水缓行。水深流稳处，萤光呈清润碧色；前头若藏暗礁、沉水枯木或低洼毒瘴滩，萤虫立时抬高飞势，尾光转为急促琥珀色闪烁，老筏工听江声看萤影，轻点竹篙便稳稳绕过险滩。夜间搭顺风药筏南下的旅人，若在总埠茶棚递上几片洗净的免诊清暑苦根，老筏工常会边摇橹边教你分辨萤光高低对应的水深尺数，遇上暴雨山路迷雾亦能借它照出石阶边缘。门规铁律订得极死：萤蛊只准引航水路山径与雾夜搜救，严禁借它追踪私隐行踪或窥探沿岸民居，遇倾盆大雨与隆冬严霜则闭筒停放。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "lingfa",
+        "materials": [
+          "灵渊翠江野生夜萤灵虫",
+          "免诊清暑苦根清浸汁",
+          "青竹透风露水筒",
+          "桐油竹笛传讯音律"
+        ],
+        "method": "用免诊清暑苦根淡汁擦拭青竹栖筒防暑避瘴，配合竹筏门轻缓笛音与萤虫结伴演练，使之依水气礁阻变换飞高与光色。",
+        "purpose": "雾夜领航翠江竹筏与山涧夜路，提前映出暗礁、沉木与滞留瘴气浅滩，护送药船与渡客平安通行。",
+        "boundary": "仅限水路导航、山径照路与雾夜寻救落难客，严禁作追踪私怨或窥人行迹之用；大雨倾盆或严霜封江时须收筒休养。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.cuijiang_bamboo_raft_pier",
-          "loc.nanman.bizhang_fishing_wharf"
-        ],
-        "factions": [
-          "sect.nanman.cuijiang_bamboo_raft_sect"
-        ],
-        "seasons": [
-          1,
-          2
+          "loc.nanman.cuijiang_bamboo_raft_pier"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -276,7 +245,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "翠江夜渡寻踪萤蛊",
@@ -284,61 +253,52 @@
           "weight": 1
         },
         {
-          "key": "夜渡萤蛊",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "翠江引路萤",
+          "key": "夜渡寻踪萤蛊",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "翠江引航萤蛊",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "lingfa",
-        "materials": [
-          "翠江渡夜萤灵虫",
-          "青莲净瘴水莲新鲜露珠",
-          "青冥萤节灵竹编苇笼"
-        ],
-        "method": "以莲露轻洒竹笼迎请萤虫栖宿，入夜放飞时轻叩竹篙两下作为起行暗号，靠岸后摇响苇铃唤萤群回笼。",
-        "purpose": "在南蛮浓雾夜航与湿热山谷中标示暗礁、浅滩与低洼瘴气带，替筏客与山民指引安全归路。",
-        "boundary": "只辨水域地形与瘴气浓淡，不可用于私下追踪个人行迹；逢倾盆暴雨或大风即失领航之能，须即时收笼庇护。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.qinglian_miasma_clearing_moth_gu",
       "title": "青莲净瘴粉蝶蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.qinglian_water_town",
       "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
+      "priority": 70,
       "realm_visibility": 1,
-      "summary_compact": "灵渊青莲宗净瘴巡队与水莲共养的素青粉蝶蛊，振翅吸纳浅谷湿瘴凝为无害露珠，清雾范围约三十步，忌干燥烈风。",
-      "content_core": "青莲净瘴粉蝶蛊常见于南蛮灵渊青莲宗净瘴灯巡与青莲水镇渡口，由门下筑基巡山弟子与青莲净瘴水莲伴池同养。此蝶双翅素白带青边，鳞粉沾水不散，每逢梅雨后山坳蒸出闷浊湿瘴，巡队便捧开莲瓣盒放出三五只粉蝶。它们沿步道低飞盘绕，将空气中浮游的腐草毒雾拢进翅绒，再落于路旁青石上凝成一粒粒清澈无害的水珠，半柱香工夫即可清出方圆三十步的爽朗气廊，方便背篓药农与行脚商安全通过。此蛊仅能化解寻常山谷湿瘴，遇到裂谷深处浓烈的百年老瘴便会振翅后退，切不可硬驱入险。粉蝶离了湿润水气便精力骤减，带去西荒旱地撑不过两日，平时巡完山路须在青莲池畔歇息一昼夜。",
+      "summary_compact": "灵渊青莲宗净瘴巡队与水莲共养的素青粉蝶蛊，依山雉落羽探明洼地浊岚后振翅凝瘴为无害清露，清雾范围约三十步，极忌干燥烈风。",
+      "content_core": "雨季清晨的青莲水镇雾气沉沉，莲叶茶棚还未掀开竹帘，碧波岔湾里已有几叶乌篷小舟摇橹划过。灵渊青莲宗净瘴灯巡与翠江济渡规的弟子先在船头悬一支彩云织锦山雉自然褪落的彩霞尾羽，见羽丝微卷便知前头水洼蓄了浊岚，随即揭开青瓷莲罐，放出成对素青色的青莲净瘴粉蝶蛊。粉蝶与青莲水湾的灵莲共长，翅面细密绒粉带着莲瓣清凉之气，贴着水面缓绕两圈，便将潮闷青瘴吸纳凝成晶亮无害的水珠，滴落活水随波散去，顷刻在河道清出一条宽约三十步、飘着淡莲香的净气水路。待瘴雾散尽，镇口木牌才翻作通航字样，依规免费济渡赶早市的药农与远客。借宿青莲水镇的旅人若天未亮就愿搭把手摇橹提灯，随巡队扫完三里河弯，归岸时常能获赠一小盏清润喉舌的莲露茶膏。粉蝶只解湿润山谷浅瘴，对燥热毒烟无效，极忌干燥烈风与火法气浪，每巡完一班必落回湿润莲叶歇息。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "xuanfa",
+        "materials": [
+          "青莲水湾鲜灵莲露",
+          "彩云织锦山雉自然褪落的彩霞尾羽",
+          "素釉透湿青瓷莲罐",
+          "活水湿莲叶垫"
+        ],
+        "method": "置水莲花蕊间温养粉蝶，出巡时以山雉彩霞尾羽先辨洼地浊岚方位，再开罐放蝶绕飞凝湿瘴为清露。",
+        "purpose": "在雨季开航前净化青莲水镇河湾与浅谷潮湿毒瘴，配合翠江夜渡与免费济渡守护两岸商旅安宁。",
+        "boundary": "成对清瘴范围约三十步，仅克潮湿浅谷山瘴，不敌烈性丹毒与战阵煞雾；最畏干燥热风与火劲，巡毕须回湿莲叶休养。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.qinglian_water_town",
-          "loc.nanman.cuijiang_terraced_waterlanes"
-        ],
-        "factions": [
-          "sect.nanman.qinglian_miasma_lamp_patrol"
-        ],
-        "seasons": [
-          1
+          "loc.nanman.qinglian_water_town"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -351,7 +311,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青莲净瘴粉蝶蛊",
@@ -359,64 +319,52 @@
           "weight": 1
         },
         {
-          "key": "净瘴粉蝶",
+          "key": "净瘴粉蝶蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "青莲清雾蝶",
+          "key": "青莲粉蝶蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "xuanfa",
-        "materials": [
-          "青莲净瘴水莲花蕊粉",
-          "莲叶清瘴茶嫩汁",
-          "灵渊净瘴青莲玉小盂"
-        ],
-        "method": "于青莲池畔以花蕊粉与清瘴茶露引蝶栖居青莲玉盂，巡路遇瘴时开盂轻吹竹哨请蝶振翅清雾，清完即请回池边饮露。",
-        "purpose": "在南蛮雨季替水镇巷口、渡口与采药山径驱散闷浊湿瘴，护持凡民与低阶散修畅通出行。",
-        "boundary": "有效范围止于方圆三十步内的寻常山谷湿瘴，对百年浓瘴无效；忌烈日燥风，连续清雾后须回莲池休整一昼夜。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.jumang_bark_mending_beetle_gu",
       "title": "句芒护林补皮甲蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.jumang_vine_market",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "bound",
-      "priority": 70,
+      "priority": 68,
       "realm_visibility": 0,
-      "summary_compact": "句芒林芒种草木共鸣礼所用的琥珀背小甲蛊，能钻入老树裂皮清出蛀虫并以青木灵珀封口，绝不啃噬健康树心。",
-      "content_core": "句芒护林补皮甲蛊是南蛮织星灵蛊宗与句芒林护林山民世代相伴的护木小蛊，身圆如红豆，鞘翅透着温润青琥珀光。每年芒种前后，织星灵蛊宗弟子入句芒林行草木共鸣礼，听出哪株百年古榕或老茶树树干藏了钻心蛀虫、或遭雷劈裂了外皮，便在树根放下一对补皮甲蛊。这对小甲虫顺着树纹爬上伤处，先用钝口钳清理腐屑并赶走害虫，再将随身沾染的句芒古林青木灵珀脂泥细细抹平树裂，防止雨季烂心。此蛊性情温吞，绝不啃咬健康木质，也不叮咬人畜，护完一株古树后只讨几滴花鼓古榕青果汁液充饥。若有人妄图带它去毁坏他家灵药园，小甲虫触到完好树皮便会直接翻身装睡，拒不挪步。",
+      "summary_compact": "句芒林芒种草木共鸣礼所育的琥珀背小甲蛊，巢敷青鸾岭赤皮药姜碎屑防霉，钻入老树裂皮清蛀并以青木灵珀封口，绝不啃噬健康树心。",
+      "content_core": "句芒银苔藤桥早市只在晨雾未散时开集，长桥两端盘根错节的古榕与吊藤全靠句芒护林补皮甲蛊护持周全。此蛊由织星灵蛊宗星蝶共生院配合芒种草木共鸣礼育出，体若指甲盖大小，背甲透着温润蜜色琥珀光泽。雨季湿气易令甲壳生斑，养蛊人便在朽木巢匣里撒一层擦碎的青鸾岭赤皮药姜皮，辛温姜气驱尽霉菌，也让甲蛊嗅觉愈发灵敏。每当风雨折枝或山虫蛀空藤桥锚树表皮，护林人就把甲蛊轻放在裂口旁，它钻进朽缝仔细清出蛀虫与腐屑，随后吐出半透明青木灵珀细细涂平创口，不出一个时辰灵珀凝硬防雨，底下活树皮仍可顺畅输液生新。午时早市将散、摊贩卷布扫桥还林之际，过路行商或药客若拿手头富裕的赤皮药姜切片相赠，护林老人乐意借出一对甲蛊替你救治沿途枯损的灵苗，或分半葫芦青木封伤膏。甲蛊天性只食腐木害虫，从不啃噬半寸健康树心，每救治三处树伤须回湿润腐叶层歇养，亦难补已烧成炭的枯木。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "lingfa",
+        "materials": [
+          "句芒古林腐叶橡木巢",
+          "青鸾岭赤皮药姜碎屑",
+          "天然青木树汁",
+          "芒种草木共鸣晨露"
+        ],
+        "method": "于荫湿橡木巢匣撒青鸾岭赤皮药姜皮防潮驱霉，借芒种草木共鸣礼以天然树汁温养，令甲蛊熟识活木与腐朽气息之别。",
+        "purpose": "清理古树与藤桥锚根裂皮内的蛀虫腐屑，并分泌青木灵珀封闭树伤，防雨水浸腐助林木自愈。",
+        "boundary": "只除腐木害虫，绝不损伤健康树心；连补三处创口即须归巢休养，无法修复已焦炭化或砍断风干的死木。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.jumang_vine_market",
-          "loc.nanman.jumang_shrine_drum_ground"
-        ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main"
-        ],
-        "seasons": [
-          1
-        ],
-        "solarTerms": [
-          8
+          "loc.nanman.jumang_vine_market"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -429,7 +377,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "句芒护林补皮甲蛊",
@@ -437,65 +385,51 @@
           "weight": 1
         },
         {
-          "key": "护林补皮甲",
+          "key": "护林补皮甲蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "句芒治树蛊",
+          "key": "补皮甲蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "lingfa",
-        "materials": [
-          "句芒古林青木灵珀脂泥",
-          "花鼓古榕青果汁",
-          "老杉木掏空小木筒"
-        ],
-        "method": "听清古树树皮下蛀声后，在裂口旁轻涂青木灵珀脂泥，将甲蛊置放树干下方任其自行攀爬清蛀封裂。",
-        "purpose": "为句芒林与各药园的百年古树、灵茶老株清除蛀虫并封护裂皮，保住灵木生机。",
-        "boundary": "只理腐木蛀孔，绝不啃蚀健康枝干，也无任何攻敌伤人之效；冬季树液停流时需归筒蛰眠。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.danxue_honey_calyx_bee_gu",
       "title": "丹穴采露酿蜜蜂蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.danxue_honey_orchard",
       "faction_id": "sect.nanman.danxue_amber_apiary_sect",
       "alignment": "zheng",
       "importance": "B",
       "activation": "keyword",
-      "priority": 62,
+      "priority": 58,
       "realm_visibility": 0,
-      "summary_compact": "丹穴百花酿蜜院与百花灵蜂合育的药蜜蜂蛊，专采山野药花酿出润喉安神的清蜜，采收旧规必留半巢口粮过冬。",
-      "content_core": "丹穴采露酿蜜蜂蛊养在南蛮百花回春蜜林坞的悬崖木桶蜂房里，由丹穴百花酿蜜院弟子与丹穴百花灵蜂群平等约定而成。这种金纹小蜂尾针已退化得极钝，平素绝不主动蜇人，每日清晨飞入免诊清暑苦根花坡与句芒青珀灵李林，采撷带着淡药香的清晨花露，酿成清亮不腻的百花药蜜。药蜜一半送去免诊碑煎药坪调和苦药、给染风寒的凡人孩童润喉止咳，另一半换取青鸾百药城的盐茶布匹。酿蜜院世代严守留半不绝之规：每年秋末割蜜只取外侧三成至五成，余下蜂巢全留给蜂群过冬，立春前绝不开桶惊扰。凡企图熏烟强抢全巢的贪客，蜂群便会整群迁往深谷，数年不再归坞。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.danxue_honey_orchard",
-          "loc.nanman.baicao_free_clinic_square"
+      "summary_compact": "丹穴百花酿蜜院以安蜂吐纳合育的温顺药蜜蜂蛊，蜂箱悬赤崖火鹗落羽避潮防胡蜂，酿蜜润喉和药，采收严守留足半巢越冬口粮铁戒。",
+      "content_core": "丹穴药谷东侧的百花回春蜜林坞向阳暖和，四季花香不断，杉木蜂箱整齐排在竹篱下，里头住着丹穴百花酿蜜院与山野灵蜂合育的丹穴采露酿蜜蜂蛊。蜂农不靠烟熏驱蜂，门人修习平和的草木安蜂吐纳，依着野金银花、柚花与清暑草花期缓步移箱。南蛮梅雨连绵，蜂院便在木箱檐下各悬一枚向南港商队换来的赤崖逐浪火鹗自然脱落的赤焰风翎，羽梢散出的干爽暖风既替蜂巢去潮防霉，也能吓退偷袭蜂脾的凶猛大胡蜂。经这群金纹温顺小蜂酿成的百花药蜜色呈淡琥珀，入口清甜不腻，既能冲水润喉安神，也是青鸾百药城炼制苦味丸散时最公道的和药蜂蜜。游人只要空手守规入坞，在竹栅外替蜂农搭把手晾晒新蜂蜡，常能喝到一碗带着花瓣清气的温蜜茶。全坞上下铁戒明火艾烟，每次摇蜜必留足四成至半巢口粮给蜂群越冬，此蜂性情温厚无烈毒，绝不许用来驱群蜇人。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "fanfa",
+        "materials": [
+          "百花回春蜜林坞温顺灵蜂群",
+          "赤崖逐浪火鹗自然脱落的赤焰风翎",
+          "无漆旧杉木活框蜂箱",
+          "山野时令药花晨露"
         ],
-        "factions": [
-          "sect.nanman.danxue_amber_apiary_sect"
-        ],
-        "seasons": [
-          0,
-          1
-        ]
+        "method": "借草木安蜂吐纳稳住蜂群心性，蜂箱悬火鹗风翎去潮驱胡蜂，依四季药花盛期轮移放采而不施烟火惊巢。",
+        "purpose": "酿造清润平和的药花清蜜，供行客润喉安神并平价供应青鸾百药城作丸散赋形和药之用。",
+        "boundary": "入坞严禁明火与艾烟熏巢，采蜜铁规必留四成至半巢越冬口粮；蜂蛊无攻伐剧毒，不可驱策袭人。"
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 8,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -505,7 +439,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "丹穴采露酿蜜蜂蛊",
@@ -513,69 +447,55 @@
           "weight": 1
         },
         {
-          "key": "酿蜜药蜂蛊",
+          "key": "采露酿蜜蜂蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "百花药蜜蜂",
+          "key": "丹穴药蜜蜂蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "fanfa",
-        "materials": [
-          "丹穴百花灵蜂群",
-          "未刷桐油的旧杉木蜂桶",
-          "免诊清暑苦根花蜜源",
-          "句芒青珀灵李花露"
-        ],
-        "method": "在向阳避风崖壁安放干爽杉木桶并涂抹少许旧蜂蜡迎蜂入驻，春夏不惊扰采花，秋末轻敲桶壁待蜂退入内巢后缓割外脾。",
-        "purpose": "酿造甘润清咽、缓和苦药药气的百花药蜜，专供义诊堂救治乡民与旅人日常调养。",
-        "boundary": "割蜜必留至少半巢供蜂群过冬，严禁烟熏夺巢或驱蜂攻人；花期阴雨连绵时须以淡糖水反哺蜂群。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.chunfen_bloom_revival_gu",
       "title": "春分催荣花信蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.caiyun_bonfire_plaza",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 80,
+      "priority": 82,
       "realm_visibility": 2,
-      "summary_compact": "春分万灵百草斗蛊宴上的珍稀花信灵蛊，翅粉蕴含温润春木生机，可唤回冻伤幼苗与枯萎灵花而不拔苗助长，施用后须休养一季。",
-      "content_core": "春分催荣花信蛊是南蛮春分万灵百草斗蛊宴最受看重的共生蛊艺，多由织星灵蛊宗金丹以上长老与老药师携手照料。成蛊形似淡翠小蛾，翅缘点着米粒大的嫩黄花斑，平时栖在温暖花棚里吸食横断云雾幽兰花蜜。每逢倒春寒冻伤秧苗，或在斗蛊宴比试助枯花复荣时，养蛊人轻吹一曲柔和木笛，花信蛊便绕着将萎的枝桠振翅三匝，抖落细不可见的温润绿粉。不过半盏茶工夫，受寒发黑的草叶多半能重新舒展，药株根须亦稳住生机。此蛊只能顺应草木本性救死扶伤，绝不能用来催熟百年灵药牟利；若强行催发远超本季花期的植株，花信蛊会立刻耗尽元气沉睡。每次护活大片药田后，须放归百花坞静养整整一季。",
+      "summary_compact": "春分万灵百草斗蛊宴现身的珍稀花信灵蛊，冬眠于建木云冠古菌落片中蓄积春木生机，翅粉可唤回冻伤幼苗与萎顿灵花，施用后须休养一季。",
+      "content_core": "每逢春分前后，九歌歌城龙凤同春潭畔火坪白日尚未燃起松明夜火时，临水石滩便会摆开万灵百草斗蛊宴，织星灵蛊宗星蝶共生院偶尔请出一只桃瓣绯红的珍稀灵虫，人称春分催荣花信蛊。它冬日蛰伏在香樟木盒里，底垫小满至白露风雨后自然松落的建木云冠古菌薄片，借古菌舒缓浑厚的太古草木余温滋养翅粉，绝不借斧火强撬活菌催熟。一旦凌空盘旋，细微金绯翅粉随清风洒向倒春寒冻伤的新茶芽、冰雹打折的果木或水土失调蔫垂的药苗，只见萎叶渐舒、根脉重新抽吸泥土水气，空气里泛开新杏花与湿柳芽的清香。旅人若恰逢春分赴宴，捧来一盆濒枯的故乡花木，或以合规拾得的建木云冠古菌片相换，便有机会亲眼见它起舞催荣，还能分得一小瓶化水留香的春露。花信蛊只护草木顺时复苏，绝不违背节令拔苗助长强催百年大药，且须在入夜火坪燃烟前收回冷苔盒中，每施展一次便要足足休养一季，强催复飞则会翅粉散尽而枯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "daofa",
+        "materials": [
+          "风雨后自然松落的建木云冠古菌薄片",
+          "春分百花初绽露水",
+          "香樟木冷苔休眠盒",
+          "草木共鸣温养清韵"
+        ],
+        "method": "冬藏于铺垫建木云冠古菌落片的冷苔樟木盒内涵养温润生机，待春分昼暖风和时开盒放飞，借轻洒翅粉唤醒萎顿草木根脉。",
+        "purpose": "救治遭倒春寒冻伤的幼苗、损枝果木与萎靡灵花，助其恢复自然节令长势而不耗地力。",
+        "boundary": "只顺应时节扶弱复生，绝不违律拔苗助长强催高年份灵药；每次施用后必休养整整一季，且极畏松明浓烟与强行连用。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.caiyun_bonfire_plaza",
-          "loc.nanman.zhixing_gu_village"
-        ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main",
-          "wy-v09-fac-020"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          3
+          "loc.nanman.caiyun_bonfire_plaza"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -585,7 +505,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "春分催荣花信蛊",
@@ -593,70 +513,50 @@
           "weight": 1
         },
         {
-          "key": "花信催荣蛊",
+          "key": "催荣花信蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "斗蛊宴花信",
+          "key": "春分花信蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": "织星灵蛊宗与百草药王谷两位掌事老者私下核对过近三百年的春分验花录：花信蛊在龙凤同春潭畔复荣枯枝时，若当年地底太古青木根脉微有滞涩，它们抖落的绿粉会偏往潭西斜落半尺。两位老人借此悄悄提前疏通南蛮数条枯竭药泉，却从未向外宣扬，免得引来逐利者乱挖潭岸。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.region",
-          "macro.tiandao"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "daofa",
-        "materials": [
-          "横断云雾幽兰花蜜",
-          "建木坠枝老芯木屑",
-          "温润陶土透气花盅"
-        ],
-        "method": "将花信蛊安养在铺满建木落枝木屑的暖陶盅中，救护冻伤草木时吹奏低缓木笛请其绕枝三匝洒粉，毕即奉兰蜜送归休养。",
-        "purpose": "在倒春寒与斗蛊宴中救护冻枯灵植、保住农家秧苗生机，并检验养蛊人顺应草木时节的耐心。",
-        "boundary": "只救已病将枯之木，不可拔苗强催灵药年份；每行一次大片救护须歇满一季，强迫连用会令灵蛊折损沉眠。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.caiyun_brocade_dye_silkworm_gu",
       "title": "彩云织锦彩丝蚕蛊",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.caiyun_ten_tribes_street",
       "faction_id": "sect.nanman.herb_brocade_clans",
       "alignment": "none",
       "importance": "B",
       "activation": "keyword",
-      "priority": 60,
+      "priority": 56,
       "realm_visibility": 0,
-      "summary_compact": "南蛮采药织锦世家以五色矿水润桑饲养的彩丝蚕，吐出自带防雨光泽的五彩丝线，织成雨氅节带，畏炭火急烘。",
-      "content_core": "彩云织锦彩丝蚕蛊出自南蛮彩云百族邦十部花街的采药织锦世家，是贴近日常衣饰的民生灵蛊艺。养蚕妇人在谷雨前后将彩云五色矿彩石研成极细石粉，兑山泉沉淀出清亮矿水，轻洒在新鲜桑叶背面喂给白蚕。蚕儿顺时进食，吐出的丝线无需再经酸碱漂染，天然透出石青、朱砂、秋黄、翠碧与素银五种温润色泽，且表面附着一层极薄的防水蜡膜。织出的彩云锦既可裁作节庆披肩与定情香囊，也常做成山间采药人的轻便防雨短氅，沾了晨露一抖即干。此蚕性娇，最怕贪快用炭火烘烤逼它早吐丝，一遇燥热丝质就会发脆断股，因此各家织坊皆按自然节候慢慢伺候。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.caiyun_ten_tribes_street"
+      "summary_compact": "彩云百族邦十部花街的采药织锦世家以五色矿泉润桑育养彩丝蚕蛊，所吐彩丝自带避水亮泽，可织雨氅节带，畏炭火急烘。",
+      "content_core": "彩云百族邦十部花街的竹楼晒场上，南蛮采药织锦诗礼世家少用重碱染缸反复煮布，代之以托养指节大小、腹背浮着淡彩横纹的彩丝蚕蛊。深山矿泉水色杂驳，哪一脉泉眼含矿匀润、不带涩苦土腥，全凭与采药人家结伴的青鸾嗅药灵獾先行嗅探带路。取回的清甜矿水浇透青桑，采下晨叶晾净露水、切丝撒入竹匾，彩丝蚕蛊眠足三蜕后，便会吐出天青、石榴红、姜黄与松绿各色丝线，丝面还匀裹一层柔韧的避水脂膜。用这种彩丝织出的雨氅、花街节带和行山裹腿，淋半日南疆瘴雨只要轻抖即干，日光照过泛着浅淡釉光。花街织娘常在檐下敲响细竹梆唤蚕上簇，过路行客自带一小罐无尘嫩桑叶或山泉，便能换取几轴素彩丝线，也可请摊前阿婆现量肩宽裁一件轻便避雨短氅。此蛊性喜阴凉清风，极畏炭火急烘与辛辣油烟，织好的雨氅若贴近火盆硬烤，避水膜很快发脆起白；各家每年只收春秋两茬丝，寒月留足饱满蚕茧任其化蛾产籽，绝不催食逼吐。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "fanfa",
+        "materials": [
+          "青鸾嗅药灵獾所觅五色甜矿泉",
+          "晨露晾干的南蛮青桑嫩叶",
+          "通风竹匾与细竹上簇架"
         ],
-        "factions": [
-          "sect.nanman.herb_brocade_clans"
-        ],
-        "seasons": [
-          0,
-          1
-        ]
+        "method": "以五色甜矿泉浇养青桑，将洗净阴干的桑叶切丝喂饲彩丝蚕蛊，候其眠足三蜕自然上簇吐丝，再轻抽生丝上机织锦。",
+        "purpose": "织造自带避水脂膜与清亮原色的雨氅、花街节带及行山裹腿，免去反复煮染伤丝之累。",
+        "boundary": "极畏炭火急烘与厨房辛辣油烟，成衣不可近火烘干；每岁仅收春秋两茬，严禁催食强逼或伤茧取丝。"
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 6,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -666,7 +566,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "彩云织锦彩丝蚕蛊",
@@ -676,65 +576,55 @@
         {
           "key": "彩丝蚕蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "五色锦蚕",
+          "key": "彩云避水丝",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "fanfa",
-        "materials": [
-          "彩云五色矿彩石澄清水",
-          "鲜采嫩桑叶",
-          "翠江沉水乌铁木蚕架"
-        ],
-        "method": "分色以澄清矿水喷润桑叶，按早晚两餐静喂彩蚕，待其爬上干稻草簇自然吐丝成茧，待羽化空茧后再行缫丝织锦。",
-        "purpose": "产出天然显色、耐雨防露的彩云锦丝，供百族缝制雨氅、采药袋与节令衣饰。",
-        "boundary": "严禁炭火强烘催吐或掺入毒矿增艳；所织布料只防雨露雾气，并无刀剑防御之能。"
-      }
+      ]
     },
     {
       "id": "craft.dongcang.jingshui_tea_scent_cicada_gu",
       "title": "镜水听香焙茶蝉蛊",
+      "category": "talisman_puppet_gu",
       "region": "dongcang",
       "location_id": "loc.dongcang.jingshui_tea_roastery",
       "faction_id": "sect.dongcang.jingshui_tea_merchant_guild",
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 70,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "东苍镜水茶焙坊与焙香金蝉结伴的司火小蛊，茶锅将燥未焦时轻鸣一声提醒起锅，只栖洁净无油烟的焙茶房。",
-      "content_core": "镜水听香焙茶蝉蛊流行于东苍镜水茶焙坊与谷雨新茶市，源自镜水焙香金蝉的温和驯养之法。老茶师在谷雨前夕于焙房檐下挂一枝带露青竹，撒几粒炒熟灵米，有缘的金蝉便会自行飞落窗棂竹架。焙制镜水灵茶最难拿捏最后一刻的收火分寸：早三息茶气偏青，晚三息叶缘焦苦。听香蝉蛊伏在离炭锅五尺远的凉竹枝上，对茶雾干湿极为敏感，每当锅中鲜叶水分收至恰到好处，它便短促清鸣一声，茶师闻声立刻扫茶入竹匾摊凉，十锅里常有九锅得上品清香。此蝉只认清净茶香，若焙房混进荤油烟气、劣质炭臭或喧哗争吵，它立刻振翅飞去，从不恋栈。",
+      "summary_compact": "镜水茶焙坊梁下常栖淡金焙茶蝉蛊，借幽月凝露寒兰露气护翼司火，茶芽将燥未焦时轻鸣示警，独爱无烟净室。",
+      "content_core": "谷雨前后，东苍镜水茶焙坊临水一排炭灶彻夜温红，鲜茶青气混着炭灰甜暖漫过水巷。镜水茶商与画舫船帮的老焙师，多在焙房横梁下垂挂一只素编细竹笼，里头住着小指甲盖大小的淡金焙茶蝉蛊。寻常鸣虫受不得焙房长夜燥热，焙坊须每旬摘几片幽月凝露寒兰润叶，捣碎兑清晨荷露轻抹竹笼内壁；寒兰微冽清气既护住薄翼不干裂，又令它的纤细触须对焦糊火气格外敏感。每当铁锅杀青或竹笼文火慢焙至水分将收、豆栗鲜香刚透的那一瞬，蝉蛊便振翼发出两声清脆细鸣，焙师闻声即刻撤炭摊凉，头茬春茶的鲜灵气韵便十拿九稳。画舫船帮载茶远行时，也爱在货舱悬一对蝉蛊听潮，茶叶稍有闷潮走味，双翼便发哑轻颤报信。听香焙茶蝉蛊天性爱洁，只肯待在无油烟、无腥膻与浓脂粉气的洁净焙室，客旅若浑身酒气或提着荤腥零嘴推门，它便缩进笼角闭口不鸣；肯替焙房添一夜匀炭、奉一盏清茶敬梁下小蝉的过客，起锅时常能得茶师赠一包刚出笼的试焙新芽。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "lingfa",
+        "materials": [
+          "幽月凝露寒兰鲜叶",
+          "清晨荷露",
+          "未上漆的细篾素竹笼"
+        ],
+        "method": "每旬以寒兰润叶捣汁混荷露涂拭竹笼内壁，悬于焙灶上风处温养，候茶芽水分将尽未焦时听其清鸣起锅。",
+        "purpose": "替焙茶坊精准听辨杀青与文火焙茶火候，亦随茶船出海预警茶箱返潮闷味。",
+        "boundary": "只栖洁净无油烟腥气的焙房与茶舱，遇酒气辛辣或烈焰浓烟便闭口伏蛰，不可用于催火炼丹。"
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.jingshui_tea_roastery",
-          "loc.dongcang.tingtao_gallery_street"
+          "loc.dongcang.jingshui_tea_roastery"
         ],
         "factions": [
           "sect.dongcang.jingshui_tea_merchant_guild"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          5
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -744,7 +634,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "镜水听香焙茶蝉蛊",
@@ -754,57 +644,45 @@
         {
           "key": "焙茶蝉蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "听香茶蝉",
+          "key": "听香司火蝉",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "lingfa",
-        "materials": [
-          "镜水焙香金蝉",
-          "青溪柔骨宣竹新枝",
-          "镜水灵茶初泡清露"
-        ],
-        "method": "焙茶房扫净油烟后于通风处插青竹奉茶露，待金蝉自栖枝头，焙锅起雾时静听其单声清鸣即刻出锅摊凉。",
-        "purpose": "精准把控镜水灵茶及其他细嫩名茶的收火刹那，避免焦叶并留住清雅兰韵。",
-        "boundary": "只司焙茶火候辨香，不能替人辨毒或传讯；禁关死笼强留，焙房污浊喧闹则金蝉自行离去。"
-      }
+      ]
     },
     {
       "id": "craft.dongcang.qingzhu_bookworm_guard_gu",
       "title": "青溪护卷蠹净书蛊",
+      "category": "talisman_puppet_gu",
       "region": "dongcang",
       "location_id": "loc.dongcang.qingxi_book_city",
       "faction_id": "sect.dongcang.qingxi_poetry_society",
       "alignment": "zheng",
       "importance": "B",
       "activation": "keyword",
-      "priority": 60,
+      "priority": 58,
       "realm_visibility": 0,
-      "summary_compact": "东苍青溪书城与太虚书院书阁常养的素白小书蛊，专食潮霉与噬纸蠹虫而不损墨迹宣纸，冬日蛰眠于杉木书签内。",
-      "content_core": "青溪护卷蠹净书蛊是东苍青溪书城、墨坊书院坊与太虚书院藏书阁里的寻常小帮手，由老管书人与青溪吟社读书人代代分赠。此蛊通体雪白半透明，体长不过两分，生就一对柔和刷须，喜栖在青竹宣纸卷轴夹层之间。江南水乡梅雨连绵，古籍字画极易起潮斑生书蠹，每架书柜放进三五只护卷书蛊，它们夜间沿书脊细细巡行，专吞发潮霉丝与啃纸小蠹，却对松烟墨迹与竹纸纤维毫发不伤。书阁老执事每月会给书架角落放一小片微潮的干荷叶供其润口，入冬干燥时书蛊便钻进杉木书签缝隙静静冬眠。它只护纸卷竹简，若书阁遭水淹或烈火则全无抵御之力。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qingxi_book_city",
-          "loc.dongcang.mofang_academy_quarter"
+      "summary_compact": "青溪书城与太虚书院书阁常养的素白书蛊，饮拂晓吐岚灵蚌珠水通辨纸墨，专清霉斑蠹卵不伤宣纸，冬栖杉木书签。",
+      "content_core": "东苍水网纵横，青溪书城临水而建，无论是青溪吟社的诗稿长柜还是太虚书院藏书阁，逢梅雨季都最愁旧纸返潮长斑与银鱼蠹虫啃卷。书城装裱铺与吟社文人世代护养一种米粒大小、通体素白带微青背纹的护卷蠹净书蛊。幼蛊初生时，须啜饮几滴拂晓吐岚灵蚌晨间凝出的微咸珠岚水，才生出分辨松烟旧墨与陈年纸浆的灵性：它慢爬于书页折缝间，专食潮霉菌丝、陈年浆糊残屑与噬纸蠹卵，碰到墨迹、朱砂眉批及完好竹纸便自行绕行，游走过后只留一缕清淡杉木香。每年夏末晒书会，吟社弟子打开楠木匣，总能看见它们乖巧停在刻花杉木书签的镂空细槽里，入冬转冷便蜷进槽中安眠。过路游人若在书城旧肆淘到受潮粘连的古诗残本，大可向青溪吟社登记借一枚栖有书蛊的杉木书签夹卷三日，不仅霉斑蠹卵清得干干净净，有时还会显出早年藏书人夹在霉页里的朱笔批语。此蛊最忌樟脑丸、硫磺熏烟与浓烈衣香，也绝不碰涂过毒药的书页；还签时附赠半张青溪素宣或一撮干芸草叶作口粮，是书城沿袭多年的雅规。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "fanfa",
+        "materials": [
+          "拂晓吐岚灵蚌晨凝珠岚水",
+          "镂空老杉木书签",
+          "晒干芸草叶与青溪素宣边角"
         ],
-        "factions": [
-          "sect.dongcang.qingxi_poetry_society",
-          "wy-v09-fac-004"
-        ]
+        "method": "幼时以灵蚌珠岚水润养通辨墨气，日常置入镂空杉木书签夹于书页之间，夏末阴凉通风处随卷晾晒，冬日任其蛰眠。",
+        "purpose": "清除藏书典籍中的潮霉菌丝与噬纸蠹卵，并柔和舒解受潮粘连的旧书残页。",
+        "boundary": "极畏樟脑烈香、硫磺熏烟及毒药防蛀纸页，不可用于修复被火烧焦或彻底碎朽的残卷。"
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -817,7 +695,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青溪护卷蠹净书蛊",
@@ -827,809 +705,52 @@
         {
           "key": "护卷书蛊",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "净蠹白蛊",
+          "key": "杉签蠹净蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "fanfa",
-        "materials": [
-          "青竹宣纸边角条",
-          "薄片老杉木书签",
-          "干荷叶露滴"
-        ],
-        "method": "在书架背阴格放置夹有湿荷叶碎角的杉木书签，引入三五只净书蛊自然繁衍，春秋晾书时轻拂归格勿拍打。",
-        "purpose": "清除藏书阁与画舫诗卷中的霉菌与噬纸蠹虫，延长手抄古谱与仙凡典籍寿命。",
-        "boundary": "不可接触樟脑烈香与石灰防潮粉，否则书蛊会迅速逃离或伤亡；不具防火防水与辨真伪之能。"
-      }
+      ]
     },
     {
       "id": "craft.xihuang.qiandeng_ember_moth_gu",
       "title": "千灯守焰引路蛾蛊",
+      "category": "talisman_puppet_gu",
       "region": "xihuang",
       "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
       "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 72,
+      "priority": 74,
       "realm_visibility": 0,
-      "summary_compact": "西荒千灯守崖清修院与引焰素蛾结伴的夜行蛾蛊，起沙尘时轻扑背风石洼或隐泉方向，畏明火烈焰而喜柔暖灯芯。",
-      "content_core": "千灯守焰引路蛾蛊出自西荒千灯石窟守灯旧巷，由千灯守崖清修院僧俗与驼队向导共同照护，血脉承自沙漠中的千灯引焰素蛾。此蛾双翅呈浅米黄色，腹下带着一点豆大微温橘光，绝不像寻常野蛾那样盲目扑火。夜行商队或巡哨弟子在风沙初起、星月被黄尘掩盖时，只要打开挂在腰间的云母透风盒，引路蛾蛊便先在人肩头停歇两息，随后贴着离地三尺的沙面缓飞，多半能把迷途者带往背风岩凹或地下浅水甜井。它平日只吮一点稀释的晨曦茶水与沙漠甘草汁，若遇烈焰熊熊的篝火或滚烫沙暴便缩回盒底不动。清修院叮嘱商帮，每次领路脱险后须给它换新湿棉并歇足两日，绝不可饿着它赶急路。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.qiandeng_shiku_shoudengxiang",
-          "loc.xihuang.luojian_gubei_chating"
-        ],
-        "factions": [
-          "sect.xihuang.qiandeng_cliff_watch_hermitage",
-          "sect.xihuang.star_camel_caravan_guild"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "千灯守焰引路蛾蛊",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "守焰引路蛾",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "千灯寻水蛾",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
+      "summary_compact": "千灯守崖清修院与守灯旧巷伴养的夜行素蛾蛊，食天池蜜晶红枣泥蓄暖，起沙尘时引旅人寻背风石洼与隐泉，畏烈焰明火。",
+      "content_core": "西荒暮色落得急，黄沙一起便天地难辨。千灯石窟守灯旧巷的石檐壁洞里，千灯守崖清修院的守灯修士常伴养一类素白翅尖缀着琥珀微光的夜行蛾，人称千灯守焰引路蛾蛊。大漠夜寒风干，蛾蛊飞寻避风洼极耗元气，守灯院便把天池蜜晶红枣去核蒸烂，兑温热沙井水轻抹于粗陶盏沿喂饲；红枣温厚的蜜晶灵津能护住它腹内微暖，在漫天流沙中仍辨得出风脉走向与浅层暗泉的微润潮气。入夜若遇黑风沙，商队或孤身旅人只需点亮旧巷灯铺租出的防风柔光提灯，蛾蛊便轻拍细粉双翅，低飞在行人前三丈处，专往背风石洼、旧驿土窑或沙丘后的隐泉方向扑去；每飞出一里，它便折回绕灯罩打一圈等候，从不独自甩开同伴。此蛊偏爱温和胡麻油灯芯，最畏狂暴明火、烈焰法术与爆裂火符，若旅人急躁祭出炽炎强照前路，蛾蛊受惊便会立刻收翅飞回石窟。平沙归来后，旅人将提灯送回守灯旧巷，给它添一小匙温枣泥水歇翅两日即可，清修院不收重押，只记一笔守望灯账。",
       "content_secret": null,
       "secret_gate": null,
-      "category": "talisman_puppet_gu",
       "body_json": {
         "art": "gu",
         "grade": "lingfa",
         "materials": [
-          "千灯引焰素蛾",
-          "千灯石窟金云母片透风盒",
-          "金阳赤壁晨曦茶淡汁"
+          "蒸烂去核的天池蜜晶红枣泥",
+          "胡麻油防风柔光提灯",
+          "背风石窟粗陶歇盏"
         ],
-        "method": "日常将素蛾安养于内衬湿麻布的金云母盒中，黄昏沙尘将起时轻启盒盖任其嗅风辨湿，随其低飞寻觅背风岩洼或甜水井。",
-        "purpose": "在西荒暮沙与暗夜戈壁中协助商队、旅人与巡哨寻找背风避沙点与浅层甜水。",
-        "boundary": "只循湿气与静风带引路，不能冲破狂猛黑风暴，也畏惧无罩烈火；每次夜行领路后须休养两日。"
-      }
-    },
-    {
-      "id": "craft.beihai.hanmei_frostsilk_cocoon_gu",
-      "title": "寒川吐暖冰丝蚕蛊",
-      "region": "beihai",
-      "location_id": "loc.beihai.ice_marrow_dew_workshop",
-      "faction_id": "sect.beihai.icelantern_vigil_hermitage_sect",
-      "alignment": "zheng",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 1,
-      "summary_compact": "北海冰灯守夜庵借寒晶蚕温养的吐暖丝蛊，所结中空冰白丝可缝入极夜冬袍夹层与灯芯锁温，畏南域湿热。",
-      "content_core": "寒川吐暖冰丝蚕蛊出自北海冰灯守夜庵与万年玄冰髓凝露采收坊，由守灯女修与玄冰髓隙寒晶蚕温和结伴而成。不同于南蛮食桑之蚕，这种指肚长的冰白小蚕专饮融化后的雪灯凝脂灌木花露与淡暖泉水，每逢极夜降临前吐出内里中空的素白细丝。丝线触手微凉，一旦贴身缝进冬袍夹层或搓成冰灯芯外衣，便能将人体余温或微弱灯火牢牢锁在丝管之内，纵然顶着北溟寒风赶路三十里，胸口与指节仍能保持暖意不僵。庵中规矩严明，只收蚕儿羽化飞离后遗下的空丝茧，绝不惊蛰强剥。此蚕喜冷怕闷，若被带入南蛮湿热谷地不过旬日便会萎靡，故只适宜北海与中天高寒地带养育。",
+        "method": "遵同心古礼与引焰素蛾结伴，平日以温热天池蜜晶红枣泥喂养蓄暖，风沙夜行时借柔光提灯唤其低飞探路。",
+        "purpose": "在西荒黑风沙与寒夜中替迷途商旅及散修指引背风石洼、旧驿窑洞与浅层隐泉。",
+        "boundary": "极畏炽烈明火、火行攻击法术与爆裂火符，受惊即径自折返石窟；单次夜引后须留足两日饮水歇翅。"
+      },
       "bind_json": {
         "locations": [
-          "loc.beihai.ice_marrow_dew_workshop",
-          "loc.beihai.icelantern_vigil_hermitage"
+          "loc.xihuang.qiandeng_shiku_shoudengxiang"
         ],
         "factions": [
-          "sect.beihai.icelantern_vigil_hermitage_sect"
-        ],
-        "seasons": [
-          3
+          "sect.xihuang.qiandeng_cliff_watch_hermitage"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 10,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "寒川吐暖冰丝蚕蛊",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "吐暖冰丝蚕",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "寒川锁温丝",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "xuanfa",
-        "materials": [
-          "玄冰髓隙寒晶蚕",
-          "雪灯凝脂灌木花露",
-          "霜华暖泉温水",
-          "玄冥地热暖脉玉小盘"
-        ],
-        "method": "在微暖玉盘上铺设凉苔，按时点滴雪灯花露养蚕，待其吐丝成茧并自然破茧离去后，轻漂空茧抽丝絮入冬衣或搓入灯芯。",
-        "purpose": "为北海极夜赶路旅人、冰橇驿夫与守崖弟子锁住衣内余温与灯火热量，防冻伤僵手。",
-        "boundary": "只锁现有体温与灯热，自身不凭空生火；严禁煮茧取丝，且此蚕不耐酷暑潮湿，无法迁往南域久养。"
-      }
-    },
-    {
-      "id": "craft.global.tongxin_gu_pact_etiquette",
-      "title": "同心伴生灵蛊契仪",
-      "region": "global",
-      "location_id": null,
-      "faction_id": "wy-v09-fac-020",
-      "alignment": "zhongli",
-      "importance": "S",
-      "activation": "keyword",
-      "priority": 84,
-      "realm_visibility": 0,
-      "summary_compact": "五域共生灵蛊通用的平等结契与解契古仪，含自愿互选、食宿休养簿与平和散契三节，明禁强迫驱使与炼制害人毒虫。",
-      "content_core": "同心伴生灵蛊契仪由南蛮织星灵蛊宗会同百草药王谷、万妖圣庭及四海百艺公证人共同立定，通行五域一切灵蛊结伴场合。仪轨分三节：首重自愿互选，养蛊人须净手敛息奉上灵虫所喜花露或鲜叶，待灵虫主动爬上掌心或落于肩头，方可以一缕温和神念互传名号，三日内不愿亲近者当场放归山林；次重食宿休养簿，凡成伴之蛊须记清饮食、蜕壳、冬眠与每日工时上限，不得因赶路或斗技苛扣歇息；三立平和散契礼，若修士远赴他域气候不宜，或灵虫寿满愿归山野，双方轻触额尖收回那缕相识印记，好聚好散，绝不留反噬暗伤。五域正魔大宗及巡天微服使均认此契为正统底线，凡强捉灵虫下禁符、以活虫炼制蚀心毒物者，一经查实必遭百艺除名并受巡夜裁决。",
-      "bind_json": {
-        "factions": [
-          "wy-v09-fac-020",
-          "sect.nanman.zhixing_linggu_main",
-          "wy-v09-fac-021"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 14,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "同心伴生灵蛊契仪",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "灵蛊伴生礼",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "平和散契礼",
-          "kind": "alias",
-          "weight": 0.85
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "xuanfa",
-        "materials": [
-          "灵虫本性偏爱的鲜露或嫩叶",
-          "未染朱砂的素竹小牌",
-          "山泉净手盂"
-        ],
-        "method": "净手静坐奉食待灵虫主动亲近，以不带压迫的柔和灵息互印名号，并在素竹牌写明食宿休养规程；日后缘尽时再行轻触解印放归。",
-        "purpose": "确立人与灵蛊平等互助的结伴关系与退出机制，杜绝外域对共生蛊艺的误解与滥用。",
-        "boundary": "严禁任何强迫捆绑、禁制威逼或夺命毒蛊炼制；若灵虫拒绝亲近须即刻放归，强行追捉则契印反溃。"
-      }
-    },
-    {
-      "id": "craft.global.xingdie_correspondence_moth_gu",
-      "title": "星邮寄笺传信蝶蛊",
-      "region": "global",
-      "location_id": null,
-      "faction_id": "sect.global.four_seas_cloud_post_network",
-      "alignment": "none",
-      "importance": "A",
-      "activation": "keyword",
-      "priority": 70,
-      "realm_visibility": 0,
-      "summary_compact": "四海云驿在雾谷水乡配置的传信银蝶蛊，可衔蜡封细绢短笺往返三百里内定点驿檐，途中自歇茶驿饮糖水，绝不窥信。",
-      "content_core": "星邮寄笺传信蝶蛊由四海云驿总栈与织星灵蛊宗合商推广，专补梅雨浓雾地带传音玉简信号衰减、纸符受潮失效之缺。每只传信蝶蛊约铜钱大小，背纹带微弱银点，自幼在两座相邻驿站的檐下蜜盆间往返熟路，只认固定驿檐悬挂的铜风铃声与桂花糖水气味。寄信人将细绢短笺卷成麦秆细筒、滴蜂蜡封口，套在蝶腹柔丝环内，信蝶便顺着熟径稳飞，半日可抵三百里内的对口驿馆，飞累了会在沿途茶驿檐下自饮几口淡糖水再行。驿站明规，每只信蝶单次负重不可逾半钱，也不得令其冒着冰雹狂风硬飞；信蝶本身不通文字，更无窃听信意之能，抵达后只待驿卒解环奉蜜便安心栖息。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.qingluan_cloud_post_hall",
-          "loc.nanman.duanyun_windbell_post"
-        ],
-        "factions": [
-          "sect.global.four_seas_cloud_post_network"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:finance_logistics",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "星邮寄笺传信蝶蛊",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "传信蝶蛊",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "云驿信蝶",
-          "kind": "alias",
-          "weight": 0.85
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "gu",
-        "grade": "lingfa",
-        "materials": [
-          "熟路传信银点灵蝶",
-          "防潮蜂蜡细绢笺",
-          "柔丝环扣",
-          "桂花糖水蜜碟"
-        ],
-        "method": "将蜡封绢笺轻套入蝶腹柔丝环，敲响驿檐铜铃指明对口驿馆方向放飞，对岸驿卒闻翅声迎蝶解笺并奉蜜水。",
-        "purpose": "在潮湿雾谷与玉简受阻的偏远山区传递家书、医嘱与驿站平安简报。",
-        "boundary": "只飞已熟识的三百里内定点驿路，单次载重限半钱以下；遇雹暴停飞，绝不带毒粉或窃听符具。"
-      }
-    },
-    {
-      "id": "craft.nanman.qingxian_twelve_tones_calming_score",
-      "title": "清弦十二律吕定心谱",
-      "region": "nanman",
-      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
-      "faction_id": "wy-v09-fac-008",
-      "alignment": "zheng",
-      "importance": "S",
-      "activation": "bound",
-      "priority": 88,
-      "realm_visibility": 1,
-      "summary_compact": "九歌琴阁与云裳倾心阙共藏的十二律吕定心谱与安神曲目，精校桐木琴腔与丝弦张力，善抚心火灼身之燥而不压本心真情。",
-      "content_core": "清弦十二律吕定心谱珍藏于南蛮九歌琴阁与青冥云嶂暖谷的云裳倾心阙，两宗琴房至今仍悬着制式素雅的七弦桐木琴样，谱页天头偶见前人小注「清弦遗韵」。此谱以三分损益细校十二律吕与多声部合奏和鸣之度，并详载九歌听瀑灵桐凿腹厚度与冰蚕丝弦松紧准绳。九歌琴阁听琴云梯流传着诸多传艺佳话：无论东苍急躁的年轻剑修、西荒血勇的魔道侠客，还是连日赶路的凡人茶商，只要卸兵静坐竹亭，闻长老按谱拨动《春山月》《归春引》《松风缓》《碧水谣》四支主曲，胸口翻腾的心火灼身燥意多半能在半柱香内缓落下来，既不麻木情感，也不强压执念。曲目另附合奏安神小谱八支，便于琴、竹笛与水磬分工应和。两宗皆守定规：此谱唯作定心救燥与知音雅集之用，演者自身若心怀怨毒炫技，弦音便立刻发涩走调；且它只疏导焦灼情绪，绝不可改作惑心夺志之音，亦不向求静的行旅索取厚酬。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.jiuge_qin_pavilion_stairs",
-          "loc.nanman.jiuge_song_city",
-          "loc.nanman.yunshang_ferry_landing"
-        ],
-        "factions": [
-          "wy-v09-fac-008",
-          "wy-v09-fac-019",
-          "sect.nanman.jiuge_qin_pavilion_rites",
-          "sect.dongcang.yunshang_qingxin_main"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 5,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 15,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "清弦十二律吕定心谱",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "清弦遗韵定心谱",
-          "kind": "alias",
-          "weight": 0.92
-        },
-        {
-          "key": "春山月安神曲目",
-          "kind": "alias",
-          "weight": 0.85
-        }
-      ],
-      "content_secret": "九歌阁主与倾心阙主口耳相传的琴腹秘记指出，当年那位远游南国的无名乐师并非本土所生，某年秋夜山风穿崖之际，他听见百鸟齐喑后从远空传来一缕极细的太古琴鸣泛音，遂以故国数理分律法将其折算为十二微阶并刻入桐木共鸣腔底。琴腹内侧隐留三处休止空拍记号，唯在百年星象交会之夜与苍穹余响对准拍点弹奏，方能令十里荒林暴兽瞬间俯首静听。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xianfa",
-        "materials": [
-          "九歌听瀑灵桐木琴材",
-          "精校七弦素丝弦",
-          "松烟墨抄工尺与三分损益律表",
-          "青冥竹律管十二支"
-        ],
-        "method": "先以十二竹律管按三分损益校准七弦松紧，再依求静者心火燥烈程度择取《春山月》《归春引》等主曲，缓起慢收，辅以竹笛与水磬轻和。",
-        "purpose": "抚平正魔修士破境或历劫时滋生的心火灼身燥乱，平息山林荒兽暴戾，并为跨族知音雅集提供精准合奏律准。",
-        "boundary": "严禁改谱用于摄魂夺志或争胜压人；演者心绪杂乱时强弹不仅无功，反会震断琴弦，且安神曲只助疏导，仍须当事人自愿静心配合。"
-      }
-    },
-    {
-      "id": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
-      "title": "九曲水声石琴定音法",
-      "region": "nanman",
-      "location_id": "loc.nanman.jiuge_nine_bend_waterwheels",
-      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
-      "alignment": "zheng",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 0,
-      "summary_compact": "南蛮九曲水声石琴廊借飞瀑溪流击打五音磬石的造音之艺，声韵自成安神缓拍，每逢汛期水势改道须重新校悬。",
-      "content_core": "九曲水声石琴定音法源自南蛮九歌灵渊的九曲水声石琴廊，由九歌琴阁匠师与山间采石老翁代代维护。工匠从溪谷挑出纹路细密的九歌五音磬石，顺石理磨成薄厚不等的弧形石片，再用浸过桐油的麻绳悬在水车竹槌之下。溪水昼夜推动水轮，竹槌按宫商角徵羽的缓拍轻敲石片，叮咚清响混着飞瀑水雾漫过石廊，既能替登梯气喘的行旅匀开呼吸，又能令误入峡谷的躁动山兽放缓脚步。此艺讲究借水势而不逆水势，绝不在石片上强刻聚灵阵纹。每当夏汛暴雨涨水或秋旱溪浅，水轮转速便会偏移，廊中值守弟子须立刻松绳挪位、增减竹槌配重，否则石音乱拍反让人听着烦闷。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.jiuge_nine_bend_waterwheels",
-          "loc.nanman.jiuge_song_city"
-        ],
-        "factions": [
-          "sect.nanman.jiuge_qin_pavilion_rites"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:architecture_civic",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "九曲水声石琴定音法",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "水声石琴艺",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "水车磬石定音",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xuanfa",
-        "materials": [
-          "九歌五音磬石片",
-          "桐油浸韧麻绳",
-          "老湘竹水车拨槌",
-          "翠江沉水乌铁木轴"
-        ],
-        "method": "选薄厚渐变的五音磬石悬于水车拨槌下方，顺溪流缓急微调绳长与竹槌配重，使水击石片自然落成疏朗五音缓拍。",
-        "purpose": "在溪谷渡道与亭廊营建长年不绝的清雅水乐，替过往旅人静心解乏、安抚山间野兽。",
-        "boundary": "全赖活水流速成拍，涸溪或冰封处无法施用；逢暴雨汛期须及时卸石避冲，不可加刻震魂阵纹。"
-      }
-    },
-    {
-      "id": "craft.nanman.jiuge_bamboo_flute_carving_craft",
-      "title": "歌城削竹校笛安神艺",
-      "region": "nanman",
-      "location_id": "loc.nanman.jiuge_song_city",
-      "faction_id": "sect.nanman.jiuge_song_city_music_hall",
-      "alignment": "zheng",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 72,
-      "realm_visibility": 0,
-      "summary_compact": "九歌歌城习乐外院与九歌竹韵小院免费传授的削竹制笛手艺，以三年老苦竹慢火去汁定孔，吹奏夏夜安眠与驱蚊短调。",
-      "content_core": "歌城削竹校笛安神艺盛行于南蛮九歌歌城习乐外院东廊与听琴云梯下的九歌竹韵小院，不问修为门第，山乡孩童与路过散修皆可免费跟学。制笛须选立冬后砍下的三年老青冥萤节灵竹或山野苦竹，先阴干半年，再架在微弱松炭火上慢慢烤去青油竹汁，免得日后干裂走音。开孔时不拘死板尺码，而是按吹笛人自家食指宽窄量距钻孔，再贴上薄芦膜试音修边。调顺手的一管竹笛，入夏夜里坐在竹楼檐下缓吹半支歌城摇篮小调，既能让闹觉的娃娃安然入睡，又能借清亮高频竹韵驱散檐下毒蚊。外院规矩简单：教人削笛分文不收，但若有人拿这门手艺低价挤兑歌城老乐铺的生计，外院便不再借出修笛铜刀。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.jiuge_song_city",
-          "loc.nanman.jiuge_qin_pavilion_stairs"
-        ],
-        "factions": [
-          "sect.nanman.jiuge_song_city_music_hall",
-          "sect.nanman.jiuge_jade_flute_lane"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "歌城削竹校笛安神艺",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "削竹校笛艺",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "竹韵安眠笛艺",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "fanfa",
-        "materials": [
-          "三年阴干青冥萤节灵竹",
-          "松炭微火",
-          "薄芦苇笛膜",
-          "黄蜡与修笛铜刀"
-        ],
-        "method": "选直节老竹微火慢炙出油，依本人指宽定点钻孔、削薄吹口并封黄蜡贴膜，在晚风中反复试吹微修孔缘。",
-        "purpose": "亲手制作合手竹笛吹奏安神短调与夏夜驱蚊清音，寓乐教于市井烟火与童蒙启智。",
-        "boundary": "只作日常安眠解乏与驱蚊，并无裂石伤敌之力；外院免费授艺不得拿去恶意压价抢夺城中乐铺生意。"
-      }
-    },
-    {
-      "id": "craft.nanman.qingluan_osmanthus_miasma_incense",
-      "title": "石琴木犀清瘴安神香",
-      "region": "nanman",
-      "location_id": "loc.nanman.qingluan_baiyao_city",
-      "faction_id": "sect.nanman.baicao_yaowang_main",
-      "alignment": "zhongli",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 0,
-      "summary_compact": "南蛮百草药王谷配制的日常盘香，揉合水韵木犀、银背香艾与清暑苦根粉，焚于客栈渡口可化闷潮头痛，凡妇婴孩皆宜。",
-      "content_core": "石琴木犀清瘴安神香出自南蛮百草药王谷丹房外院，如今在青鸾百药城与翠江沿线客栈随处可见。香方取石琴廊水韵木犀阴干花瓣五分、潭畔银背香艾绒三分、免诊清暑苦根细末二分，再加少许榆树皮黏粉与山泉水和泥，压成铜钱厚的小盘香晾干。入夏潮闷或外域旅人初到南蛮头昏胸堵时，在青瓷香炉里点上一盘，淡青香烟贴地缓漫，满屋顿时弥漫清甜桂香与微苦艾气，既能驱走湿热浊气与蚊蚋，也能让赶路乏累的人静下浮躁。此香性极平和，连凡人孕妇与襁褓婴孩同屋皆不呛鼻，只是药力温和有限，遇上深谷毒瘴或剧毒虫雾便力有不逮，仍须另服解瘴汤药。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.qingluan_baiyao_city",
-          "loc.nanman.baicao_free_clinic_square"
-        ],
-        "factions": [
-          "sect.nanman.baicao_yaowang_main",
-          "sect.nanman.baiyao_free_clinic_hall"
-        ],
-        "seasons": [
-          1,
-          2
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "石琴木犀清瘴安神香",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "木犀清瘴香",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "百药安神盘香",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "lingfa",
-        "materials": [
-          "石琴廊水韵木犀阴干花",
-          "潭畔银背香艾绒",
-          "免诊清暑苦根细粉",
-          "榆树皮天然黏粉"
-        ],
-        "method": "将花瓣、艾绒与苦根粉按五三二比例过细筛，拌山泉与榆皮粉揉成香泥，挤盘阴干七日，燃时置通风窗畔青瓷炉中。",
-        "purpose": "驱散南蛮梅雨季室内闷湿秽气，缓解水土不服引起的头重焦躁并辅助安睡。",
-        "boundary": "仅能化解居室寻常湿气与轻度烦闷，不可当作深谷毒瘴解药；密闭无窗小屋不可连焚超过两盘。"
-      }
-    },
-    {
-      "id": "craft.dongcang.yunshang_plum_dew_heart_incense",
-      "title": "倾心暖谷梅露抚火香",
-      "region": "dongcang",
-      "location_id": null,
-      "faction_id": "sect.dongcang.yunshang_qingxin_main",
-      "alignment": "zhongli",
-      "importance": "S",
-      "activation": "bound",
-      "priority": 84,
-      "realm_visibility": 1,
-      "summary_compact": "云裳倾心阙专用于疏导心火灼身的雅香，合醒梦桃雾花、寒梅露与阴沉松珀芯慢窨而成，清神降躁而绝不惑人心志。",
-      "content_core": "倾心暖谷梅露抚火香出自东苍与南蛮交界青冥云嶂的云裳倾心阙红尘礼乐院，常在长老替正魔来客抚琴疏解心火灼身时同席点起。制香人选霜后采收的醒梦桃雾花瓣、东苍扶风阴沉松珀芯刨丝与早春梅花朝露，封进青莲澄泥灵瓷瓮里埋于桃树荫下慢窨九十日，启瓮后再压成薄如铜钱的香篆饼。点香不用明火直烧，而是取炭灰埋稳银叶隔火慢炙，幽微清甜的桃梅暖气随着琴声缓缓入肺，能让怒火攻心或执念过炽的修士先松开紧攥的指节，看清眼下处境。阙中规矩极严：此香纯粹用于清醒降躁，不掺半点催情迷醉药草，也绝不借香气暗动客人的爱憎取舍，点完一饼即止，余下功夫全凭来客自己吐纳回神。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.yunshang_ferry_landing",
-          "loc.dongcang.zhuhai_tingfeng_station"
-        ],
-        "factions": [
-          "sect.dongcang.yunshang_qingxin_main",
-          "wy-v09-fac-019"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 12,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "倾心暖谷梅露抚火香",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "梅露抚火香",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "倾心隔火香饼",
-          "kind": "alias",
-          "weight": 0.85
-        }
-      ],
-      "content_secret": "云裳倾心阙掌香长老在传灯密匣里留有一条观烟诀：隔火银叶上飘起的细烟若在来客胸前微微聚成暖橘色薄环，多半源于外丧挚友或旧诺难圆的滚烫悲痛，宜以素琴慢引泪意；若烟缕贴袖散作淡灰细丝，则是自疑失道将近寒冻，须换温茶闲话拉回人间烟火。此诀只供执灯人暗中拿捏宽慰轻重，从不对客人点破。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.faction",
-          "council.world"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "daofa",
-        "materials": [
-          "醒梦桃雾花瓣",
-          "扶风阴沉松珀芯细丝",
-          "早春梅花朝露",
-          "青莲澄泥灵瓷窨香瓮"
-        ],
-        "method": "花瓣与松珀丝拌梅露封瓮荫埋九十日窨熟，压成薄香饼，施用时以温炭埋灰置薄银叶隔火慢炙，令幽香随七弦琴声徐徐散开。",
-        "purpose": "配合红尘礼乐院抚琴疏导，帮助深陷心火灼身的正魔修士缓和焦躁、重归神思澄明。",
-        "boundary": "严禁混入任何致幻迷神药材，绝不替人决断情感或窥探往事；每次静修限炙一饼，过量反而令嗅觉迟钝。"
-      }
-    },
-    {
-      "id": "craft.dongcang.jingshui_tea_qin_calming_rite",
-      "title": "镜水煎茶抚琴清心法",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.tingtao_gallery_street",
-      "faction_id": "sect.dongcang.songyin_crane_tea_lodge",
-      "alignment": "zheng",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 0,
-      "summary_compact": "东苍松荫养鹤茶庐与听涛画舫街盛行的茶琴合修法，以三沸镜水灵茶水汽定琴拍，让奔忙剑修松肩缓气，忌冷茶急饮。",
-      "content_core": "镜水煎茶抚琴清心法常见于东苍松荫养鹤茶庐、听涛画舫街茶船与白虹城歇脚小院，是东苍文修与剑修通用的日常静气雅法。法门不靠繁难灵诀，全凭茶炉与素琴一唱一和：主客对坐炭炉两侧，风炉煮镜水灵茶听鱼眼蟹眼微沸声，待初沸水汽刚升过壶口，抚琴人便按水声起首段慢调，一曲三段恰合温杯、出汤、细啜三道工夫。许多在剑坪练得虎口发麻的剑修，原本只想灌一口凉茶解渴，坐进茶庐顺着这三段茶琴慢呼吸下来，紧绷的肩背与急促脉象往往在第二盏茶见底时自然舒展。行家常笑言，此法最怕心急贪多，若是三口灌完冷茶、听琴只顾低头翻账本，再好的灵茶与古桐琴也半点不起效。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.tingtao_gallery_street",
-          "loc.dongcang.songyin_foot_fair"
-        ],
-        "factions": [
-          "sect.dongcang.songyin_crane_tea_lodge"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
-      "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 10,
-      "group_override": 0,
-      "group_weight": 100,
-      "timed_json": {},
-      "flavor_prob": null,
-      "profiles": "*",
-      "status": "canon",
-      "version": 1,
-      "schema_version": 1,
-      "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
-      "keys": [
-        {
-          "key": "镜水煎茶抚琴清心法",
-          "kind": "primary",
-          "weight": 1
-        },
-        {
-          "key": "茶琴清心法",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "三沸茶韵琴法",
-          "kind": "alias",
-          "weight": 0.8
-        }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "lingfa",
-        "materials": [
-          "镜水灵茶谷雨新芽",
-          "青莲澄泥小炭炉与瓷壶",
-          "素面桐木七弦琴",
-          "松木细炭"
-        ],
-        "method": "风炉微火候茶汤三沸，以壶嘴水汽升落为拍弹奏三段舒缓小曲，饮茶人随琴声慢吸茶香、分三小口细啜。",
-        "purpose": "帮助久练兵戈或奔波案牍的修士与凡客卸下浮躁疲惫，在市井茶席间稳住日常心境。",
-        "boundary": "只作日常养心调息，无法化解重度走火入魔或外伤；茶凉急灌或边听边争执喧闹则毫无静心之效。"
-      }
-    },
-    {
-      "id": "craft.dongcang.youyue_night_moon_mute_incense",
-      "title": "幽月素翎静夜沉心香",
-      "region": "dongcang",
-      "location_id": "loc.dongcang.youyue_dark_peak_rim",
-      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
-      "alignment": "mo",
-      "importance": "A",
-      "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 1,
-      "summary_compact": "东苍幽月魔阁以素月消音翎灰与岩苔配制的暗夜清香，燃后淡青微烟能缓和山崖风啸回声，助炽烈魔修夜坐沉气，挡不住雷鸣战鼓。",
-      "content_core": "幽月素翎静夜沉心香出自东苍幽月魔阁暗峰外缘的静室香房，专供性情炽烈的魔道筑基与金丹弟子夜坐调息。幽月暗峰夜风穿岩常作尖啸，练功刚收势的弟子气血翻涌，极易被碎风杂响勾动烦火。阁中香师收集林间雪鸮自然褪落的素月消音翎，焙干研灰，佐以暗崖青苔末与幽月玄青岩泉水压成棱角分明的墨色小香锭。入夜点起半锭，烟丝清淡得贴墙难辨，却能让静室丈许内的穿窗风声与虫鸣变得低沉柔和，好似隔了一层厚厚冬雪，帮人在暗夜里稳住急跳的脉门。此香只柔化微细杂音与浮躁血气，对雷霆、剑鸣等巨响并无隔音之效，阁规亦禁把它带去刺探市井暗巷，唯留作静坐收锋之伴。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.youyue_dark_peak_rim"
-        ],
-        "factions": [
-          "sect.dongcang.youyue_darkpeak_oath_court",
-          "wy-v09-fac-013"
-        ]
-      },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1642,70 +763,65 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
-          "key": "幽月素翎静夜沉心香",
+          "key": "千灯守焰引路蛾蛊",
           "kind": "primary",
           "weight": 1
         },
         {
-          "key": "素翎沉心香",
+          "key": "守焰引路蛾",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         },
         {
-          "key": "幽月静夜香锭",
+          "key": "千灯蛾蛊",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xuanfa",
-        "materials": [
-          "素月消音翎自然褪羽焙灰",
-          "幽月暗峰阴苔细末",
-          "幽月玄青岩冷泉水"
-        ],
-        "method": "取自然拾得的消音翎焙灰拌崖苔冷泉压成墨色方锭，阴干后置石碟引燃半锭，趁微烟散开时盘坐吐纳收锋。",
-        "purpose": "缓和孤峰静室内的风啸回声，帮助炽血魔道修士在演武后平稳脉象、安然入定。",
-        "boundary": "只柔化方圆一丈内的细碎杂响，挡不住战鼓雷鸣；严禁拔活鸟羽毛制灰，亦禁用于暗算偷袭。"
-      }
+      ]
     },
     {
-      "id": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
-      "title": "千灯石窟青灯安眠香",
-      "region": "xihuang",
-      "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
-      "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "id": "craft.beihai.hanmei_frostsilk_cocoon_gu",
+      "title": "寒川吐暖冰丝蚕蛊",
+      "category": "talisman_puppet_gu",
+      "region": "beihai",
+      "location_id": "loc.beihai.ice_marrow_dew_workshop",
+      "faction_id": "sect.beihai.icelantern_vigil_hermitage_sect",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
-      "realm_visibility": 0,
-      "summary_compact": "西荒千灯石窟守灯旧巷制的塔形灯香，以胡杨古木脂与晨曦茶末揉制，置入油灯侧槽缓燃，稳灯焰且安抚大漠夜驿旅人。",
-      "content_core": "千灯石窟青灯安眠香出自西荒千灯石窟守灯旧巷与胡杨孤灯堡一带的夜驿，是戈壁旅人最熟稔的暖夜气味。西漠入夜寒燥，长途奔波的驼客与巡哨护卫常因沙风干冷喉痛失眠。守灯老人把捡来的胡杨硅化古木芯刮出少许沉香脂末，混入金阳赤壁晨曦茶老叶细粉与枣泥，捏成指尖大的圆锥塔香，晒干后放进青灯灯罩旁的浅陶槽里，借油灯余热烘出袅袅焦甜木香。香塔燃得极慢，一粒可伴长夜两个时辰，不仅让干燥石屋添上一份踏实暖意、安抚夜行疲惫，还能略微润定摇晃的灯焰，使守夜人不致头昏眼花。此香只求温润安神，绝不含厚重催眠草根，遇有沙盗或风暴呼警时，屋中旅人一推门便能立时清醒。",
+      "priority": 75,
+      "realm_visibility": 1,
+      "summary_compact": "冰灯守夜庵与万年玄冰髓凝露采收坊温养的中空吐暖蚕蛊，借冻土玄铁背熊蜕绒护窑结丝，可缝极夜冬袍与冰灯捻，畏南域湿热。",
+      "content_core": "北海极夜风寒刺骨，冰灯守夜庵修士与万年玄冰髓凝露采收坊的匠人，常在半埋冰层的暖石窑里温养一种通体霜白、指腹轻触却感微温的寒川吐暖冰丝蚕蛊。此蛊食玄冰髓稀露与石隙冻苔芽为生，临近结茧时最怕寒流骤降冻裂茧丝，采收坊便派人搜集极北冻土玄铁背熊春日蜕落在岩洞的厚实底绒，洗净铺作窑床垫层。借熊绒厚重滞寒之性稳住窑内微温，冰丝蚕蛊方能吐出极细且中空、内里自蓄柔暖的冰白灵丝。将这种中空冰丝夹缝进极夜冬袍、行靴或采收手套里，只需穿着者自身一点体温与淡薄灵息，便能把暖意牢牢锁在衣衬之中，穿行冻原百里也不僵手；若捻成细线浸足海兽鲸油作冰灯灯芯，烈风拍窗时灯焰依然稳当清白。冰丝蚕蛊习于北海酷寒清冽，离境南下遇湿热闷暑便迅速昏沉萎靡，外域客商多只来采收坊换购现成丝卷与灯捻；每到极夜收尾，守夜庵按例先留三成蚕丝分赠渔户老幼御寒，余下才入坊市流通。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "xuanfa",
+        "materials": [
+          "万年玄冰髓稀露与冻苔芽",
+          "极北冻土玄铁背熊春季蜕落底绒",
+          "半埋冰层的暖石窑床"
+        ],
+        "method": "在暖石窑铺垫玄铁背熊蜕绒稳温，以玄冰髓稀露与冻苔喂养蚕蛊，待其结出中空冰白暖丝后轻抽成卷或捻作灯芯。",
+        "purpose": "缝制极夜锁温冬袍、采收坊防冻手套及耐风稳焰的冰灯灯芯，护佑北海冰民与守夜修士度冬。",
+        "boundary": "活蛊极畏南域湿热暑气，离寒境易昏萎难活；严禁强剥生熊取绒，只可捡拾其春季自然蜕落的岩洞底绒。"
+      },
       "bind_json": {
         "locations": [
-          "loc.xihuang.qiandeng_shiku_shoudengxiang",
-          "loc.xihuang.luojian_gubei_chating"
+          "loc.beihai.ice_marrow_dew_workshop"
         ],
         "factions": [
-          "sect.xihuang.qiandeng_cliff_watch_hermitage",
-          "sect.xihuang.hanhai_lone_lantern_pavilion"
+          "sect.beihai.icelantern_vigil_hermitage_sect"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:daily_attire_gear",
-      "group_priority": 8,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1715,7 +831,668 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒川吐暖冰丝蚕蛊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "吐暖冰丝蚕",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "北海冰丝蛊",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.global.tongxin_gu_pact_etiquette",
+      "title": "同心伴生灵蛊契仪",
+      "category": "talisman_puppet_gu",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "wy-v09-fac-020",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 88,
+      "realm_visibility": 0,
+      "summary_compact": "织星灵蛊宗定纲、望星孤岛遗族长老会参订的五域平等结契古仪，借指星兰分三节立约与散契，明禁强迫驱使及炼毒害人。",
+      "content_core": "外域旅人初闻灵蛊二字常生戒心，实则通行五域山林与外海渡口的同心伴生灵蛊契仪，乃南蛮织星灵蛊宗立下总纲、并由望星孤岛遗族长老会等海上旧脉共同参订的平等共生古礼。凡在沧澜玄冥古水府灯津、药谷坊市或山寨廊檐下愿与灵虫相伴者，无论正魔散修皆须循此三节。头一节称自愿互选：取一瓣浸过晨露的迷雾礁指星兰，连同几粒清甜草籽放进素木浅盘，借指星兰通灵微芬让彼此感知脾性与步调；结契者只静坐轻唤三声，灵蛊愿同行便自落手背袖口，若转身爬回花叶则各自作罢，不得伸手硬捉。第二节立食宿休养簿：以竹简或素册写明灵蛊喜恶口粮、蜕皮蛰眠节气与避忌气味，蜕壳虚弱之时绝不强令赶路出力。第三节为平和散契：日后若道途分岔或灵蛊恋林思归，在水草丰茂处再置一瓣指星兰轻声道别，待它振翅入林即算缘尽两安。古仪严禁任何强迫驱使、饿迫威吓与炼制害人毒虫之举，违者立遭灵蛊反噬断缘，亦为织星灵蛊宗与五域百艺行会永久除名。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "xuanfa",
+        "materials": [
+          "晨露浸润的迷雾礁指星兰花瓣",
+          "清甜草籽与素木浅盘",
+          "记明习性与休眠期的食宿休养簿"
+        ],
+        "method": "依自愿互选、详录食宿休养簿与平和散契三节礼序行仪，借指星兰温和清芬与灵蛊互通心意，彼此定约互助。",
+        "purpose": "确立五域与外海人蛊平等伴生、相互照料的通用礼法，消弭世俗对灵蛊一脉的阴森偏见。",
+        "boundary": "明禁强抓威吓、饿迫驱使与炼制害人毒虫，也不得在灵蛊蜕壳虚弱期强行差遣；缘尽须依礼平和散契。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "同心伴生灵蛊契仪",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "同心伴生契",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "灵蛊平等古仪",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.global.xingdie_correspondence_moth_gu",
+      "title": "星邮寄笺传信蝶蛊",
+      "category": "talisman_puppet_gu",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.four_seas_cloud_post_network",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "四海云驿在雾谷水乡与界碑亭聘养的银斑传信蝶蛊，借提灯水母萤露认路，可衔蜡封细绢往返三百里，歇驿饮糖水且绝不窥信。",
+      "content_core": "五域山雾重重、水乡河汊交错，传音玉简价贵且易受山风乱流阻隔，四海云驿总栈与问道社总盟便在各处四海驿道海图界碑亭及雾谷水驿之间，依同心伴生古礼聘养了一批翅缀微银星斑的星邮寄笺传信蝶蛊。浓雾夜雨最易失向，驿栈驯养师采极海渔灯提灯水母自然褪落的微光萤露，兑入山花蜜点抹于驿亭瓦檐与木牌背面；蝶蛊闻得这缕温和萤息，便能在百丈云雾里稳稳辨明三百里内定点驿檐的归途。寄信客只需将细绢短笺卷成麦秸粗细、覆薄蜂蜡防潮，轻系于蝶腹软丝环上，缴两枚下品灵石碎屑或数文凡钱作驿费。传信蝶蛊穿林低飞，每满百里便自停沿途茶驿窗台，驿卒早备好浅瓷碟盛着温桂花糖水给它润喉歇脚，喝饱再振翅赶路，把蜡封信卷放进收件驿亭竹筒后，领一撮鲜花粉便自飞返。它只认驿檐萤息与蜂蜡封口，生来不懂识字窥信，也不肯衔沉重器物或拆封散纸；遇狂飓雷暴便先钻进最近界碑亭避雨蜂箱躲风，故只宜寄家书、药方与约茶短帖，不承十万火急的军情。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "gu",
+        "grade": "lingfa",
+        "materials": [
+          "极海渔灯提灯水母自然褪落萤露",
+          "防潮蜂蜡与细绢短笺",
+          "茶驿桂花糖水与避雨蜂箱"
+        ],
+        "method": "在定点驿檐涂抹水母萤露与花蜜作引，将蜡封细绢轻系蝶蛊腹下丝环放飞，沿途经茶驿饮糖水歇脚送达三百里内驿亭。",
+        "purpose": "替雾谷水乡、山野散修与坊市商民平价递送家书、约茶帖、药方及寻人短笺。",
+        "boundary": "仅飞三百里内已知驿檐，绝不窥信拆封，不承沉重物件与毒粉；遇暴雷狂飓会自行躲入驿箱避雨，不接紧急军报。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "星邮寄笺传信蝶蛊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星邮传信蝶",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "云驿银蝶蛊",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.nanman.qingxian_twelve_tones_calming_score",
+      "title": "清弦十二律吕定心谱",
+      "category": "talisman_puppet_gu",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "faction_id": "wy-v09-fac-008",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 90,
+      "realm_visibility": 1,
+      "summary_compact": "九歌琴阁与云裳倾心阙共藏的清弦遗韵定心曲谱，含三卷安神目录与校弦定音之法，善疏心火灼身而不抑本心真情。",
+      "content_core": "南蛮九歌听琴云梯上的九歌琴阁，与云裳倾心阙两宗琴房正壁皆悬着素面七弦桐木琴样，曲谱边角钤有「清弦遗韵」朱印。当年清弦前贤游历南蛮山谷，听遍飞瀑松风与古琴余音，替两宗校准桐木共鸣腔腹与三分损益丝弦张力，编定《清弦十二律吕定心谱》。早年琴阁雅士下山采风，常乘翠江竹筏散修药行社的竹筏沿滩抚琴，将浅易指法教给江上采药散修，留下一段仙阁与江筏同调的佳话。谱册依十二律吕分列三卷安神曲目：《春山月》缓躁助眠；《归春引》与《竹露洗心操》专疏心火灼身之燥，只将焦灼浮火缓缓导散，绝不强行压冷胸中真挚执念；末卷《松风和鸣谱》须琴箫双人和奏，昔年琴阁先辈与青鸾知音酬唱便常奏此卷。南蛮潮气易令丝弦发松，抚谱前须先饮莲叶清瘴茶清口，再以微凉茶汤轻拭指腹与丝弦。朔望之日听琴云梯外阶开席，心火翻涌的游人卸兵静坐一炷香，弟子便依脉象起调相抚；此谱绝不强摄神魂，听者若紧闭心扉，琴音便只作山风拂耳。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xianfa",
+        "materials": [
+          "依清弦琴样校准共鸣腔的百年老桐木七弦琴",
+          "三分损益精校蚕丝琴弦",
+          "润指清口的莲叶清瘴茶汤"
+        ],
+        "method": "先以微凉莲叶清瘴茶汤轻拭指腹与蚕丝弦去潮，再依听者气息脉象从《春山月》《归春引》《竹露洗心操》及《松风和鸣谱》中择卷调弦缓抚。",
+        "purpose": "平息修士心火灼身之燥与长途疲惫，以和雅十二律吕疏导郁结情绪而保全本心真情。",
+        "boundary": "绝不强摄神魂或强行抹除记忆，亦不用于杀伐斗狠；听者若拒斥心声不肯静坐卸兵，则无从显效。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_qin_pavilion_stairs"
+        ],
+        "factions": [
+          "wy-v09-fac-008"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "清弦十二律吕定心谱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清弦定心谱",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "清弦遗韵曲目",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "title": "九曲水声石琴定音法",
+      "category": "talisman_puppet_gu",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "九曲水声石琴廊借飞瀑溪水推轮敲击五音青石磬的造音古艺，以茶脉清泉浸石润音，汛期水势改道须邀识音者重新校悬。",
+      "content_core": "南蛮九曲水声石琴廊顺山溪九道折弯而建，九歌琴阁传习以音问心礼的乐匠不靠手挥琴拨，巧引飞瀑活水推动九架青竹水轮，令裹着软麻布的木槌轻叩悬于溪面上的五音青石磬，把整段山水调成一架昼夜自鸣的石琴。寻常冷溪冲石容易带出尖锐寒涩声，定音匠人须寻顺着丹穴万年茶树灵脉渗出的茶根清泉，将琢好的青石磬在泉眼里浸养七旬磨去燥气，再砍枯老茶枝削制敲槌；石磬含着草木温润生息，敲响时声韵圆厚清越。沿廊漫步，上游急滩节拍明快如珠落荷盘，中段深潭余音悠长如晚钟度水，行人的呼吸与步子不知不觉跟着缓了下来。每逢春夏汛期山洪改道，水轮转速失衡、石磬绳距偏寸，廊中便会走音跑拍。此时驻守乐匠最爱邀路过懂律吕的客旅帮忙听音校绳：添减半片竹水叶、微挪悬石铁环，调准霎那满廊水声豁然澄澈，热心出手者往往能获赠一册手抄百族采风歌谣。此艺顺应天成水势，绝不布阵死锁溪流，冬月枯水声微便任其静歇，廊内也禁投石喧哗以免惊裂悬磬。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xuanfa",
+        "materials": [
+          "丹穴万年茶树灵脉渗出泉水浸养七旬的五音青石磬",
+          "老茶木软麻敲槌",
+          "九架青竹水轮与可调铁环麻绳"
+        ],
+        "method": "借茶脉清泉润养青石磬去其尖涩，依九曲水势高低悬石架轮，以水流自然推槌成拍，汛期改道则听音微调绳距与水叶。",
+        "purpose": "借天然山水节拍营造安神缓气的听音廊境，供过客静心问志与采风雅集。",
+        "boundary": "全凭自然水势运转，枯水冬月便随溪静歇，绝不以强横灵阵死锁河道；廊内严禁投石试响或乱拨水轮。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_nine_bend_waterwheels"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_qin_pavilion_rites"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "九曲水声石琴定音法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "水声石琴定音",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "九曲五音石磬",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.nanman.jiuge_bamboo_flute_carving_craft",
+      "title": "歌城削竹校笛安神艺",
+      "category": "talisman_puppet_gu",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_song_city",
+      "faction_id": "sect.nanman.jiuge_song_city_music_hall",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "九歌歌城习乐外院免费传授的削竹制笛民艺，以断云岭雾崖茶温汤润膛校孔，夏夜吹奏可安眠驱蚊，不收束脩只留赠竹。",
+      "content_core": "九歌歌城竹巷深处，九歌琴阁歌城习乐外院的竹扉白日常敞，无论行商伙计、采药少年还是初出茅庐的散修，只要愿耐着性子坐上半日，都能免费跟院里白发笛师学一手削竹校笛安神艺。选材取霜降后砍倒的三年老苦竹，细刮外层青皮，先在稻糠文火上慢烤逼出涩汁，再用冲泡过的断云岭雾崖茶温汤反复刷洗竹膛内壁并置檐下阴干七日。雾崖茶自带清冽山风韵味，渗进竹纤维后不仅能防南疆梅雨季胀裂生虫，吹出的笛声也多一分清凉圆润。接着按持笛者虎口宽窄定下吹口与六枚按孔，拿细烧铁锥点烫磨滑孔沿，直到气息送入响起稳当清音方算完工。夏夜歌城灯笼摇晃，街坊少年与投宿游人常聚在石阶上合吹《晚风摇竹》等两三支安眠小调，清亮笛韵混着苦竹茶气漫出院墙，林间毒蚊便自觉退开三丈，赶路困顿的旅人也能安稳睡到天亮；吹得气韵匀净时，城楼高枝上偶有栖息的青鸾后裔侧首静听。此艺专为安眠驱蚊与邻里同乐，不能凝音攻敌，外院分文不取，只请学成者替后来新人备下一截晾干的好苦竹。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "fanfa",
+        "materials": [
+          "霜降后砍采的三年老苦竹",
+          "断云岭雾崖茶温汤",
+          "稻糠文火炉与校孔细铁锥"
+        ],
+        "method": "刮皮慢火去竹汁，以断云岭雾崖茶温汤刷膛阴干七日，再依个人指距量定吹孔与六按孔并细烫修音。",
+        "purpose": "制成清凉耐潮的日常竹笛，于夏夜吹奏安眠与驱蚊短调，兼作歌城邻里交友雅器。",
+        "boundary": "纯属民艺凡法，无攻伐杀伤之力，亦难抵御高阶魔音侵扰；学成须依外院旧俗回赠一截干苦竹予后来者。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_song_city"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_song_city_music_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "歌城削竹校笛安神艺",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "歌城削竹制笛",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "雾茶校笛艺",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.nanman.qingluan_osmanthus_miasma_incense",
+      "title": "石琴木犀清瘴安神香",
+      "category": "talisman_puppet_gu",
+      "region": "nanman",
+      "location_id": "loc.nanman.qingluan_baiyao_city",
+      "faction_id": "sect.nanman.baicao_yaowang_main",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "百草药王谷配制的平价日常盘香，揉合水韵木犀、银背香艾与云兰崖灵清露，可化渡口客栈闷潮头痛，妇孺皆宜且能探轻瘴。",
+      "content_core": "夏秋之际南蛮林莽湿气沉闷，初次踏足青鸾百药城的外域客商，往往走不了半条街便觉胸口滞闷、太阳穴隐隐发胀。百草药王谷丹房与神农残方院为此拟出石琴木犀清瘴安神香，既在百药城街铺按凡钱平价售卖，也在渡口凉亭与义宿客栈长廊下日夜燃供。香泥选九曲溪畔晒干的水韵木犀花为主料，细配银背香艾绒、清暑苦根粉与榆树皮黏粉，最关键的一步是拌入几滴横断云兰崖灵秋夜凝于崖苔上的清露。那几滴崖灵清露将艾草原本呛鼻的辛辣烟气化得温厚绵软，点着后青烟细细上浮不熏眼睛，散开一缕桂花清甜裹着雨后青草的凉气，一炷香功夫便能让湿潮头晕渐渐舒缓，临盆凡妇与襁褓婴孩同室闻香也安稳无碍。进山采药的队伍常在腰间挂一只镂空铜香球，里头夹半截折断的木犀香探路，行至低洼雾沟时只要看见烟缕由直转散、颜色暗灰，便知前路瘴毒过重，须立刻绕行或另服解毒丹。此香长于化湿清神，解不了剧烈奇毒与深渊腐煞，收存须装陶罐放几粒炒稻谷防潮，药王谷明禁商贩掺入劣质催眠草粉牟利。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "lingfa",
+        "materials": [
+          "九曲溪畔水韵木犀干花",
+          "银背香艾绒与清暑苦根粉",
+          "横断云兰崖灵秋夜崖苔清露"
+        ],
+        "method": "将木犀花、香艾绒、苦根粉与榆皮粉细研过筛，拌入横断云兰崖灵清露揉成香泥，压制盘香或线香阴干封坛。",
+        "purpose": "于客栈、渡口与山行途中化散闷潮轻瘴、缓解头痛助眠，亦可借烟色变化预警前方重瘴。",
+        "boundary": "仅化日常湿热轻瘴，不能解剧烈奇毒与深渊腐煞；怕受潮发霉，严禁掺入催眠迷草充数。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.qingluan_baiyao_city"
+        ],
+        "factions": [
+          "sect.nanman.baicao_yaowang_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "石琴木犀清瘴安神香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "木犀清瘴香",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "百药城安神盘香",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.dongcang.yunshang_plum_dew_heart_incense",
+      "title": "倾心暖谷梅露抚火香",
+      "category": "talisman_puppet_gu",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": "sect.dongcang.yunshang_qingxin_main",
+      "alignment": "zhongli",
+      "importance": "S",
+      "activation": "bound",
+      "priority": 86,
+      "realm_visibility": 1,
+      "summary_compact": "云裳倾心阙红尘礼乐院秘窨的抚火雅香，合桃雾花、寒梅露、松珀芯与镜水灵茶汁慢成，隔火微炙可疏心火灼身而绝不惑志。",
+      "content_core": "云裳倾心阙红尘礼乐院深藏于东苍暖谷花荫间，每逢听海神宫召开正魔清谈，或有剑修因破境受阻、悔约积郁而陷于心火灼身登门求静，院中香师便会启开青瓷蜜坛，取出倾心暖谷梅露抚火香。香丸取暖谷醒梦桃雾花瓣、腊月雪后初凝的寒梅露，与百年阴沉松珀芯细末揉拌，再以三沸微凉的镜水灵茶清汁收湿成丸，封入地下陶窖慢窨整整一季。镜水灵茶那股微苦回甘的清气恰恰压住桃雾花的丰腴甜香，故而置于隔火银叶上微炙时，初嗅是寒梅映雪的疏朗微凉，中段转为松珀暖烟，尾韵化作雨后新茶般的澄明静意。清芬入肺，能把修士因执念过刚、相思难言或失手愧痛燃起的浮躁心火一寸寸抚平，令急促真元重归舒缓。若道侣或旧友之间横着难开口的心结，静室里隔火炙上一丸相对慢饮清茶，往往能沉下气听清对方真话。此香严守云裳倾心阙清雅铁律，只清神降躁、助人自照本心，绝无半点迷神魅惑之邪效，亦绝不售作寻欢助兴之用；切忌以明火直烧或佐以烈酒焚炙，否则茶梅清气与酒火相冲，反令人头昏难眠。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "daofa",
+        "materials": [
+          "暖谷醒梦桃雾花瓣与腊月寒梅露",
+          "百年阴沉松珀芯细末",
+          "三沸微凉的镜水灵茶清汁"
+        ],
+        "method": "将花瓣、寒梅露与松珀芯细揉，借镜水灵茶清汁收湿成丸并地窖慢窨一季，用时置隔火银叶微炙出香，不可明火直焚。",
+        "purpose": "温和疏导修士心火灼身之燥与郁结烦闷，助人在清谈、疗伤或道侣解结时重归神清气朗。",
+        "boundary": "只清神抚火而绝不惑人心志，严禁作寻欢助兴或迷魂之用；忌明火直烧，且不可与烈酒同席焚炙。"
+      },
+      "bind_json": {
+        "factions": [
+          "sect.dongcang.yunshang_qingxin_main"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "倾心暖谷梅露抚火香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梅露抚火香",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "倾心抚火香丸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.dongcang.jingshui_tea_qin_calming_rite",
+      "title": "镜水煎茶抚琴清心法",
+      "category": "talisman_puppet_gu",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.tingtao_gallery_street",
+      "faction_id": "sect.dongcang.songyin_crane_tea_lodge",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "松荫养鹤茶庐与听涛画舫街盛行的茶琴合修雅法，汲衔星锦鲤游过之活水三沸煎茶定琴拍，令奔忙剑修松肩缓气，忌冷茶急饮。",
+      "content_core": "东苍镜水湖岸的松荫养鹤茶庐，以及暮色灯影摇波的听涛画舫街上，奔忙久行的剑修与倦极文士最爱寻一席镜水煎茶抚琴清心法。此法不设晦涩心诀，只把一炉活水茶汽与七弦慢拍合于一室，让人在烟水气里卸下满身紧绷。取水极挑时辰：茶庐弟子清晨候在浅滩，专等镜水衔星锦鲤摇尾游过、搅起细碎星波后才舀取中层活水。锦鲤灵鳞拂过的水脉轻活甘软，倾入素砂泥炉以橄榄炭慢煎，一沸微响似蟹眼吐珠，二沸水声细细如松涛过檐，三沸汤面升起温润白雾，恰是抚琴起调的准拍。煎茶人静守炉火观白雾舒卷，抚琴人顺水汽节律轻挑散音，落汤斟茶之际琴声转入宽缓长拍；座中远客无须拘礼寒暄，只捧温热粗陶杯小口细品，听水声、弦音与画舫外轻柔摇橹彼此呼应，半盏未尽，攥惯剑柄的指节与紧锁的眉峰便自然松开。过客登舫点一席茶琴清坐，既能向茶娘打听湖畔近闻，也可借琴自抚一曲以音结缘。此法最忌冷茶急灌或边算俗账边敷衍拨弦，茶席之间按例禁拔剑动气，纵有宿怨旧债，亦须等这壶三沸茶凉透、走出画舫木阶再论。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "lingfa",
+        "materials": [
+          "镜水衔星锦鲤清晨游过之湖心活水",
+          "镜水灵茶与素砂橄榄炭炉",
+          "素漆七弦清琴"
+        ],
+        "method": "以衔星锦鲤游过的活水慢煎镜水茶，依一沸、二沸至三沸水汽升沉定七弦起落节拍，茶琴同频缓饮静听。",
+        "purpose": "替长途跋涉或剑意过紧的修士松肩缓气、沉静心绪，亦作东苍湖畔文人剑客相会之清雅礼席。",
+        "boundary": "忌冷茶急饮与喧哗论价，否则茶苦弦躁反失清心之效；入席期间按画舫旧规不得拔剑较技。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.tingtao_gallery_street"
+        ],
+        "factions": [
+          "sect.dongcang.songyin_crane_tea_lodge"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水煎茶抚琴清心法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "茶琴清心法",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "镜水三沸抚琴",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.dongcang.youyue_night_moon_mute_incense",
+      "title": "幽月素翎静夜沉心香",
+      "category": "talisman_puppet_gu",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youyue_dark_peak_rim",
+      "faction_id": "sect.dongcang.youyue_darkpeak_oath_court",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 1,
+      "summary_compact": "幽月魔阁暗峰重诺契堂配制的暗夜清香，以素月消音翎灰、石霜岩苔合宣竹芯制成，可柔化峭壁风啸助魔修夜坐沉气立诺。",
+      "content_core": "东苍幽月暗峰外缘绝壁凌风，每逢朔夜冷风灌过石隙，尖锐啸响彻夜回荡。幽月魔阁暗峰月会与重诺契堂的魔修性情炽烈、极重然诺，白日演刀砺剑气血翻腾，入夜却爱在风崖石亭里点一支幽月素翎静夜沉心香，让满腔烈意沉落为清醒骨气。此香取夜栖灵禽自然褪落的素月消音翎，慢烧成极细白灰，拌合绝壁阴面的石霜岩苔与沉水木屑，再削青溪柔骨宣竹的细韧竹芯作香骨；柔骨宣竹中空无爆裂杂烟，能把素翎灰匀实托住，迎着崖风也能燃得笔直安稳。香燃之际泛起一缕淡青冷烟，气味清苦带雨夜竹凉，在三丈石亭里缓缓散开，将刺耳的山崖风啸回声揉成低沉沙沙的远潮轻响。炽烈魔修借此夜坐收束杀伐浮躁，重诺契堂夜间立约对谈时亦常焚此香，好教双方耳根清静、字字听真，绝不在一时热血上头时轻许做不到的空话。获准于暗峰外缘借宿避风的外客，常能收到守崖弟子随手递来的一截静夜香与旧石灯。此香只柔化风声杂响，挡不住雷鸣轰响与战鼓金铁之声，更无隐声暗袭的邪用，且立诺席上严禁私藏留音玉简偷录他人隐事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xuanfa",
+        "materials": [
+          "自然褪落的素月消音翎细灰",
+          "幽月暗峰阴面石霜岩苔与沉水木屑",
+          "青溪柔骨宣竹嫩芯香骨"
+        ],
+        "method": "将素月消音翎烧灰过细罗，混岩苔与沉水木屑揉匀，披覆于青溪柔骨宣竹芯上阴干成支，夜间迎风燃于石亭案头。",
+        "purpose": "柔化暗峰绝壁夜间风啸回声，助炽烈魔修夜坐沉气，并令重诺契堂立约双方头脑清冽、听真守信。",
+        "boundary": "仅缓和风啸等自然杂音，挡不住惊雷、金铁与战鼓声波，亦无隐声偷袭之能；点香立约之席严禁私录他人言语。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youyue_dark_peak_rim"
+        ],
+        "factions": [
+          "sect.dongcang.youyue_darkpeak_oath_court"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽月素翎静夜沉心香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "静夜沉心香",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "幽月素翎香",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
+      "title": "千灯石窟青灯安眠香",
+      "category": "talisman_puppet_gu",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "西荒千灯守崖清修院制于守灯旧巷的灵法塔香，揉合胡杨古木脂与晨曦茶末，以朔风金雕蜕翎通气成孔，置油灯侧槽缓燃稳焰，专抚夜驿沙旅惊梦。",
+      "content_core": "千灯石窟青灯安眠香出自西荒千灯丹霞岭北崖的千灯守崖清修院，平日多在万重石龛下的守灯旧巷石铺里现揉现晒。制香人先收胡杨老干自然渗出的琥珀色木脂，同焙透的晨曦茶末、细磨熟泥灰按三四三成比例捣匀，压作寸许高的六棱小塔。最紧要的一道工序在通气：老香匠执寒露后拾得的西荒朔风金雕自然蜕落赤风翎，顺着塔底直穿出三道针眼气槽，再拂净香模余粉。唯独借这硬翎理顺气孔，塔香嵌进青铜油灯侧槽时才能随灯油微热匀吸慢燃，纵遇西荒夜风穿巷，青绿灯焰也不致忽明忽暗。燃起后烟细色淡，初闻是胡杨老木烘烤后的微苦松气，随后透出淡茶回甘，在客舍石榻旁能压下白日赶路积在耳畔的风沙余鸣，助旅人安稳入睡，顺带稳住院外受惊躁动的星驼。此香重在安神稳焰，并无解毒破幻或抵御外邪之能；若遇连日狂沙扑窗，需掩半扇木扉方免药香散尽。过客若在清明攀壁添油或小雪进巷讨茶时，帮清修院弟子筛茶末、理残烛，常能换得一匣新焙塔香，顺道打听崖顶九盏高风灯的亮灯暗记与神火城商路近况。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "lingfa",
+        "materials": [
+          "胡杨老干自然渗出木脂",
+          "焙干晨曦茶末",
+          "西荒朔风金雕自然蜕落赤风翎（作穿孔通气与拂灰工具）",
+          "细淘丹霞熟泥灰"
+        ],
+        "method": "将胡杨木脂微火化软，拌入晨曦茶末与熟泥灰捣匀压成六棱小塔，借自然蜕落赤风翎自塔底贯通三道细气槽后阴干三日，用时嵌于油灯侧槽借灯温缓燃。",
+        "purpose": "稳住大漠油灯灯焰、压减沙旅夜宿耳畔风鸣与燥悸，令客栈旅人及院外星驼安眠。",
+        "boundary": "仅具宁神稳焰之效，不可解毒破幻或驱邪避煞；采翎限寒露后捡拾自然蜕羽，严禁惊扰或捕猎朔风金雕，狂风穿堂时未掩窗扉则药气易散。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qiandeng_shiku_shoudengxiang"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B19_talisman_puppet_gu",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "千灯石窟青灯安眠香",
@@ -1725,60 +1502,49 @@
         {
           "key": "青灯安眠香",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "胡杨灯槽香",
+          "key": "守灯巷塔香",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "lingfa",
-        "materials": [
-          "胡杨硅化古木芯脂末",
-          "金阳赤壁晨曦茶老叶粉",
-          "西漠红枣泥",
-          "千灯石窟陶灯侧槽"
-        ],
-        "method": "古木脂末、茶粉拌枣泥捏成小锥塔香日晒成干，入夜置青灯侧槽凭灯焰微温缓炙，满室留香两个时辰。",
-        "purpose": "在寒冷干燥的西荒夜驿与石窟客栈里柔化风燥、稳住灯焰并帮助守夜旅人踏实歇息。",
-        "boundary": "严禁添入致人沉睡不醒的迷药；若灯油泼溅到香塔会产生浓烟，须清槽重换。"
-      }
+      ]
     },
     {
       "id": "craft.xihuang.camel_bell_sandstorm_chant",
       "title": "西漠驼铃定风行歌法",
+      "category": "talisman_puppet_gu",
       "region": "xihuang",
       "location_id": "loc.xihuang.luojian_gubei_chating",
       "faction_id": "sect.xihuang.star_camel_caravan_guild",
       "alignment": "none",
       "importance": "B",
       "activation": "keyword",
-      "priority": 64,
+      "priority": 58,
       "realm_visibility": 0,
-      "summary_compact": "西荒星驼万里商帮的赤铜驼铃定拍与低沉行歌法，暮沙起风时稳住驼群与护商脚步不致失散惊慌，不能凭声挡风沙。",
-      "content_core": "西漠驼铃定风行歌法由西荒星驼万里商帮与驼铃义勇武坊历代把头口口相传，行旅在落剑古碑夜茶亭歇脚时常能听见。商队头驼颈下悬一口金阳烈日赤铜浇铸的厚壁大铃，尾驼则挂一对清脆小铜铃，两铃音高恰好差出五度。每逢黄昏起黄沙、能见度缩到十步以内，老把头便不再高声喝令，而是领着护商弟兄顺着头驼大铃的沉稳节奏，放低喉音齐哼粗粝平缓的行歌，一拍一步、隔三拍答一声尾铃。厚重铜铃与低沉人声在沙雾里传得远且不易失真，既能安抚受惊的西漠灵驼不乱奔，也让初次走漠的新手心里有底，紧跟队形绝不掉队。老把头常提醒后生，行歌只能稳住人心与步调，真遇遮天黑风暴仍须立刻就地卧驼筑风墙。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.luojian_gubei_chating"
+      "summary_compact": "西荒星驼万里商帮通行于落剑古碑夜茶亭的凡法铃歌，借赤铜驼铃定拍与低喉行歌呼应人驼，出沙前饮沙棘浆润嗓涂油护铃，稳队防散而不挡风沙。",
+      "content_core": "西漠驼铃定风行歌法是西荒星驼万里商帮代代相传的凡法行旅音律，望星镇西口的落剑古碑夜茶亭常是新旧驼客对拍试音之处。暮色起风、红沙漫过沙脊前，老把式先在茶亭炭炉边喝两碗温热的瑶光金籽沙棘熟浆，润开干哑喉咙，再把澄黄的沙棘籽油抹在赤铜大铃的牛皮系带与铃唇内侧，既防石英细沙磨花铜壁导致走音，也免牛皮遇燥崩裂。行歌时领队双肩微沉，按三慢一重的步幅摇响胸前头铃，低沉拖长的号子从腹底送出，每三拍报一回前后驼距，队尾压阵镖师以半拍后的闷铃回扣。人声与铜响顺着沙地贴耳传开，即便能见度只剩丈许，受惊的星驼也能循拍跟紧头驼，同行修士不致听错风声走岔方向。此法重在稳心定队与清点人畜，全无劈沙挡风或护体御敌之力；商帮更立铁约，无真遇沙暴失路者绝不可乱摇三连急铃求援。旅人在夜茶亭分食酥油姜茶与胡杨烤馕时，若肯替帮中修补驼鞍或捎带封信，老把式多半乐意教你辨认几种常用铃拍，省得独入沙海误撞暗流沙。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "fanfa",
+        "materials": [
+          "西荒赤铜头铃与压阵闷铃",
+          "秋霜轻敲采收的瑶光金籽沙棘果浆",
+          "冷榨瑶光金籽沙棘籽油",
+          "浸油熟牛皮铃带"
         ],
-        "factions": [
-          "sect.xihuang.star_camel_caravan_guild",
-          "sect.xihuang.camel_bell_escort_hall"
-        ]
+        "method": "启程前饮温沙棘果浆润嗓，以沙棘籽油薄涂铃唇与牛皮系带防沙磨变调；入沙起风时领队依三慢一重节拍摇铃起调，队尾以半拍闷铃应和，全程报距不绝。",
+        "purpose": "在黄沙遮目、风声扰耳的荒漠夜途中稳住驼群情绪与护商步频，传报队距、防止商旅惊散失联。",
+        "boundary": "纯属凡俗音拍定心之艺，绝无阻挡风沙或伤敌护身奇效；采收沙棘严守乡约禁砍枝掘根，非遇沙海绝境严禁妄摇三连急铃求救拍。"
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:finance_logistics",
-      "group_priority": 6,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1788,7 +1554,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "西漠驼铃定风行歌法",
@@ -1798,64 +1564,54 @@
         {
           "key": "驼铃定风歌",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "星驼行歌调",
+          "key": "星驼铜铃暗号",
           "kind": "alias",
           "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "fanfa",
-        "materials": [
-          "金阳烈日赤铜厚壁头驼铃",
-          "五度音差尾驼双铜铃",
-          "西漠灵驼底绒防磨颈带"
-        ],
-        "method": "头尾双驼分悬高低五度铜铃，暮沙迷目时由领队顺铃拍低声起歌，全队一拍一步应和前行。",
-        "purpose": "在西荒暮沙雾尘中维系商队队列不散、稳住灵驼与护商心神，避免惊慌失路。",
-        "boundary": "仅靠声拍定序安神，绝无破风驱沙法力；遇强风暴须即刻停歌卧沙避险。"
-      }
+      ]
     },
     {
       "id": "craft.beihai.hanmei_snow_plum_thaw_incense",
       "title": "寒梅雪瓣解霜暖炉香",
+      "category": "talisman_puppet_gu",
       "region": "beihai",
       "location_id": "loc.beihai.zhaoxin_everwarm_pavilion",
       "faction_id": "sect.beihai.taiwei_ice_palace_vigil",
       "alignment": "zheng",
       "importance": "A",
       "activation": "bound",
-      "priority": 76,
+      "priority": 74,
       "realm_visibility": 1,
-      "summary_compact": "北海太微玄冰宫守窟暖亭与听雪茶寮秘制的暖炉香，合雪瓣古梅、冷香雪兰与暖泉雪芽茶慢焙，善化道心初霜冷滞。",
-      "content_core": "寒梅雪瓣解霜暖炉香常备于北海照心冰窟外不熄暖亭与寒梅崖东半坡听雪茶寮，由太微玄冰宫轮值弟子亲手配制。北海极夜漫长，专修寒冰道法的修士闭关久了，偶会染上道心结霜初兆，觉着茶无味、雪无声、亲友笑谈也隔了一层冰膜。值守弟子便取寒梅渡雪瓣古梅落瓣、照心冷香雪兰干根与霜华暖泉雪芽茶碎叶，以温热灵泉调和压成梅花形小香丸，投入暖亭火盆边的铜焙碟中。受炭火微烤后，清冽梅香混着热茶暖意迎面扑来，极易勾起闭关人对人间灶火、热汤与故人眉眼的鲜活记忆，令初结的心霜悄然回软。此香对初期结霜与冻手僵寒尤为得力，若道心已深冷经年，单靠焚香便力弱，还需入霜华不夜城泡暖汤、听人世烟火慢慢回温。",
+      "summary_compact": "北海太微玄冰宫于照心冰窟外不熄暖亭慢焙的玄法暖炉香，合雪瓣古梅、雪兰、雪芽茶与霜羽蛾自然落粉，以凉引温，善化冰修道心初霜冷滞。",
+      "content_core": "寒梅雪瓣解霜暖炉香由北海太微玄冰宫守窟轮值弟子秘制，常年悬焙在玄冰裂谷深处照心冰窟风口外的不熄暖亭泥炉旁。配料取冬末枝头自落的雪瓣古梅、冷香雪兰阴干花蕊与暖泉雪芽陈茶，最关键的一味却须在寒露后的极光破晓时，由心息平和的守窟弟子携素绢轻接极光冰莲霜羽蛾授粉时自然散落的冷光鳞粉。冰系修士久修寒功，心脉偶生细霜郁滞，若贸然用烈火燥香强烘，反易激起寒热冲脉；唯独掺入半分霜羽蛾鳞粉作引，先贴合冰灵寒气，再由松炭文火将梅香与茶暖一层层化开，闻来清冽里裹着炉火微温，能令绷紧的眉宇与僵冷指节渐渐松软。照心冰窟外的不熄暖亭不分正魔，凡卸剑收锋的旅人皆可入亭烤炭闻香、同饮檐下泥封温酒一盏。此香只可疏解初起的道心冷滞与寒风侵骨，无力根治陈年寒髓暗伤，也化不开执念成痴的深重郁结；若在暖亭内动武起杀意，松炭香烟便会呛喉发苦，守亭弟子亦会立刻撤炉请客离亭。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xuanfa",
+        "materials": [
+          "冬末自落雪瓣古梅花瓣",
+          "阴干冷香雪兰花蕊",
+          "暖泉雪芽陈茶",
+          "极光破晓时素绢承接的极光冰莲霜羽蛾自然散落冷光鳞粉",
+          "北海老松炭"
+        ],
+        "method": "梅瓣、兰蕊与雪芽茶切碎微蒸揉饼，待凉透后以极薄霜羽蛾冷光鳞粉轻拂表面封气；用时埋入松炭泥炉灰层下隔云母片慢炙，忌见明火。",
+        "purpose": "借冷光鳞粉引凉化温，柔和疏解冰功修士初起的道心霜滞与寒谷冻疲，营造正魔行者解剑歇脚的暖意。",
+        "boundary": "仅缓轻浅道心初霜与风寒僵滞，不治深层冻髓旧疾亦不可替代闭关破心障；严禁网捕惊扰霜羽蛾，暖亭内拔兵争斗者即失用香与借火资格。"
+      },
       "bind_json": {
         "locations": [
-          "loc.beihai.zhaoxin_everwarm_pavilion",
-          "loc.beihai.hanmei_cliff_teahouse",
-          "loc.beihai.hanmei_ancient_plum_grove"
-        ],
-        "factions": [
-          "sect.beihai.taiwei_ice_palace_vigil",
-          "wy-v09-fac-009"
-        ],
-        "seasons": [
-          3
+          "loc.beihai.zhaoxin_everwarm_pavilion"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1865,7 +1621,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "寒梅雪瓣解霜暖炉香",
@@ -1875,61 +1631,53 @@
         {
           "key": "解霜暖炉香",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "寒梅暖亭香丸",
+          "key": "照心暖亭梅香",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xuanfa",
-        "materials": [
-          "寒梅渡雪瓣古梅落瓣",
-          "照心冷香雪兰干根",
-          "霜华暖泉雪芽茶碎叶",
-          "暖亭铜焙碟"
-        ],
-        "method": "梅瓣、雪兰根与雪芽茶细碾成粉，兑暖泉水搓成梅形小丸阴干，入亭坐火时放炭边铜碟慢炙出香。",
-        "purpose": "在北海极夜暖亭与茶寮中化解闭关修士初期道心结霜的冷滞麻木，顺带替雪客温手醒神。",
-        "boundary": "只解初霜冷滞，无法根治沉年深霜；绝不可直丢明火旺烧，火急则梅香转焦失韵。"
-      }
+      ]
     },
     {
       "id": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
       "title": "沧冥九钟定涛听海律",
+      "category": "talisman_puppet_gu",
       "region": "beihai",
       "location_id": "loc.beihai.cangming_sea_listening_ferry",
       "faction_id": "wy-v09-fac-010",
       "alignment": "zheng",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 84,
       "realm_visibility": 2,
-      "summary_compact": "北海沧冥道宗九钟海栈以九口响铜大钟编排的听海律拍，雾海引航、预报鲸潮并平息舟人晕眩惊悸，严禁擅撞错拍。",
-      "content_core": "沧冥九钟定涛听海律行于北海沧冥听海渡口与九钟海栈，由沧冥道宗守栈金丹长老与星鲸渔社老船长共司。海栈崖壁自东向西悬着九口大小递减的响铜古钟，厚重低沉的钟声穿透海雾可达三十里而不散。律法将钟拍分为九套清晰讯号：缓敲单钟三声报平安顺水，双钟交替长鸣指明寒海归港航道，三钟连振则是预报北溟星鲸迁徙大潮将至、嘱咐小舟提前避让。更妙的是，长年飘在晃荡冰船上的水手与远客，若因大雾迷向而生晕眩烦躁，听见岸边平稳如潮汐呼吸的定涛慢律，胃气与心跳多半能随钟韵稳下来。海栈铁律森严：钟槌唯由轮值司钟人执掌，任何外客无论修为多高都不可图趣乱敲，免得海上千百艘渔船误判风潮方向。",
+      "summary_compact": "北海沧冥道宗九钟海栈与狐灯引雪清修社共习的道法听海律，涂雪灯木蜡护铜钟防霜走音，依九钟疏密定拍引雾航、报鲸潮、抚舟眩，禁擅撞错拍。",
+      "content_core": "沧冥九钟定涛听海律立于鲲鹏渡东畔的沧冥听海渡口与九钟海栈，本为沧冥道宗观潮引航之法，入冬海雾封岸时亦由狐灯引雪清修社派员协守共习，令雪原驿棚与海栈警讯连成一线。九口响铜大钟依音阶高低悬在铁木栈桥外侧，因北溟咸雾极易凝冰封口、钝化钟声，守栈人每逢大雪前后，必取寒梅渡雪坡手捋的雪灯凝脂灌木熟果，熬出素白木蜡掺入鲸脂，细细拭遍钟唇与硬木钟槌，再于钟柱旁挑起防风蜡灯照定拍序。听海律分三谱：一连三缓撞为雾海指岸，五急两沉预报巨鲸回游与暗涌翻冰，独敲第七中音长鸣则借沉厚共鸣抚平舟人颠簸晕眩。音浪随海面传出十余里，行船闻拍便知该避礁还是靠栈领免费灵鱼干与暖符。此律唯有熟悉潮信的值守执事可按潮表司槌，寻常过客切忌好奇擅撞；若错敲鲸潮急拍，易引海港误封航道或惊乱近岸灵鱼群，且钟律只能指路安神，无法硬撼真正的北溟冰暴海啸。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "daofa",
+        "materials": [
+          "九口按高低音列悬于海栈的北海响铜大钟",
+          "海沉铁木包裹蜡布钟槌",
+          "雪灯凝脂灌木熟果熬制素白木蜡掺鲸脂",
+          "防风雪灯蜡烛"
+        ],
+        "method": "先以木蜡鲸脂薄抹钟唇与钟槌防咸霜冻哑，再由通晓潮表的金丹或筑基值守依雾情、潮讯敲击对应钟位与间隔，并亮柱旁蜡灯合验拍序。",
+        "purpose": "在北溟大雾与风雪中为往来舟船听声定岸、预报鲸潮暗涌，并以低沉中音抚平舟客晕浪惊悸。",
+        "boundary": "仅司引航预警与定神安舟，不能压平巨浪冰暴；严禁无值守令牌者擅自撞钟乱拍，采雪灯凝脂灌木须徒手轻捋并留低枝供寒雀过冬。"
+      },
       "bind_json": {
         "locations": [
-          "loc.beihai.cangming_sea_listening_ferry",
-          "loc.beihai.beiming_starwhale_tide_deck"
-        ],
-        "factions": [
-          "wy-v09-fac-010",
-          "sect.beihai.starwhale_fishing_society"
+          "loc.beihai.cangming_sea_listening_ferry"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:architecture_civic",
-      "group_priority": 12,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -1939,7 +1687,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "沧冥九钟定涛听海律",
@@ -1949,56 +1697,53 @@
         {
           "key": "九钟听海律",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "沧冥定涛钟拍",
+          "key": "沧冥定涛钟谱",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "daofa",
-        "materials": [
-          "九口递减口径定涛响铜古钟",
-          "鲲鹏渡破冰沉铁链",
-          "老柏木包裹鹿皮撞槌"
-        ],
-        "method": "由司钟人察看海雾、潮信与鲸群动向，按九套定拍以包皮柏木槌沉稳撞击对应铜钟，声传三十里海面。",
-        "purpose": "在北海浓雾冰海间指引归船、播报星鲸潮汛，并以沉缓钟律平息舟人晕眩与迷雾惶恐。",
-        "boundary": "严格专人司钟，严禁外客嬉戏乱敲误导海船；钟律只能定神指路，无法平息百丈飓涛。"
-      }
+      ]
     },
     {
       "id": "craft.zhongtian.taiwei_qingdeng_heart_incense",
       "title": "太微青灯温脉定神香",
+      "category": "talisman_puppet_gu",
       "region": "zhongtian",
       "location_id": "loc.zhongtian.taiwei_lantern_courtyard",
       "faction_id": null,
       "alignment": "tianting",
       "importance": "S",
       "activation": "bound",
-      "priority": 84,
+      "priority": 86,
       "realm_visibility": 9,
-      "summary_compact": "中天太微星穹青灯小院与昆仑山麓青灯茶驿常用的高阶养神香，以引灯星珀屑配凡春茶梗慢烘，唤起人间烟火暖意以缓长生麻木。",
-      "content_core": "太微青灯温脉定神香源自中天太微星穹青灯小院，也在昆仑山麓青灯茶驿常备，专供刚飞升的人仙与历劫千载的地仙闲坐品茗时点用。仙人寿元无尽，久居清冷星穹最容易滋生百味皆淡的长生麻木劫。小院守灯仙童收集太微引灯星珀削磨后的细碎光屑，混入太微青灯院凡春茶老梗与少许下界带上的干松针，装进温玉香盒借青灯微焰缓烘。香雾里没有刺鼻奇异仙芬，反而透出雨后湿土、松枝炊烟与新炒春茶交织的朴素气味，闻之让人想起凡尘老屋檐下等人的那盏灯，令发凉的心念重新泛起鲜明温度。此香并不增进半点仙元修为，也不能替仙人跳过归乡省亲的破劫正途，只是守灯一脉留给孤寂岁月的一点温和提醒。",
+      "summary_compact": "中天太微星穹青灯小院常燃的仙法养神香，由云渡星鹤衔下界凡春茶梗配引灯星珀屑慢烘，唤起人间炊烟暖意缓长生麻木，下界魔门盟约堂亦传简方。",
+      "content_core": "太微青灯温脉定神香常见于中天顶层的太微星穹青灯小院，也流传于昆仑山麓的青灯茶驿。长生久视的巡天仙吏常因俯瞰星河太久而生出淡漠枯寂之感，守院古尊便以瓦壶炭炉配这味仙法养神香为换防者温润心脉。香方极简：取云渡引桥星鹤自云渡仙坊迎新茶街衔上来的下界凡春茶梗，同星穹檐角凝结的引灯星珀细屑按七比三轻拌；入炉前，再以星鹤自然蜕落的银羽轻扫铜香盘，拂去残余星霜寒气，放于炭火余温上缓缓烘烤。香成不见浓烟，只飘起一缕谷雨新茶混着农家灶柴的清暖气味，连话痨爱听下界闲话的星鹤闻到都要收翅落在院篱边歇脚。早年魔道四擘护世血誓盟约堂曾以南蛮春茶与换防天仙互赠，得传一卷去星珀改用老茶膏的简方，专替执念过炽的魔道长老平顺躁脉。此香贵在唤回凡心温热，既不增长仙元，也不可替代渡劫历心；若失了凡春茶梗单炙星珀，香气便转冷锐，反易助长孤高疏离之气。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xianfa",
+        "materials": [
+          "云渡引桥星鹤自下界衔送的凡春茶梗",
+          "太微星穹凝结之引灯星珀细屑",
+          "云渡星鹤自然蜕落银羽（扫霜净盘用）",
+          "农家老炭余灰"
+        ],
+        "method": "先以星鹤蜕羽扫净青铜香盘星霜，将凡春茶梗与引灯星珀屑按七比三轻拌匀铺，借瓦壶炭炉余温文烘，待烟气清淡如春茶初沸即可闻息静坐。",
+        "purpose": "唤起下界炊烟茶火的温润记忆，缓和长生仙吏的心神枯寂麻木，其简方亦助魔门誓堂长老平顺过炽血气。",
+        "boundary": "只作温脉忆凡之养神清香，全无增进仙力或抵御天劫之效；单炙星珀不配凡春茶梗则气转清冷反损和气，不可强拔星鹤羽毛。"
+      },
       "bind_json": {
         "locations": [
-          "loc.zhongtian.taiwei_lantern_courtyard",
-          "loc.zhongtian.kunlun_foothill_lamp_tea_post"
+          "loc.zhongtian.taiwei_lantern_courtyard"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 14,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2008,7 +1753,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "太微青灯温脉定神香",
@@ -2016,65 +1761,55 @@
           "weight": 1
         },
         {
-          "key": "太微青灯定神香",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "凡春茶梗温脉香",
+          "key": "太微定神香",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "青灯温脉香",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "太微青灯院最旧一册焙香笔记记着一桩奇事：每年冬至夜四域千万户点亮岁灯时，青灯茶驿里尚未点火的温玉香盒总会在子时自行渗出极淡的松烟暖味，那是下界千万家灶火顺着地气脉络送来的一缕遥远回温。历代值守仙官视之为天地回响的默证，只在年终手账画一枚灯穗作记，绝不编进迎新礼册。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xianfa",
-        "materials": [
-          "太微引灯星珀细屑",
-          "太微青灯院凡春茶老梗",
-          "下界山林阴干松针",
-          "昆仑温雪玉髓烘香盒"
-        ],
-        "method": "星珀屑、茶梗与干松针按比例铺入温雪玉髓盒底，置青灯罩侧借柔和灯热慢烘，令朴素人间炊茶气息自然舒散。",
-        "purpose": "在清冷中天星穹里替初登仙位与历劫久远的仙人留住尘世烟火记忆，缓和长生麻木劫初兆。",
-        "boundary": "只作心境定锚与思乡慰藉，不增益仙力修为，亦不可替代仙人亲身归乡体察人情的破劫实修。"
-      }
+      ]
     },
     {
       "id": "craft.waihai.coral_bell_tide_calming_pipe",
       "title": "沉海磐钟听潮安澜笛",
+      "category": "talisman_puppet_gu",
       "region": "global",
       "location_id": "loc.waihai.sunken_godcity_coral_reefs",
       "faction_id": null,
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
+      "priority": 72,
       "realm_visibility": 2,
-      "summary_compact": "四极外海远航水手以磐钟珊瑚铜与空螺壳合制的长管贝笛，吹出低沉潮拍稳住迷海心神并向礁间珊瑚灵族致礼，离海过燥易哑。",
-      "content_core": "沉海磐钟听潮安澜笛流传于无尽太古外海的极海渔灯避风港与沉没古神城邦珊瑚外礁一带，是老海客出海必佩的致礼乐器。笛身以打磨光滑的沉海磐钟珊瑚铜作内衬，外包海滩拾得的空心聆潮螺壳，管粗声低，迎着湿润海风缓吹时发出绵长浑厚的低频潮韵。远洋云舟驶入漫长迷雾海域、船员接连数日不见星月而焦躁不安时，舵手吹起三段慢悠悠的安澜潮拍，舱内紧绷的气氛多半随之松缓；行经珊瑚浅礁前连吹两短一长，更能向栖息水下的沉海珊瑚磐钟灵族递出善意致礼，请其不必惊避或误起乱流。此笛极吃海气润泽，带入内陆旱漠半月螺胶便会干裂发哑，且只可作礼敬安神之音，切忌以锐利灵力强吹震裂礁盘。",
+      "summary_compact": "四极外海舟客与四擘肃纪公所共用的玄法长管贝笛，合风浪冲落的磐钟珊瑚铜与空螺壳，内塞润海夜灯浮蕾丝芯，吹潮拍稳迷海心神并向珊瑚灵族致礼。",
+      "content_core": "沉海磐钟听潮安澜笛是远航四极外海的舟客常佩之物，形制源自沉没古神城邦珊瑚外礁大潮退落时的石阶磐钟清响。制笛严守东溟龙宫巡护禁令，绝不凿礁盗器，只在大汛过后拣拾海浪自然冲刷离礁的磐钟珊瑚铜残片，锤卷作尺半细管，尾端嵌接天然空螺壳作共鸣腔。吹口内侧须塞一小撮晒干搓捻的极海夜灯浮蕾纤维，临吹前蘸取两滴咸海水润透，既能让管壁在海风里保持湿润不裂，又能滤去尖厉风哨，送出贴合海底慢潮的浑厚低鸣。舟船驶入白雾迷海、罗盘轻颤时，领航人按三长两短吹响安澜拍，既可压下船员心慌耳鸣，也是向巡礁珊瑚灵族报备来意的海上通礼。魔道四擘肃纪执法公所的铁面长老乘云舟追缉潜逃外海的害民邪修时，亦循例佩此贝笛过礁致意，明示凭赤心清理帖办差而不扰灵礁。然此笛极畏干燥，离海太久或疏于以浮蕾湿芯养护，螺腔便会细裂变哑；且笛声仅止致礼安神，绝不能逼退巨浪狂兽或强破古神遗禁。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "xuanfa",
+        "materials": [
+          "大汛风浪自然冲落的磐钟珊瑚铜残片",
+          "天然空海螺共鸣壳",
+          "清晨疏孔竹勺捞取的自然离蒂极海夜灯浮蕾干丝",
+          "洁净咸海水"
+        ],
+        "method": "将风浪冲落的珊瑚铜残片敲薄卷管并与空螺壳以海胶密合，吹口内嵌蘸透海水的夜灯浮蕾纤维芯，按三长两短缓气低吹应合潮拍。",
+        "purpose": "在远海浓雾中借低沉潮拍稳住船员眩晕心神，并作驶经外礁时向东溟龙宫巡卫与珊瑚灵族表明善意的致礼信号。",
+        "boundary": "离海久燥或未润夜灯浮蕾丝芯极易螺裂音哑，且全无平息海啸、镇杀海兽或破禁之威；原料严禁凿采活礁与密网抄捞浮蕾根株。"
+      },
       "bind_json": {
         "locations": [
-          "loc.waihai.sunken_godcity_coral_reefs",
-          "loc.waihai.far_sea_lantern_haven"
+          "loc.waihai.sunken_godcity_coral_reefs"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:outer_sea_voyage",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2084,7 +1819,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "沉海磐钟听潮安澜笛",
@@ -2094,64 +1829,49 @@
         {
           "key": "听潮安澜笛",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "外海珊瑚贝笛",
+          "key": "磐钟珊瑚贝笛",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "极海渔灯避风港几家世代跑远洋的老船长暗中收着一卷泛黄指法图：若在极深浓雾里依图吹出一段极低的反拍回音，沉礁下方偶尔会传来遥远石阶似的空谷应声，照着应声偏左三舵便能绕开吞舟旋涡。老人们推测那是沉没古城旧渡口留下的识途余韵，只在船濒绝境时动用，绝不写进市面海图。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.region",
-          "council.world"
-        ]
-      },
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "xuanfa",
-        "materials": [
-          "沉海磐钟珊瑚铜内管",
-          "海滩自然遗留的空心螺壳",
-          "百脉合缝灵胶",
-          "东溟潮镜海莲润油"
-        ],
-        "method": "取空螺壳以灵胶密合珊瑚铜内管，定期涂抹海莲油防干裂，迷雾夜航时缓气吹出低沉潮拍安抚船员并向礁灵致意。",
-        "purpose": "在无尽外海远航中缓解船员迷雾焦躁、礼敬沉海珊瑚磐钟灵族并借回声辨别暗礁远近。",
-        "boundary": "须仰仗海风湿气护壳，入内陆旱地久置易裂失音；严禁强灌灵力吹出震礁破浪的杀伐音潮。"
-      }
+      ]
     },
     {
       "id": "craft.global.five_domains_tea_incense_etiquette",
       "title": "五域雅集品香听弦通礼",
+      "category": "talisman_puppet_gu",
       "region": "global",
       "location_id": null,
       "faction_id": "wy-v09-fac-025",
       "alignment": "none",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 75,
       "realm_visibility": 0,
-      "summary_compact": "通行五域茶轩、画舫与问道社雅集的焚香抚琴礼仪，定明香不压茶、弦不争喧、卸兵同席三条公矩，方便跨阵营清交。",
-      "content_core": "五域雅集品香听弦通礼由四海问道社、九歌琴阁与东苍书画世家在数百年游历往来中自然约定，广泛行于各地茶轩、画舫、云驿与宗门会客厅。通礼最重三条公矩：一曰香不压茶，凡设茶席品茗，只宜置清雅隔火淡香于下风三尺外，绝不点浓烈脂粉香夺走茶韵；二曰弦不争喧，主客抚琴吹笛时满座收声静听，曲终方再斟茶议事，也不以高阶灵压逼人称赞；三曰卸兵同席，无论正道剑修、魔道豪杰还是凡尘文士，踏入香琴雅席须将兵刃平置门侧架上，落座只论曲意香韵与四时风物，不提宗门宿怨。凡遇心火微燥或道见相左的同道，常借一席合礼的茶香琴韵先冷下三分火气，再开口商谈，往往事半功倍。",
-      "bind_json": {
-        "factions": [
-          "wy-v09-fac-025",
-          "wy-v09-fac-008",
-          "wy-v09-fac-019"
-        ]
+      "summary_compact": "四海云驿、问道社与四域魔门互助总驿共认的茶轩画舫通礼，以踏浪海鹿大寒蜕角制香箸琴轸，明定香不压茶、弦不争喧、卸兵同席三条跨阵营清交公矩。",
+      "content_core": "五域雅集品香听弦通礼通行于四海云驿茶轩、湖上画舫与问道社清谈席，连四域魔门互助总驿的琥珀灯厅及外海星鸥航标屿的蓄雨茶棚也照此行礼，让素昧平生的正魔散修能安心坐到同一张矮几旁叙话换讯。通礼只立三条明规：其一香不压茶，炉摆客席一臂外，只烧淡松、柏屑或沉水微香，让宾客尝得出茶汤本味，也闻得清席间是否混入异味药烟；其二弦不争喧，抚琴弄箫者收住灵压，音色以隔席能轻声交谈为度；其三卸兵同席，过门槛前须将刀剑法器解挂门侧木架，唯留茶杯与话本上桌。讲究的茶主与问道社执事，惯用东溟潮镜踏浪海鹿大寒换角时自然脱落的青玉角尖，细磨成香箸、灰押与琴轸。角质握在掌心微凉清润，若有人暗往香灰里掺混迷神杂药，青玉角面便会泛起细密水雾，既不伤和气，又能令满席即时警觉。这套礼数纯靠江湖体面与驿馆信用维系，并无强制禁武法阵兜底；若遇执意掀桌破约者，各驿馆便将其姓名记入共认黑簿，日后概不售茶留宿。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "fanfa",
+        "materials": [
+          "淡松脂或素柏木香屑",
+          "东溟潮镜踏浪海鹿大寒自然蜕落青玉角尖所制香箸灰押与琴轸",
+          "粗陶小香炉与素灰",
+          "门廊卸兵木架"
+        ],
+        "method": "席前先挂兵刃于门架，于客位一臂外以海鹿蜕角灰押理平炉灰燃淡香，抚弦者敛去灵威轻奏慢调，主客闻香品茗核对传闻海图。",
+        "purpose": "为跨宗门与正魔散修在茶轩、驿馆及近洋航标屿茶棚共席清交提供安心默契，兼凭青玉鹿角香具暗察迷烟异药。",
+        "boundary": "属民间与驿馆公认清规，不带杀伐禁制亦无法以法力锁兵；海鹿角具仅准收捡大寒自然蜕角，违约动武者由四海云驿与魔门互助总驿联名停宿。"
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:life_rites",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2161,7 +1881,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "五域雅集品香听弦通礼",
@@ -2171,34 +1891,19 @@
         {
           "key": "品香听弦通礼",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "香不压茶旧礼",
+          "key": "雅集三条公矩",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "fanfa",
-        "materials": [
-          "素陶隔火小香炉",
-          "各地时令清茶",
-          "七弦素琴或竹笛",
-          "门侧木质卸兵架"
-        ],
-        "method": "入席前卸兵安放门架，炉置下风三尺外点淡雅隔火香，依温杯、静听一曲、曲终论话的次序款待四方来客。",
-        "purpose": "为五域跨阵营、跨修为乃至仙凡同席的雅聚确立体面舒缓的相处礼节，以烟火雅趣化解剑拔弩张。",
-        "boundary": "属民间与修界共守的礼仪准则，并无强制法阵约束；若遇心怀恶意的闹席之徒，主家可礼请离席而不必硬留。"
-      }
+      ]
     },
     {
       "id": "craft.nanman.baicao_tea_incense_heart_soothe",
       "title": "百药陈茶熏香平燥法",
+      "category": "talisman_puppet_gu",
       "region": "nanman",
       "location_id": "loc.nanman.shengchun_outer_cottages",
       "faction_id": "sect.nanman.baicao_yaowang_main",
@@ -2207,25 +1912,32 @@
       "activation": "bound",
       "priority": 74,
       "realm_visibility": 1,
-      "summary_compact": "南蛮生春谷外谷草庐以老茶砖煎汤、水韵木犀蒸香的温和医养法，专助服丹过急或血气偏燥的年轻修士平顺心火，绝不猛寒克火。",
-      "content_core": "百药陈茶熏香平燥法出自南蛮生春谷外谷草庐与青鸾百药城药王义诊堂，常用来照料那些服食温补丹药过急、或连日苦修导致心火偏燥的炼气与筑基修士。谷中老医认为，心火焦灼切忌一味灌冰水猛压，须以温香缓导。施法时，先取百药陈皮老茶砖撬下二钱入砂锅慢煎，让温厚陈茶气息充盈草庐；同时在病榻旁架起小陶炉，用温汤蒸汽徐徐熏出石琴廊水韵木犀与青根泉石菖蒲的淡雅药香，再配一盏不烫口的温茶徐徐下咽。半个时辰下来，燥热脉象与胸口郁闷多半顺着微微细汗散开，睡醒后精神安泰。此法贵在平和养人，专治初期燥火与服丹不适，若病者已至金丹以上重度心火灼身，则须转请九歌琴阁或云裳倾心阙长老以高阶琴香传灯共照施救。",
+      "summary_compact": "南蛮百草药王谷于生春谷外谷草庐施行的灵法温养熏艺，以陈年老茶砖煎汤蒸透水韵木犀与自然蜕落避洪药树老皮，顺导年轻修士丹火血燥而不猛寒克火。",
+      "content_core": "百药陈茶熏香平燥法是南蛮百草药王谷丹房与神农残方院传下的温和医养艺法，常在生春谷外谷古茶树畔的杉木茅檐草庐里施用。许多炼气、筑基期的年轻修士服丹过急，或连日催逼火功，经脉憋出一股虚浮燥气，夜里口苦烦闷。药王谷医徒最忌拿极寒苦药硬压心火，免得寒热相搏伤了根基，于是改走茶蒸温导一路：先用山泉慢煎陈年老茶砖，待粗陶壶嘴冒出绵密褐白水汽，再将双层竹屉覆上壶口，屉内铺晒软的水韵木犀花与芒种前后自然蜕落的避洪药树老皮薄片。老皮自带温润通脉之性，经陈茶热雾一蒸，散出草木微甜与桂花清气，闻之令郁结的焦躁顺着微汗缓缓散出，比硬灌苦汤柔和得多。不论正魔出身，只要按百草药王谷谷规在竹篱外卸兵入庐，皆可坐于檐下捧茶静熏两刻钟，赶在十年春分候谷采风营开市前，甚至能跟着外谷执事学认药皮脉纹。此法只缓轻中度丹燥气浮，遇剧毒攻心、经脉暗裂或深重心魔反噬则须另请丹房诊治；且严守采三留七律，绝对禁用刀剥避洪药树活干取皮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "art": "music_incense",
+        "grade": "lingfa",
+        "materials": [
+          "南蛮陈年老茶砖",
+          "阴干水韵木犀花瓣",
+          "芒种前后自然蜕落的避洪药树带纹老皮薄片",
+          "山泉清露与粗陶煎壶双层竹屉"
+        ],
+        "method": "粗陶壶中以文火煎沸陈茶砖，壶口覆双层竹屉铺木犀花与避洪药树老皮薄片，借绵密茶汽透蒸出香，令受燥者卸兵静坐檐下缓吸微汗两刻钟。",
+        "purpose": "温和顺导年轻修士服丹过急或血气偏燥引发的虚火烦闷，在免受猛寒药性克伤的前提下稳顺经脉。",
+        "boundary": "仅解炼气至筑基期常见丹燥气浮，不能化解奇毒、续接断脉或压制深层心魔反噬；避洪药树老皮限拾自然蜕片，严禁刀剥活树且入谷必先卸兵。"
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.shengchun_outer_cottages",
-          "loc.nanman.qingluan_baiyao_city"
-        ],
-        "factions": [
-          "sect.nanman.baicao_yaowang_main",
-          "sect.nanman.baiyao_free_clinic_hall"
+          "loc.nanman.shengchun_outer_cottages"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
-      "group_key": "facet:cuisine_tea_wine",
-      "group_priority": 10,
+      "group_key": null,
+      "group_priority": 0,
       "group_override": 0,
       "group_weight": 100,
       "timed_json": {},
@@ -2235,7 +1947,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B19_talisman_puppet_gu",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "百药陈茶熏香平燥法",
@@ -2243,450 +1955,979 @@
           "weight": 1
         },
         {
-          "key": "陈茶熏香平燥",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "草庐茶香疗燥法",
+          "key": "陈茶熏香平燥法",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "生春谷茶熏法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "talisman_puppet_gu",
-      "body_json": {
-        "art": "music_incense",
-        "grade": "lingfa",
-        "materials": [
-          "百药陈皮老茶砖",
-          "石琴廊水韵木犀干花",
-          "青根泉石菖蒲根片",
-          "素砂煎药锅与小陶熏炉"
-        ],
-        "method": "砂锅慢煎老茶砖散气，旁设温水陶炉以蒸汽轻熏木犀与石菖蒲，令燥急修士闻香慢饮温茶并小睡半个时辰。",
-        "purpose": "温和疏解年轻修士服丹过急或苦修积郁引发的初期心火焦躁，避免寒药猛攻伤及经脉。",
-        "boundary": "只适用于轻中度燥火与郁闷，重度心火灼身须转请高阶琴香传灯施救；受风寒畏冷者减半木犀改加老姜。"
-      }
+      ]
     }
   ],
   "lore_relations": [
     {
       "src": "craft.nanman.xingdie_pulse_healing_gu",
       "dst": "sect.nanman.zhixing_linggu_main",
-      "rel": "stewarded_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "织星灵蛊宗星蝶共生院世代承传星蝶探脉共生蛊选伴与诊伤规程"
+      "note": "星蝶探脉共生蛊为织星灵蛊宗星蝶共生院立同心伴生契培育的核心灵蛊"
     },
     {
       "src": "craft.nanman.xingdie_pulse_healing_gu",
-      "dst": "beast.nanman.star_butterfly_symbiote",
-      "rel": "paired_with",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
       "weight": 1,
-      "note": "探脉共生蛊须由织星灵蝶共生群中成龄幼蝶自愿落肩结伴"
+      "note": "星蝶探脉共生蛊栖息于织星灵蛊寨星蝶织丝坊竹廊兰架间"
     },
     {
       "src": "craft.nanman.xingdie_pulse_healing_gu",
-      "dst": "herb.nanman.star_butterfly_silver_orchid",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "星蝶日常须饮星蝶银露兰朝露维持温润探脉生机"
-    },
-    {
-      "src": "craft.nanman.zhimeng_lull_silk_gu",
-      "dst": "ore.nanman.star_butterfly_silk",
-      "rel": "produces",
+      "dst": "beast.nanman.moonlight_cicada_musicians",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "安眠白蚕吞食月纹桑叶自然结茧羽化后产出柔和织梦灵丝"
+      "note": "星蝶结茧期伴置九歌枫露蝉灵自然蜕落的清音玉蝉蜕以涵养翅脉听韵之敏"
     },
     {
       "src": "craft.nanman.zhimeng_lull_silk_gu",
-      "dst": "herb.nanman.zhixing_moon_mulberry",
-      "rel": "uses_material",
-      "weight": 0.95,
-      "note": "织梦灵丝安眠蛊专食经月光润透的织星月纹桑老叶"
+      "dst": "sect.nanman.zhixing_linggu_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "织梦灵丝安眠蛊由织星灵蛊宗星蝶共生院专司育蚕收丝并守禁窥梦铁戒"
+    },
+    {
+      "src": "craft.nanman.zhimeng_lull_silk_gu",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "织梦灵丝安眠蛊饲养于织星灵蛊寨星蝶织丝坊背阴楠竹静室"
+    },
+    {
+      "src": "craft.nanman.zhimeng_lull_silk_gu",
+      "dst": "herb.nanman.danxue_jade_marrow_mushroom",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "安眠丝蛊所食月纹桑叶须以冷浸丹穴玉髓药菌清露润叶方能吐出安神灵丝"
     },
     {
       "src": "craft.nanman.yaocan_herb_sorting_gu",
       "dst": "sect.nanman.baicao_yaowang_main",
-      "rel": "stewarded_by",
-      "weight": 0.95,
-      "note": "百草药王谷药师与织星灵蛊宗采药弟子合育青囊辨草药蚕蛊"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "青囊辨草药蚕蛊由百草药王谷丹房与神农残方院合育用于验药护诊"
     },
     {
       "src": "craft.nanman.yaocan_herb_sorting_gu",
-      "dst": "herb.nanman.linglu_sweet_fern",
-      "rel": "uses_material",
-      "weight": 0.88,
-      "note": "药蚕日常以灵鹿甘蕨草嫩叶与清露温养于随身竹盒"
+      "dst": "loc.nanman.danxue_herb_drying_terrace",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "辨草药蚕蛊常驻丹穴晒药云台各层药匾协助分拣新晒草药"
     },
     {
-      "src": "craft.nanman.cuijiang_pathfinder_firefly_gu",
-      "dst": "beast.nanman.firefly_lantern_beetles",
-      "rel": "paired_with",
+      "src": "craft.nanman.yaocan_herb_sorting_gu",
+      "dst": "beast.nanman.jiuge_five_tone_cranes",
+      "rel": "hinges_on",
       "weight": 1,
-      "note": "翠江夜渡寻踪萤蛊由翠江渡夜萤灵虫温和引育领航雾江"
+      "note": "药童须借九歌五音溪鹤春分自然蜕落的五音鹤翎轻挑药蚕转匾以免伤其绒毛"
     },
     {
       "src": "craft.nanman.cuijiang_pathfinder_firefly_gu",
       "dst": "sect.nanman.cuijiang_bamboo_raft_sect",
-      "rel": "utilized_by",
-      "weight": 0.95,
-      "note": "翠江净瘴竹筏门筏师雾夜放飞萤蛊标示暗礁与浅滩瘴带"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "翠江夜渡寻踪萤蛊由翠江净瘴竹筏门与夜萤灵虫结伴驯引护航"
     },
     {
-      "src": "craft.nanman.qinglian_miasma_clearing_moth_gu",
-      "dst": "herb.nanman.qinglian_miasma_lotus",
-      "rel": "paired_with",
-      "weight": 0.96,
-      "note": "青莲净瘴粉蝶蛊须伴青莲净瘴水莲池畔吸食花蕊粉并休养"
+      "src": "craft.nanman.cuijiang_pathfinder_firefly_gu",
+      "dst": "loc.nanman.cuijiang_bamboo_raft_pier",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "寻踪萤蛊常备于翠江竹筏总埠夜渡药筏的桐油撑篙前"
+    },
+    {
+      "src": "craft.nanman.cuijiang_pathfinder_firefly_gu",
+      "dst": "herb.nanman.mianzhen_bitter_root",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "萤蛊所栖青竹露水筒以消暑避瘴的免诊清暑苦根清汁擦拭保其夏夜鲜活"
     },
     {
       "src": "craft.nanman.qinglian_miasma_clearing_moth_gu",
       "dst": "sect.nanman.qinglian_miasma_lamp_patrol",
-      "rel": "utilized_by",
-      "weight": 0.95,
-      "note": "灵渊青莲宗净瘴灯巡雨季携粉蝶为水镇山径清出爽朗气廊"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "青莲净瘴粉蝶蛊归灵渊青莲宗净瘴灯巡与翠江济渡规巡队共养调用"
+    },
+    {
+      "src": "craft.nanman.qinglian_miasma_clearing_moth_gu",
+      "dst": "loc.nanman.qinglian_water_town",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青莲净瘴粉蝶蛊与青莲水镇水湾灵莲共生并于晨巡时放飞散雾"
+    },
+    {
+      "src": "craft.nanman.qinglian_miasma_clearing_moth_gu",
+      "dst": "beast.nanman.caiyun_brocade_pheasants",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "净瘴巡船先悬彩云织锦山雉自然褪落的彩霞尾羽探明洼地浊岚再开罐放蝶"
+    },
+    {
+      "src": "craft.nanman.qinglian_miasma_clearing_moth_gu",
+      "dst": "craft.nanman.cuijiang_pathfinder_firefly_gu",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "雨季先由青莲粉蝶蛊晨巡散去水湾湿瘴，夜渡竹筏再放寻踪萤蛊接力照航"
     },
     {
       "src": "craft.nanman.jumang_bark_mending_beetle_gu",
-      "dst": "ore.nanman.jumang_verdant_amber",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "补皮甲蛊以句芒古林青木灵珀脂泥封平古树裂皮防雨烂心"
+      "dst": "sect.nanman.zhixing_linggu_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "句芒护林补皮甲蛊由织星灵蛊宗星蝶共生院承芒种草木共鸣礼培育护林"
     },
     {
       "src": "craft.nanman.jumang_bark_mending_beetle_gu",
-      "dst": "custom.nanman.term_mangzhong",
-      "rel": "related_to",
-      "weight": 0.88,
-      "note": "每年芒种草木共鸣礼期间护林弟子携甲蛊巡查句芒古树"
+      "dst": "loc.nanman.jumang_vine_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "补皮甲蛊常用于修护句芒银苔藤桥早市两岸的古榕与悬藤锚根"
+    },
+    {
+      "src": "craft.nanman.jumang_bark_mending_beetle_gu",
+      "dst": "herb.nanman.qingluan_pass_ember_ginger",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "甲蛊橡木巢匣常撒青鸾岭赤皮药姜碎皮驱湿防霉并提神辨蛀"
     },
     {
       "src": "craft.nanman.danxue_honey_calyx_bee_gu",
-      "dst": "beast.nanman.spring_blossom_spirit_bees",
-      "rel": "paired_with",
+      "dst": "sect.nanman.danxue_amber_apiary_sect",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "丹穴百花酿蜜院与丹穴百花灵蜂群守留半不绝之约酿造药蜜"
+      "note": "丹穴采露酿蜜蜂蛊由丹穴百花酿蜜院以草木安蜂吐纳共生驯养"
+    },
+    {
+      "src": "craft.nanman.danxue_honey_calyx_bee_gu",
+      "dst": "loc.nanman.danxue_honey_orchard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "采露酿蜜蜂蛊栖息于百花回春蜜林坞向阳花谷的杉木蜂箱群中"
+    },
+    {
+      "src": "craft.nanman.danxue_honey_calyx_bee_gu",
+      "dst": "beast.nanman.redcliff_flame_ospreys",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "蜂箱檐下悬赤崖逐浪火鹗自然脱落的赤焰风翎去潮防霉兼退胡蜂侵扰"
     },
     {
       "src": "craft.nanman.chunfen_bloom_revival_gu",
-      "dst": "wy-v08-cal-013",
-      "rel": "related_to",
-      "weight": 0.96,
-      "note": "春分催荣花信蛊为春分万灵百草斗蛊宴助枯花复荣代表共生艺"
+      "dst": "sect.nanman.zhixing_linggu_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "春分催荣花信蛊由织星灵蛊宗星蝶共生院珍藏并于春分斗蛊宴现世施荣"
     },
     {
       "src": "craft.nanman.chunfen_bloom_revival_gu",
-      "dst": "herb.nanman.hengduan_cloud_orchid",
-      "rel": "uses_material",
-      "weight": 0.9,
-      "note": "花信蛊平素栖于花棚吸食横断云雾幽兰花蜜涵养生机"
+      "dst": "loc.nanman.caiyun_bonfire_plaza",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "春分万灵百草斗蛊宴白日于龙凤同春潭畔火坪临水石滩请出花信蛊催荣"
+    },
+    {
+      "src": "craft.nanman.chunfen_bloom_revival_gu",
+      "dst": "herb.nanman.jianmu_canopy_cloud_fungus",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "花信蛊冬眠盒铺垫风雨后自然松落的建木云冠古菌片以蓄积温和春木生机"
     },
     {
       "src": "craft.nanman.caiyun_brocade_dye_silkworm_gu",
-      "dst": "ore.nanman.caiyun_five_hue_mineral_pigment",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "织锦世家以彩云五色矿彩石澄清水润桑喂养彩丝蚕"
-    },
-    {
-      "src": "craft.dongcang.jingshui_tea_scent_cicada_gu",
-      "dst": "beast.dongcang.jingshui_tea_cicada",
-      "rel": "paired_with",
+      "dst": "sect.nanman.herb_brocade_clans",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "镜水茶焙坊迎请镜水焙香金蝉栖于清净竹架辨香鸣示收火"
+      "note": "彩云织锦彩丝蚕蛊由南蛮采药织锦诗礼世家世代温养传承"
+    },
+    {
+      "src": "craft.nanman.caiyun_brocade_dye_silkworm_gu",
+      "dst": "loc.nanman.caiyun_ten_tribes_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "彩云织锦彩丝蚕蛊常见于彩云百族邦十部花街的竹楼晒场与织摊"
+    },
+    {
+      "src": "craft.nanman.caiyun_brocade_dye_silkworm_gu",
+      "dst": "beast.nanman.danxue_herb_scent_badgers",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "彩云织锦彩丝蚕蛊育桑所用五色甜矿泉需借青鸾嗅药灵獾先行嗅探带路"
     },
     {
       "src": "craft.dongcang.jingshui_tea_scent_cicada_gu",
-      "dst": "herb.dongcang.jingshui_lingcha",
-      "rel": "supports",
-      "weight": 0.92,
-      "note": "听香焙茶蝉蛊专助谷雨新采镜水灵茶精准收火留兰韵"
+      "dst": "sect.dongcang.jingshui_tea_merchant_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "镜水听香焙茶蝉蛊由镜水茶商与画舫船帮老焙师共同护养传艺"
+    },
+    {
+      "src": "craft.dongcang.jingshui_tea_scent_cicada_gu",
+      "dst": "loc.dongcang.jingshui_tea_roastery",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "镜水听香焙茶蝉蛊常悬栖于东苍镜水茶焙坊横梁下的素竹笼中"
+    },
+    {
+      "src": "craft.dongcang.jingshui_tea_scent_cicada_gu",
+      "dst": "herb.dongcang.youyue_hanlan",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "镜水听香焙茶蝉蛊需借幽月凝露寒兰润叶涂笼护翼并提敏火候嗅觉"
     },
     {
       "src": "craft.dongcang.qingzhu_bookworm_guard_gu",
       "dst": "sect.dongcang.qingxi_poetry_society",
-      "rel": "utilized_by",
-      "weight": 0.88,
-      "note": "青溪吟社与书城老管书人分赠净书蛊护持古籍宣纸防潮蠹"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "青溪护卷蠹净书蛊由青溪吟社文人与装裱匠世代护养并外借净卷"
+    },
+    {
+      "src": "craft.dongcang.qingzhu_bookworm_guard_gu",
+      "dst": "loc.dongcang.qingxi_book_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青溪护卷蠹净书蛊常见于东苍青溪书城旧肆、装裱铺与藏书阁"
+    },
+    {
+      "src": "craft.dongcang.qingzhu_bookworm_guard_gu",
+      "dst": "beast.dongcang.fuxiao_pearl_clam_spirit",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "青溪护卷蠹净书蛊幼时需啜饮拂晓吐岚灵蚌晨凝珠岚水方通辨纸墨"
     },
     {
       "src": "craft.xihuang.qiandeng_ember_moth_gu",
-      "dst": "beast.xihuang.qiandeng_lantern_moth",
-      "rel": "paired_with",
+      "dst": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "千灯守焰引路蛾蛊承自千灯引焰素蛾，助西漠夜行寻避风洼与甜井"
+      "note": "千灯守焰引路蛾蛊由千灯守崖清修院修士伴养并司夜间风沙引路"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_ember_moth_gu",
+      "dst": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "千灯守焰引路蛾蛊常栖于千灯石窟守灯旧巷石洞并与柔光提灯同借"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_ember_moth_gu",
+      "dst": "herb.xihuang.tianchi_migu_date",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "千灯守焰引路蛾蛊寒夜远飞需以天池蜜晶红枣蒸泥兑温水蓄暖喂养"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_ember_moth_gu",
+      "dst": "craft.global.tongxin_gu_pact_etiquette",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "千灯守焰引路蛾蛊与守灯修士平等结伴及借还歇翅均循同心伴生灵蛊契仪"
     },
     {
       "src": "craft.beihai.hanmei_frostsilk_cocoon_gu",
-      "dst": "beast.beihai.ice_marrow_crystal_worm",
-      "rel": "paired_with",
+      "dst": "sect.beihai.icelantern_vigil_hermitage_sect",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "冰灯守夜庵温养玄冰髓隙寒晶蚕，待其羽化后收空茧抽锁温丝"
+      "note": "寒川吐暖冰丝蚕蛊由北海冰灯守夜庵修士照料并分赠冰民御寒"
     },
     {
-      "src": "craft.global.tongxin_gu_pact_etiquette",
-      "dst": "wy-v08-cal-017",
-      "rel": "derived_from",
+      "src": "craft.beihai.hanmei_frostsilk_cocoon_gu",
+      "dst": "loc.beihai.ice_marrow_dew_workshop",
+      "rel": "located_in",
       "weight": 1,
-      "note": "同心伴生灵蛊契仪上承五域同心伴生契平等互助古规"
+      "note": "寒川吐暖冰丝蚕蛊温养于万年玄冰髓凝露采收坊半埋冰层的暖石窑中"
+    },
+    {
+      "src": "craft.beihai.hanmei_frostsilk_cocoon_gu",
+      "dst": "beast.beihai.iceplain_ironback_bear",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "寒川吐暖冰丝蚕蛊结茧前需借极北冻土玄铁背熊春季蜕落底绒铺窑稳温"
     },
     {
       "src": "craft.global.tongxin_gu_pact_etiquette",
       "dst": "wy-v09-fac-020",
-      "rel": "stewarded_by",
-      "weight": 0.98,
-      "note": "织星灵蛊宗会同百艺公证人共护平等伴生与平和散契礼"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "同心伴生灵蛊契仪由南蛮织星灵蛊宗确立平等共生总纲"
+    },
+    {
+      "src": "craft.global.tongxin_gu_pact_etiquette",
+      "dst": "sect.waihai.stargazer_exile_elders",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "同心伴生灵蛊契仪获望星孤岛遗族长老会共同参订并通行外海"
+    },
+    {
+      "src": "craft.global.tongxin_gu_pact_etiquette",
+      "dst": "loc.global.river_watercourt_lantern_fords",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "同心伴生灵蛊契仪常见于沧澜玄冥古水府灯津等水陆渡口与灵蛊坊市"
+    },
+    {
+      "src": "craft.global.tongxin_gu_pact_etiquette",
+      "dst": "herb.waihai.mist_reef_compass_bloom",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "同心伴生灵蛊契仪结契与散契皆借迷雾礁指星兰晨露花瓣通传温和心意"
     },
     {
       "src": "craft.global.xingdie_correspondence_moth_gu",
       "dst": "sect.global.four_seas_cloud_post_network",
-      "rel": "utilized_by",
-      "weight": 0.95,
-      "note": "四海云驿在雾谷水乡设信蝶定点往返传递三百里蜡封短笺"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "星邮寄笺传信蝶蛊由四海云驿总栈与问道社总盟统一聘养与备糖水驿站"
+    },
+    {
+      "src": "craft.global.xingdie_correspondence_moth_gu",
+      "dst": "loc.global.four_seas_postroad_stele_pavilions",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星邮寄笺传信蝶蛊往返栖落于各地四海驿道海图界碑亭及雾谷茶驿"
+    },
+    {
+      "src": "craft.global.xingdie_correspondence_moth_gu",
+      "dst": "beast.waihai.lantern_haven_firefly_jelly",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "星邮寄笺传信蝶蛊借极海渔灯提灯水母褪落萤露点檐辨认三百里雾中归途"
+    },
+    {
+      "src": "craft.global.xingdie_correspondence_moth_gu",
+      "dst": "craft.global.tongxin_gu_pact_etiquette",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "四海云驿聘养星邮寄笺传信蝶蛊并设茶驿避雨蜂箱悉遵同心伴生灵蛊契仪"
     },
     {
       "src": "craft.nanman.qingxian_twelve_tones_calming_score",
       "dst": "wy-v05-era-020",
       "rel": "expands",
       "weight": 1,
-      "note": "承接清弦客礼乐音律槽位，详录十二律吕定心谱、传艺佳话与安神曲目"
+      "note": "清弦十二律吕定心谱承接他山奇客清弦客礼乐定音遗韵并细化安神曲目"
     },
     {
       "src": "craft.nanman.qingxian_twelve_tones_calming_score",
       "dst": "wy-v09-fac-008",
-      "rel": "stewarded_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "九歌琴阁珍藏七弦桐木琴样与清弦遗韵定心谱并设亭抚琴救燥"
+      "note": "清弦十二律吕定心谱由南蛮正道九歌琴阁珍藏校弦并于朔望开阶抚奏"
     },
     {
       "src": "craft.nanman.qingxian_twelve_tones_calming_score",
-      "dst": "wy-v09-fac-019",
-      "rel": "stewarded_by",
-      "weight": 0.96,
-      "note": "云裳倾心阙同藏桐木琴样与定心谱，合香疏导正魔心火灼身"
+      "dst": "sect.nanman.cuijiang_bamboo_raft_wanderers",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "九歌雅士曾乘翠江竹筏散修药行社竹筏沿滩传授定心谱浅易指法"
     },
     {
       "src": "craft.nanman.qingxian_twelve_tones_calming_score",
-      "dst": "heart.global.heartfire_scorch_signs",
-      "rel": "supports",
-      "weight": 0.95,
-      "note": "定心谱主曲专用于缓和心火灼身燥乱而不压抑本心真情"
+      "dst": "loc.nanman.jiuge_qin_pavilion_stairs",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "清弦十二律吕定心谱常于南蛮九歌听琴云梯外阶朔望听琴席抚奏"
     },
     {
       "src": "craft.nanman.qingxian_twelve_tones_calming_score",
-      "dst": "herb.nanman.jiuge_echo_paulownia",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "按谱制琴须择九歌听瀑灵桐并依共鸣腔厚薄校准音准"
+      "dst": "herb.nanman.qinglian_eave_dew_tea",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "抚奏清弦十二律吕定心谱前需以莲叶清瘴茶清口润指并轻拭蚕丝琴弦去潮"
     },
     {
       "src": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
-      "dst": "ore.nanman.jiuge_five_tone_resonance_stone",
-      "rel": "uses_material",
+      "dst": "sect.nanman.jiuge_qin_pavilion_rites",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "石琴廊水车竹槌所击弧形石片皆采自九歌五音磬石"
+      "note": "九曲水声石琴定音法由九歌琴阁以音问心礼与百族采风录一脉乐匠掌管校调"
+    },
+    {
+      "src": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "dst": "loc.nanman.jiuge_nine_bend_waterwheels",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "九曲水声石琴定音法施展于南蛮九曲水声石琴廊九架青竹水轮与悬石之间"
+    },
+    {
+      "src": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "dst": "beast.nanman.ancient_tea_tree_spirits",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "九曲五音青石磬须浸养于丹穴万年茶树灵脉渗出清泉七旬方得圆润清越之音"
+    },
+    {
+      "src": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "dst": "craft.nanman.qingxian_twelve_tones_calming_score",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "九曲水声石琴定音法悬磬校拍所依五音律度参酌清弦十二律吕定心谱"
     },
     {
       "src": "craft.nanman.jiuge_bamboo_flute_carving_craft",
-      "dst": "herb.nanman.qingming_lantern_bamboo",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "歌城习乐外院常教后生取三年阴干青冥萤节灵竹慢炙削笛"
+      "dst": "sect.nanman.jiuge_song_city_music_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "歌城削竹校笛安神艺由九歌琴阁歌城习乐外院常年免费传授"
+    },
+    {
+      "src": "craft.nanman.jiuge_bamboo_flute_carving_craft",
+      "dst": "loc.nanman.jiuge_song_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "歌城削竹校笛安神艺盛行于南蛮九歌歌城竹巷外院与夏夜街坊石阶"
+    },
+    {
+      "src": "craft.nanman.jiuge_bamboo_flute_carving_craft",
+      "dst": "herb.nanman.duanyun_windbell_oolong",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "削竹校笛需用断云岭雾崖茶温汤刷洗竹膛防裂增韵"
     },
     {
       "src": "craft.nanman.qingluan_osmanthus_miasma_incense",
-      "dst": "herb.nanman.jiuge_waterwheel_sweet_osmanthus",
-      "rel": "uses_material",
-      "weight": 0.95,
-      "note": "清瘴安神盘香以石琴廊水韵木犀阴干花瓣为主料调和艾绒"
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "石琴木犀清瘴安神香由百草药王谷丹房与神农残方院拟方配制并平价济民"
+    },
+    {
+      "src": "craft.nanman.qingluan_osmanthus_miasma_incense",
+      "dst": "loc.nanman.qingluan_baiyao_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "石琴木犀清瘴安神香常见于青鸾百药城街铺、渡口亭廊与义宿客栈"
+    },
+    {
+      "src": "craft.nanman.qingluan_osmanthus_miasma_incense",
+      "dst": "beast.nanman.cloud_orchid_cliff_sprite",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "石琴木犀清瘴安神香拌入横断云兰崖灵秋夜清露方能化尽艾草呛烟"
     },
     {
       "src": "craft.dongcang.yunshang_plum_dew_heart_incense",
-      "dst": "heart.dongcang.yunshang_qin_calming",
-      "rel": "paired_with",
-      "weight": 0.98,
-      "note": "倾心暖谷梅露抚火香常与红尘礼乐院清琴抚燥礼同席施用"
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "倾心暖谷梅露抚火香由云裳倾心阙红尘礼乐院秘窖慢窨并谨守清雅门规"
     },
     {
       "src": "craft.dongcang.yunshang_plum_dew_heart_incense",
-      "dst": "herb.nanman.yunshang_peach_mist_blossom",
-      "rel": "uses_material",
-      "weight": 0.95,
-      "note": "抚火香饼以醒梦桃雾花瓣拌梅露松珀窨熟九十日而成"
+      "dst": "loc.dongcang.tinghai_shrine_cliff",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "倾心暖谷梅露抚火香常于听海神宫正魔清谈与静室疗躁之席隔火微炙"
+    },
+    {
+      "src": "craft.dongcang.yunshang_plum_dew_heart_incense",
+      "dst": "herb.dongcang.jingshui_lingcha",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "倾心暖谷梅露抚火香以三沸微凉的镜水灵茶清汁收湿成丸以敛甜增清"
+    },
+    {
+      "src": "craft.dongcang.yunshang_plum_dew_heart_incense",
+      "dst": "craft.nanman.qingxian_twelve_tones_calming_score",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "倾心暖谷梅露抚火香常与清弦十二律吕定心谱合施以共抚修士心火灼身之燥"
     },
     {
       "src": "craft.dongcang.jingshui_tea_qin_calming_rite",
-      "dst": "herb.dongcang.jingshui_lingcha",
-      "rel": "uses_material",
-      "weight": 0.95,
-      "note": "煎茶抚琴清心法以三沸镜水灵茶水汽起落定三段琴拍"
+      "dst": "sect.dongcang.songyin_crane_tea_lodge",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "镜水煎茶抚琴清心法由东苍松荫养鹤茶庐倡行并传为湖畔茶席雅仪"
+    },
+    {
+      "src": "craft.dongcang.jingshui_tea_qin_calming_rite",
+      "dst": "loc.dongcang.tingtao_gallery_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "镜水煎茶抚琴清心法盛行于听涛画舫街临水茶舫与松荫雅室"
+    },
+    {
+      "src": "craft.dongcang.jingshui_tea_qin_calming_rite",
+      "dst": "beast.dongcang.jingshui_star_carp",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "镜水煎茶抚琴清心法须汲镜水衔星锦鲤清晨游过之湖心活水慢煎定拍"
     },
     {
       "src": "craft.dongcang.youyue_night_moon_mute_incense",
-      "dst": "ore.dongcang.youyue_owl_mute_quill",
-      "rel": "uses_material",
-      "weight": 0.96,
-      "note": "幽月静夜沉心香以自然拾得的素月消音翎焙灰缓和山崖风啸"
+      "dst": "sect.dongcang.youyue_darkpeak_oath_court",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "幽月素翎静夜沉心香由幽月魔阁暗峰月会与重诺契堂配制并供夜坐立约使用"
+    },
+    {
+      "src": "craft.dongcang.youyue_night_moon_mute_incense",
+      "dst": "loc.dongcang.youyue_dark_peak_rim",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "幽月素翎静夜沉心香常燃于东苍幽月暗峰外缘风崖石亭与借宿廊案"
+    },
+    {
+      "src": "craft.dongcang.youyue_night_moon_mute_incense",
+      "dst": "herb.dongcang.qingzhu_xuanzhi_bamboo",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "幽月素翎静夜沉心香以青溪柔骨宣竹嫩芯作香骨以求迎风稳燃不爆火星"
     },
     {
       "src": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
-      "dst": "ore.xihuang.huyang_petrified_heartwood",
-      "rel": "uses_material",
-      "weight": 0.92,
-      "note": "青灯安眠塔香取胡杨硅化古木芯脂末配晨曦茶粉捏制"
+      "dst": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "千灯守崖清修院掌管此香配伍与灯槽试燃手艺，于守灯旧巷现揉现焙"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
+      "dst": "loc.xihuang.qiandeng_shiku_shoudengxiang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "守灯旧巷万重石龛下的青石香铺常年焙制并向夜驿沙旅施售此塔香"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
+      "dst": "beast.xihuang.damo_gold_eagle",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "香匠借寒露后拾得的西荒朔风金雕自然蜕落赤风翎穿通塔香三道气槽并拂净模灰"
     },
     {
       "src": "craft.xihuang.camel_bell_sandstorm_chant",
-      "dst": "ore.xihuang.jinyang_sun_brass",
-      "rel": "uses_material",
-      "weight": 0.9,
-      "note": "西漠商队头驼厚壁大铃多以金阳烈日赤铜浇铸定音"
+      "dst": "sect.xihuang.star_camel_caravan_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "西荒星驼万里商帮统一传授驼铃定拍与行歌报距之法并立沙海救难铁约"
+    },
+    {
+      "src": "craft.xihuang.camel_bell_sandstorm_chant",
+      "dst": "loc.xihuang.luojian_gubei_chating",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "落剑古碑夜茶亭是新旧驼客临入沙海前校对铜铃音拍与试唱行歌的常驻歇脚处"
+    },
+    {
+      "src": "craft.xihuang.camel_bell_sandstorm_chant",
+      "dst": "herb.xihuang.yaoguang_shaji_berry",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "启程前饮瑶光金籽沙棘熟浆润嗓防沙哑，并涂沙棘籽油养护赤铜铃唇与牛皮系带"
     },
     {
       "src": "craft.beihai.hanmei_snow_plum_thaw_incense",
-      "dst": "heart.beihai.ice_cave_warm_pavilion",
-      "rel": "paired_with",
-      "weight": 0.96,
-      "note": "照心冰窟外暖亭常炙寒梅雪瓣解霜暖炉香助闭关人化开初霜"
+      "dst": "sect.beihai.taiwei_ice_palace_vigil",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "太微玄冰宫守窟轮值弟子依暖亭雪茶录配伍慢焙此香，戒防冰修道心结霜"
     },
     {
       "src": "craft.beihai.hanmei_snow_plum_thaw_incense",
-      "dst": "herb.beihai.hanmei_frost_plum",
-      "rel": "uses_material",
-      "weight": 0.94,
-      "note": "解霜暖炉香丸以寒梅渡雪瓣古梅落瓣合雪兰茶碎慢焙"
+      "dst": "loc.beihai.zhaoxin_everwarm_pavilion",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "照心冰窟风口外的不熄暖亭昼夜以松炭泥炉慢炙此香，迎候卸兵同饮的正魔行者"
+    },
+    {
+      "src": "craft.beihai.hanmei_snow_plum_thaw_incense",
+      "dst": "beast.beihai.aurora_ice_moth",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "制香须以素绢承接极光冰莲霜羽蛾自然散落的冷光鳞粉作引，令温香柔和渗入冰脉"
     },
     {
       "src": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
-      "dst": "law.beihai.whale_tide_leyline",
-      "rel": "related_to",
-      "weight": 0.92,
-      "note": "九钟听海律设三钟连振专门播报北溟寒海星鲸迁徙大潮"
+      "dst": "sect.beihai.foxlight_snow_watch_order",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "狐灯引雪清修社入冬协守海栈并共习九钟听海拍序，使雪原驿棚与海渡警讯互通"
+    },
+    {
+      "src": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
+      "dst": "loc.beihai.cangming_sea_listening_ferry",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "九口响铜定涛大钟悬于沧冥听海渡口与九钟铁木海栈外侧，凭潮表司槌导船避浪"
+    },
+    {
+      "src": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
+      "dst": "herb.beihai.icelantern_wax_shrub",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "守栈人以雪灯凝脂灌木熟果熬素白木蜡掺鲸脂拭护钟唇防冻走音，并挑蜡灯照定拍序"
     },
     {
       "src": "craft.zhongtian.taiwei_qingdeng_heart_incense",
-      "dst": "heart.global.longevity_numbness_trial",
-      "rel": "supports",
-      "weight": 0.96,
-      "note": "太微青灯温脉定神香以尘世茶烟气味缓和仙界长生麻木初兆"
+      "dst": "sect.global.four_mo_guardian_oath_hall",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "魔道四擘护世血誓盟约堂曾以南蛮春茶获传简方，用以平顺执念过炽魔门长老的躁脉"
     },
     {
       "src": "craft.zhongtian.taiwei_qingdeng_heart_incense",
-      "dst": "ore.zhongtian.taiwei_lantern_amber",
-      "rel": "uses_material",
-      "weight": 0.94,
-      "note": "烘香配方取太微引灯星珀细屑配凡春茶梗与干松针"
+      "dst": "loc.zhongtian.taiwei_lantern_courtyard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "中天太微星穹青灯小院常于瓦壶炭炉旁烘燃此香，为换防巡天仙吏温润心神"
+    },
+    {
+      "src": "craft.zhongtian.taiwei_qingdeng_heart_incense",
+      "dst": "beast.zhongtian.yundu_star_cranes",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "云渡引桥星鹤自云渡仙坊衔送下界凡春茶梗，其自然蜕落银羽亦作扫除香盘星霜之具"
     },
     {
       "src": "craft.waihai.coral_bell_tide_calming_pipe",
-      "dst": "beast.waihai.coral_bell_spirit_clan",
-      "rel": "related_to",
-      "weight": 0.95,
-      "note": "外海舵手行经珊瑚外礁前吹响贝笛两短一长向珊瑚磐钟灵族致礼"
+      "dst": "sect.global.four_mo_discipline_tribunal",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四擘肃纪执法公所铁面长老追缉外海邪修过礁时佩吹此笛，明示赤心清理来意而不扰灵礁"
     },
     {
       "src": "craft.waihai.coral_bell_tide_calming_pipe",
-      "dst": "ore.waihai.sunken_bell_coral_bronze",
-      "rel": "uses_material",
-      "weight": 0.94,
-      "note": "听潮安澜笛内衬采用打磨光滑的沉海磐钟珊瑚铜管"
+      "dst": "loc.waihai.sunken_godcity_coral_reefs",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "此笛形制取法沉没古神城邦珊瑚外礁退潮磐钟清响，并严守龙宫禁令只拾风浪冲落铜片"
+    },
+    {
+      "src": "craft.waihai.coral_bell_tide_calming_pipe",
+      "dst": "herb.waihai.far_sea_lantern_bud",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "吹口内塞蘸透海水的极海夜灯浮蕾干丝芯，既防海风燥裂螺管又滤尖哨稳住低沉潮拍"
+    },
+    {
+      "src": "craft.global.five_domains_tea_incense_etiquette",
+      "dst": "sect.global.four_domains_mo_post_network",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四域魔门互助总驿琥珀灯厅遵行品香听弦三条公矩，与四海云驿联名维系跨阵营卸兵清交"
+    },
+    {
+      "src": "craft.global.five_domains_tea_incense_etiquette",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "外海星鸥航标屿的蓄雨茶棚亦循此通礼，供正魔舟客卸兵共饮、校对漂木海图与星俗抄本"
+    },
+    {
+      "src": "craft.global.five_domains_tea_incense_etiquette",
+      "dst": "beast.waihai.tide_mirror_sea_deer",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "茶主惯用东溟潮镜踏浪海鹿大寒自然蜕落青玉角尖制香箸灰押与琴轸，遇迷烟可显雾示警"
+    },
+    {
+      "src": "craft.nanman.baicao_tea_incense_heart_soothe",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "百草药王谷丹房与神农残方院传授此温导熏艺，严守采三留七与入谷卸兵不论正魔之规"
+    },
+    {
+      "src": "craft.nanman.baicao_tea_incense_heart_soothe",
+      "dst": "loc.nanman.shengchun_outer_cottages",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "生春谷外谷古茶树畔的杉木草庐常架粗陶壶与竹屉施熏，候谷采风营期间亦供医徒研习"
+    },
+    {
+      "src": "craft.nanman.baicao_tea_incense_heart_soothe",
+      "dst": "herb.nanman.danxue_walking_tree_bark",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "竹屉必铺芒种自然蜕落的避洪药树老皮薄片，借老皮温通脉纹与陈茶水汽柔和导散丹燥"
+    },
+    {
+      "src": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
+      "dst": "wy-v09-fac-010",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "沧冥道宗执掌九钟海栈潮表与响铜大钟音律源流，统筹雾海引航与冬施鱼干暖符"
     },
     {
       "src": "craft.global.five_domains_tea_incense_etiquette",
       "dst": "wy-v09-fac-025",
-      "rel": "stewarded_by",
-      "weight": 0.9,
-      "note": "四海云驿与问道社游历散修共守香不压茶、卸兵同席雅集通礼"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四海云驿与问道社倡立香不压茶、弦不争喧、卸兵同席公矩，通用于五域茶轩画舫"
     },
     {
-      "src": "craft.nanman.baicao_tea_incense_heart_soothe",
-      "dst": "herb.nanman.qingluan_post_amber_tea",
-      "rel": "uses_material",
-      "weight": 0.94,
-      "note": "草庐平燥法以百药陈皮老茶砖慢煎散气配木犀蒸汽缓导燥火"
+      "src": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
+      "dst": "craft.waihai.coral_bell_tide_calming_pipe",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "北海九钟以沉缓钟拍定舟人晕眩之法南传远航水手，启发外海舟客创制珊瑚贝笛长短潮拍"
+    },
+    {
+      "src": "craft.global.five_domains_tea_incense_etiquette",
+      "dst": "craft.beihai.hanmei_snow_plum_thaw_incense",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "五域雅集卸兵同席、淡香迎客的公矩与照心冰窟外不熄暖亭正魔共饮闻香之风彼此呼应"
+    },
+    {
+      "src": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
+      "dst": "craft.zhongtian.taiwei_qingdeng_heart_incense",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "下界守灯旧巷以青灯茶香安抚夜旅的烟火匠意，与中天青灯小院借凡茶星珀温脉遥相呼应"
     }
   ],
   "canon_facts": [
     {
-      "subject": "同心伴生灵蛊契仪",
-      "predicate": "五域灵蛊共生铁律",
-      "object": "一切正统灵蛊均须经自愿互选结伴、登记食宿休养工时上限并保留平和散契放归之礼，严禁强捉禁锢与炼制毒虫害人",
-      "entry_id": "craft.global.tongxin_gu_pact_etiquette",
-      "functional": true,
-      "locked": true
-    },
-    {
       "subject": "星蝶探脉共生蛊",
-      "predicate": "诊伤范围与歇息上限",
-      "object": "仅用于探察陈年经脉暗伤与缓痛舒滞，不具接骨攻伐之能，每连诊三人须歇足半日饮露休养",
+      "predicate": "同心伴生与诊脉歇期",
+      "object": "织星灵蛊宗以银露兰露与清音玉蝉蜕温养的灵蝶，凭同心契互选落肩探察陈年暗伤并温润经络，每诊一人必歇足半日",
       "entry_id": "craft.nanman.xingdie_pulse_healing_gu",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "织梦灵丝安眠蛊",
-      "predicate": "取丝与护私底线",
-      "object": "只收白蚕自然破茧羽化离去后遗留的空茧抽丝，严禁煮茧伤生或借织梦灵丝窥探篡改枕客梦境记忆",
+      "predicate": "产丝养法与护私铁戒",
+      "object": "喂食浸丹穴玉髓药菌清露的月纹桑叶吐出微温安神银丝，织成枕囊抚平浅眠噩梦，宗门铁戒严禁借丝窥探他人梦境",
       "entry_id": "craft.nanman.zhimeng_lull_silk_gu",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "青囊辨草药蚕蛊",
+      "predicate": "辨药习性与避烟午眠",
+      "object": "百草药王谷合育并借五音鹤翎轻挑的翠绿辨草药蚕，在丹穴晒药云台甄别霉变陈药与形似毒草，极畏浓烟且午时必眠",
+      "entry_id": "craft.nanman.yaocan_herb_sorting_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "翠江夜渡寻踪萤蛊",
+      "predicate": "雾夜引航与禁窥门规",
+      "object": "翠江净瘴竹筏门以清暑苦根汁护筒温养的领航萤蛊，雾夜随笛光辨暗礁瘴滩，只引水路山径严禁作私窥寻人工具",
+      "entry_id": "craft.nanman.cuijiang_pathfinder_firefly_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青莲净瘴粉蝶蛊",
+      "predicate": "晨巡清瘴与环境边界",
+      "object": "灵渊青莲宗巡队借彩云山雉落羽探岚后放飞粉蝶凝湿瘴为清露，清雾约三十步并免费开航济渡，极忌干燥烈风",
+      "entry_id": "craft.nanman.qinglian_miasma_clearing_moth_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "句芒护林补皮甲蛊",
+      "predicate": "护林封伤与不蚀活心",
+      "object": "巢匣敷青鸾岭赤皮药姜皮防霉的琥珀背甲蛊，专清老树裂皮蛀虫并以青木灵珀封口，绝不啃噬半寸健康树心",
+      "entry_id": "craft.nanman.jumang_bark_mending_beetle_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "丹穴采露酿蜜蜂蛊",
+      "predicate": "安蜂采蜜与留巢铁戒",
+      "object": "丹穴百花酿蜜院悬火鹗风翎护箱温养的药蜜蜂蛊，酿清蜜润喉和药，入坞禁明火艾烟且采收必留四成至半巢口粮越冬",
+      "entry_id": "craft.nanman.danxue_honey_calyx_bee_gu",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "春分催荣花信蛊",
-      "predicate": "护植边界与休养期",
-      "object": "只救冻伤枯萎之草木而不强催百年灵药年份，每次大片救护后须放归花坞静养整整一季",
+      "predicate": "顺时催荣与歇季限制",
+      "object": "冬眠于自然松落建木云冠古菌片中的珍稀花信蛊，春分播粉唤回冻伤萎顿草木而不拔苗助长，每施一次须休养整季",
       "entry_id": "craft.nanman.chunfen_bloom_revival_gu",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "彩云织锦彩丝蚕蛊",
+      "predicate": "避水特性与禁忌",
+      "object": "食五色甜矿泉青桑所吐彩丝自带避水脂膜，但畏炭火急烘且每岁只收春秋两茬",
+      "entry_id": "craft.nanman.caiyun_brocade_dye_silkworm_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镜水听香焙茶蝉蛊",
+      "predicate": "司火习性",
+      "object": "借幽月凝露寒兰露气护翼并在茶芽将燥未焦时轻鸣示警，只栖无油烟腥气的洁净焙房",
+      "entry_id": "craft.dongcang.jingshui_tea_scent_cicada_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青溪护卷蠹净书蛊",
+      "predicate": "护卷规律",
+      "object": "专食藏书潮霉与蠹卵而不损墨迹宣纸，冬日蛰眠于镂空老杉木书签内",
+      "entry_id": "craft.dongcang.qingzhu_bookworm_guard_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "千灯守焰引路蛾蛊",
+      "predicate": "夜引边界",
+      "object": "食天池蜜晶红枣泥蓄暖并在风沙夜循柔光提灯引寻背风石洼与隐泉，畏烈焰明火",
+      "entry_id": "craft.xihuang.qiandeng_ember_moth_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "寒川吐暖冰丝蚕蛊",
+      "predicate": "冰丝功用与忌讳",
+      "object": "所结中空冰白暖丝可缝极夜冬袍夹层与耐风冰灯灯芯，活蛊畏南域湿热且先赠三成予渔户",
+      "entry_id": "craft.beihai.hanmei_frostsilk_cocoon_gu",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "同心伴生灵蛊契仪",
+      "predicate": "三节平等铁律",
+      "object": "含自愿互选、食宿休养簿与平和散契三节，明禁强迫驱使灵虫及炼制害人毒虫",
+      "entry_id": "craft.global.tongxin_gu_pact_etiquette",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "星邮寄笺传信蝶蛊",
+      "predicate": "寄递边界",
+      "object": "衔蜡封细绢往返三百里定点驿檐并自歇茶驿饮糖水，绝不窥信且遇雷暴先躲避雨蜂箱",
+      "entry_id": "craft.global.xingdie_correspondence_moth_gu",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "清弦十二律吕定心谱",
-      "predicate": "传藏两宗与主曲用途",
-      "object": "由九歌琴阁与云裳倾心阙共同珍藏七弦桐木琴样及定心曲目，以三分损益细校十二律吕疏解心火灼身而不压本心真情",
+      "predicate": "安神主旨",
+      "object": "由九歌琴阁与云裳倾心阙共藏，依十二律吕编定三卷安神曲目，专疏心火灼身而不压本心真情",
       "entry_id": "craft.nanman.qingxian_twelve_tones_calming_score",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "九曲水声石琴定音法",
+      "predicate": "造音规矩",
+      "object": "以茶脉清泉浸养五音青石磬并借天然溪水推轮自鸣，汛期改道须重新校悬绳距且枯水任其静歇",
+      "entry_id": "craft.nanman.jiuge_waterwheel_stone_chime_craft",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "歌城削竹校笛安神艺",
+      "predicate": "传艺习俗",
+      "object": "九歌歌城习乐外院免费传授雾崖茶润膛削竹校笛，吹奏夏夜安眠驱蚊短调，学成者赠一截干苦竹予后人",
+      "entry_id": "craft.nanman.jiuge_bamboo_flute_carving_craft",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "石琴木犀清瘴安神香",
+      "predicate": "平价济民与药性边界",
+      "object": "百草药王谷合木犀花、香艾与云兰崖灵清露制成日常清瘴盘香，妇孺皆宜且能探轻瘴，但不解剧毒",
+      "entry_id": "craft.nanman.qingluan_osmanthus_miasma_incense",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "倾心暖谷梅露抚火香",
-      "predicate": "施香规矩与清雅底线",
-      "object": "以隔火银叶慢炙单饼配合素琴疏导心火灼身，绝不掺入迷神催情草药，亦不借香动摇来客情感决断",
+      "predicate": "焚炙门规",
+      "object": "云裳倾心阙以桃雾花、寒梅露、松珀芯与镜水茶汁慢窨成丸，须隔火微炙疏导心火而绝不惑志",
       "entry_id": "craft.dongcang.yunshang_plum_dew_heart_incense",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "镜水煎茶抚琴清心法",
+      "predicate": "茶琴合修规矩",
+      "object": "以镜水衔星锦鲤游过之活水三沸煎茶定七弦缓拍，忌冷茶急饮且入席按规不得拔剑较技",
+      "entry_id": "craft.dongcang.jingshui_tea_qin_calming_rite",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "幽月素翎静夜沉心香",
+      "predicate": "效用与席间铁律",
+      "object": "幽月魔阁以素月消音翎灰合宣竹芯制香柔化崖风回声助沉气立诺，挡不住雷鸣战鼓且禁私录言语",
+      "entry_id": "craft.dongcang.youyue_night_moon_mute_incense",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "千灯石窟青灯安眠香",
+      "predicate": "配伍制法与效用边界",
+      "object": "千灯守崖清修院以胡杨木脂与晨曦茶末压塔，借自然蜕落朔风金雕赤风翎穿通三道气槽，置油灯侧槽缓燃稳焰安眠而不解毒破幻",
+      "entry_id": "craft.xihuang.qiandeng_warm_hearth_lantern_incense",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西漠驼铃定风行歌法",
+      "predicate": "行旅规制与效用边界",
+      "object": "西荒星驼万里商帮于落剑古碑夜茶亭试拍，出沙前饮沙棘浆润嗓并涂籽油护铃，以三慢一重铃歌稳队报距，绝无挡沙之效且禁妄摇急铃",
+      "entry_id": "craft.xihuang.camel_bell_sandstorm_chant",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "寒梅雪瓣解霜暖炉香",
+      "predicate": "引凉化温配伍与亭规",
+      "object": "太微玄冰宫于照心冰窟外不熄暖亭合梅瓣、雪兰、雪芽茶及霜羽蛾自然落粉隔片慢炙，解道心初霜冷滞，凡卸兵旅人不分正魔皆可入亭闻香",
+      "entry_id": "craft.beihai.hanmei_snow_plum_thaw_incense",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "沧冥九钟定涛听海律",
-      "predicate": "司钟权限与九拍职能",
-      "object": "唯由轮值司钟人依海雾潮信撞击九口定涛响铜古钟以引航报鲸潮，严禁任何外客擅敲错拍误导海船",
+      "predicate": "钟谱分工与养护规矩",
+      "object": "沧冥道宗与狐灯引雪清修社共守九钟海栈，以雪灯木蜡鲸脂拭护钟唇防冻哑，按三谱导雾航、报鲸潮与定舟眩，严禁无令擅撞错拍",
       "entry_id": "craft.beihai.cangming_nine_bell_sea_calming_rhythm",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "太微青灯温脉定神香",
-      "predicate": "破劫定位与效用边界",
-      "object": "借星珀屑、凡春茶梗与干松针的朴素炊茶气息缓和仙人长生麻木初兆，不增仙元修为亦不替代亲身归乡省亲",
+      "predicate": "仙凡配伍与流传分支",
+      "object": "中天青灯小院以云渡星鹤衔送的凡春茶梗配引灯星珀屑慢烘以缓长生麻木，不增仙元，下界魔道四擘护世血誓盟约堂另存去星珀简方",
       "entry_id": "craft.zhongtian.taiwei_qingdeng_heart_incense",
       "functional": true,
       "locked": false
     },
     {
       "subject": "沉海磐钟听潮安澜笛",
-      "predicate": "外海礼敬信号与养护限制",
-      "object": "外海舟人驶近珊瑚外礁前吹响两短一长向珊瑚磐钟灵族致礼，螺壳依赖海气润泽且离海旱地久置易裂失音",
+      "predicate": "取材禁令与吹礼边界",
+      "object": "外海舟客与四擘肃纪公所只拾风浪冲落磐钟珊瑚铜配空螺壳及润海夜灯浮蕾丝芯制笛，吹三长两短定迷海心神并致礼珊瑚灵族，离海过燥易哑",
       "entry_id": "craft.waihai.coral_bell_tide_calming_pipe",
       "functional": true,
       "locked": false
     },
     {
       "subject": "五域雅集品香听弦通礼",
-      "predicate": "跨阵营同席三条公矩",
-      "object": "香不压茶、弦不争喧、卸兵同席，供正魔修士与凡尘文士在茶轩画舫间平和叙旧论艺",
+      "predicate": "三条公矩与鹿角验烟",
+      "object": "四海云驿、问道社与四域魔门互助总驿共认香不压茶、弦不争喧、卸兵同席三规，常以踏浪海鹿大寒蜕角制香箸琴轸暗察迷烟，违约者记簿停宿",
       "entry_id": "craft.global.five_domains_tea_incense_etiquette",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "百药陈茶熏香平燥法",
+      "predicate": "温导医理与采皮铁律",
+      "object": "百草药王谷于生春谷外谷草庐以陈茶砖汽蒸水韵木犀与自然蜕落避洪药树老皮，顺导年轻修士丹火血燥而不猛寒克火，入庐卸兵且禁刀剥活树",
+      "entry_id": "craft.nanman.baicao_tea_incense_heart_soothe",
       "functional": true,
       "locked": false
     }

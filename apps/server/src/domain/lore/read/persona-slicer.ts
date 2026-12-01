@@ -26,7 +26,7 @@ const numbers = { 一: 1, 二: 2, 三: 3, 四: 4 } as const;
 const moduleNames = ['功能定位', '基础信息与外貌特征', '性格核心与行为模式', '与游历者的互动画面', '语言特征与参考语料'];
 const stageHeading = /^第([一二三])阶段(?:\s|[：:·（(]|$)/u;
 const facetHeading = /^第([一二三])面(?:\s|[：:·（(]|$)/u;
-const laterPalette = /第三阶段|(?:倾心|心悦)之人|倾心托付.{0,4}(?:后|阶段)|已(?:经)?结为道侣/u;
+const laterPalette = /第三阶段|(?:倾心|心悦)之人|心上人|倾心人|倾心托付.{0,4}(?:后|阶段)|已(?:经)?结为道侣/u;
 const middlePalette = /第二阶段|(?:已经|早已)熟稔|熟稔之[后後]/u;
 const stageOf = (word: string | undefined) => numbers[word as keyof typeof numbers] as Tier | undefined;
 const dialogue = /^[「『“].+[」』”]$/u;

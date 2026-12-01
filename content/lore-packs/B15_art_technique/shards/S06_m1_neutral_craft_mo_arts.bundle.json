@@ -3,29 +3,43 @@
     {
       "id": "art.nanman.shennong_sanhuo_dan_jue",
       "title": "神农三候控火诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.danxue_herb_drying_terrace",
       "faction_id": "sect.nanman.baicao_yaowang_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 78,
+      "priority": 84,
       "realm_visibility": 0,
-      "summary_compact": "南蛮百草药王谷中立丹道灵法，炼气中期可入门，分文火温药、武火融液、余烬收丹三候听炉控温，只养药性而不兼攻伐。",
-      "content_core": "神农三候控火诀是南蛮丹穴药谷百草药王谷丹房的基础控火灵法，炼气中期以上且性情沉静的丹徒皆可请授，不论出身正道、魔道或散修，只要遵守谷中进门卸兵与采三留七之约便能听讲。此诀将引地火与灵木炭火细分为三候：初候文火慢烘，借指腹经脉感应炉壁微震，逼去草木生涩水汽而不焦叶脉；中候武火瞬合，依炉内汤液嘶鸣声调稳住火舌高低，令寒热相悖的灵药徐徐交融；末候撤旺火留暗炭，借余温凝丹锁香，免得丹成前因火气过烈而炸炉毁药。此法全重温润细控，不具焚敌杀伤之力，也禁与狂暴燥烈的攻伐心法同炉并行。丹徒若贪快强催炉温，手腕劳宫穴通常会先起赤斑刺痛，炉中丹丸亦会失却大半回春药效。",
+      "summary_compact": "南蛮百草药王谷中立丹道灵法，炼气中期起修，以文火温药、武火融液、余烬收丹三候听炉控温，专司养药护性而不兼攻伐。",
+      "content_core": "青鸾百药城东北的丹穴晒药云台常年飘着陈艾与晒干药根的暖香，雾起哨响时百人齐拉油纸药帘，云台背后的百草药王谷丹房便在这片山风里传习「神农三候控火诀」。此诀为中立丹道灵法，炼气中期可起步，重在以耳辨炉声、以指感温差：初候文火温药，炭声细碎如晚风拂松，令寒温百草各展本味；中候武火融液，炉腹低鸣似山溪滚石，催合药汁而不伤灵韵；末候余烬收丹，炭核偶爆清脆，借将息未息的余温凝丹封香。法诀只养药性、绝不录半式焚敌杀招，亦须常省九情人情冷暖，心怀急功轻慢便极易窜烟焦底。外客入谷只要按规卸兵，在云台帮手收晒药帘或抄校半卷神农济世残方，常能获老丹师准许守在公炉侧旁听火，领会听壁辨候的起手门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "practice": "炼气中期盘坐丹炉三步外，借双耳听炉腹嗡鸣与掌心探温分调文火、武火、余烬三候，顺应草木寒温本性慢养丹韵，切忌以霸道灵力硬催。",
+        "effects": [
+          "大幅稳住丹炉升降温差，减少寒温群药混炼时的药性折损",
+          "成丹气味清醇平和，药力易于凡民病患与低境修士吸收",
+          "炼丹全程火意内敛，不致引燃晒药台周边干草与油纸药帘"
+        ],
+        "risks": [
+          "全篇无任何攻伐护身之用，斗法时绝不可错用丹火迎敌",
+          "若心生焦躁急功或轻慢求药之人，火候失匀极易焦底炸灰"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.nanman.danxue_herb_drying_terrace",
-          "loc.nanman.qingluan_baiyao_city"
+          "loc.nanman.danxue_herb_drying_terrace"
         ],
         "factions": [
           "sect.nanman.baicao_yaowang_main"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -38,7 +52,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "神农三候控火诀",
@@ -48,60 +62,48 @@
         {
           "key": "三候控火诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "药王谷控火法",
+          "key": "神农控火诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "每日寅时于晒药云台或静室丹炉旁以指腹贴近炉耳三寸听火候声息，先练三刻文火烘露不沸，再循序分出文、武、余烬三段呼吸节律。",
-        "effects": [
-          "细腻调控灵炭火与地火温差，大幅降低成丹焦糊与药性相冲之险",
-          "单凭炉壁震颤与药雾气味即可分辨丹液融合火候，减少频繁开盖泄气",
-          "长年修持可令指掌耐受炉火炙烤，不损药师细腻触感"
-        ],
-        "risks": [
-          "不含任何焚烧攻敌变化，临阵对敌时无法借此诀施展火法神通",
-          "若强行与刚猛燥烈战诀同运，掌心经脉易遭虚火反冲并致满炉灵液碳化"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.qingnang_biandu_shiyan_fa",
       "title": "青囊嗅微辨毒经",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.baicao_free_clinic_square",
       "faction_id": "sect.nanman.baiyao_free_clinic_hall",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 70,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "青鸾百药城义诊堂与药王谷公开传授的辨毒凡法，以浅层灵息辨识瘴气与药性相冲，只教解毒去毒，严禁借此配制害人毒散。",
-      "content_core": "青囊嗅微辨毒经流传于南蛮青鸾百药城免诊碑煎药坪与药王义诊堂，凡炼气初期游医、采药人或外域行商皆可抄录研习。修习者引一缕极薄灵息护住鼻腔与咽喉，借微吸山岚药气分辨瘴毒酸涩、腐叶阴寒与生药炮制未净的呛味，从而决定用清水漂洗、米醋炙炒还是甘草汤中和。此经严格区分验毒与炼毒，正文只录南蛮常见沼瘴、虫咬肿毒及误食生草的救急拆解之法，绝无任何浓缩毒液或伤人配伍。义诊堂老药师授徒时必立铁规：每闻苦腥烈毒不过三息，旋即以清泉漱口吐浊；若仗着经脉护持久嗅深潭剧瘴，毒雾仍会悄然渗入肺络，留下阴雨天咳喘不绝的旧疾。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.baicao_free_clinic_square",
-          "loc.nanman.qingluan_baiyao_city"
+      "summary_compact": "青鸾百药城药王义诊堂公开传授的辨毒凡法，以浅层灵息嗅辨瘴气毒汁与药性相冲，只教解毒去毒，严禁借此配制害人毒散。",
+      "content_core": "青鸾百药城南门内的免诊碑煎药坪日日晨雾未散便烟火升腾，十二口大铜锅咕嘟熬着清瘴汤药，药王义诊堂卯开申闭，按红绿白三色竹签依次诊病。「青囊嗅微辨毒经」正是义诊堂面向采药山民与寒门散修公开传授的入门凡法。习者于炼气初境将一缕浅薄灵息悬于鼻翼与舌尖三寸之外，隔空辨别湿林瘴雾的酸腐苦腥、毒虫涎液的腻甜，以及汤剂配伍相冲时的辛刺焦味，做到未入口先知凶险。此经立意只在护住凡人灶火碗盏与行旅平安，经卷首尾皆刻死规：只教辨毒解毒，严禁仗技合制毒散害人。每逢朔望午后，义诊堂医官便在免诊碑下开讲，路过修士若帮手照看铜锅柴火或分发竹签，皆可免费听课并抄录经文带回防身。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "炼气初境凝浅层灵息护住鼻窍与舌面，借隔空轻嗅与微尝水汽分辨百草毒瘴、虫涎与药性相冲，每日须以清水漱口清息。",
+        "effects": [
+          "快速察觉南蛮山林湿瘴、腐泉水毒与饮食中的隐蔽毒汁",
+          "熬药时及时识破寒热相冲的错方，避免病患误服损身",
+          "对低阶蛇虫毒雾可预判风向并选配就地可见的清毒草根"
         ],
-        "factions": [
-          "sect.nanman.baiyao_free_clinic_hall"
+        "risks": [
+          "仅能辨析炼气及凡俗层级毒瘴，面对高阶奇毒强行深嗅会灼伤嗅脉",
+          "违背济世誓约私合害人毒散者，轻则灵息滞浊失灵，重则遭义诊堂永逐"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -114,7 +116,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青囊嗅微辨毒经",
@@ -124,59 +126,48 @@
         {
           "key": "嗅微辨毒经",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "青囊辨毒法",
+          "key": "青囊辨毒经",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "先以清水湿巾覆鼻分辨常见生熟药草十余种，熟练后再以灵息凝成薄纱隔尘，于煎药坪辨别湿瘴与药渣余毒，闻毕即刻清泉漱口。",
-        "effects": [
-          "在三步之内察觉寻常山林湿瘴、腐水毒雾与丹药残毒异味",
-          "精准判断采回鲜草的去毒炮制火候，减少药农误尝中毒之祸",
-          "配合药王义诊堂解毒汤剂可更快定位伤者所中瘴毒源头"
-        ],
-        "risks": [
-          "只能识别常见草木瘴气与凡毒，面对金丹以上高阶奇毒时极易漏判",
-          "若贪图细辨而超时吸嗅，微毒日久淤积肺叶，逢梅雨季便胸闷咳喘"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.baicao_yanglu_xunqi_jue",
       "title": "百草养炉温釜功",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.danxue_herb_drying_terrace",
       "faction_id": "sect.nanman.baicao_yaowang_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 74,
       "realm_visibility": 1,
-      "summary_compact": "百草药王谷筑基期丹师专修玄法，借旧炉余温与草木清气反哺经脉，消弭长年守炉积攒的燥火劳损，换炉则须百日重契。",
-      "content_core": "百草养炉温釜功是南蛮百草药王谷传予筑基初期以上常驻丹师的温养玄法，专治丹修长年伏案守炉易得的燥热伤阴与目涩神倦之症。修持者每逢炼完一炉正丹，并不急着撤尽余火，而是投一把晒干的清露叶或淡竹茹入炉，借炉身缓降的余温与草木清香反引灵气入肺脾二经，既替青铜或灵玉丹釜涤去焦垢，又顺带抚平丹师体内残余的烟火燥气。旧炉经此功温养三年以上，开炉时药气凝而不散，往往比新铸宝釜更合手。但此功极认旧器，若丹师中途更换陌生新炉，需重头温釜百日方能再续反哺之效；若是急功近利拿尚未磨合的生炉强炼高阶灵丹，炉气与人身呼吸错拍，轻则满炉药灰尽废，重则反受焦烟呛伤神识。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.danxue_herb_drying_terrace"
+      "summary_compact": "百草药王谷筑基丹师专修玄法，借旧炉余温与陈艾草木清气反哺经脉，消解守炉燥火劳损，若换新炉则须静守百日重契。",
+      "content_core": "百草药王谷丹房里那些泛着暗红包浆的铜炉，多半伴着丹师熬过数十载寒暑，不少还是师长离去前亲手擦净传下的旧物。「百草养炉温釜功」乃筑基期丹师专修的中立玄法，专治长年伏案控火在手腕与肺腑积下的燥火暗伤。每逢开炉收丹完毕，丹师总留着炉底将息的炭火，趁炉膛余温尚存，铺入一把从丹穴晒药云台挑回的陈艾与甘草梗，双掌虚按炉耳，把温热药烟与旧炉养出的醇和器韵缓缓导回周身经脉，散去燥郁并令丹炉铜壁愈发耐火。这门功法极重念旧传薪的静气，一旦贪新弃旧更换丹炉，旧契立断，须重新静守新炉百日方能再续反哺。游历丹师若携家传残炉上山请丹房修补拭灰，常可借机向老药师讨教一二温釜诀窍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "grade": "xuanfa",
+        "practice": "筑基后每回成丹收火，取晒透陈艾与甘草梗投入尚温旧炉，双掌虚按炉耳引草木清气与余温反哺双臂及肺腑经脉，以人温炉、以炉养人。",
+        "effects": [
+          "逐日化解长年炼丹积攒的燥火郁热，护住丹师双腕筋脉与灵识清明",
+          "令常伴丹炉的炉壁气韵更趋醇厚，后续炼药时温差波动更小",
+          "与神农三候控火诀合参，可显著延长单次连炼丹药的耐力"
         ],
-        "factions": [
-          "sect.nanman.baicao_yaowang_main"
+        "risks": [
+          "功法绑定特定旧炉，若中途损坏或更换丹炉，须静养百日重契方见效",
+          "炉膛积灰未清便急着引气反哺，极易将残渣火毒吸入肺脉"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -189,7 +180,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "百草养炉温釜功",
@@ -199,47 +190,46 @@
         {
           "key": "养炉温釜功",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "药王温釜法",
+          "key": "百草温釜功",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "每炉出丹后趁釜温未散投入晒干清露草，静坐炉侧半个时辰，顺着温润草香徐徐吐纳，将经脉燥火引回丹田化润，同时洗净炉膛残烟。",
-        "effects": [
-          "化解丹师常年近火炼药积攒的目涩口苦与经脉燥郁",
-          "令朝夕相伴的丹釜逐渐蓄养温润药韵，提升同类安神补气丹药成色",
-          "延长丹炉使用寿限，减少灵玉内胆因骤冷骤热生出暗裂"
-        ],
-        "risks": [
-          "强绑定惯用丹釜，换用陌生丹炉时需百日温养磨合，期间无法借炉回气",
-          "不可在刚炼完烈性驱毒散的炉釜上施用，否则残留毒烟随清香倒灌经脉"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
       "title": "神火问志养炉诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.shenhuo_cheng_bailianfang",
       "faction_id": "sect.xihuang.shenhuo_bailian_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 80,
+      "priority": 84,
       "realm_visibility": 1,
-      "summary_compact": "西荒神火百炼坊祖庭核心养炉玄法，筑基中期方能引地火脉搏定锤韵，铸兵先问锻造本志，心怀贪戾者必遭炉火反扑。",
-      "content_core": "神火问志养炉诀是西荒千灯丹霞岭神火百炼坊地火主炉一脉的中立核心玄法，须筑基中期以上并在留名铁砧前通过问志礼的匠师方可习得。神火城地下岩脉热流潮起潮落，寻常炼器师强用灵阵压火，往往把灵矿里最灵动的脉理压死。此诀教匠师先静听炉底岩火起伏，让自身呼吸与鼓风节拍合拍，落锤时力透矿胚而不震散器胚初生的灵意，并在锻打每百锤后停手轻叩砧面自问：此器为护人、谋生还是雪恨而铸。无论是替正道铸剑、替魔道修戟，还是替绿洲凡人打造铁犁与水车轴，只要本志清白不害无辜，地火便温驯如友。若锻造者暗藏私欲杀心或图谋以残次灵矿欺客，炉火瞬间倒卷焦眉，铁砧更会崩裂细纹令全坊知晓。",
+      "summary_compact": "西荒神火百炼坊祖庭核心养炉玄法，筑基中期引地火脉搏定锤韵，铸兵先立锻造本志，心怀贪戾者必遭炉火反扑。",
+      "content_core": "西荒神火城丹霞赤壁下，百炼大炉坊十二座地火炉终年腾着赤浪，铁锤撞击铁砧的铿锵声与北海冰髓淬池的白雾交织成满坊热气。「神火问志养炉诀」是神火百炼坊主炉嫡传的中立玄法，须修至筑基中期方能引动地底火脉。大炉开锻从来离不开同坊手足配合，一人扯风箱定火势，一人执铁钳翻胚，主锤匠师掌心轻贴黑石炉身，随地火搏动调匀呼吸与落锤节律，使酷烈火气转为绵长臂力，不灼双目筋骨。坊规立有器圣锻兵问志契：举锤前必自问此器为何而铸、护何信诺，唯心正手稳者能驯服炉火；心怀贪婪暴戾或欲借器欺弱之人强行运诀，地火当即逆涌扑面。外客进门卸兵，在留名铁砧前诚心呈明铸造本志，经掌炉长老点头后可入侧炉观摩引火定韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "grade": "xuanfa",
+        "practice": "筑基中期于地火炉前立明锻兵本志，以掌心感测地脉起伏合入呼吸，与同炉搭手共定鼓风、落锤与冰髓淬火三段节律。",
+        "effects": [
+          "借地火脉动省去大半灵力耗损，令重锤落点沉稳均匀、杂质易出",
+          "锤锻而成的灵材器胚温润少暗裂，更能承接繁复铭纹",
+          "长年居于高温炉坊亦能护住双目与心脉免受燥火灼伤"
+        ],
+        "risks": [
+          "动念贪戾、妒害同门或欲铸凶邪虐器时，地火气脉必逆卷反扑",
+          "强行脱离地火脉眼施展，威力锐减且极耗自身精元"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.xihuang.shenhuo_cheng_bailianfang"
@@ -248,10 +238,7 @@
           "sect.xihuang.shenhuo_bailian_main"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -264,7 +251,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "神火问志养炉诀",
@@ -274,65 +261,48 @@
         {
           "key": "问志养炉诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "百炼养炉诀",
+          "key": "神火养炉诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "神火百炼坊历代大炉主口授的紫金炉底卷录称，丹霞地火深腔最底层埋有一块纪元初年的温灰石芯，每逢大寒子时热脉会短暂放慢半拍。若圣手级炼器师在那一刻运起问志心诀轻叩石芯，可听见地壳深处传来微弱铁鸣，用以测算西荒三百年内地火是否移脉枯竭。历代炉主严令此卷只传接任掌炉一人，免得好事者掘穿火腔招致城毁。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "于神火城百炼大炉坊静坐听地火鼓动三十息，待脉搏与风箱合拍后提锤落砧，每打满百锤停手拂炉问志一次，借余热舒展双臂筋络。",
-        "effects": [
-          "顺应西荒地火天然脉动熔炼灵矿，保留天外玄星陨铁等珍材原有韧性",
-          "在锻胚阶段即可安抚金属暴烈火煞，为日后法宝自然孕灵留出清净坯底",
-          "常年听火养炉令匠师神识稳固，不易被高温燥气乱了分寸"
-        ],
-        "risks": [
-          "离开天然地火脉络或强用死炭代炉时，功法效用折损过半",
-          "锻造者若怀欺诈害人之意强行引火，炉焰当场反噬灼手并令器胚脆裂"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.qianji_sunmao_lingshu_jue",
       "title": "千机榫卯运枢诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.yunzhou_xihuang_chuanwu",
       "faction_id": "sect.xihuang.shenhuo_cloudship_artisan_hall",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 73,
       "realm_visibility": 0,
-      "summary_compact": "神火灵枢机关榫卯院所授中立灵法，炼气后期可分神三缕感知云舟榫卯与水闸受力，稳舟护民而不授攻城杀机。",
-      "content_core": "千机榫卯运枢诀出自西荒丹霞云舟高台船坞的神火灵枢机关榫卯院，承袭上古巧匠重榫卯而轻蛮力的遗风，炼气后期以上的船匠与水工散修皆可拜院研习。此诀讲究分心三用而不乱神：一缕灵识贴住主龙骨听风压，一缕探查榫槽咬合松紧，余下一缕顺着灵石导槽微调平衡舵与压舱配重。万里云舟穿行西荒黑风暴或瀚海乱流时，值守船匠运起此诀，能提前数息察觉哪处木榫吃力过重并即刻换楔加固，避免整艘云舟失衡翻覆。在瀚海诸国，不少修习此诀的匠师也替村镇检修深井风车与暗渠铜闸。院规明禁将此诀改用于连弩攻城器械，违者除名并收回船坞印信，且修习者多专于器械微操，正面斗法并不占优。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.yunzhou_xihuang_chuanwu"
+      "summary_compact": "神火灵枢机关榫卯院所授中立灵法，炼气后期分神三缕感知云舟榫卯与水闸受力，稳舟护民而不授攻城杀机。",
+      "content_core": "神火城东侧赤崖凿出的丹霞云舟高台船坞里，松木刨花与热桐油气味混着沙风四散，万里云舟的巨型龙骨正待岁修校准。驻守船坞的神火灵枢机关榫卯院，常年传授中立灵法「千机榫卯运枢诀」。修士修至炼气后期，便可将神识细析为三缕：一缕贴着船体龙骨察知罡风侧压，一缕顺着轮轴齿榫听辨咬合松紧，一缕直探绿洲深井风车与暗渠水闸的水力起伏，于毫厘之间预见裂纹与卡顿。此诀承边关袍泽同舟守望之念，护的是万里航路与绿洲百姓饮水，院规明令只准用于稳舟、修渠与载货机括，绝不录攻城杀伐弩机。游历者在船坞候船期间，若搭手替换几枚风蚀木销或协理水车校准，老匠师往往乐意指点分神三缕的吐纳诀窍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "practice": "炼气后期静坐木构机括旁，将神识稳拆三缕分别贴合龙骨、榫卯与水风受力点，随器物微震校准松紧，忌分心杂念。",
+        "effects": [
+          "隔壳感知云舟龙骨暗伤、风帆卡榫松动与暗渠水闸渗漏",
+          "突发沙暴或高空乱流中稳住灵枢平衡，避免船体倾覆",
+          "修缮农灌水车与商队机关篷车时落手精准，省工省料"
         ],
-        "factions": [
-          "sect.xihuang.shenhuo_cloudship_artisan_hall"
+        "risks": [
+          "炼气境强行拆识超三缕，立时头晕目眩、经脉空乏",
+          "若借运枢巧技私改攻城杀器，将遭机关院收回匠牌并通告四域船坞"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -345,7 +315,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "千机榫卯运枢诀",
@@ -355,60 +325,48 @@
         {
           "key": "榫卯运枢诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "云舟运枢法",
+          "key": "千机运枢诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "late",
-        "grade": "lingfa",
-        "practice": "闭目双手拆装百枚不同木质的连环鲁班锁，同时以灵识分探三枚悬丝铜铃摆幅，练至分神三缕互不干扰后方上云舟实操。",
-        "effects": [
-          "同步感知大型云舟或水闸机关多处榫卯受力，提前发现暗损并及时稳固",
-          "在强风沙尘中微调平衡灵枢，大幅降低舟体颠簸与灵石空耗",
-          "显著提升农田风车、暗渠闸门等民生巧械的检修精度"
-        ],
-        "risks": [
-          "长时间分神三缕极耗心神，连值两班以上易头晕耳鸣、错判松紧",
-          "纯属器械调校之法，缺乏护身硬功与近身克敌手段"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.yuntie_tingchui_duangu_fa",
       "title": "听锤识铁锻骨法",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.yuntie_shaping_kuangying",
       "faction_id": "sect.xihuang.danxia_meteor_forge_branch",
       "alignment": "zhongli",
       "importance": "B",
       "activation": "keyword",
-      "priority": 62,
+      "priority": 60,
       "realm_visibility": 0,
-      "summary_compact": "丹霞陨铁分坊与西荒铸兵古族合传的炼器体修凡法，借锤震余劲打熬臂骨虎口并听声辨矿疵，重耐力而无爆发杀招。",
-      "content_core": "听锤识铁锻骨法流行于西荒陨铁沙坪护脉矿营与丹霞陨铁分坊，是铁匠学徒与护商修械工常修的炼器入门凡法，炼气初期乃至筋骨健壮的凡人壮汉皆可按图起势。西荒矿营风沙大、陨铁硬，新匠人挥锤半日往往虎口崩血、肘关节发麻。此法教人借铁锤击中红铁后的反弹微震，顺着小臂尺骨导回肩背大筋化去生硬冲力，同时侧耳听铁声清浊辨出矿胚内里藏着的砂眼与细缝。练成之后，匠人挥动三十斤锻锤一整日仍手稳不抖，年过甲子也不生手颤旧病；且工坊每晚收炉必配热盐水浸腕与温泉舒筋。此法只养持久臂力与听音辨疵之能，招式呆板沉重，极少用于江湖比武斗狠。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.yuntie_shaping_kuangying",
-          "loc.xihuang.shenhuo_wenquan_tangjie"
+      "summary_compact": "丹霞陨铁分坊传授的炼器体修凡法，借锤震余劲打熬臂骨虎口并听音辨识星铁暗疵，重耐力而无爆发杀招。",
+      "content_core": "每逢秋分澄霄明，坠星西极漠外缘的陨铁沙坪护脉矿营便开坪发牌，银黑砂砾滩上支起一排排防风铁棚。丹霞陨铁分坊与护商修械所的匠师们，一边按公价收购散修浅采的星尘铁砂，一边把「听锤识铁锻骨法」教给肯踏实挥锤的新手。这是一门纯正的炼器体修凡法，炼气期便可习练：手握熟铁长柄锤反复敲打矿胚，顺势卸开虎口反震，合着吐纳把余劲沿小臂导进肩背筋骨，日积月累熬出一双久挥不颤的稳腕；同时练就一双识铁巧耳，清音绵长为纯铁，闷响带颤则藏着气泡或星煞暗疵。矿棚里人修、凡人铁匠与爱矿的石灵常围砧切磋，全凭手艺平视论交。行商或散修若帮修械所敲验几批驼队断轴，常能换得老匠亲授卸震步法，唯严禁违背只翻表沙不破三尺星纹护脉的铁规。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "炼气期每日挥锤轻击星铁矿胚，借吐纳卸去虎口直冲之力并匀散至双臂肩背，同时闭目听辨清浊回响以识矿脉气泡与星煞。",
+        "effects": [
+          "显著增强双臂耐力与虎口韧性，长时打铁抢修不易筋膜劳损",
+          "凭敲击回音快速剔除陨铁原胚中的隐蔽气泡、裂纹与残余星煞",
+          "为日后修习高阶地火锻器功法打牢筋骨与腕力根底"
         ],
-        "factions": [
-          "sect.xihuang.danxia_meteor_forge_branch"
+        "risks": [
+          "偏重持久稳腕，并无瞬间爆发的克敌重击，切忌盲目与专精体修搏杀",
+          "未先卸劲便急着挥舞超重铁锤，反会震伤腕骨暗留旧疾"
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -421,7 +379,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "听锤识铁锻骨法",
@@ -431,42 +389,46 @@
         {
           "key": "听锤锻骨法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "识铁锻骨法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "每日持木柄生铁锤轻敲熟铁坯千下，体会震劲沿臂骨回流肩背而不滞留腕节，收工后以温热盐水洗敷虎口半刻。",
-        "effects": [
-          "卸除常年挥锤反震暗伤，令双臂筋骨耐劳且老而手稳",
-          "凭锤音清脆或沉闷辨别陨铁、寒钢内部砂眼与夹渣位置",
-          "凡人匠徒亦可借此夯实体魄，为日后引气入体预留厚实筋骨"
-        ],
-        "risks": [
-          "发力节奏沉缓单一，并无克敌制胜的轻灵步法与奇袭招数",
-          "若图省事省略收工温敷，久而久之腕骨仍会僵硬发酸"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.tianji_suanchou_guiyuan_jue",
       "title": "天机算筹归元诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.xingguan_cloud_peak",
       "faction_id": "sect.dongcang.tianji_xingzhen_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 85,
       "realm_visibility": 1,
-      "summary_compact": "东苍天机星阵阁星观主坛镇阁推演道法，筑基后期可拨青竹算筹合浑天仪星度推算大阵与天时，严守算势不窥私隐之戒。",
-      "content_core": "天机算筹归元诀是东苍星观云峰天机星阵阁主坛的根本推演道法，须筑基后期以上且心算无误、立下不私布杀阵誓约的正式阵师方能受传。修习者手拨三十六枚素漆青竹算筹，令灵识与主坛九座浑天仪星度互印，在脑海化出纵横九宫阵图，推演二十四灵节气寒暑盈缩、大江潮汛涨落及仙城护城大阵的暗弱节点。同阶阵师借此诀校勘古阵，往往比肉眼逐纹排查快上数倍，也能提前半季预判风雹旱涝、通知四域凡国开渠防灾。天机阁历代阁主对此诀定下两道铁戒：只算天时地脉与公器大势，绝不替权贵窥测他人私隐与宿命姻缘；每次动用全神推演跨域异象后，阵师须封筹静卧三日饮淡茶养神，强行连算必致鬓发早白、神识枯耗。",
+      "summary_compact": "东苍天机星阵阁星观主坛镇阁推演道法，筑基后期拨青竹算筹合浑天仪星度推算大阵与天时，严守算势不窥私隐之戒。",
+      "content_core": "东苍青冥剑域与千镜水国交界的高崖之上，星观云峰常年松风清冽，峰顶九座铜铸浑天仪缓缓随星度流转，映在澄明如洗的星水镜池里。「天机算筹归元诀」正是天机星阵阁主坛镇阁的中立道法，筑基后期方可领受青竹算筹入门。起算时，阵师临池展案，十指翻飞拨动温润竹筹，将浑天仪垂落的星轨度数、四域灵潮盈缩与护城大阵的损耗步步归拢，化繁复天时为清朗筹局，供节气推演院编纂二十四灵节气历与防灾阵录。阁中传法立下铁戒：算天时地势而不窥个人私隐，推大阵生门而不演险恶杀机；正魔两道纵有道争，在星观云峰皆须卸兵而坐、互敬风骨，妄图借算筹暗算劲敌者筹局必乱。外客若携一卷亲历山川水文实录上峰换问晴雨星象，往往能得见执事临池起算的清雅仪轨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "grade": "daofa",
+        "practice": "筑基后期手持三百六十根老青竹算筹，临浑天仪或星水盘逐层演布星度、灵潮与地气消长，反复收束归元以求大势明朗。",
+        "effects": [
+          "精准推演未来数季的灵潮起伏、海汛晴雨与护城大阵薄弱处",
+          "布设或修补大型防灾阵法前，可先行在筹案上查出灵力淤塞死结",
+          "梳理错综线索时迅速剥离杂音，看清多方局势的自然走向"
+        ],
+        "risks": [
+          "严禁用来窥探他人私隐或测算暗害同道之计，违戒者轻则神识反噬昏沉，重则被阁中收回算筹",
+          "单次推演跨度越长越耗心血，强行穷算天命变数会令白发早生、寿元暗损"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.dongcang.xingguan_cloud_peak"
@@ -475,10 +437,7 @@
           "sect.dongcang.tianji_xingzhen_main"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -491,7 +450,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "天机算筹归元诀",
@@ -501,66 +460,48 @@
         {
           "key": "算筹归元诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "天机推演诀",
+          "key": "天机归元诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "星观主坛最深处密阁藏有一套三枚缺角黑檀暗筹，唯大乘以上阁主独掌。据阁中绝密星历残签所载，每遇万年将满前夕，若将常规青竹筹与黑檀暗筹并排入局，九宫西北隅必现一格无星白空，指向天外异潮逼近五域外缘的微弱时差。此法严禁写入外院讲义，唯防谣言惊扰四域民生。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "late",
-        "grade": "daofa",
-        "practice": "每夜亥时对星观浑天仪静拨青竹算筹三百六十转，将星位偏角折算为灵气盈亏数，待心盘自生九宫明纹后方可入阵实推。",
-        "effects": [
-          "推演节气灵汐偏流与风雹旱涝，辅助各地提前修缮护城防灾大阵",
-          "迅速定位大型护山阵与跨城传讯阵的灵纹淤塞与暗伤阵眼",
-          "极大磨砺阵师心算与神识条理性，减少布阵刻纹时的失误"
-        ],
-        "risks": [
-          "强行连续推演跨域大势会剧烈透支精血神思，未静养满三日则易神识刺痛",
-          "若违背阁戒私算他人心念私隐，算筹灵脉反震导致自身心算错乱数月"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.dongzhu_jieqi_kanzhen_fa",
       "title": "二十四气勘阵诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.dongzhu_branch_courtyard",
       "faction_id": "sect.dongcang.tianji_dongzhu_branch",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 70,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "天机星阵阁东竹别院所传农水与文脉勘阵灵法，循节气寒暑校验水闸与护城阵纹，专司修补疏导而不录杀阵法门。",
-      "content_core": "二十四气勘阵诀是东苍青溪书城东竹别院常年面向散修阵徒与地方水官开放的中立灵法，炼气中期即可上手。东苍水网密布、稻田连片，护城防涝阵与农田水闸阵常因梅雨涨水或霜降热胀冷缩而松动。此诀教人踏步丈量阵基，将二十四灵节气的冷暖湿燥折合成石桩沉降与灵石耗损账目，只需几滴封阵素玉粉与一支青竹勘尺，就能查出哪一段导灵暗渠被树根顶歪、哪块阵石灵气外泄。别院讲席明言：此诀专修民生护阵与书院防潮避火禁制，不含一笔攻伐困杀之纹。若阵徒妄想借此反推宗门护山杀阵强行破门，勘尺灵纹遇杀伐煞气即刻自断，绝不助长偷袭盗阵之风。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.dongzhu_branch_courtyard",
-          "loc.dongcang.qingxi_book_city"
+      "summary_compact": "天机星阵阁东竹别院所传农水与文脉勘阵灵法，循二十四节气校验水闸与护城阵纹，专司修补疏导而不录杀阵。",
+      "content_core": "东苍扶风青原东侧翠竹沙沙作响，穿进卸兵竹门便是天机星阵阁东竹别院，院中石凳棋坪敞开迎客，常有青溪书城学子与邻村老农来此讨水文历书。「二十四气勘阵诀」是别院广传的中立灵法，炼气期即可习得。全诀无半点奇诡招数，只紧扣二十四节气的寒暑湿燥：雨水前查稻田水闸基石有无暗隙，梅雨季探书城文脉护阵是否受潮泄灵，霜降前给沿海渔村的避风灯塔补刻防冻阵纹。阵师手执一柄刻满节气刻度的老竹尺，指尖贴着青石苔痕走过，便能听出灵脉堵塞与泥沙暗蚀的细响，再以疏导修补化险为夷，全篇绝不收录半式伤人杀阵。每逢朔望抄送晴雨潮历前，外客若随别院阵师沿溪巡检一趟水闸，常能获赠手抄勘阵简诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "practice": "炼气期持节气竹尺沿堤坝、水闸与护城石基缓步巡行，借浅层灵识对照当令温湿查验阵纹耗损，以疏导替强堵。",
+        "effects": [
+          "提前察觉农田水闸、文脉护阵与城防阵基随节气更替出现的暗裂",
+          "无需推倒重布，便可顺着当令水土气机修补小范围防涝抗旱阵纹",
+          "结合东竹别院潮历，能为沿海渔村与商船准确推校风潮避险之期"
         ],
-        "factions": [
-          "sect.dongcang.tianji_dongzhu_branch"
+        "risks": [
+          "专司民生防灾与检修，遇到蓄意破坏的攻伐大阵时仅能预警而难硬破",
+          "若图省事跳过实地踏勘、仅凭旧历照抄补阵，极易在汛期失灵"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -573,7 +514,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "二十四气勘阵诀",
@@ -581,62 +522,50 @@
           "weight": 1
         },
         {
-          "key": "东竹勘阵诀",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "节气勘阵法",
+          "key": "节气勘阵诀",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "东竹勘阵诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "逢立春、夏至、秋分、冬至四时交接日，持青竹勘尺沿水闸或书城护阵外缘步测灵压差，记录湿寒损蚀并比对别院历年旧账。",
-        "effects": [
-          "快速查出农田水闸阵、书库防潮阵与坊市照明阵的暗裂与泄灵处",
-          "按节气寒暑预先调节阵基灵石配额，省却四成无谓耗材",
-          "手势简洁低耗，炼气期散修即可独立承接城镇日常护阵巡检生计"
-        ],
-        "risks": [
-          "遇带杀伐威压的宗门大阵或古战场残杀阵时，灵识探针会自行回缩失效",
-          "若误用他域节气表套算东苍水阵，极易把梅雨泄洪口调窄致田埂积水"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.xingpan_buju_ningxin_jue",
       "title": "星盘落子凝神诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.xingguan_cloud_peak",
       "faction_id": "sect.dongcang.tianji_xingzhen_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 70,
+      "priority": 75,
       "realm_visibility": 2,
-      "summary_compact": "天机星阵阁棋社与金丹期阵师共修的养神玄法，借十九路黑白棋局梳理杂念，稳住刻阵落手准度，忌逞胜斗狠。",
-      "content_core": "星盘落子凝神诀在东苍天机星阵阁与东竹别院开放棋社间极受欢迎，原是高阶阵师为缓解长年刻录繁密灵纹所致心烦手颤而创的养神玄法，金丹初期修习最见功力，筑基后期亦可浅尝。修习者以黑白玉子在十九路榧木盘上自弈或与棋友慢谈对坐，每一落子皆将胸中零碎杂念压作一子安放棋格，不争边角虚势，唯求全盘气眼疏朗通畅。练得纯熟的阵师或炼器刻纹师，纵使置身喧闹坊市或风雨甲板，提笔刻阵仍能指稳气平、一气呵成。不过此诀成在平心、败在好胜：若修习者遇上棋风凌厉的对手便动真火争输赢，原本归位的杂念会顺着胜负执念倒翻而起，反教当夜打坐心神浮躁难安。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.xingguan_cloud_peak",
-          "loc.dongcang.dongzhu_branch_courtyard"
+      "summary_compact": "天机星阵阁金丹阵师与棋社共修的养神玄法，借十九路黑白棋局梳理杂念，稳住刻阵落手准度，最忌逞胜斗狠。",
+      "content_core": "星观云峰的观云廊下摆着几方青石棋坪，云雾拂过石面，黑白云子落盘时清脆叮当，久久不散。「星盘落子凝神诀」是天机星阵阁棋社与金丹期阵师共修的中立养神玄法。金丹修士刻录繁复大阵或推演漫长天机时，神识最怕细微杂念扰动，差之毫厘便令整盘阵图功亏一篑。习此诀者以十九路棋盘拟作山河脉络，置一隅输赢于度外，每落一子便随气息收束一分浮念，看清全盘疏密与四时留白，令神识细凝如针、落腕沉稳如石。法诀最重惜物怀山河的静气，一旦下棋逞胜斗狠、存心将对手逼至绝境，气机立现尖锐燥意，反损养神之功。外客登峰时若愿在棋坪静静对弈半局、输赢不形于色，守坪棋师常会顺手点拨几式落子凝神的呼吸法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期于十九路黑白棋局前缓息落子，一呼观全盘山川疏密，一吸敛去杂念，借棋势留白驯养神识准度与腕力定性。",
+        "effects": [
+          "大幅提升金丹神识的凝练度，刻画微细阵纹与阵盘接缝不易偏移",
+          "长时操持天机算筹归元诀后对弈一局，可迅速抚平神识疲惫",
+          "遇突发变故时仍能保持平视全局的从容心境，减少误判"
         ],
-        "factions": [
-          "sect.dongcang.tianji_xingzhen_main"
+        "risks": [
+          "心生好胜执拗或刻意争杀棋形，气机反趋躁烈而致心神耗损",
+          "唯重静守定手，对直接增强法术破坏力并无助益"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -649,7 +578,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星盘落子凝神诀",
@@ -659,56 +588,48 @@
         {
           "key": "落子凝神诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "星盘凝神诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "每日刻阵前于十九路棋盘静摆旧谱三十手，落子呼气、提子吸气，将纷乱思绪逐一安顿于棋盘方位后再收盘动工。",
-        "effects": [
-          "迅速抚平繁复制阵、刻符或炼器前的急躁杂念，提升精细落手稳度",
-          "增强神识在嘈杂环境中的抗扰能力，不易因外声惊动而毁坏半成品阵盘",
-          "与同道慢弈切磋时可温润神魂，舒缓金丹期长年闭关积攒的滞闷"
-        ],
-        "risks": [
-          "严忌在棋局中动气争胜，一旦胜负心过重，神思反遭滞气反缠",
-          "并无护体真元增幅，遇外敌突袭仍须靠自身其余防身法门应对"
-        ]
-      }
+      ]
     },
     {
       "id": "art.global.baiyi_jianqi_pingzhen_fa",
       "title": "百艺鉴器平心法",
+      "category": "art_technique",
       "region": "global",
       "location_id": "wy-v07-geo-002",
       "faction_id": "sect.global.hundred_arts_evaluation_guild",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 74,
+      "priority": 76,
       "realm_visibility": 2,
-      "summary_compact": "五域百艺联合评鉴行会公证师专修中立玄法，以平直极细灵识验看丹器阵盘成色与暗伤，不留私印以保公允。",
-      "content_core": "百艺鉴器平心法由三技艺祖庭与两雅宗联手编定，专授五域百艺联合评鉴行会及圣手公证院的执事公证师，须金丹中期以上且无宗派门户私怨者方可承传。修习此法须先敛尽自身灵压与属性偏性，将灵识抽成细若春蚕吐丝的一线平流，轻掠送检的丹药纹路、法宝器魂或阵盘基石。灵识过处如清水照石，既能明察丹心有无掺假催熟、兵胚内里是否藏裂、器灵是否心甘情愿认主，又绝不在器物上留下半点属于公证师自己的神念烙印，以免玷污人家本命法宝的清净灵性。此法纯为鉴真护公而设，绝不可用来强行抹除他人认主印记；若公证师收受贿赂、明知器物有瑕却刻意歪曲鉴词，自身平心灵识会当场生浊，半年内无法再准确辨物。",
-      "bind_json": {
-        "locations": [
-          "wy-v07-geo-002",
-          "loc.dongcang.canglan_immortal_city"
+      "summary_compact": "五域百艺联合评鉴行会公证师专修中立玄法，以平直极细灵识验看丹器阵盘成色与暗伤，撤识不留私印以保公允。",
+      "content_core": "昆仑天墟问道原上，五域百艺联合评鉴行会主理丹、器、阵、符诸艺尊号考评与器物定档，长案之上总摆着素帛托盘与清露洗尘碗。「百艺鉴器平心法」便是行会公证师代代必习的中立玄法，金丹期方可修成。施法时，修士须先平复好恶，将金丹灵识拉成一缕不偏不倚的极细清丝，轻拂过丹丸釉面、兵刃铁纹或阵盘卡榫，只细辨火候火色、灵材真伪与内藏暗伤；验毕即撤，绝不在器物中留存半缕私印，既不沾污器主本命灵韵，亦不窥探炼制独门密法。行会规矩讲求彼此平视、公允如双星清辉，公证师若暗收厚礼或偏袒旧交，灵识自会偏折失明，反倒漏看显眼裂纹。游历者携奇珍古器赴问道原验真时，若能据实报明来历、言行持平，常可向当值公证师请教几手辨疵眼力，甚至考领见习鉴器木牌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹期净手静息，将灵识抽直如丝缓缓掠过待验丹器阵盘表里，只辨灵材成色、火候深浅与结构暗伤，查毕彻底收归气海不留私印。",
+        "effects": [
+          "准确辨别丹药残毒、法器暗裂、阵盘虚接及以次充好的伪造灵材",
+          "验看他人本命重器时不引发器灵排斥，也不留痕迹损及原器灵韵",
+          "为五域坊市大宗易物与百艺尊号考评提供公允可信的定档依据"
         ],
-        "factions": [
-          "sect.global.hundred_arts_evaluation_guild",
-          "sect.global.notary_nine_sages_court"
+        "risks": [
+          "心存私偏、贪贿徇情时平直灵识即生偏折，所断结果尽数失准",
+          "面对遮蔽天机的上古奇物强行深探，极易震伤灵识眉心"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -721,7 +642,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "百艺鉴器平心法",
@@ -731,47 +652,46 @@
         {
           "key": "鉴器平心法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "公证平鉴法",
+          "key": "百艺平心法",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "jindan",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "在行会静室面对百件真赝混杂的凡器与灵器盲验，要求灵识掠过三息即报材质与暗伤，且事后以测念镜复查器面无残留私印。",
-        "effects": [
-          "无损辨明丹药成色、法宝暗裂、阵盘真伪及器灵苏醒意愿",
-          "灵识极净无残留，探查他人本命器物时不引器魂排斥反感",
-          "为五域百艺六重尊号考评与公平交易提供可信度极高的现场鉴证"
-        ],
-        "risks": [
-          "无法用于破除强敌护体禁制或强夺器物控制权",
-          "若公证师徇私枉断、违背平心誓约，平鉴灵识立时浑浊失准"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.yunshang_chuandeng_tongqi_jue",
       "title": "云裳传灯同契诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "wy-v07-geo-006",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 84,
+      "priority": 86,
       "realm_visibility": 1,
-      "summary_compact": "东苍云裳倾心阙镇院清雅传灯道法，须双方清醒自愿执灯对坐，温润灵息相映疏解灼身与结霜，稍存勉强即自行散诀。",
-      "content_core": "云裳传灯同契诀是东苍南陲青冥云嶂暖谷云裳倾心阙的镇院中立道法，筑基初期以上即可修习，专供真心相契的道侣、生死知己或正魔互助的同道共参。起诀之时，两人衣冠整洁、共点一盏青瓷暖灯对坐煮茶，各自将一缕温润真气悬于身前灵台三寸之外，不强侵对方经脉，只借灯影相照令寒暖互济：正道久修冷僻功法而现道心结霜者，可得一分人间温热回春；魔道炽烈执念翻涌而染心火灼身者，亦能借清冽定力收束躁焰。全诀成败全系双向诚意与清醒自愿，只要任何一方心存犹疑、敷衍、算计或稍有胁迫之意，灯前灵息立刻自行涣散，根本无法成契，更绝无夺人修为或损人根基之可能。历来五域之中，不少跨阵营知己皆在倾心阙借此诀稳住失衡道心。",
+      "summary_compact": "东苍云裳倾心阙镇院清雅传灯道法，须双方清醒自愿执灯对坐，以温润灵息相映疏解灼身与结霜，稍存勉强即自行散诀。",
+      "content_core": "东苍南陲青冥云嶂暖谷终年花影温润，云裳倾心阙红尘礼乐院的临溪轩内，常悬一盏盏素纱灯笼。「云裳传灯同契诀」乃倾心阙镇院中立道法，筑基期方可起修，不取丝毫采摄之径，专以灯映灯、相照护道见长。运诀唯一铁律，是双方皆须神智清醒、灵台自愿：二人隔几对坐，各执一盏素纱柔灯，先辨彼此心火本色与冷暖深浅，再随匀缓呼吸放出温润灵息在灯晕间交映，将过旺燥热导为平和暖意、把凝滞孤寒化为轻雾，有效疏解心火灼身与道心结霜初候。法诀自带护心禁制，只要有一方稍感不适、犹疑或被强迫，灯焰立时低落，灵息当场自散。跨阵营道侣或同生共死的挚友共赴暖谷求证传灯盟誓时，可请执灯执事从旁调音引灯，领悟这份平视相惜的温润节奏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "grade": "daofa",
+        "practice": "筑基期须由双方清醒自愿、各执素纱灯隔几对坐，辨明彼此心火色泽与冷暖后缓放温润灵息互映，以和调代替相夺。",
+        "effects": [
+          "温和疏解心火灼身燥热与道心结霜沉寒，稳固双方灵台清明",
+          "长情道侣或挚友共修时能令脉息相安，减缓破境前后的心绪震荡",
+          "全程平等互映，绝不掠夺对方半分修为，亦无任何主从束缚"
+        ],
+        "risks": [
+          "但凡有一方心存勉强、欺瞒或神智不清，灯气立断并自行散诀，强催反令双灯熄灭伤神",
+          "心火色性未辨清便胡乱并息，易使轻寒轻热交错滞胸，须先饮温茶歇息"
+        ]
+      },
       "bind_json": {
         "locations": [
           "wy-v07-geo-006"
@@ -780,10 +700,7 @@
           "sect.dongcang.yunshang_qingxin_main"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -796,7 +713,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "云裳传灯同契诀",
@@ -806,43 +723,19 @@
         {
           "key": "传灯同契诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "云裳同契心法",
+          "key": "云裳同契诀",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "倾心阙内阁密藏的素绢初稿记载，此诀创制原意源自数千年前一对分属剑宗与魔殿的道侣在北疆风雪夜共守孤灯的亲身经历。素绢尾页留有一段未外传的暗谱，言明若两位化神以上强者以至诚不悔之心行传灯同契，灯焰可短暂映出对方未曾言说的旧岁创痕，故历代阙主唯恐浅交者误窥人痛，将此段锁入内室不授外客。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "daofa",
-        "practice": "择清净暖室共置青瓷长明灯一盏，双方心平气和对坐品茗，各自引出三分温润真气于灯晕外围缓行周天，呼吸相和而不互夺经脉。",
-        "effects": [
-          "温和疏解正道道心结霜与魔道心火灼身初期失衡，稳固神台清明",
-          "在不损耗任何一方本源的前提下，令双向自愿的知己或道侣灵息互润、默契渐深",
-          "可作为跨阵营盟誓与道侣相守仪式的清雅见证心法"
-        ],
-        "risks": [
-          "极度依赖双方清醒自愿与坦诚相待，稍有伪装、勉强或私心即自动散功",
-          "若强行替已陷重度狂乱神智不清者起诀，施诀者自身极易遭对方失控火煞反燎"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.tinglei_xuxin_shuyun_fa",
       "title": "听泪拭尘疏郁法",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "wy-v07-geo-006",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
@@ -851,20 +744,27 @@
       "activation": "keyword",
       "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "云裳倾心阙听泪轩执事专修的宽慰疏心灵法，借温茶水汽与缓拍气息安抚痛失故人的郁结胸臆，不窥隐私亦不删记忆。",
-      "content_core": "听泪拭尘疏郁法是东苍云裳倾心阙听泪轩执事接待失意游子与悼念故人者的常备中立灵法，炼气中期以上且善倾听者即可研习。来听泪轩寄存旧物或静坐落泪的修士，多因师友陨落、旧诺未酬而胸口憋闷、气海凝滞。执事斟上一盏温热素茶，指尖轻抚茶盘边缘放出极柔的安神微震，让茶香随缓和呼吸沁入客人的膻中穴，替对方卸去哽在喉头的酸涩紧绷，教人能平平稳稳地哭出来或把心事讲完。此法恪守三条底线：只安气脉，不探识海隐私；只化胸中淤滞，绝不擅自抹除客人珍视的悲喜记忆；若客人不愿开口，执事便只静静添茶陪坐半炷香，绝不多问一句。",
-      "bind_json": {
-        "locations": [
-          "wy-v07-geo-006"
+      "summary_compact": "云裳倾心阙听泪轩执事专修的宽慰疏心灵法，借温茶水汽与缓拍气息安抚郁结胸臆，不窥隐私亦不删记忆。",
+      "content_core": "云裳倾心阙听泪轩背竹临溪，檐下终年挂着木牌，代五域来客保管亡故师友留下的残佩、旧简与半截断笛。轩中执事专修的中立灵法「听泪拭尘疏郁法」，炼气期即可入门，专为抚平痛失故人或久历征战后的胸臆郁结。施法时无需掐繁复印诀，执事只取暖谷泉水慢焙一壶新茶，将轻柔灵息融进袅袅茶雾与如檐雨滴落的缓拍呼吸里，陪来客安坐半个时辰，使堵在胸口的闷气随着温水入喉慢慢松泛。此法极守敛火体面律：绝不探入对方识海窥探私隐，也绝不强行抹去刻骨回忆，只让人带着怀念重新喘得过气。游历者若曾往听泪轩寄存故人信物，或在轩廊陪饮半盏疏郁清茶，常能学得一两手安抚同行倦客的温润节拍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "lingfa",
+        "practice": "炼气期借煮茶蒸腾水汽与慢于常人的吐纳拍节铺开温润灵息，轻顺来客胸臆滞气，严守不触识海、不问私隐的体面边界。",
+        "effects": [
+          "有效舒缓痛失故人、远行思乡或久战归来引发的胸闷郁结与夜不能寐",
+          "协助情绪剧烈翻涌的修士重新收拢外露心火，恢复从容体面",
+          "绝不损及受助者任何过往记忆，亦不会留下依赖心瘾"
         ],
-        "factions": [
-          "sect.dongcang.yunshang_qingxin_main"
+        "risks": [
+          "若执事心存好奇借机探窥对方记忆私隐，温润茶息立转阴冷，反令来客心防尽闭",
+          "仅适用于抚慰日常郁结与悲伤，难以根治深重魔障或高阶神识创伤"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -877,7 +777,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "听泪拭尘疏郁法",
@@ -887,59 +787,48 @@
         {
           "key": "拭尘疏郁法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "听泪轩疏心法",
+          "key": "听泪疏郁法",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "先在暖谷茶亭静听雨打芭蕉与沸水轻响，练就平稳低缓的掌心灵韵，再以温茶水汽为媒演练疏解膻中闷气之法。",
-        "effects": [
-          "缓和哀伤过度或执念郁结引起的胸闷气逆，防止情绪剧烈起伏震伤经脉",
-          "在完全尊重对方边界的前提下营造安稳氛围，助人理清积压心结",
-          "施法者自身亦能借此洗净听闻太多哀思后沾染的沉郁之气"
-        ],
-        "risks": [
-          "纯属宽慰调息小法，对战斗伤势与剧毒侵蚀无直接疗效",
-          "若施法者缺乏自守定力、连日接诊却不独处散心，易将客人的悲绪积入己身"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.nizhang_xiumu_yangyi_jue",
       "title": "霓裳拂袖养仪诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "wy-v07-geo-006",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
       "alignment": "zhongli",
       "importance": "B",
       "activation": "keyword",
-      "priority": 64,
+      "priority": 60,
       "realm_visibility": 0,
       "summary_compact": "云裳倾心阙外院红尘礼乐身法凡法，以广袖回风合步履吐纳，宴席可献雅舞，冲突时柔帛卸力护人而不伤来者。",
-      "content_core": "霓裳拂袖养仪诀是云裳倾心阙外院弟子入门必修的红尘礼乐身法与吐纳凡法，炼气初期便可修习。此诀讲究身姿舒展而不浮媚、步履轻捷而不轻挑，将日常行礼、斟茶、执扇与长袖回转纳入周天吐纳，令弟子举手投足自带温润从容的气度。逢岁灯夜或五域雅集，弟子运起此诀起舞，衣袂带风而灯烛不摇；若是仙城茶楼或渡口突发酒客拔剑争执，修习者广袖一卷一拂，便能借柔韧旋劲将失手劈来的锋芒引偏半尺，稳稳护住身旁凡人童叟，既化解一场流血纠纷，又不震伤出手者经脉。因全篇以柔克刚、只卸不攻，遇上修为高出两境的硬派体修直扑而来时，单凭广袖柔劲难以久撑。",
-      "bind_json": {
-        "locations": [
-          "wy-v07-geo-006"
+      "content_core": "云裳倾心阙外院的杏花长廊下，每逢晴日总有年轻弟子着宽袖素衫随竹笛移步，衣袂卷起落瓣却不惊扰阶前饮茶的客人。「霓裳拂袖养仪诀」正是外院面向红尘俗客与入门弟子传授的礼乐身法凡法，炼气初境即可习练。这门身法脱胎于五式传灯古礼的迎送仪轨，以步履轻重配合广袖回风，平日雅集灯会时执扇起舞，既展清雅风仪，也能舒活周身筋络；倘若茶楼酒肆骤起醉汉推搡或器物坠落，习者旋身拂袖，便能借柔韧帛风层层裹卸冲劲，把身旁孩童与器皿护得安稳，来者却只觉撞上一团温厚春风，毫发无损。外客赴暖谷茶席或花朝雅集时，只要举止守礼不失仪态，外院乐师往往乐意指点三式日常稳步卸力的袖诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "grade": "fanfa",
+        "practice": "炼气初境着宽幅素袖随笛声竹拍练步，步落腰沉、袖转引风，把直冲蛮力化作弧线缓卸，重端庄气度与护人分寸。",
+        "effects": [
+          "雅集礼乐场合中舒展仪态，久立行礼亦不觉脚踝腰背僵乏",
+          "遇突发推搡、飞盏或跌撞时以柔袖卸开力道，稳妥护人而不伤来者",
+          "身法轻灵无声，在拥挤坊市穿行时能从容避让而不惊扰行人"
         ],
-        "factions": [
-          "sect.dongcang.yunshang_qingxin_main"
+        "risks": [
+          "全靠柔帛顺势卸劲，面对重兵利刃正面硬劈时绝不可徒袖格挡",
+          "若心怀轻慢借身法戏耍他人，步气虚浮反而极易失衡扭伤"
         ]
       },
-      "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -952,7 +841,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "霓裳拂袖养仪诀",
@@ -962,54 +851,48 @@
         {
           "key": "拂袖养仪诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "霓裳养仪诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "于晨雾庭院身着宽袖素袍绕花灯行步，先练回旋拂袖而灯火纹丝不动，再与同门以竹杖轻试卸力借势之巧。",
-        "effects": [
-          "令步履身姿轻盈从容，长时间酬酢行走仍气息匀称",
-          "以广袖柔劲偏折突发刀剑寒芒，在闹市冲突中无伤护住周遭旁人",
-          "在节庆礼乐雅舞中稳控衣袂与周身微风，气韵清雅不流俗艳"
-        ],
-        "risks": [
-          "纯重卸力护持而无破甲伤敌后手，难以独自压制铁心搏命的强敌",
-          "若在狭窄杂乱无法舒展步幅的坑道施展，柔劲回旋大打折扣"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.yunshang_dukou_wenxin_jue",
       "title": "烟波渡口温心诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.yunshang_ferry_landing",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 71,
+      "priority": 75,
       "realm_visibility": 2,
-      "summary_compact": "云裳倾心阙南蛮渡口分院所传中立玄法，金丹初期可借江潮拍岸节律调柔脉息，解湿瘴烦躁、安抚远行重逢道侣心神。",
-      "content_core": "烟波渡口温心诀是云裳倾心阙派驻南蛮云裳渡口的接引长老结合南疆江雾潮声所悟的中立玄法，须金丹初期以上方能得其神髓。南蛮雨季湿热难当，远道而来的四域旅人或久别重逢的道侣常因水土不服、风尘奔波而脾气焦躁，甚至为半句口角伤了多年情分。此诀教人立于渡口画亭听江浪三涌三退，将体内急促燥热之气顺着潮音节拍引归丹田温润之境，既能隔开南疆湿瘴黏腻，又能替身侧同行之人稳住浮躁心脉。在渡口暂歇的跨阵营挚友，常借此诀清谈一夜化解数载隔阂。唯此诀全靠柔和导引，面对突袭而来的狂暴妖兽或硬派刀修时无法以力抗衡，须仰赖护身法宝或同伴策应。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.yunshang_ferry_landing"
+      "summary_compact": "云裳倾心阙南蛮渡口分院所传中立玄法，金丹初期借江潮拍岸节律调柔脉息，散去湿瘴烦躁并安抚远行重逢道侣心神。",
+      "content_core": "灵渊翠江支流折往青冥云嶂暖谷的拐弯处，桃杏压枝、木桩听浪，云裳倾心阙渡口的临水茶亭每到暮色便挑起一排柔黄纱灯，花茶香伴着古琴清韵迎候倦客，唯禁失仪动武。「烟波渡口温心诀」是分院专传的中立玄法，承总院传灯温润之理，须金丹初期方能运熟。南蛮湿热瘴雾易令远行修士心头焦躁，久别重逢的道侣相见时亦常因悲喜交集触动灼身或结霜初兆；修此诀者临江倚栏，合着江潮拍打渡口木桩的起落节拍调柔丹田脉息，以温热灵流逐散四肢湿瘴烦郁，再依寒热征候缓抚心绪，令奔波千里的行者重归安稳。凡卸兵泊舟歇脚的金丹修士，若替茶亭校准江畔灯柱或留下一段故乡琴曲，亭中执事常会赠一页潮律温心简谱供沿途参修。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "jindan",
+        "grade": "xuanfa",
+        "practice": "金丹初期临江听潮，以潮水拍岸三起三落之律引领丹田温息循脉缓走，先辨寒热征候再调湿瘴烦躁与重逢激荡之心。",
+        "effects": [
+          "快速化开南蛮长途跋涉积聚的湿瘴烦闷，恢复金丹灵力流转顺畅",
+          "于久别重逢或临别之际安抚道侣与挚友心神，防止早候灼身与结霜滋生",
+          "在江雾迷蒙的渡口水路中稳住耳目灵觉，减少行舟晕眩疲累"
         ],
-        "factions": [
-          "sect.dongcang.yunshang_qingxin_main"
+        "risks": [
+          "若灼身或结霜已入中晚重症，不可单靠温心诀硬压，须急送倾心阙总院或百草谷分症施救",
+          "在旱漠无水之地强行闭目拟潮运诀，事倍功半且易生干渴燥火"
         ]
       },
-      "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
-      },
+      "bind_json": {},
+      "match_json": {},
       "recursion": "normal",
       "group_key": null,
       "group_priority": 0,
@@ -1022,7 +905,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "烟波渡口温心诀",
@@ -1030,55 +913,52 @@
           "weight": 1
         },
         {
+          "key": "渡口温心诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
           "key": "烟波温心诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "傍晚潮涨时面江静立，以吐纳合江浪拍岸三起三落之声，在胸腹之间凝出清凉匀净的水汽灵环驱散闷燥。",
-        "effects": [
-          "在湿热多瘴的南蛮水域保持心神清凉，减轻远途舟车积郁的烦躁",
-          "以温润水韵灵气轻护身旁道侣或挚友，平复久别重逢或争执后的气血波动",
-          "有助于金丹修士在旅途中维持平稳吐纳，不因水土转换而灵力滞涩"
-        ],
-        "risks": [
-          "攻守两端均偏柔弱，遇强敌正面强攻时难以独力脱身",
-          "若在极度干旱的西荒大漠远离水源处强运，消耗灵力会比临水时多出近半"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.hongchen_liangyi_heming_jue",
       "title": "红尘双璧和鸣诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "wy-v07-geo-006",
       "faction_id": "sect.dongcang.yunshang_qingxin_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "keyword",
-      "priority": 79,
+      "priority": 86,
       "realm_visibility": 3,
-      "summary_compact": "云裳倾心阙高阶中立仙法，元婴初期以上且长岁相守的道侣或生死知己方能共参，万里隔空可借半枚玉佩互赠定力。",
-      "content_core": "红尘双璧和鸣诀是云裳倾心阙藏于内阁最高层的清雅合道仙法，绝非新婚燕尔或一时意气者所能触及，必须两位修为皆至元婴初期以上、且历经数十载甚至百余年风雨相守的道侣或生死知己，在彻底摸清彼此脾性短长后方可共参。修成之后，两人全无肌肤相贴之需，哪怕一东一西远隔万里，只要各自佩着曾共沐灯火的半枚传灯玉佩，在一方独面问心煎熬、闭关孤寂或险境惊悸之时，另一方静坐抚玉便能送去一缕澄澈沉稳的心意和鸣，令对方如听熟稔呼唤般稳住元婴道台。此诀最见人间真章，绝不可靠秘药誓咒强维：若岁月流转间两人道心渐行渐远、彼此敷衍冷淡，玉佩和鸣便会在无声处自行渐弱直至断绝，绝不绑缚任何一方自由。",
-      "bind_json": {
-        "locations": [
-          "wy-v07-geo-006"
+      "summary_compact": "云裳倾心阙高阶中立仙法，元婴初期以上且长岁相守的道侣或生死知己方能共参，隔万里借半枚玉璧互赠定力，失信或强求即自散。",
+      "content_core": "红尘双璧和鸣诀藏于东苍南陲青冥云嶂暖谷的云裳倾心阙红尘礼乐院，属元婴初期以上方可参悟的中立高阶仙法。此诀专供相守经年的道侣、并肩守堤共难的生死知己共修，不分正魔出身，只看双方心火是否清亮互信。启诀之日，二人择一块同脉暖玉剖作双璧，于桃花杏雨下的听泪轩对坐品茶，各自吹息温玉三刻，待玉纹生出极淡的梅影便算结鸣。此后各自游历五域，平时全不牵绊彼此气机；若有一人遭遇苦战力竭、心火燥郁或长夜霜气封心，只需指腹轻叩佩玉三声，另一端便觉掌心微温，可隔万里遥渡三成清净定力，伴松风清韵稳住识海。此诀严守双向自愿铁律，倘若日后情义渐淡、心存算计，或一方强欲束缚对方行止，双璧便在袖中悄然凉透，从此不再应声。行客若携倾心之人或过命旧友造访暖谷，既可在听泪轩细观历代跨正魔故人留下的残璧旧录，也能向院中长老求教剖玉定盟之礼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "xianfa",
+        "practice": "择同脉温玉剖为双璧，双方清醒自愿于云裳倾心阙听泪轩对坐温玉三刻，以自身心火微温引玉纹成鸣，此后朝夕贴身涵养而不强牵灵脉。",
+        "effects": [
+          "相隔万里仍可借叩玉三声互渡三成清净定力，及时稳住识海震荡",
+          "能温和冲散正修结霜孤冷或魔修战后躁火，护持灵台不偏",
+          "跨阵营道侣或生死知交并肩遇险时，灵息呼应更易默契补位"
         ],
-        "factions": [
-          "sect.dongcang.yunshang_qingxin_main"
+        "risks": [
+          "若心意生隙、虚言欺瞒或试图借玉锁控对方，双璧即刻失温断鸣且反震指脉",
+          "单次遥渡定力超过三成会令传力一方元婴虚疲三日，须静卧温茶调养"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1092,7 +972,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "红尘双璧和鸣诀",
@@ -1102,42 +982,47 @@
         {
           "key": "双璧和鸣诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "半璧遥渡定力",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "yuanying",
-        "entryPhase": "early",
-        "grade": "xianfa",
-        "practice": "先以长年共修传灯同契诀夯实默契，再各执一剖为二的素玉佩在春秋二分夜遥对同一星度静坐合韵，历九载方成万里和鸣。",
-        "effects": [
-          "相隔数域亦可借半枚玉佩传递平稳定力，助对方熬过元婴以上问心焦灼",
-          "感应彼此心脉是否骤起剧烈失衡，及时传信或赶赴驰援",
-          "不损耗施援者境界修为，仅以真挚心意稳固神魂"
-        ],
-        "risks": [
-          "只传心意定力而不传真元威能，无法替远方同伴直接出手御敌",
-          "双方情意或信任一旦生隙，和鸣自然断绝，不可凭强契或阵法续接"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.zhixing_tongxin_bansheng_jue",
       "title": "织星同心伴生诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "S",
       "activation": "bound",
-      "priority": 82,
+      "priority": 88,
       "realm_visibility": 0,
       "summary_compact": "南蛮织星灵蛊宗根本共生道法，炼气中期以灵息化露相邀星蝶灵蛊自愿落掌同行，严守平等互助，苛待则灵契自解。",
-      "content_core": "织星同心伴生诀是南蛮句芒林织星灵蛊宗星蝶共生院的立宗根本道法，凡心性温和、愿守护林不炼害人毒虫之约的炼气中期修士，皆可在宗门试礼后获授入门卷。与外域坊间流传的阴诡驱虫偏见截然不同，织星灵蛊宗视灵蛊为共赏星月、互护性命的平等伴侣。修习者须先在星蝶银露兰花畔静坐吐纳，将自身灵气化作清甜微暖的花露星尘，摊开空掌静候；唯独性情相投的星蝶灵蛊主动轻落掌心、振翅相和，方能结成同心伴生之契。此后修士借灵蛊敏锐嗅觉辨草避瘴、引丝织衣，灵蛊亦借修士温润真元安稳蜕壳成长。此诀内置刚性反制：只要修士动了强逼驱使或以虫挡灾送死之念，伴生微契即刻自行解离，星蝶振翅远飞，且此后半年内句芒林百虫皆避其而行。",
+      "content_core": "织星同心伴生诀是南蛮句芒林北麓织星灵蛊宗的根本共生道法，炼气中期便可起修，与坊间揣测的毒虫驱使之术截然不同。初修者须在星月澄明之夜，登上织星灵蛊寨吊脚木楼露台，用山泉净手后焚一炷野兰清香，掌心朝上舒展，借温缓木灵吐纳在掌纹间凝出三滴微甘灵露。修士不可出声催促，也不许结网拦截，只静候林间幼生星蝶灵蛊循香盘旋、自愿落掌啜露。待蝶翼在指尖轻合三下，一人一蝶方结成平等伴生灵契。平时冬寒雾重，修士以衣襟微温与灵露护蝶安眠；入林远行，星蝶便振翅辨识毒瘴、夜巡预警，其尾端碎星微光更能抚平初境心躁，及时止住灼身初兆。宗规明定不可禁锢、饿食或驱使星蝶伤及无辜，但凡心起苛待，灵契便会无声消散，星蝶自行飞返古林。行旅来到星蝶织丝坊，可向寨中老织娘讨教凝露火候，捧露立于檐下，看哪只星蝶肯落到自己掌心。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "practice": "夜登吊脚木楼露台净手焚野兰香，以温缓木灵吐纳在掌心凝三滴清露，静待星蝶灵蛊自愿落掌轻合三翼，以平等互助之心结成伴生灵契。",
+        "effects": [
+          "与伴生星蝶心意相通，入南蛮深林时可提前察觉毒瘴、暗沼与失智荒兽动向",
+          "星蝶尾光随吐纳轻颤，能柔缓经脉燥气，辅助化解炼气至金丹期的灼身初兆",
+          "为修习织梦银丝凝魂诀与星蝶共鸣踏花步奠定同频根基"
+        ],
+        "risks": [
+          "一旦心生轻慢、禁锢苛待或强令伤人，伴生灵契便自行解体且三年难再获星蝶亲近",
+          "急功近利催逼灵露过浓会令气脉发甜滞涩，反引林间嗜甜野蜂扰境"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.nanman.zhixing_gu_village"
@@ -1147,8 +1032,7 @@
         ]
       },
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1162,7 +1046,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "织星同心伴生诀",
@@ -1170,67 +1054,52 @@
           "weight": 1
         },
         {
-          "key": "同心伴生诀",
-          "kind": "alias",
-          "weight": 0.9
-        },
-        {
-          "key": "星蝶伴生心法",
+          "key": "星蝶伴生诀",
           "kind": "alias",
           "weight": 0.85
+        },
+        {
+          "key": "同心伴生灵契",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": "织星灵蛊宗古树年轮册中留有密注，称伴生星蝶灵蛊的星斑翅粉实与建木古冠星露同脉。若合体境以上宗主携三代同契的银翅老蝶静立春分夜星露下，蝶翅抖落的微尘会在树干显出百里地脉暗泉枯荣纹路，用以预知南蛮古林是否面临百年一遇的虫灾或地脉移位。此秘唯守林长老密存，不作外人炫奇之用。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "daofa",
-        "practice": "晨露未干时静坐星蝶银露兰丛畔，收敛周身锐气，将丹田灵息化作微甜温润气雾聚于掌心，静待愿同行的星蝶灵蛊自愿落掌结契。",
-        "effects": [
-          "与自愿结伴的星蝶灵蛊心意相通，共享辨瘴、寻药与夜行警觉之能",
-          "温和滋养灵蛊平稳度过蜕羽期，收获其自然吐留的洁净星丝",
-          "长期修持令修士气息亲近草木生灵，穿行南蛮密林极少招惹虫兽敌意"
-        ],
-        "risks": [
-          "绝无法强行契约或奴使灵蛊，心存苛待驱动之念时灵契立断且失百虫信任",
-          "伴生灵蛊若因意外受伤，修士心脉会同步传来一阵隐痛，须停战优先照护"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.tingmu_shuchong_yangxi_fa",
       "title": "听木疏虫养息法",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 68,
+      "priority": 74,
       "realm_visibility": 0,
-      "summary_compact": "织星灵蛊寨护林安虫的日常吐纳凡法，掌心贴古木传低频木灵震波，安抚受惊虫群、疏通蛀枝，守护灵田药圃。",
-      "content_core": "听木疏虫养息法是南蛮织星灵蛊寨弟子与邻近彩云百族护林人通用的护木安虫凡法，炼气初期便能熟练施展。南蛮雨季闷雷频作，句芒古林里的寻常山虫常因雷震受惊四散，误闯稻田与药圃啃食嫩芽。修习者行至老树根部，单掌轻贴树皮，以低沉平稳的木属灵气沿着树干纹理缓缓送出三长两短的安抚震波，既能把藏在枯朽枝干里的蛀虫引回空心落木处栖息，又能令狂躁虫群安静下来，不需放火烧林或泼洒毒水即可保全庄稼与灵药。与此同时，古木回传的生机脉动顺掌心反润修习者肺腑，久行此法可令气息绵长平和。若面对已失智狂化的大群荒虫，单靠此凡法震波不足以安抚，须另请高阶灵师布阵疏导。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.zhixing_gu_village",
-          "loc.nanman.danxue_honey_orchard"
+      "summary_compact": "织星灵蛊寨护林安虫的日常吐纳凡法，掌心贴古木传低频木灵震波，安抚受惊虫群、引出蛀虫，守护灵田药圃并暖化闭关冷意。",
+      "content_core": "听木疏虫养息法是南蛮织星灵蛊寨家家通晓的护林凡法，炼气初期便可上手，常见于晨雾未散的灵桑林与坡地药圃间。修习时脱去木屐赤足踩在润湿泥土上，双掌轻贴老樟或灵茶树干，吐纳放慢至与林间风声合拍，再借掌心传出极细微的低频木灵震波。古木里树汁流动的轻响、枝桠深处空蛀的闷声，都会顺着指骨传回耳际。寨中弟子凭这股安稳震波安抚受雷雨惊扰的虫群，也能把钻进药木树心的蛀虫温和震出，另引到空腐老桩上栖身，既不施毒灭杀，又护住整片灵田药圃的生机。此法最忌敷衍冷漠，须实心听懂草木呼应；正修闭关过久出现茶饭无味、情志疏离的结霜初兆时，来寨外跟着连听七日古木生息，掌心沾染松脂与泥土清香，往往便能化开早霜。行客借宿寨中，不妨清晨帮护林学徒听树诊枝，既能换一碗草露甜茶，也能习得这套护林调息法门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "entryPhase": "early",
+        "grade": "fanfa",
+        "practice": "晨露未干时赤足立于古木根旁，双掌虚贴树皮放缓吐纳，引丹田木灵化作低频微震渗入树脉，倾听汁液与虫息回响。",
+        "effects": [
+          "精准辨出古木与灵茶枝干内的蛀空与病结，温和引走蛀虫而保药圃丰茂",
+          "安抚受惊躁动的林间虫群，替采药与过路商队辟出安稳林径",
+          "长时贴木听息可涵养温和心绪，辅助化开闭关过久所致的结霜初兆"
         ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main"
+        "risks": [
+          "气机过急、掌劲偏重会震伤幼苗嫩皮，反令林虫受惊四散",
+          "切忌在雷暴将至的孤树下贴身运诀，以免引动燥雷伤及手脉"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1244,7 +1113,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "听木疏虫养息法",
@@ -1252,55 +1121,52 @@
           "weight": 1
         },
         {
-          "key": "听木疏虫法",
+          "key": "听木养息法",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "护林疏虫诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "每日清晨巡林时掌心轻贴百年古树干，先闭目听辨树皮下虫行微响，再送出三长两短的柔和木灵微震引虫归林。",
-        "effects": [
-          "温和疏导受雷雨惊扰的普通山虫远离灵米梯田与花蜜药圃",
-          "听辨古木内部蛀空与暗涝病灶，协助药农及时修枝护根",
-          "借草木晨露生机温养肺腑，缓解低境修士初入南蛮时的湿闷滞气"
-        ],
-        "risks": [
-          "对失智妖虫或高阶毒虫无震慑之效，不可在险地当作御敌护盾",
-          "若急躁用力拍打树干传震，反会惊怒蜂群虫巢招来围蜇"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.zhimeng_yinsi_ninghun_jue",
       "title": "织梦银丝凝魂诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "A",
       "activation": "keyword",
-      "priority": 72,
+      "priority": 76,
       "realm_visibility": 1,
       "summary_compact": "织星灵蛊宗借星蝶灵丝梳理神识的凝魂玄法，筑基后期可织补轻度神魂暗裂或牵丝夜警，严禁编织惑人幻境。",
-      "content_core": "织梦银丝凝魂诀是织星灵蛊宗星蝶织丝坊的中立神魂玄法，须筑基后期以上且已有伴生星蝶者方可参悟。修士细观星蝶吐丝结茧时的匀净脉络，将自家散乱的神识念头理顺为柔韧银丝，在神台深处细密织就一层安稳灵纱。对于因炼器炸炉、推演透支或夜梦惊魇而留下轻微神识裂纹的同道，此诀可引星丝温补缝合，令其一夜安眠恢复清明；露宿南蛮瘴林或外海荒岛时，亦可在营地四周牵起数丈无形银丝，但凡猛兽恶客踏近，指尖立有微凉触感示警。宗门历代执事严禁将此诀改用于织造迷魂幻境困人夺财：神识丝缕与己身魂台同根，一旦起念害人编织虚妄梦魇，施术者自身会先被乱丝反缠，昏睡三日难醒。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.zhixing_gu_village"
+      "content_core": "织梦银丝凝魂诀传自织星灵蛊寨星蝶织丝坊，筑基后期且已与星蝶结成伴生灵契的修士方宜研习。入夜织坊油灯温黄，机杼声轻响，修习者盘坐案前，先令吐纳与伴生星蝶振翅同频，再引星蝶吐出的半尺银光灵丝绕过十指，像老织娘理蚕丝一般，把散乱疲惫的神识缕缕梳顺、归拢回眉心灵台。此诀最擅温和织补轻度神魂暗裂，凡前六境问心遇阻呈温和缓退、或苦战之后神思恍惚者，经三夜银丝细梳便可重归清朗；行商露宿古林时，亦可拉出三丈无形银丝系于帐角树梢，但有夜兽或恶客踩过便传回清脆轻颤，只惊醒守夜人而不伤来者。织星灵蛊宗立下重戒：此诀唯许护魂警夜，严禁借银丝织造惑人幻梦或改易他人记忆，违者银丝立刻绷断反缠经脉，并由长老收回银梭。游历者若神识微损，可备清茶访织丝坊请人织补，或借此法替夜行商队布网值守。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "practice": "先与伴生星蝶同频调息，再于微光静室引星蝶吐出的银光灵丝缠指慢梳，导引浮散神识循丝回拢眉心灵台。",
+        "effects": [
+          "细密织补问心缓退或激战遗留的轻度神魂暗裂，消除夜梦纷乱",
+          "野宿时拉设三丈无形银丝警网，遇异动即刻传颤示警而不伤无辜",
+          "常年理丝可增强神识韧性，助前六境修士平稳度过问心关隘"
         ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main"
+        "risks": [
+          "若妄图借银丝编织迷梦惑人或侵入他人神魂，灵丝即刻反绞识海令修者昏眩数日",
+          "星蝶换羽虚弱期内强行采丝凝魂，会损及伴生灵契并令银丝脆断"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1314,7 +1180,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "织梦银丝凝魂诀",
@@ -1324,59 +1190,50 @@
         {
           "key": "银丝凝魂诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "星蝶牵丝夜警",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "late",
-        "grade": "xuanfa",
-        "practice": "夜半静观星蝶于兰架间匀速吐丝，效其来回往复之律将散乱神识捻成细丝，在眉心祖窍织就柔韧宁神薄纱。",
-        "effects": [
-          "安抚受惊或过度透支的神识，缓步修补筑基至金丹境轻度魂台细裂",
-          "于露宿营地周遭轻牵隐微灵丝，提前察觉夜行异兽或潜近人影",
-          "显著提升编织星蝶灵丝衣帛时的针脚灵气连贯度"
-        ],
-        "risks": [
-          "若强行以银丝编造惑人幻梦伤人，杂念反缠己身神魂致昏沉数日",
-          "夜警灵丝遇强雷电或烈火冲击会瞬间断折，令施术者眉心微刺"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.chunfen_xingdie_gongming_fa",
       "title": "星蝶共鸣踏花步",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.zhixing_gu_village",
       "faction_id": "sect.nanman.zhixing_linggu_main",
       "alignment": "zhongli",
       "importance": "B",
       "activation": "keyword",
-      "priority": 65,
+      "priority": 64,
       "realm_visibility": 1,
       "summary_compact": "织星灵蛊宗春分斗蛊宴常见轻功灵法，金丹初期可借伴生星蝶振翅微风腾挪，踏花不折蕊，专于绝壁采药与护伤脱险。",
-      "content_core": "星蝶共鸣踏花步是南蛮织星灵蛊宗在每年春分斗蛊宴上最常演示的共生轻功灵法，通常由已修至金丹初期、与伴生星蝶默契纯熟的灵蛊师施展。此步法不靠蛮力蹬踏借劲，而是在足尖轻点树梢花瓣的刹那，伴生星蝶贴着主人肩背与靴侧同步轻振双翼，一缕柔韧星风托起七分身重，令修士凌空折转如蝶掠花间，脚过之处枝叶不折、花蕊不落，衣摆亦不沾泥沼毒露。日常在句芒绝壁悬崖采摘珍稀灵兰，或从骤起瘴潮的毒泽中护送负伤药农撤离时，此步法最为灵便。但步法全赖人蝶同频呼吸，一旦身处狂风怒号或暴雨倾盆的恶劣天象，星蝶翼湿难稳，踏花步便会失却凌空折转之妙。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.zhixing_gu_village"
+      "content_core": "星蝶共鸣踏花步是织星灵蛊宗在春分斗蛊宴上最见风致的一门身法灵法，金丹初期方能把控分寸。南蛮山谷青苔湿滑、峭壁云深，寻常刚猛轻功落脚易崩石惊禽，此步法偏偏讲究借风不借力。运诀时，伴生星蝶绕踝轻飞，修士将足下灵气化作极薄的气垫，与蝶翼掀起的微风节律合拍，一吸提气、一呼斜掠，足尖点过野兰花棚或湿滑藤桥，连花蕊上悬着的露珠都不震落。它向来用于悬崖采撷脆嫩珍药、雨夜涉涧护送伤者脱险，不走搏命抢攻的路数。每逢春分宴，寨中青年男女便在花架竹梢间比试谁的步印最轻、谁带起的星蝶尾光最整洁，满寨笑语与芦笙鼓点相和；高境长寿修士偶来赤足踏露走上几回，触及山风花冷的细碎鲜活，也能冲散漫长岁月积下的麻木感。游历者若在春分时节赶上斗蛊宴，既可上场观雅戏，也能凭一技草药见识向寨中弟子讨教几步借风身法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "于晨雾花坡与伴生星蝶对练呼应，收敛脚掌硬劲，将灵息铺成薄风膜，随蝶翼拍频在藤蔓、花枝与湿石间轻点腾挪。",
+        "effects": [
+          "可在湿滑绝壁、脆枝花棚与浮萍水面上无声借力，极利悬崖采药与涉险救人",
+          "携伤患撤离瘴林时身形平稳，大幅减轻颠簸对伤口的二次拉扯",
+          "踏露感风的轻盈节律能唤回感官鲜活，助长寿修者舒缓光阴麻木"
         ],
-        "factions": [
-          "sect.nanman.zhixing_linggu_main"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          3
+        "risks": [
+          "遇狂暴乱风或沉重重力场时，薄风膜极易溃散，须即刻改踩实石稳身",
+          "若急于求快而硬催星蝶高频振翅，会让灵蛊力竭坠落并扰乱步韵"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 3,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1390,7 +1247,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "星蝶共鸣踏花步",
@@ -1398,62 +1255,52 @@
           "weight": 1
         },
         {
-          "key": "星蝶踏花步",
+          "key": "踏花步",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "春分踏花轻功",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "春晨在浅水莲塘木桩间与伴生星蝶反复磨合起落节拍，练至足尖点水只起细纹而星蝶振翅不乱，方可入绝壁实战。",
-        "effects": [
-          "在悬崖藤蔓与沼泽浮萍间轻灵借力，采药探路而不损花木原貌",
-          "护送轻伤同伴避开毒沼湿雾，大幅节省御空法器灵石耗费",
-          "春分斗蛊宴上常用来切磋人虫默契，身法清雅而无杀伤戾气"
-        ],
-        "risks": [
-          "强风暴雨天气中星蝶难保稳定气流，凌空折转极易失衡坠落",
-          "身法偏重闪避脱身，缺乏贴身突刺或硬撼重兵之力"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.jingshui_chahou_tuna_fa",
       "title": "镜水候茶养气诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.jingshui_tea_roastery",
       "faction_id": "sect.dongcang.jingshui_tea_merchant_guild",
       "alignment": "none",
       "importance": "A",
       "activation": "keyword",
-      "priority": 68,
+      "priority": 72,
       "realm_visibility": 0,
-      "summary_compact": "东苍镜水茶焙坊与茶商船帮相传的茶道吐纳凡法，随炭焙三翻三凉与沸水声调息，既护茶香不焦，又洗散修舟车尘劳。",
-      "content_core": "镜水候茶养气诀流传于东苍千镜水国镜水茶焙坊与画舫船帮之间，是茶农、焙茶师傅与往来散修皆可随手修习的中立茶道凡法，炼气初期乃至常年跑船的凡俗茶商都能受益。谷雨新采的镜水灵茶娇嫩极易焙焦，老焙师总结出“三翻三凉、听蟹眼沸声”的吐纳节奏：掌心虚悬竹焙笼上二寸，呼气时托住温热茶香不散，吸气时将水乡湿寒浊气缓缓吐净；煮水候茶时静听铜壶初沸细响，借一盏清茶热气贯通脾胃与眉心。散修奔波四域归来，在沿岸茶棚按此诀慢饮两碗粗茶，半个时辰便能洗去连日风尘疲惫，连平日积攒的躁气也淡去三分。此法纯属日常静养生计之学，境界进益极慢，绝非闭关冲境捷径。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.jingshui_tea_roastery",
-          "loc.dongcang.huafang_canal_wharf"
+      "summary_compact": "东苍镜水茶焙坊与茶商船帮相传的茶道吐纳凡法，随松炭三翻三凉与水沸声调息，护住茶香不焦，兼洗散修舟车尘劳。",
+      "content_core": "镜水候茶养气诀流传于千镜水国南坡的镜水茶焙坊与沿岸茶商画舫船帮，是炼气初期便能修习的温和凡法，连不具灵根的老茶师也能借其中半套呼吸口诀养神。每年谷雨卯时，茶农以竹剪采下嫩芽送进青瓦焙坊，炭盆燃起松木暗火，修习者随“三揉三翻三凉”的火候舒展吐纳：火旺时沉气防手躁，翻叶时轻吸纳青草香，摊凉时徐徐吐尽胸中闷浊。听着炭火哔剥、铜壶松风与湖水拍岸，炒出的镜水灵茶芽叶舒展、清甘不焦；往来东苍的散修在画舫船头依此法候水烹茶，也能迅速洗去舟车湿寒与连日奔波的丹田浮火。步入筑基以后，不少器修还会把这套不急不燥的候火心法转用于温养本命灵器，让心火微温朝夕润泽器魂而不灼伤灵纹。过客若在谷雨季踏进镜水茶焙坊，主动替老掌柜看半日暗火、帮着筛青摊凉，常能讨到一包头茬新茶与口传养气节拍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "entryPhase": "early",
+        "grade": "fanfa",
+        "practice": "守着松木暗火炭盆或行船茶炉，按三揉三翻三凉的候火节拍收放吐纳，听壶水蟹眼沸声沉定气机，吐清浮火。",
+        "effects": [
+          "焙茶时稳控指温与炭候，护住镜水灵茶映照牵挂的清甘余韵而不焦苦",
+          "迅速驱散散修长途水运积下的湿寒倦意，平复丹田浮躁灵气",
+          "养成的细稳火候感可迁移至筑基后温养本命器魂，使心火温润持久"
         ],
-        "factions": [
-          "sect.dongcang.jingshui_tea_merchant_guild"
-        ],
-        "seasons": [
-          0
-        ],
-        "solarTerms": [
-          5
+        "risks": [
+          "心浮气躁贪快提温会烤焦茶芽，灵气亦随烟火逆冲咽喉致干咳",
+          "此诀纯为养气理火之用，毫无攻伐爆发之力，临阵不可倚作护身硬功"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1467,7 +1314,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "镜水候茶养气诀",
@@ -1477,53 +1324,50 @@
         {
           "key": "候茶养气诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "三翻三凉吐纳",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "焙茶或煮水时平心静坐，随翻青散热的节拍三呼三吸，茶成后小口慢饮，引温热清津顺胸腹缓行一周。",
-        "effects": [
-          "稳控竹笼炭火焙茶温候，令镜水灵茶保留清冽回甘而不带焦苦味",
-          "迅速驱散水乡湿寒与远途赶路的疲乏困倦，恢复清爽神思",
-          "凡人茶商长期习之亦能强健脾胃、少生舟车寒湿酸痛"
-        ],
-        "risks": [
-          "吸纳天地灵气极为平缓，无法靠它单独突破大境界瓶颈",
-          "空腹贪饮寒凉冷茶强行运诀，反易致中焦微寒腹胀"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.qingxi_mobai_shuhua_jue",
       "title": "青溪留白画意诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.qingxi_book_city",
       "faction_id": "sect.dongcang.qingxi_wandering_calligraphers",
       "alignment": "none",
       "importance": "A",
       "activation": "keyword",
-      "priority": 69,
+      "priority": 75,
       "realm_visibility": 1,
-      "summary_compact": "青溪墨客游学雅社散修共研的丹青灵法，筑基初期可借画纸留白纳山河清气，慢养神识并在舆图题跋中封存宁神真意。",
-      "content_core": "青溪留白画意诀由聚居东苍青溪书城竹巷的散修画师与装裱匠共同琢磨成型，依托问道社亭台彼此交换心得，无门第限制，筑基初期以上兼通笔墨者皆可试修。许多散修画客常苦于买不起名贵符纸灵墨，此诀却偏从寻常青溪柔骨宣纸的未着墨处下功夫：落笔绘山水鱼鸟时只画六七分实景，余下三四分洁白宣面以平缓呼吸轻吐灵息，借画面空灵之势吸纳山林晨雾或庭院竹影的一缕清气。如此绘成的山河舆图与题跋折扇，不仅经久不蛀不霉，旁人烦躁时展开观览半刻亦觉眉目清亮；画师自身则在日复一日的静笔写生中稳步增厚神识。此诀走清雅蕴意之路，绝不能画虎成真或挥毫召雷杀敌，若画师急着炫技将纸面涂得密不透风，灵息无处留白回旋，画意当场便滞涩全无。",
-      "bind_json": {
-        "locations": [
-          "loc.dongcang.qingxi_book_city"
+      "summary_compact": "青溪墨客游学雅社散修共研的丹青灵法，筑基初期借画纸留白纳山河清气，慢养神识并在舆图题跋中封存宁神真意。",
+      "content_core": "青溪留白画意诀出自东苍扶风青原青溪书城的青溪墨客游学雅社，由往来竹巷的散修文士集思补缀而成，筑基初期即可修习，不问宗门出身。书城清溪穿巷、松墨常润，参习者铺开桑皮宣纸，蘸取陈年松烟墨勾勒云峰溪桥，落笔却刻意不把尺幅填满，而在山腰雾气与江面水天间空出三分素白。行笔至停顿处，修者轻轻合目，将外放神识收归那片留白之间，随清溪竹风缓缓呼吸，既养神识澄明，又去胸中俗气。功候深厚者，替旅人装裱山河舆图或在折扇尾页落款题跋时，能将一丝淡泊宁神真意封入墨韵，行客雨夜灯下展卷一望，焦灼烦闷便消去大半。雅社诸老立有公约：画意只映自家眼中山河，严禁借笔墨灵识窥测旁人灵台深处；强行探人隐秘，笔锋立时滞涩、墨汁在宣纸上散作浑团。游历者路过青溪书城，大可备两锭好墨去竹巷旧亭旁听论画，或请雅社散修为手中旧舆图题跋留韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "于清静竹亭研松烟墨、展桑皮纸作山水小幅，刻意留出三分空纸，于停笔留白处收拢神识吐纳山河清气。",
+        "effects": [
+          "长年慢养神识澄净与定力，消除奔波研读后的神思浮躁",
+          "可在山河舆图、札记题跋或赠友折扇中封存宁神墨韵，展卷安神",
+          "临摹各域风物时能留存极清晰的地形记忆，便于补绘行路图卷"
         ],
-        "factions": [
-          "sect.dongcang.qingxi_wandering_calligraphers"
+        "risks": [
+          "若违背灵台界限妄图借画意窥测他人心火，会遭笔气反滞、神识晕眩半日",
+          "画幅塞满无留白而硬纳清气，易致眉心胀痛且墨韵尽失灵性"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1537,7 +1381,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "青溪留白画意诀",
@@ -1547,58 +1391,50 @@
         {
           "key": "留白画意诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "舆图宁神墨韵",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "执羊毫笔在青溪宣纸上写生山岚竹影，行笔舒缓不急，刻意留出三四分素纸余白，以细匀灵息轻拂画幅收韵。",
-        "effects": [
-          "令绘就的山河舆图、书画折扇封存一缕山林静气，观之可安神除烦",
-          "借日积月累的落笔留白温和涵养神识，且不耗贵重丹药与灵石",
-          "装裱古籍与风物手抄时能自然防潮防蠹，延长典籍传世年份"
-        ],
-        "risks": [
-          "不具备幻物化形或以画伤敌的斗法威能",
-          "画者心浮气躁、贪多涂满画面时，画意灵韵尽失且令自身神思滞闷"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.cuijiang_gengyun_nongxi_fa",
       "title": "翠江耘苗引露诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.cuijiang_terraced_waterlanes",
       "faction_id": "sect.nanman.cuijiang_bamboo_raft_wanderers",
       "alignment": "none",
       "importance": "A",
       "activation": "keyword",
-      "priority": 68,
+      "priority": 72,
       "realm_visibility": 0,
       "summary_compact": "南蛮翠江梯田水巷灵农与散修通用的农事吐纳凡法，晨昏插秧除稗时借稻浪水露润养丹田，增谷穗饱满而不耗灵石。",
-      "content_core": "翠江耘苗引露诀是南蛮灵渊翠江梯田水巷与竹筏药行社间广为流传的灵农吐纳凡法，炼气初期的寒门散修与种田灵农皆可无偿相授。翠江梯田依山引泉，稻穗沾满山谷晨露，寻常散修闭门苦修常为灵石发愁，而修习此诀者偏把躬耕农事当成练气场：卯时赤脚下田插秧、除稗、疏通田埂水口，俯身借稻叶晨露微湿之气入脾经，起身顺江风吐出胸中陈气，劳作与吐纳合为一体。经此诀照料的翠江梯田青香米，谷壳更薄、米香更厚，秋收时常能多收一两成饱满灵谷；散修自己也无需耗费灵石买聚气散，日积月累便能把炼气期经脉养得宽厚扎实。只是此诀极看天时节令，若遇隆冬封冻或久旱干田，便只能靠寻常静坐维持，无法强催谷熟。",
-      "bind_json": {
-        "locations": [
-          "loc.nanman.cuijiang_terraced_waterlanes",
-          "loc.nanman.cuijiang_bamboo_raft_pier"
+      "content_core": "翠江耘苗引露诀是南蛮灵渊翠江千层梯田水巷的灵农，与翠江竹筏散修药行社共同打磨出的农事吐纳凡法，炼气初期即可随学随用，全程无需耗费灵石。每天寅卯之交，竹桥悬铃微响，山雾顺着干栏木楼流进田垄，修习者挽起裤脚踏入微凉田泥，趁弯腰插秧、理渠、拔稗草的节奏舒展腰腹气脉。手腕顺稻叶轻拂间，悬浮在田畔的晨露与江雾便聚成细密水珠滚向秧根，同时自足底涌入一股温厚泥土生机，反哺丹田气海。按这套口诀种出的梯田稻谷穗沉饱满，坡间草药也药性匀净，绝不伤损地力。水巷乡约向来严明：采药留根、耕田养土，严禁改用强抽地脉的催熟邪径；但凡贪利毁田，不仅田苗焦枯，更会被药行社与巡使联手逐出水巷，押赴静修赎罪。行旅路经翠江水巷，若肯清晨下田帮忙耘苗引露，既能换得干栏木楼的热饭借宿，也能向老灵农讨来这门踏实的养息功夫。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "entryPhase": "early",
+        "grade": "fanfa",
+        "practice": "寅卯晨雾未散时赤脚踩入梯田软泥，随插秧、疏渠与除稗的俯仰动作缓缓吐纳，导引晨露润根并采微薄地气养田。",
+        "effects": [
+          "无需灵石即可稳步润养炼气期丹田，尤其适合清贫散修日常夯实根基",
+          "引导水露均匀滋润灵稻与坡地药苗，使谷穗饱满且药力清纯",
+          "雨季配合竹筏药行社晒药护棚，可轻微驱散药草表面积聚的阴湿霉气"
         ],
-        "factions": [
-          "sect.nanman.cuijiang_bamboo_raft_wanderers"
-        ],
-        "seasons": [
-          0,
-          1
+        "risks": [
+          "若图省力强抽泥下地脉催熟作物，会触犯乡约邪径并令自身经脉受土浊反噬",
+          "正午烈日暴晒时强行引露，水汽蒸腾反易灼伤嫩秧叶片"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1612,7 +1448,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "翠江耘苗引露诀",
@@ -1622,53 +1458,50 @@
         {
           "key": "耘苗引露诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "翠江农事吐纳",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "early",
-        "grade": "fanfa",
-        "practice": "春夏晨昏下田插秧耘草，弯腰吸纳稻尖露气润养脾肺，直腰迎江风长吐浊气，收工后洗净脚泥静坐一炷香固本。",
-        "effects": [
-          "顺应水土节律促进翠江灵米与寻常灵谷饱满抽穗，不伤地力",
-          "令无门无派的低境散修在耕作谋生间稳扎丹田根基，减少灵石开销",
-          "缓解长年涉水弯腰落下的腰膝湿寒劳损"
-        ],
-        "risks": [
-          "顺时养苗而不能拔苗强催，强行透支灵气催熟反令整片稻田失肥枯黄",
-          "并无杀伐招式，遇山贼妖兽扰田仍需呼唤邻里或另修防身法术"
-        ]
-      }
+      ]
     },
     {
       "id": "art.xihuang.hanhai_huyang_xingqu_fa",
       "title": "胡杨行渠听水诀",
+      "category": "art_technique",
       "region": "xihuang",
       "location_id": "loc.xihuang.huyang_guqu_zhen",
       "faction_id": "sect.xihuang.hanhai_canal_guardian_guild",
       "alignment": "none",
       "importance": "A",
       "activation": "keyword",
-      "priority": 69,
+      "priority": 74,
       "realm_visibility": 0,
-      "summary_compact": "西荒瀚海护渠与胡杨义社所传治水医土灵法，炼气中期以足底贴沙辨地下暗渠水脉淤堵，导微湿水气润肺避暑。",
-      "content_core": "胡杨行渠听水诀由西荒瑶光绿洲道百里暗渠的水工散修与胡杨义社世代口耳相传，炼气中期即可掌握，专门服务于大漠治水、固沙植树与商队寻泉。西荒戈壁白日酷热、暗渠埋于沙砾数丈之下，哪里塌方淤沙、哪里胡杨老根堵了水道，肉眼全无踪迹。修习者脱靴赤足轻踏沙脊，放出一缕沉实土水灵息顺沙粒下探，凭足心回传的微凉颤动即可听清地下坎儿渠的水声缓急，精准标出该在何处开井清淤。行旅穿越瀚海热风时，运起此诀亦能锁住体内津液不散，并引一分胡杨根际清润水气滋养干涩喉肺。此诀讲究惜水均分、只通淤不截流，若有人企图借此截断上游暗渠独霸水源，水脉反浊且必遭全绿洲义社公斥。",
-      "bind_json": {
-        "locations": [
-          "loc.xihuang.huyang_guqu_zhen"
+      "summary_compact": "西荒瀚海护渠与胡杨义社所传治水医土灵法，炼气中期以足底贴沙辨地下暗渠淤堵，导微湿水气润肺避暑。",
+      "content_core": "胡杨行渠听水诀传自西荒胡杨古渠镇的瀚海护渠与胡杨义社，是守护瑶光绿洲道百里地下坎儿灵渠的散修与老水工总结出的实用灵法，炼气中期即可研习。西荒白日赤沙滚烫，唯有傍晚风凉、胡杨叶沙沙作响时，护渠人脱去软靴踩在暗渠上方的沙地上，将灵息沉至足心涌泉。静听半炷香，百丈之下雪水奔涌的闷响便顺着沙粒层层传来：哪里流沙塌壁、哪里胡杨老根盘错堵闸、哪里暗流渗漏改道，足底轻震清清楚楚。修熟此诀，行脚商客横渡燥热戈壁时，也能牵引深层暗渠溢出的极微水汽润喉护肺，抵挡中暑沙燥。每逢冬至岁灯夜，护渠人在各处井口檐下挂亮青灯，顺着水声巡渠守岁，灯火与暗渠清流彼此呼应。义社立规极严，绝不传授私改水闸、囤水居奇之辈。游历者途径胡杨古渠镇，若肯帮义社清淤补塌、平分雪水，既可换取驿站干粮清水，还能随老水工学一手动步辨水的真功夫。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "lianqi",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "傍晚沙温稍退时赤足贴沙沉息于涌泉穴，借足底微震分辨百丈下坎儿暗渠的水声疏密，兼引微薄水汽润养肺腑。",
+        "effects": [
+          "无需掘沙即可精准定位百里地下暗渠的塌方淤堵、渗水点与古胡杨缠根处",
+          "穿行赤沙荒漠时可引地下微湿凉气护肺润喉，大幅减轻酷暑风沙消耗",
+          "能提前察觉沙丘下空洞流沙坑，助商队与行客绕开陷脚险地"
         ],
-        "factions": [
-          "sect.xihuang.hanhai_canal_guardian_guild"
+        "risks": [
+          "强行抽取地下暗渠活水作斗法攻击会震塌渠壁，遭胡杨义社与绿洲百户永久驱逐",
+          "沙暴狂啸时地面震动杂乱，硬听暗渠极易震伤耳膜与足底经络"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1682,7 +1515,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "胡杨行渠听水诀",
@@ -1692,54 +1525,57 @@
         {
           "key": "行渠听水诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "足底辨暗渠",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "lianqi",
-        "entryPhase": "middle",
-        "grade": "lingfa",
-        "practice": "黎明沙温未起时赤足行于胡杨林与古渠地上沙垄，收敛耳目杂音，以涌泉穴细探十丈内暗流清浊与胡杨根系吸湿动静。",
-        "effects": [
-          "隔着数丈黄沙精准定位地下暗渠塌方、淤沙与隐泉渗水处",
-          "锁住旅人周身水分并润泽焦渴肺腑，大幅提升大漠远行耐暑能力",
-          "协助新栽胡杨树苗寻找浅层潮沙，提高固沙成活率"
-        ],
-        "risks": [
-          "在全无地下伏流的死寂赤岩区无法凭空生水，强探过深徒耗神识",
-          "正午滚烫流沙上若未先护住涌泉穴便贸然赤足探脉，足底易被热沙烫伤"
-        ]
-      }
+      ]
     },
     {
       "id": "art.waihai.xinglu_wangchao_zhixing_jue",
       "title": "望星候潮织网诀",
+      "category": "art_technique",
       "region": "global",
       "location_id": "loc.waihai.starroad_exile_stargazing_isle",
       "faction_id": "sect.waihai.stargazer_exile_elders",
       "alignment": "none",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
+      "priority": 78,
       "realm_visibility": 1,
       "summary_compact": "外海望星孤岛星路遗族所传观星航海与海医调息玄法，筑基中期依星轨潮汐稳神解晕船寒湿，并牵海雾指明安全归航道。",
-      "content_core": "望星候潮织网诀世代相传于外海望星孤岛的星路遗族，由族中五位长老共同执掌，筑基中期以上且心性沉静、尊重海规的远航修士偶得缘分亦可请学简本。无尽外海迷雾重重、暗流诡谲，寻常内陆罗盘入深海后时常失灵。此诀将遗族织渔网的手法与夜空星轨结合：航行者十指虚牵细微灵光结成方寸星网，对准极星与潮汐涨落校准方位，能令海雾在船首退开十丈露清礁石暗影；同时顺着船身起伏节奏调匀内息，化解远洋连月颠簸导致的眩晕呕逆与咸湿骨寒。星路遗族恪守“只护归舟、不争海霸”祖训，此诀仅作引航、安神与医治海寒之用，绝不引动海啸覆人船只。",
+      "content_core": "望星候潮织网诀由远海望星孤岛的星路遗族长老会执掌，筑基中期方可入门，融汇了迥异五域的古观星历法与远洋海医调息之道。孤岛四围海天澄澈，夜开奇花暗香浮动，修习者每晚登上崖顶观星石台，目循异域星轨偏转、耳听潮水拍礁节拍，在识海间以灵息织出一张细密星潮经纬网。远洋行船时，凭此网能准辨暗礁流向与风暴来势；寻常修士出海最怕的晕船呕逆、骨缝咸湿寒气，也可随潮汐吐纳逐步排散。若云舟深陷茫茫白雾难辨东西，修者还能引星网微光轻牵海雾，在船首辟出十丈清晰视界，安稳引船归港。遗族长老会与东溟龙宫恪守平和通商旧约，授法时极重客礼克制，只传敬海守信之人，严禁借星网围猎海族或挑起海斗，这份点到即止的古雅分寸，与东苍千镜湖畔对剑不损根基的遗风颇为相契。游历者若携东苍好茶与松烟墨登岛换珍，虚心陪族老夜坐石台校星图，或可得授前两篇候潮口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "neutral",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "夜登海崖观星石台，顺异域星轨偏移与潮汐涨落交替吐纳，在识海编织星潮经纬网并兼习排解海湿的海医调息步。",
+        "effects": [
+          "远洋航行中借星位潮声精准定方避礁，提早两刻察觉深海风暴转向",
+          "温和化解久航所致的晕船呕逆、心神漂浮与渗骨海湿寒气",
+          "迷航浓雾时可牵动海雾散出十丈通道，护送船队寻回安全归航道"
+        ],
+        "risks": [
+          "在极厚阴云连绵十日不见星辉的海域硬撑织网，易致识海干涩、方位反错",
+          "违约将星网用于围猎海族或截掠商船，星潮反冲会令修者半月内一见海浪便眩晕"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.waihai.starroad_exile_stargazing_isle",
-          "loc.waihai.near_archipelago_star_gull_isles"
+          "loc.waihai.starroad_exile_stargazing_isle"
         ],
         "factions": [
           "sect.waihai.stargazer_exile_elders"
         ]
       },
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1753,7 +1589,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "望星候潮织网诀",
@@ -1763,65 +1599,57 @@
         {
           "key": "候潮织网诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "星路织网航法",
+          "key": "遗族观星引航",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "望星孤岛石屋最里层刻有一幅与外传简本迥异的古谣星网图。五位族老私下核对旧录时发现，若在无月大潮夜将星网结至七重，网眼西北偏角会映出一道极淡的银白旧航迹，直指遥远星海彼端先祖当年失散的故土方位。族老约定永不贸然启航追寻，只将航迹纹样代代默记留存念想。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "neutral",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "夜立海礁或船头，以渔线织网指法随海浪七升七降勾画星宿连线，同时沉气入腹随浪摇晃而不硬抗船身颠簸。",
-        "effects": [
-          "在外海罗盘失准的浓雾海域借星位与潮向辨明暗礁与归港航路",
-          "平复远洋久航引起的眩晕、失眠及咸风侵骨寒湿",
-          "与外海引航星鸥及东溟潮信海市的旧航标呼应，提升夜航安稳度"
-        ],
-        "risks": [
-          "遇浓云遮天连日不见星月时，需辅以听潮判水经验，单靠指网会生偏差",
-          "无直接劈浪斩兽攻伐之力，遇深海凶兽仍需全船协同避让或御敌"
-        ]
-      }
+      ]
     },
     {
       "id": "art.dongcang.donglang_fenchao_duanjiang_jue",
       "title": "东浪分潮断桨诀",
+      "category": "art_technique",
       "region": "dongcang",
       "location_id": "loc.dongcang.tingtao_gallery_street",
       "faction_id": "sect.dongcang.eastwave_unfettered_hall",
       "alignment": "mo",
       "importance": "A",
       "activation": "bound",
-      "priority": 73,
+      "priority": 76,
       "realm_visibility": 1,
       "summary_compact": "东苍听涛城东浪无拘堂护渔侠魔灵法，筑基初期以船桨竹篙发烈性暗劲劈开恶浪与失智海兽，收招须饮温姜酒散血气。",
-      "content_core": "东浪分潮断桨诀是东苍听涛城画舫街尾海礁东浪无拘堂的看家侠魔灵法，筑基初期以上的护渔散修与堂中弟子皆常修习。东浪无拘堂专替靠海谋生的小渔船押运鲜货、驱赶闯近礁盘的失智海兽，常在窄小颠簸的木舟上仓促接战，根本施展不开大宗门的华丽剑阵。此诀顺着水手常年摇橹撑篙的腰胯发力，将一股滚烫猛烈的魔门暗劲灌入寻常铁木桨或青竹篙中，一拍分浪、再劈断潮，激起的三丈白沫既能震退扑船海兽，也能在风暴里硬劈出一条贴岸避风水道。因发劲全靠瞬间鼓荡肘脉热血，收招后小臂往往红热发胀，堂中老水手定下规矩：每战罢须立刻喝两口温热姜酒散去肘间逆冲血气，绝不可仗着硬气连战三场，否则心火郁结筋脉，反会落下握桨抽筋的暗伤。",
+      "content_core": "东浪分潮断桨诀是东苍听涛城画舫街尾礁坪上，东浪无拘堂护渔侠魔世代锤炼的水战灵法，筑基初期便可修习。堂里多是打渔出身的直性魔修，不讲究华丽剑架，顺手抄起沉水铁木桨或裹铜箍的粗竹篙，借脚下潮头涌力把炽烈魔气拧成寸劲。每逢恶风扑岸，弟子立于船头一桨斜劈，竟能将迎面巨浪剖开半丈平水，护着小渔舟安然钻进港湾；若近礁蹿出失智发狂的海兽撞船，一篙点中鳞甲缝隙将其震退深海即可，绝不趁势滥杀。此诀发劲痛快却耗气燥血，收桨之后双臂微麻发烫，堂口铁律要求立刻进棚喝一碗听涛老姜温酒，把滞留肩背的燥火散净才算完功。冬夜风雪压海时，堂主总在礁坪多挑亮两盏防风油灯替晚归小船指路，那份替远行者暖夜的心肠，与青霄山门冬夜添灯的旧举不谋而合。过客逛完画舫街，不妨行至礁坪观弟子演桨，搭一趟护渔顺风船，收工围炉分碗姜酒便能讨教几手分浪暗劲。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "脚踏潮汐起落的礁坪或摇晃渔舟，手握铁木船桨与竹篙，引炽烈魔气随浪峰节奏拧成寸劲劈水练稳。",
+        "effects": [
+          "挥桨发暗劲可劈开近岸恶浪与乱流，替满载鲜货的小渔船稳开避险水路",
+          "以竹篙寸劲震退袭船失智海兽，力道收发由心而不致滥杀伤和",
+          "常年立舟运劲能练出极稳下盘，疾风颠浪中仍能单手稳舵出招"
+        ],
+        "risks": [
+          "收招后若逞强不饮温姜酒或连番硬抗暗礁大浪，燥烈血气易淤积双肩诱发筋脉酸灼",
+          "离水过远、全无潮风湿气的旱地施展时，借势减半且耗气偏急"
+        ]
+      },
       "bind_json": {
         "locations": [
-          "loc.dongcang.tingtao_gallery_street",
-          "loc.dongcang.tingtao_port_city"
+          "loc.dongcang.tingtao_gallery_street"
         ],
         "factions": [
           "sect.dongcang.eastwave_unfettered_hall"
         ]
       },
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1835,7 +1663,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "东浪分潮断桨诀",
@@ -1845,42 +1673,47 @@
         {
           "key": "分潮断桨诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "无拘堂护渔桨法",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "early",
-        "grade": "lingfa",
-        "practice": "于礁盘涨潮处脚踩晃动浮木，手握灌铅铁木桨反复劈浪百击，练至腰胯一抖即能把炽热暗劲顺桨尖送出丈外，收功饮温姜酒舒脉。",
-        "effects": [
-          "以寻常船桨或竹篙劈开扑船巨浪，护住吃水浅的小渔船平安归港",
-          "近身水战爆发炽猛，一击震退近礁袭船的失智海兽与劫货水匪",
-          "在摇晃甲板上借反冲浪势稳住下盘，越是风急浪高招势越烈"
-        ],
-        "risks": [
-          "肘脉气血鼓荡极猛，战后未饮温姜酒或未静坐调息则易心火郁滞伤筋",
-          "寻常凡木船桨承受不过三记全力分潮便会崩裂，实战常备硬木副桨"
-        ]
-      }
+      ]
     },
     {
       "id": "art.nanman.chihuo_lusheng_zhenyue_diao",
       "title": "炽火芦笙震瘴诀",
+      "category": "art_technique",
       "region": "nanman",
       "location_id": "loc.nanman.caiyun_bonfire_plaza",
       "faction_id": "sect.nanman.bonfire_flute_wanderers",
       "alignment": "mo",
       "importance": "A",
       "activation": "bound",
-      "priority": 73,
+      "priority": 77,
       "realm_visibility": 1,
-      "summary_compact": "南蛮彩云火坪炽火芦笙社的歌舞侠魔音攻玄法，筑基中期吹铜管芦笙起滚烫声浪，驱瘴引走失智荒兽，连吹三曲须润喉。",
-      "content_core": "炽火芦笙震瘴诀是南蛮彩云百族邦龙凤同春潭畔炽火芦笙社的招牌侠魔音攻玄法，筑基中期以上肺活雄厚、性情直爽的散修皆可拜社共习。每逢节庆夜宴，社中儿女围着火坪高吹铜管芦笙，乐调热辣奔放，满坪男女踏歌欢舞，丝毫不见森冷邪气；一旦山外瘴潮倒灌或失智荒兽逼近村寨田埂，社众便提一口炽烈丹田热气灌入笙斗，吹出高亢炸裂的震岳火调，肉眼可见的红金声波层层荡开，既能把低洼处积聚的寒湿毒瘴震散，又能将皮糙肉厚的荒兽生生惊退或引向无人荒谷。此诀全凭肺腑阳火催动音浪，吹奏越畅快威势越足，但极损喉舌津液：连吹三支烈调便须停嘴饮温蜜水润喉，若仗着意气硬吹第四曲，炽热音劲反灼咽喉与气海，数日失声难言。",
+      "summary_compact": "南蛮龙凤同春潭畔火坪炽火芦笙社的歌舞侠魔音攻玄法，筑基中期吹铜管芦笙起滚烫声浪，驱瘴引走失智荒兽，连吹三曲须润喉。",
+      "content_core": "炽火芦笙震瘴诀是南蛮龙凤同春潭畔火坪西侧竹楼里，炽火芦笙社代代相授的歌舞侠魔音攻玄法，筑基中期方能稳住气息。社中乐师腰间常悬六管或八管赤铜镶竹芦笙，吹奏时将滚烫魔息沉入肺腑，经铜簧激荡出炽热厚亮的乐浪。平日入夜燃起松明，全坪百姓共舞《龙凤同春》，乐师领吹暖调，滚烫声风卷过石滩便能散尽江岸寒湿；一遇山谷毒瘴倒灌村寨，或失智荒兽成群踩踏梯田，社中便结阵吹响震岳火调，烈烈声浪如热潮掀推，把黑瘴逼回深峡，也将荒兽震惊引离农田而不妄开杀戒。这门音诀极耗肺气与心火，连吹三曲后咽喉干辣滚烫，社规必令停簧啜饮甘草酸梅凉露润喉；倘有年轻弟子吹得忘情躁焰上头，长辈还会仿照东苍云裳倾心阙清琴抚燥礼的慢韵压拍收火。游历者夜逛火坪，不妨围观松明盛舞，递上一壶果酿，请乐师指点铜簧运气与驱瘴曲谱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "持赤铜镶竹芦笙沉气入肺，将炽烈魔息借铜簧化作厚重热浪，随歌舞步点练就收放自如的驱瘴震岳曲拍。",
+        "effects": [
+          "炽热声浪能大范围推散南蛮湿寒毒瘴，替山村与采药行旅清出安稳通途",
+          "齐吹震岳火调可威慑并引走袭田的失智荒兽，护住农田村舍而不滥杀生灵",
+          "火坪节庆领舞时吹奏暖调，可驱除江岸夜露寒气并振奋同道士气"
+        ],
+        "risks": [
+          "不顾分寸连吹超过三曲且不饮凉露润喉，会灼伤声带并引动心火燥燃",
+          "在狭窄密闭洞窟内强催最高火调，回音震荡反会震乱吹奏者自家灵台"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.nanman.caiyun_bonfire_plaza"
@@ -1890,8 +1723,7 @@
         ]
       },
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1905,7 +1737,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "炽火芦笙震瘴诀",
@@ -1915,56 +1747,57 @@
         {
           "key": "芦笙震瘴诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "炽火芦笙音攻",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "zhuji",
-        "entryPhase": "middle",
-        "grade": "xuanfa",
-        "practice": "暮色篝火旁手捧铜管芦笙深吸丹田暖气，先练欢快节庆调令指法圆熟，再于山谷空坪演练震瘴爆音，每次收笙必饮温蜜水。",
-        "effects": [
-          "炽烈声波可震散笼罩寨口的湿寒毒瘴，替乡邻辟出清朗通道",
-          "高亢火调震慑并引开袭田失智荒兽，免于血战伤及凡俗村民",
-          "平日节庆合奏能提振全寨士气与欢喜暖意，消解雨季沉闷"
-        ],
-        "risks": [
-          "连吹三支烈调以上若不润喉歇息，炽劲反灼喉络与丹田气海致失声",
-          "声浪覆盖范围广，若在极窄山洞内全力吹响，回音震荡反伤己方耳膜"
-        ]
-      }
+      ]
     },
     {
       "id": "art.beihai.jiye_chideng_fengbing_jue",
       "title": "极夜赤芯封冰诀",
+      "category": "art_technique",
       "region": "beihai",
       "location_id": "loc.beihai.shuanghua_ice_lantern_alley",
       "faction_id": "sect.beihai.aurora_shadow_lamp_sect",
       "alignment": "mo",
       "importance": "A",
       "activation": "bound",
-      "priority": 74,
+      "priority": 79,
       "realm_visibility": 2,
-      "summary_compact": "北海霜华冰灯巷极夜赤灯门匠作侠魔玄法，金丹初期封炽烈心火于寒冰壳内，平日暖巷照夜，遇恶霸欺民则破冰释火。",
-      "content_core": "极夜赤芯封冰诀是北海霜华不夜城冰灯夜集北巷极夜赤灯门的独门匠作侠魔玄法，须金丹初期以上且能在极寒风雪中稳住暴烈脾性的门人方能修成。北海极夜漫长酷寒，极夜赤灯门人偏将魔道最炽热的一股赤芯心火凝成豆大亮珠，再引寒雾在外层结出寸许通透坚冰将火封住：冰不因火融，火不因冰灭。平日里，门人运起此诀替霜华冰灯工匠修补暖巷烟道、给孤寡老人门前点亮经冬不熄的赤芯冰灯，整条北巷暖融融如春；若是遇上恶客强买强卖、欺凌街坊工匠，门人指尖微弹震碎外层冰壳，积蓄已久的炽烈火浪轰然炸出三丈，立时逼退恶徒却点到为止不烧邻舍屋檐。此诀最忌施术者怒极攻心失去分寸，火势一狂便会先在掌心撑裂冰壳，反灼自家经脉。",
+      "summary_compact": "北海霜华冰灯夜集极夜赤灯门匠作侠魔玄法，金丹初期封炽烈心火于寒冰壳内，平日暖巷照夜，遇恶霸欺民则破冰释火。",
+      "content_core": "极夜赤芯封冰诀出自北海霜华不夜城冰灯夜集北巷的极夜赤灯门，是冰火相济的匠作侠魔玄法，金丹初期方能稳控火冰界线。北海极夜漫长彻骨，门中匠修偏逆着寒天立意：先提炼一粒炽烈赤红的魔道心火作灯芯，再运极北冰灵玄气在外层徐徐凝出三寸清冰罩，使冰壳映焰不融、赤芯藏寒不熄。平日里，门人雕出各式赤芯冰灯挂满街坊檐下，既能融雪通烟道、烘暖学徒与凡民冻僵的手脚，又透着温润红光不刺人目；一旦遇上仗势欺民的恶徒或闯巷寒兽，修者弹指震碎冰罩，封蓄许久的赤芯炎气骤然破封绽开，将强敌逼退三丈，余焰却懂得绕开身后冰屋木廊。火冰相激极验心志，稍起暴怒或贪炫，冰壳便会当场炸裂烫伤双腕，故全门最重克己侠气，恰似西荒镇岳与赤霄百年岁末止戈赠酒那般，锋芒藏得住才称好汉。旅人冬夜漫步霜华冰灯夜集，可去暖焰雕坊观匠人封芯，或搭手通一回冻裂烟道，便有机会换得一盏赤芯暖灯与封冰口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "于霜华冰灯夜集暖焰雕坊静坐调息，指尖凝一豆赤红魔火作芯，外引极北冰灵慢结三寸清冰罩，反复磨炼冰火互守之衡。",
+        "effects": [
+          "炼制的赤芯冰灯经冬不化、久燃不熄，可暖巷照夜并疏通极寒冻堵烟道",
+          "遇强徒欺凌街坊或寒兽袭巷时，弹指破冰即可瞬发蓄积赤焰震退敌手",
+          "冰火双息在经脉间反复拉锯，能磨炼金丹修士极强的灵力微操与抗寒耐燥力"
+        ],
+        "risks": [
+          "心绪暴躁或控火失准会导致冰罩骤裂反炸，灼伤双腕并冻寒掌心经络",
+          "严禁将未封稳的半成赤芯抛入人群或易燃木肆，以免失控引燃民居"
+        ]
+      },
       "bind_json": {
         "locations": [
           "loc.beihai.shuanghua_ice_lantern_alley"
         ],
         "factions": [
           "sect.beihai.aurora_shadow_lamp_sect"
-        ],
-        "seasons": [
-          3
         ]
       },
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -1978,7 +1811,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "极夜赤芯封冰诀",
@@ -1988,54 +1821,50 @@
         {
           "key": "赤芯封冰诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
+        },
+        {
+          "key": "赤灯门冰火匠诀",
+          "kind": "alias",
+          "weight": 0.8
         }
-      ],
-      "content_secret": null,
-      "secret_gate": null,
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "early",
-        "grade": "xuanfa",
-        "practice": "极夜风雪中赤手捧净冰块静坐，先将丹田炽热真元凝为一粒豆大赤火悬于冰心，练至冰壳外冷内暖一整夜不化不裂。",
-        "effects": [
-          "制成的赤芯冰灯经冬不熄，可替北海坊市暖巷照夜、融冰通渠",
-          "临危弹碎冰壳瞬间释放积蓄火浪，震退强梁且收放有度不殃及街坊",
-          "冰火互制令魔修在极寒之地既不受冻，也借冰壳压住平日心火躁动"
-        ],
-        "risks": [
-          "情绪骤然暴怒失控时，冰壳当场在掌心炸裂，火煞反灼己身经脉",
-          "置身炎热干燥的西荒盛夏时极难凝出外层坚冰，功法威能减半"
-        ]
-      }
+      ]
     },
     {
       "id": "art.waihai.sihai_youxia_pojiu_jue",
       "title": "四海孤帆破浪刀诀",
+      "category": "art_technique",
       "region": "global",
       "location_id": "loc.waihai.far_sea_lantern_haven",
       "faction_id": "sect.global.four_seas_cloud_post_network",
       "alignment": "mo",
       "importance": "S",
       "activation": "keyword",
-      "priority": 79,
+      "priority": 85,
       "realm_visibility": 2,
-      "summary_compact": "流传于外海渔灯避风港与四海云驿老镖客间的散修侠魔厚背刀道法，金丹中期借狂涛势能劈七重连刀，收刀须夜饮温酒泄火。",
-      "content_core": "四海孤帆破浪刀诀并非任何大宗门密传，而是数百年间在无尽外海极海渔灯避风港与四海云驿老镖客手底下口口相传的散修侠魔道法，金丹中期以上惯用厚背大刀者方可修成全套七刀。常年孤帆护商的散修无靠山、无护山大阵可依，在黑风暴与暗礁涌浪间唯有一口不肯低头的炽烈侠气。此刀法专门顺借恶浪拍打船舷的颠簸重势出刀，一刀叠一刀连劈七重，刀背带风、刀锋如火，能在骤雨狂涛中劈碎扑向货船的巨礁残木与疯狂海兽，护送雇主和素不相识的遇险小船安然驶入避风港。修习此诀者多守海镖铁诺：接了船契宁可折刀也不弃客，但绝不劫掠孤商渔民。七重连刀竭尽胸中烈意，事后须在渔灯酒肆围炉慢饮温酒、听海浪声静坐一宿卸去心火燥气，切忌连日孤傲苦战不歇。",
-      "bind_json": {
-        "locations": [
-          "loc.waihai.far_sea_lantern_haven",
-          "loc.nanman.guixu_south_port"
+      "summary_compact": "流传于外海极海渔灯避风港与四海云驿老镖客间的侠魔厚背刀道法，金丹中期借狂涛势能劈七重连刀，收刀须夜饮温酒泄火。",
+      "content_core": "四海孤帆破浪刀诀盛传于外海极海渔灯避风港的石灶长廊，由跑遍五域航线的四海云驿老镖客与海行侠魔口耳相传，金丹中期方能悟透叠浪精髓。外海风暴骤起时，轻巧灵剑常被咸湿狂风扯偏准头，这路刀诀专使厚背宽刃斩浪刀：足底顺甲板倾仰借势，将奔涌魔气与迎面风涛合为一体，顺势斩出七重连环断浪刀气。前三刀重在分水劈浪、替云舟稳住航向，后四刀顺涛叠劲，专震劫船海寇与撞舟失智巨兽，气势雄浑痛快却极讲留一线余地。连刀挥完，气海必生灼烫余焰，老镖客传诀时向来先立铁规：只要入港收刀，必须坐在石灶长廊下温一壶老黄酒慢慢小酌泄火，并依西荒赤原战后绿洲退火营规的章法歇刃三日、禁饮烈烧酒，防心火积郁灼身。风暴之夜，行客若在避风港铜雾钟楼下替老镖客添柴温酒、分担一程远洋押船活计，听着浪声便常能换得几式压箱底的破浪刀意。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "mo",
+        "entryRealm": "jindan",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "practice": "持厚背宽刃斩浪刀立于风浪甲板或海礁之上，顺船体起伏与狂涛风势逐层叠劲，磨炼七重连刀的发力与收锋节奏。",
+        "effects": [
+          "借狂涛势能连续劈出七重厚重刀气，前三重分涛护舟、后四重震退强敌巨兽",
+          "在咸湿逆风与颠簸海战中刀路沉稳不飘，专克远洋劫船匪徒与失智海兽",
+          "与四海云驿海路护航契合度极高，能借刀风暂辟暴风眼外的安稳锚位"
         ],
-        "factions": [
-          "sect.global.four_seas_cloud_post_network"
+        "risks": [
+          "七重连刀发火极旺，收刀后若不循温酒退火旧规调息三日，易致心火积郁灼伤经脉",
+          "在无风平湖或逼仄室内强行连斩七刀，少了狂涛借势会令臂骨反震麻木"
         ]
       },
+      "bind_json": {},
       "match_json": {
-        "scanDepth": 4,
-        "speaker": "any"
+        "scanDepth": 4
       },
       "recursion": "normal",
       "group_key": null,
@@ -2049,7 +1878,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B15_art_technique",
-      "updated_at": "2026-11-29T00:00:00Z",
+      "updated_at": "2026-12-01T00:00:00Z",
       "keys": [
         {
           "key": "四海孤帆破浪刀诀",
@@ -2059,460 +1888,883 @@
         {
           "key": "孤帆破浪刀诀",
           "kind": "alias",
-          "weight": 0.9
+          "weight": 0.85
         },
         {
-          "key": "海镖七重刀",
+          "key": "七重连刀破浪",
           "kind": "alias",
-          "weight": 0.85
+          "weight": 0.8
         }
-      ],
-      "content_secret": "极海渔灯避风港老酒肆梁柱内侧刻着一段缺头去尾的旧刀铭，记述创出此刀法的第一代独臂海镖客，早年曾在外海迷雾礁深处劈开过一堵吞没声响的灰白寒雾壁，救出半船冻僵的凡人商旅，却因刀气触及雾壁后缘而震碎半身经脉。酒肆老掌柜只在有缘刀客替陌生渔户无偿押船归来后，才会指一指那根熏黑房梁，劝人勿向极海静雾区贸然挥刀。",
-      "secret_gate": {
-        "profiles": [
-          "probe.undercurrent",
-          "macro.tiandao",
-          "council.world"
-        ]
-      },
-      "category": "art_technique",
-      "body_json": {
-        "path": "mo",
-        "entryRealm": "jindan",
-        "entryPhase": "middle",
-        "grade": "daofa",
-        "practice": "风暴夜立于晃动货舟甲板，持无锋铁背重刀迎浪连劈七式，练至借浪涌起伏抵消刀身反震、七刀连绵不绝方成。",
-        "effects": [
-          "在风急浪险的外海甲板施展七重连环狂刀，势沉力烈且不失下盘稳健",
-          "劈碎险礁流木与近船凶猛海兽，专为护商海镖与险境救船而生",
-          "不依赖宗门灵脉大阵滋养，独行四海的散修亦可借天地风涛磨砺刀意"
-        ],
-        "risks": [
-          "七刀连发极耗心火阳气，收刀后未借温酒烟火舒缓则易染心火灼身燥病",
-          "招式大开大合偏重迎涛直劈，在狭小室内与轻灵短剑缠斗时易显笨重"
-        ]
-      }
+      ]
     }
   ],
   "lore_relations": [
     {
       "src": "art.nanman.shennong_sanhuo_dan_jue",
       "dst": "sect.nanman.baicao_yaowang_main",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "百草药王谷丹房向守约学徒公开传授神农三候控火诀"
+      "note": "神农三候控火诀为百草药王谷丹房与神农残方院世代传习的丹道灵法"
     },
     {
       "src": "art.nanman.shennong_sanhuo_dan_jue",
-      "dst": "wy-v04-pat-005",
-      "rel": "belongs_to_path",
-      "weight": 0.95,
-      "note": "神农三候控火诀属第四总脉造化百艺丹道分支"
+      "dst": "loc.nanman.danxue_herb_drying_terrace",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "外客常于丹穴晒药云台帮手收晒药帘后获准在侧旁观公炉三候控火"
     },
     {
       "src": "art.nanman.shennong_sanhuo_dan_jue",
-      "dst": "herb.nanman.danxue_jade_marrow_mushroom",
-      "rel": "processes",
-      "weight": 0.85,
-      "note": "三候控火文武兼施可保丹穴玉髓药菌药性不焦"
+      "dst": "heart.global.nine_affection_chronicle",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "三候听炉须通草木温凉与九情人情冷暖，心怀急功轻慢则炉火失匀"
     },
     {
       "src": "art.nanman.qingnang_biandu_shiyan_fa",
       "dst": "sect.nanman.baiyao_free_clinic_hall",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "青鸾百药城药王义诊堂公开刊印青囊嗅微辨毒经供游医药农抄习"
+      "note": "青囊嗅微辨毒经由青鸾百药城药王义诊堂定期公开讲授并严立解毒不害人之誓"
     },
     {
       "src": "art.nanman.qingnang_biandu_shiyan_fa",
-      "dst": "herb.nanman.bizhang_sea_fennel_kelp",
-      "rel": "pairs_with",
-      "weight": 0.85,
-      "note": "辨明湿瘴源头后常配避瘴暖眼海灵藻煎汤解毒"
+      "dst": "loc.nanman.baicao_free_clinic_square",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "义诊堂医官逢朔望午后于免诊碑煎药坪公开授经并许散修山民抄录"
+    },
+    {
+      "src": "art.nanman.qingnang_biandu_shiyan_fa",
+      "dst": "heart.global.hearth_kinship_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "辨毒护身本为守住凡人灶火留碗与归家平安，妄合害人毒散则灵息自浊"
+    },
+    {
+      "src": "art.nanman.baicao_yanglu_xunqi_jue",
+      "dst": "sect.nanman.baicao_yaowang_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "百草养炉温釜功为百草药王谷筑基丹师专修的护脉温炉玄法"
+    },
+    {
+      "src": "art.nanman.baicao_yanglu_xunqi_jue",
+      "dst": "loc.nanman.danxue_herb_drying_terrace",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "养炉反哺所需晒透陈艾与甘草梗均取自丹穴晒药云台暖风药架"
+    },
+    {
+      "src": "art.nanman.baicao_yanglu_xunqi_jue",
+      "dst": "heart.global.lamp_mentorship_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "旧炉温养重在念旧传薪的静气，贪新弃旧则须静守新炉百日重契"
     },
     {
       "src": "art.nanman.baicao_yanglu_xunqi_jue",
       "dst": "art.nanman.shennong_sanhuo_dan_jue",
-      "rel": "advances_from",
-      "weight": 0.92,
-      "note": "丹徒熟稔三候控火后于筑基期进修百草养炉温釜功调理炉燥"
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "筑基后借温釜反哺化解长年修习神农三候控火诀积攒的燥火劳损"
     },
     {
       "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
       "dst": "sect.xihuang.shenhuo_bailian_main",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "神火百炼坊地火主炉一脉以问志礼授神火问志养炉诀"
+      "note": "神火问志养炉诀为神火百炼坊地火主炉嫡传的锻造核心玄法"
     },
     {
       "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
-      "dst": "ore.global.tianwai_xuanxing_iron",
-      "rel": "forges",
+      "dst": "loc.xihuang.shenhuo_cheng_bailianfang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "须在神火城百炼大炉坊十二地火炉前立明锻兵本志方可引火定韵"
+    },
+    {
+      "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
+      "dst": "heart.global.sect_brotherhood_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "大炉鼓风翻胚须同坊手足气息相托，心怀贪戾或妒害同门则地火反扑"
+    },
+    {
+      "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
+      "dst": "art.xihuang.yuntie_tingchui_duangu_fa",
+      "rel": "expands",
       "weight": 0.9,
-      "note": "顺应地火脉动锻打天外玄星陨铁可保灵矿天然韧性"
-    },
-    {
-      "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
-      "dst": "beast.xihuang.danxia_hearth_salamander",
-      "rel": "harmonizes_with",
-      "weight": 0.8,
-      "note": "炉火温驯合拍时丹霞温炉石蜥常静伏炉台侧畔共暖"
-    },
-    {
-      "src": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
-      "dst": "heart.global.artifact_heart_nurturing",
-      "rel": "supports",
-      "weight": 0.9,
-      "note": "问志安煞为法宝坯底留出清净灵气以便日后心火孕灵"
+      "note": "承接听锤识铁锻骨法打熬出的臂骨稳腕根底，进阶引地火脉搏定锤韵"
     },
     {
       "src": "art.xihuang.qianji_sunmao_lingshu_jue",
       "dst": "sect.xihuang.shenhuo_cloudship_artisan_hall",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "神火灵枢机关榫卯院以千机榫卯运枢诀培训云舟与水闸匠师"
+      "note": "千机榫卯运枢诀由神火灵枢机关榫卯院传授并严禁改作攻城杀器"
+    },
+    {
+      "src": "art.xihuang.qianji_sunmao_lingshu_jue",
+      "dst": "loc.xihuang.yunzhou_xihuang_chuanwu",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "丹霞云舟高台船坞岁修龙骨与风帆卡榫时常见匠师施展三缕分识"
+    },
+    {
+      "src": "art.xihuang.qianji_sunmao_lingshu_jue",
+      "dst": "heart.global.banner_comrade_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "运枢稳舟与修缮边城水闸守的是同舟共济与一诺相托之义"
     },
     {
       "src": "art.xihuang.yuntie_tingchui_duangu_fa",
       "dst": "sect.xihuang.danxia_meteor_forge_branch",
-      "rel": "taught_by",
-      "weight": 0.95,
-      "note": "丹霞陨铁分坊向矿营学徒传授听锤识铁锻骨法护腕辨矿"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "听锤识铁锻骨法由丹霞陨铁分坊与护商修械所合传予采铁匠师"
     },
     {
       "src": "art.xihuang.yuntie_tingchui_duangu_fa",
-      "dst": "sect.xihuang.forging_ancient_clans",
-      "rel": "co_preserved_by",
-      "weight": 0.85,
-      "note": "西荒铸兵古族联炉盟世代共保听锤识铁旧谱"
+      "dst": "loc.xihuang.yuntie_shaping_kuangying",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "秋分陨铁沙坪护脉矿营开坪发牌时，修械所常于铁棚下传授听锤辨疵"
+    },
+    {
+      "src": "art.xihuang.yuntie_tingchui_duangu_fa",
+      "dst": "heart.global.kindred_spirit_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "矿棚锤音不分修境与凡灵，唯虚心平视同行方能听真星铁暗疵"
     },
     {
       "src": "art.dongcang.tianji_suanchou_guiyuan_jue",
       "dst": "sect.dongcang.tianji_xingzhen_main",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "天机星阵阁星观主坛凭青竹算筹与浑天仪传授天机算筹归元诀"
+      "note": "天机算筹归元诀为天机星阵阁星观主坛镇阁推演道法"
     },
     {
       "src": "art.dongcang.tianji_suanchou_guiyuan_jue",
-      "dst": "wy-v04-pat-005",
-      "rel": "belongs_to_path",
-      "weight": 0.95,
-      "note": "天机算筹归元诀属造化百艺星阵推演正脉"
+      "dst": "loc.dongcang.xingguan_cloud_peak",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "阵师于星观云峰九座浑天铜仪与星水镜池畔拨筹演历"
+    },
+    {
+      "src": "art.dongcang.tianji_suanchou_guiyuan_jue",
+      "dst": "heart.global.rival_respect_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "推演天时严守不窥私隐、不助暗算之戒，唯敬重正魔同道风骨方不生妄数"
     },
     {
       "src": "art.dongcang.dongzhu_jieqi_kanzhen_fa",
       "dst": "sect.dongcang.tianji_dongzhu_branch",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "天机星阵阁东竹别院面向地方水官与散修阵徒授二十四气勘阵诀"
+      "note": "二十四气勘阵诀为天机星阵阁东竹别院所传农水与文脉检修灵法"
     },
     {
       "src": "art.dongcang.dongzhu_jieqi_kanzhen_fa",
-      "dst": "ore.global.fengzhen_white_jade_powder",
-      "rel": "uses_material",
-      "weight": 0.85,
-      "note": "东竹勘阵校验护城与水闸阵纹暗裂时常撒封阵素玉粉显影"
+      "dst": "loc.dongcang.dongzhu_branch_courtyard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东竹别院常带外客与弟子沿青溪水闸踏勘传授节气补阵要领"
+    },
+    {
+      "src": "art.dongcang.dongzhu_jieqi_kanzhen_fa",
+      "dst": "heart.global.mortal_compassion_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "循节气检修堤坝护阵本于体恤百姓水旱忧患，失了细心悲悯易漏暗隙"
+    },
+    {
+      "src": "art.dongcang.xingpan_buju_ningxin_jue",
+      "dst": "sect.dongcang.tianji_xingzhen_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "星盘落子凝神诀由天机星阵阁棋社与金丹期阵师共同修习传承"
+    },
+    {
+      "src": "art.dongcang.xingpan_buju_ningxin_jue",
+      "dst": "loc.dongcang.xingguan_cloud_peak",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星观云峰观云廊青石棋坪为阵师对弈养神与外客讨教常去之处"
+    },
+    {
+      "src": "art.dongcang.xingpan_buju_ningxin_jue",
+      "dst": "heart.global.mountains_rivers_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "十九路纵横映照山河四时留白，心怀惜物静气而不逞胜斗狠方能凝神"
     },
     {
       "src": "art.dongcang.xingpan_buju_ningxin_jue",
       "dst": "art.dongcang.tianji_suanchou_guiyuan_jue",
-      "rel": "complements",
-      "weight": 0.88,
-      "note": "落子凝神诀稳住阵师刻纹定力，与算筹归元诀相辅相成"
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "以十九路对弈凝练金丹神识，护持并延展天机算筹归元诀长时推演定力"
     },
     {
       "src": "art.global.baiyi_jianqi_pingzhen_fa",
       "dst": "sect.global.hundred_arts_evaluation_guild",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "五域百艺联合评鉴行会专授公证师百艺鉴器平心法以保鉴证公正"
+      "note": "百艺鉴器平心法为五域百艺联合评鉴行会公证师专修鉴真玄法"
     },
     {
       "src": "art.global.baiyi_jianqi_pingzhen_fa",
-      "dst": "sect.global.notary_nine_sages_court",
-      "rel": "used_by",
-      "weight": 0.92,
-      "note": "九大圣手公证院于古器择主见证时常运平心法无损验查器魂"
+      "dst": "wy-v07-geo-002",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "昆仑天墟问道原行会公案前常以此法验看天下奇器成色并录谱定档"
+    },
+    {
+      "src": "art.global.baiyi_jianqi_pingzhen_fa",
+      "dst": "heart.global.lifelong_companion_motif",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "平直灵识守的是如双星平视般不偏不倚之公心，稍有私偏向便失准"
     },
     {
       "src": "art.dongcang.yunshang_chuandeng_tongqi_jue",
       "dst": "sect.dongcang.yunshang_qingxin_main",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "云裳倾心阙红尘礼乐院以双向自愿为铁律传授云裳传灯同契诀"
+      "note": "云裳传灯同契诀为云裳倾心阙红尘礼乐院镇院清雅传灯道法"
     },
     {
       "src": "art.dongcang.yunshang_chuandeng_tongqi_jue",
-      "dst": "heart.global.five_lamp_rites",
-      "rel": "implements",
-      "weight": 0.95,
-      "note": "云裳传灯同契诀将五式传灯古礼落为具体温润调息心法"
+      "dst": "wy-v07-geo-006",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "常于东苍南陲青冥云嶂暖谷临溪轩内伴素纱柔灯由双方自愿共修"
     },
     {
       "src": "art.dongcang.yunshang_chuandeng_tongqi_jue",
-      "dst": "heart.global.heartfire_scorch_signs",
-      "rel": "remedies",
-      "weight": 0.92,
-      "note": "传灯对坐相映可温和化解灼身与结霜初期双极失衡"
+      "dst": "heart.global.heartfire_spectrum_ext",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "同契互映须先辨清杂色心火本色与冷暖深浅，顺势相照方能疏寒导燥"
     },
     {
       "src": "art.dongcang.tinglei_xuxin_shuyun_fa",
-      "dst": "heart.global.mutual_resonance_boundary",
-      "rel": "respects_boundary",
-      "weight": 0.9,
-      "note": "听泪拭尘疏郁法严守不擅窥识海隐私与不强删记忆边界"
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "听泪拭尘疏郁法为云裳倾心阙听泪轩执事专修的宽慰疏心灵法"
+    },
+    {
+      "src": "art.dongcang.tinglei_xuxin_shuyun_fa",
+      "dst": "wy-v07-geo-006",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东苍暖谷听泪轩借泉水焙茶与缓拍茶雾安抚寄存遗物的红尘来客"
+    },
+    {
+      "src": "art.dongcang.tinglei_xuxin_shuyun_fa",
+      "dst": "heart.global.heartfire_concealment_etiquette",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "疏郁严守敛火体面律，只助来客收拢翻涌心火而不窥隐私、不删过往"
     },
     {
       "src": "art.dongcang.nizhang_xiumu_yangyi_jue",
       "dst": "sect.dongcang.yunshang_qingxin_main",
-      "rel": "taught_by",
-      "weight": 0.95,
-      "note": "云裳倾心阙外院弟子皆以霓裳拂袖养仪诀筑牢礼乐身法根基"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "霓裳拂袖养仪诀为云裳倾心阙外院广传的红尘礼乐身法凡法"
+    },
+    {
+      "src": "art.dongcang.nizhang_xiumu_yangyi_jue",
+      "dst": "wy-v07-geo-006",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东苍暖谷外院杏花长廊与茶席雅集常可见弟子演练广袖卸力步法"
+    },
+    {
+      "src": "art.dongcang.nizhang_xiumu_yangyi_jue",
+      "dst": "heart.global.five_lamp_rites",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "广袖步法脱胎于五式传灯古礼迎送之仪，重端庄护人而不借此戏弄他人"
+    },
+    {
+      "src": "art.nanman.yunshang_dukou_wenxin_jue",
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "烟波渡口温心诀为云裳倾心阙派驻南蛮渡口分院所传中立玄法"
+    },
+    {
+      "src": "art.nanman.yunshang_dukou_wenxin_jue",
+      "dst": "loc.nanman.yunshang_ferry_landing",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "行旅金丹修士泊舟云裳倾心阙渡口临水茶亭时常借江潮节律参修此诀"
+    },
+    {
+      "src": "art.nanman.yunshang_dukou_wenxin_jue",
+      "dst": "heart.global.heartfire_scorch_signs",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "调柔脉息须先依灼身与结霜征候辨明寒热，中晚重症绝不可单法硬压"
     },
     {
       "src": "art.nanman.yunshang_dukou_wenxin_jue",
       "dst": "art.dongcang.yunshang_chuandeng_tongqi_jue",
-      "rel": "branches_from",
-      "weight": 0.88,
-      "note": "烟波渡口温心诀系传灯同契心法结合南蛮江潮气候演化之分脉"
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "承袭云裳传灯同契诀温润疏心之理，化灵渊江潮节律为南蛮渡口护行支脉玄法"
     },
     {
       "src": "art.dongcang.hongchen_liangyi_heming_jue",
-      "dst": "heart.global.lifelong_companion_motif",
-      "rel": "embodies",
-      "weight": 0.96,
-      "note": "红尘双璧和鸣诀须长情道侣或生死知己历岁相守方能万里和鸣"
+      "dst": "sect.dongcang.yunshang_qingxin_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "红尘双璧和鸣诀由云裳倾心阙红尘礼乐院珍藏传承，并由院中长老见证剖玉启诀之礼"
+    },
+    {
+      "src": "art.dongcang.hongchen_liangyi_heming_jue",
+      "dst": "wy-v07-geo-006",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "红尘双璧和鸣诀传法于东苍南陲青冥云嶂暖谷，行客可于听泪轩观历代双璧旧录"
+    },
+    {
+      "src": "art.dongcang.hongchen_liangyi_heming_jue",
+      "dst": "heart.global.zheng_mo_redemption_pact",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "此诀不分正魔而重长岁互信，跨阵营知交并肩共参时正与正魔百年对剑约及守堤共难旧盟相呼应"
     },
     {
       "src": "art.nanman.zhixing_tongxin_bansheng_jue",
       "dst": "sect.nanman.zhixing_linggu_main",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "织星灵蛊宗星蝶共生院立宗核心心法"
+      "note": "织星同心伴生诀为织星灵蛊宗星蝶共生院的立宗根本道法，确立平等互助伴生之规"
     },
     {
       "src": "art.nanman.zhixing_tongxin_bansheng_jue",
-      "dst": "herb.nanman.star_butterfly_silver_orchid",
-      "rel": "practiced_near",
-      "weight": 0.9,
-      "note": "修习同心伴生诀须于星蝶银露兰花丛畔以温润灵露相邀灵蛊"
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "织星同心伴生诀须在织星灵蛊寨星蝶织丝坊露台凝露焚香，静候幼生星蝶自愿落掌"
+    },
+    {
+      "src": "art.nanman.zhixing_tongxin_bansheng_jue",
+      "dst": "heart.global.scorch_early_remedy",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "伴生星蝶微光随吐纳轻颤，可温和抚平心火燥郁并辅助化解初境灼身初兆"
     },
     {
       "src": "art.nanman.tingmu_shuchong_yangxi_fa",
       "dst": "sect.nanman.zhixing_linggu_main",
-      "rel": "taught_by",
-      "weight": 0.92,
-      "note": "织星灵蛊寨日常护林安虫基础吐纳法"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "听木疏虫养息法为织星灵蛊宗入门护林凡法，践行草木共鸣而不施毒杀的宗风"
+    },
+    {
+      "src": "art.nanman.tingmu_shuchong_yangxi_fa",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "听木疏虫养息法常见于织星灵蛊寨周边灵桑古木与坡地药圃的晨间护林劳作中"
+    },
+    {
+      "src": "art.nanman.tingmu_shuchong_yangxi_fa",
+      "dst": "heart.global.frost_early_thaw",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "贴木听息并亲手照料林木虫群，能帮闭关过久、初现结霜初兆的修士找回人间温热"
     },
     {
       "src": "art.nanman.zhimeng_yinsi_ninghun_jue",
-      "dst": "art.nanman.zhixing_tongxin_bansheng_jue",
-      "rel": "requires",
-      "weight": 0.9,
-      "note": "须先修成同心伴生诀与星蝶相契方可参悟织梦银丝凝魂诀"
+      "dst": "sect.nanman.zhixing_linggu_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "织梦银丝凝魂诀由织星灵蛊宗高阶织师传承，严守护魂警夜而不织幻梦之戒"
+    },
+    {
+      "src": "art.nanman.zhimeng_yinsi_ninghun_jue",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "织梦银丝凝魂诀多在织星灵蛊寨星蝶织丝坊的静夜油灯下借银光灵丝研习"
+    },
+    {
+      "src": "art.nanman.zhimeng_yinsi_ninghun_jue",
+      "dst": "heart.global.nine_questions_heart_trial",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "银丝细梳可织补前六境问心缓退遗留的轻度神魂暗裂，护持修者重归澄明"
     },
     {
       "src": "art.nanman.chunfen_xingdie_gongming_fa",
-      "dst": "art.nanman.zhixing_tongxin_bansheng_jue",
-      "rel": "builds_on",
-      "weight": 0.88,
-      "note": "踏花步全赖人蝶同频呼吸与微风托举"
+      "dst": "sect.nanman.zhixing_linggu_main",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "星蝶共鸣踏花步为织星灵蛊宗春分斗蛊宴的传统雅戏身法，专擅采药救伤"
+    },
+    {
+      "src": "art.nanman.chunfen_xingdie_gongming_fa",
+      "dst": "loc.nanman.zhixing_gu_village",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星蝶共鸣踏花步常在织星灵蛊寨花棚竹梢与句芒林悬崖药坡间演练传授"
+    },
+    {
+      "src": "art.nanman.chunfen_xingdie_gongming_fa",
+      "dst": "heart.global.longevity_numbness_trial",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "赤足踏花感触晨露微风的鲜活节律，有助于长寿高修消解岁月积下的麻木感"
     },
     {
       "src": "art.dongcang.jingshui_chahou_tuna_fa",
-      "dst": "herb.dongcang.jingshui_lingcha",
-      "rel": "processes",
-      "weight": 0.95,
-      "note": "候茶养气诀专保谷雨镜水灵茶焙制清香不焦"
+      "dst": "sect.dongcang.jingshui_tea_merchant_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "镜水候茶养气诀由镜水茶商与画舫船帮代代口传，兼护茶香与行船散修体气"
+    },
+    {
+      "src": "art.dongcang.jingshui_chahou_tuna_fa",
+      "dst": "loc.dongcang.jingshui_tea_roastery",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "镜水候茶养气诀依附镜水茶焙坊谷雨松木暗火三揉三焙的工序而生"
+    },
+    {
+      "src": "art.dongcang.jingshui_chahou_tuna_fa",
+      "dst": "heart.global.artifact_heart_nurturing",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "候茶养气所练出的细稳火候分寸，常在筑基后转用于温润滋养本命器魂"
     },
     {
       "src": "art.dongcang.qingxi_mobai_shuhua_jue",
-      "dst": "herb.dongcang.qingzhu_xuanzhi_bamboo",
-      "rel": "uses_material",
-      "weight": 0.9,
-      "note": "留白画意诀最宜落墨于青溪柔骨宣竹所制素纸"
+      "dst": "sect.dongcang.qingxi_wandering_calligraphers",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "青溪留白画意诀为青溪墨客游学雅社散修文士共研切磋的丹青养神灵法"
+    },
+    {
+      "src": "art.dongcang.qingxi_mobai_shuhua_jue",
+      "dst": "loc.dongcang.qingxi_book_city",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "青溪留白画意诀盛行于青溪书城竹巷旧亭与百年墨坊之间的书画雅集"
+    },
+    {
+      "src": "art.dongcang.qingxi_mobai_shuhua_jue",
+      "dst": "heart.global.mutual_resonance_boundary",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "此诀恪守画意唯映己心山河的边界，严禁借丹青灵识强行窥测他人灵台深处"
     },
     {
       "src": "art.nanman.cuijiang_gengyun_nongxi_fa",
-      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
-      "rel": "cultivates",
-      "weight": 0.95,
-      "note": "耘苗引露诀借晨露吐纳滋养翠江梯田青香米稳产增香"
+      "dst": "sect.nanman.cuijiang_bamboo_raft_wanderers",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "翠江耘苗引露诀由翠江竹筏散修药行社与水巷灵农共修互传，不耗灵石"
+    },
+    {
+      "src": "art.nanman.cuijiang_gengyun_nongxi_fa",
+      "dst": "loc.nanman.cuijiang_terraced_waterlanes",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "翠江耘苗引露诀扎根灵渊翠江千层梯田水巷的晨昏农事与药圃耕作"
+    },
+    {
+      "src": "art.nanman.cuijiang_gengyun_nongxi_fa",
+      "dst": "heart.global.mirror_penance_sanction",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习此诀严禁透支地脉强行催熟，违背养土底线者将依邪径裁决律逐出并静修赎罪"
     },
     {
       "src": "art.xihuang.hanhai_huyang_xingqu_fa",
-      "dst": "herb.xihuang.huyang_lingmu",
-      "rel": "nurtures",
-      "weight": 0.9,
-      "note": "行渠听水诀助新栽胡杨固沙灵木寻觅浅层潮沙成活"
+      "dst": "sect.xihuang.hanhai_canal_guardian_guild",
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "胡杨行渠听水诀为瀚海护渠与胡杨义社水工及护渠散修的核心治水传承"
     },
     {
       "src": "art.xihuang.hanhai_huyang_xingqu_fa",
-      "dst": "beast.xihuang.huyang_ancient_tree_spirit",
-      "rel": "reveres",
-      "weight": 0.85,
-      "note": "瀚海护渠水工循听水诀修渠时常受胡杨守渠千年树灵温言指路"
+      "dst": "loc.xihuang.huyang_guqu_zhen",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "胡杨行渠听水诀常见于胡杨古渠镇外百里坎儿灵渠的春秋清淤与傍晚巡沙"
+    },
+    {
+      "src": "art.xihuang.hanhai_huyang_xingqu_fa",
+      "dst": "heart.global.winter_lamp_echo",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "冬至岁灯夜守渠人点亮渠口青灯并踏沙听水，清朗灯意与地下活水彼此回响"
     },
     {
       "src": "art.waihai.xinglu_wangchao_zhixing_jue",
       "dst": "sect.waihai.stargazer_exile_elders",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "望星孤岛遗族长老会世代相传观星候潮织网诀"
+      "note": "望星候潮织网诀由望星孤岛遗族长老会执掌，择守礼通商之客口授观星候潮篇"
     },
     {
       "src": "art.waihai.xinglu_wangchao_zhixing_jue",
-      "dst": "beast.waihai.near_isle_star_gull",
-      "rel": "navigates_with",
-      "weight": 0.85,
-      "note": "织网辨雾时常结合外海引航星鸥振翅方向校验归港水道"
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "望星候潮织网诀须在星路遗族望星孤岛海崖观星石台对星轨潮汐修习入门"
+    },
+    {
+      "src": "art.waihai.xinglu_wangchao_zhixing_jue",
+      "dst": "heart.dongcang.mirror_water_sword_toast",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "遗族授法强调护航安身而不兴海斗的守礼克制，与千镜残碑对剑不损根基的雅规遥相呼应"
     },
     {
       "src": "art.dongcang.donglang_fenchao_duanjiang_jue",
       "dst": "sect.dongcang.eastwave_unfettered_hall",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "东浪无拘堂以分潮断桨诀护渔押货、劈浪逐兽"
+      "note": "东浪分潮断桨诀为东浪无拘堂护渔侠魔的核心水战灵法，专护小渔船安稳返港"
+    },
+    {
+      "src": "art.dongcang.donglang_fenchao_duanjiang_jue",
+      "dst": "loc.dongcang.tingtao_gallery_street",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "东浪分潮断桨诀常见于听涛画舫街尾礁坪的演桨护渔与收工温酒棚下"
+    },
+    {
+      "src": "art.dongcang.donglang_fenchao_duanjiang_jue",
+      "dst": "heart.dongcang.qingxiao_eave_lantern",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "无拘堂冬夜在礁坪挑亮油灯迎护晚归渔舟，与青霄山门冬夜添灯暖寒夜的心气相通"
     },
     {
       "src": "art.nanman.chihuo_lusheng_zhenyue_diao",
       "dst": "sect.nanman.bonfire_flute_wanderers",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "炽火芦笙社围火高奏炽火芦笙震瘴诀驱瘴护寨"
+      "note": "炽火芦笙震瘴诀为炽火芦笙社的看家音攻玄法，融松明歌舞与驱瘴护田于一炉"
+    },
+    {
+      "src": "art.nanman.chihuo_lusheng_zhenyue_diao",
+      "dst": "loc.nanman.caiyun_bonfire_plaza",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "炽火芦笙震瘴诀常在龙凤同春潭畔火坪西侧竹楼及入夜松明舞坪中吹奏传习"
+    },
+    {
+      "src": "art.nanman.chihuo_lusheng_zhenyue_diao",
+      "dst": "heart.dongcang.yunshang_qin_calming",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "连吹火调心火易旺，社中长辈借云裳倾心阙清琴抚燥礼的慢韵压拍，帮年轻乐手收火归静"
     },
     {
       "src": "art.beihai.jiye_chideng_fengbing_jue",
       "dst": "sect.beihai.aurora_shadow_lamp_sect",
-      "rel": "taught_by",
+      "rel": "belongs_to",
       "weight": 1,
-      "note": "极夜赤灯门修极夜赤芯封冰诀暖巷雕灯并护佑街坊"
+      "note": "极夜赤芯封冰诀为极夜赤灯门镇门匠作玄法，兼顾冰灯暖巷与护民退恶"
     },
     {
       "src": "art.beihai.jiye_chideng_fengbing_jue",
-      "dst": "sect.beihai.xuanming_ice_lantern_guild",
-      "rel": "cooperates_with",
-      "weight": 0.85,
-      "note": "极夜赤灯门常与霜华冰灯工匠行会协作于岁灯夜免费换灯芯"
+      "dst": "loc.beihai.shuanghua_ice_lantern_alley",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "极夜赤芯封冰诀依托霜华冰灯夜集与暖焰雕坊的极寒冰雕工坊传承演练"
+    },
+    {
+      "src": "art.beihai.jiye_chideng_fengbing_jue",
+      "dst": "heart.xihuang.oasis_wine_oath",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "赤芯封冰须守得住锋芒不轻纵，正与西荒镇岳赤霄百年岁末止戈赠酒的自持气度相合"
     },
     {
       "src": "art.waihai.sihai_youxia_pojiu_jue",
       "dst": "sect.global.four_seas_cloud_post_network",
-      "rel": "circulates_in",
-      "weight": 0.9,
-      "note": "四海孤帆破浪刀诀在四海云驿老海镖与散修船客间广为流传"
+      "rel": "belongs_to",
+      "weight": 1,
+      "note": "四海孤帆破浪刀诀在四海云驿老镖客与海行散修间口耳相传，护卫远洋航路"
+    },
+    {
+      "src": "art.waihai.sihai_youxia_pojiu_jue",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "四海孤帆破浪刀诀常在极海渔灯避风港石灶长廊与铜雾钟楼下的风暴夜被传习切磋"
+    },
+    {
+      "src": "art.waihai.sihai_youxia_pojiu_jue",
+      "dst": "heart.xihuang.red_sand_scorch_cooling",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "老镖客收刀后温黄酒泄火、歇刃三日禁烈酒的铁规，正承袭自西荒赤原战后绿洲退火营规"
+    },
+    {
+      "src": "art.nanman.tingmu_shuchong_yangxi_fa",
+      "dst": "art.nanman.zhixing_tongxin_bansheng_jue",
+      "rel": "expands",
+      "weight": 1,
+      "note": "听木疏虫养息法为初修打下草木虫灵共频底子，是参悟织星同心伴生诀的日常铺垫"
+    },
+    {
+      "src": "art.nanman.zhimeng_yinsi_ninghun_jue",
+      "dst": "art.nanman.zhixing_tongxin_bansheng_jue",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修习织梦银丝凝魂诀须先借织星同心伴生诀与星蝶结契同频，方能取银光灵丝梳魂"
+    },
+    {
+      "src": "art.nanman.chunfen_xingdie_gongming_fa",
+      "dst": "art.nanman.zhixing_tongxin_bansheng_jue",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "星蝶共鸣踏花步须依伴生星蝶振翅微风借势，以同心伴生灵契为腾挪根基"
+    },
+    {
+      "src": "art.waihai.sihai_youxia_pojiu_jue",
+      "dst": "art.dongcang.donglang_fenchao_duanjiang_jue",
+      "rel": "ripples_to",
+      "weight": 1,
+      "note": "东苍近岸护渔分潮的借浪发劲路数经远洋镖客融汇淬炼，与外海破浪连刀遥相呼应"
     }
   ],
   "canon_facts": [
     {
       "subject": "神农三候控火诀",
-      "predicate": "授徒与功法边界",
-      "object": "百草药王谷不论正魔散修只要守进门卸兵与采三留七之约皆可请授，只用于温和控火成丹而不含焚敌攻伐",
+      "predicate": "传承归属与三候功用",
+      "object": "百草药王谷中立丹道灵法，炼气中期以文火温药、武火融液、余烬收丹三候听炉养药，全篇不兼攻伐",
       "entry_id": "art.nanman.shennong_sanhuo_dan_jue",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "青囊嗅微辨毒经",
-      "predicate": "辨毒铁律",
-      "object": "只录验毒去毒与解瘴救急之法而不授制毒害人，闻辨烈毒不过三息即须以清泉漱口",
+      "predicate": "公开授法与戒律边界",
+      "object": "药王义诊堂在免诊碑坪公开传授的辨毒凡法，以浅层灵息辨瘴气药冲，只教解毒去毒并严禁合制毒散",
       "entry_id": "art.nanman.qingnang_biandu_shiyan_fa",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "百草养炉温釜功",
+      "predicate": "筑基反哺与换炉约束",
+      "object": "百草药王谷筑基丹师玄法，收丹后投陈艾甘草借旧炉余温反哺经脉消解燥火，更换丹炉须静守百日重契",
+      "entry_id": "art.nanman.baicao_yanglu_xunqi_jue",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "神火问志养炉诀",
-      "predicate": "问志反制机制",
-      "object": "铸兵须先过问志礼并顺应西荒地火脉搏，心怀私欲害人或以次充好者必遭地火反卷并令铁砧裂纹示警",
+      "predicate": "地火定韵与问志铁律",
+      "object": "神火百炼坊主炉筑基中期玄法，引十二地火脉搏定锤韵，铸兵前必立问志契，心怀贪戾者必遭炉火反扑",
       "entry_id": "art.xihuang.shenhuo_wenzhi_yanglu_jue",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "千机榫卯运枢诀",
+      "predicate": "分神感知与造物红线",
+      "object": "神火灵枢机关榫卯院炼气后期灵法，分神三缕感知云舟龙骨与水闸受力以稳舟护民，严禁私造攻城杀器",
+      "entry_id": "art.xihuang.qianji_sunmao_lingshu_jue",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "听锤识铁锻骨法",
+      "predicate": "炼器体修与矿营传习",
+      "object": "丹霞陨铁分坊所传炼气期体修凡法，借锤震余劲打熬臂骨虎口并听音辨识星铁暗疵，重耐力而无爆发杀招",
+      "entry_id": "art.xihuang.yuntie_tingchui_duangu_fa",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "天机算筹归元诀",
-      "predicate": "推演双戒",
-      "object": "只推天时地脉与公器大阵而不窥他人私隐，每次跨域强算后须封筹静卧三日养神",
+      "predicate": "星观推演与算势双戒",
+      "object": "天机星阵阁主坛筑基后期道法，拨青竹算筹合浑天铜仪星度推算天时与大阵，严守不窥私隐、不演杀机二戒",
       "entry_id": "art.dongcang.tianji_suanchou_guiyuan_jue",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "二十四气勘阵诀",
+      "predicate": "节气勘验与民生用途",
+      "object": "天机星阵阁东竹别院炼气期灵法，循二十四节气寒暑校验农田水闸与文脉护阵，专司修补疏导而不录杀阵",
+      "entry_id": "art.dongcang.dongzhu_jieqi_kanzhen_fa",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "星盘落子凝神诀",
+      "predicate": "对弈养神与刻阵助益",
+      "object": "天机星阵阁金丹阵师与棋社共修玄法，借十九路黑白棋局梳理杂念并稳住刻阵落手准度，忌逞胜斗狠",
+      "entry_id": "art.dongcang.xingpan_buju_ningxin_jue",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "百艺鉴器平心法",
-      "predicate": "无私印鉴证律",
-      "object": "公证师灵识掠过丹器阵盘只辨真伪暗伤而不留私印，徇私枉断者平鉴灵识当场浑浊失准",
+      "predicate": "公证鉴真与无印规约",
+      "object": "五域百艺联合评鉴行会金丹公证师玄法，以平直细识验看丹器阵盘成色暗伤，撤识不留私印以保公允",
       "entry_id": "art.global.baiyi_jianqi_pingzhen_fa",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "云裳传灯同契诀",
-      "predicate": "双向自愿铁律",
-      "object": "须双方清醒明意对坐执灯方能温和互济疏解灼身与结霜，稍有犹豫勉强或私心即自行散诀，绝不损人修为",
+      "predicate": "自愿前提与互映机制",
+      "object": "云裳倾心阙筑基期镇院道法，须双方清醒自愿执灯对坐互映疏解灼身与结霜，不夺修为，稍存勉强即自行散诀",
       "entry_id": "art.dongcang.yunshang_chuandeng_tongqi_jue",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "听泪拭尘疏郁法",
-      "predicate": "敬界三约",
-      "object": "只借温茶灵韵宽慰胸中郁气，绝不窥探客人识海隐私亦不擅自抹除悲喜记忆",
+      "predicate": "听泪轩宽慰与体面边界",
+      "object": "云裳倾心阙听泪轩执事炼气期灵法，借温茶水汽与缓拍气息疏解丧亲郁结，绝不窥探隐私亦不删去记忆",
       "entry_id": "art.dongcang.tinglei_xuxin_shuyun_fa",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "霓裳拂袖养仪诀",
+      "predicate": "礼乐雅舞与柔袖卸力",
+      "object": "云裳倾心阙外院炼气期红尘礼乐凡法，以广袖回风合步履吐纳，宴席可献雅舞，冲突时柔帛卸力护人而不伤来者",
+      "entry_id": "art.dongcang.nizhang_xiumu_yangyi_jue",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "烟波渡口温心诀",
+      "predicate": "潮律调息与重逢安神",
+      "object": "云裳倾心阙南蛮渡口分院金丹初期玄法，借江潮拍岸节律调柔脉息以解湿瘴烦躁、安抚远行重逢道侣心神",
+      "entry_id": "art.nanman.yunshang_dukou_wenxin_jue",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "红尘双璧和鸣诀",
-      "predicate": "和鸣维系条件",
-      "object": "唯元婴以上且历经长岁相守的道侣或生死知己可隔空传定力，情意疏离敷衍时和鸣自然断绝",
+      "predicate": "核心规约",
+      "object": "须元婴初期以上且长岁互信的道侣或生死知己双向自愿剖玉启鸣，隔万里互渡至多三成定力，失信或强求则玉璧自行失温断鸣",
       "entry_id": "art.dongcang.hongchen_liangyi_heming_jue",
       "functional": true,
-      "locked": true
+      "locked": false
     },
     {
       "subject": "织星同心伴生诀",
-      "predicate": "平等共生铁律",
-      "object": "以温润灵露静候星蝶灵蛊自愿落掌结契，修士若起苛待驱使之念则灵契立解且半年内句芒林百虫避行",
+      "predicate": "结契铁律",
+      "object": "炼气中期于露台以灵息化露静候星蝶自愿落掌同行，严守平等互助，苛待或驱使伤人则灵契自行解散",
       "entry_id": "art.nanman.zhixing_tongxin_bansheng_jue",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "听木疏虫养息法",
+      "predicate": "功法效用",
+      "object": "炼气初期赤足贴木传出低频木灵震波，安抚受惊虫群并温和引走树心蛀虫，守护药圃且助化闭关早霜",
+      "entry_id": "art.nanman.tingmu_shuchong_yangxi_fa",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "织梦银丝凝魂诀",
-      "predicate": "禁造害人幻境律",
-      "object": "专用于补魂宁神与露宿夜警，若妄图编织迷魂幻境害人则神识丝缕反缠己身致昏睡难醒",
+      "predicate": "使用边界",
+      "object": "筑基后期借伴生星蝶银光灵丝梳理神识、织补轻度神魂暗裂或设丝夜警，严禁编织惑人幻境与改易记忆",
       "entry_id": "art.nanman.zhimeng_yinsi_ninghun_jue",
       "functional": true,
-      "locked": true
+      "locked": false
+    },
+    {
+      "subject": "星蝶共鸣踏花步",
+      "predicate": "身法专长",
+      "object": "金丹初期借伴生星蝶振翅微风合拍腾挪，踏花不震落露珠，专用于湿滑绝壁采药、护伤脱险与春分斗蛊宴雅戏",
+      "entry_id": "art.nanman.chunfen_xingdie_gongming_fa",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "镜水候茶养气诀",
+      "predicate": "行气特征",
+      "object": "随镜水茶焙坊松木暗火三揉三翻三凉与水沸声调息，既护镜水灵茶清甘不焦，又涤散修舟车湿寒与丹田浮火",
+      "entry_id": "art.dongcang.jingshui_chahou_tuna_fa",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "青溪留白画意诀",
+      "predicate": "修习边界",
+      "object": "筑基初期借画纸留白纳山河清气养神识并在舆图题跋封存宁神墨韵，严禁借画意窥测他人灵台深处",
+      "entry_id": "art.dongcang.qingxi_mobai_shuhua_jue",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "翠江耘苗引露诀",
+      "predicate": "农修规矩",
+      "object": "寅卯晨雾中随插秧除稗引露润根并反哺丹田而不耗灵石，严禁改用强抽地脉的催熟邪径",
+      "entry_id": "art.nanman.cuijiang_gengyun_nongxi_fa",
+      "functional": true,
+      "locked": false
     },
     {
       "subject": "胡杨行渠听水诀",
-      "predicate": "治水惜水边界",
-      "object": "只用以探查暗渠淤堵、助胡杨成活与旅人避暑保水，严禁截断上游暗渠独霸水源",
+      "predicate": "治水用途",
+      "object": "炼气中期赤足贴沙沉息辨百丈下坎儿暗渠淤堵渗漏，并引微湿水汽润肺避暑，严禁抽渠斗法或私改水闸",
       "entry_id": "art.xihuang.hanhai_huyang_xingqu_fa",
       "functional": true,
       "locked": false
     },
     {
       "subject": "望星候潮织网诀",
-      "predicate": "外海引航守则",
-      "object": "承星路遗族只护归舟不争海霸之训，专用于迷雾辨向与医治远洋晕船寒湿",
+      "predicate": "航海效用",
+      "object": "筑基中期循望星孤岛异域星轨与潮汐在识海织网，用以定方避礁、解晕船海湿并牵雾引航，严禁围猎海族",
       "entry_id": "art.waihai.xinglu_wangchao_zhixing_jue",
       "functional": true,
       "locked": false
     },
     {
       "subject": "东浪分潮断桨诀",
-      "predicate": "战后散气规矩",
-      "object": "护渔劈浪后肘脉热血翻涌，须立刻饮温姜酒卸去逆冲血气以防心火郁滞伤筋",
+      "predicate": "收招铁律",
+      "object": "筑基初期以铁木船桨与竹篙借潮发暗劲劈浪护渔、震退失智海兽，收招后须饮温姜酒散净肩背燥血",
       "entry_id": "art.dongcang.donglang_fenchao_duanjiang_jue",
       "functional": true,
       "locked": false
     },
     {
+      "subject": "炽火芦笙震瘴诀",
+      "predicate": "护喉戒律",
+      "object": "筑基中期吹赤铜镶竹芦笙起滚烫声浪驱瘴退兽而不滥杀，连吹三曲须停簧饮甘草酸梅凉露润喉收火",
+      "entry_id": "art.nanman.chihuo_lusheng_zhenyue_diao",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "极夜赤芯封冰诀",
+      "predicate": "冰火双用",
+      "object": "金丹初期封炽烈心火于三寸清冰罩内，平日暖巷通烟照夜，遇恶徒欺民或寒兽袭巷则破冰释火震退强敌",
+      "entry_id": "art.beihai.jiye_chideng_fengbing_jue",
+      "functional": true,
+      "locked": false
+    },
+    {
       "subject": "四海孤帆破浪刀诀",
-      "predicate": "海镖护商底线",
-      "object": "接下船契护送孤商遇险渔舟穿过暗礁风涛，收刀后须借灯火温酒舒缓心火燥气，绝不劫掠无辜渔商",
+      "predicate": "退火铁规",
+      "object": "金丹中期使厚背斩浪刀借狂涛势能劈出七重连刀，收刀后须夜饮温黄酒泄火并歇刃三日禁烈酒",
       "entry_id": "art.waihai.sihai_youxia_pojiu_jue",
       "functional": true,
       "locked": false
