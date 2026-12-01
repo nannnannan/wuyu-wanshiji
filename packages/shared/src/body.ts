@@ -27,6 +27,14 @@ export const CanonBodySchema = z.strictObject({
 });
 export type CanonBody = z.infer<typeof CanonBodySchema>;
 
+// V2.1 optional NPC metadata; absent on legacy rows.
+export const NPC_GENDERS = ['male', 'female', 'spirit'] as const;
+export const NpcGenderSchema = z.enum(NPC_GENDERS);
+export type NpcGender = z.infer<typeof NpcGenderSchema>;
+export const NPC_TIER_ROLES = ['living_legend', 'sect_pillar', 'mid_backbone', 'rising_star', 'wandering_hero'] as const;
+export const NpcTierRoleSchema = z.enum(NPC_TIER_ROLES);
+export type NpcTierRole = z.infer<typeof NpcTierRoleSchema>;
+
 export const CATEGORY_BODY_SCHEMAS = {
   law_cosmology: z.strictObject({ principle: text, scope: texts, limits: texts }),
   realm_tribulation: z.preprocess((input) => normalizeRealmFields(input, 'stage', 'phase'), z.strictObject({
@@ -42,8 +50,11 @@ export const CATEGORY_BODY_SCHEMAS = {
   npc_core: z.strictObject({
     appearance: text, obsession: text, habit: text, tenderness: text, boundary: text,
     voice: texts.min(3).max(5), arc: text, sectTag: z.enum(['hehuan', 'gu']).optional(),
+    gender: NpcGenderSchema.optional(), tierRole: NpcTierRoleSchema.optional(), uniquenessTag: text.optional(),
   }),
-  npc_archetype: z.strictObject({ occupation: text, surface: text, motive: text, contradiction: text, voice: text }),
+  npc_archetype: z.strictObject({
+    occupation: text, surface: text, motive: text, contradiction: text, voice: text, gender: NpcGenderSchema.optional(),
+  }),
   spirit_beast: z.strictObject({ habitat: text, habits: texts, intelligence: text, yields: texts, bond: text }),
   art_technique: z.preprocess(normalizeEntryRealm, z.strictObject({
     path: z.enum(['zheng', 'mo', 'neutral']), ...entryRealmFields, grade: artGrade,
@@ -66,7 +77,9 @@ export const CATEGORY_BODY_SCHEMAS = {
   currency_trade: z.strictObject({
     unit: text, rates: z.strictObject({ middle: positive, upper: positive }), anchors: z.array(PriceAnchorSchema),
   }),
-  event_adventure: z.strictObject({ trigger: text, beats: texts, choices: texts, consequence: text }),
+  event_adventure: z.strictObject({
+    trigger: text, beats: texts, choices: texts, consequence: text, drift: text.optional(), portals: texts.optional(),
+  }),
   event_tianmo: z.strictObject({ omens: texts, phases: texts, response: texts, aftermath: text }),
   rumor_lore: z.strictObject({
     teller: text, rumor: text, certainty: z.enum(['unverified', 'contested', 'corroborated']), hook: text,

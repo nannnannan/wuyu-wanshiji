@@ -90,20 +90,26 @@ describe('P1 pack registry', () => {
     expect(totalsByMilestone.reduce(([e, s], t) => [e! + t.entries, s! + t.shards], [0, 0])).toEqual([21000, 515]);
   });
 
-  it('uses a complete acyclic upstream closure with only the three planned same-wave precedences', () => {
+  it('uses a complete acyclic upstream closure with only the planned same-wave precedences', () => {
     const before: Record<string, string[]> = {
       'W2-B': ['B07'], 'W3-B': ['B11', 'B12', 'B13'], 'W5-B': ['B20'],
     };
+    // V2.1 §3.4: W6 is the chain B22 -> B23 -> B24.
+    const sameWave: Record<string, string[]> = { B23: ['B22'], B24: ['B22', 'B23'] };
     for (const batch of LORE_PACK_BATCHES) {
       const expectedClosure = LORE_PACK_BATCHES.filter((row) => row.wave[1]! < batch.wave[1]!
-        || before[batch.wave]?.includes(row.code)).map(({ code }) => code);
+        || before[batch.wave]?.includes(row.code) || sameWave[batch.code]?.includes(row.code)).map(({ code }) => code);
       expect(batch.dependsOn).toEqual(expectedClosure);
       for (const upstream of batch.dependsOn) {
         const earlier = batchByCode.get(upstream)!;
-        expect(WaveSchema.options.indexOf(earlier.wave)).toBeLessThan(WaveSchema.options.indexOf(batch.wave));
+        if (earlier.wave === batch.wave) expect(earlier.code < batch.code).toBe(true);
+        else expect(WaveSchema.options.indexOf(earlier.wave)).toBeLessThan(WaveSchema.options.indexOf(batch.wave));
         expect(earlier.dependsOn.every((ancestor) => batch.dependsOn.includes(ancestor))).toBe(true);
       }
     }
+    expect(batchByCode.get('B22')?.dependsOn).toHaveLength(21);
+    expect(batchByCode.get('B23')?.dependsOn.at(-1)).toBe('B22');
+    expect(batchByCode.get('B24')?.dependsOn.slice(-2)).toEqual(['B22', 'B23']);
   });
 
   it('locks shard-size exceptions, fixed regions, the forbidden grade and the sole flavor-probability batch', () => {

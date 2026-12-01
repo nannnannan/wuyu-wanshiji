@@ -15,7 +15,11 @@ const machineValues = new Map<string, ReadonlySet<string>>([
   ['body_json.path', new Set(['zheng', 'neutral', 'mo'])], ['body_json.sectTag', new Set(['hehuan', 'gu'])],
   ['body_json.art', new Set(['talisman', 'puppet', 'gu', 'music_incense'])],
   ['body_json.certainty', new Set(['unverified', 'contested', 'corroborated'])],
+  ['body_json.gender', new Set(['male', 'female', 'spirit'])],
+  ['body_json.tierRole', new Set(['living_legend', 'sect_pillar', 'mid_backbone', 'rising_star', 'wandering_hero'])],
 ]);
+// V2.1 §3.4: B22 adventures sharing one location are mutually exclusive through this machine key.
+const ADV_SLOT_GROUP_KEY = /^adv_slot:[a-z0-9_.-]+$/u;
 
 const spoilerRules = new Set<LintRuleId>(['leak_term', 'guard_term']);
 const messages: Record<LintRuleId, string> = {
@@ -156,6 +160,7 @@ export function compileGate4(ctx: GateContext, rules: ReturnType<typeof readLint
         }
         const field = at.field ?? '';
         const machine = lint.asciiAllowed(field, text) || (machineValues.get(field)?.has(text) ?? false)
+          || field === 'group_key' && ADV_SLOT_GROUP_KEY.test(text)
           || field.startsWith('canon_facts.') && current.refs.has(text);
         for (const { rule, term } of lint.patterns(text, level, machine)) match(rule, term);
         if (level !== 'meta' && lint.cleaningChanged(text)) match('cleaning_artifact', '清洗残留');

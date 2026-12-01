@@ -124,11 +124,22 @@ function bindingFor(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpe
   }
 }
 
-function relationFactor(rel: string): number {
-  if (['master_of', 'disciple_of', 'daolv', 'sworn', 'rival'].includes(rel)) return 1;
-  if (['member_of', 'located_in', 'belongs_to', 'faction_of'].includes(rel)) return 0.7;
-  return 0.6;
+// V2.1 §3.2: closed 22-predicate gradient. Unknown legacy verbs keep the old 0.6 fallback.
+const RELATION_FACTORS: ReadonlyMap<string, number> = new Map([
+  ...['master_of', 'disciple_of', 'sworn', 'rival', 'daolv'].map((rel) => [rel, 1] as const),
+  ['obsession_anchor', 0.95],
+  ['seeds_event', 0.9],
+  ...['involves_actor', 'branches_to', 'verifies'].map((rel) => [rel, 0.85] as const),
+  ...['seasonal_echo', 'rumor_of', 'omen_of', 'ripples_to'].map((rel) => [rel, 0.8] as const),
+  ...['produces', 'hinges_on'].map((rel) => [rel, 0.75] as const),
+  ...['located_in', 'member_of', 'belongs_to', 'faction_of'].map((rel) => [rel, 0.7] as const),
+  ...['expands', 'veils_canon'].map((rel) => [rel, 0.6] as const),
+]);
+export function relationFactor(rel: string): number {
+  return RELATION_FACTORS.get(rel) ?? 0.6;
 }
+// Only hearsay edges may carry a drawn rumor one hop further; veils_canon never does.
+const RUMOR_DIFFUSION_RELS: ReadonlySet<string> = new Set(['seeds_event', 'rumor_of']);
 
 function scopeAffinity(entry: EntryLite, scene: ReadSnapshot['state']['scene'], scopeMembers: ReadonlySet<string>,
   factions: ReadonlySet<string>, buffer: readonly ScanSegment[]): number {
@@ -216,6 +227,7 @@ export async function activate(
   };
   const originalRoots = new Set<string>();
   const ringRoots = new Set<string>();
+  const drawnRumors = new Set<string>();
   const candidates = new Map<string, ActivationCandidate>();
   const available = () => [...candidates.values()].filter((row) => row.allowed);
   const add = (id: string, channel: ChannelHit['channel'] | 'sticky', raw: number, detail: string, flags: {
@@ -268,7 +280,9 @@ export async function activate(
       }
     }
     if (!foreground) return;
-    for (const id of drawRumors(gateInput, local, options.sceneEntered ?? false)) add(id, 'bound', 0.9, 'rumor_draw', { passive: true });
+    for (const id of drawRumors(gateInput, local, options.sceneEntered ?? false)) {
+      if (add(id, 'bound', 0.9, 'rumor_draw', { passive: true })) drawnRumors.add(id);
+    }
     if (req.profile !== 'narrator') return;
     if (place) ringRoots.add(place);
     for (const id of local) {
@@ -368,6 +382,22 @@ export async function activate(
       return row.allowed ? [row] : [];
     });
     for (const seed of rank(scoped, affinity)) expand(seed, true);
+    // V2.1 §3.2: a drawn rumor reaches one hop along public hearsay edges only. Index/public
+    // sections are read, never secret ones, and the reached entry is passive (it cannot seed further).
+    for (const rumorId of drawnRumors) {
+      const row = candidates.get(rumorId);
+      if (!row) continue;
+      evaluate(row, gateInput);
+      if (!row.allowed) continue;
+      for (const edge of view.relations(rumorId, ['index', 'public'])) {
+        if (!RUMOR_DIFFUSION_RELS.has(edge.rel)) continue;
+        const target = view.get(edge.id);
+        if (!target || edge.id === rumorId || target.activation === 'manual' || target.activation === 'vector_only'
+          || !publicReferenceAllowed(target, req, snap, profile, view)) continue;
+        add(edge.id, 'relation', 0.9 * edge.weight * relationFactor(edge.rel),
+          'rumor_draw:' + edge.rel + (edge.direction === 'out' ? '←' : '→') + rumorId, { passive: true });
+      }
+    }
   });
   const vector = await observedVector;
   if (vector.status === 'ok') {

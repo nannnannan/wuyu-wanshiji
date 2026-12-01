@@ -117,15 +117,18 @@ export interface BatchSpec {
 const upstreamThrough = {
   W1: 0, 'W2-A': 6, 'W2-B': 7, 'W3-A': 10, 'W3-B': 13, W4: 14, 'W5-A': 19, 'W5-B': 20, W6: 21,
 } as const satisfies Record<Wave, number>;
+// V2.1 §3.4: W6 is a chain B22 -> B23 -> B24, so B23 may ripple into B22 and B24 may seed or rumor B22/B23.
+const sameWaveUpstreamThrough: Partial<Record<BatchCode, number>> = { B23: 22, B24: 23 };
 type Stage = readonly [entries: number, shards: number];
 function batch(code: BatchCode, category: SeedCategoryCode, division: Division, wave: Wave, idPrefix: string,
   stages: readonly [Stage, Stage, Stage, Stage],
   overrides: Partial<Omit<BatchSpec, 'code' | 'category' | 'division' | 'wave' | 'idPrefix' | 'milestones' | 'dependsOn'>> = {},
 ): BatchSpec {
   const assign = ([entries, shards]: Stage) => ({ entries, shards });
+  const upstream = sameWaveUpstreamThrough[code] ?? upstreamThrough[wave];
   return {
     code, category, division, wave, idPrefix,
-    dependsOn: Array.from({ length: upstreamThrough[wave] }, (_, i) => 'B' + String(i + 1).padStart(2, '0')),
+    dependsOn: Array.from({ length: upstream }, (_, i) => 'B' + String(i + 1).padStart(2, '0')),
     idRegionSegment: 'region',
     milestones: { M1: assign(stages[0]), M2: assign(stages[1]), M3: assign(stages[2]), M4: assign(stages[3]) },
     shardSize: { min: 20, max: 50 },

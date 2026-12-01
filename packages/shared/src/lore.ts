@@ -163,6 +163,19 @@ export const SeedEntrySchema = withCategoryBody({
 }).superRefine((row, ctx) => { validateEditorial(row, ctx); validateSecret(row, ctx); });
 export type SeedEntry = z.infer<typeof SeedEntrySchema>;
 
+// V2.1 closed predicate vocabulary. LoreRelationSchema.rel stays free text so legacy fixtures still load;
+// the G7 validator enforces this list on authored lore packs.
+export const STANDARD_RELATION_PREDICATES = [
+  'located_in', 'member_of', 'produces', 'seasonal_echo', 'seeds_event', 'involves_actor',
+  'branches_to', 'hinges_on', 'master_of', 'disciple_of', 'sworn', 'rival', 'daolv',
+  'obsession_anchor', 'rumor_of', 'verifies', 'veils_canon', 'belongs_to', 'faction_of',
+  'omen_of', 'ripples_to', 'expands',
+] as const;
+export type StandardRelationPredicate = (typeof STANDARD_RELATION_PREDICATES)[number];
+export function isStandardRelationPredicate(rel: string): rel is StandardRelationPredicate {
+  return (STANDARD_RELATION_PREDICATES as readonly string[]).includes(rel);
+}
+
 export const LoreRelationSchema = z.strictObject({
   src: LoreIdSchema, dst: LoreIdSchema, rel: text,
   weight: z.number().default(1), note: text.nullable().default(null),

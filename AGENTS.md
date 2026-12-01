@@ -1,6 +1,13 @@
 # 《五域万世纪》项目标准协作工作流（项目级常驻规则）
 
-> 本文件由驾驶员于 2026-11-26 确立，作为本项目唯一常驻协作规约（严守 A0 精简检查单原则）。
+> 本文件由驾驶员于 2026-11-26 确立（2026-12-01 对齐双权威信源与男频修仙性别/逻辑重构定调），作为本项目唯一常驻协作规约（严守 A0 精简检查单原则）。
+
+## 〇、项目主干声明（A2 独立应用版 · 防双账本与父目录 `.cardrc.json` 隔离）
+
+- **主干归属**：**A2 独立应用主干**（`orchestrate-project-blueprint` 总设计案/蓝图/`NEXT.md` ＋ `copilot-standard-workflow` 四层副驾驶工程交付 ＋ 独立本地 Node.js/TS/SQLite/React 应用）。
+- **唯一事实来源**：[总设计案.md](./总设计案.md)、[BLUEPRINT_INDEX.md](./蓝图集/BLUEPRINT_INDEX.md)、[NEXT.md](./NEXT.md)、[.tavernweave/project-orchestration.json](./.tavernweave/project-orchestration.json)。
+- **显式禁区**：尽管上一级目录存在 `南南南制卡\.cardrc.json`，本项目内**严禁执行 `tavern-cards-forge.mjs`、`tavern-design`、`tavern-ui` 或创建 `design-spec.md` / `创作规划.yaml` / `tavern-cards-state.json`**，也不使用 SillyTavern 专属卡打包管线；同时严禁混入 `tavern-card-builder` 人物写法。
+- **跨套合法只读借鉴清单**：① 人物唯一只读遵循 `C:\Users\huang\.gemini\config\plugins\tavern-stages-skills\skills\tavern-cards\references\contents-creation\character\`（纯血六组件 + `npc.md`）；② 非人物世界书走 `worldbook-design-and-writing` ＋ `tavern-cards` 世界观三篇；③ 去 AI 味走 `rewrite-natural-prose`，长篇外部资料建库走 `build-work-library`；④ 只读审计按需调用 `code-quality-workflow` 与 `check-agent`。读取技能参考一律以 `~/.gemini/config/plugins/` 为唯一权威路径（不误读 `~/.agents/skills/` 重复副本）。
 
 ## 一、角色与四层分工（严禁越权或双账本）
 
