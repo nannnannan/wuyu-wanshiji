@@ -17,6 +17,8 @@ import { previewCanon, publishCanonSource } from './canon-stages.ts';
 import type { CanonImportReport } from './canon-stages.ts';
 import { composeWorld } from './compose-world.ts';
 import type { ComposeInput, ComposeReport } from './compose-world.ts';
+import { archiveWorldEmbeddingsToCache, readCachedEmbeddingMeta, rehydrateWorldEmbeddings } from './embed-world.ts';
+import type { PriorEmbeddingMeta } from './embed-world.ts';
 import { parseSeedBundle } from './publish-seed.ts';
 import { readScopeTree } from './scope-tree.ts';
 
@@ -86,8 +88,18 @@ function stageBuild(db: Db, input: ComposeInput, at: string, prior: number) {
 function rebuild(file: string, input: ComposeInput, at: string) {
   if (sidecars(file)) throw new CanonImportError('World database is in use or has an uncheckpointed WAL; close the server before rebuilding');
   const old = existsSync(file) ? readCheckpointed(file) : undefined;
+  const cacheFile = join(dirname(file), 'cache', 'embeddings.sqlite');
   let revision: number;
-  try { revision = revisionOf(old); } finally { old?.close(); }
+  let prior: PriorEmbeddingMeta | undefined;
+  try {
+    if (old && readDatabaseVersion(old, 'world') > 0) {
+      revision = readLoreRevision(old);
+      prior = archiveWorldEmbeddingsToCache(old, cacheFile, at);
+    } else {
+      revision = 0;
+      prior = readCachedEmbeddingMeta(cacheFile);
+    }
+  } finally { old?.close(); }
   const dir = mkdtempSync(join(dirname(file), '.world-build-'));
   const candidate = join(dir, 'world_master.db');
   try {
@@ -95,6 +107,7 @@ function rebuild(file: string, input: ComposeInput, at: string) {
     let report;
     try {
       report = stageBuild(db, input, at, revision);
+      if (prior) rehydrateWorldEmbeddings(db, cacheFile, prior);
       if (db.get('PRAGMA foreign_key_check') || db.get('PRAGMA quick_check')?.quick_check !== 'ok'
         || db.get('PRAGMA wal_checkpoint(TRUNCATE)')?.busy !== 0) {
         throw new CanonImportError('Staged world database failed its integrity/checkpoint check');

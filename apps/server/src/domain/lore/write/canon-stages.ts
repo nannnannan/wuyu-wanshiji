@@ -254,11 +254,14 @@ export function applyCanon(db: Db, p: ReturnType<typeof planCanon>, at: string):
   for (const { entry, values, old, oldKeys } of p.writes) {
     if (old) snapshot(old, oldKeys);
     upsert.run(...entryFields.map((field) => values[field]), old ? oldVersion(old) + 1 : 1, batch, at);
-    if (!old || keyOrder(oldKeys) !== keyOrder(entry.keys)) {
+    const keysChanged = keyOrder(oldKeys) !== keyOrder(entry.keys);
+    if (!old || keysChanged) {
       if (old) removeKeys.run(entry.id);
       for (const { key, kind, weight } of entry.keys) replaceKey.run(entry.id, key, kind, weight);
     }
-    if (old && (old.title !== entry.title || old.summary_compact !== entry.summary_compact || old.content_core !== entry.content_core)) {
+    if (old && (old.title !== entry.title || old.summary_compact !== entry.summary_compact || old.content_core !== entry.content_core
+      || old.body_json !== values.body_json || old.category !== entry.category || old.region !== entry.region
+      || old.status !== 'canon' || keysChanged)) {
       removeVectors.run(entry.id);
     }
   }

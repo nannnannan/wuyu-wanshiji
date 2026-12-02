@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import {
   BindRuleSchema, CanonRefSectionSchema, CategoryCodeSchema, ContextFactSchema, DynamicLoreMetadataSchema, LoreKeySchema, LoreRelationSchema, MatchRuleSchema,
-  OverlayFieldSchema, RealmVisibilitySchema, RegionSchema, ScopeMemberSchema, ScopeSchema, SecretGateSchema, TimedRuleSchema,
+  isStandardRelationPredicate, OverlayFieldSchema, RealmVisibilitySchema, RegionSchema, ScopeMemberSchema, ScopeSchema, SecretGateSchema, TimedRuleSchema,
 } from '@wuyu/shared';
 import type { CanonRefSection, ContextFact, LoreRelation, ProfileId, ReadSnapshot, Region, Scope, ScopeId, ScopeMember,
   ScopeMemberRole, SecretGate } from '@wuyu/shared';
@@ -44,6 +44,81 @@ export interface FtsHit { id: string; raw: number }
 export interface RelationEdge {
   id: string; rel: string; weight: number; direction: 'out' | 'in'; section: CanonRefSection; occurrences: number;
 }
+export const EDGE_DIR_OUT = 1;
+export const EDGE_RUMOR_OK = 2;
+export const EDGE_MULTIHOP_OK = 4;
+export const EDGE_CONTAINER_REL = 8;
+
+type ReadonlyLane<T> = { readonly [index: number]: T; readonly length: number };
+export interface PublicGraphView {
+  readonly nodeCount: number;
+  nodeIndex(id: string): number;
+  nodeId(index: number): string;
+  degree(index: number): number;
+  invSqrtDegree(index: number): number;
+  readonly offsets: ReadonlyLane<number>;
+  readonly targets: ReadonlyLane<number>;
+  readonly weights: ReadonlyLane<number>;
+  readonly relFactors: ReadonlyLane<number>;
+  readonly flags: ReadonlyLane<number>;
+  readonly rels: readonly string[];
+  /** Retain the original double-precision V2.1 score on the first hop. */
+  firstHopFlow(edge: number, score: number): number;
+}
+
+// The same factors apply to both the original single hop and the compact graph.
+const relationFactors: ReadonlyMap<string, number> = new Map([
+  ...['master_of', 'disciple_of', 'sworn', 'rival', 'daolv'].map((rel) => [rel, 1] as const),
+  ['obsession_anchor', 0.95], ['seeds_event', 0.9],
+  ...['involves_actor', 'branches_to', 'verifies'].map((rel) => [rel, 0.85] as const),
+  ...['seasonal_echo', 'rumor_of', 'omen_of', 'ripples_to'].map((rel) => [rel, 0.8] as const),
+  ...['produces', 'hinges_on'].map((rel) => [rel, 0.75] as const),
+  ...['located_in', 'member_of', 'belongs_to', 'faction_of'].map((rel) => [rel, 0.7] as const),
+  ...['expands', 'veils_canon'].map((rel) => [rel, 0.6] as const),
+]);
+export function relationFactor(rel: string): number { return relationFactors.get(rel) ?? 0.6; }
+
+function compilePublicGraphCsr(entries: ReadonlyMap<string, EntryLite>,
+  relations: ReadonlyMap<string, readonly RelationEdge[]>): PublicGraphView {
+  const ids = [...entries.values()].filter(({ status }) => status === 'canon').map(({ id }) => id).sort(compareText);
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const offsets = new Int32Array(ids.length + 1);
+  const invRoots = new Float32Array(ids.length);
+  let count = 0;
+  for (const [i, id] of ids.entries()) {
+    let degree = 0;
+    for (const edge of relations.get(id) ?? []) if (index.has(edge.id)) degree++;
+    count += degree;
+    offsets[i + 1] = count;
+    invRoots[i] = degree ? 1 / Math.sqrt(degree) : 0;
+  }
+  const targets = new Int32Array(count);
+  const weights = new Float32Array(count);
+  const exactWeights = new Float64Array(count);
+  const relFactors = new Float32Array(count);
+  const flags = new Uint8Array(count);
+  const rels = new Array<string>(count);
+  let at = 0;
+  for (const id of ids) for (const { id: target, rel, direction, weight } of relations.get(id) ?? []) {
+    const dst = index.get(target);
+    if (dst === undefined) continue;
+    targets[at] = dst;
+    exactWeights[at] = weights[at] = weight;
+    relFactors[at] = relationFactor(rel);
+    flags[at] = (direction === 'out' ? EDGE_DIR_OUT : 0)
+      | ((rel === 'seeds_event' || rel === 'rumor_of') ? EDGE_RUMOR_OK : 0)
+      | (isStandardRelationPredicate(rel) && rel !== 'veils_canon' && rel !== 'expands' ? EDGE_MULTIHOP_OK : 0)
+      | (rel === 'located_in' || rel === 'member_of' || rel === 'belongs_to' || rel === 'faction_of' ? EDGE_CONTAINER_REL : 0);
+    rels[at++] = rel;
+  }
+  return Object.freeze<PublicGraphView>({
+    nodeCount: ids.length, nodeIndex: (id) => index.get(id) ?? -1, nodeId: (i) => ids[i]!,
+    degree: (i) => offsets[i + 1]! - offsets[i]!, invSqrtDegree: (i) => invRoots[i]!,
+    offsets, targets, weights, relFactors, flags, rels: Object.freeze(rels),
+    firstHopFlow: (edge, score) => score * exactWeights[edge]! * relationFactor(rels[edge]!),
+  });
+}
+
 export interface Bindings {
   locationId?: string | null;
   npcIds?: readonly string[];
@@ -155,6 +230,7 @@ export interface LoreIndexOptions {
 type PublicBody = { core: string; fields: Readonly<Record<string, unknown>> | undefined };
 export interface LoreView {
   readonly revision: number;
+  readonly graph: PublicGraphView;
   assertRevision(): void;
   get(id: string): EntryLite | undefined;
   keys(id: string): readonly IndexedKey[];
@@ -186,6 +262,7 @@ export class LoreIndex {
   readonly #bounds = new Map<string, string[]>();
   readonly #active = activeBuckets();
   readonly #relations = new Map<string, RelationEdge[]>();
+  readonly #graph: PublicGraphView;
   readonly #bodyCache: Lru<string, PublicBody>;
   readonly #secretGates = new Map<string, SecretGate>();
   readonly #scopes = new Map<ScopeId, Readonly<Scope>>();
@@ -248,6 +325,7 @@ export class LoreIndex {
       append(this.#relations, String(src), { ...edge, id: String(dst), direction: 'out' });
       if (src !== dst) append(this.#relations, String(dst), { ...edge, id: String(src), direction: 'in' });
     }
+    this.#graph = compilePublicGraphCsr(this.#entries, this.#relations);
     for (const { entry_id, gate_json } of db.all('SELECT entry_id, gate_json FROM lore_secrets')) {
       this.#secretGates.set(String(entry_id), SecretGateSchema.parse(json(gate_json)));
     }
@@ -382,6 +460,9 @@ export class LoreIndex {
     };
     return Object.freeze<LoreView>({
       revision: this.revision,
+      graph: dynamic.size === 0 ? this.#graph : Object.freeze({
+        ...this.#graph, nodeIndex: (id: string) => dynamic.has(id) ? -1 : this.#graph.nodeIndex(id),
+      }),
       assertRevision: () => this.assertRevision(),
       get,
       keys: (id) => [...(dynamicKeys.get(id) ?? this.#keys.get(id) ?? []), ...(extraKeys.get(id) ?? [])],

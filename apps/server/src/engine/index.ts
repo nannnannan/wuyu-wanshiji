@@ -6,13 +6,13 @@ import {
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
-import { inactiveOverlay } from '../context/activate/index.ts';
+import { activationTuning, inactiveOverlay } from '../context/activate/index.ts';
 import { diffInspector } from '../context/inspector/index.ts';
 import { backgroundPart, backgroundWindow, loreRef } from '../context/layout/index.ts';
 import { compileCleaning } from '../context/render/index.ts';
 import type { Cleaner } from '../context/render/index.ts';
 import { getPublicLore, LoreIndex } from '../domain/lore/read/index.ts';
-import type { SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
+import type { LoreReranker, RerankOutcome, SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import { MemoryDraftSchema } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
@@ -22,7 +22,7 @@ import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision, SAVE_SCHEMA_
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { resolveDataDirectory, WORKSPACE_ROOT, worldMasterPath } from '../infra/paths/index.ts';
 import { createModelRouter, RouterError, withModelAttempts } from '../infra/router/index.ts';
-import type { ModelCall, RouteOptions } from '../infra/router/index.ts';
+import type { ModelCall, ModelRouter, RouteOptions } from '../infra/router/index.ts';
 import { CompanionTaskInput, createCompanions } from './companion/index.ts';
 import type { CompanionContextRequest } from './companion/index.ts';
 import { EngineError, ExtractionSchema, realClock } from './contracts/index.ts';
@@ -53,7 +53,7 @@ export interface EngineOptions {
   /** A caller-owned read-only world connection, or a file opened and closed by this engine. */
   world?: ReadonlyDb;
   worldFile?: string;
-  router?: ModelClient;
+  router?: ModelClient & Partial<Pick<ModelRouter, 'contextSettings'>>;
   clock?: EngineClock;
   now?: () => number;
   measure?: () => number;
@@ -65,6 +65,10 @@ export interface EngineOptions {
   profileTemplates?: Readonly<Record<string, string>>;
   budgetChars?: number | (() => number);
   vector?: VectorRecall;
+  vectorTimeoutMs?: number | (() => number);
+  reranker?: LoreReranker;
+  rerankTimeoutMs?: number | (() => number);
+  frozenRerank?: RerankOutcome;
   extractor?: Extractor;
   /** Debounce time after the selected narrator reply finishes. Defaults to 800 ms. */
   extractionDelayMs?: number;
@@ -272,9 +276,19 @@ export function createEngine(options: EngineOptions = {}) {
   function dependencies(saveLore: SaveLore, profile: ProfileId) {
     const role = roleForProfile(profile);
     const modelBudget = role && router.budgetFor?.(role);
+    const context = router.contextSettings?.();
+    const vectorTimeoutMs = typeof options.vectorTimeoutMs === 'function' ? options.vectorTimeoutMs() : options.vectorTimeoutMs;
+    const rerankTimeoutMs = typeof options.rerankTimeoutMs === 'function' ? options.rerankTimeoutMs() : options.rerankTimeoutMs;
     return { lore: refreshLore().view(saveLore), cleaner, z1Core, profileTemplates: profiles, measure,
       ...(modelBudget ? { modelBudget } : {}),
-      ...(options.vector ? { vector: options.vector } : {}) };
+      ...(context || vectorTimeoutMs !== undefined || rerankTimeoutMs !== undefined ? { activation: {
+        ...(context ? activationTuning(context) : {}),
+        ...(vectorTimeoutMs === undefined ? {} : { vectorTimeoutMs }),
+        ...(rerankTimeoutMs === undefined ? {} : { rerankTimeoutMs }),
+      } } : {}),
+      ...(options.vector ? { vector: options.vector } : {}),
+      ...(options.reranker ? { reranker: options.reranker } : {}),
+      ...(options.frozenRerank ? { frozenRerank: options.frozenRerank } : {}) };
   }
   function prepare(saveId: string, run: Run, profile: ProfileId, requested?: string) {
     const head = requested ?? run.userNodeId;

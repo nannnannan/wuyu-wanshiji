@@ -1,6 +1,6 @@
 import { wireStructure, withStructurePrompt } from '../structured.ts';
 import { RouterError } from '../types.ts';
-import type { FinalResult, ModelSpec, ProviderAdapter, ProviderEvent, StopReason, ToolOutput, Usage } from '../types.ts';
+import type { FinalResult, ModelSpec, ProviderAdapter, ProviderEvent, RerankHit, StopReason, ToolOutput, Usage } from '../types.ts';
 import { classifyHttp, conversation, count, embeddingVector, endpoint, first, frames, inBandError, isObject, list, obj, post, str } from './common.ts';
 import type { Obj } from './common.ts';
 
@@ -128,11 +128,59 @@ export const openaiCompat: ProviderAdapter = {
   },
   stream, final, classify: classifyHttp,
   embedding: {
-    build: (text, spec, signal) => post(endpoint(spec, base, '/embeddings'), { model: spec.model, input: text }, headers(spec), signal),
+    build(input, spec, signal, options) {
+      const dimensions = options?.caps?.disabled?.includes('dimensions') ? undefined : options?.dimensions;
+      return post(endpoint(spec, base, '/embeddings'),
+        { model: spec.model, input, ...(dimensions === undefined ? {} : { dimensions }) }, headers(spec), signal);
+    },
     final(json) {
       const error = inBandError(obj(json));
       if (error) throw error;
       return embeddingVector(first(obj(json).data).embedding);
+    },
+    finalBatch(json, expectedCount) {
+      const body = obj(json);
+      const error = inBandError(body);
+      if (error) throw error;
+      const rows = list(body.data);
+      if (rows.length !== expectedCount) throw new RouterError('parse');
+      const vectors = new Array<number[]>(expectedCount);
+      for (const row of rows) {
+        const { index, embedding } = obj(row);
+        if (typeof index !== 'number' || !Number.isSafeInteger(index) || index < 0 || index >= expectedCount
+          || vectors[index] !== undefined) throw new RouterError('parse');
+        vectors[index] = embeddingVector(embedding);
+      }
+      return vectors;
+    },
+  },
+  rerank: {
+    build(query, documents, spec, signal, options) {
+      const instruction = options?.caps?.disabled?.includes('instruction') ? undefined : options?.instruction?.trim() || undefined;
+      const topN = Math.min(Math.max(1, options?.topN ?? documents.length), documents.length);
+      return post(endpoint(spec, base, '/rerank'), {
+        model: spec.model, query, documents, top_n: topN, return_documents: false,
+        ...(instruction === undefined ? {} : { instruction }),
+      }, headers(spec), signal);
+    },
+    final(json, expectedCount) {
+      const body = obj(json);
+      const error = inBandError(body);
+      if (error) throw error;
+      const rows = body.results;
+      if (!Array.isArray(rows)) throw new RouterError('parse');
+      if (expectedCount === 0) return [];
+      if (rows.length === 0 || rows.length > expectedCount) throw new RouterError('parse');
+      const seen = new Set<number>();
+      const hits: RerankHit[] = [];
+      for (const raw of rows) {
+        const { index, relevance_score: score } = obj(raw);
+        if (typeof index !== 'number' || !Number.isSafeInteger(index) || index < 0 || index >= expectedCount || seen.has(index)
+          || typeof score !== 'number' || !Number.isFinite(score)) throw new RouterError('parse');
+        seen.add(index);
+        hits.push({ index, relevanceScore: score });
+      }
+      return hits.sort((a, b) => b.relevanceScore - a.relevanceScore || a.index - b.index);
     },
   },
 };

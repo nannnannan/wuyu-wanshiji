@@ -4,6 +4,8 @@ export { publishSeedBundle, seedWorldMaster, SeedError } from './write/publish-s
 export type { SeedPublication } from './write/publish-seed.ts';
 export { CanonImportError, runCanonImport, runWorldBuild } from './write/canon-import.ts';
 export type { CanonImportOptions, CanonImportReport } from './write/canon-import.ts';
+export { DEFAULT_EMBEDDING_DIM, DEFAULT_EMBEDDING_MODEL, readWorldEmbeddingMeta, runWorldEmbed, WorldEmbedError } from './write/embed-world.ts';
+export type { WorldEmbedBatchCall, WorldEmbedOptions, WorldEmbedReport } from './write/embed-world.ts';
 export { composeWorld } from './write/compose-world.ts';
 export type { ComposeInput, ComposeReport } from './write/compose-world.ts';
 export { DEFAULT_PACK_ROOT, loadPacks, readPackIndexInput, readPackSources } from './packs/load.ts';

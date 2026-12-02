@@ -96,7 +96,7 @@ function project(config: LocalConfigV2): PublicConfig {
 }
 
 /** Server-side only. This includes credentials. Use a public projection at HTTP boundaries. */
-export function readLocalConfig(dataDirectory = resolveDataDirectory()): LocalConfigV2 {
+export function readLocalConfig(dataDirectory = resolveDataDirectory(), { migrate = true } = {}): LocalConfigV2 {
   let raw: string;
   try {
     raw = readFileSync(join(dataDirectory, 'config.json'), 'utf8');
@@ -111,7 +111,7 @@ export function readLocalConfig(dataDirectory = resolveDataDirectory()): LocalCo
     throw new Error('Invalid local config JSON');
   }
   const { config, upgraded } = parseConfig(input);
-  if (upgraded) persistConfig(config, dataDirectory);
+  if (upgraded && migrate) persistConfig(config, dataDirectory);
   return config;
 }
 
@@ -120,8 +120,8 @@ export function readPublicConfig(dataDirectory = resolveDataDirectory()): Public
 }
 
 /** Server-side bootstrap only. Use readPublicConfig for anything returned to clients. */
-export function readRouterSettings(dataDirectory = resolveDataDirectory()): RouterSettings {
-  return routerSettings(readLocalConfig(dataDirectory));
+export function readRouterSettings(dataDirectory = resolveDataDirectory(), options?: { migrate?: boolean }): RouterSettings {
+  return routerSettings(readLocalConfig(dataDirectory, options));
 }
 
 export function writeLocalConfig(input: unknown, dataDirectory = resolveDataDirectory()): PublicConfig {

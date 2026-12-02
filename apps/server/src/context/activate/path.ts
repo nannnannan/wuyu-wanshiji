@@ -1,4 +1,4 @@
-import type { ContextRequest, PathNode, ReadSnapshot } from '@wuyu/shared';
+import type { ContextRequest, Granularity, PathNode, ReadSnapshot } from '@wuyu/shared';
 
 export function activePath(snap: ReadSnapshot): readonly PathNode[] {
   if (!snap.path) {
@@ -32,31 +32,44 @@ export function buildScanBuffer(input: string, path: readonly PathNode[], maxDep
   return buffer;
 }
 
-type ActivationAge = { turn: number; season: number };
+export const EXPOSURE_WINDOW = 8;
+type Placed = { season: number; granularity: Granularity };
+export interface TimingRecord {
+  latest: Placed & { turn: number };
+  streakStart: number;
+  recentExposures: number;
+}
 
 export function activeTiming(snap: ReadSnapshot, path: readonly PathNode[]) {
   const outputNodes = new Map(path.map((node, i) => [node.id, { node, i }]));
   let completed = 0;
   const userTurns = new Map<string, number>();
   for (const node of path) if (node.role === 'user') userTurns.set(node.id, ++completed);
-  const byId = new Map<string, Map<number, number>>();
+  const byId = new Map<string, Map<number, Placed>>();
   for (const item of snap.turnActivations ?? []) {
     const turn = userTurns.get(item.userNodeId);
     const output = outputNodes.get(item.outputNodeId);
-    if (turn === undefined || !output || output.node.role !== 'narrator' ||
+    if (item.granularity === 0 || turn === undefined || !output || output.node.role !== 'narrator' ||
       output.i <= (outputNodes.get(item.userNodeId)?.i ?? Infinity)) continue;
     if (!byId.has(item.loreId)) byId.set(item.loreId, new Map());
     const records = byId.get(item.loreId)!;
-    records.set(turn, Math.max(records.get(turn) ?? 0, item.seasonIndex));
+    const prior = records.get(turn);
+    if (!prior || item.seasonIndex > prior.season || (item.seasonIndex === prior.season && item.granularity > prior.granularity)) {
+      records.set(turn, { season: item.seasonIndex, granularity: item.granularity });
+    }
   }
   const current = completed + 1;
-  const records = new Map<string, { latest: ActivationAge; streakStart: number }>();
+  const records = new Map<string, TimingRecord>();
   for (const [id, dates] of byId) {
     let latestTurn = 0;
-    for (const turn of dates.keys()) if (turn > latestTurn) latestTurn = turn;
+    let recentExposures = 0;
+    for (const turn of dates.keys()) {
+      if (turn > latestTurn) latestTurn = turn;
+      if (turn >= current - EXPOSURE_WINDOW && turn < current) recentExposures++;
+    }
     let streakStart = latestTurn;
     while (dates.has(streakStart - 1)) streakStart--;
-    records.set(id, { latest: { turn: latestTurn, season: dates.get(latestTurn)! }, streakStart });
+    records.set(id, { latest: { turn: latestTurn, ...dates.get(latestTurn)! }, streakStart, recentExposures });
   }
-  return { current, completed, records };
+  return { current, completed, records, branchAnchor: path[0]?.id };
 }

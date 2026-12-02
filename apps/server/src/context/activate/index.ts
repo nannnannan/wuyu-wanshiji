@@ -1,6 +1,9 @@
-import type { Candidate, ChannelHit, ContextRequest, Granularity, ReadSnapshot } from '@wuyu/shared';
-import { compareText, normalizeKey, requestVector } from '../../domain/lore/read/index.ts';
-import type { Bindings, EntryLite, LoreView, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
+import type { Candidate, ChannelHit, ContextConfig, ContextRequest, Granularity, ReadSnapshot } from '@wuyu/shared';
+import {
+  compareText, DEFAULT_RERANK_TOP_K, EDGE_CONTAINER_REL, EDGE_DIR_OUT, EDGE_MULTIHOP_OK, EDGE_RUMOR_OK,
+  normalizeKey, requestRerank, requestVector,
+} from '../../domain/lore/read/index.ts';
+import type { Bindings, EntryLite, LoreReranker, LoreView, RerankOutcome, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
 import { Timings } from '../inspector/index.ts';
 import { getProfile } from '../profiles/index.ts';
 import type { ProfileSpec } from '../profiles/index.ts';
@@ -8,12 +11,13 @@ import { applyGates, calendarMatches, contextRegion, isNpc, profileAllows, publi
 import type { GateInput } from './gates.ts';
 import { keywordMatches, matchesPrimaryTitle, matchesSecondary, matchesSpeaker, phrasesForFts } from './keywords.ts';
 import type { KeywordEvidence } from './keywords.ts';
-import { activePath, activeTiming, buildScanBuffer, currentInput } from './path.ts';
+import { activePath, activeTiming, buildScanBuffer, currentInput, EXPOSURE_WINDOW } from './path.ts';
 import type { ScanSegment } from './path.ts';
 
 export { contextRegion, inactiveOverlay, isNpc, publicReferenceAllowed, realmName, seedDraw } from './gates.ts';
 export { phrasesForFts } from './keywords.ts';
 export { activePath, buildScanBuffer, currentInput } from './path.ts';
+export { relationFactor } from '../../domain/lore/read/index.ts';
 
 export interface ActivationCandidate extends Candidate {
   entry: EntryLite;
@@ -30,10 +34,22 @@ export interface ActivationResult {
   candidates: ActivationCandidate[];
   groups: GroupDecision[];
   vector: VectorOutcome['status'];
+  rerank?: RerankOutcome['status'];
 }
-export interface ActivationOptions {
+export type ActivationTuning = Pick<ContextConfig, 'vectorTimeoutMs' | 'vectorSeedMinCosine'
+  | 'graphMaxHops' | 'graphDamping' | 'graphDegreeAlpha' | 'exposureHalfLifeTurns'
+  | 'rerankTopK' | 'rerankTimeoutMs' | 'rerankInstruction'>;
+export function activationTuning(config: ContextConfig): ActivationTuning {
+  const { vectorTimeoutMs, vectorSeedMinCosine, graphMaxHops, graphDamping, graphDegreeAlpha, exposureHalfLifeTurns,
+    rerankTopK, rerankTimeoutMs, rerankInstruction } = config;
+  return { vectorTimeoutMs, vectorSeedMinCosine, graphMaxHops, graphDamping, graphDegreeAlpha, exposureHalfLifeTurns,
+    rerankTopK, rerankTimeoutMs, rerankInstruction };
+}
+export interface ActivationOptions extends ActivationTuning {
   vector?: VectorRecall;
   frozenVector?: VectorOutcome;
+  reranker?: LoreReranker;
+  frozenRerank?: RerankOutcome;
   timings?: Timings;
   /** Read-side facts from the chosen turn, never inferred from dialogue or the public arc names. */
   activeArcSourceRefs?: readonly string[];
@@ -49,7 +65,8 @@ const byScore = (a: ActivationCandidate, b: ActivationCandidate): number => b.sc
 const byRank = (a: ActivationCandidate, b: ActivationCandidate): number => a.tier - b.tier || byScore(a, b);
 const importance = { S: 0.15, A: 0.05, B: 0 } as const;
 
-function rank(rows: ActivationCandidate[], affinity: (entry: EntryLite) => number): ActivationCandidate[] {
+function rank(rows: ActivationCandidate[], affinity: (entry: EntryLite) => number,
+  adjustment?: (row: ActivationCandidate) => number): ActivationCandidate[] {
   for (const row of rows) row.score = 0;
   for (const tier of tiers) {
     const layer = rows.filter((row) => row.tier === tier);
@@ -66,11 +83,43 @@ function rank(rows: ActivationCandidate[], affinity: (entry: EntryLite) => numbe
     }
   }
   for (const row of rows) row.score = (row.score * (1 + importance[row.entry.importance])
-    + 0.002 * row.entry.priority + (row.sticky ? 0.10 : 0)) * affinity(row.entry);
+    + 0.002 * row.entry.priority + (row.sticky ? 0.10 : 0)) * affinity(row.entry) * (adjustment?.(row) ?? 1);
   return rows.sort(byRank);
 }
 
-function resolveGroups(rows: ActivationCandidate[], seed: number): GroupDecision[] {
+const RERANK_PROMOTE_SCORE = 0.75;
+const RERANK_NOISE_CEIL = 0.05;
+
+function applyRerank(rows: ActivationCandidate[], scores: ReadonlyMap<string, number>,
+  convergence: (row: ActivationCandidate) => number): ActivationCandidate[] {
+  for (const row of rows) {
+    const raw = scores.get(row.id);
+    if (row.tier === 0 || raw === undefined) continue;
+    const s = Math.max(0, Math.min(1, raw));
+    const baseScore = row.score;
+    const protectedCard = row.primary || row.sticky;
+    const converged = convergence(row) > 1;
+    const hasCausalGraph = converged || row.hits.some(({ channel }) => channel === 'relation');
+
+    let fused: number;
+    if (s < RERANK_NOISE_CEIL) {
+      const t = s / RERANK_NOISE_CEIL;
+      const suppressed = baseScore * (0.15 + 0.40125 * t) + 0.011 * t;
+      const causalFloor = hasCausalGraph ? baseScore * (converged ? 0.78 : 0.62) : 0;
+      fused = Math.max(causalFloor, suppressed);
+      if (!protectedCard && !hasCausalGraph && row.tier === 1) row.tier = 3;
+    } else {
+      fused = baseScore * (0.475 + 1.525 * s) + 0.22 * s;
+      if (s >= RERANK_PROMOTE_SCORE && row.tier > 1) row.tier = 1;
+    }
+
+    if (protectedCard) row.tier = 1;
+    row.score = protectedCard ? Math.max(baseScore, fused) : fused;
+  }
+  return rows.sort(byRank);
+}
+
+function resolveGroups(rows: ActivationCandidate[], seed: number, convergence: (row: ActivationCandidate) => number): GroupDecision[] {
   const groups = new Map<string, ActivationCandidate[]>();
   for (const row of rows) {
     if (!row.group) continue;
@@ -87,7 +136,10 @@ function resolveGroups(rows: ActivationCandidate[], seed: number): GroupDecision
     let winner = overrides[0] ?? entries[0]!;
     let rule: GroupDecision['rule'] = overrides.length ? 'override' : 'score';
     if (!overrides.length) {
-      const close = entries.filter((entry) => winner.score - entry.score < 0.05);
+      const evidence = convergence(winner);
+      // Only equally corroborated near-ties can take a proven lead back to the lottery.
+      const close = entries.filter((entry) => winner.score - entry.score < 0.05
+        && (evidence === 1 || convergence(entry) >= evidence));
       if (close.length > 1) {
         rule = 'seeded_weighted';
         close.sort((a, b) => compareText(a.id, b.id));
@@ -124,23 +176,6 @@ function bindingFor(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpe
   }
 }
 
-// V2.1 §3.2: closed 22-predicate gradient. Unknown legacy verbs keep the old 0.6 fallback.
-const RELATION_FACTORS: ReadonlyMap<string, number> = new Map([
-  ...['master_of', 'disciple_of', 'sworn', 'rival', 'daolv'].map((rel) => [rel, 1] as const),
-  ['obsession_anchor', 0.95],
-  ['seeds_event', 0.9],
-  ...['involves_actor', 'branches_to', 'verifies'].map((rel) => [rel, 0.85] as const),
-  ...['seasonal_echo', 'rumor_of', 'omen_of', 'ripples_to'].map((rel) => [rel, 0.8] as const),
-  ...['produces', 'hinges_on'].map((rel) => [rel, 0.75] as const),
-  ...['located_in', 'member_of', 'belongs_to', 'faction_of'].map((rel) => [rel, 0.7] as const),
-  ...['expands', 'veils_canon'].map((rel) => [rel, 0.6] as const),
-]);
-export function relationFactor(rel: string): number {
-  return RELATION_FACTORS.get(rel) ?? 0.6;
-}
-// Only hearsay edges may carry a drawn rumor one hop further; veils_canon never does.
-const RUMOR_DIFFUSION_RELS: ReadonlySet<string> = new Set(['seeds_event', 'rumor_of']);
-
 function scopeAffinity(entry: EntryLite, scene: ReadSnapshot['state']['scene'], scopeMembers: ReadonlySet<string>,
   factions: ReadonlySet<string>, buffer: readonly ScanSegment[]): number {
   if (entry.region === 'global') return 1;
@@ -156,6 +191,29 @@ const isCalendar = (entry: EntryLite) => entry.category === 'calendar_custom' ||
 const autoEligible = (entry: EntryLite, input: GateInput) => entry.activation !== 'manual' && entry.activation !== 'vector_only'
   && publicReferenceAllowed(entry, input.req, input.snap, input.profile, input.view);
 
+const protectedBindings = new Set(['location', 'scene_npc', 'focus_npc', 'focus_entry', 'learned_art',
+  'player_faction', 'active_event', 'active_arc', 'open_commitment', 'open_memory_hook']);
+function exposureFactor(row: ActivationCandidate, input: GateInput, halfLife: number): number {
+  const record = input.timing.records.get(row.id);
+  if (!record?.recentExposures || row.sticky || row.primary || row.hits.some(({ channel, detail }) =>
+    channel === 'constant' || (channel === 'bound' && protectedBindings.has(detail)))) return 1;
+  const age = input.timing.current - record.latest.turn;
+  if (age < 1 || age > EXPOSURE_WINDOW) return 1;
+  return Math.max(0.25, (1 - 0.55 * 2 ** (-(age - 1) / halfLife)) * 0.88 ** (record.recentExposures - 1));
+}
+
+function gcd(a: number, b: number): number {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+
+function coprimeStep(modulus: number, draw: number): number {
+  if (modulus <= 2) return 1;
+  let step = 1 + Math.floor(draw * (modulus - 1));
+  while (gcd(step, modulus) !== 1) step = step % (modulus - 1) + 1;
+  return step;
+}
+
 function drawRumors(input: GateInput, local: ReadonlySet<string>, entered: boolean): string[] {
   const { snap, req, view, timing } = input;
   const { region, locationId, id } = snap.state.scene;
@@ -163,18 +221,37 @@ function drawRumors(input: GateInput, local: ReadonlySet<string>, entered: boole
   if (!entered && timing.completed % 3 !== 0) return [];
   const key = 'rumor:' + region + ':' + (id ?? locationId) + ':' + (snap.state.scene.subLocation ?? '');
   const count = 1 + Math.floor(seedDraw(req.seed, key + ':count') * 2);
-  const options = [...view.rumors(region)];
-  const drawn: string[] = [];
-  // Sample without replacement. The existing flavor gate remains the only probability test.
-  for (let remaining = options.length; remaining && drawn.length < count; remaining--) {
-    const i = Math.floor(seedDraw(req.seed, key + ':' + remaining) * remaining);
-    const drawnId = options[i]!;
-    options[i] = options[remaining - 1]!;
-    const entry = view.get(drawnId);
-    if (entry && (entry.location_id === null || local.has(drawnId)) && autoEligible(entry, input)
+  const eligible = view.rumors(region).filter((id) => {
+    const entry = view.get(id);
+    return !!entry && (entry.location_id === null || local.has(id)) && autoEligible(entry, input)
       // Ambient hearsay must not make an unrelated locked arc a source for the adjudicator.
-      && (!entry.has_secret || view.secretUnlocked(drawnId, snap, req.profile))
-      && applyGates(entry, false, input).allowed) drawn.push(drawnId);
+      && (!entry.has_secret || view.secretUnlocked(id, snap, req.profile)) && applyGates(entry, false, input).allowed;
+  }).sort(compareText);
+  const fresh: string[] = [];
+  const stale: { id: string; last: number }[] = [];
+  for (const id of eligible) {
+    const last = timing.records.get(id)?.latest.turn;
+    if (last !== undefined && timing.current - last <= 12) stale.push({ id, last });
+    else fresh.push(id);
+  }
+  const drawn: string[] = [];
+  if (timing.completed < 3 || entered) {
+    for (let remaining = fresh.length; remaining && drawn.length < count; remaining--) {
+      const i = Math.floor(seedDraw(req.seed, key + ':' + remaining) * remaining);
+      drawn.push(fresh[i]!);
+      fresh[i] = fresh[remaining - 1]!;
+    }
+  } else if (fresh.length) {
+    const anchor = timing.branchAnchor ?? req.saveId;
+    const cycle = key + ':cycle:' + anchor + (req.genType === 'swipe' ? ':' + req.seed : '');
+    const m = Math.floor(timing.completed / 3);
+    const step = coprimeStep(fresh.length, seedDraw(0, cycle + ':step'));
+    const phase = Math.floor(seedDraw(0, cycle + ':phase') * fresh.length);
+    for (let j = 0; j < Math.min(count, fresh.length); j++) drawn.push(fresh[(phase + (2 * m + j) * step) % fresh.length]!);
+  }
+  if (drawn.length < count) for (const { id } of stale.sort((a, b) => a.last - b.last || compareText(a.id, b.id))) {
+    drawn.push(id);
+    if (drawn.length === count) break;
   }
   return drawn;
 }
@@ -187,6 +264,117 @@ function evaluate(row: ActivationCandidate, input: GateInput): void {
   row.maxGranularity = row.recursionDepth > 0 ? 1 : result.maxGranularity;
   if (!row.allowed) {
     row.reason = row.gates.find((gate) => !gate.pass && gate.gate !== 'secret')?.reason ?? 'gate';
+  }
+}
+
+type GraphSeed = { id: string; score: number; origin: string };
+type Trail = { node: number; from: number; root: number; flow: number; origin: string; enteredViaContainer: boolean };
+type EmitRelation = (id: string, flow: number, detail: string, origins: string | Iterable<string>, passive: boolean) => void;
+const containerCategories = new Set(['location_city', 'sect_force', 'canon_geo', 'canon_fac']);
+const MIN_FLOW = 0.025;
+const FRONTIER_LIMIT = 24;
+const canSeed = (row: Pick<ActivationCandidate, 'allowed' | 'maxGranularity' | 'gates'>) => row.allowed && row.maxGranularity >= 2
+  && !row.gates.some(({ gate, pass }) => gate === 'secret' && !pass);
+
+function diffuseRelations(input: GateInput, options: ActivationTuning, seeds: readonly GraphSeed[],
+  scoped: readonly GraphSeed[], rumors: readonly GraphSeed[], emit: EmitRelation): void {
+  const { view, req, snap, profile } = input;
+  const graph = view.graph;
+  const { offsets, targets, flags, weights, relFactors, rels } = graph;
+  const hops = options.graphMaxHops ?? 2;
+  const gamma = options.graphDamping ?? 0.55;
+  const alpha = options.graphDegreeAlpha ?? 0.5;
+  const publicRef = (entry: EntryLite) => publicReferenceAllowed(entry, req, snap, profile, view);
+  const eligibleTarget = (id: string) => {
+    const entry = view.get(id);
+    return entry?.source === 'master' && entry.status === 'canon'
+      && entry.activation !== 'manual' && entry.activation !== 'vector_only' ? entry : undefined;
+  };
+  const label = (edge: number, fromId: string) => rels[edge]! + (flags[edge]! & EDGE_DIR_OUT ? '←' : '→') + fromId;
+  let frontier: Trail[] = [];
+  function firstHop(seed: GraphSeed, lane: '' | 'scope_ring:' | 'rumor_draw:') {
+    const from = graph.nodeIndex(seed.id);
+    if (from < 0) return;
+    const degree = graph.degree(from);
+    const relief = lane === 'rumor_draw:' || degree <= 4 || alpha === 0 ? 1
+      : alpha === 0.5 ? 2 * graph.invSqrtDegree(from) : (4 / degree) ** alpha;
+    for (let i = offsets[from]!; i < offsets[from + 1]!; i++) {
+      const node = targets[i]!;
+      const edgeFlags = flags[i]!;
+      if (node === from || (lane === 'rumor_draw:' && !(edgeFlags & EDGE_RUMOR_OK))) continue;
+      const id = graph.nodeId(node);
+      const entry = eligibleTarget(id);
+      if (!entry || (lane && !publicRef(entry))) continue;
+      const flow = graph.firstHopFlow(i, seed.score) * relief;
+      emit(id, flow, lane + label(i, seed.id), seed.origin, lane === 'rumor_draw:');
+      if (!lane && hops > 1 && flow >= MIN_FLOW && (edgeFlags & EDGE_MULTIHOP_OK)) {
+        frontier.push({ node, from, root: from, flow, origin: seed.origin, enteredViaContainer: !!(edgeFlags & EDGE_CONTAINER_REL) });
+      }
+    }
+  }
+  for (const seed of seeds) firstHop(seed, '');
+  for (const seed of scoped) firstHop(seed, 'scope_ring:');
+  for (const seed of rumors) firstHop(seed, 'rumor_draw:');
+  if (!frontier.length) return;
+
+  const bridgeGates = new Map<number, EntryLite | false>();
+  function bridge(node: number): EntryLite | false {
+    const prior = bridgeGates.get(node);
+    if (prior !== undefined) return prior;
+    const entry = eligibleTarget(graph.nodeId(node));
+    let allowed: EntryLite | false = false;
+    if (entry && publicRef(entry)) {
+      if (canSeed(applyGates(entry, false, input))) allowed = entry;
+    }
+    bridgeGates.set(node, allowed);
+    return allowed;
+  }
+
+  const best = new Map<number, Map<string, { flow: number; detail: string }>>();
+  for (let hop = 2; hop <= hops && frontier.length; hop++) {
+    // The bucket holds the strongest route for each origin/bridge/entry direction. A non-container
+    // entrance remains eligible even if a stronger container entrance to the same node was found.
+    const dedup = new Set<string>();
+    frontier.sort((a, b) => b.flow - a.flow || a.node - b.node || compareText(a.origin, b.origin) || a.from - b.from);
+    const next: Trail[] = [];
+    let used = 0;
+    for (const trail of frontier) {
+      const { node: from, root, origin } = trail;
+      const entry = bridge(from);
+      if (!entry) continue;
+      const key = from + '/' + origin + '/' + Number(trail.enteredViaContainer);
+      if (dedup.has(key)) continue;
+      dedup.add(key);
+      if (++used > FRONTIER_LIMIT) break;
+      const restrictContainer = trail.enteredViaContainer && containerCategories.has(entry.category);
+      const relief = alpha === 0 ? 1 : alpha === 0.5 ? graph.invSqrtDegree(from) : 1 / graph.degree(from) ** alpha;
+      const budget = trail.flow * gamma;
+      for (let i = offsets[from]!; i < offsets[from + 1]!; i++) {
+        const edgeFlags = flags[i]!;
+        const node = targets[i]!;
+        if (node === from || node === root || node === trail.from || !(edgeFlags & EDGE_MULTIHOP_OK)
+          || (restrictContainer && (edgeFlags & EDGE_CONTAINER_REL))) continue;
+        const flow = budget * weights[i]! * relFactors[i]! * relief;
+        if (flow < MIN_FLOW) continue;
+        const target = eligibleTarget(graph.nodeId(node));
+        if (!target || !publicRef(target)) continue;
+        let origins = best.get(node);
+        if (!origins) best.set(node, origins = new Map());
+        if (flow > (origins.get(origin)?.flow ?? 0)) origins.set(origin, { flow, detail: 'ppr_h' + hop + ':' + label(i, entry.id) });
+        if (hop < hops) next.push({ node, from, root, origin, flow, enteredViaContainer: !!(edgeFlags & EDGE_CONTAINER_REL) });
+      }
+    }
+    frontier = next;
+  }
+  for (const [node, origins] of best) {
+    let flow = 0;
+    let top = { flow: 0, detail: '' };
+    for (const hit of origins.values()) {
+      flow += hit.flow;
+      if (hit.flow > top.flow) top = hit;
+    }
+    // An aggregate hit preserves the legacy relation lane; each origin still informs final ranking.
+    emit(graph.nodeId(node), flow, top.detail, origins.keys(), true);
   }
 }
 
@@ -226,12 +414,26 @@ export async function activate(
     return score;
   };
   const originalRoots = new Set<string>();
+  const hookRoots = new Set<string>();
   const ringRoots = new Set<string>();
   const drawnRumors = new Set<string>();
   const candidates = new Map<string, ActivationCandidate>();
+  const originSets = new Map<string, Set<string>>();
+  const sceneOrigin = 'scene:' + (place ?? scene.region);
+  const recordOrigin = (id: string, origin: string) => {
+    const known = originSets.get(id);
+    if (known) known.add(origin);
+    else originSets.set(id, new Set([origin]));
+  };
+  const convergence = (row: ActivationCandidate) => {
+    const count = originSets.get(row.id)?.size ?? 0;
+    return count <= 1 || row.hits.every(({ channel }) => channel === 'constant') ? 1 : 1 + 0.28 * Math.min(count - 1, 3);
+  };
+  const finalAdjustment = (row: ActivationCandidate) => convergence(row)
+    * exposureFactor(row, gateInput, options.exposureHalfLifeTurns ?? 2.5);
   const available = () => [...candidates.values()].filter((row) => row.allowed);
   const add = (id: string, channel: ChannelHit['channel'] | 'sticky', raw: number, detail: string, flags: {
-    sceneBound?: boolean; depth?: 1 | 2; passive?: boolean; weakKeyword?: boolean;
+    sceneBound?: boolean; depth?: 1 | 2; passive?: boolean; weakKeyword?: boolean; origin?: string;
   } = {}) => {
     const entry = view.get(id);
     if (!entry) return undefined;
@@ -247,6 +449,7 @@ export async function activate(
     } else if (tier < row.tier) row.tier = tier;
     if (channel !== 'sticky') row.hits.push({ channel, raw, detail });
     row.sceneBound ||= flags.sceneBound === true;
+    if (flags.origin) recordOrigin(id, flags.origin);
     if (tier <= 1 && !flags.passive) originalRoots.add(id);
     return row;
   };
@@ -258,7 +461,7 @@ export async function activate(
     : options.vector ? requestVector(options.vector, {
       text: [input, snap.sceneSummary].filter(Boolean).join('\n'),
       region: contextRegion(req, snap, profile), visibility: visibilityCap(req, snap, profile), profile: req.profile,
-    }, view)
+    }, view, options.vectorTimeoutMs)
     : Promise.resolve({ status: 'disabled', hits: [] } as const);
   const observedVector = vec.finally(doneVector);
 
@@ -271,17 +474,20 @@ export async function activate(
         const entry = view.get(id);
         if (foreground && entry && isCalendar(entry) && /^(season|solar_term):/u.test(detail)
           && !calendarMatches(entry, clock.season, clock.solarTerm)) continue;
-        add(id, 'bound', 1, detail, { sceneBound });
+        const origin = detail === 'scene_npc' ? 'actor:' + id : detail.startsWith('npc:') ? 'actor:' + detail.slice(4)
+          : detail === 'active_event' ? 'hook:' + id : detail.startsWith('event:') ? 'hook:' + detail.slice(6) : sceneOrigin;
+        add(id, 'bound', 1, detail, { sceneBound, origin });
       }
       if (profile.binding === 'scene') {
-        for (const id of new Set(req.focus?.entryIds ?? [])) add(id, 'bound', 1, 'focus_entry');
+        for (const id of new Set(req.focus?.entryIds ?? [])) add(id, 'bound', 1, 'focus_entry', { origin: 'hook:' + id });
         for (const { id } of snap.state.player.arts ?? []) add(id, 'bound', 1, 'learned_art');
-        if (req.profile === 'tiandao_judge' && req.focus?.npcId) add(req.focus.npcId, 'bound', 1, 'focus_npc', { sceneBound: true });
+        if (req.profile === 'tiandao_judge' && req.focus?.npcId) add(req.focus.npcId, 'bound', 1, 'focus_npc',
+          { sceneBound: true, origin: 'actor:' + req.focus.npcId });
       }
     }
     if (!foreground) return;
     for (const id of drawRumors(gateInput, local, options.sceneEntered ?? false)) {
-      if (add(id, 'bound', 0.9, 'rumor_draw', { passive: true })) drawnRumors.add(id);
+      if (add(id, 'bound', 0.9, 'rumor_draw', { passive: true, origin: 'rumor:' + id })) drawnRumors.add(id);
     }
     if (req.profile !== 'narrator') return;
     if (place) ringRoots.add(place);
@@ -291,12 +497,13 @@ export async function activate(
       if (isCalendar(entry) && (entry.bind_json.seasons?.length || entry.bind_json.solarTerms?.length)
         && !calendarMatches(entry, clock.season, clock.solarTerm)) continue;
       ringRoots.add(id);
-      if (id !== place) add(id, 'bound', members.has(id) ? 0.95 : 0.8, 'scope_ring', { sceneBound: true, passive: true });
+      if (id !== place) add(id, 'bound', members.has(id) ? 0.95 : 0.8, 'scope_ring',
+        { sceneBound: true, passive: true, origin: sceneOrigin });
     }
     for (const id of view.calendar(scene.region, clock.season, clock.solarTerm)) {
       const entry = view.get(id);
       if (entry && calendarMatches(entry, clock.season, clock.solarTerm) && autoEligible(entry, gateInput)) {
-        add(id, 'bound', 0.95, 'calendar', { passive: true });
+        add(id, 'bound', 0.95, 'calendar', { passive: true, origin: sceneOrigin });
       }
     }
     const commitments = new Set<string>();
@@ -313,7 +520,10 @@ export async function activate(
         [commitments, 'open_commitment'], [hooks, 'open_memory_hook']] as const) {
         for (const ref of new Set(refs)) {
           const entry = view.get(ref) ?? view.get(byEntity.get(ref) ?? '');
-          if (entry && autoEligible(entry, gateInput)) add(entry.id, 'bound', 0.95, detail, { passive: true });
+          if (entry && autoEligible(entry, gateInput)) {
+            add(entry.id, 'bound', 0.95, detail, { passive: true, origin: 'hook:' + entry.id });
+            hookRoots.add(entry.id);
+          }
         }
       }
     }
@@ -323,7 +533,8 @@ export async function activate(
     for (const matched of keywordMatches(view, buffer, local)) {
       const entry = view.get(matched.id)!;
       const weak = matched.generic && !matchesPrimaryTitle(entry, normalized);
-      const row = add(matched.id, 'keyword', matched.raw, matched.detail, { weakKeyword: weak });
+      const row = add(matched.id, 'keyword', matched.raw, matched.detail,
+        { weakKeyword: weak, ...(!weak ? { origin: 'kw:' + matched.id } : {}) });
       if (row) row.primary ||= matched.primary;
     }
     for (const id of gateInput.timing.records.keys()) {
@@ -349,57 +560,9 @@ export async function activate(
       add(hit.id, 'fts', hit.raw, 'bm25');
     }
   });
-  timings.run('relation', () => {
-    if (!hasChannel('relation')) return;
-    const roots = [...candidates.values()].filter((row) => {
-      if (!originalRoots.has(row.id) || ringRoots.has(row.id)) return false;
-      evaluate(row, gateInput); // An invisible source must not lead to publicly visible clues.
-      return row.allowed && row.maxGranularity >= 2;
-    });
-    rank(roots, affinity);
-    const seeds = roots.sort(byScore).slice(0, 6).map(({ id, score }) => ({ id, score }));
-    if (req.profile === 'workshop_writer') {
-      for (const id of [...new Set(req.focus?.entryIds)].sort(compareText)) {
-        const entry = view.get(id);
-        if (seeds.length >= 6) break;
-        if (entry && publicReferenceAllowed(entry, req, snap, profile, view)) seeds.push({ id, score: 1 });
-      }
-    }
-    const expand = (seed: { id: string; score: number }, scoped: boolean) => {
-      for (const edge of view.relations(seed.id, ['index', 'public'])) {
-        const target = view.get(edge.id);
-        if (!target || edge.id === seed.id || target.activation === 'manual' || target.activation === 'vector_only') continue;
-        if (scoped && !publicReferenceAllowed(target, req, snap, profile, view)) continue;
-        add(edge.id, 'relation', seed.score * edge.weight * relationFactor(edge.rel),
-          (scoped ? 'scope_ring:' : '') + edge.rel + (edge.direction === 'out' ? '←' : '→') + seed.id);
-      }
-    };
-    for (const seed of seeds) expand(seed, false);
-    const scoped = [...ringRoots].flatMap((id) => {
-      const row = candidates.get(id);
-      if (!row || !autoEligible(row.entry, gateInput)) return [];
-      evaluate(row, gateInput);
-      return row.allowed ? [row] : [];
-    });
-    for (const seed of rank(scoped, affinity)) expand(seed, true);
-    // V2.1 §3.2: a drawn rumor reaches one hop along public hearsay edges only. Index/public
-    // sections are read, never secret ones, and the reached entry is passive (it cannot seed further).
-    for (const rumorId of drawnRumors) {
-      const row = candidates.get(rumorId);
-      if (!row) continue;
-      evaluate(row, gateInput);
-      if (!row.allowed) continue;
-      for (const edge of view.relations(rumorId, ['index', 'public'])) {
-        if (!RUMOR_DIFFUSION_RELS.has(edge.rel)) continue;
-        const target = view.get(edge.id);
-        if (!target || edge.id === rumorId || target.activation === 'manual' || target.activation === 'vector_only'
-          || !publicReferenceAllowed(target, req, snap, profile, view)) continue;
-        add(edge.id, 'relation', 0.9 * edge.weight * relationFactor(edge.rel),
-          'rumor_draw:' + edge.rel + (edge.direction === 'out' ? '←' : '→') + rumorId, { passive: true });
-      }
-    }
-  });
+  // Semantic matches join the graph before relation retrieval, but never become keyword-recursion roots.
   const vector = await observedVector;
+  const vectorSeeds: Array<{ row: ActivationCandidate; raw: number }> = [];
   if (vector.status === 'ok') {
     const region = contextRegion(req, snap, profile);
     const limit = visibilityCap(req, snap, profile);
@@ -410,8 +573,56 @@ export async function activate(
         || (entry.region !== region && entry.region !== 'global') || entry.realm_visibility > limit || !profileAllows(entry, req, profile)) continue;
       distinct.set(hit.id, Math.max(hit.raw, distinct.get(hit.id) ?? 0));
     }
-    for (const [id, raw] of [...distinct].sort(([a, x], [b, y]) => y - x || compareText(a, b)).slice(0, 8)) add(id, 'vector', raw, 'cosine');
+    for (const [id, raw] of [...distinct].sort(([a, x], [b, y]) => y - x || compareText(a, b)).slice(0, 8)) {
+      const row = add(id, 'vector', raw, 'cosine');
+      if (row && raw >= (options.vectorSeedMinCosine ?? 0.45)) vectorSeeds.push({ row, raw });
+    }
   }
+
+  timings.run('relation', () => {
+    if (!hasChannel('relation')) return;
+    const roots = [...candidates.values()].filter((row) => {
+      if ((!originalRoots.has(row.id) && !hookRoots.has(row.id)) || ringRoots.has(row.id)
+        || view.graph.nodeIndex(row.id) < 0) return false;
+      evaluate(row, gateInput);
+      return canSeed(row);
+    });
+    const seeds: GraphSeed[] = rank(roots, affinity).sort(byScore).slice(0, 6).map(({ id, score }) =>
+      ({ id, score, origin: originSets.get(id)?.values().next().value ?? 'root:' + id }));
+    const seeded = new Set(seeds.map(({ id }) => id));
+    if (req.profile === 'workshop_writer') for (const id of [...new Set(req.focus?.entryIds)].sort(compareText)) {
+      if (seeds.length >= 6) break;
+      if (seeded.has(id) || ringRoots.has(id) || view.graph.nodeIndex(id) < 0) continue;
+      const entry = view.get(id);
+      if (entry && publicReferenceAllowed(entry, req, snap, profile, view) && canSeed(applyGates(entry, false, gateInput))) {
+        seeds.push({ id, score: 1, origin: 'hook:' + id });
+        seeded.add(id);
+      }
+    }
+    let count = 0;
+    for (const { row, raw } of vectorSeeds) {
+      if (seeded.has(row.id) || ringRoots.has(row.id) || view.graph.nodeIndex(row.id) < 0) continue;
+      evaluate(row, gateInput);
+      if (!canSeed(row)) continue;
+      const origin = 'vec:' + row.id;
+      recordOrigin(row.id, origin);
+      seeds.push({ id: row.id, score: raw * 0.35 * affinity(row.entry), origin });
+      if (++count === 4) break;
+    }
+    const scoped = [...ringRoots].flatMap((id) => {
+      const row = candidates.get(id);
+      if (!row || !autoEligible(row.entry, gateInput)) return [];
+      evaluate(row, gateInput);
+      return canSeed(row) ? [row] : [];
+    });
+    const rumors = [...drawnRumors].map((id) => ({ id, score: 0.9, origin: 'rumor:' + id }));
+    diffuseRelations(gateInput, options, seeds, rank(scoped, affinity).map(({ id, score }) => ({ id, score, origin: sceneOrigin })),
+      rumors, (id, flow, detail, origins, passive) => {
+        if (!add(id, 'relation', flow, detail, { passive })) return;
+        if (typeof origins === 'string') recordOrigin(id, origins);
+        else for (const origin of origins) recordOrigin(id, origin);
+      });
+  });
 
   timings.run('gates', () => {
     for (const row of candidates.values()) {
@@ -453,9 +664,55 @@ export async function activate(
       for (const id of delayed.keys()) if (view.get(id)?.recursion !== 'delay_l2') delayed.delete(id);
     }
   });
-  const ordered = timings.run('rrf', () => rank(available(), affinity));
-  const groups = timings.run('groups', () => resolveGroups(ordered, req.seed));
-  const ranked = groups.length ? timings.run('rrf', () => rank(ordered.filter((row) => row.allowed), affinity)) : ordered;
+  const ordered = timings.run('rrf', () => rank(available(), affinity, finalAdjustment));
+  const { reranker, frozenRerank } = options;
+  let rerank: RerankOutcome['status'] | undefined;
+  let scores: Map<string, number> | undefined;
+  if (reranker || frozenRerank) {
+    rerank = 'disabled';
+    if (req.profile === 'narrator' && input.trim()) {
+      const topK = options.rerankTopK ?? DEFAULT_RERANK_TOP_K;
+      const dynamic = ordered.filter(({ tier }) => tier > 0);
+      const seenSlice = new Set<string>();
+      const slice: ActivationCandidate[] = [];
+      const pushSlice = (row: ActivationCandidate) => {
+        if (slice.length >= topK || seenSlice.has(row.id)) return;
+        seenSlice.add(row.id);
+        slice.push(row);
+      };
+      // Keep Tier 1 direct matches first, then reserve direct vector seeds before Tier 2 graph neighbors can crowd them out.
+      for (const row of dynamic) if (row.tier === 1) pushSlice(row);
+      for (const row of dynamic) if (row.hits.some((hit) => hit.channel === 'vector')) pushSlice(row);
+      for (const row of dynamic) pushSlice(row);
+      const stopRerank = timings.start('rerank');
+      try {
+        const outcome = frozenRerank ?? await requestRerank(reranker!, {
+          text: [input.trim(), snap.sceneSummary?.trim()].filter(Boolean).join('\n'),
+          candidateIds: slice.map(({ id }) => id),
+          ...(options.rerankInstruction ? { instruction: options.rerankInstruction } : {}),
+        }, view, options.rerankTimeoutMs);
+        rerank = outcome.status;
+        if (outcome.status === 'ok') {
+          scores = new Map();
+          for (const { id } of slice) {
+            const score = outcome.scores[id];
+            if (score !== undefined && Number.isFinite(score)) scores.set(id, score);
+          }
+        }
+      } finally { stopRerank(); }
+    }
+  }
+  const baseTiers = scores?.size ? new Map(ordered.map(({ id, tier }) => [id, tier])) : undefined;
+  if (baseTiers && scores) applyRerank(ordered, scores, convergence);
+  const groups = timings.run('groups', () => resolveGroups(ordered, req.seed, convergence));
+  const ranked = groups.length ? timings.run('rrf', () => {
+    const surviving = ordered.filter((row) => row.allowed);
+    if (!baseTiers || !scores) return rank(surviving, affinity, finalAdjustment);
+    // Recompute the fusion from the original tiers after group filtering, using the same provider scores.
+    for (const row of surviving) row.tier = baseTiers.get(row.id)!;
+    return applyRerank(rank(surviving, affinity, finalAdjustment), scores, convergence);
+  }) : ordered;
   view.assertRevision();
-  return { ranked, candidates: [...candidates.values()].sort(byRank), groups, vector: vector.status };
+  return { ranked, candidates: [...candidates.values()].sort(byRank), groups, vector: vector.status,
+    ...(rerank === undefined ? {} : { rerank }) };
 }

@@ -146,6 +146,8 @@ const aliases: Record<RejectedParameter, string> = {
   tools: 'tools|tool_choice|tool_config|toolConfig|function_declarations|functionDeclarations',
   cache_control: 'cache_control',
   mid_system: 'mid_system',
+  dimensions: 'dimensions',
+  instruction: 'instruction',
 };
 const parameterPatterns = rejectedParameters.map((param) => [param, new RegExp('\\b(?:' + aliases[param] + ')\\b', 'iu')] as const);
 const unsupported = /\b(?:unsupported|unrecognized|unknown|unexpected|extra inputs? (?:are )?not permitted|not (?:supported|allowed|permitted|recognized|accepted)|does not (?:support|accept)|not a valid (?:parameter|field|argument)|only (?:default|the default|allowed|supported|accepted))\b/iu;

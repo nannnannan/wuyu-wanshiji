@@ -1,5 +1,5 @@
 export { ModelRouter, createModelRouter } from './router.ts';
-export type { AttemptRecord, EmbedOptions, ModelBudget, ProbeOptions, RefusalStats, RouteOptions, RouterOptions } from './router.ts';
+export type { AttemptRecord, EmbedOptions, ModelBudget, ProbeOptions, RefusalStats, RerankOptions, RouteOptions, RouterOptions } from './router.ts';
 export { CapsStore } from './caps.ts';
 export { withModelAttempts } from './attempt-scope.ts';
 export type { CapsOptions } from './caps.ts';
@@ -8,5 +8,5 @@ export type { CassetteFetch, CassetteOptions } from './cassette.ts';
 export { RouterError } from './types.ts';
 export type {
   FinalResult, ModelCall, ModelCaps, ModelFetch, ModelOutput, ModelSpec, ModelTarget, Priority, ProviderAdapter,
-  RouterErrorKind, StopReason, StreamEvent, Usage,
+  RerankHit, RouterErrorKind, StopReason, StreamEvent, Usage,
 } from './types.ts';

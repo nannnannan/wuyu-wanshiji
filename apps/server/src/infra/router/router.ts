@@ -1,6 +1,6 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import {
-  DEFAULT_CHANNEL_CONCURRENCY, ChannelRatePolicySchema, ModelCapsSchema, modelId, modelWindowTokens, ParallelLimitSchema, resolveRoleBinding,
+  DEFAULT_CHANNEL_CONCURRENCY, ChannelRatePolicySchema, ModelCapsSchema, modelEmbeddingDimensions, modelId, modelWindowTokens, ParallelLimitSchema, resolveRoleBinding,
   narratorSoftExcerptTokens, roleForProfile, ROLE_SPECS, roleWindowSettings, upgradeLegacyBindings, usableInputWindow,
 } from '@wuyu/shared';
 import type {
@@ -19,8 +19,8 @@ import { isRateLimited, PriorityQueue } from './queue.ts';
 import { makeStructure, StructureFailure, structureModes, validateStructured } from './structured.ts';
 import { abortable, checkAbort, emptyUsage, RouterError } from './types.ts';
 import type {
-  FinalResult, LegacyModelCall, ModelCall, ModelFetch, ModelSpec, ModelTarget, Priority, ProviderAdapter, StopReason, StreamEvent,
-  StructuredMode, ToolOutput, Usage, WireRequest, WireStructure,
+  FinalResult, LegacyModelCall, ModelCall, ModelCaps, ModelFetch, ModelSpec, ModelTarget, Priority, ProviderAdapter,
+  RerankHit, StopReason, StreamEvent, StructuredMode, ToolOutput, Usage, WireRequest, WireStructure,
 } from './types.ts';
 
 const adapters: Record<ProviderKind, ProviderAdapter> = { openai_compat: openaiCompat, gemini, anthropic };
@@ -43,6 +43,7 @@ const laneTiers: Partial<Record<AgentRole, number>> = {
   intent_gate: 0, tiandao_judge: 0, narrator: 0, npc_intent: 1, 'steward.scene': 1,
   'probe.undercurrent': 2, 'probe.memory': 2, 'probe.lore': 3,
 };
+const rerankModelPatterns = [/^Qwen\/Qwen3-(?:VL-)?Reranker-/iu, /(?:^|[\/_-])rerank(?:er)?(?:[\/_-]|$)/iu];
 
 export interface AttemptRecord extends ModelTarget {
   profile: ProfileId;
@@ -80,7 +81,8 @@ export interface RouterOptions {
 }
 export interface RouteOptions { chain?: readonly ModelSpec[]; onEvent?: EventSink }
 export interface ProbeOptions { model?: string; cache?: boolean; signal?: AbortSignal }
-export interface EmbedOptions { priority?: Priority; signal?: AbortSignal }
+export interface EmbedOptions { priority?: Priority; signal?: AbortSignal; dimensions?: number }
+export interface RerankOptions { priority?: Priority; signal?: AbortSignal; topN?: number; instruction?: string }
 export interface ModelBudget {
   settings: RoleWindowSettings & { modelWindowTokens?: number };
   estimateInputTokens?: (text: string) => number;
@@ -164,21 +166,50 @@ export class ModelRouter {
   }
 
   /** Resolve only an explicitly configured, embedding-capable channel for this exact model. */
-  embeddingTarget(model: string): ModelSpec | undefined {
+  embeddingTarget(model: string, channelId?: string): ModelSpec | undefined {
     const settings = this.#settings;
     const bound = this.#configuredTargets(settings);
     for (const channel of settings.channels.values()) {
-      if (!adapters[channel.kind].embedding || !(channel.models?.some((entry) => modelId(entry) === model)
-        || bound.some((target) => target.channel === channel.id && target.model === model))) continue;
-      try {
-        const spec = this.#spec(channel.id, model, settings);
-        // Explicit compatible endpoints can be local and require no key.
-        if (spec.apiKey || (spec.kind === 'openai_compat' && spec.baseUrl)) return spec;
-      } catch (error) {
-        if (!(error instanceof RouterError) || error.kind !== 'auth') throw error;
+      if (!adapters[channel.kind].embedding || (channelId !== undefined ? channel.id !== channelId
+        : !(channel.models?.some((entry) => modelId(entry) === model)
+          || bound.some((target) => target.channel === channel.id && target.model === model)))) continue;
+      const spec = this.#serviceTarget(channel.id, model, settings);
+      if (spec) return spec;
+    }
+    return undefined;
+  }
+
+  rerankTarget(model?: string, channelId?: string): ModelSpec | undefined {
+    const settings = this.#settings;
+    const explicit = model?.trim() || settings.context?.rerankModel?.trim();
+    const channels = [...settings.channels.values()].filter((channel) =>
+      adapters[channel.kind].rerank && (channelId === undefined || channel.id === channelId));
+    if (explicit) {
+      const bound = this.#configuredTargets(settings);
+      for (const channel of channels) {
+        if (channelId === undefined && !channel.models?.some((entry) => modelId(entry) === explicit)
+          && !bound.some((target) => target.channel === channel.id && target.model === explicit)) continue;
+        const spec = this.#serviceTarget(channel.id, explicit, settings);
+        if (spec) return spec;
+      }
+      return undefined;
+    }
+    for (const pattern of rerankModelPatterns) {
+      for (const channel of channels) {
+        for (const entry of channel.models ?? []) {
+          const model = modelId(entry);
+          if (!pattern.test(model)) continue;
+          const spec = this.#serviceTarget(channel.id, model, settings);
+          if (spec) return spec;
+        }
       }
     }
     return undefined;
+  }
+
+  contextSettings(): ContextConfig | undefined {
+    const context = this.#settings.context;
+    return context ? structuredClone(context) : undefined;
   }
 
   refusalStats(profile: ProfileId): RefusalStats {
@@ -294,15 +325,59 @@ export class ModelRouter {
     } finally { if (!settle) cancelled.abort(); }
   }
 
-  async embed(text: string, target: ModelSpec, { signal, priority = 2 }: EmbedOptions = {}): Promise<number[]> {
-    const adapter = adapters[target.kind];
-    const embedding = adapter.embedding;
+  async embed(text: string, target: ModelSpec, options: EmbedOptions = {}): Promise<number[]> {
+    const final = adapters[target.kind].embedding?.final;
+    if (!final) throw new RouterError('param');
+    return this.#embedRequest(text, target, options, 2, final);
+  }
+
+  async embedBatch(inputs: readonly string[], target: ModelSpec, options: EmbedOptions = {}): Promise<number[][]> {
+    if (!inputs.length) return [];
+    const embedding = adapters[target.kind].embedding;
     if (!embedding) throw new RouterError('param');
+    const final = embedding.finalBatch;
+    if (final) return this.#embedRequest(inputs, target, options, 3, (json) => final(json, inputs.length));
+    const vectors: number[][] = [];
+    for (const text of inputs) vectors.push(await this.embed(text, target, { priority: 3, ...options }));
+    return vectors;
+  }
+
+  #embedRequest<T>(input: string | readonly string[], target: ModelSpec, options: EmbedOptions, defaultPriority: Priority,
+    final: (json: unknown) => T): Promise<T> {
+    const embedding = adapters[target.kind].embedding;
+    if (!embedding) throw new RouterError('param');
+    const { signal, priority = defaultPriority, dimensions } = options;
+    return this.#requestJson(target, priority, signal, (attemptSignal, caps) => embedding.build(input, target, attemptSignal, {
+      caps, ...(dimensions === undefined ? {} : { dimensions }),
+    }), final);
+  }
+
+  async rerank(query: string, documents: readonly string[], target: ModelSpec, options: RerankOptions = {}): Promise<RerankHit[]> {
+    if (!documents.length) return [];
+    const rerank = adapters[target.kind].rerank;
+    if (!rerank || !query.trim()) throw new RouterError('param');
+    const { signal, priority = 2, topN, instruction } = options;
+    return this.#requestJson(target, priority, signal, (attemptSignal, caps) => rerank.build(query, documents, target, attemptSignal, {
+      caps, ...(topN === undefined ? {} : { topN }), ...(instruction === undefined ? {} : { instruction }),
+    }), (json) => rerank.final(json, documents.length));
+  }
+
+  #requestJson<T>(target: ModelSpec, priority: Priority, signal: AbortSignal | undefined,
+    build: (signal: AbortSignal, caps: ModelCaps) => WireRequest, final: (json: unknown) => T): Promise<T> {
+    const adapter = adapters[target.kind];
     return this.#retry(target, priority, signal, newBudget(), async (queueSignal) => this.#timed(priority, queueSignal, async (attemptSignal, firstToken) => {
-      const res = await this.#send(embedding.build(text, target, attemptSignal), adapter, attemptSignal);
-      const vector = embedding.final(await this.#readJson(res, attemptSignal));
-      firstToken();
-      return vector;
+      const request = build(attemptSignal, this.#caps.resolve(target));
+      try {
+        const res = await this.#send(request, adapter, attemptSignal);
+        const result = final(await this.#readJson(res, attemptSignal));
+        firstToken();
+        return result;
+      } catch (error) {
+        const failure = safeError(error);
+        const { parameter, ...details } = failure.details;
+        if (parameter && !requestUsed(request.init.body, parameter)) throw new RouterError(failure.kind, details);
+        throw failure;
+      }
     }));
   }
 
@@ -382,9 +457,22 @@ export class ModelRouter {
     const apiKey = channel.apiKey ?? (keyRef ? process.env[keyRef] : undefined);
     if (channel.apiKeyRef && !apiKey) throw new RouterError('auth');
     const window = modelWindowTokens(channel, selected);
+    const dimensions = modelEmbeddingDimensions(channel, selected);
     return { channel: channelId, model: selected, kind: channel.kind,
       ...(channel.baseUrl ? { baseUrl: channel.baseUrl } : {}), ...(apiKey ? { apiKey } : {}),
-      ...(window === undefined ? {} : { contextWindowTokens: window }) };
+      ...(window === undefined ? {} : { contextWindowTokens: window }),
+      ...(dimensions === undefined ? {} : { embeddingDimensions: dimensions }) };
+  }
+
+  #serviceTarget(channelId: string, model: string, settings: RouterSettings): ModelSpec | undefined {
+    try {
+      const spec = this.#spec(channelId, model, settings);
+      // Explicit compatible endpoints can be local and require no key.
+      if (spec.apiKey || (spec.kind === 'openai_compat' && spec.baseUrl)) return spec;
+    } catch (error) {
+      if (!(error instanceof RouterError) || error.kind !== 'auth') throw error;
+    }
+    return undefined;
   }
 
   #configuredTargets(settings: RouterSettings): BindingTarget[] {

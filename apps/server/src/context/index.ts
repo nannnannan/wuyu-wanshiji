@@ -1,7 +1,8 @@
 import { ContextRequestSchema, ReadSnapshotSchema, roleForProfile, roleWindowSettings } from '@wuyu/shared';
 import type { AssembledContext, ContextRequest, InspectorSnapshot, ReadSnapshot, RoleWindowSettings } from '@wuyu/shared';
-import type { LoreView, VectorOutcome, VectorRecall } from '../domain/lore/read/index.ts';
+import type { LoreReranker, LoreView, RerankOutcome, VectorOutcome, VectorRecall } from '../domain/lore/read/index.ts';
 import { activate, activePath, currentInput } from './activate/index.ts';
+import type { ActivationTuning } from './activate/index.ts';
 import { allocateBudget, BudgetFloorError, chars, clampBudget, clipText, prepareLore, scaleBudget } from './budget/index.ts';
 import type { BudgetItem, BudgetPlan, SlotSizes } from './budget/index.ts';
 import { deriveUncertainties, hashContext, Timings } from './inspector/index.ts';
@@ -16,8 +17,11 @@ export interface ContextDeps {
   readonly z1Core: string;
   readonly profileTemplates?: Readonly<Record<string, string>>;
   readonly vector?: VectorRecall;
+  readonly reranker?: LoreReranker;
+  readonly activation?: Readonly<ActivationTuning>;
   /** For replays that already captured whether the optional vector provider made its deadline. */
   readonly frozenVector?: VectorOutcome;
+  readonly frozenRerank?: RerankOutcome;
   /** Selected model and per-role overrides. Without a model, count one token per Unicode character. */
   readonly modelBudget?: {
     settings: RoleWindowSettings & { modelWindowTokens?: number };
@@ -106,7 +110,10 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
   const input = currentInput(request, snapshot);
 
   const activation = await activate(request, snapshot, deps.lore, {
-    timings, ...(deps.vector ? { vector: deps.vector } : {}), ...(deps.frozenVector ? { frozenVector: deps.frozenVector } : {}),
+    ...deps.activation, timings, ...(deps.vector ? { vector: deps.vector } : {}),
+    ...(deps.frozenVector ? { frozenVector: deps.frozenVector } : {}),
+    ...(deps.reranker ? { reranker: deps.reranker } : {}),
+    ...(deps.frozenRerank ? { frozenRerank: deps.frozenRerank } : {}),
   });
   const activeIds = new Set(activation.ranked.map(({ id }) => id));
   const director = timings.run('director', () => chooseResponder(request, snapshot, profile, deps.lore, path, input, activeIds));
@@ -159,6 +166,7 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
         recursionDepth: candidate.recursionDepth, ...(placed ? { placed } : {}), ...(reason ? { reason } : {}) };
     }),
     groups: activation.groups, indexLine: allocation.indexLine, history, cache, vector: activation.vector,
+    ...(activation.rerank === undefined ? {} : { rerank: activation.rerank }),
     ...(inputUsage ? { input: inputUsage } : {}),
     ...(snapshot.verdict ? {
       verdict: { id: snapshot.verdict.id, intent: snapshot.verdict.intent, verdict: snapshot.verdict.verdict },

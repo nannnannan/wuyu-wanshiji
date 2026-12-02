@@ -4,15 +4,31 @@ import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
 
 export { compareText, normalizeKey } from './automaton.ts';
 export type { IndexedKey, KeyMatch } from './automaton.ts';
-export { LoreIndex, readSaveLore } from './lore-index.ts';
-export type { Bindings, BoundHit, DynamicLore, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, RelationEdge, SaveLore } from './lore-index.ts';
+export {
+  EDGE_CONTAINER_REL, EDGE_DIR_OUT, EDGE_MULTIHOP_OK, EDGE_RUMOR_OK, LoreIndex, readSaveLore, relationFactor,
+} from './lore-index.ts';
+export type {
+  Bindings, BoundHit, DynamicLore, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, PublicGraphView, RelationEdge, SaveLore,
+} from './lore-index.ts';
 export { expandPersona, parsePersona, personaNamecard, personaPaletteStage, relationStageForActor, slicePersonaDynamic, slicePersonaStatic } from './persona-slicer.ts';
 export type { ParsedPersona, PersonaSlice } from './persona-slicer.ts';
 export { readSavePath } from './save-context.ts';
-export { createVectorRecall, requestVector, VectorMatrix } from './vector.ts';
+export {
+  createVectorRecall, DEFAULT_VECTOR_TIMEOUT_MS, MAX_VECTOR_TIMEOUT_MS, PRODUCTION_VECTOR_TIMEOUT_MS, requestVector, VectorMatrix,
+} from './vector.ts';
 export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
-export { readVectorIndex } from './vector-storage.ts';
+export {
+  DEFAULT_VECTOR_QUERY_INSTRUCTION, formatVectorQueryInput, isNativeFullDimensionModel, QWEN3_EMBEDDING_MODEL_PATTERN,
+  readVectorIndex, shouldRequestEmbeddingDimensions,
+} from './vector-storage.ts';
 export type { StoredVectorIndex } from './vector-storage.ts';
+export { buildPublicEmbeddingText, computeEmbeddingTextHash } from './embedding-text.ts';
+export type { PublicEmbeddingSource, PublicTextLimits } from './embedding-text.ts';
+export {
+  buildPublicRerankText, createLoreReranker, DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_RERANK_TOP_K,
+  MAX_RERANK_CORE_EXCERPT_CHARS, MAX_RERANK_DOC_CHARS, MAX_RERANK_TIMEOUT_MS, requestRerank,
+} from './rerank.ts';
+export type { LoreReranker, RerankOutcome, RerankProvider, RerankQuery, RerankStatus } from './rerank.ts';
 
 // Select the public projection in SQL. No secret-related column or metadata is read here.
 const publicColumns = [

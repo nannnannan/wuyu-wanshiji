@@ -4,11 +4,33 @@ import { VectorMatrix } from './vector.ts';
 export interface StoredVectorIndex {
   model: string;
   matrix: VectorMatrix;
+  requestDimensions?: number;
+}
+
+export const QWEN3_EMBEDDING_MODEL_PATTERN = /^Qwen\/Qwen3-(?:VL-)?Embedding-/iu;
+export const DEFAULT_VECTOR_QUERY_INSTRUCTION =
+  'Given a player action or dialogue in a xianxia cultivation RPG, retrieve the most relevant characters, adventures, locations, factions, items, or rumors.';
+
+/** Stored documents stay raw. Only queries for Qwen3 or an explicitly configured model get an instruction. */
+export function formatVectorQueryInput(model: string, text: string, instruction?: string): string {
+  const custom = instruction?.trim();
+  if (!QWEN3_EMBEDDING_MODEL_PATTERN.test(model) && !custom) return text;
+  return 'Instruct: ' + (custom || DEFAULT_VECTOR_QUERY_INSTRUCTION) + '\nQuery: ' + text;
+}
+
+export function isNativeFullDimensionModel(model: string, dim: number): boolean {
+  return /^Qwen\/Qwen3-(?:VL-)?Embedding-8B$/iu.test(model) && dim === 4096;
+}
+
+export function shouldRequestEmbeddingDimensions(model: string, flag: unknown, dim?: number): boolean {
+  if (flag !== undefined) return flag === '1';
+  if (dim !== undefined && isNativeFullDimensionModel(model, dim)) return false;
+  return /^(?:Qwen\/Qwen3-(?:VL-)?Embedding-|text-embedding-3-|jinaai\/jina-embeddings-v3)/iu.test(model);
 }
 
 /** The world metadata fixes the model and dimension. Other models are separate vector spaces. */
 export function readVectorIndex(db: ReadonlyDb): StoredVectorIndex | undefined {
-  const metadata = new Map(db.all("SELECT key, value FROM meta WHERE key IN ('embedding_model', 'embedding_dim')")
+  const metadata = new Map(db.all("SELECT key, value FROM meta WHERE key IN ('embedding_model', 'embedding_dim', 'embedding_send_dim')")
     .map(({ key, value }) => [key, value]));
   const model = metadata.get('embedding_model');
   const rawDimension = metadata.get('embedding_dim');
@@ -37,5 +59,6 @@ export function readVectorIndex(db: ReadonlyDb): StoredVectorIndex | undefined {
     if (records.length) throw new Error('No usable stored embeddings');
     return undefined;
   }
-  return { model, matrix: new VectorMatrix(rows, dim) };
+  const send = shouldRequestEmbeddingDimensions(model, metadata.get('embedding_send_dim'), dim);
+  return { model, matrix: new VectorMatrix(rows, dim), ...(send ? { requestDimensions: dim } : {}) };
 }

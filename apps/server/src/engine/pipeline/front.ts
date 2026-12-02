@@ -2,7 +2,7 @@ import { ROLE_SPECS } from '@wuyu/shared';
 import type { ContextConfig, FrontPipelineConfigSchema, InspectorSnapshot, Intent, LorePick, NpcIntent, Recall, SceneAmbience,
   Undercurrent, Uncertainty, UnlockSuggestion } from '@wuyu/shared';
 import type { z } from 'zod';
-import { activate, activePath, currentInput } from '../../context/activate/index.ts';
+import { activate, activationTuning, activePath, currentInput } from '../../context/activate/index.ts';
 import { chooseResponder, frontScenePrefix, sceneActors } from '../../context/layout/index.ts';
 import { getProfile } from '../../context/profiles/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
@@ -98,7 +98,10 @@ export async function runFront(input: FrontInput) {
   const onViolation = (note: Uncertainty) => { notes.push(note); };
   const prefix = frontScenePrefix(snap, deps, actors, onViolation);
   const activation = await activate(req, snap, deps.lore, {
+    ...activationTuning(config), ...deps.activation,
     ...(deps.vector ? { vector: deps.vector } : {}),
+    ...(deps.reranker ? { reranker: deps.reranker } : {}),
+    ...(deps.frozenRerank ? { frozenRerank: deps.frozenRerank } : {}),
     activeArcSourceRefs: (ctx.evidence.fortune ?? []).filter(({ status }) => status === 'active').map(({ sourceRef }) => sourceRef),
     sceneEntered: ctx.evidence.sceneEntered ?? false,
   });

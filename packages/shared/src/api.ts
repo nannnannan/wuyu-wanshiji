@@ -31,13 +31,19 @@ const publicUrl = z.url({ protocol: /^https?$/ }).refine((value) => {
   }
 });
 export const ChannelModelSchema = z.union([
-  text, z.strictObject({ id: text, contextWindowTokens: z.int().positive().optional() }),
+  text, z.strictObject({
+    id: text, contextWindowTokens: z.int().positive().optional(), dimensions: z.int().min(1).max(8_192).optional(),
+  }),
 ]);
 export type ChannelModel = z.infer<typeof ChannelModelSchema>;
 export const modelId = (entry: ChannelModel): string => typeof entry === 'string' ? entry : entry.id;
 export function modelWindowTokens(channel: { models?: readonly ChannelModel[] | undefined } | undefined, model: string): number | undefined {
   const entry = channel?.models?.find((entry) => typeof entry === 'object' && entry.id === model && entry.contextWindowTokens !== undefined);
   return typeof entry === 'object' ? entry.contextWindowTokens : undefined;
+}
+export function modelEmbeddingDimensions(channel: { models?: readonly ChannelModel[] | undefined } | undefined, model: string): number | undefined {
+  const entry = channel?.models?.find((entry) => typeof entry === 'object' && entry.id === model && entry.dimensions !== undefined);
+  return typeof entry === 'object' ? entry.dimensions : undefined;
 }
 export const ChannelConfigSchema = z.strictObject({
   id: text, kind: ProviderKindSchema, name: text.optional(),

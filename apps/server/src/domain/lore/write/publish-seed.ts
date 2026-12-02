@@ -64,14 +64,14 @@ function entryWriter(db: Db, at: string, provenance?: SeedProvenance) {
       if (readOwner.get(entry.id)?.batch_code !== provenance?.batch) throw new SeedError('A seed cannot change its source batch');
       const secret = readSecret.get(entry.id);
       const oldKeys = readKeys.all(entry.id);
+      const sameKeys = oldKeys.length === entry.keys.length && entry.keys.every((key) =>
+        oldKeys.some((old) => old.key === key.key && old.kind === key.kind && old.weight === key.weight));
       if (typeof previous.version !== 'number' || typeof previous.updated_at !== 'string') {
         throw new SeedError('Stored lore version is invalid');
       }
       if (entry.version < previous.version) throw new SeedError('Seed version is older than its stored lore entry');
       if (entry.version === previous.version) {
         const compare = toEntryValues(entry, entry.updated_at ?? previous.updated_at);
-        const sameKeys = oldKeys.length === entry.keys.length && entry.keys.every((key) =>
-          oldKeys.some((old) => old.key === key.key && old.kind === key.kind && old.weight === key.weight));
         const sameSecret = entry.content_secret === null ? !secret : secret?.body === entry.content_secret && secret.gate_json === gate;
         if (!sameKeys || !sameSecret || columns.some((col) => previous[col] !== compare[col])) {
           throw new SeedError('Seed conflicts with an existing entry version; increase the entry version');
@@ -92,7 +92,8 @@ function entryWriter(db: Db, at: string, provenance?: SeedProvenance) {
         entry.id, previous.version, JSON.stringify(snapshot), entry.batch_id, at);
       db.run('DELETE FROM lore_keys WHERE entry_id = ?', entry.id);
       if (previous.title !== entry.title || previous.summary_compact !== entry.summary_compact
-        || previous.content_core !== entry.content_core || entry.status === 'deprecated') {
+        || previous.content_core !== entry.content_core || previous.body_json !== JSON.stringify(entry.body_json)
+        || previous.category !== entry.category || previous.region !== entry.region || !sameKeys || previous.status !== entry.status) {
         db.run('DELETE FROM lore_embeddings WHERE entry_id = ?', entry.id);
       }
     }

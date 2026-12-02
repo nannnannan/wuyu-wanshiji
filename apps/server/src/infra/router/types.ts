@@ -28,12 +28,14 @@ export interface ModelCall<T = unknown> {
 export type LegacyModelCall<T = unknown> = Omit<ModelCall<T>, 'role'> & { role?: never; profile: ProfileId };
 export interface ModelTarget { channel: string; kind: ProviderKind; model: string }
 /** Resolved, server-side target. Never include this object in public results. */
-export interface ModelSpec extends ModelTarget { baseUrl?: string; apiKey?: string; contextWindowTokens?: number }
+export interface ModelSpec extends ModelTarget {
+  baseUrl?: string; apiKey?: string; contextWindowTokens?: number; embeddingDimensions?: number;
+}
 
 export const rejectedParameters = [
   'temperature', 'top_p', 'top_k', 'max_completion_tokens', 'max_tokens', 'maxOutputTokens',
   'reasoning_effort', 'thinking', 'output_config', 'stream_options', 'response_format', 'tools',
-  'cache_control', 'mid_system',
+  'cache_control', 'mid_system', 'dimensions', 'instruction',
 ] as const;
 export type RejectedParameter = typeof rejectedParameters[number];
 export type ModelCaps = { [K in keyof SharedModelCaps]-?: NonNullable<SharedModelCaps[K]> } & {
@@ -105,6 +107,7 @@ export class RouterError extends Error {
 
 export type ModelFetch = (url: string, init: RequestInit) => Promise<Response>;
 export interface WireRequest { url: string; init: RequestInit }
+export interface RerankHit { index: number; relevanceScore: number }
 export interface ProviderAdapter {
   readonly kind: ProviderKind;
   build(call: ModelCall, spec: ModelSpec, caps: ModelCaps, structure?: WireStructure): WireRequest;
@@ -112,8 +115,15 @@ export interface ProviderAdapter {
   final(json: unknown): FinalResult;
   classify(status: number, body: unknown): RouterError;
   embedding?: {
-    build(text: string, spec: ModelSpec, signal?: AbortSignal): WireRequest;
+    build(input: string | readonly string[], spec: ModelSpec, signal?: AbortSignal,
+      options?: { dimensions?: number; caps?: ModelCaps }): WireRequest;
     final(json: unknown): number[];
+    finalBatch?(json: unknown, expectedCount: number): number[][];
+  };
+  rerank?: {
+    build(query: string, documents: readonly string[], spec: ModelSpec, signal?: AbortSignal,
+      options?: { topN?: number; instruction?: string; caps?: ModelCaps }): WireRequest;
+    final(json: unknown, expectedCount: number): RerankHit[];
   };
 }
 

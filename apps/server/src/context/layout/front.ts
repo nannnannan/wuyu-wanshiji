@@ -546,6 +546,7 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
         ? 'focus_clamped' : 'reason' in candidate && candidate.reason ? candidate.reason : 'not_selected' }) };
     }),
     groups: activation.groups, indexLine: {}, vector: activation.vector,
+    ...(activation.rerank === undefined ? {} : { rerank: activation.rerank }),
     history: { rawTurns: history.length, windowStart: (past[0] as Extract<CanonicalMessage, { kind: 'turn' }> | undefined)?.nodeId ?? null, summariesUsed: [] },
     cache: { breakpoints: ['Z1', 'Z2', ...(bp3 ? ['history@' + bp3] : [])], stableHash: prefix.stableHash },
     input: { originalChars: chars(original), usedChars: chars(input) },

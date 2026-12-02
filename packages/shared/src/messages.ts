@@ -119,6 +119,7 @@ export const InspectorSnapshotSchema = z.strictObject({
   }).optional(),
   verdict: VerdictSummarySchema.optional(),
   vector: z.enum(['ok', 'disabled', 'timeout', 'unavailable']).optional(),
+  rerank: z.enum(['ok', 'disabled', 'timeout', 'unavailable']).optional(),
   input: z.strictObject({ originalChars: count, usedChars: count }).optional(),
   stateWrites: z.array(z.strictObject({
     source: z.enum(['judge', 'extractor']), status: z.enum(['accepted', 'rejected']), reason: text.optional(),

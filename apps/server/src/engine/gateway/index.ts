@@ -1,9 +1,16 @@
-import { createVectorRecall, readVectorIndex } from '../../domain/lore/read/index.ts';
-import type { StoredVectorIndex, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
+import {
+  createLoreReranker, createVectorRecall, DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_VECTOR_TIMEOUT_MS,
+  formatVectorQueryInput, readVectorIndex,
+} from '../../domain/lore/read/index.ts';
+import type { LoreReranker, RerankOutcome, StoredVectorIndex, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import type { ModelRouter, ModelSpec } from '../../infra/router/index.ts';
 
 type EmbeddingRouter = Pick<ModelRouter, 'embed' | 'embeddingTarget'>;
+export interface WorldVectorRecallOptions {
+  timeoutMs?: number | (() => number);
+  queryInstruction?: string | (() => string | undefined);
+}
 const skip = (status: 'disabled' | 'unavailable'): VectorOutcome => ({ status, hits: [] });
 
 function sameTarget(a: ModelSpec, b: ModelSpec): boolean {
@@ -11,9 +18,11 @@ function sameTarget(a: ModelSpec, b: ModelSpec): boolean {
 }
 
 /** Read-only wiring from the current world database and configured router to a ContextDeps.vector. */
-export function createWorldVectorRecall(db: ReadonlyDb, router: EmbeddingRouter, signal?: AbortSignal): VectorRecall {
+export function createWorldVectorRecall(db: ReadonlyDb, router: EmbeddingRouter, signal?: AbortSignal,
+  options: WorldVectorRecallOptions = {}): VectorRecall {
   let cached: { revision: number; dataVersion: number; index?: StoredVectorIndex; failed: boolean } | undefined;
-  let active: { target: ModelSpec; recall: VectorRecall } | undefined;
+  let active: { target: ModelSpec; timeoutMs: number; requestDimensions: number | undefined;
+    queryInstruction: string | undefined; recall: VectorRecall } | undefined;
   return async (query, view) => {
     if (signal?.aborted) return skip('unavailable');
     try {
@@ -35,13 +44,56 @@ export function createWorldVectorRecall(db: ReadonlyDb, router: EmbeddingRouter,
         active = undefined;
         return skip('disabled');
       }
-      if (!active || !sameTarget(active.target, target)) {
-        const recall = createVectorRecall(cached.index.matrix, (text, timeout) => router.embed(text, target, {
-          signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-        }));
-        active = { target, recall };
+      const timeoutMs = (typeof options.timeoutMs === 'function' ? options.timeoutMs() : options.timeoutMs) ?? DEFAULT_VECTOR_TIMEOUT_MS;
+      const queryInstruction = (typeof options.queryInstruction === 'function'
+        ? options.queryInstruction() : options.queryInstruction)?.trim() || undefined;
+      const requestDimensions = target.embeddingDimensions ?? cached.index.requestDimensions;
+      if (!active || !sameTarget(active.target, target) || active.timeoutMs !== timeoutMs
+        || active.requestDimensions !== requestDimensions || active.queryInstruction !== queryInstruction) {
+        const recall = createVectorRecall(cached.index.matrix, (text, timeout) => router.embed(
+          formatVectorQueryInput(target.model, text, queryInstruction), target, {
+            signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+            ...(requestDimensions === undefined ? {} : { dimensions: requestDimensions }),
+          },
+        ), timeoutMs);
+        active = { target, timeoutMs, requestDimensions, queryInstruction, recall };
       }
       return await active.recall(query, view);
     } catch { return skip('unavailable'); }
+  };
+}
+
+type RerankRouter = Pick<ModelRouter, 'rerank' | 'rerankTarget'>;
+export interface WorldRerankerOptions {
+  timeoutMs?: number | (() => number);
+  model?: string | (() => string | undefined);
+  instruction?: string | (() => string | undefined);
+}
+
+export function createWorldReranker(router: RerankRouter, signal?: AbortSignal, options: WorldRerankerOptions = {}): LoreReranker {
+  let active: { target: ModelSpec; timeoutMs: number; instruction: string; reranker: LoreReranker } | undefined;
+  const empty: RerankOutcome['scores'] = Object.freeze({});
+  return async (query, view) => {
+    if (signal?.aborted) return { status: 'unavailable', scores: empty };
+    try {
+      const model = typeof options.model === 'function' ? options.model() : options.model;
+      const target = router.rerankTarget(model);
+      if (!target) {
+        active = undefined;
+        return { status: 'disabled', scores: empty };
+      }
+      const timeoutMs = (typeof options.timeoutMs === 'function' ? options.timeoutMs() : options.timeoutMs) ?? DEFAULT_RERANK_TIMEOUT_MS;
+      const configured = typeof options.instruction === 'function' ? options.instruction() : options.instruction;
+      const instruction = configured?.trim() || DEFAULT_RERANK_INSTRUCTION;
+      if (!active || !sameTarget(active.target, target) || active.timeoutMs !== timeoutMs || active.instruction !== instruction) {
+        const reranker = createLoreReranker((input, timeout) => router.rerank(input.query, input.documents, target, {
+          signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+          topN: input.documents.length,
+          ...(input.instruction ? { instruction: input.instruction } : {}),
+        }), { timeoutMs, cacheNamespace: target.channel + ':' + target.model, defaultInstruction: instruction });
+        active = { target, timeoutMs, instruction, reranker };
+      }
+      return await active.reranker(query, view);
+    } catch { return { status: 'unavailable', scores: empty }; }
   };
 }

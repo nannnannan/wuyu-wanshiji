@@ -1,8 +1,9 @@
 import { join } from 'node:path';
+import { DEFAULT_RERANK_TIMEOUT_MS, PRODUCTION_VECTOR_TIMEOUT_MS } from '../../domain/lore/read/index.ts';
 import { openOrSeedWorldMaster } from '../../engine/bootstrap/index.ts';
 import { createEngine, EngineError } from '../../engine/index.ts';
 import type { EngineClock, Extractor, SeasonPlugin, StoryEngine } from '../../engine/index.ts';
-import { createWorldVectorRecall } from '../../engine/gateway/index.ts';
+import { createWorldReranker, createWorldVectorRecall } from '../../engine/gateway/index.ts';
 import { readRouterSettings } from '../../infra/config.ts';
 import { resolveDataDirectory } from '../../infra/paths/index.ts';
 import { CapsStore, ModelRouter } from '../../infra/router/index.ts';
@@ -42,11 +43,20 @@ function openLocalRuntime(options: RuntimeOptions) {
   });
   const world = openOrSeedWorldMaster(dataDirectory);
   const lifetime = new AbortController();
+  const vectorTimeoutMs = () => router.contextSettings()?.vectorTimeoutMs ?? PRODUCTION_VECTOR_TIMEOUT_MS;
+  const rerankTimeoutMs = () => router.contextSettings()?.rerankTimeoutMs ?? DEFAULT_RERANK_TIMEOUT_MS;
   try {
     return {
       world, dataDirectory, router, heartbeatMs, lifetime,
       dev: options.dev ?? process.env.NODE_ENV === 'development',
-      vector: createWorldVectorRecall(world, router, lifetime.signal),
+      vector: createWorldVectorRecall(world, router, lifetime.signal, {
+        timeoutMs: vectorTimeoutMs, queryInstruction: () => router.contextSettings()?.vectorQueryInstruction,
+      }),
+      reranker: createWorldReranker(router, lifetime.signal, {
+        timeoutMs: rerankTimeoutMs, model: () => router.contextSettings()?.rerankModel,
+        instruction: () => router.contextSettings()?.rerankInstruction,
+      }),
+      vectorTimeoutMs, rerankTimeoutMs,
       events: createGlobalEvents(world, lifetime.signal, heartbeatMs, pollMs),
     };
   } catch (error) {
@@ -77,7 +87,7 @@ function storyError(error: unknown): ErrorCode | undefined {
 
 export function createRuntime(options: RuntimeOptions = {}) {
   const local = openLocalRuntime(options);
-  const { world, dataDirectory, router, heartbeatMs, lifetime, dev, vector, events } = local;
+  const { world, dataDirectory, router, heartbeatMs, lifetime, dev, vector, vectorTimeoutMs, reranker, rerankTimeoutMs, events } = local;
   let engine: StoryEngine | undefined;
   let unsubscribe: (() => void) | undefined;
   function close(): void {
@@ -87,7 +97,7 @@ export function createRuntime(options: RuntimeOptions = {}) {
     try { engine?.close(); } finally { world.close(); }
   }
   try {
-    const story = createEngine({ world, dataDirectory, router, heartbeatMs, vector,
+    const story = createEngine({ world, dataDirectory, router, heartbeatMs, vector, vectorTimeoutMs, reranker, rerankTimeoutMs,
       ...(options.clock ? { clock: options.clock } : {}), ...(options.timeZone ? { timeZone: options.timeZone } : {}),
       ...(options.extractor ? { extractor: options.extractor } : {}), ...(options.seasonPlugin ? { seasonPlugin: options.seasonPlugin } : {}),
     });

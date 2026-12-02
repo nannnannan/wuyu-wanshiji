@@ -82,6 +82,17 @@ const contextPatch = z.strictObject({
   lorePool: z.int().min(20).max(20_000).optional(),
   loreShards: z.union([z.literal('auto'), z.int().min(1).max(64)]).optional(),
   minRelevance: z.number().min(0).max(1).optional(),
+  vectorTimeoutMs: z.int().min(100).max(10_000).optional(),
+  vectorSeedMinCosine: z.number().min(0.35).max(1).optional(),
+  graphMaxHops: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  graphDamping: z.number().min(0.1).max(0.9).optional(),
+  graphDegreeAlpha: z.number().min(0).max(1).optional(),
+  exposureHalfLifeTurns: z.number().min(0.5).max(20).optional(),
+  vectorQueryInstruction: z.string().trim().min(1).max(600).optional(),
+  rerankModel: text.optional(),
+  rerankTopK: z.int().min(2).max(64).optional(),
+  rerankTimeoutMs: z.int().min(100).max(10_000).optional(),
+  rerankInstruction: z.string().trim().min(1).max(600).optional(),
 });
 export const ContextConfigSchema = contextPatch.extend({
   defaultModelWindowTokens: contextPatch.shape.defaultModelWindowTokens.default(DEFAULT_MODEL_WINDOW_TOKENS),
