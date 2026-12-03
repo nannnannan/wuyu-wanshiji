@@ -5,7 +5,7 @@ import type { DbValue, ReadonlyDb } from '../../../infra/db/read/index.ts';
 export { compareText, normalizeKey } from './automaton.ts';
 export type { IndexedKey, KeyMatch } from './automaton.ts';
 export {
-  EDGE_CONTAINER_REL, EDGE_DIR_OUT, EDGE_MULTIHOP_OK, EDGE_RUMOR_OK, LoreIndex, readSaveLore, relationFactor,
+  EDGE_CONTAINER_REL, EDGE_DIR_OUT, EDGE_MULTIHOP_OK, EDGE_RUMOR_OK, EDGE_VEC_BRIDGE, LoreIndex, readSaveLore, relationFactor,
 } from './lore-index.ts';
 export type {
   Bindings, BoundHit, DynamicLore, EntryLite, FtsHit, LoreIndexOptions, LoreOverlay, LoreView, PublicGraphView, RelationEdge, SaveLore,
@@ -29,6 +29,11 @@ export {
   MAX_RERANK_CORE_EXCERPT_CHARS, MAX_RERANK_DOC_CHARS, MAX_RERANK_TIMEOUT_MS, requestRerank,
 } from './rerank.ts';
 export type { LoreReranker, RerankOutcome, RerankProvider, RerankQuery, RerankStatus } from './rerank.ts';
+export {
+  buildVectorBridges, DEFAULT_BRIDGE_CROSS_REGION_MIN_COSINE, DEFAULT_BRIDGE_MAX_INBOUND,
+  DEFAULT_BRIDGE_SAME_REGION_MIN_COSINE, DEFAULT_BRIDGE_TOP_K, DEFAULT_VECTOR_BRIDGE_FACTOR,
+} from './vector-bridge.ts';
+export type { BuildVectorBridgesOptions, VectorBridgeNode, VectorBridgeRow } from './vector-bridge.ts';
 
 // Select the public projection in SQL. No secret-related column or metadata is read here.
 const publicColumns = [

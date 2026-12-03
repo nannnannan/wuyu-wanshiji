@@ -23,7 +23,7 @@ export const ContextRequestSchema = z.strictObject({
 export type ContextRequest = z.infer<typeof ContextRequestSchema>;
 
 export const ChannelHitSchema = z.strictObject({
-  channel: z.enum(['constant', 'bound', 'keyword', 'fts', 'relation', 'recursion', 'vector']),
+  channel: z.enum(['constant', 'bound', 'keyword', 'fts', 'relation', 'recursion', 'vector', 'vec_bridge']),
   detail: z.string(), raw: z.number(),
 });
 export type ChannelHit = z.infer<typeof ChannelHitSchema>;

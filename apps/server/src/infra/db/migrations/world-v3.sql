@@ -24,3 +24,13 @@ CREATE TABLE pack_scope_members (
   batch_code TEXT NOT NULL REFERENCES lore_packs(batch_code) ON DELETE CASCADE,
   PRIMARY KEY (scope_id, lore_id, role)
 ) STRICT;
+
+CREATE TABLE IF NOT EXISTS lore_vector_bridges (
+  src   TEXT NOT NULL REFERENCES lore_entries(id) ON DELETE CASCADE,
+  dst   TEXT NOT NULL REFERENCES lore_entries(id) ON DELETE CASCADE,
+  score REAL NOT NULL CHECK (score > 0 AND score <= 1),
+  model TEXT NOT NULL,
+  dim   INTEGER NOT NULL CHECK (dim > 0),
+  PRIMARY KEY (src, dst)
+) STRICT;
+CREATE INDEX IF NOT EXISTS idx_vec_bridge_dst ON lore_vector_bridges(dst);

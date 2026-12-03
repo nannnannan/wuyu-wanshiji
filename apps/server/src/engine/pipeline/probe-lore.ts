@@ -117,7 +117,7 @@ function digest(entry: EntryLite, reason: string, body?: string, inner?: string)
 /** RRF is a ranking score, not a probability. Convert independent evidence to a stable relevance scale. */
 function relevance(row: ActivationCandidate): number {
   const strength = { constant: 0.15, bound: row.sceneBound ? 0.85 : 0.26, keyword: 0.78,
-    fts: 0.37, relation: 0.29, recursion: 0.32, vector: 1 } as const;
+    fts: 0.37, relation: 0.29, vec_bridge: 0.25, recursion: 0.32, vector: 1 } as const;
   return Math.max(row.sticky ? 0.5 : 0, ...row.hits.map(({ channel, raw }) =>
     channel === 'vector' ? raw : channel === 'keyword' ? Math.min(1, raw * strength.keyword) : strength[channel]));
 }
@@ -128,7 +128,7 @@ export function fallbackLore(shard: LoreShard, min: number): LorePick[] {
     .filter((row) => row.granularity > 0 && row.relevance >= min));
 }
 
-const hitLabels = { constant: '常驻', bound: '绑定', keyword: '关键词', fts: '全文检索', relation: '关系', recursion: '递归', vector: '语义' } as const;
+const hitLabels = { constant: '常驻', bound: '绑定', keyword: '关键词', fts: '全文检索', relation: '关系', vec_bridge: '语义桥', recursion: '递归', vector: '语义' } as const;
 export async function probeLore(ctx: FrontContext, lane: LaneCall, shard: LoreShard, scene: readonly SceneLoreSource[]): Promise<LorePick[]> {
   const { snap, deps: { lore: view } } = ctx.prepared;
   const allowed = new Map(shard.candidates.map((candidate) => [candidate.id, candidate]));

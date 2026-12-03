@@ -1,7 +1,7 @@
 import type { Candidate, ChannelHit, ContextConfig, ContextRequest, Granularity, ReadSnapshot } from '@wuyu/shared';
 import {
-  compareText, DEFAULT_RERANK_TOP_K, EDGE_CONTAINER_REL, EDGE_DIR_OUT, EDGE_MULTIHOP_OK, EDGE_RUMOR_OK,
-  normalizeKey, requestRerank, requestVector,
+  compareText, DEFAULT_RERANK_TOP_K, DEFAULT_VECTOR_BRIDGE_FACTOR, EDGE_CONTAINER_REL, EDGE_DIR_OUT,
+  EDGE_MULTIHOP_OK, EDGE_RUMOR_OK, EDGE_VEC_BRIDGE, normalizeKey, requestRerank, requestVector,
 } from '../../domain/lore/read/index.ts';
 import type { Bindings, EntryLite, LoreReranker, LoreView, RerankOutcome, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
 import { Timings } from '../inspector/index.ts';
@@ -38,12 +38,12 @@ export interface ActivationResult {
 }
 export type ActivationTuning = Pick<ContextConfig, 'vectorTimeoutMs' | 'vectorSeedMinCosine'
   | 'graphMaxHops' | 'graphDamping' | 'graphDegreeAlpha' | 'exposureHalfLifeTurns'
-  | 'rerankTopK' | 'rerankTimeoutMs' | 'rerankInstruction'>;
+  | 'rerankTopK' | 'rerankTimeoutMs' | 'rerankInstruction' | 'vectorBridgeFactor'>;
 export function activationTuning(config: ContextConfig): ActivationTuning {
   const { vectorTimeoutMs, vectorSeedMinCosine, graphMaxHops, graphDamping, graphDegreeAlpha, exposureHalfLifeTurns,
-    rerankTopK, rerankTimeoutMs, rerankInstruction } = config;
+    rerankTopK, rerankTimeoutMs, rerankInstruction, vectorBridgeFactor } = config;
   return { vectorTimeoutMs, vectorSeedMinCosine, graphMaxHops, graphDamping, graphDegreeAlpha, exposureHalfLifeTurns,
-    rerankTopK, rerankTimeoutMs, rerankInstruction };
+    rerankTopK, rerankTimeoutMs, rerankInstruction, vectorBridgeFactor };
 }
 export interface ActivationOptions extends ActivationTuning {
   vector?: VectorRecall;
@@ -56,8 +56,8 @@ export interface ActivationOptions extends ActivationTuning {
   sceneEntered?: boolean;
 }
 
-const channelTier = { constant: 0, bound: 0, keyword: 1, relation: 2, recursion: 2, fts: 3, vector: 3 } as const;
-const channelWeight = { constant: 1, bound: 1, keyword: 1, relation: 0.6, recursion: 0.5, fts: 0.4, vector: 0.5 } as const;
+const channelTier = { constant: 0, bound: 0, keyword: 1, relation: 2, vec_bridge: 2, recursion: 2, fts: 3, vector: 3 } as const;
+const channelWeight = { constant: 1, bound: 1, keyword: 1, relation: 0.6, vec_bridge: 0.42, recursion: 0.5, fts: 0.4, vector: 0.5 } as const;
 const channels = Object.keys(channelWeight) as ChannelHit['channel'][];
 const tiers = [0, 1, 2, 3] as const;
 
@@ -269,7 +269,7 @@ function evaluate(row: ActivationCandidate, input: GateInput): void {
 
 type GraphSeed = { id: string; score: number; origin: string };
 type Trail = { node: number; from: number; root: number; flow: number; origin: string; enteredViaContainer: boolean };
-type EmitRelation = (id: string, flow: number, detail: string, origins: string | Iterable<string>, passive: boolean) => void;
+type EmitRelation = (id: string, flow: number, detail: string, origins: string | Iterable<string>, passive: boolean, bridge?: boolean) => void;
 const containerCategories = new Set(['location_city', 'sect_force', 'canon_geo', 'canon_fac']);
 const MIN_FLOW = 0.025;
 const FRONTIER_LIMIT = 24;
@@ -277,13 +277,14 @@ const canSeed = (row: Pick<ActivationCandidate, 'allowed' | 'maxGranularity' | '
   && !row.gates.some(({ gate, pass }) => gate === 'secret' && !pass);
 
 function diffuseRelations(input: GateInput, options: ActivationTuning, seeds: readonly GraphSeed[],
-  scoped: readonly GraphSeed[], rumors: readonly GraphSeed[], emit: EmitRelation): void {
+  scoped: readonly GraphSeed[], rumors: readonly GraphSeed[], directPlaceId: string | null, emit: EmitRelation): void {
   const { view, req, snap, profile } = input;
   const graph = view.graph;
   const { offsets, targets, flags, weights, relFactors, rels } = graph;
   const hops = options.graphMaxHops ?? 2;
   const gamma = options.graphDamping ?? 0.55;
   const alpha = options.graphDegreeAlpha ?? 0.5;
+  const bridgeFactor = options.vectorBridgeFactor ?? DEFAULT_VECTOR_BRIDGE_FACTOR;
   const publicRef = (entry: EntryLite) => publicReferenceAllowed(entry, req, snap, profile, view);
   const eligibleTarget = (id: string) => {
     const entry = view.get(id);
@@ -292,16 +293,32 @@ function diffuseRelations(input: GateInput, options: ActivationTuning, seeds: re
   };
   const label = (edge: number, fromId: string) => rels[edge]! + (flags[edge]! & EDGE_DIR_OUT ? '←' : '→') + fromId;
   let frontier: Trail[] = [];
-  function firstHop(seed: GraphSeed, lane: '' | 'scope_ring:' | 'rumor_draw:') {
+  function firstHop(seed: GraphSeed, lane: '' | 'scope_ring:' | 'rumor_draw:', allowBridge: boolean) {
     const from = graph.nodeIndex(seed.id);
     if (from < 0) return;
     const degree = graph.degree(from);
     const relief = lane === 'rumor_draw:' || degree <= 4 || alpha === 0 ? 1
       : alpha === 0.5 ? 2 * graph.invSqrtDegree(from) : (4 / degree) ** alpha;
+    const bDegree = graph.bridgeDegree(from);
+    const bRelief = bDegree <= 4 || alpha === 0 ? 1 : (4 / bDegree) ** alpha;
     for (let i = offsets[from]!; i < offsets[from + 1]!; i++) {
       const node = targets[i]!;
       const edgeFlags = flags[i]!;
-      if (node === from || (lane === 'rumor_draw:' && !(edgeFlags & EDGE_RUMOR_OK))) continue;
+      if (node === from) continue;
+      if (edgeFlags & EDGE_VEC_BRIDGE) {
+        if (!allowBridge || bridgeFactor <= 0) continue;
+        const id = graph.nodeId(node);
+        const entry = eligibleTarget(id);
+        if (!entry || !publicRef(entry)) continue;
+        const baseFlow = bridgeFactor === DEFAULT_VECTOR_BRIDGE_FACTOR
+          ? graph.firstHopFlow(i, seed.score)
+          : (graph.firstHopFlow(i, seed.score) / DEFAULT_VECTOR_BRIDGE_FACTOR) * bridgeFactor;
+        const flow = baseFlow * bRelief;
+        if (flow <= 0) continue;
+        emit(id, flow, lane + label(i, seed.id), 'vec_bridge:' + seed.origin, true, true);
+        continue;
+      }
+      if (lane === 'rumor_draw:' && !(edgeFlags & EDGE_RUMOR_OK)) continue;
       const id = graph.nodeId(node);
       const entry = eligibleTarget(id);
       if (!entry || (lane && !publicRef(entry))) continue;
@@ -312,9 +329,9 @@ function diffuseRelations(input: GateInput, options: ActivationTuning, seeds: re
       }
     }
   }
-  for (const seed of seeds) firstHop(seed, '');
-  for (const seed of scoped) firstHop(seed, 'scope_ring:');
-  for (const seed of rumors) firstHop(seed, 'rumor_draw:');
+  for (const seed of seeds) firstHop(seed, '', true);
+  for (const seed of scoped) firstHop(seed, 'scope_ring:', seed.id === directPlaceId);
+  for (const seed of rumors) firstHop(seed, 'rumor_draw:', false);
   if (!frontier.length) return;
 
   const bridgeGates = new Map<number, EntryLite | false>();
@@ -387,7 +404,8 @@ export async function activate(
   view.assertRevision();
   const path = activePath(snap);
   const input = currentInput(req, snap);
-  const hasChannel = (channel: ChannelHit['channel']) => channel !== 'recursion' && profile.channels.includes(channel);
+  const hasChannel = (channel: ChannelHit['channel']) =>
+    channel !== 'recursion' && channel !== 'vec_bridge' && profile.channels.includes(channel);
   const buffer = timings.run('scan', () => buildScanBuffer(input, path));
   const normalized = buffer.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
   const gateInput: GateInput = { req, snap, profile, view, timing: activeTiming(snap, path) };
@@ -426,8 +444,21 @@ export async function activate(
     else originSets.set(id, new Set([origin]));
   };
   const convergence = (row: ActivationCandidate) => {
-    const count = originSets.get(row.id)?.size ?? 0;
-    return count <= 1 || row.hits.every(({ channel }) => channel === 'constant') ? 1 : 1 + 0.28 * Math.min(count - 1, 3);
+    const rawOrigins = originSets.get(row.id);
+    if (!rawOrigins || rawOrigins.size === 0 || row.hits.every(({ channel }) => channel === 'constant')) return 1;
+    let count = rawOrigins.size;
+    if (row.hits.some(({ channel }) => channel === 'vec_bridge')) {
+      // Collapse all vector-family origins (direct vector hits, vec:* seeds, and vec_bridge arrivals)
+      // into a single slot so vector -> vec_bridge never self-inflates multi-source convergence.
+      let nonVec = 0;
+      let hasVecFamily = row.hits.some(({ channel }) => channel === 'vector');
+      for (const origin of rawOrigins) {
+        if (origin.startsWith('vec:') || origin.startsWith('vec_bridge:')) hasVecFamily = true;
+        else nonVec++;
+      }
+      count = nonVec + (hasVecFamily ? 1 : 0);
+    }
+    return count <= 1 ? 1 : 1 + 0.28 * Math.min(count - 1, 3);
   };
   const finalAdjustment = (row: ActivationCandidate) => convergence(row)
     * exposureFactor(row, gateInput, options.exposureHalfLifeTurns ?? 2.5);
@@ -617,8 +648,8 @@ export async function activate(
     });
     const rumors = [...drawnRumors].map((id) => ({ id, score: 0.9, origin: 'rumor:' + id }));
     diffuseRelations(gateInput, options, seeds, rank(scoped, affinity).map(({ id, score }) => ({ id, score, origin: sceneOrigin })),
-      rumors, (id, flow, detail, origins, passive) => {
-        if (!add(id, 'relation', flow, detail, { passive })) return;
+      rumors, place, (id, flow, detail, origins, passive, bridge) => {
+        if (!add(id, bridge ? 'vec_bridge' : 'relation', flow, detail, { passive })) return;
         if (typeof origins === 'string') recordOrigin(id, origins);
         else for (const origin of origins) recordOrigin(id, origin);
       });

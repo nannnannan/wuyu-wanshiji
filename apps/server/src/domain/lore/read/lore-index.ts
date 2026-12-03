@@ -10,6 +10,7 @@ import type { DbReader, DbRow, DbValue, DynamicLoreSearch, ReadonlyDb } from '..
 import { commonTermWeights, compareText, KeywordAutomaton, MIN_FREQUENCY_CORPUS, normalizeKey, trigrams } from './automaton.ts';
 import type { IndexedKey, KeyMatch, KeywordScanScope } from './automaton.ts';
 import { secretGateOpens } from './secret-gate.ts';
+import { DEFAULT_VECTOR_BRIDGE_FACTOR } from './vector-bridge.ts';
 
 const liteSchema = z.strictObject({
   id: z.string().min(1), category: CategoryCodeSchema, title: z.string().min(1), region: RegionSchema,
@@ -48,7 +49,9 @@ export const EDGE_DIR_OUT = 1;
 export const EDGE_RUMOR_OK = 2;
 export const EDGE_MULTIHOP_OK = 4;
 export const EDGE_CONTAINER_REL = 8;
+export const EDGE_VEC_BRIDGE = 16;
 
+type BridgeEdge = { id: string; score: number; direction: 'out' | 'in' };
 type ReadonlyLane<T> = { readonly [index: number]: T; readonly length: number };
 export interface PublicGraphView {
   readonly nodeCount: number;
@@ -56,6 +59,7 @@ export interface PublicGraphView {
   nodeId(index: number): string;
   degree(index: number): number;
   invSqrtDegree(index: number): number;
+  bridgeDegree(index: number): number;
   readonly offsets: ReadonlyLane<number>;
   readonly targets: ReadonlyLane<number>;
   readonly weights: ReadonlyLane<number>;
@@ -78,17 +82,26 @@ const relationFactors: ReadonlyMap<string, number> = new Map([
 ]);
 export function relationFactor(rel: string): number { return relationFactors.get(rel) ?? 0.6; }
 
-function compilePublicGraphCsr(entries: ReadonlyMap<string, EntryLite>,
-  relations: ReadonlyMap<string, readonly RelationEdge[]>): PublicGraphView {
+function compilePublicGraphCsr(
+  entries: ReadonlyMap<string, EntryLite>,
+  relations: ReadonlyMap<string, readonly RelationEdge[]>,
+  bridges: ReadonlyMap<string, readonly BridgeEdge[]>,
+): PublicGraphView {
   const ids = [...entries.values()].filter(({ status }) => status === 'canon').map(({ id }) => id).sort(compareText);
   const index = new Map(ids.map((id, i) => [id, i]));
   const offsets = new Int32Array(ids.length + 1);
+  const explicitDegrees = new Int32Array(ids.length);
+  const bridgeDegrees = new Int32Array(ids.length);
   const invRoots = new Float32Array(ids.length);
   let count = 0;
   for (const [i, id] of ids.entries()) {
     let degree = 0;
     for (const edge of relations.get(id) ?? []) if (index.has(edge.id)) degree++;
-    count += degree;
+    let bDegree = 0;
+    for (const edge of bridges.get(id) ?? []) if (index.has(edge.id)) bDegree++;
+    explicitDegrees[i] = degree;
+    bridgeDegrees[i] = bDegree;
+    count += degree + bDegree;
     offsets[i + 1] = count;
     invRoots[i] = degree ? 1 / Math.sqrt(degree) : 0;
   }
@@ -99,23 +112,37 @@ function compilePublicGraphCsr(entries: ReadonlyMap<string, EntryLite>,
   const flags = new Uint8Array(count);
   const rels = new Array<string>(count);
   let at = 0;
-  for (const id of ids) for (const { id: target, rel, direction, weight } of relations.get(id) ?? []) {
-    const dst = index.get(target);
-    if (dst === undefined) continue;
-    targets[at] = dst;
-    exactWeights[at] = weights[at] = weight;
-    relFactors[at] = relationFactor(rel);
-    flags[at] = (direction === 'out' ? EDGE_DIR_OUT : 0)
-      | ((rel === 'seeds_event' || rel === 'rumor_of') ? EDGE_RUMOR_OK : 0)
-      | (isStandardRelationPredicate(rel) && rel !== 'veils_canon' && rel !== 'expands' ? EDGE_MULTIHOP_OK : 0)
-      | (rel === 'located_in' || rel === 'member_of' || rel === 'belongs_to' || rel === 'faction_of' ? EDGE_CONTAINER_REL : 0);
-    rels[at++] = rel;
+  for (const id of ids) {
+    for (const { id: target, rel, direction, weight } of relations.get(id) ?? []) {
+      const dst = index.get(target);
+      if (dst === undefined) continue;
+      targets[at] = dst;
+      exactWeights[at] = weights[at] = weight;
+      relFactors[at] = relationFactor(rel);
+      flags[at] = (direction === 'out' ? EDGE_DIR_OUT : 0)
+        | ((rel === 'seeds_event' || rel === 'rumor_of') ? EDGE_RUMOR_OK : 0)
+        | (isStandardRelationPredicate(rel) && rel !== 'veils_canon' && rel !== 'expands' ? EDGE_MULTIHOP_OK : 0)
+        | (rel === 'located_in' || rel === 'member_of' || rel === 'belongs_to' || rel === 'faction_of' ? EDGE_CONTAINER_REL : 0);
+      rels[at++] = rel;
+    }
+    for (const { id: target, direction, score } of bridges.get(id) ?? []) {
+      const dst = index.get(target);
+      if (dst === undefined) continue;
+      targets[at] = dst;
+      exactWeights[at] = weights[at] = score;
+      relFactors[at] = DEFAULT_VECTOR_BRIDGE_FACTOR;
+      // Strictly 1-hop: EDGE_MULTIHOP_OK = 0 and EDGE_RUMOR_OK = 0.
+      flags[at] = (direction === 'out' ? EDGE_DIR_OUT : 0) | EDGE_VEC_BRIDGE;
+      rels[at++] = 'vec_bridge';
+    }
   }
   return Object.freeze<PublicGraphView>({
     nodeCount: ids.length, nodeIndex: (id) => index.get(id) ?? -1, nodeId: (i) => ids[i]!,
-    degree: (i) => offsets[i + 1]! - offsets[i]!, invSqrtDegree: (i) => invRoots[i]!,
+    degree: (i) => explicitDegrees[i]!, invSqrtDegree: (i) => invRoots[i]!,
+    bridgeDegree: (i) => bridgeDegrees[i]!,
     offsets, targets, weights, relFactors, flags, rels: Object.freeze(rels),
-    firstHopFlow: (edge, score) => score * exactWeights[edge]! * relationFactor(rels[edge]!),
+    firstHopFlow: (edge, score) => score * exactWeights[edge]!
+      * (flags[edge]! & EDGE_VEC_BRIDGE ? DEFAULT_VECTOR_BRIDGE_FACTOR : relationFactor(rels[edge]!)),
   });
 }
 
@@ -325,7 +352,36 @@ export class LoreIndex {
       append(this.#relations, String(src), { ...edge, id: String(dst), direction: 'out' });
       if (src !== dst) append(this.#relations, String(dst), { ...edge, id: String(src), direction: 'in' });
     }
-    this.#graph = compilePublicGraphCsr(this.#entries, this.#relations);
+    const bridges = new Map<string, BridgeEdge[]>();
+    if (db.get("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'lore_vector_bridges'")) {
+      const embMeta = new Map(db.all("SELECT key, value FROM meta WHERE key IN ('embedding_model', 'embedding_dim')")
+        .map(({ key, value }) => [key, value]));
+      const embModel = embMeta.get('embedding_model');
+      const rawDim = embMeta.get('embedding_dim');
+      if (typeof embModel === 'string' && embModel.trim() && typeof rawDim === 'string' && /^[1-9]\d*$/u.test(rawDim)) {
+        const bridgeRows = db.all(
+          'SELECT src, dst, score FROM lore_vector_bridges WHERE model = ? AND dim = ? ORDER BY src, dst',
+          embModel, Number(rawDim),
+        );
+        const directed = new Set<string>();
+        const parsed: Array<{ src: string; dst: string; score: number }> = [];
+        for (const { src, dst, score } of bridgeRows) {
+          if (typeof src !== 'string' || typeof dst !== 'string' || src === dst
+            || typeof score !== 'number' || !Number.isFinite(score) || score <= 0 || score > 1) continue;
+          const a = this.#entries.get(src);
+          const b = this.#entries.get(dst);
+          if (!a || !b || a.category === b.category || a.status !== 'canon' || b.status !== 'canon') continue;
+          if (this.#relations.get(src)?.some(({ id }) => id === dst)) continue;
+          directed.add(src + '\0' + dst);
+          parsed.push({ src, dst, score });
+        }
+        for (const { src, dst, score } of parsed) {
+          append(bridges, src, { id: dst, score, direction: 'out' });
+          if (!directed.has(dst + '\0' + src)) append(bridges, dst, { id: src, score, direction: 'in' });
+        }
+      }
+    }
+    this.#graph = compilePublicGraphCsr(this.#entries, this.#relations, bridges);
     for (const { entry_id, gate_json } of db.all('SELECT entry_id, gate_json FROM lore_secrets')) {
       this.#secretGates.set(String(entry_id), SecretGateSchema.parse(json(gate_json)));
     }

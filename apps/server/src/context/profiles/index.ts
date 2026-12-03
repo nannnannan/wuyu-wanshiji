@@ -1,7 +1,7 @@
 import { ROLE_SPECS } from '@wuyu/shared';
 import type { ChannelHit, ProfileId, SlotId } from '@wuyu/shared';
 
-export type RecallChannel = Exclude<ChannelHit['channel'], 'recursion'>;
+export type RecallChannel = Exclude<ChannelHit['channel'], 'recursion' | 'vec_bridge'>;
 export type Zone = 'Z1' | 'Z2' | 'Z3a' | 'history' | 'inj_state_lore' | 'user' | 'inj_tail';
 type History = { mode: 'staircase'; min: number; max: number; chunk: number; deepSummary: number }
   | { mode: 'recent'; limit: number }

@@ -93,6 +93,7 @@ const contextPatch = z.strictObject({
   rerankTopK: z.int().min(2).max(64).optional(),
   rerankTimeoutMs: z.int().min(100).max(10_000).optional(),
   rerankInstruction: z.string().trim().min(1).max(600).optional(),
+  vectorBridgeFactor: z.number().min(0).max(1).optional(),
 });
 export const ContextConfigSchema = contextPatch.extend({
   defaultModelWindowTokens: contextPatch.shape.defaultModelWindowTokens.default(DEFAULT_MODEL_WINDOW_TOKENS),

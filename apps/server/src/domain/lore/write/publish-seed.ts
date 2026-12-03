@@ -44,7 +44,7 @@ export interface SeedProvenance {
   leakTerms?: ReadonlyMap<string, readonly string[]>;
 }
 
-function entryWriter(db: Db, at: string, provenance?: SeedProvenance) {
+function entryWriter(db: Db, at: string, hasBridges: boolean, provenance?: SeedProvenance) {
   const readEntry = db.prepare('SELECT * FROM lore_entries WHERE id = ?');
   const readOwner = db.prepare('SELECT batch_code FROM lore_pack_entries WHERE entry_id = ?');
   const readSecret = db.prepare('SELECT body, gate_json, leak_terms FROM lore_secrets WHERE entry_id = ?');
@@ -95,6 +95,7 @@ function entryWriter(db: Db, at: string, provenance?: SeedProvenance) {
         || previous.content_core !== entry.content_core || previous.body_json !== JSON.stringify(entry.body_json)
         || previous.category !== entry.category || previous.region !== entry.region || !sameKeys || previous.status !== entry.status) {
         db.run('DELETE FROM lore_embeddings WHERE entry_id = ?', entry.id);
+        if (hasBridges) db.run('DELETE FROM lore_vector_bridges WHERE src = ? OR dst = ?', entry.id, entry.id);
       }
     }
     const values = toEntryValues(entry, entry.updated_at ?? at);
@@ -131,7 +132,8 @@ export function parseSeedBundle(input: unknown): SeedBundle {
 export function stageSeedBundle(db: Db, bundle: SeedBundle, at: string, provenance?: SeedProvenance): boolean {
   if (!db.isTransaction) throw new SeedError('Seed staging requires an active transaction');
   let changed = false;
-  const storeEntry = entryWriter(db, at, provenance);
+  const hasBridges = !!db.get("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'lore_vector_bridges'");
+  const storeEntry = entryWriter(db, at, hasBridges, provenance);
   const putOrigin = provenance && db.prepare(`INSERT INTO lore_pack_entries(entry_id, batch_code, shard_no, milestone)
     VALUES (?, ?, ?, ?) ON CONFLICT(entry_id) DO UPDATE SET shard_no = excluded.shard_no, milestone = excluded.milestone
     WHERE shard_no IS NOT excluded.shard_no OR milestone IS NOT excluded.milestone`);
@@ -148,8 +150,12 @@ export function stageSeedBundle(db: Db, bundle: SeedBundle, at: string, provenan
       ON CONFLICT(src, dst, rel) DO UPDATE SET weight = excluded.weight, note = excluded.note
       WHERE lore_relations.weight IS NOT excluded.weight OR lore_relations.note IS NOT excluded.note
   `);
+  const dropBridgePair = hasBridges
+    ? db.prepare('DELETE FROM lore_vector_bridges WHERE (src = ? AND dst = ?) OR (src = ? AND dst = ?)')
+    : undefined;
   for (const { src, dst, rel, weight, note } of bundle.lore_relations) {
     changed = relation.run(src, dst, rel, weight, note).changes !== 0 || changed;
+    if (weight > 0 && dropBridgePair) dropBridgePair.run(src, dst, dst, src);
   }
   // Facts are additive claims; repeated claims are idempotent and cannot weaken an established lock.
   const fact = db.prepare(`

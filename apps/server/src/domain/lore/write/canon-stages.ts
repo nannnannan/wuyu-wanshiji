@@ -250,6 +250,8 @@ export function applyCanon(db: Db, p: ReturnType<typeof planCanon>, at: string):
   const replaceKey = db.prepare('INSERT INTO lore_keys(entry_id, key, kind, weight) VALUES (?, ?, ?, ?)');
   const removeKeys = db.prepare('DELETE FROM lore_keys WHERE entry_id = ?');
   const removeVectors = db.prepare('DELETE FROM lore_embeddings WHERE entry_id = ?');
+  const removeBridges = db.get("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'lore_vector_bridges'")
+    ? db.prepare('DELETE FROM lore_vector_bridges WHERE src = ? OR dst = ?') : undefined;
   const retire = db.prepare("UPDATE lore_entries SET status = 'deprecated', version = ?, batch_id = ?, updated_at = ? WHERE id = ?");
   for (const { entry, values, old, oldKeys } of p.writes) {
     if (old) snapshot(old, oldKeys);
@@ -263,6 +265,7 @@ export function applyCanon(db: Db, p: ReturnType<typeof planCanon>, at: string):
       || old.body_json !== values.body_json || old.category !== entry.category || old.region !== entry.region
       || old.status !== 'canon' || keysChanged)) {
       removeVectors.run(entry.id);
+      removeBridges?.run(entry.id, entry.id);
     }
   }
   for (const old of p.removals) {
@@ -270,6 +273,7 @@ export function applyCanon(db: Db, p: ReturnType<typeof planCanon>, at: string):
     snapshot(old, p.keys.get(id)?.map(({ key }) => key) ?? []);
     retire.run(oldVersion(old) + 1, batch, at, id);
     removeVectors.run(id);
+    removeBridges?.run(id, id);
   }
   const secret = db.prepare(`INSERT INTO lore_secrets(entry_id, body, gate_json, leak_terms) VALUES (?, ?, ?, ?)
     ON CONFLICT(entry_id) DO UPDATE SET body = excluded.body, gate_json = excluded.gate_json, leak_terms = excluded.leak_terms`);

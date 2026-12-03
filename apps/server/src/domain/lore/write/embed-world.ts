@@ -9,8 +9,11 @@ import type { DbReader, ReadonlyDb } from '../../../infra/db/read/index.ts';
 import { worldMasterPath } from '../../../infra/paths/index.ts';
 import { RouterError } from '../../../infra/router/index.ts';
 import type { RouterErrorKind } from '../../../infra/router/index.ts';
-import { buildPublicEmbeddingText, computeEmbeddingTextHash, isNativeFullDimensionModel, shouldRequestEmbeddingDimensions } from '../read/index.ts';
-import type { PublicEmbeddingSource } from '../read/index.ts';
+import {
+  buildPublicEmbeddingText, buildVectorBridges, computeEmbeddingTextHash, isNativeFullDimensionModel,
+  shouldRequestEmbeddingDimensions,
+} from '../read/index.ts';
+import type { BuildVectorBridgesOptions, PublicEmbeddingSource, VectorBridgeNode } from '../read/index.ts';
 
 export const DEFAULT_EMBEDDING_MODEL = 'Qwen/Qwen3-Embedding-8B';
 export const DEFAULT_EMBEDDING_DIM = 4096;
@@ -51,6 +54,7 @@ export interface WorldEmbedOptions {
   signal?: AbortSignal;
   embedBatch?: WorldEmbedBatchCall;
   onProgress?: (progress: WorldEmbedProgress) => void;
+  bridge?: Omit<BuildVectorBridgesOptions, 'dimension'>;
 }
 export interface WorldEmbedReport {
   ok: true;
@@ -64,7 +68,17 @@ export interface WorldEmbedReport {
   embeddedViaApi: number;
   remainingPending: number;
   prunedStaleRows: number;
+  vectorBridges: number;
+  bridgeElapsedMs: number;
   estimatedPendingChars: number;
+  elapsedMs: number;
+}
+export interface VectorBridgeSyncReport {
+  ok: true;
+  model: string;
+  dim: number;
+  eligibleEntries: number;
+  vectorBridges: number;
   elapsedMs: number;
 }
 export interface PriorEmbeddingMeta { model: string; dim: number; sendDimensions: boolean }
@@ -212,6 +226,127 @@ export function archiveWorldEmbeddingsToCache(old: DbReader, cacheFile: string, 
   } finally { cache.close(); }
 }
 
+const isLittleEndian = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+
+function decodeFloat32(blob: Uint8Array, dim: number): Float32Array | undefined {
+  if (blob.byteLength !== dim * 4) return undefined;
+  let values: Float32Array;
+  if (isLittleEndian && (blob.byteOffset & 3) === 0) {
+    values = new Float32Array(blob.buffer, blob.byteOffset, dim);
+  } else {
+    const bytes = new DataView(blob.buffer, blob.byteOffset, blob.byteLength);
+    values = new Float32Array(dim);
+    for (let i = 0; i < dim; i++) values[i] = bytes.getFloat32(i * 4, true);
+  }
+  let norm = 0;
+  for (let i = 0; i < dim; i++) norm += values[i]! * values[i]!;
+  return norm > 0 && Number.isFinite(norm) ? values : undefined;
+}
+
+export function ensureVectorBridgeTable(db: Db): void {
+  if (db.get("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'lore_vector_bridges'")) return;
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS lore_vector_bridges (
+      src   TEXT NOT NULL REFERENCES lore_entries(id) ON DELETE CASCADE,
+      dst   TEXT NOT NULL REFERENCES lore_entries(id) ON DELETE CASCADE,
+      score REAL NOT NULL CHECK (score > 0 AND score <= 1),
+      model TEXT NOT NULL,
+      dim   INTEGER NOT NULL CHECK (dim > 0),
+      PRIMARY KEY (src, dst)
+    ) STRICT;
+    CREATE INDEX IF NOT EXISTS idx_vec_bridge_dst ON lore_vector_bridges(dst);
+  `);
+}
+
+export function rebuildWorldVectorBridges(
+  db: Db,
+  meta?: Pick<PriorEmbeddingMeta, 'model' | 'dim'>,
+  bridgeOptions: Omit<BuildVectorBridgesOptions, 'dimension'> = {},
+): { eligibleEntries: number; bridges: number; elapsedMs: number } {
+  const t0 = performance.now();
+  ensureVectorBridgeTable(db);
+  const effective = meta ?? readMeta(db, 'meta', 'embedding_');
+  const write = (rows: ReturnType<typeof buildVectorBridges>, model: string, dim: number) => {
+    const apply = () => {
+      db.run('DELETE FROM lore_vector_bridges');
+      if (!rows.length) return;
+      const put = db.prepare('INSERT INTO lore_vector_bridges(src, dst, score, model, dim) VALUES (?, ?, ?, ?, ?)');
+      for (const { src, dst, score } of rows) put.run(src, dst, score, model, dim);
+    };
+    if (db.isTransaction) apply();
+    else db.transaction(apply);
+  };
+  if (!effective || !effective.model.trim() || !boundedInt(effective.dim, 1, 8_192)) {
+    write([], '', 0);
+    return { eligibleEntries: 0, bridges: 0, elapsedMs: performance.now() - t0 };
+  }
+  const { model, dim } = effective;
+  const canonClause = bridgeOptions.includeCanon ? '' : "AND e.category NOT GLOB 'canon_*'";
+  const rawNodes = db.all(`
+    SELECT e.id, e.category, e.region, e.activation, v.vec
+    FROM lore_entries AS e
+    JOIN lore_embeddings AS v ON v.entry_id = e.id
+    WHERE e.status = 'canon' AND e.activation <> 'manual' ${canonClause}
+      AND v.model = ? AND v.dim = ? AND length(v.vec) = ?
+    ORDER BY e.id
+  `, model, dim, dim * 4);
+  const nodes: VectorBridgeNode[] = [];
+  for (const row of rawNodes) {
+    if (!(row.vec instanceof Uint8Array)) continue;
+    const values = decodeFloat32(row.vec, dim);
+    if (!values) continue;
+    nodes.push({
+      id: String(row.id),
+      category: CategoryCodeSchema.parse(row.category),
+      region: RegionSchema.parse(row.region),
+      activation: String(row.activation) as NonNullable<VectorBridgeNode['activation']>,
+      status: 'canon',
+      values,
+    });
+  }
+  if (nodes.length < 2) {
+    write([], model, dim);
+    return { eligibleEntries: nodes.length, bridges: 0, elapsedMs: performance.now() - t0 };
+  }
+  const explicit: Array<readonly [string, string]> = [];
+  for (const { src, dst } of db.all('SELECT src, dst FROM lore_relations WHERE weight > 0')) {
+    if (typeof src === 'string' && typeof dst === 'string') explicit.push([src, dst]);
+  }
+  if (bridgeOptions.includeCanon) {
+    for (const { src, dst } of db.all("SELECT src, dst FROM canon_refs WHERE section IN ('index', 'public')")) {
+      if (typeof src === 'string' && typeof dst === 'string') explicit.push([src, dst]);
+    }
+  }
+  const bridges = buildVectorBridges(nodes, explicit, { ...bridgeOptions, dimension: dim });
+  write(bridges, model, dim);
+  return { eligibleEntries: nodes.length, bridges: bridges.length, elapsedMs: performance.now() - t0 };
+}
+
+export function syncWorldVectorBridges(
+  worldFile = worldMasterPath(),
+  options: Omit<BuildVectorBridgesOptions, 'dimension'> = {},
+): VectorBridgeSyncReport {
+  try {
+    const db = openWritableDb(worldFile);
+    try {
+      if (readDatabaseVersion(db, 'world') !== SCHEMA_VERSION) throw new WorldEmbedError('database');
+      const meta = readMeta(db, 'meta', 'embedding_');
+      const built = rebuildWorldVectorBridges(db, meta, options);
+      return {
+        ok: true,
+        model: meta?.model ?? '',
+        dim: meta?.dim ?? 0,
+        eligibleEntries: built.eligibleEntries,
+        vectorBridges: built.bridges,
+        elapsedMs: built.elapsedMs,
+      };
+    } finally { db.close(); }
+  } catch (error) {
+    if (error instanceof WorldEmbedError) throw error;
+    throw new WorldEmbedError('database');
+  }
+}
+
 export function rehydrateWorldEmbeddings(db: Db, cacheFile: string, meta: PriorEmbeddingMeta): number {
   if (!existsSync(cacheFile)) return 0;
   const cache = readWithoutSideEffects(cacheFile);
@@ -229,6 +364,7 @@ export function rehydrateWorldEmbeddings(db: Db, cacheFile: string, meta: PriorE
         restored++;
       }
       storeMeta(db, 'meta', 'embedding_', meta);
+      rebuildWorldVectorBridges(db, meta);
       return restored;
     });
   } finally { cache.close(); }
@@ -277,10 +413,12 @@ export async function runWorldEmbed(options: WorldEmbedOptions): Promise<WorldEm
     const queue = plan.missing.slice(0, limit ?? plan.missing.length);
     let apiEmbedded = 0;
     let prunedStaleRows = 0;
+    let vectorBridges = 0;
+    let bridgeElapsedMs = 0;
     const report = (): WorldEmbedReport => ({
       ok: true, dryRun, ...meta, totalCanonEntries: plan.total, unchangedInWorld: plan.unchanged.length,
       restoredFromCache: plan.restore.length, embeddedViaApi: apiEmbedded,
-      remainingPending: plan.missing.length - queue.length, prunedStaleRows,
+      remainingPending: plan.missing.length - queue.length, prunedStaleRows, vectorBridges, bridgeElapsedMs,
       estimatedPendingChars: queue.reduce((length, { text }) => length + [...text].length, 0),
       elapsedMs: performance.now() - start,
     });
@@ -365,6 +503,9 @@ export async function runWorldEmbed(options: WorldEmbedOptions): Promise<WorldEm
         for (const { id, hash } of plan.missing.slice(queue.length)) prunedStaleRows += Number(prune.run(id, hash).changes);
         storeMeta(db, 'meta', 'embedding_', meta);
         storeMeta(db, 'vectors.embedding_cache_meta', 'last_', meta);
+        const built = rebuildWorldVectorBridges(db, meta, options.bridge);
+        vectorBridges = built.bridges;
+        bridgeElapsedMs = built.elapsedMs;
       });
       return report();
     } finally { db.close(); }

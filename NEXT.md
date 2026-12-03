@@ -1,8 +1,8 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 最后更新：2026-12-02（后端 V2.2+V2.3 混合多跳图谱 + 千问满血 4096 维向量 + Qwen3-Reranker-8B 精排全线落地并推送 GitHub）  
-> 当前版本：`v0.0.5-dev`（已完成 **后端 V2.2 混合多跳图谱 PPR + 防霸屏冷却 + 传闻互质轮转** + **后端 V2.3 千问满血三件套［原生 `4096` 维 `Qwen/Qwen3-Embedding-8B` + 官方英文 `Instruct + Query` 查询包装 + `Qwen/Qwen3-Reranker-8B` 交叉编码精排层］** + 正式库全部 2,362 条原生 `4096` 维实时向量化与真库实测）  
-> 当前状态：`automated-evidence`（`pnpm typecheck` 0 错、`pnpm lint:deps` 0 违规、**57 文件 / 751 项测试 100% 全绿**；正式库 2,362 条全量原生 `4096` 维向量实测 3 组零关键词查询 `vector=ok` + `rerank=ok` 全中靶心；V2.2+V2.3 已提交推送至 GitHub `origin/main`；尚未签 `driver-accepted`，待驾驶员在 `/debug` 真机多轮实玩验收）
+> 最后更新：2026-12-03（**M2 阶段 2A［`B01–B10` 净增 +906 条 / +24 片 → 全库 3,268 条］+ 后端 V2.4「离线跨品类 4096 维向量语义桥（4,983 条）」全绿完工**）  
+> 当前版本：`v0.0.6-dev`（已完成 **M2 阶段 2A 世界底座与 320 座活街坊扩展** + 后端 V2.2/V2.3 千问满血三件套 + **后端 V2.4 跨品类 4096 维向量语义桥** + G7 M2 扩展 + G8 向量/精排/枢纽门禁）  
+> 当前状态：`automated-evidence`（阶段 2A `B01–B10` 全部 10 批 G1–G6 0 错、G7 0 孤岛/0 野生动词、G8 420 字精排窗/4096 维语义去重/CSR 枢纽泄压全绿；正式库 `3,268/3,268` 原生 4096 维入库并 0 费用自动生成 **4,983 条**跨品类语义桥［含 964 条 M1↔M2 自动认亲桥］；`pnpm typecheck` 0 错、`pnpm lint:deps`（194 模块 / 1,126 依赖）0 违规、**58 文件 / 757 项测试 100% 全绿**；尚未签 `driver-accepted`，待确认提交推送后进入 **M2 阶段 2B `B11–B19`［+1,978 条 / +49 片］**）
 
 ---
 
@@ -28,7 +28,10 @@
   - [活世界逻辑链条内容框架_M1重构总纲_NeonXHigh.md](./规划提案/活世界逻辑链条内容框架_M1重构总纲_NeonXHigh.md)（叙事星簇 World Cluster + 22 谓词封闭关系表 + 非线性局势节点 + `1:1.25` 男频修仙生态 + 46 核心女主「为什么非她不可」特异性）
   - [后端架构V2.2_混合图谱与向量召回引擎_CarbonHigh.md](./规划提案/后端架构V2.2_混合图谱与向量召回引擎_CarbonHigh.md)（Vector-First 汇流 + CSR 2–3 跳带阻尼 PPR + 大枢纽泄压 + 防容器散射 + 近期曝光软冷却 + 数论互质传闻轮转 + `world:embed` 增量缓存）
   - [后端架构V2.3_千问满血4096向量与Reranker精排_CarbonHigh.md](./规划提案/后端架构V2.3_千问满血4096向量与Reranker精排_CarbonHigh.md)（原生 `4096` 维满血默认 + 千问官方英文 `Instruct + Query` 非对称查询包装 + `Qwen/Qwen3-Reranker-8B` `/v1/rerank` 四重保护精排层）
-  - 图谱完整性第 7 关自动化门禁：[validate_m1_graph_g7.mjs](./scripts/validate_m1_graph_g7.mjs)
+  - [后端架构V2.4_跨品类向量语义桥_CarbonHigh.md](./规划提案/后端架构V2.4_跨品类向量语义桥_CarbonHigh.md)（零外部依赖 Wasm SIMD `f32x4` 离线算桥 + `lore_vector_bridges` 派生表 + 跨品类/地域双门槛/Top-3/入度上限 12/仅 1 跳 `EDGE_VEC_BRIDGE` + 防自刷汇流作弊）
+  - 图谱完整性第 7 关自动化门禁：[validate_m1_graph_g7.mjs](./scripts/validate_m1_graph_g7.mjs)（已支持 `--milestone M1|M2|M3|M4` 与 `--batches`）
+  - 向量/精排/枢纽第 8 关自动化门禁：[validate_vector_rerank_g8.mjs](./scripts/validate_vector_rerank_g8.mjs)（`Gemini 4 Carbon High` 落地，覆盖 G8.1 420 字精排窗口 / G8.2 4096 维语义去重 / G8.3 CSR 枢纽泄压）
+  - M2–M4 活世界星簇与满血向量化总计划 V2：[批量词条创作总计划V2_活世界星簇与满血向量化_M2至M4_NeonXHigh.md](./规划提案/批量词条创作总计划V2_活世界星簇与满血向量化_M2至M4_NeonXHigh.md)（+4,200 M2 / 21,262 终盘唯一内容规划权威）
 - 两万条级按品类词条批量生产总计划（Neon XHigh 定稿，暂仅备份待开工）：[批量词条生成总计划_按品类分批_NeonXHigh.md](./规划提案/批量词条生成总计划_按品类分批_NeonXHigh.md)（21,000 条 / 515 纯净子分片 / 24 纯单品类批次 / M1→M4 四阶里程碑）
 - 批量词条包导入与六道门质检流水线施工规格（Opus 5.5，`locked-for-codex`）：[施工规格_批量词条包导入与六道门质检流水线_Opus5.5.md](./规划提案/施工规格_批量词条包导入与六道门质检流水线_Opus5.5.md)
 - 手写思路与 5 个参考仓库评估（Opus 5.5）：[思路与参考项目评估报告_Opus5.5.md](./规划提案/思路与参考项目评估报告_Opus5.5.md)
@@ -59,6 +62,22 @@
 ---
 
 ## 最近证据
+
+- **2026-12-03 · 后端 V2.4「离线跨品类 4096 维向量语义桥」落地与 3,268 条真库 0 API 实测（`Gemini 4 Carbon High` 主责）**：
+  - **设计与实现**：编制 [后端架构V2.4_跨品类向量语义桥_CarbonHigh.md](./规划提案/后端架构V2.4_跨品类向量语义桥_CarbonHigh.md)，新增 [vector-bridge.ts](./apps/server/src/domain/lore/read/vector-bridge.ts)（内联 Wasm SIMD `f32x4` 内积核 + JS 回退）、`lore_vector_bridges` 派生表（`world:embed` 与 `world:build` 缓存回填自动原子重建）、CSR 仅 1 跳 `EDGE_VEC_BRIDGE = 16`、`vec_bridge` 独立追踪通道与向量家族单槽位防作弊汇流。
+  - **正式库实测（0 API 费用）**：3,006 条非正典词条全量 4096 维算桥耗时 `3.21s`，生成 **`4,983` 条**高质量有向跨品类语义桥（其中 **M1 ↔ M2 零手写边自动认亲桥 `964` 条**；`min=0.6400, avg=0.7022, max=0.9087`；`sameCat=0, canonLeak=0, explicitOverlap=0, maxOut=3, maxIn=12`）；SQLite 读取 `3.00ms`，单轮召回增量 `< 0.1ms`。
+  - **全量验真**：`pnpm typecheck` 0 错、`pnpm lint:deps`（194 模块 / 1,126 依赖）0 违规、`pnpm test --maxWorkers=4` **58 文件 / 757 项测试 100% 全绿**（含新增 [tests/v24-vector-bridge.test.ts](./tests/v24-vector-bridge.test.ts) 6 项专项测试）。
+
+- **2026-12-03 · M2 阶段 2A（`B01–B10` 净增 `+906` 条 / `+24` 片 → 累计 `3,268` 条）与 G8 门禁全绿收口**：
+  - **后端门禁升级（`Gemini 4 Carbon High`）**：新增 [validate_vector_rerank_g8.mjs](./scripts/validate_vector_rerank_g8.mjs)（G8.1 420 字重排窗口 / G8.2 4096 维余弦语义去重 / G8.3 CSR 枢纽度泄压与 M1 Top 10 增量比对），并将 [validate_m1_graph_g7.mjs](./scripts/validate_m1_graph_g7.mjs) 升级支持 `--milestone M2` 与 `--batches`。
+  - **纯增量内容扩产（71 个独立纯净上下文 `Gemini 4 Neon XHigh` 微批次）**：零改动任何 M1 冻结分片，按拓扑顺序完成 W1（`B01 +36`、`B02 +50`、`B03 +65`、`B04 +96`、`B05 +45`、`B06 +68` = +360）、W2-A（`B07 +320` 东苍/西荒/南蛮/北海四大域具体街坊与铺面）、W2-B（`B08 +106`、`B09 +60`、`B10 +60` = +226），合计净增 **+906 条 / +24 个 `S*_m2_*.bundle.json` 分片**。
+  - **八道门全量验真（100% 全绿）**：
+    - G1–G6：`B01`–`B10` 全部 10 批 `ok=true, errors=0`；
+    - G7：`validate_m1_graph_g7.mjs --milestone M2 --batches B01-B10 --strict` `ok=true`（`12,422` 条封闭 22 谓词边、`0` 野生动词、`0` 孤岛、平均度 `8.86`）；
+    - `pnpm world:build` 零告警完成全库重建（`3,268` 条 = 262 正典 + 3,006 词条包），`data/cache/embeddings.sqlite` 自动 0 元恢复全部 `2,362` 条既有 4096 维向量；
+    - `pnpm world:embed --dim 4096 --no-send-dim` 仅增量补算 906 条新词条（耗时 `43.5s`，`3,268/3,268` 满血入库，`remainingPending=0`）；
+    - G8：`validate_vector_rerank_g8.mjs --all --milestone M2` `ok=true`（G8.1 420 字精排窗口 M2 新条 `0` 错 `0` 警；G8.2 跨全库 272,137 对 4096 维余弦扫描 M2 新条 `0` 错 `0` 警；G8.3 M1 Top 10 枢纽容器度增幅全为 **`0`**、总度增幅均 **`≤ +3`**，全图最大度仅 `40` 远低于 `85` 警戒线）；
+    - 工程基线：`pnpm typecheck` 0 错、`pnpm lint:deps`（193 模块 / 1,121 依赖）0 违规、`pnpm test --maxWorkers=4` **57 文件 / 751 项测试 100% 全绿**。
 
 - **2026-12-02 · 后端 V2.3「千问满血三件套」落地、全库 2,362 条原生 `4096` 维向量化与真库精排实测**：
   - **设计与施工**：`Gemini 4 Carbon (High)` 编制 [后端架构V2.3_千问满血4096向量与Reranker精排_CarbonHigh.md](./规划提案/后端架构V2.3_千问满血4096向量与Reranker精排_CarbonHigh.md)，本机 `codex`（`gpt-6.2-sol` / `max`）完整落地，随后根据真库零关键词实测补入 2 处精排调优（保障直击 `vector` 命中优先进入精排池不被 `T2` 邻居挤出，精排默认候选 `topK=16`、单卡上限 `420` 字压缩云端时延）。
