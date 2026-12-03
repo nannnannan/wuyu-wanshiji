@@ -405,3 +405,238 @@
 | M1 | 地域 | beihai | 16 | 16 |
 | M1 | 地域 | zhongtian | 4 | 4 |
 | M1 | 地域 | waihai | 12 | 12 |
+
+## 2026-12-03T14:13:18.846Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 通过 |
+| 2 | 通过 |
+| 3 | 通过 |
+| 4 | 通过 |
+| 5 | 通过 |
+| 6 | 未通过 |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| info | G5.distribution_info | B13 | 阵营 zhongli=170，zheng=14，mo=5，none=84，tianting=8；地域 dongcang=59，xihuang=58，nanman=67，zhongtian=9，beihai=59，waihai=23，global=6 |
+| error | G6.secret_visible | B13 / S08_m2_beihai_bond_beasts.bundle.json / beast.beihai.shuanghua_lantern_owlet | 未解锁的里层出现在前台上下文或公开读取路径 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| 全局 | legacy_prototype | 蛊宗 | — | 正典宗门全称「织星灵蛊宗」天然包含「蛊宗」二字子串，属正典合法用词；其余旧种子原型名继续拦截。 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 85 / 85 | 3 / 3 |
+| M2 | 已声明完成 | 281 / 281 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zhongli | 42 | — |
+| M1 | 阵营 | zheng | 14 | — |
+| M1 | 阵营 | mo | 5 | — |
+| M1 | 阵营 | none | 21 | — |
+| M1 | 阵营 | tianting | 3 | — |
+| M1 | 地域 | dongcang | 15 | 16 |
+| M1 | 地域 | xihuang | 14 | 15 |
+| M1 | 地域 | nanman | 24 | 23 |
+| M1 | 地域 | beihai | 16 | 16 |
+| M1 | 地域 | zhongtian | 4 | 4 |
+| M1 | 地域 | waihai | 12 | 12 |
+| M2 | 阵营 | zhongli | 170 | — |
+| M2 | 阵营 | zheng | 14 | — |
+| M2 | 阵营 | mo | 5 | — |
+| M2 | 阵营 | none | 84 | — |
+| M2 | 阵营 | tianting | 8 | — |
+| M2 | 地域 | dongcang | 59 | 52 |
+| M2 | 地域 | xihuang | 58 | 49 |
+| M2 | 地域 | nanman | 67 | 75 |
+| M2 | 地域 | beihai | 59 | 52 |
+| M2 | 地域 | zhongtian | 9 | 14 |
+| M2 | 地域 | waihai | 23 | 40 |
+| M2 | 地域 | global | 6 | 0 |
+
+## 2026-12-03T14:13:48.298Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 通过 |
+| 2 | 通过 |
+| 3 | 通过 |
+| 4 | 通过 |
+| 5 | 通过 |
+| 6 | 未通过 |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| info | G5.distribution_info | B13 | 阵营 zhongli=170，zheng=14，mo=5，none=84，tianting=8；地域 dongcang=59，xihuang=58，nanman=67，zhongtian=9，beihai=59，waihai=23，global=6 |
+| error | G6.secret_visible | B13 / S08_m2_beihai_bond_beasts.bundle.json / beast.beihai.shuanghua_lantern_owlet | 未解锁的里层出现在前台上下文或公开读取路径 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| 全局 | legacy_prototype | 蛊宗 | — | 正典宗门全称「织星灵蛊宗」天然包含「蛊宗」二字子串，属正典合法用词；其余旧种子原型名继续拦截。 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 85 / 85 | 3 / 3 |
+| M2 | 已声明完成 | 281 / 281 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zhongli | 42 | — |
+| M1 | 阵营 | zheng | 14 | — |
+| M1 | 阵营 | mo | 5 | — |
+| M1 | 阵营 | none | 21 | — |
+| M1 | 阵营 | tianting | 3 | — |
+| M1 | 地域 | dongcang | 15 | 16 |
+| M1 | 地域 | xihuang | 14 | 15 |
+| M1 | 地域 | nanman | 24 | 23 |
+| M1 | 地域 | beihai | 16 | 16 |
+| M1 | 地域 | zhongtian | 4 | 4 |
+| M1 | 地域 | waihai | 12 | 12 |
+| M2 | 阵营 | zhongli | 170 | — |
+| M2 | 阵营 | zheng | 14 | — |
+| M2 | 阵营 | mo | 5 | — |
+| M2 | 阵营 | none | 84 | — |
+| M2 | 阵营 | tianting | 8 | — |
+| M2 | 地域 | dongcang | 59 | 52 |
+| M2 | 地域 | xihuang | 58 | 49 |
+| M2 | 地域 | nanman | 67 | 75 |
+| M2 | 地域 | beihai | 59 | 52 |
+| M2 | 地域 | zhongtian | 9 | 14 |
+| M2 | 地域 | waihai | 23 | 40 |
+| M2 | 地域 | global | 6 | 0 |
+
+## 2026-12-03T14:14:37.913Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 通过 |
+| 2 | 通过 |
+| 3 | 通过 |
+| 4 | 通过 |
+| 5 | 通过 |
+| 6 | 未通过 |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| info | G5.distribution_info | B13 | 阵营 zhongli=170，zheng=14，mo=5，none=84，tianting=8；地域 dongcang=59，xihuang=58，nanman=67，zhongtian=9，beihai=59，waihai=23，global=6 |
+| error | G6.secret_visible | B13 / S08_m2_beihai_bond_beasts.bundle.json / beast.beihai.shuanghua_lantern_owlet | 未解锁的里层出现在前台上下文或公开读取路径 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| 全局 | legacy_prototype | 蛊宗 | — | 正典宗门全称「织星灵蛊宗」天然包含「蛊宗」二字子串，属正典合法用词；其余旧种子原型名继续拦截。 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 85 / 85 | 3 / 3 |
+| M2 | 已声明完成 | 281 / 281 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zhongli | 42 | — |
+| M1 | 阵营 | zheng | 14 | — |
+| M1 | 阵营 | mo | 5 | — |
+| M1 | 阵营 | none | 21 | — |
+| M1 | 阵营 | tianting | 3 | — |
+| M1 | 地域 | dongcang | 15 | 16 |
+| M1 | 地域 | xihuang | 14 | 15 |
+| M1 | 地域 | nanman | 24 | 23 |
+| M1 | 地域 | beihai | 16 | 16 |
+| M1 | 地域 | zhongtian | 4 | 4 |
+| M1 | 地域 | waihai | 12 | 12 |
+| M2 | 阵营 | zhongli | 170 | — |
+| M2 | 阵营 | zheng | 14 | — |
+| M2 | 阵营 | mo | 5 | — |
+| M2 | 阵营 | none | 84 | — |
+| M2 | 阵营 | tianting | 8 | — |
+| M2 | 地域 | dongcang | 59 | 52 |
+| M2 | 地域 | xihuang | 58 | 49 |
+| M2 | 地域 | nanman | 67 | 75 |
+| M2 | 地域 | beihai | 59 | 52 |
+| M2 | 地域 | zhongtian | 9 | 14 |
+| M2 | 地域 | waihai | 23 | 40 |
+| M2 | 地域 | global | 6 | 0 |
+
+## 2026-12-03T14:15:07.273Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 通过 |
+| 2 | 通过 |
+| 3 | 通过 |
+| 4 | 通过 |
+| 5 | 通过 |
+| 6 | 通过 |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| info | G5.distribution_info | B13 | 阵营 zhongli=170，zheng=14，mo=5，none=84，tianting=8；地域 dongcang=59，xihuang=58，nanman=67，zhongtian=9，beihai=59，waihai=23，global=6 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| 全局 | legacy_prototype | 蛊宗 | — | 正典宗门全称「织星灵蛊宗」天然包含「蛊宗」二字子串，属正典合法用词；其余旧种子原型名继续拦截。 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 85 / 85 | 3 / 3 |
+| M2 | 已声明完成 | 281 / 281 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zhongli | 42 | — |
+| M1 | 阵营 | zheng | 14 | — |
+| M1 | 阵营 | mo | 5 | — |
+| M1 | 阵营 | none | 21 | — |
+| M1 | 阵营 | tianting | 3 | — |
+| M1 | 地域 | dongcang | 15 | 16 |
+| M1 | 地域 | xihuang | 14 | 15 |
+| M1 | 地域 | nanman | 24 | 23 |
+| M1 | 地域 | beihai | 16 | 16 |
+| M1 | 地域 | zhongtian | 4 | 4 |
+| M1 | 地域 | waihai | 12 | 12 |
+| M2 | 阵营 | zhongli | 170 | — |
+| M2 | 阵营 | zheng | 14 | — |
+| M2 | 阵营 | mo | 5 | — |
+| M2 | 阵营 | none | 84 | — |
+| M2 | 阵营 | tianting | 8 | — |
+| M2 | 地域 | dongcang | 59 | 52 |
+| M2 | 地域 | xihuang | 58 | 49 |
+| M2 | 地域 | nanman | 67 | 75 |
+| M2 | 地域 | beihai | 59 | 52 |
+| M2 | 地域 | zhongtian | 9 | 14 |
+| M2 | 地域 | waihai | 23 | 40 |
+| M2 | 地域 | global | 6 | 0 |

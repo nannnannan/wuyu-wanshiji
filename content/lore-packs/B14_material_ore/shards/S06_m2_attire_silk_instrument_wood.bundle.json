@@ -1,0 +1,4219 @@
+{
+  "entries": [
+    {
+      "id": "ore.dongcang.zhixia_yunjin_silk",
+      "title": "织霞云锦丝",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhixia_silk_dye_lane",
+      "faction_id": "sect.dongcang.yunxiu_zhuxiang_yayuan",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "东苍织霞丝巷小满温水缫出的湖桑云锦丝，背光素杏、迎光浮浅霞，沾江雾抖袖即干，裁避潮法袍内衬十四至三十二散晶。",
+      "content_core": "织霞丝巷临水高架每逢小满便挂满淡杏长绸，晨雾漫过渠面，暖茧甜气混着丹桂染汤在檐下打转。织霞云锦丝取自食织霞湖岸柔丝桑长成的春蚕头茧，老织娘须借运河水车带动的慢轮，在温井水中匀手抽出不断头的长丝，再入秋露丹桂与淡茜染缸轻渍两回，借穿堂水风阴晾定色。成丝细韧匀净，背光看呈温雅素杏，一遇斜阳便生流动霞晕，指尖轻捻能听见细脆丝响。水乡行客穿它裁成的贴里或剑袖，晨渡沾雾一抖便干，冬挡溪风、夏不粘肌。西巷云裳裁衣铺与公证茶间常备此料，法袍加缝避潮桑丝衬十四至三十二散晶，破袖补纹四至十二散晶，立等可取且绝不问客来历。云袖煮香裁情阁亦常用余缕缝制护心香囊，挑料时可将丝角对着廊灯斜扯三寸，真品霞晕连绵不断，最忌烈日暴晒或炭火急烘，否则霞光转暗、丝性发脆。",
+      "content_secret": "老织娘替跨宗盟誓的璧人织合卺霞绸时，会在衣襟暗边以双梭反捻藏入三寸桂纹盲线。平日肉眼难辨，唯两幅衣角相叠轻蘸温茶，盲线才会透出并蒂淡红微光，后院公证茶间常以此作暗验旧凭。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.ore.dongcang.zhixia_yunjin_silk"
+        ]
+      },
+      "body_json": {
+        "origin": "东苍织霞丝巷小满湖桑头茧温水缫染而成",
+        "properties": [
+          "素杏迎光流霞，轻捻带脆响",
+          "天然避江雾，湿衣抖袖即落",
+          "忌炭火急烘与正午烈日暴晒"
+        ],
+        "processing": "小满借水车慢轮温水抽头茧长丝，经丹桂淡茜微渍后悬水巷阴风吹干",
+        "applications": [
+          "裁制避潮法袍内衬与合卺礼绸",
+          "西巷裁衣铺修补剑袖护腕滚边",
+          "缝制云袖阁护心丹桂香囊"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhixia_silk_dye_lane"
+        ],
+        "factions": [
+          "sect.dongcang.yunxiu_zhuxiang_yayuan"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "织霞云锦丝",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "织霞云锦",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "湖桑霞丝",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.yunshang_gui_brocade",
+      "title": "秋露桂香绫",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxi_biaohua_zhuangchi_fang",
+      "faction_id": "sect.dongcang.yunshang_qingxin_main",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 50,
+      "realm_visibility": 0,
+      "summary_compact": "松阴秋蚕细丝经白露丹桂冷露熏晾的鹅黄薄绫，清甜辟蠹且贴腕不粘汗，专供书画装池、宫灯纱罩与水市曲谱包帕。",
+      "content_core": "渡书桥东北角的锦绫装池坊终年朝北开窗，白灰挣壁前常悬着一匹匹淡鹅黄薄绫，微风掠过便散出冷甜桂香。秋露桂香绫取松阴青桑所育秋蚕最细的二道丝织成斜纹轻绫，趁白露收集云裳秋露丹桂与银桂头道冷蒸露，用细竹刷轻匀扫面，再放临水木架借秋夜河风阴收三宿。丝面平薄透光却韧度十足，握在腕间微凉舒爽，封入樟木箱匣三载仍留清甜桂气，纸蠹与衣鱼闻之远避。装池老匠最爱用它托裱名家立轴与抢救受潮舆图，既不抢墨色，又护纸筋不脆；云裳倾心阙制琉璃宫灯时亦择上等桂香绫作灯纱，夜风穿灯满室柔香。游历者去临水古戏台水市听曲，花三五散晶便能购得裁边桂绫帕子，拿来包曲谱、拭玉笛皆称手；若沾了茶渍，只需冷井水轻漂阴干，切忌皂角沸水揉洗。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东苍秋蚕细丝配白露桂露于装池坊熏晾成绫",
+        "properties": [
+          "鹅黄薄透，带冷甜桂香三载不散",
+          "驱退纸蠹衣鱼，贴肤轻爽不粘汗",
+          "忌沸水浆洗与浓墨油污重浸"
+        ],
+        "processing": "秋蚕细丝织斜纹素绫，白露夜以竹刷轻扫头道冷蒸桂露，阴晾三宿定香",
+        "applications": [
+          "托裱古画立轴与修复受潮舆图",
+          "蒙制云裳倾心琉璃宫灯香纱",
+          "裁作戏台听曲扇面与曲谱包帕"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "秋露桂香绫",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "桂香素绫",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "桂露装池绫",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.canglan_ramie_linen",
+      "title": "沧澜青麻夏布",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.chenlu_fish_pontoon_market",
+      "faction_id": "sect.dongcang.qinglian_waterwheel_canal_hall",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "沧澜沙洲青骨水苎麻手绩密织的青灰夏布，浸江水反添筋骨、晒两刻即干，水市三至五散晶可买一匹裁短打护腕。",
+      "content_core": "晨露水市鱼鲜坊卯时喧嚣未散，水巷晒竿已挂满青灰素净的布匹，风吹过去哗啦作响，带着淡草腥与米泔清气。沧澜青麻夏布以沧澜青骨水苎麻小满至白露三茬嫩茎为料，麻农割青后沉入活水石槽沤软，刮去绿皮手绩成匀细麻缕，再入淘米水漂洗两回，由平纹木机紧筘织成。此布触手微涩清凉，烈日下穿行圩田背不闷汗；最难得是遇江水浸湿反添韧劲，拉船缆、擦礁石皆不易起毛抽丝，挂在乌篷船头晒两刻钟便透干。东苍水乡排工、圩田农人及常年走水路的散修皆爱此料，在西巷云裳裁衣铺缝作剑修夏袍、护腕里布与防滑布鞋面。旅人在晨露水市或古戏台水湾摊头花三至五散晶就能称一匹散布，顺手还能换两条结实捆书带；新布初穿略硬，下溪捶洗两三回便贴肩柔顺。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东苍沧澜沙洲水苎麻经活水沤刮手绩密织",
+        "properties": [
+          "青灰素净，触手微涩透气爽汗",
+          "浸江水反增韧劲，日晒两刻即干",
+          "耐磨抗拉，初穿偏硬久洗转柔"
+        ],
+        "processing": "三茬收青沉溪沤软刮皮，手绩麻缕以米泔漂净，平纹紧筘密织成匹",
+        "applications": [
+          "裁制剑修透气夏袍与护腕里布",
+          "缝作水乡排工短打与防滑鞋面",
+          "充作水市鱼篓垫布与捆卷麻带"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "沧澜青麻夏布",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "水苎夏布",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青麻行布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "title": "青竹熟桐油伞纸",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youzhu_raincoat_shed",
+      "faction_id": "sect.dongcang.qingzhu_sieve_umbrella_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "白皮楮树韧皮合宣竹浆抄胚、刷三道熟桐油荫干九日的琥珀伞纸，暴雨滚珠不渗，糊剑骨伞、护卷油包与廊灯罩皆宜。",
+      "content_core": "碎玉溪谷风口的油竹蓑笠棚长檐下，每逢晴午总排开数十张琥珀金黄的透亮厚纸，淡甜带涩的桐油香顺风飘出半里。青竹熟桐油伞纸须由青竹竹帘油伞匠社取霜降后剥下的青溪白皮楮树内皮，掺三成青溪柔骨宣竹浆，在千目细竹帘上抄出长纤韧胚，透干后再匀刷三道碎玉溪熟桐油。每刷一道须在阴风穿堂棚内静晾三日，足九日方收卷，社规严禁借火炭强烤偷减工时。成品半透如蜜珀，暴雨倾盆砸在纸面只化作滚珠滑落，千折万合不断纸筋，久历梅潮亦不黏连发黑。此纸主供糊制水乡防雨青竹伞与白鹭烟波剑骨伞伞面；秋试涨水时，渡书三孔桥脚行也爱买大张裁边纸包扎寒士书卷，寒士青灯栈则用余纸糊制防风廊灯罩。行客进棚花二散晶便可买两张备用，折卷收在行囊底层三年不脆。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "青竹匠社以楮皮宣竹浆抄胚刷三道熟桐油",
+        "properties": [
+          "琥珀半透，带淡甜微涩桐油香",
+          "暴雨滚珠不渗，百折不断纸筋",
+          "须足九日阴晾，忌火烤催干发黏"
+        ],
+        "processing": "楮树韧皮合宣竹浆借千目竹帘抄厚胚，匀刷三道熟桐油分九日穿堂阴干",
+        "applications": [
+          "糊制水乡防雨油纸伞与剑骨伞面",
+          "秋试渡桥脚行包扎防潮护卷油包",
+          "裁补寒士客栈檐下防风读书灯罩"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.youzhu_raincoat_shed"
+        ],
+        "factions": [
+          "sect.dongcang.qingzhu_sieve_umbrella_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青竹熟桐油伞纸",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "桐油伞纸",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "琥珀油伞纸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.youzhu_amber_tung_oil",
+      "title": "碎玉溪熟桐油",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.youzhu_raincoat_shed",
+      "faction_id": "sect.dongcang.suoli_yufeng_sword_hall",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 50,
+      "realm_visibility": 0,
+      "summary_compact": "碎玉溪霜落老桐籽冷榨后配樟屑松脂文火慢熬的琥珀清油，刷蓑笠伞纸透亮防水，兑脂可养寒鞘，二散晶一陶壶。",
+      "content_core": "油竹蓑笠棚最靠风口的两口大陶缸常年飘着温热木脂香，熬油师傅手执长柄竹勺不停撇去浮沫，直熬到油丝垂落如明珀才撤柴静置。碎玉溪熟桐油取溪谷霜降自落的老油桐果仁冷榨生油，入陶缸加少许香樟刨屑与松脂文火慢炼，滴入冷水凝成圆珠不散方算火候到位。熟油澄亮微稠，涂在竹篾、楮纸、船缝或麻绳上，阴干后结成一层薄韧防水亮膜，寒风刮不裂、梅雨泡不白，气息清苦而不呛眼。蓑笠棚不仅用它熬刷青竹伞纸与清苇蓑笠，更常供应听涛桐油捻船坡配石灰捻实舟缝；大雪论剑前夕，散修剑客常顺路花二散晶买一小陶壶，回客栈借炭火兑松脂轻拭寒铜剑鞘防湿冷蚀刃。寒士青灯栈入冬也买来擦拭廊灯竹骨，棚主总叮嘱行客切莫贪快兑入劣质灯油。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东苍碎玉溪霜落老桐籽冷榨配松脂樟屑慢熬",
+        "properties": [
+          "澄亮琥珀色，滴冷水成珠不散",
+          "阴干成薄韧防水膜，耐湿不泛白",
+          "清苦木脂息，误入口微涩忌食用"
+        ],
+        "processing": "霜降拾老桐果冷榨生油，入陶缸加樟屑松脂文火撇沫慢炼，静置滤渣封坛",
+        "applications": [
+          "刷涂防雨伞纸、剑竹蓑笠与鞘油套",
+          "配石灰麻丝捻实听涛坡船板接缝",
+          "大雪夜兑松脂擦拭保养寒铜剑鞘"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "碎玉溪熟桐油",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "明珀熟桐油",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "护鞘桐油",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.qingming_scabbard_sandalwood",
+      "title": "青冥墨纹鞘檀",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_camphor_sheath_yard",
+      "faction_id": "sect.dongcang.camphor_scabbard_sword_lodge",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "青冥石崖风折老硬檀经溪漂埋沙阴干五载的紫黑金丝心材，冷香压手且油润敛锋，白虹工坊定刨剑鞘二十五至六十散晶。",
+      "content_core": "淬水渠南侧的香樟木鞘工坊巷整日刨花翻飞，案头最沉实的那批紫黑方料，一推长刨便逸出清冽微辛的冷檀香。青冥墨纹鞘檀取自青冥石崖顺山风自然折倒的老硬檀心材，工坊从不伐青壮活树，拾料后先沉冷溪漂净涩汁，再埋入白虹坊窑窖干细沙中阴放五载。待断面显出暗紫墨纹与细碎金丝，木性彻底沉定不再翘裂，老匠才顺丝开作佩剑鞘胚。此木密度极高、压手温润，自渗细腻木油，长剑归鞘日久绝不卡刃生涩，还能借清冷檀息抚平试锋后残余的躁烈剑气。香樟养鞘藏锋庐的匠人接单前，必先请剑客空手握木片三息以测手温，再定内槽宽窄与护格厚薄，定制一具需二十五至六十散晶；刨余边角则转卖锦绫装池坊车制紫檀画轴头与素雅剑坠，剑客买回后以干麻布常拭便越发温润。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东苍青冥崖风折老硬檀经溪漂埋沙阴干五载",
+        "properties": [
+          "紫黑泛暗金丝纹，沉实压手油润",
+          "冷冽微辛檀香，纳剑柔化余燥",
+          "久用滑顺不卡刃，严禁伐取活树"
+        ],
+        "processing": "拾风折枯干冷溪漂涩，窑窖埋细沙阴干五载，依持剑者手温细刨内槽",
+        "applications": [
+          "雕刨佩剑主鞘与防滑剑柄护格",
+          "藏锋庐剑修自刨养鞘磨炼收锋心",
+          "边料车作书画紫檀轴头与醒神剑坠"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_camphor_sheath_yard"
+        ],
+        "factions": [
+          "sect.dongcang.camphor_scabbard_sword_lodge"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青冥墨纹鞘檀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "墨纹鞘檀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青冥剑鞘檀",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.dongcang.baihong_camphor_sheath_core",
+      "title": "白虹阴樟护锋胎",
+      "category": "material_ore",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_camphor_sheath_yard",
+      "faction_id": "sect.dongcang.qingxi_camphor_scroll_clan",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "白虹阴沉老樟劈薄压制、鱼鳔胶贴细麻的褐润轻韧内鞘胎材，入梅吸潮不胀翘，作寒铜鞘衬与渡桥防潮书匣皆灵。",
+      "content_core": "水乡梅雨一下半月，铁刃极易起雾锈、硬木鞘常发胀咬口，白虹工坊的老木匠便在寒铜鞘与重檀鞘里加嵌一层白虹阴樟护锋胎。此材取青碑驿道泥洼自然沉埋转褐的白虹阴沉香樟木，顺直纹劈成两分薄板，浸微温米汤退去浮脂后，加压阴放三季，再以熬透鱼鳔胶衬单层青麻贴合成双瓣鞘胎。刨口泛温润褐泽，清冽脑香里混着淡淡胶气，轻韧贴刃，入梅十日照样不胀不翘，拔剑归鞘只余极轻一声柔擦。除了给各家佩剑做防潮吸湿内衬，樟木书匣坊与青溪沈氏也大量收此熟胎拼制藏卷木匣，专供渡书三孔桥书船在秋汛运载孤本。立秋剑市开秤时，游历者花五文小钱就能在巷口捡一块边角胎木，请学徒刨作护锋枕垫或辟虫衣牌，放进旧书箱一夏不见书蠹踪影。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "白虹阴沉香樟老心劈薄压干贴麻成双瓣胎",
+        "properties": [
+          "褐润轻韧，带清冽樟脑避蛀香",
+          "入梅吸湿不胀翘，拔剑归鞘无涩",
+          "性柔护刃，外需套硬鞘或漆盒"
+        ],
+        "processing": "阴沉老樟顺纹劈薄片，温米汤退浮脂后阴压三季，鱼鳔胶衬细麻贴合",
+        "applications": [
+          "寒铜鞘与重檀鞘内层防潮吸湿衬胎",
+          "樟木书匣坊拼制书船防潮护卷匣",
+          "边角料刨作护锋垫木与衣箱辟虫牌"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "白虹阴樟护锋胎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "阴樟鞘胎",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "护锋樟胎",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.zhixing_star_brocade_silk",
+      "title": "织星月纹锦丝",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_empty_cocoon_wash_weir",
+      "faction_id": "sect.nanman.caiyun_batik_brocade_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "星蝶与月纹雪丝蛾自然羽化空茧合股漂丝、矿彩媒染的银蓝轻锦丝，严禁煮活茧，裁花街避瘴夏衫十六至三十六散晶。",
+      "content_core": "晨雾还贴在空茧漂丝石堰的三叠青石上，织娘们便挽袖把竹筛沉入冷泉，水波里荡开一缕缕泛着微弱银蓝星辉的轻丝。织星月纹锦丝承续织梦灵丝的共生古约，只拾取月纹桑雪丝蛾与织星灵蝶完全羽化飞离后的自然空茧，严禁沸水伤茧。空茧经冷泉漂净并在岸畔银苔架熏干后，与彩蚕柔丝合股上柔丝稳张木织机，借悬玉坠重慢织出轻纱，再入五色矿彩织锦院以矿彩石及茜草温汤媒染定色。成锦轻若溪雾却耐山林荆棘勾挂，贴肩微凉避瘴，阴雨夜泛柔和星月淡晕，全程严忌炭火急烘。彩云十部花街按公价裁制避瘴夏衫十六至三十六散晶、法袍驱虫染边六至十五散晶，打银对铃街的匠人亦常购彩丝编作定情对铃系穗；游历者在石堰畔以山泉轻泼布角，真锦水滑无痕且兰露清气愈明。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "南蛮空茧漂丝石堰采自然空茧合股矿彩媒染",
+        "properties": [
+          "轻柔耐勾挂，阴雨泛银蓝星月晕",
+          "贴肤清凉避瘴，带淡银露兰息",
+          "严禁煮活茧与炭火急烘伤丝韵"
+        ],
+        "processing": "拾羽化空茧冷泉漂洗、银苔架熏干，悬玉稳张织机慢织后再经矿彩媒染",
+        "applications": [
+          "裁制花街避瘴轻纱夏衫与节庆舞袖",
+          "镶作行旅法袍驱虫染边与披肩",
+          "编织彩云打银对铃系绳与定情穗"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_empty_cocoon_wash_weir"
+        ],
+        "factions": [
+          "sect.nanman.caiyun_batik_brocade_league"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "织星月纹锦丝",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "月纹星锦丝",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "矿彩星丝锦",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.jiuge_star_silk_string",
+      "title": "星茧绞合琴弦",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_silk_string_loft",
+      "faction_id": "sect.nanman.jiuge_lacquer_qin_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 52,
+      "realm_visibility": 0,
+      "summary_compact": "月纹桑空茧灵丝配山蚕生丝按山涧湿候配重绞合、白芨胶润定的素白琴弦，重雾走音极微，试音阁补弦三至八散晶。",
+      "content_core": "斫琴巷尽头悬挑溪涧的星丝绞弦试音阁里，竹梁下吊着一排排配重玉坠，青白细弦在山风中微微轻颤。星茧绞合琴弦不染浮彩，专取月纹桑溪阶药圃育出的羽化空茧灵丝，按南蛮七弦粗细配入山蚕生丝，依当季溪涧湿候增减配重逐股合绞，再浸熬清的白芨根胶手捋定股、悬廊听水风自然收紧。成弦素白微透冷青银光，抚指柔润不割指腹，即便雨季岚雾扑窗，音准走偏亦远小于寻常生丝弦，拨动散音清越如石罅滴泉。此弦既配九歌传世听瀑灵桐琴与传薪试弦琴，也按单根散卖给过路乐客；每逢朔望前夜，听泉吊脚竹栈群里的音修常提灯赶来花三至八散晶补一根断弦，顺道听老掌柜在炭盆旁讲几段早年断弦重续的旧事，上弦前还须净手拭净指油以免闷音。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "南蛮试音阁以月纹空茧丝配山蚕生丝绞定",
+        "properties": [
+          "素白微泛冷青光，按弦柔润不割指",
+          "山雾重湿下走音极微，散音清越",
+          "忌油手直捻，久置须裹木犀防潮袋"
+        ],
+        "processing": "空茧灵丝混生丝按湿候配重绞合七档粗细，浸白芨清胶手捋并悬风收紧",
+        "applications": [
+          "装配九歌听瀑灵桐琴与试弦古琴",
+          "试音阁朔望前夜供乐客单根补弦",
+          "细股余弦用于校音竹琴与雅瑟配件"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "星茧绞合琴弦",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星丝琴弦",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九歌星弦",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.caiyun_indigo_batik_hemp",
+      "title": "蓝靛蜡染避瘴麻布",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_indigo_batik_slope",
+      "faction_id": "sect.nanman.zhixing_indigo_batik_clan",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "青绞嫩麻织坯、铜蜡刀绘星蝶冰裂纹并经蓝靛艾灰冷浸七回的深蓝麻布，清苦驱蚊耐晒，八散晶可订披肩或学执蜡刀。",
+      "content_core": "晴午走到靛蓝蜡染晒布坡，满山阶坡千竿深蓝麻布迎风翻涌，冷冽草靛香里裹着一丝陈年艾叶灰的沉苦味。蓝靛蜡染避瘴麻布选用芒种剥取的建木青绞麻嫩皮纺纱平织素坯，彩云染织寨的匠人以热铜蜡刀蘸蜂蜡在布面点绘星蝶、银兰与蕨叶纹样，再沉入以织星山蓝靛草和缸底陈艾灰发酵的深蓝靛缸，冷浸七回、出缸氧化，最后沸水脱蜡、溪石捶净。脱蜡处自然裂出细密雪白冰纹，衬着深蓝底色清雅耐看；花街传闻云纹里暗藏认药图谱，老织娘多笑言真正驱散林间瘴蚊的功劳全在陈艾灰与老靛底。此布耐晒耐洗，裁作披肩、山行短衫与对铃街银铺垫布最称手，游历者在晒布坡付八散晶既可订染披肩，也能跟着学执铜蜡刀亲手点一幅纹样，带走时布角还余淡淡晒阳草香。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "南蛮织星晒布坡以青绞嫩麻点蜡冷浸蓝靛",
+        "properties": [
+          "深靛底浮雪白冰裂纹，耐晒不褪",
+          "蕴清苦草靛与陈艾息，驱避林蚊",
+          "初穿略挺括，溪水捶洗愈发贴身"
+        ],
+        "processing": "青绞嫩麻织素坯，热铜蜡刀蘸蜂蜡绘纹，入蓝靛艾灰缸冷浸七回后沸水脱蜡",
+        "applications": [
+          "裁制南蛮山行避瘴披肩与日常麻衫",
+          "铺设打银对铃街银饰展案与药客包袱",
+          "供过客在晒布坡自点纹样作定情手帕"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_indigo_batik_slope"
+        ],
+        "factions": [
+          "sect.nanman.zhixing_indigo_batik_clan"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "蓝靛蜡染避瘴麻布",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "蓝靛蜡染布",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "避瘴蓝麻布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.cuijiang_madder_wax_cloth",
+      "title": "茜草蜡印油麻布",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_rapid_raft_ferry",
+      "faction_id": "sect.nanman.caiyun_batik_brocade_league",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 48,
+      "realm_visibility": 0,
+      "summary_compact": "青绞粗麻以朱络茜草染绯并熨透蜂蜡桐油的厚实油麻布，耐急滩泼浪且裹鲜药草透气不霉，专护翠江急药与药秧。",
+      "content_core": "黑石峡口三叠白浪翻涌，急流三叠竹筏渡的翘头排架上，那一捆捆鲜药与换种母根全裹在暗红发亮的厚油麻布里，任江浪劈头打过也不见半点渗湿。茜草蜡印油麻布取处暑收割的建木青绞麻粗丝密织成厚坯，先入彩云朱络茜草根汤配白垩媒染出温厚暖绯色，再以热铁熨斗把蜂蜡与熟桐油匀透压入麻纹，并常在布角印一枚简朴草木防伪印记。此布厚实压手，表面带一层微黏润泽的蜡膜，既挡急滩碎浪与林谷湿岚，又保留极细透气孔隙，裹着鲜采药草或带泥药秧顺江运出峡谷，五日不闷不腐。留根药秧阴棚坳换送壮苗、免诊碑侧药粥暖棚遮挡湿风与铺垫药囊皆离不了它，行商在渡口花四散晶便能换一大块捆货护担；若蜡膜久用磨薄，回家微火补熨一层新蜂蜡即可再用三载。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "南蛮青绞粗麻经朱络茜草染绯熨透蜂蜡桐油",
+        "properties": [
+          "暖绯厚实，表面带微润防水蜡膜",
+          "泼浪不濡且微透气，裹鲜药五日不霉",
+          "耐竹排礁石摩擦，忌明火贴近烤炙"
+        ],
+        "processing": "处暑青绞粗麻厚织，朱络茜草根汤配白垩媒染，热熨压入蜂蜡与熟桐油",
+        "applications": [
+          "翠江急流竹筏包扎抢运救疫急药包",
+          "留根药秧坳包裹换种母根与壮苗",
+          "免诊碑药粥棚遮挡山谷湿风与药垫"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "茜草蜡印油麻布",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "朱络油麻布",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "急药蜡麻布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.jiuge_echo_paulownia_board",
+      "title": "九歌阴干灵桐琴板",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_lacquer_qin_alley",
+      "faction_id": "sect.nanman.jiuge_echo_paulownia_society",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "仅收枯倒听瀑灵桐于崖风棚阴干七至十载的轻疏琴面板，指叩如远磬回响，调漆巷三散晶可叩板辨音并赠木犀袋。",
+      "content_core": "九歌北坊顺崖风凿出的斫琴调漆巷里，一排排穿堂木棚悬空架着淡米灰色的老桐厚板，山风穿过时偶有极轻的嗡鸣荡开。九歌阴干灵桐琴板绝不采伐活树，只由九歌听桐琴社在雨季过后沿五音石罅拾回雷击断枝或寿尽自倒的九歌听瀑灵桐，剥皮后悬于崖风棚下阴干七至十载，待内里余水与木性彻底吐尽，才依直纹解板刨出琴面坯。板材轻疏泛丝绢光泽，掂在手里轻如枯莲，以指节轻叩却发出远磬般的润泽余音，剖出腹腔纳音后最善平复躁气、久历南蛮梅雨也不鼓腹裂槽。上等老板直供斫制听瀑灵桐琴，边角小料则雕成音修校音木牌；午后乐客进巷花三散晶便可请老匠叩板辨音或修磨岳山，临走多半能得一小包听泉栈同款的木犀防潮袋，最忌图快拿炭盆烘烤老桐。",
+      "content_secret": "九歌老斫琴师在极品雷击桐腹槽暗面会顺纹理留三道极浅弧痕作定音暗谱。外人摸去只道天然刨印，唯有亲随试音满三日并获琴社首肯者，方知凭弧痕深浅可辨原树曾承哪一段崖瀑节律。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.ore.nanman.jiuge_echo_paulownia_board"
+        ]
+      },
+      "body_json": {
+        "origin": "南蛮调漆巷收枯倒听瀑灵桐阴干七至十载",
+        "properties": [
+          "米灰丝绢纹，轻疏如枯莲叩之如磬",
+          "木性沉稳，久历梅雨不鼓腹裂槽",
+          "严守只拾枯倒雷击木、绝不伐活规"
+        ],
+        "processing": "拾五音石罅枯倒老桐剥皮悬崖风棚阴干七至十载，顺直纹解板细刨腹槽",
+        "applications": [
+          "斫制九歌听瀑灵桐琴与传世古琴面板",
+          "雕作音修校音木牌与传音共鸣匣",
+          "供乐客调漆巷叩板验音与换修琴材"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_lacquer_qin_alley"
+        ],
+        "factions": [
+          "sect.nanman.jiuge_echo_paulownia_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "九歌阴干灵桐琴板",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵桐琴板",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九歌桐面板",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.nanman.jiuge_zimu_lacquer_base",
+      "title": "雷纹梓底生漆灰胎",
+      "category": "material_ore",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_lacquer_qin_alley",
+      "faction_id": "sect.nanman.jiuge_lacquer_qin_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 52,
+      "realm_visibility": 0,
+      "summary_compact": "阴放七冬的雷纹老梓底板配崖雾青漆与自然鹿角霜荫窖刮成乌润灰胎，面桐底梓聚音防潮，山谷雾重立时封窖停工。",
+      "content_core": "古琴讲究阳面取桐清越、阴底取梓沉稳，九歌斫琴调漆巷最考究的便是这套雷纹梓底生漆灰胎。琴底与岳山须用阴放七冬的灵渊雷纹老梓木硬心，木面显出深褐雷电细纹，敲击脆亮如竹磬，与轻疏的灵桐面板扣合后方能聚音不散。外层灰胎则取小暑至处暑昧爽割采的九歌崖雾青漆树乳白生漆，拌入自然脱角所研极细鹿角霜，在湿阴荫窖中逐层薄刮、水砂慢磨，每道必等漆膜吃透方上新灰；一旦山谷浓雾漫入巷口，艺社立时落闩封窖停漆。成胎乌润如墨玉，贴掌微温且水气难侵，随岁月弹奏会生出温雅蛇腹细断纹。除合制九歌古琴与试弦琴身外，余胎亦供听泉吊脚竹栈群定制防潮存琴漆匣，兼作采风茶廊清脆拍板，艺社门廊更常挂生漆忌手木牌以醒生客。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "九歌调漆巷以七冬雷纹老梓配青漆鹿角灰胎",
+        "properties": [
+          "梓底深褐雷纹脆亮，漆胎乌润如玉",
+          "防潮透音不闷响，久弹现蛇腹断纹",
+          "雾重封窖停工，未干生漆忌生手触"
+        ],
+        "processing": "七冬风倒老梓开底板岳山，崖雾生漆拌自然鹿角霜入湿阴荫窖分层刮磨",
+        "applications": [
+          "配灵桐面板合斫九歌古琴与试弦琴",
+          "雕制岳山雁足、护弦琴轸与采风拍板",
+          "听泉竹栈定制避潮代存乐器漆匣"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "雷纹梓底生漆灰胎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梓底生漆胎",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "九歌鹿角漆胎",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.zhenyue_armorfelt_wool",
+      "title": "镇岳赤绒甲毡",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_zhanjia_xiubuxiang",
+      "faction_id": "sect.xihuang.chixiao_broken_armor_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "镇岳补甲巷以灵驼春褪底绒混赤原羊毛碱水擀压而成的暗红硬毡，指厚密实不沾浮沙，衬在赤铜鳞甲内里吸震隔寒，六散晶可裁一副护胸衬。",
+      "content_core": "镇岳赤绒甲毡出产于镇岳赤铜补甲巷的石槽擀坊，逢午后风小，总能闻见巷尾飘出的红泥碱水与温热湿毛气。匠人先将西漠灵驼自然春褪的细底绒与本地牧羊粗毛按三七交叠铺在苇帘上，浇淋微温红土碱液，再用胡杨木长槌趁湿反复拍打滚压七昼夜。成毡呈沉郁暗驼红，厚约半指，断口紧致扎实不见松散浮絮。将它缝作赤铜鳞甲或玄甲内衬，既能化开枪杆钝击震劲，又能隔开冬夜寒铁贴肤的刺骨冷气，汗湿之后挂在暖石墙头晒两炷香便回弹干爽，迎风一抖绝不兜沙。每年夏至镇岳晒兵季，补甲巷七家老铺照例给边关卒与过路散修免费拆洗旧毡、修补脱线毛边。游历者买料挑毡时，只管折起毡角对着日头照看，密不透亮、指甲掐过即刻复原者才是上等老擀，六散晶便能换得足裁前后护胸与双肩垫的新毡。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "镇岳赤铜补甲巷石槽擀坊制出",
+        "properties": [
+          "暗驼红厚实密毡，不沾细沙",
+          "贴甲吸卸枪棍暗震与钝劲",
+          "隔绝寒铁冰气，晒后速回弹"
+        ],
+        "processing": "灵驼春褪底绒混三成粗羊毛交铺苇帘，浇红泥碱水以胡杨木槌反复擀压七昼夜，阴凉压平定厚",
+        "applications": [
+          "缝作赤铜鳞甲与玄甲护胸内衬",
+          "裁作边关骑卒护肩垫与护膝",
+          "补缀破损战甲防磨袖口衬条"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "镇岳赤绒甲毡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤绒甲毡",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "镇岳甲毡",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.galeproof_camel_serge",
+      "title": "避风密织驼绒呢",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.tuorong_shachang_xiang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "驼绒沙氅裁缝巷双梭斜纹织就的沙褐泛银软呢，轻垂柔韧，细沙落上顺斜纹滑净，穿行大漠昼挡烈风夜锁体温，成匹验料需扯角听绷丝声。",
+      "content_core": "避风密织驼绒呢出自驼绒沙氅裁缝巷的背风纺院，木机梭声自晨光初透响到暮色沉沙。织娘精选落日负冰白峰驼春末梳下的长绒，混入微温瀚海青晶盐水纺成紧捻细纱，再于斜纹木织机上双梭密织，出机后还需以淡胡杨泪脂熏汽轻熨布边以防起球散丝。成匹呢料呈温润沙褐色，迎光可见隐约银灰绒泽，握在掌中轻柔垂顺而不硬板。披挂成沙氅迎风疾行，粗粝砾沙顺着密实斜纹一滑即落，绝不钻进领口衣缝；到了大漠昼夜温差陡降的寒宵，两层薄呢就能稳稳裹住身周暖气。寒露剪绒缝沙氅前夕，裁缝巷与关南缝氅巷皆按明价售布，北岸映波剑坪常有练剑散修来零买三尺，裁成紧束防沙袖套与束腰。买主试布时双手斜向猛扯布角，只听清脆崩弦轻响却不见丝缕错位，便是经得起三载黑风的好呢。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "驼绒沙氅裁缝巷斜纹纺院织成",
+        "properties": [
+          "沙褐泛银灰绒泽，轻柔垂顺",
+          "斜纹密织卸沙滑尘，久穿不起球",
+          "轻薄透气且稳锁大漠夜寒体温"
+        ],
+        "processing": "白峰驼长绒经淡盐水纺紧纱，双梭斜纹密织成匹，淡胡杨泪脂温汽轻熏定边防脱丝",
+        "applications": [
+          "裁制商队与修士长途防沙大氅",
+          "缝作练剑短打防风袖套与护耳",
+          "用作行囊避尘包布与帐门风帘"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "避风密织驼绒呢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "密织驼绒呢",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "避沙驼绒呢",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "title": "胡杨皮鞣避沙软革",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.yangpi_shuinang_xiang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "浸油羊皮水囊巷以枯杨老皮涩汤漫鞣的熟枣褐羊革，涂胡麻油与泪脂揉软，沾水不僵不馊、经风沙反生油光，专制水囊壶套与剑柄缠带。",
+      "content_core": "胡杨皮鞣避沙软革是浸油羊皮水囊巷的招牌熟革，整条晒皮宽巷终年弥漫着枯树皮清苦与熟胡麻油的焦香。皮匠只收绿洲羊群日常出栏的整张老皮，绝不用伤革的生石灰猛烧，而是把风倒老胡杨剥落的厚皮屑熬成浓红褐涩汤，放入阴凉陶池漫浸七旬。起池刮净内肉后，趁半潮反复揉擦温热胡麻油与枯胡杨琥珀泪脂，再挂在背阴风架上慢拉定软。成革色作温润熟枣褐，捏作一团松手即展平不留死折，遇清水浸透晒干也不发硬变脆，盛装渠水十日不生皮腥异味。商队临行常以它缝双层水囊、包驼铃引泉壶护套，落日坡陶窑水瓮村的窑工也偏爱裁其边角做大瓮封口压盖与捆绳垫皮。散修若带两散晶来挑一尺碎革，细裁成条缠在剑柄与长枪握处，沾汗愈发跟手防滑。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "浸油羊皮水囊巷陶池植鞣熟制",
+        "properties": [
+          "熟枣褐润泽，捏折无痕不发僵",
+          "亲水耐汗不馊味，干后不脆裂",
+          "久经砾沙摩擦反生柔亮油光"
+        ],
+        "processing": "出栏羊皮浸枯杨老皮浓涩汤七旬，刮净后趁潮反复揉入热胡麻油与琥珀泪脂，背阴拉软晾干",
+        "applications": [
+          "缝制大漠双层不渗羊皮水囊",
+          "包覆引泉壶套与大水瓮防磨盖",
+          "裁作剑柄防滑缠带与骑行软靴"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "胡杨皮鞣避沙软革",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "胡杨鞣软革",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "避沙羊革",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.salamander_hearth_leather",
+      "title": "石蜥复鞣耐火软革",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_shixi_hushou_gepu",
+      "faction_id": "sect.xihuang.shixi_huowan_wushe",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "丹霞崖根革铺将自然石蜥蜕与牛颈软皮借火玉细浆压合复鞣而成，呈暗朱斑纹且触手微凉，火星溅落弹滑不焦，专作炉前护手与风箱皮囊。",
+      "content_core": "石蜥复鞣耐火软革产自丹霞崖根的石蜥革护手与铁裙铺，铺门高悬一排暗朱带淡金细斑的整张软革，炉风吹过沙沙轻响。其核心绝技在于不杀一蜥，只收丹霞温炉石蜥换季自然褪下的半透明薄蜕，衬以刮薄的牧牛颈部软皮，再向隔壁丹霞赤纹火玉磨坊讨来水磨沉淀的极细火玉石浆，涂作夹层胶浆以温热石碾反复压实复鞣，最后刷一层冷榨胡麻油定柔。成品厚薄匀称，正面微凉柔滑、背面吃劲耐拉，飞溅的锻铁火星滚过革面只留一星浅白灰点，绝不焦卷穿孔。神火城百炼匠人拿它缝拉风箱护手、护腕与司炉木傀的鼓风皮囊，石蜥火腕武社的拳手也用边料缠裹指节以耐赤砂灼磨。过客验革时，店主常夹一块暗红炭渣在边角轻按三息，拍去灰烬仍柔韧无焦气方才成交。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "丹霞崖根石蜥革铺借火玉浆压制",
+        "properties": [
+          "暗朱细斑革面，触手微凉柔滑",
+          "隔绝炽炉热浪，火星弹滑不焦卷",
+          "双层复鞣耐扯拉，弯折灵活跟手"
+        ],
+        "processing": "取自然石蜥薄蜕与刮薄牛颈革，夹涂水磨赤纹火玉细浆温碾压合，阴晾后刷冷胡麻油揉柔",
+        "applications": [
+          "缝制锻炉耐灼护手与匠人围裙",
+          "制作百炼鼓风司炉木傀风箱皮囊",
+          "裁作火腕拳手护腕与赤铁钳垫皮"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "石蜥复鞣耐火软革",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石蜥耐火革",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "复鞣火革",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.salt_cured_saddle_rawhide",
+      "title": "盐霜压纹鞍革",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.saddler_stitching_corridor",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "皮匠缝鞍坊以青晶盐卤浸渍牧牛厚背皮并拍压细菱纹而成，焦糖赤褐厚韧抗碱风，于红尺分水闸桥风道阴干，专包双峰驼鞍与沙橇拉索。",
+      "content_core": "盐霜压纹鞍革出产于水驿旁的皮匠缝鞍坊，每逢春分商道校铃换鞍之际，整条弧形泥瓦回廊都挂满焦糖赤褐色的厚实皮板。匠人挑取牧牛脊背最厚实的出栏整皮，先入融化了瀚海青晶盐石的凉盐卤缸慢浸去燥，使咸卤透入纤维锁住韧劲；捞出摊在胡杨木砧上，用刻着细菱槽的红柳油槌趁潮遍拍压纹，最后挑去红尺分水闸桥下背阴多风的水槽廊阴干四旬。成革厚实挺括却不僵死，革面细密菱纹抓绳防滑，任凭大漠碱土盐霜日晒夜冻也不会干裂脱皮，承重拉扯力道惊人。星驼商队全靠它绷扎双峰木鞍、缝沙橇卸力连杆套与重驮肚带，刀客亦爱拿边条钉铜铆制厚重刀鞘。行旅若遇驼鞍开线或皮索磨毛，拿一散晶便可在缝鞍坊换一段现成的盐霜鞍革补条，当场穿麻蜡线钉牢。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "皮匠缝鞍坊借青晶盐卤压纹晾制",
+        "properties": [
+          "焦糖赤褐厚革，菱纹细密防滑",
+          "耐碱风盐霜侵蚀，久晒不脆断",
+          "抗拉承重力强，紧绷木骨不松垮"
+        ],
+        "processing": "牧牛厚背皮浸青晶盐卤缸退燥，红柳刻槽油槌拍压菱纹，悬于红尺闸桥背阴风道阴干四旬",
+        "applications": [
+          "包覆胡杨双峰驼鞍与承重肚带",
+          "制作商队沙橇卸力连杆护套皮索",
+          "铆铜钉缝制大环刀鞘与长枪挂带"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "盐霜压纹鞍革",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "盐霜鞍革",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "压纹驼鞍革",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.poplar_puppet_carving_wood",
+      "title": "枯胡杨细纹雕偶木",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_jiqiao_muou_pu",
+      "faction_id": "sect.xihuang.qianji_mortise_puppet_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "晒木场精选风倒老胡杨无疤蜜黄嫩心边料，经三冬沙埋与水蒸去性，木理致密走刀不崩茬，专刻千机木偶关节暗榫、测风木雀与提线偶头。",
+      "content_core": "枯胡杨细纹雕偶木不同于做大梁的沉重铁芯材，专挑枯胡杨晒木场上风倒老树中段无虫眼无节疤的嫩心边料。原木严禁伐活树，全凭老匠听敲音拣选，再在细沙堆里埋藏三冬去尽躁性，起沙后入大锅清水慢蒸两日、阴棚晾透。锯开后木色呈柔和浅蜜黄，年轮细密匀整，推刨下去卷出不断裂的薄纱长刨花，斜刻指节大小的双环暗榫与眼睑微纹全不崩茬。因其自重极轻且关节互磨起腻不生毛刺，神火千机木偶坊社的巧匠拿它刻袖珍测风木雀、探流沙机巧沙犬的脊骨木轴，以及镇岳关夜哨鸣镝木鸢的哨头翼骨。买主走进千机榫卯木偶铺，常能见到案头摆着擦过沙枣油的方木料块，抚之温润细腻，四散晶便能请一块掌心大的净料回去自雕印章或佩偶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "枯胡杨晒木场甄选风倒老树嫩心",
+        "properties": [
+          "浅蜜黄细密木理，走刀顺丝不崩",
+          "自重轻巧，关节久磨光洁无毛刺",
+          "三冬沙埋定性，寒燥气候不翘裂"
+        ],
+        "processing": "严循禁伐活树古约挑风倒净料，细沙埋藏三冬后清水慢蒸阴干，抹薄层沙枣油护面",
+        "applications": [
+          "雕制千机暗榫关节与提线戏偶头",
+          "削刻镇岳夜哨鸣镝木鸢翼骨哨头",
+          "制作袖珍测风木雀与探沙沙犬轴"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "枯胡杨细纹雕偶木",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "胡杨雕偶木",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "细纹胡杨木",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.xihuang.ember_aged_lantern_wood",
+      "title": "赤焰熏纹灯骨木",
+      "category": "material_ore",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.poplar_lantern_woodshop_row",
+      "faction_id": "sect.xihuang.huyang_wood_lantern_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "胡杨灯框木作排取风倒胡杨弯枝与修剪沙枣曲木，借干红柳烟慢熏十日出棕赤虎皮纹，蒸弯定弧不回弹且耐燥抗火，专雕灯骨与弯刀鞘胎。",
+      "content_core": "赤焰熏纹灯骨木是胡杨灯框木作排的独门曲材，秋分金海胡杨灯节前夕，整排十二间铺子窗外都支着热汽弯木架，满巷浮动着焦甜红柳烟香。木匠不取直干，专收风倒老胡杨自然弯弧枝干与冬春修渠剪下的银叶沙枣侧曲枝，剥皮削条后送入暖灰熏窑，借干红柳枝与关西归风送行篝火坪的陈柴余烟慢熏十日。出窑木条表面沁出棕赤交错的虎皮焰纹，纤维既收紧耐烘烤又透出淡淡焦香；再经沸水汽蒸软压入铁模定弧，冷却后弯度经年不回弹，贴近灯焰亦不易碳裂。孤烟驼铃引风灯的八角防风骨架、行客佩刀的弧形木鞘内胎，以及边关送行守夜铭牌多用此材。游历者在木作排挑料，以指腹顺弧轻抚，选那纹路连贯、轻弹有脆竹声的烟熏弯条，三散晶即可配齐一盏行囊风灯的全套榫骨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "胡杨灯框木作排借红柳烟熏弯成",
+        "properties": [
+          "棕赤虎皮烟熏纹，自带焦甜木香",
+          "热汽蒸弯定弧稳固，久用不回弹",
+          "耐灯焰烘烤与燥风，难生细裂纹"
+        ],
+        "processing": "挑风倒胡杨弯枝与修剪沙枣曲木，削条入暖灰窑以红柳烟慢熏十日，沸汽蒸软入模定弧",
+        "applications": [
+          "组装孤烟引风灯与行囊防风灯骨",
+          "刨削大漠弯刀与长剑防裂木鞘胎",
+          "刻制边关归风送行守夜铭文木牌"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤焰熏纹灯骨木",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "熏纹灯骨木",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "赤焰灯骨木",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.warmmoss_lined_frostpelt",
+      "title": "温苔夹绒御寒雪裘",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_fur_tailor_street",
+      "faction_id": "sect.beihai.wenmai_moss_insulation_sect",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "霜裘裁缝街以合规牧羊熟白皮夹缝温脉青苔绒与白绒草絮而成，滚边染醒目雪霞褐，抖雪即净且贴肤生暖，严验猎约绝不掺一寸灯狐毛皮。",
+      "content_core": "温苔夹绒御寒雪裘是北海霜裘换衬裁缝街立冬后的抢手成料，整条石街门楣挑着雪白滚褐边的试样绒片，走近能嗅到淡淡地热青苔与桦木烟气息。此料严守北海护兽古约，每一批出栏雪羊冬皮皆须经坊市核验牧籍印信，严厉拒收任何灯狐毛皮。皮匠将熟软的雪白羊皮剖薄作挡风外层，内衬夹入温脉青苔晒毡廊淘净敲松的玄冥温脉青苔绒与苍雪白绒草絮，细密绗缝成寸方菱格，最后借暖泉赤杨皮碱汤把镶边滚成醒目的雪霞褐色。披着它在白毛风里赶路，细雪落在皮面轻抖即散，内层青苔绒借体温慢慢烘出舒缓暖意，且远在百步雪雾里也能凭褐边辨出同行人影。雾泉雪桥驿站拼橇北上的游历者，常先来裁缝街花八散晶买一对夹绒护膝或靴衬，以保冰道久行脚踝不僵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "霜裘换衬裁缝街合温脉青苔绗制",
+        "properties": [
+          "雪白革面滚雪霞褐边，风雪易辨",
+          "夹层青苔绒蓬松不结块，贴肤生暖",
+          "严循护兽牧约，绝不掺灯狐毛皮"
+        ],
+        "processing": "合规雪羊皮熟软剖薄，内夹敲松的温脉青苔绒与白绒草细密绗缝，边缘以赤杨皮汤染褐",
+        "applications": [
+          "裁制北海极夜远行大氅与斗篷衬",
+          "缝作冰原长途行靴暖衬与护膝",
+          "用作雪桥驿站冰橇挡风坐垫夹层"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "温苔夹绒御寒雪裘",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "温苔雪裘",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "御寒雪绒皮",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.brine_cured_icefish_leather",
+      "title": "海盐油熟冰鱼软皮",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.kunpeng_fishskin_chart_house",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏鱼皮海图铺取渔街大冻鱼皮经粗雪盐搓腥、桦烟微熏与岩松脂揉熟的青灰亮皮，薄韧防湿且严寒不僵，专绘冰海航图与缝破冰靴帮。",
+      "content_core": "海盐油熟冰鱼软皮出自鲲鹏冰港的鱼皮海图绘刻铺，木棚二楼临海开窗，成排泛着青灰珍珠微光的薄鱼皮迎着寒风轻轻摆动。原料全取自昆布海盐长渔街日常渔获的寒海大冻鱼剥皮，绝不额外猎杀灵兽。熟皮师傅先以粗雪盐反复搓净皮下腥油，放入冰水漂净，再用冷桦木屑淡烟慢熏去潮，最后将熬化的海兽油与北溟岩松琥珀捻缝脂趁温刷匀，置在冰滑木辊上千遍碾压揉软。成品薄如厚绢却韧胜牛筋，浸在刺骨海水里泡一整日仍柔软顺折，严寒结霜时也不会绷裂掉渣。绘刻铺拿最平整的腹皮手绘冰缝航道与九钟暗礁图，卷入怀中受雪水浸润亦不晕墨；厚实的背脊皮则直供风雪钉底修靴铺缝靴帮封针脚，并给苍雪冰橇镶作避风折篷防雪边皮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "鱼皮海图绘刻铺取渔街冻鱼皮熟制",
+        "properties": [
+          "青灰微泛珠光，薄韧抗撕拉",
+          "隔水耐冻，浸冰海整日不僵脆",
+          "吃墨稳固，反复卷折不脱色起皱"
+        ],
+        "processing": "大冻鱼皮粗雪盐搓脂冰水漂净，冷桦木屑微熏后刷海兽油与岩松脂，木辊反复碾揉成软革",
+        "applications": [
+          "手绘防湿冰缝航道与九钟暗礁图",
+          "裁缝破冰水手防潮靴帮与护袖",
+          "镶作苍雪冰橇避风折篷防水护边"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "海盐油熟冰鱼软皮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "油熟冰鱼皮",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "冰鱼软皮",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.dewproof_frostsilk_brocade",
+      "title": "不湿冰蚕素缎",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostsilk_cloak_tailory",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "梅林冰蚕裁氅坊以冰莲丝空茧合吐暖冰丝织成、再过无烟木蜡微浸的月白青晕素缎，冰雾落面凝珠滚落不沾湿，轻盈锁暖，严禁摘活茧。",
+      "content_core": "不湿冰蚕素缎织自寒梅雪镇朝阳巷的梅林冰蚕裁氅坊，暖窗下织机架着月白泛淡青虹光的细绸，阳光斜照时织纹流转出微弱极光色泽。织坊恪守老规，严禁采摘未羽化的活茧，只收极光冰莲霜羽蛾破茧离去后遗落石隙的冰白空茧，与冰灯守夜庵温养的寒川吐暖冰丝合股温水慢缫，密织成平纹素缎。织毕并不急着裁衣，而是送往霜华凝脂蜡油坊巷，过一道极稀的无烟雪灯凝脂木蜡温液再冷风定面。经蜡封的缎面细腻顺滑，扑面寒雾与融雪落上去立刻收成滚珠滑落，半点不沁湿里衣；穿在剑袍或道氅最内层既轻便贴身，又能稳稳拢住丹田温气。符师也爱买寸宽余缎作玄冥暖腑避寒符的软衬布，绣入领口经冬耐洗不失灵韵。客官试料时，以茶匙泼一滴冰水在缎面，水珠圆滚走过丝毫无痕便是真品。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "梅林冰蚕裁氅坊合空茧与暖丝织成",
+        "properties": [
+          "月白透淡青虹光，触手细腻柔滑",
+          "冰雾雪水凝珠滚落，久行不沾湿",
+          "轻盈贴身锁暖气，耐洗不散灵纹"
+        ],
+        "processing": "严取已羽化冰莲丝空茧合吐暖冰丝温水合缫密织，过无烟凝脂木蜡稀液冷风定面",
+        "applications": [
+          "缝制太微与散修冬袍贴身不湿内衬",
+          "裁作玄冥暖腑避寒符随身绣衬布",
+          "用作极夜行路护颈围巾与避霜兜帽"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "不湿冰蚕素缎",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冰蚕素缎",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "不湿冰蚕丝",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.snowsilk_scroll_gauze",
+      "title": "雪蚕防潮拓卷绢",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.frostcrane_post_gallery",
+      "faction_id": "sect.beihai.hansea_stele_rubbing_clans",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "青霜鹤驿拓诗廊以空茧外层韧丝与鲲鹏冻麻交织、梅瓣雪水浆漂而成的霜白挺括生绢，受雪潮不起皱，专裱寒梅剑诗湿拓卷与鹤脚信袋。",
+      "content_core": "雪蚕防潮拓卷绢是寒梅渡书剑文士与拓碑世家离不开的文房薄绢，在青霜鹤驿拓诗廊的松木长案上总能见到成轴码放的霜白绢卷，隐约带着古梅冷香。与贴身柔软的冰蚕素缎不同，此绢专取冰莲丝空茧最外层粗韧的茧衣作经线，配以鲲鹏冰脉冻麻沤出的银灰细丝作纬线，织成略带骨力的半透明生绢，再浸入寒梅落瓣雪水浆漂洗绷框阴干。绢面挺括耐湿，覆在太古玄武碑或寒梅剑石上湿拓时稳吃松烟墨而不起毛发软，卷轴挂在雪天屋檐下历经数冬也不生霉斑卷边。寒梅暖灶茶坊的老板每逢小寒前便来裁一丈，绷作茶寮挡风防霜窗纱，透光又留住灶头暖气；旅人寄雪原鹤信时，加一散晶就能换一只拓卷绢缝成的轻质防潮信筒，拴在青霜鹤足上冒雪飞百里字迹照样干爽清晰。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "青霜鹤驿拓诗廊合空茧衣与冻麻织",
+        "properties": [
+          "霜白半透挺括有骨，隐带落梅香",
+          "经湿拓与风雪潮气不起皱不发霉",
+          "稳吃松烟墨汁，卷舒百次不毛边"
+        ],
+        "processing": "冰莲丝空茧外衣作经、冻麻细丝作纬交织生绢，浸自然落梅雪水浆漂白绷框阴干",
+        "applications": [
+          "装裱寒梅渡剑诗与玄武碑湿拓长卷",
+          "缝制雪原青霜鹤足防潮轻质信筒",
+          "绷作寒梅暖灶茶坊隔霜透光窗纱"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "雪蚕防潮拓卷绢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "防潮拓卷绢",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "雪蚕生绢",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.cangxue_flute_bone",
+      "title": "苍雪陈晾笛骨材",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangxue_bone_flute_workshop",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "苍雪骨笛乐坊依敬牲古礼收寿终老驯鹿腿管骨，埋雪灰陈晾三冬并拭白桦油呈温润象牙白，极寒吹奏不裂且清音穿雪三里，能召鹿辨路。",
+      "content_core": "苍雪陈晾笛骨材存放在苍雪骨笛马头琴乐坊的厚毡木架上，百余根洗净通膛的象牙白细管骨依粗细排开，风起时偶有低微呜咽穿过骨腔。苍雪古部严守敬牲惜命旧礼，绝不为取乐材捕杀健鹿，只收鹿群寿终老驯鹿或冻原自然遗骸的直净腿管骨。乐匠先将骨腔清净煮尽浮脂，再深埋进滑石火塘外围干爽微温的雪灰槽里慢陈三冬，令骨质水汽退尽而韧性尽存；起槽后以苍雪白桦炙皮护橇油轻拭打磨，管壁顿时泛起微黄温润玉泽。以此骨钻孔校音制成六孔短骨笛，哪怕在大雪极光垂夜滴水成冰的旷野里吹响，骨管受热气息也不会乍冷炸裂。其音清越穿透力极强，风雪中可传三里，与苍雪鹿铃雪原传讯符一鸣一应，苍雪听笛银狼听见这般熟悉清调，常会循声领着迷途橇队绕开暗冰裂隙。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "苍雪骨笛乐坊依古礼收老鹿管骨陈晾",
+        "properties": [
+          "温润象牙白薄匀管壁，坚致细腻",
+          "极寒受热息吹奏不冻裂不跑音",
+          "音色清越穿风雪三里，能应鹿狼"
+        ],
+        "processing": "只收寿终驯鹿自然遗骨清髓去脂，埋温干雪灰槽陈晾三冬，出槽拭白桦油打磨通膛",
+        "applications": [
+          "钻孔定音制作苍雪极夜雪歌骨笛",
+          "削制牧原唤鹿短哨与风雪联络笛",
+          "配作苍雪鹿铃传讯仪的应声骨哨"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪陈晾笛骨材",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "苍雪笛骨材",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "陈晾骨笛材",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.beihai.whalebone_goggle_carving_plate",
+      "title": "冰海鲸骨雕弦片",
+      "category": "material_ore",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangxue_hearth_plaque_carving_tent",
+      "faction_id": "sect.beihai.cangming_bonejade_warden_hall",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "暖庐骨雕棚以寿终星鲸骨玉薄肋边料与自然脱鹿角实心片水锯精磨而成，乳白透冷青纹，严寒贴肤不冻粘，专镂防雪盲护目片与琴码骨牌。",
+      "content_core": "冰海鲸骨雕弦片是暖庐洗儿骨牌与皮绳缝缀棚里最耐摩挲的精细片材，毡帐午后常响着冰水锯骨的轻缓沙沙声与守灯童谣。原料全部来自沧冥验骨护鲸外司依古礼请回的寿终星鲸骨玉边角薄肋，辅以苍雪霜纹驯鹿春季自然蜕落的实心角片，严禁惊扰活鲸活鹿。雕匠以冰泉水润锯慢切出铜钱厚的薄片，再蘸细河沙在温石板上磨成乳白微透冷青暗纹的光洁骨板。此骨片自带几分柔韧弹性，在极北冰原贴靠眉骨也不像冷铁那般冻粘皮肤，镂开一道窄缝穿皮绳便是孤星崖壁百货廊畅销的鲸骨护目镜，能挡极昼雪原刺目反光。苍雪乐坊的师傅亦喜用厚实角片雕作马头琴琴码与弦轴，令松脂马尾弦音色更添沉厚绵长；待新婴百日火塘洗儿礼时，长辈还会请匠人挑一片无瑕骨片，刻上雪纹与乳名挂作平安护身骨牌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "暖庐骨雕棚取寿终鲸肋与脱角磨片",
+        "properties": [
+          "乳白透冷青纹，质地致密微具韧性",
+          "严寒贴近眼睑肌肤不生冻粘刺痛",
+          "传震匀润，镂缝刻字利落不崩角"
+        ],
+        "processing": "取古礼请回的星鲸骨玉边角肋与自然脱鹿角，冰水慢锯切薄片，细河沙温石抛光定厚",
+        "applications": [
+          "镂缝穿绳制冰原防雪盲鲸骨护目镜",
+          "精雕苍雪马头琴琴码与定音弦轴",
+          "刻制火塘洗儿礼百日平安雪纹骨牌"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰海鲸骨雕弦片",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "鲸骨雕弦片",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "鲸骨护目片",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.global.chenhui_ramie_cloth",
+      "title": "青灰避尘道袍麻",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "四域坊市通销的青灰素麻，草木灰与艾水漂洗成涩面，抖袖即落山尘，裁成全套避尘行装仅十至二十二散晶，耐刮透气却不挡寒风刃气。",
+      "content_core": "晨光照过坊市裁缝案，一匹匹卷齐的青灰避尘道袍麻码在杉木架上，散着干艾草与草木灰漂洗后的爽利清气。布面呈哑光青灰，经纬麻纹挺括分明，指腹抹过去略带干爽糙感，沾了官道浮土或松针草屑，抬手轻弹两下衣摆便扑簌落净。织坊按东苍沧澜水苎麻作经、南蛮建木青绞麻作纬合织，既得江水润出的透气柔韧，又添山麻耐刮抗扯的筋骨。炼气与筑基行客进成衣铺，花十至二十二枚下品散晶便可置齐连腰带护腿的素色行装，赶山涉溪最是顺手。\n\n浆染老匠蒸煮麻胚时只用松柴灰汁与陈年艾叶浸润三昼夜，严忌滚碱猛沸，否则纱骨发硬缩水，穿不到两季便脆裂开线。此布胜在透气耐洗、挂枝不抽丝，却无护身甲胄之能，挡不住剑气直劈，入北海深冬亦须拆缝加夹新棉方能御寒。游历者挑布时可拎起布角迎光细看，经纬匀净无结疙瘩者为佳，常能顺口向裁缝打听近季四域商路布价与哪家驿道雨泥难行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东苍水苎麻与南蛮青绞麻跨城合织",
+        "properties": [
+          "哑光青灰挺括，抖袖易落尘土",
+          "透气耐刮不抽丝，透干艾草清气",
+          "忌滚碱猛煮，单层不御严寒刃气"
+        ],
+        "processing": "经纬合织成素胚后，以松柴草木灰汁和艾叶温水浸漂三昼夜，清水漂净阴干砑平",
+        "applications": [
+          "裁制四域散修平价避尘道袍行装",
+          "缝作赶山护腿、行囊布袋与腰巾",
+          "充作问心亭归乡仙人换穿素布短褐"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青灰避尘道袍麻",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "避尘道袍麻",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青灰道麻",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.global.qianzheng_sole_leather",
+      "title": "千针纳底灵革",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": "sect.global.open_hearth_roving_tinkers_fellowship",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "取老病寿终驮畜皮以胡杨涩汤慢鞣、夹层麻布合灵胶纳三十六针成厚底，深栗色带松蜡香，踏湿石碎砾稳弹防滑，可换底二次，忌近烈火。",
+      "content_core": "关市皮作坊与驿道修靴摊的案头上，常摞着一沓沓深栗色、厚如指节的千针纳底灵革。凑近一嗅，枯杨老皮鞣出的微涩木气混着松蜡焦香扑鼻而来；踩在雨后青苔石阶或碎砾官道上，只闻沉实微弹的闷响，既卸去长途震脚之苦，又不致在斜坡打滑。皮坊严守古例，绝不活杀生灵取皮，只收四域驿站与牧户老病寿终的耕牛、驮驼厚皮，浸入枯胡杨老皮熬成的红褐涩汤慢鞣一月，再叠压七层粗麻袼褙，夹缝薄抹百脉合缝灵胶，最后由鞋匠按方寸三十六针的密距拿蜡线反复抽紧纳实。\n\n穿旧的革底磨薄后不必整靴丢弃，交予沿途游匠或北海风雪钉底修靴铺，撬开旧边缝换贴新底或加铆防滑冰钉即可续行万里，一张好底至多翻修两次。唯独切忌雨湿后贴着铁匠炉或旺炭猛烤，火气过猛会令夹层灵胶发脆开裂，穿回阴干处塞满干稻草慢慢吸湿才最养革。赶路修士进关市添置靴底，常捏起边口看针脚是否深陷成槽，免得买到虚纳几针的次货。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "四域关市皮坊与游匠盟合制厚底革",
+        "properties": [
+          "深栗厚实微弹，雨石碎砾防滑卸震",
+          "涉溪踏雪不渗湿，可翻新换底两次",
+          "绝不活杀取皮，严忌旺炭烈火急烤"
+        ],
+        "processing": "寿终驮畜皮入胡杨老皮涩汤慢鞣一月，叠夹七层麻布薄涂灵胶，方寸三十六针蜡线纳实",
+        "applications": [
+          "缝作万里驿道登山靴与行脚草履厚底",
+          "北海钉底修靴铺加铆冰爪的稳固底胚",
+          "裁切边料制剑鞘护口与背篓防磨垫片"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.global.four_realm_passes_markets",
+          "loc.beihai.blizzard_cobbler_row"
+        ],
+        "factions": [
+          "sect.global.open_hearth_roving_tinkers_fellowship"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "千针纳底灵革",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "纳底灵革",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "千针鞋底革",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.global.suqing_underlining_linen",
+      "title": "素青贴身葛纱",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.global.four_sacred_mountains_cloud_passes",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 56,
+      "realm_visibility": 0,
+      "summary_compact": "四圣神山麓嫩葛藤经淘米水晒漂织成的素青细纱，贴肤凉滑吸汗且不起灵气杂电，专裁道袍里衬与袖口暗袋，防刮符墨，忌猛碱搓揉。",
+      "content_core": "夏末晴午，四圣神山脚下的鹅卵石溪滩常铺开一长排素青贴身葛纱。刚经淘米水浸漂的细纱被日头晒得泛起淡淡青白润光，风吹过时发出细碎清爽的沙沙声，凑近能嗅到鲜草晒透后的温和谷气。山民只割取二年生山葛藤中段柔韧嫩皮，刮青沤水后抽成细如蚕丝的素线，上细齿竹筘缓织而成。贴在颈侧与手腕间凉滑不粘汗，外披青灰道袍麻时内柔外刚，连走三日暑道也不闷出湿疹。\n\n对炼气、筑基修士而言，此纱另有一桩不起眼却极贴心的好处：葛纤维性平不聚杂气，缝作道袍袖口暗袋或贴身符囊，久揣朱砂符纸与传信玉简既不擦花墨纹，也不会因衣料摩擦惊扰符面灵韵。就连常年隐于市井的巡天微服使，也喜在素青葛纱袖衬暗针缀藏那截淡青星穗。不过葛纱质薄娇贵，碰上山林荆棘极易勾破，浆洗时只能用温清水轻揉，一沾浓皂碱水便发黄变脆。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "四圣神山麓溪滩漂晒山葛嫩藤细纱",
+        "properties": [
+          "素青微透凉滑，贴肤吸汗不闷热",
+          "纤维性平不聚杂气，揣符不擦花墨纹",
+          "质薄易勾荆棘，忌浓碱皂水重搓"
+        ],
+        "processing": "采二年生山葛嫩皮刮青沤丝，入细竹筘织纱，以淘米水在卵石滩日晒露漂七日定色",
+        "applications": [
+          "裁作道袍领口、袖口贴身里衬与暗袋",
+          "缝制夏日打坐单衫与护腕吸汗内巾",
+          "大河客船平价供应候渡行客擦汗葛巾"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.global.four_sacred_mountains_cloud_passes",
+          "loc.global.four_heavenly_rivers_ferries"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "素青贴身葛纱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "贴身葛纱",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "素青葛布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.global.songla_rain_binding_twine",
+      "title": "松蜡固缝衣线",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": null,
+      "faction_id": "sect.global.relic_cedar_homeward_couriers",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "漂白双股麻线三过松脂蜂蜡温锅并掺少许封阵素玉粉，蜜琥珀色带松仁香，补袍缝靴遇雨不渗不烂，且能稳接基础避雨纹，忌缝火炉围裙。",
+      "content_core": "行脚游侠与四域货郎的针线包里，总少不了一轴蜜琥珀色的松蜡固缝衣线。扯出半尺在掌心拉直，线身油亮顺滑，透出清脆松仁与陈蜂蜡的暖香，穿过弯针与骨锥毫不毛糙起絮，抽紧落扣时会崩出一声利落轻响。制线铺将漂净的双股细麻芯依次三过文火蜡锅，锅内融着古松自渗明脂、老巢蜂蜡与一撮细研封阵素玉粉，冷却抹匀后便成粗细两号：细号专供成衣铺织补剑气划破的道袍下摆，粗号则用来拉紧千针纳底灵革与寄囊归信义驿社的远行油布信袋。\n\n因为蜡层里嵌了微末素玉粉，裁缝顺着补丁线迹重描基础避尘避雨纹时，灵墨能稳稳咬住针脚而不顺线眼散开，沿海散修更爱先拿它锁牢袖口衣边再贴听涛避潮固衣符。平日一轴仅售两三枚铜钱或半枚散晶，极便野宿篝火旁亲手补衣；唯独不可用来缝制丹炉锻坊的高温皮裙，受明火近炙蜡衣便会化滑脱扣。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "四域线铺与寄囊义驿社通制蜡麻线",
+        "properties": [
+          "蜜琥珀色油亮顺滑，穿针拉扣不毛糙",
+          "渗水不烂线，稳接避尘避雨基础附纹",
+          "遇明火高温化蜡脱扣，忌缝炉前围裙"
+        ],
+        "processing": "双股漂麻三过松脂、老蜂蜡与微量封阵素玉粉混融温锅，冷风拉直压匀分粗细两号绕轴",
+        "applications": [
+          "坊市裁缝铺旧法袍精工织补与锁边",
+          "穿缝千针纳底灵革与远行油布信囊",
+          "散修野宿自补衣袍行囊的随身线轴"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "松蜡固缝衣线",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "松蜡衣线",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "固缝蜡线",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.waihai.chaoxiang_mermaid_silk",
+      "title": "潮镜素白鲛绡",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.waihai.dongming_outer_tide_market",
+      "faction_id": "sect.waihai.tide_market_shell_tally_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "东溟潮信海市所织珠雾素白海绡，合海莲丝与礁贝自然遗落足丝成匹，水珠过面即滚，裁作避浪潜行衣料，忌沾船底火油铁锈与炭火烘烤。",
+      "content_core": "逢朔望平潮五日窗期，东溟龙宫外海潮信海市的贝灯木棚下，常悬着一匹匹垂若薄雾的潮镜素白鲛绡。原绡在白昼里呈温润珠白，入夜映着油灯便流转一抹极淡的银青水光，捏在指间凉滑轻盈，鼻端隐隐浮动着海莲清芳与微咸潮气。世俗话本常误传鲛绡须泣泪强取，其实外海织匠从不伤及任何海中生灵，只采东溟潮镜海莲的柔韧茎丝，混入浅礁古贝退潮自然脱落的银白旧足丝，趁落潮月夜在珊瑚滚轴上反复轧压成布。\n\n泼一瓢咸海水在绡面上，水珠立刻凝成碎银滚落不留湿痕，是以龙宫器坊专取此绡配百脉合缝灵胶封针，裁成大名鼎鼎的潮镜避浪绡；外海远航股帮也常凭贝筹合购整匹，分给潜礁修船与探沉碑的水手裁作避雾罩衫。此绡极爱洁净，最怕蹭上舱底火油、铁锈或近炭火急烘，归港后以淡水冲净盐霜挂在背阴穿堂风里阴干，穿用十载仍柔白如初。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "东溟潮信海市与潮信镜环礁水织坊",
+        "properties": [
+          "珠白半透映灯泛银青，凉滑泄水不湿",
+          "合海莲茎丝与自然落贝丝，绝不伤灵",
+          "忌船底火油铁锈与炭烤，须淡水阴干"
+        ],
+        "processing": "潮镜海莲茎丝配退潮拾得古贝足丝漂盐绞线，落潮月夜置珊瑚滚轴慢轧定光",
+        "applications": [
+          "东溟器坊裁制潮镜避浪绡的核心原绡",
+          "外海远航潜礁手缝制避雾防潮轻罩衫",
+          "海市船队包护怕潮药囊与海兽图册"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market",
+          "secret.waihai.dongming_tide_mirror_atoll"
+        ],
+        "factions": [
+          "sect.waihai.tide_market_shell_tally_league"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "潮镜素白鲛绡",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "素白鲛绡",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "潮镜鲛绡",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.waihai.juhai_tung_canvas",
+      "title": "极海桐油抗风帆布",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": "sect.waihai.lantern_haven_hullwright_syndicate",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 1,
+      "summary_compact": "极海避风港补帆帮主制橄榄赭厚斜纹帆布，粗麻胚双浸环礁海桐油并以玉贻遗落足丝锁边，顶冻浪疾风不裂，雨夜补帆六至十五散晶。",
+      "content_core": "极海渔灯避风港的玄岩长堤上，哪怕阴雾压顶，竹架间仍绷满一幅幅橄榄赭色的极海桐油抗风帆布。布体是厚实紧绷的人字斜纹，指节扣上去邦邦作响，清冽的冷榨海桐油气味混着淡淡烟松焦香直透鼻腔。港内定雾护泊阵稳住潮湿海风，令新刷过两道极海环礁防蚀桐藤冷榨油的粗冻麻胚能匀透收干，既不发硬龟裂，也不惧严寒冻雨。老船娘蹲在石阶旁拾起辨温候潮玉贻退潮遗落的金黄旧足丝，细细捻成腊线锁死帆耳与拉索边缘，泡在咸海里三年照旧柔韧不腐。\n\n远洋海船扯起此帆闯入外海飓浪，风灌满肚时发出低沉鼓响却绝不顺纹崩裂，还能顺带替甲板挡去大半横扫咸雪。极海渔灯修坞补帆帮明码标价，雨夜抢修破帆只收六至十五枚散晶，遇风暴损船更准赊工抵偿。海客收帆入舱时须记住老规矩：趁湿卷捆前务必撒一层细碎干贝壳灰隔面，否则油层粘连，下回升帆极难扯展。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "极海渔灯避风港修坞补帆帮玄岩晾堤",
+        "properties": [
+          "橄榄赭厚斜纹，疾风冻浪兜风不裂",
+          "双浸海桐油防咸腐，玉贻足丝锁边耐泡",
+          "湿收须撒贝灰防粘，分量沉重不合贴身衣"
+        ],
+        "processing": "粗冻麻织人字斜纹胚，双浸环礁桐藤冷榨油于护泊阵风下晾干，金黄玉贻足丝锁帆耳",
+        "applications": [
+          "缝制外海远洋海船主帆与抗飓副帆",
+          "裁作甲板挡浪风篷与云舟寒海护舱帘",
+          "边角料缝补水手防风披肩与缆绳护套"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven"
+        ],
+        "factions": [
+          "sect.waihai.lantern_haven_hullwright_syndicate"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "极海桐油抗风帆布",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "极海桐油帆布",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "抗风海帆布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.waihai.xingwang_luminous_gauze",
+      "title": "孤岛织光防雾网纱",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": "sect.waihai.starweb_net_weaving_guild",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 2,
+      "summary_compact": "望星孤岛织光社以星藻丝合潮蟹蜕甲银粉织就的银靛镂空网纱，浓雾夜浮针尖微芒辨航三十步而不刺眼，可按孤岛旧例以清茶淡米易换。",
+      "content_core": "望星孤岛织网秘湾的木棚里，垂挂着一幅幅银靛相间的孤岛织光防雾网纱。白日看它不过是眼孔细密的轻疏纱网，指尖摩挲带一点干爽微凉的丝铁声，飘着海藻晒盐与星萼茶的清苦余香；可一旦黄昏浓雾漫过礁石，纱格交结处便自动浮出针尖大小的淡银星芒，恰如沉水碎星。孤岛星网织光互助社以秘湾发光细藻抽丝为骨，再将望星孤岛织光潮蟹换壳时捧来换取甘水的完整银甲细研成末，蘸海胶揉进经纬交点，丝芒恰好与孤岛织光校时避雾阵同频共振。\n\n夜航船只将它蒙在织光星网引航灯外作灯罩，或绷在船首桅杆与瞭望斗篷帽檐，大雾中三十步内立辨同船帆索与礁标位置，偏生柔光不刺夜眼。外海过客不必高价竞买，只要守望星孤岛换茶规矩，在卵石湾奉上清正新茶或干爽稻米，便能平价换得小幅防雾纱。切忌用浑浊淡水搓洗，泥浆糊住银甲微孔便会失光，且纱眼疏松不可充作承重帆布。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "望星孤岛织网秘湾星网织光互助社",
+        "properties": [
+          "银靛细密镂空，浓雾浮针尖星芒辨航",
+          "柔光不刺夜眼，与孤岛避雾阵星纹同频",
+          "忌浊淡水洗糊银孔，疏网不承重风拉扯"
+        ],
+        "processing": "秘湾发光海藻抽丝织疏网，将潮蟹自然蜕甲研银粉合清海胶轻揉入网结晾透",
+        "applications": [
+          "蒙制织光星网引航灯透雾灯罩",
+          "裁作夜航瞭望防雾面纱与船首标旗",
+          "海客换茶带回内陆作书斋夜读防虫纱帘"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.starroad_exile_stargazing_isle",
+          "secret.waihai.stargazer_net_star_cove"
+        ],
+        "factions": [
+          "sect.waihai.starweb_net_weaving_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "孤岛织光防雾网纱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "织光防雾纱",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "孤岛星网纱",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.waihai.xingou_salt_stormcloth",
+      "title": "星鸥晒盐避浪油布",
+      "category": "material_ore",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": "sect.waihai.stargull_saltchart_merchant_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 1,
+      "summary_compact": "星鸥屿盐货商帮以海茴香草油卤浸双层紧麻并热石压晶而成的沙白油布，折起清脆带干盐香，包海图护货防浪不霉，忌冷硬死折。",
+      "content_core": "晴风掠过外海近洋群岛的阶梯晒盐坪，一块块晒得暖沙白、表面闪着细碎盐晶光泽的星鸥晒盐避浪油布平铺在石台上。提起来一折，布面发出清脆似厚笺的咔啦声，透出干海盐与星鸥盐拱海茴香草的洁净草辛气，船舱里的湿腥味沾它一裹顿时散去大半。星鸥屿晒图盐货商帮专取双层紧织细麻胚，浸入熬透海茴香草油的浓矿盐卤，趁半干时用火炭烘热的平底珊瑚石来回压烫，让极细的盐琉璃微晶嵌死布纹空隙，泼上整桶海水也渗不进里层半分。\n\n迷雾礁校盘领航船帮最认这块布，出海前总按尺买回裁作海图防水筒套、磁坠包巾与挡浪雨氅；手巧船工也会拿裁剩的边角油布替极海雾潮引航浮灯木鲤补做防浪护翼。此布在暖洋行船能用五七年不生霉斑，唯独驶入北海冰海后会随严寒发硬，折收前须先在炉灶边烤软片刻，切莫生掰硬折留下裂痕。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "外海近洋群岛星鸥屿晒盐坪商帮工坊",
+        "properties": [
+          "暖沙白嵌细盐晶，折声清脆泼水不透",
+          "带海茴香草辛气，护海图干粮防霉防蛀",
+          "严寒低温易发硬，折收须先微温防裂痕"
+        ],
+        "processing": "双层紧织麻胚浸入海茴香草油浓盐卤，趁半干以微热平珊瑚石压烫令细盐晶封实布纹",
+        "applications": [
+          "领航船帮裁制海图防水筒套与磁坠包布",
+          "缝作近海航船避浪雨氅与货舱苫布",
+          "边角料剪作浮灯木鲤水傀防浪护翼"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles"
+        ],
+        "factions": [
+          "sect.waihai.stargull_saltchart_merchant_guild"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鸥晒盐避浪油布",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒盐避浪油布",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星鸥盐油布",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "title": "瑶池衔露仙羽纱",
+      "category": "material_ore",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 3,
+      "summary_compact": "仅拾素锦鹇与玉羽鹤冬春自然换羽绒丝、配星露清蒸合纺的月白青晕薄纱，轻若山岚带玉兰雪香，稳劫后燥气，归乡前须存问心亭。",
+      "content_core": "冬末春初的晨岚漫过润脉司凝露坊石栏与云渡迎新茶街司花棚，扫阶女官拎着细竹篮轻步拾起地砖与花盆边自然褪落的银纹细绒，这正是织就瑶池衔露仙羽纱的唯一源头。中天织艺严禁惊扰瑞禽活拔一羽，唯取瑶池衔露素锦鹇与护盆栖花玉羽鹤按节气自落的长尾细绒，以星池清露文火轻蒸去浮尘，再混入云竹嫩丝纺成月白泛极淡青晕的轻纱。托在掌心轻得不觉分量，衣袖垂落自带一缕冷玉兰与温雪涧的清香。\n\n刚渡劫登临仙界的新客常余几分雷火浮躁，在青霄仙域百艺讲坛以手艺心得或故土茶方换得半匹裁成单袍披肩，坐于高台听道时便觉寒暑自平、心脉渐安。此纱本为雅服轻绸，毫无硬甲御刃之效，且老仙若想下昆仑回乡探亲，行至半山问心亭西偏木阁必先解下仙羽纱袍挂牌寄存，改着凡间青布短褐，守住云渡不惊的素朴雅约，绝不携九霄云光惊扰市井百姓。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "中天润脉司与云渡司花棚自然落羽合纺",
+        "properties": [
+          "月白流转淡青晕，轻若晨岚带玉兰冷香",
+          "调和云台寒暑、平缓初登仙界浮躁气脉",
+          "仅拾自然换羽严禁活拔，无护身甲胄之效"
+        ],
+        "processing": "拾取素锦鹇与玉羽鹤冬春自然落绒，星池清露隔水微蒸去尘，合细云竹丝捻纱慢织",
+        "applications": [
+          "青霄百艺讲坛易物裁制静修单袍与披肩",
+          "包裹名宿手抄丹方与云渡新仙故土花签",
+          "寒季云阶夜值护颈轻巾（下凡前须寄存）"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street",
+          "loc.zhongtian.kunlun_wenxinting_stele_terrace"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "瑶池衔露仙羽纱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "瑶池仙羽纱",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "衔露羽纱",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "title": "青霄霁岚云纱",
+      "category": "material_ore",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 3,
+      "summary_compact": "观星青云竹嫩瓤经星池雾露浸抽、以凝云仙晶化水定浆而成的霁青素云纱，防潮辟蠹不沾云湿，充作录阁卷套与云台常服，忌染重矿砂。",
+      "content_core": "青霄风铃古壑外坡常有新织的青霄霁岚云纱迎风晾在石栏间。布色是雨过初晴时的浅天青，若高空岚雾将浓，纱面便悄然沉出半分素灰，悬在檐下就能顺眼预知云候。与借瑞禽落羽纺成的羽纱不同，此纱纯出草木清韵：取观星颁历青云竹伐旧留新时剥下的嫩白竹瓤，置星池雾露里浸漂抽出韧丝，织成素胚后再过一道青霄凝云仙晶化开的清浆水，晒透便带松针与旧书卷交融的清凉草木香，垂顺挺括，坐久也不起折皱。\n\n万象录阁外阁最常采此纱裁作手抄古籍函套与星图防潮包巾，高空湿岚浸不进纸页，书蠹也远远避开；三十六云玉论道台摆设茶席，也多铺一方霁岚云纱作桌巾与坐垫罩，既柔化群修聚谈时的零星灵压，又添素雅山气。新仙在云渡百味风物集凭几枚星筹便可换裁常服，但切忌用浓重矿朱砂硬染或浸入浊泥江水，污浆闭塞竹丝气孔后纱色便黯涩失润。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "青霄云台与观星青云竹林雾露织坊",
+        "properties": [
+          "浅霁青随云候微暗，垂顺挺括不易折皱",
+          "避潮辟蠹带松卷清香，柔化席间杂灵压",
+          "忌重矿砂浓染与浊泥浸泡，污塞即失润"
+        ],
+        "processing": "取观星青云竹嫩瓤星露浸漂抽丝成胚，过青霄凝云仙晶清浆水定型，高台清风晾透",
+        "applications": [
+          "万象录阁裁制手抄典籍函套与星图包巾",
+          "三十六云玉论道台茶席避露桌布与坐罩",
+          "云渡仙坊星筹平换裁制新仙透气常服"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄霁岚云纱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "霁岚云纱",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青霄云纱",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.zhongtian.youdu_suyi_plain_silk",
+      "title": "幽都素衣平绢",
+      "category": "material_ore",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.youming_zhaoxin_mirror_lake",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 1,
+      "summary_compact": "幽都素殿织机所出暖骨白哑光平绢，浸过忘川晚霞彼岸花温露再经银炭焙柔，暖手无阴寒气，专裁灯吏巡夜使素袍与温魂囊，忌污秽血烟。",
+      "content_core": "昆仑地底银星穹顶下，幽都素殿旁侧的织房长年响着平缓沉稳的木梭声，织出的便是幽都素衣平绢。世人未曾到过地府，每每误以为幽冥绢帛定是惨白冰凉的丧葬冷缎；其实平绢展在暖灯下呈柔和暖骨白，全无刺眼浮光，抚上去软厚如晒透日头的棉绒，缕缕散着微甜晚霞彼岸花露与干艾草的安神暖气。织工用未漂染的野蚕素丝织密，浸入忘川晚霞彼岸花瓣蒸出的温露，再架在无烟银炭盆上慢焙收干，绝不借寒泉冷浆图光亮。\n\n幽都司命麾下每日申时剪芯添油的素衣灯吏，与提灯巡查人间的地府巡夜使，所着一色平朴素袍皆由此绢裁成，行于惊惶新魂身前既不张扬官威，也不会令人心生惧意。巡夜使破除邪修拘魂坛时，更将平绢絮满花露棉缝作素绸温囊，轻收惊散残魂安稳送回初歇驿。平绢只守安神护暖一途，不具刀枪不入的战甲威能，若染上邪坛秽烟血垢，须及时回镜湖清水洗净重浸花露方复温润。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "昆仑地底幽都素殿侧廊银炭织房",
+        "properties": [
+          "暖骨白哑光不炫目，触手软厚如晒暖棉绒",
+          "浸晚霞彼岸花温露，稳抚惊散魂缕散阴寒",
+          "重安神不具战甲护体，沾秽烟须清水重浸"
+        ],
+        "processing": "本色野蚕丝密织素胚，温浸晚霞彼岸花瓣蒸露与淡艾汤，架无烟银炭盆缓焙柔顺",
+        "applications": [
+          "裁制幽都素衣灯吏与巡夜使日常素袍",
+          "内絮花露棉缝制巡夜使收护残魂素绸温囊",
+          "照心镜湖案卷阁装裱沉冤平反水纹卷轴"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.youming_zhaoxin_mirror_lake",
+          "loc.zhongtian.wangchuan_first_ferry_station"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽都素衣平绢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "幽都素绢",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "素衣平绢",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ore.zhongtian.wangchuan_qingsu_linen",
+      "title": "忘川暖炭净魂绢",
+      "category": "material_ore",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_first_ferry_station",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 1,
+      "summary_compact": "忘川首驿炙巾房以粗桑绵混素绢、经清尘茶嫩叶艾汤漂洗并常焙银炭的麦白松软绢布，持暖两时辰拂去病药泥尘而不抹记忆，供渡舟披巾净巾。",
+      "content_core": "跨入忘川十驿首驿的素木门廊，迎面先闻炙巾房与码岸焙衣棚飘出的暖炭艾叶清香，全无传闻中的幽冥森寒。竹架上蓬松搭着一条条本色麦白的忘川暖炭净魂绢，混纺了粗梳桑绵与本色绢丝，织目比幽都素衣平绢更疏软厚实，一离炭架便能把柔和暖意锁在布纹里足足两个时辰。织成后须入清泉温煮忘川清尘茶嫩叶与干艾草漂洗，既去浮尘又留淡淡草木茶香，绝不含半分洗抹生前记忆的霸道药性。\n\n初歇驿姑量足赠完软蒲草履，便会拧一条微温净魂绢替新魂轻轻拭去衣襟上的久病苦药味、沙场硝灰或风雪泥渍；每班乌木渡舟开船前，助渡童子亦抱齐烘暖的大幅披巾铺进船舱，披在老弱伤卒与赤足幼童肩头御挡银江水寒。若是百载无人认领的旧香囊、断簪要入归花葬匣长眠，司吏也会先拿一方新焙净魂绢妥帖包好再落土封匣。此绢纯为敬礼送暖，从不用作捆缚或催促任何亡灵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "origin": "忘川十驿首驿炙巾房与前五驿焙衣棚",
+        "properties": [
+          "本色麦白松软厚实，离炭架持暖两个时辰",
+          "清尘茶艾水漂洗，拭病气硝灰而不抹记忆",
+          "纯作送暖洁衣礼布，严禁用于缚魂催行"
+        ],
+        "processing": "粗梳桑绵混本色绢丝疏织，入忘川清尘茶嫩叶与艾草温汤漂净，常架无烟银炭长焙",
+        "applications": [
+          "初歇驿艾水净巾与软编蒲草履内衬布",
+          "前五驿渡舟老弱伤卒御寒棉绢大披巾",
+          "百载无主旧信物入归花葬匣的妥帖包绢"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_first_ferry_station",
+          "loc.zhongtian.wangchuan_qingchen_teahouse"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B14_material_ore",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "忘川暖炭净魂绢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "忘川净魂绢",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "暖炭素绢",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "ore.dongcang.zhixia_yunjin_silk",
+      "dst": "loc.dongcang.zhixia_silk_dye_lane",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "织霞云锦丝于织霞丝巷临水高架缫染阴晾而成"
+    },
+    {
+      "src": "ore.dongcang.zhixia_yunjin_silk",
+      "dst": "herb.dongcang.zhixia_waterbank_mulberry",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "春蚕唯食织霞湖岸柔丝桑方吐天然避雾紧丝"
+    },
+    {
+      "src": "ore.dongcang.zhixia_yunjin_silk",
+      "dst": "loc.dongcang.baihong_yunshang_tailor_court",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "直供西巷云裳裁衣铺裁制避潮内衬与合卺霞绸"
+    },
+    {
+      "src": "ore.dongcang.zhixia_yunjin_silk",
+      "dst": "custom.dongcang.xiaoman_huafang_waterwheel_silk",
+      "rel": "seasonal_echo",
+      "weight": 0.85,
+      "note": "小满运河埠踏响水车温水缫出当年头缕霞丝"
+    },
+    {
+      "src": "ore.dongcang.zhixia_yunjin_silk",
+      "dst": "economy.dongcang.qinglian_polder_hut_tenancy",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "春茧丰歉牵动东苍法袍桑丝避潮衬裁制行价"
+    },
+    {
+      "src": "ore.dongcang.yunshang_gui_brocade",
+      "dst": "loc.dongcang.qingxi_biaohua_zhuangchi_fang",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "锦绫装池坊常年备有秋露桂香绫托裱旧画舆图"
+    },
+    {
+      "src": "ore.dongcang.yunshang_gui_brocade",
+      "dst": "herb.dongcang.yunshang_huaxiang_osmanthus",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "须采云裳秋露丹桂头道冷蒸露方能熏出长久清香"
+    },
+    {
+      "src": "ore.dongcang.yunshang_gui_brocade",
+      "dst": "treasure.dongcang.yunshang_qingxin_silk_lantern",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "上等桂香薄绫蒙作云裳倾心琉璃宫灯透气香纱"
+    },
+    {
+      "src": "ore.dongcang.yunshang_gui_brocade",
+      "dst": "custom.dongcang.folk_bailu_osmanthus_brew",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "白露摇桂蒸露时同步扫刷秋绫借河风阴晾定香"
+    },
+    {
+      "src": "ore.dongcang.yunshang_gui_brocade",
+      "dst": "loc.dongcang.water_stage_canal_market",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "裁边桂香绫帕常在临水古戏台水市售予听曲茶客"
+    },
+    {
+      "src": "ore.dongcang.canglan_ramie_linen",
+      "dst": "loc.dongcang.chenlu_fish_pontoon_market",
+      "rel": "located_in",
+      "weight": 0.88,
+      "note": "晨露水市鱼鲜坊早市兼售沧澜青麻夏布与捆书带"
+    },
+    {
+      "src": "ore.dongcang.canglan_ramie_linen",
+      "dst": "herb.dongcang.zhuqiao_water_ramie",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "全赖沧澜青骨水苎麻三茬嫩茎浸水愈紧之性"
+    },
+    {
+      "src": "ore.dongcang.canglan_ramie_linen",
+      "dst": "loc.dongcang.baihong_yunshang_tailor_court",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "供给西巷云裳裁衣铺缝作剑修夏袍与护腕里布"
+    },
+    {
+      "src": "ore.dongcang.canglan_ramie_linen",
+      "dst": "loc.dongcang.water_stage_canal_market",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "夏布成匹顺运河乌篷流向临水戏台水市与茶舫"
+    },
+    {
+      "src": "ore.dongcang.canglan_ramie_linen",
+      "dst": "economy.dongcang.qinglian_polder_hut_tenancy",
+      "rel": "ripples_to",
+      "weight": 0.74,
+      "note": "三茬苎麻丰收稳住圩田散修夏衫与护腕裁补行价"
+    },
+    {
+      "src": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "dst": "loc.dongcang.youzhu_raincoat_shed",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "油竹蓑笠棚长檐下专责熬油刷纸并阴晾九日"
+    },
+    {
+      "src": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "dst": "herb.dongcang.qingzhu_shatan_paperbark",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以青溪白皮楮树嫩内皮合宣竹浆抄出不断筋厚胚"
+    },
+    {
+      "src": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "dst": "treasure.dongcang.bailu_mist_sword_umbrella",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "为白鹭烟波剑骨伞提供暴雨不渗的琥珀韧纸伞面"
+    },
+    {
+      "src": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "dst": "custom.dongcang.rite_paper_umbrella_farewell",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "白鹭古渡纸伞折柳送归礼必撑青竹熟桐油伞赴岸"
+    },
+    {
+      "src": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "dst": "loc.dongcang.qingxi_dushu_stone_bridge",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "秋试涨水时渡书三孔桥脚行用油伞纸包扎护卷"
+    },
+    {
+      "src": "ore.dongcang.youzhu_amber_tung_oil",
+      "dst": "loc.dongcang.youzhu_raincoat_shed",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "油竹蓑笠棚陶缸灶坑终年文火熬炼碎玉溪熟桐油"
+    },
+    {
+      "src": "ore.dongcang.youzhu_amber_tung_oil",
+      "dst": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "rel": "produces",
+      "weight": 0.92,
+      "note": "熟桐油连刷三道方使楮竹胚纸成防水明珀伞纸"
+    },
+    {
+      "src": "ore.dongcang.youzhu_amber_tung_oil",
+      "dst": "loc.dongcang.tingtao_tongyou_slipway",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "大坛熟桐油运往听涛桐油捻船坡配石灰捻实舟缝"
+    },
+    {
+      "src": "ore.dongcang.youzhu_amber_tung_oil",
+      "dst": "custom.dongcang.folk_daxue_hearth_sword_talk",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "大雪夜剑客购熟桐油兑松脂赴白虹擦拭保养寒鞘"
+    },
+    {
+      "src": "ore.dongcang.youzhu_amber_tung_oil",
+      "dst": "loc.dongcang.qingxi_scholar_inn_lane",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "寒士青灯栈入冬采买熟桐油擦护廊下防风灯骨"
+    },
+    {
+      "src": "ore.dongcang.qingming_scabbard_sandalwood",
+      "dst": "loc.dongcang.baihong_camphor_sheath_yard",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "香樟木鞘工坊巷窑窖阴干并细刨青冥墨纹鞘檀"
+    },
+    {
+      "src": "ore.dongcang.qingming_scabbard_sandalwood",
+      "dst": "sect.dongcang.camphor_scabbard_sword_lodge",
+      "rel": "produces",
+      "weight": 0.9,
+      "note": "藏锋庐弟子亲刨墨纹鞘檀体悟先学收锋剑心"
+    },
+    {
+      "src": "ore.dongcang.qingming_scabbard_sandalwood",
+      "dst": "treasure.dongcang.baihong_trial_scabbard",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "内槽定宽与测手温规矩同白虹试锋寒铜鞘相承"
+    },
+    {
+      "src": "ore.dongcang.qingming_scabbard_sandalwood",
+      "dst": "custom.dongcang.folk_daxue_hearth_sword_talk",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "大雪围炭论剑夜老匠常赠清油养护墨纹木鞘"
+    },
+    {
+      "src": "ore.dongcang.qingming_scabbard_sandalwood",
+      "dst": "loc.dongcang.qingxi_biaohua_zhuangchi_fang",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "刨余紫檀边料转供锦绫装池坊车制立轴卷头"
+    },
+    {
+      "src": "ore.dongcang.baihong_camphor_sheath_core",
+      "dst": "herb.dongcang.baihong_xiangzhang_timber",
+      "rel": "hinges_on",
+      "weight": 0.94,
+      "note": "取白虹阴沉香樟木顺纹劈薄贴麻压制成护锋胎"
+    },
+    {
+      "src": "ore.dongcang.baihong_camphor_sheath_core",
+      "dst": "loc.dongcang.baihong_camphor_sheath_yard",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "工坊巷以鱼鳔胶压合双瓣樟胎专治梅雨剑鞘胀口"
+    },
+    {
+      "src": "ore.dongcang.baihong_camphor_sheath_core",
+      "dst": "loc.dongcang.qingxi_camphor_bookcase_lane",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "直供樟木书匣坊拼制避蠹防潮的藏卷书匣胎板"
+    },
+    {
+      "src": "ore.dongcang.baihong_camphor_sheath_core",
+      "dst": "custom.dongcang.folk_liqiu_sword_fair_scales",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "立秋白虹剑市巷口五文零卖护锋樟胎边角垫木"
+    },
+    {
+      "src": "ore.dongcang.baihong_camphor_sheath_core",
+      "dst": "loc.dongcang.qingxi_dushu_stone_bridge",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "樟胎防潮匣随渡书三孔桥乌篷护送秋试古卷"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "ore.nanman.star_butterfly_silk",
+      "rel": "expands",
+      "weight": 0.92,
+      "note": "以织梦灵丝合股月纹空茧再经矿彩媒染成衣锦料"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "beast.nanman.zhixing_moon_silk_moth",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "严守只拾月纹桑雪丝蛾羽化空茧绝不煮活茧古约"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "loc.nanman.zhixing_empty_cocoon_wash_weir",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "空茧漂丝石堰冷泉漂洗银苔熏干方得净亮星丝"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "loc.nanman.caiyun_mineral_dye_courtyard",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "入五色矿彩织锦院温汤媒染裁制花街避瘴夏衫"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "craft.nanman.star_butterfly_silk_loom",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "须上柔丝稳张木织机悬玉坠重慢织方不伤丝韵"
+    },
+    {
+      "src": "ore.nanman.zhixing_star_brocade_silk",
+      "dst": "economy.nanman.miasma_brocade_and_herb_terrace_rent",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "空茧收成直接左右彩云避瘴轻纱夏衫裁工公价"
+    },
+    {
+      "src": "ore.nanman.jiuge_star_silk_string",
+      "dst": "loc.nanman.jiuge_silk_string_loft",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "星丝绞弦试音阁悬玉配重绞合并试音定档"
+    },
+    {
+      "src": "ore.nanman.jiuge_star_silk_string",
+      "dst": "loc.nanman.zhixing_moon_mulberry_terrace",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "原料仰赖月纹桑溪阶药圃所育空茧洁白星丝"
+    },
+    {
+      "src": "ore.nanman.jiuge_star_silk_string",
+      "dst": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "rel": "produces",
+      "weight": 0.9,
+      "note": "配装九歌听瀑灵桐琴使其雾重山涧走音极微"
+    },
+    {
+      "src": "ore.nanman.jiuge_star_silk_string",
+      "dst": "treasure.nanman.jiuge_passing_torch_zither_score",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "供九歌传薪星木试弦琴演习按指而不割指腹"
+    },
+    {
+      "src": "ore.nanman.jiuge_star_silk_string",
+      "dst": "loc.nanman.jiuge_bamboo_stilt_inns",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "听泉吊脚竹栈乐客朔望前夜常结伴登阁单根补弦"
+    },
+    {
+      "src": "ore.nanman.caiyun_indigo_batik_hemp",
+      "dst": "loc.nanman.zhixing_indigo_batik_slope",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "织星寨西侧靛蓝蜡染晒布坡点蜡冷浸七回成布"
+    },
+    {
+      "src": "ore.nanman.caiyun_indigo_batik_hemp",
+      "dst": "herb.nanman.zhixing_hill_indigo",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "借织星山蓝靛草合陈艾灰发缸方成深蓝驱蚊色"
+    },
+    {
+      "src": "ore.nanman.caiyun_indigo_batik_hemp",
+      "dst": "herb.nanman.jianmu_rope_ramie",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "以芒种剥取的建木青绞麻嫩皮纺织耐洗素麻坯"
+    },
+    {
+      "src": "ore.nanman.caiyun_indigo_batik_hemp",
+      "dst": "rumor.nanman.huajie_batik_herb_pattern",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "印证老织娘笑称蜡染驱蚊全靠缸底陈艾灰旧谈"
+    },
+    {
+      "src": "ore.nanman.caiyun_indigo_batik_hemp",
+      "dst": "loc.nanman.caiyun_silver_bell_street",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "深靛冰裂麻布常铺作彩云打银对铃街银饰展底"
+    },
+    {
+      "src": "ore.nanman.cuijiang_madder_wax_cloth",
+      "dst": "loc.nanman.cuijiang_rapid_raft_ferry",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "急流三叠竹筏渡老筏工常备油麻布捆护急药包"
+    },
+    {
+      "src": "ore.nanman.cuijiang_madder_wax_cloth",
+      "dst": "herb.nanman.caiyun_crimson_madder",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以彩云朱络茜草根汤媒染出温厚暖绯耐污底色"
+    },
+    {
+      "src": "ore.nanman.cuijiang_madder_wax_cloth",
+      "dst": "loc.nanman.root_nursery_hollow",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "供留根药秧阴棚坳包裹换种母根与保鲜壮苗"
+    },
+    {
+      "src": "ore.nanman.cuijiang_madder_wax_cloth",
+      "dst": "loc.nanman.baiyao_free_clinic_porridge_shed",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "供给免诊碑侧药粥暖棚作防湿风帘与药囊垫布"
+    },
+    {
+      "src": "ore.nanman.cuijiang_madder_wax_cloth",
+      "dst": "economy.nanman.cuijiang_raft_canopy_fares",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "护货油麻布损耗计入翠江急药竹筏日常脚价"
+    },
+    {
+      "src": "ore.nanman.jiuge_echo_paulownia_board",
+      "dst": "loc.nanman.jiuge_lacquer_qin_alley",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "九歌斫琴调漆巷穿堂崖风棚悬干七至十载解板"
+    },
+    {
+      "src": "ore.nanman.jiuge_echo_paulownia_board",
+      "dst": "herb.nanman.jiuge_echo_paulownia",
+      "rel": "hinges_on",
+      "weight": 0.94,
+      "note": "唯拾自然枯倒或雷击听瀑灵桐绝不采伐活树"
+    },
+    {
+      "src": "ore.nanman.jiuge_echo_paulownia_board",
+      "dst": "treasure.nanman.jiuge_echo_paulownia_qin",
+      "rel": "produces",
+      "weight": 0.92,
+      "note": "作九歌听瀑灵桐琴发声面板定五音清润余韵"
+    },
+    {
+      "src": "ore.nanman.jiuge_echo_paulownia_board",
+      "dst": "custom.nanman.rite_qin_dew_silver_bell",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "九歌雾崖听音赠银铃礼常借老桐牌校定音律"
+    },
+    {
+      "src": "ore.nanman.jiuge_echo_paulownia_board",
+      "dst": "loc.nanman.jiuge_bamboo_stilt_inns",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "试板赠木犀防潮袋与听泉吊脚竹栈代存琴匣呼应"
+    },
+    {
+      "src": "ore.nanman.jiuge_zimu_lacquer_base",
+      "dst": "loc.nanman.jiuge_lacquer_qin_alley",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "调漆巷湿阴荫窖逐层刮磨生漆鹿角灰胎且雾重封窖"
+    },
+    {
+      "src": "ore.nanman.jiuge_zimu_lacquer_base",
+      "dst": "herb.nanman.jiuge_zimu_qin_bottomwood",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "琴底与岳山须取阴放七冬的灵渊雷纹老梓木硬心"
+    },
+    {
+      "src": "ore.nanman.jiuge_zimu_lacquer_base",
+      "dst": "herb.nanman.jiuge_raw_lacquer_tree",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "生漆取自九歌崖雾青漆树昧爽浅割乳白原液"
+    },
+    {
+      "src": "ore.nanman.jiuge_zimu_lacquer_base",
+      "dst": "ore.nanman.jiuge_echo_paulownia_board",
+      "rel": "produces",
+      "weight": 0.9,
+      "note": "循面桐底梓古法与灵桐面板扣合聚音成琴身"
+    },
+    {
+      "src": "ore.nanman.jiuge_zimu_lacquer_base",
+      "dst": "treasure.nanman.jiuge_passing_torch_zither_score",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "老梓底板与鹿角漆胎护持传薪试弦琴百年不潮"
+    },
+    {
+      "src": "ore.xihuang.zhenyue_armorfelt_wool",
+      "dst": "loc.xihuang.zhenyue_zhanjia_xiubuxiang",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "镇岳补甲巷石槽擀坊主产并拆洗赤绒甲毡"
+    },
+    {
+      "src": "ore.xihuang.zhenyue_armorfelt_wool",
+      "dst": "ore.xihuang.star_camel_underfleece",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "须以灵驼春褪底绒混羊毛方可擀出吸震厚毡"
+    },
+    {
+      "src": "ore.xihuang.zhenyue_armorfelt_wool",
+      "dst": "treasure.xihuang.zhenyue_scale_armor",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "镇岳守碑玄甲常衬此赤绒甲毡卸震隔寒"
+    },
+    {
+      "src": "ore.xihuang.zhenyue_armorfelt_wool",
+      "dst": "custom.xihuang.xiazhi_zhenyue_sun_armor",
+      "rel": "seasonal_echo",
+      "weight": 0.84,
+      "note": "夏至晒兵俗期补甲巷免费拆洗翻晒旧甲毡"
+    },
+    {
+      "src": "ore.xihuang.zhenyue_armorfelt_wool",
+      "dst": "loc.xihuang.zhenyue_tuorong_fengchangxiang",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "关南驼绒缝氅巷并售配套战甲毡衬与护腕"
+    },
+    {
+      "src": "ore.xihuang.galeproof_camel_serge",
+      "dst": "loc.xihuang.tuorong_shachang_xiang",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "驼绒沙氅裁缝巷背风纺院双梭密织此呢料"
+    },
+    {
+      "src": "ore.xihuang.galeproof_camel_serge",
+      "dst": "beast.xihuang.luoriguan_frost_pack_camel",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "取落日负冰白峰驼春末长绒纺纱织就细呢"
+    },
+    {
+      "src": "ore.xihuang.galeproof_camel_serge",
+      "dst": "custom.xihuang.hanlu_camel_fleece_cloak",
+      "rel": "seasonal_echo",
+      "weight": 0.86,
+      "note": "寒露剪绒缝沙氅俗期全巷昼夜赶织此驼绒呢"
+    },
+    {
+      "src": "ore.xihuang.galeproof_camel_serge",
+      "dst": "economy.xihuang.sandcloak_and_blade_retemper_rates",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "防沙驼绒披风裁制公价按此密织呢成色分档"
+    },
+    {
+      "src": "ore.xihuang.galeproof_camel_serge",
+      "dst": "loc.xihuang.beian_yanwu_xiaoping",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "北岸映波剑坪散修常零买此呢裁防沙练剑袖套"
+    },
+    {
+      "src": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "dst": "loc.xihuang.yangpi_shuinang_xiang",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "浸油羊皮水囊巷晒皮陶池专司植鞣此羊软革"
+    },
+    {
+      "src": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "dst": "herb.xihuang.huyang_genpi_tannin",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "靠枯杨老皮鞣革屑慢浸七旬方成不馊熟革"
+    },
+    {
+      "src": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "dst": "herb.xihuang.huyang_leizhi_resin",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "揉涂胡麻油与枯胡杨琥珀泪脂封孔防渗水"
+    },
+    {
+      "src": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "dst": "treasure.xihuang.camel_bell_water_canteen",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "驼铃义勇引泉壶多以此避沙软革缝护套背带"
+    },
+    {
+      "src": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "dst": "loc.xihuang.luori_taoyao_shuiwengcun",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "落日坡水瓮村取其边角熟革裁制大瓮防磨皮盖"
+    },
+    {
+      "src": "ore.xihuang.salamander_hearth_leather",
+      "dst": "loc.xihuang.shenhuo_shixi_hushou_gepu",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "丹霞崖根石蜥革铺专司压合复鞣此耐火软革"
+    },
+    {
+      "src": "ore.xihuang.salamander_hearth_leather",
+      "dst": "ore.xihuang.danxia_salamander_molt",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "须用丹霞温炉石蜥自然薄蜕复压牛颈皮而成"
+    },
+    {
+      "src": "ore.xihuang.salamander_hearth_leather",
+      "dst": "loc.xihuang.shenhuo_huoyu_mofang",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "仰赖丹霞火玉磨坊水磨细石浆作夹层隔热胶"
+    },
+    {
+      "src": "ore.xihuang.salamander_hearth_leather",
+      "dst": "craft.xihuang.shenhuo_hearth_bellows_automaton",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "供百炼地火鼓风司炉木傀缝制耐灼风箱皮囊"
+    },
+    {
+      "src": "ore.xihuang.salamander_hearth_leather",
+      "dst": "sect.xihuang.shixi_huowan_wushe",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "石蜥火腕武社拳手惯用此软革缠腕耐赤砂灼磨"
+    },
+    {
+      "src": "ore.xihuang.salt_cured_saddle_rawhide",
+      "dst": "loc.xihuang.saddler_stitching_corridor",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "皮匠缝鞍坊油槌拍纹腌制并现售盐霜鞍革"
+    },
+    {
+      "src": "ore.xihuang.salt_cured_saddle_rawhide",
+      "dst": "ore.xihuang.tianchi_mirage_salt_crystal",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "以瀚海青晶盐石融卤慢浸牧牛厚皮锁韧防碱"
+    },
+    {
+      "src": "ore.xihuang.salt_cured_saddle_rawhide",
+      "dst": "craft.xihuang.star_camel_sand_cart_rig",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "专供商队防陷沙橇卸力连杆护套与承重拉索"
+    },
+    {
+      "src": "ore.xihuang.salt_cured_saddle_rawhide",
+      "dst": "loc.xihuang.redscale_sluice_bridge",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "熟革借红尺分水闸桥下背阴风道悬晾四旬定性"
+    },
+    {
+      "src": "ore.xihuang.salt_cured_saddle_rawhide",
+      "dst": "custom.xihuang.chunfen_xingtuo_bell_tune",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "春分商道校铃俗前商队集中换新盐霜鞍革带"
+    },
+    {
+      "src": "ore.xihuang.poplar_puppet_carving_wood",
+      "dst": "loc.xihuang.shenhuo_jiqiao_muou_pu",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "千机榫卯木偶铺坐店老匠精选细纹胡杨雕偶木"
+    },
+    {
+      "src": "ore.xihuang.poplar_puppet_carving_wood",
+      "dst": "loc.xihuang.poplar_plank_curing_yard",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "仰赖枯胡杨晒木场三冬沙埋定性与禁伐核验"
+    },
+    {
+      "src": "ore.xihuang.poplar_puppet_carving_wood",
+      "dst": "craft.xihuang.zhenyue_watchtower_signal_kite",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "削作镇岳关夜哨鸣镝木鸢的轻巧翼骨与哨头"
+    },
+    {
+      "src": "ore.xihuang.poplar_puppet_carving_wood",
+      "dst": "craft.xihuang.desert_beacon_sand_hound",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "刻作探流沙机巧沙犬耐磨不毛刺的关节木轴"
+    },
+    {
+      "src": "ore.xihuang.poplar_puppet_carving_wood",
+      "dst": "sect.xihuang.qianji_mortise_puppet_guild",
+      "rel": "belongs_to",
+      "weight": 0.82,
+      "note": "神火千机木偶坊社定下嫩心边料听音拣选规矩"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "loc.xihuang.poplar_lantern_woodshop_row",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "胡杨灯框木作排专司红柳烟熏与热汽蒸弯定弧"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "herb.xihuang.shazao_xingmu_tree",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "取风倒胡杨弯枝并护渠修剪的银叶沙枣曲木"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "treasure.xihuang.guyan_camel_bell_lantern",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "孤烟驼铃引风灯防风外骨多用此烟熏灯骨木"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "loc.xihuang.zhenyue_gubing_shachangping",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "借关西篝火坪干柴余烟熏纹并供送行守夜木牌"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "custom.xihuang.qiufen_poplar_gold_lantern",
+      "rel": "seasonal_echo",
+      "weight": 0.86,
+      "note": "秋分金海胡杨灯节前全巷通宵蒸弯赶制新灯骨"
+    },
+    {
+      "src": "ore.xihuang.ember_aged_lantern_wood",
+      "dst": "ore.xihuang.poplar_puppet_carving_wood",
+      "rel": "expands",
+      "weight": 0.75,
+      "note": "与细纹雕偶木同出枯胡杨却分取弯枝蒸弧与直心细刻"
+    },
+    {
+      "src": "ore.beihai.warmmoss_lined_frostpelt",
+      "dst": "loc.beihai.shuanghua_fur_tailor_street",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "霜裘换衬裁缝街主营验约雪羊皮夹苔绗缝成料"
+    },
+    {
+      "src": "ore.beihai.warmmoss_lined_frostpelt",
+      "dst": "herb.beihai.xuanming_warm_moss",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "夹层填充晒松的玄冥温脉青苔绒以锁温防潮"
+    },
+    {
+      "src": "ore.beihai.warmmoss_lined_frostpelt",
+      "dst": "herb.beihai.shuanghua_frost_alder_dye",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "以暖泉赤杨木碱汤将雪裘滚边染作醒目雪霞褐"
+    },
+    {
+      "src": "ore.beihai.warmmoss_lined_frostpelt",
+      "dst": "economy.beihai.geothermal_cave_and_fur_lining_rates",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "北海霜裘换衬公价以青苔夹绒厚薄与牧籍验印核算"
+    },
+    {
+      "src": "ore.beihai.warmmoss_lined_frostpelt",
+      "dst": "loc.beihai.steam_bridge_relay_station",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "雾泉雪桥驿站拼橇旅人常备此雪裘护膝与靴衬"
+    },
+    {
+      "src": "ore.beihai.brine_cured_icefish_leather",
+      "dst": "loc.beihai.kunpeng_fishskin_chart_house",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "鱼皮海图绘刻铺熟制并绘刻耐冻防水冰鱼软皮"
+    },
+    {
+      "src": "ore.beihai.brine_cured_icefish_leather",
+      "dst": "loc.beihai.kunpeng_brine_kelp_fishstreet",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "昆布海盐长渔街日常渔获冻鱼皮与粗雪盐直供此坊"
+    },
+    {
+      "src": "ore.beihai.brine_cured_icefish_leather",
+      "dst": "herb.beihai.beiming_rockpine_pitch",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "揉涂北溟岩松琥珀捻缝脂令冰鱼皮浸海不僵"
+    },
+    {
+      "src": "ore.beihai.brine_cured_icefish_leather",
+      "dst": "loc.beihai.blizzard_cobbler_row",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "风雪钉底修靴铺采购背脊厚鱼皮修补防水靴帮"
+    },
+    {
+      "src": "ore.beihai.brine_cured_icefish_leather",
+      "dst": "craft.beihai.reindeer_ice_sled_brake",
+      "rel": "produces",
+      "weight": 0.8,
+      "note": "给苍雪冰橇避风折篷镶作防雪耐冻软皮护边"
+    },
+    {
+      "src": "ore.beihai.dewproof_frostsilk_brocade",
+      "dst": "loc.beihai.frostsilk_cloak_tailory",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "梅林冰蚕裁氅坊以空茧合暖丝织成不湿冰蚕素缎"
+    },
+    {
+      "src": "ore.beihai.dewproof_frostsilk_brocade",
+      "dst": "ore.beihai.aurora_moth_cocoon_silk",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "严禁摘活茧，唯取冰莲丝空茧温水慢缫作主丝"
+    },
+    {
+      "src": "ore.beihai.dewproof_frostsilk_brocade",
+      "dst": "craft.beihai.hanmei_frostsilk_cocoon_gu",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "合股寒川吐暖冰丝令素缎贴身轻暖不散气"
+    },
+    {
+      "src": "ore.beihai.dewproof_frostsilk_brocade",
+      "dst": "loc.beihai.shuanghua_warm_wax_oil_row",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "借霜华蜡油坊巷无烟木蜡稀液浸定不湿水珠面"
+    },
+    {
+      "src": "ore.beihai.dewproof_frostsilk_brocade",
+      "dst": "craft.beihai.xuanming_hearth_cloak_seal",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "玄冥暖腑避寒符常以寸宽冰蚕素缎作随身绣衬"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "loc.beihai.frostcrane_post_gallery",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "青霜鹤驿拓诗廊织漂并经销防潮拓卷绢与鹤信筒"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "herb.beihai.kunpeng_frost_hemp",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "以鲲鹏冰脉冻麻细丝作纬线增生绢挺括骨力"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "loc.beihai.hanmei_warmstove_teashop",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "寒梅暖灶茶坊绷此防潮生绢作隔霜透光窗纱"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "economy.beihai.hansea_stele_rubbing_fees",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "寒海拓碑世家暖拓润笔计价涵盖此拓卷绢料费"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "custom.beihai.folk_plum_ferry_tea",
+      "rel": "seasonal_echo",
+      "weight": 0.78,
+      "note": "寒梅踏雪奉茶雅集常以落梅雪水新漂绢拓诗留念"
+    },
+    {
+      "src": "ore.beihai.snowsilk_scroll_gauze",
+      "dst": "ore.beihai.dewproof_frostsilk_brocade",
+      "rel": "expands",
+      "weight": 0.76,
+      "note": "同源冰莲空茧而分取外层粗衣织书画防潮生绢"
+    },
+    {
+      "src": "ore.beihai.cangxue_flute_bone",
+      "dst": "loc.beihai.cangxue_bone_flute_workshop",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "苍雪骨笛马头琴乐坊雪灰陈晾并钻孔校音笛骨"
+    },
+    {
+      "src": "ore.beihai.cangxue_flute_bone",
+      "dst": "herb.beihai.cangxue_birch_oil",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "出灰槽后拭苍雪白桦油润骨防严寒吹奏炸裂"
+    },
+    {
+      "src": "ore.beihai.cangxue_flute_bone",
+      "dst": "beast.beihai.cangxue_flute_silver_wolf",
+      "rel": "ripples_to",
+      "weight": 0.88,
+      "note": "苍雪听笛银狼凭此陈骨笛清音引橇避开暗冰隙"
+    },
+    {
+      "src": "ore.beihai.cangxue_flute_bone",
+      "dst": "craft.beihai.polar_reindeer_bell_seal",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "风雪夜骨笛穿雪清音与鹿铃传讯符互作远距暗号"
+    },
+    {
+      "src": "ore.beihai.cangxue_flute_bone",
+      "dst": "custom.beihai.term_daxue",
+      "rel": "seasonal_echo",
+      "weight": 0.84,
+      "note": "大雪极光垂夜围炉削晾老鹿笛骨教过客吹雪歌"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "loc.beihai.cangxue_hearth_plaque_carving_tent",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "暖庐骨雕缝缀棚冰水锯磨并镂刻鲸骨雕弦片"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "ore.beihai.beiming_whale_bonejade",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "取沧冥依古礼请回的寿终星鲸骨玉薄肋边料切磨"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "ore.beihai.cangxue_reindeer_antler",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "配苍雪霜纹驯鹿春季自然脱角实心片雕作琴码"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "loc.beihai.cliffwall_peddler_gallery",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "孤星崖壁百货廊常售以此骨片镂缝的鲸骨护目镜"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "custom.beihai.folk_hearth_naming",
+      "rel": "seasonal_echo",
+      "weight": 0.84,
+      "note": "火塘洗儿礼循例择无瑕鲸骨片刻乳名平安骨牌"
+    },
+    {
+      "src": "ore.beihai.whalebone_goggle_carving_plate",
+      "dst": "ore.beihai.cangxue_flute_bone",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "同供苍雪乐坊，一削管笛一雕马头琴码合奏雪歌"
+    },
+    {
+      "src": "ore.global.chenhui_ramie_cloth",
+      "dst": "economy.global.robe_tailoring_mending_rates",
+      "rel": "produces",
+      "weight": 0.92,
+      "note": "坊市成衣铺避尘行装主布，十至二十二散晶可置全套"
+    },
+    {
+      "src": "ore.global.chenhui_ramie_cloth",
+      "dst": "herb.dongcang.zhuqiao_water_ramie",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "经线采东苍沧澜水苎麻，浸江愈韧且夏穿透气"
+    },
+    {
+      "src": "ore.global.chenhui_ramie_cloth",
+      "dst": "herb.nanman.jianmu_rope_ramie",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "纬线配南蛮建木青绞麻，补足山路耐磨抗刮筋骨"
+    },
+    {
+      "src": "ore.global.chenhui_ramie_cloth",
+      "dst": "economy.global.cultivator_daily_cost_anchors",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "稳住散修游历日常置装平价基准而不抬灵石行价"
+    },
+    {
+      "src": "ore.global.chenhui_ramie_cloth",
+      "dst": "court.zhongtian.wenxinting_attire_silver_exchange",
+      "rel": "expands",
+      "weight": 0.78,
+      "note": "昆仑问心亭换装木阁亦备此素麻裁作归乡短褐"
+    },
+    {
+      "src": "ore.global.qianzheng_sole_leather",
+      "dst": "herb.xihuang.huyang_genpi_tannin",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以枯胡杨老皮涩汤慢鞣寿终驮畜皮，耐汗绝不活杀"
+    },
+    {
+      "src": "ore.global.qianzheng_sole_leather",
+      "dst": "ore.global.baimai_spirit_glue",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "麻皮夹层薄涂百脉合缝灵胶封针眼，涉溪不渗湿"
+    },
+    {
+      "src": "ore.global.qianzheng_sole_leather",
+      "dst": "loc.beihai.blizzard_cobbler_row",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "北海风雪钉底修靴铺采此厚革加铆冰钉供寒道行客"
+    },
+    {
+      "src": "ore.global.qianzheng_sole_leather",
+      "dst": "sect.global.open_hearth_roving_tinkers_fellowship",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "行脚游匠盟沿驿道借灶替散修换底补靴的常备厚革"
+    },
+    {
+      "src": "ore.global.qianzheng_sole_leather",
+      "dst": "loc.global.four_realm_passes_markets",
+      "rel": "located_in",
+      "weight": 0.8,
+      "note": "四界雄关关市皮作坊按尺售底片，方便远客翻修"
+    },
+    {
+      "src": "ore.global.suqing_underlining_linen",
+      "dst": "economy.global.robe_tailoring_mending_rates",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "裁缝铺缝制法袍里衬与袖口暗袋软纱，不刮符墨"
+    },
+    {
+      "src": "ore.global.suqing_underlining_linen",
+      "dst": "ore.global.chenhui_ramie_cloth",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "常与青灰避尘道袍麻配成里外双层，外防尘内吸汗"
+    },
+    {
+      "src": "ore.global.suqing_underlining_linen",
+      "dst": "loc.global.four_sacred_mountains_cloud_passes",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "四圣神山麓山葛嫩藤经溪滩淘米水漂晒方成细纱"
+    },
+    {
+      "src": "ore.global.suqing_underlining_linen",
+      "dst": "court.zhongtian.plainclothes_tea_and_sleeve_signs",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "巡天微服使袖口里衬多选本色葛纱暗缀淡青星穗"
+    },
+    {
+      "src": "ore.global.suqing_underlining_linen",
+      "dst": "loc.global.four_heavenly_rivers_ferries",
+      "rel": "produces",
+      "weight": 0.78,
+      "note": "四大天河夏日客船常备素青葛纱汗巾平价供渡客"
+    },
+    {
+      "src": "ore.global.songla_rain_binding_twine",
+      "dst": "ore.global.fengzhen_white_jade_powder",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "蜡锅掺微量封阵素玉粉，线迹可稳接基础避雨附纹"
+    },
+    {
+      "src": "ore.global.songla_rain_binding_twine",
+      "dst": "economy.global.robe_tailoring_mending_rates",
+      "rel": "produces",
+      "weight": 0.9,
+      "note": "旧法袍织补与重描避雨纹专用蜡线，耐洗且工价低"
+    },
+    {
+      "src": "ore.global.songla_rain_binding_twine",
+      "dst": "sect.global.relic_cedar_homeward_couriers",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "寄囊归信游侠义驿社封缝远行油布信囊的标准蜡线"
+    },
+    {
+      "src": "ore.global.songla_rain_binding_twine",
+      "dst": "ore.global.qianzheng_sole_leather",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "粗号松蜡线专供千针纳底灵革穿锥抽紧，雨雪不烂"
+    },
+    {
+      "src": "ore.global.songla_rain_binding_twine",
+      "dst": "craft.dongcang.tingtao_salt_ward_talisman",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "滨海散修先用松蜡线锁衣边再贴听涛避潮固衣符"
+    },
+    {
+      "src": "ore.waihai.chaoxiang_mermaid_silk",
+      "dst": "treasure.waihai.tide_mirror_water_cloak",
+      "rel": "produces",
+      "weight": 0.94,
+      "note": "东溟器坊裁制潮镜避浪绡的核心素白泄水原绡"
+    },
+    {
+      "src": "ore.waihai.chaoxiang_mermaid_silk",
+      "dst": "herb.waihai.dongming_tide_mirror_lotus",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "取东溟潮镜海莲韧丝合落贝足丝织就，绝不伤海灵"
+    },
+    {
+      "src": "ore.waihai.chaoxiang_mermaid_silk",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "located_in",
+      "weight": 0.86,
+      "note": "朔望潮信海市平潮五日窗期论尺交割珠白原绡"
+    },
+    {
+      "src": "ore.waihai.chaoxiang_mermaid_silk",
+      "dst": "sect.waihai.tide_market_shell_tally_league",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "潮信海市贝筹合股帮凭筹合购整匹鲛绡分给船队"
+    },
+    {
+      "src": "ore.waihai.chaoxiang_mermaid_silk",
+      "dst": "economy.waihai.deep_sea_salvage_charter",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "远航沉珍潜礁手按股契配领素白鲛绡作避雾罩衫"
+    },
+    {
+      "src": "ore.waihai.juhai_tung_canvas",
+      "dst": "sect.waihai.lantern_haven_hullwright_syndicate",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "极海渔灯修坞补帆帮主产主修，雨夜补帆明码公道"
+    },
+    {
+      "src": "ore.waihai.juhai_tung_canvas",
+      "dst": "herb.waihai.far_sea_tung_vine",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "粗冻麻帆胚双浸环礁防蚀桐藤冷榨油方抗冻耐咸"
+    },
+    {
+      "src": "ore.waihai.juhai_tung_canvas",
+      "dst": "beast.waihai.warmcurrent_mussel_spirit",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "拾取辨温候潮玉贻退潮遗落金黄旧足丝锁缝帆耳"
+    },
+    {
+      "src": "ore.waihai.juhai_tung_canvas",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_in",
+      "weight": 0.84,
+      "note": "极海渔灯避风港玄岩堤岸长年晾晒新刷桐油厚帆"
+    },
+    {
+      "src": "ore.waihai.juhai_tung_canvas",
+      "dst": "formation.waihai.far_sea_lantern_mist_harbor_array",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "港湾定雾护泊阵稳住潮风，令桐油帆布阴天亦匀干"
+    },
+    {
+      "src": "ore.waihai.xingwang_luminous_gauze",
+      "dst": "sect.waihai.starweb_net_weaving_guild",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "孤岛星网织光互助社合星藻与潮蟹蜕甲织就防雾纱"
+    },
+    {
+      "src": "ore.waihai.xingwang_luminous_gauze",
+      "dst": "beast.waihai.stargazer_isle_net_crab",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "望星孤岛织光潮蟹换壳时以银甲换甘水供纱添芒"
+    },
+    {
+      "src": "ore.waihai.xingwang_luminous_gauze",
+      "dst": "treasure.waihai.stargazer_woven_net_lantern",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "裁蒙织光星网引航灯灯罩与夜航船首防雾风帘"
+    },
+    {
+      "src": "ore.waihai.xingwang_luminous_gauze",
+      "dst": "economy.waihai.exile_isle_tea_barter",
+      "rel": "ripples_to",
+      "weight": 0.86,
+      "note": "守孤岛换茶规矩，海客奉清茶淡米可平换小幅网纱"
+    },
+    {
+      "src": "ore.waihai.xingwang_luminous_gauze",
+      "dst": "formation.waihai.exile_isle_starweb_fog_array",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "纱结星芒与孤岛织光校时避雾阵星纹同频不迷航"
+    },
+    {
+      "src": "ore.waihai.xingou_salt_stormcloth",
+      "dst": "sect.waihai.stargull_saltchart_merchant_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "星鸥屿晒图盐货商帮压晶精制，兼售海图防水筒套"
+    },
+    {
+      "src": "ore.waihai.xingou_salt_stormcloth",
+      "dst": "herb.waihai.stargull_salt_fennel",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "盐卤熬入星鸥盐拱海茴香草油，防霉驱除船舱湿腥"
+    },
+    {
+      "src": "ore.waihai.xingou_salt_stormcloth",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "located_in",
+      "weight": 0.84,
+      "note": "外海近洋群岛晒盐坪趁晴风热石压晶常年供船"
+    },
+    {
+      "src": "ore.waihai.xingou_salt_stormcloth",
+      "dst": "sect.waihai.mist_reef_compass_pilots_guild",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "迷雾礁校盘领航船帮专裁此布包裹海图与测深磁坠"
+    },
+    {
+      "src": "ore.waihai.xingou_salt_stormcloth",
+      "dst": "craft.waihai.mist_tide_buoy_carp_puppet",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "远航船工取边角盐油布裁作浮灯木鲤防浪护翼"
+    },
+    {
+      "src": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "dst": "beast.zhongtian.yaochi_dew_silver_pheasant",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "只拾瑶池衔露素锦鹇自然换羽落绒，严禁惊扰活拔"
+    },
+    {
+      "src": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "dst": "beast.zhongtian.yundu_seed_courtyard_crane",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "兼收司花棚护盆栖花玉羽鹤冬末落羽合纺轻暖仙纱"
+    },
+    {
+      "src": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "dst": "economy.zhongtian.qingxiao_craft_barter",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "青霄百艺讲坛以道易物常换小匹仙羽纱裁制静修袍"
+    },
+    {
+      "src": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "dst": "court.zhongtian.wenxinting_attire_silver_exchange",
+      "rel": "ripples_to",
+      "weight": 0.88,
+      "note": "归乡仙人行至问心亭须寄存仙羽云袍换穿凡间短褐"
+    },
+    {
+      "src": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "dst": "wy-v02-rel-007",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "印证云渡不惊雅约，仙纱云气绝不炫耀于凡尘市井"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "dst": "herb.zhongtian.guanxing_almanac_cloud_bamboo",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "取观星颁历青云竹嫩瓤经星池雾露浸漂拉成素长丝"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "dst": "ore.zhongtian.qingxiao_cloud_crystal",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "纱胚过青霄凝云仙晶化水定浆，轻爽垂顺不畏高岚"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "dst": "court.zhongtian.wanxiang_handcopy_paper_ink",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "万象录阁外阁裁作手抄典籍函套与星图防潮包巾"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "dst": "court.zhongtian.qingxiao_thirty_six_terraces",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "三十六云玉论道台茶席常铺霁岚云纱作避露桌巾"
+    },
+    {
+      "src": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "dst": "economy.zhongtian.yundu_fair_exchange",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "云渡仙坊百味风物集以星筹平换零尺云纱裁制常服"
+    },
+    {
+      "src": "ore.zhongtian.youdu_suyi_plain_silk",
+      "dst": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "rel": "hinges_on",
+      "weight": 0.92,
+      "note": "素绢胚布浸过忘川晚霞彼岸花温露，暖润无阴冷气"
+    },
+    {
+      "src": "ore.zhongtian.youdu_suyi_plain_silk",
+      "dst": "underworld.zhongtian.night_watch_captive_soul_rescue",
+      "rel": "produces",
+      "weight": 0.92,
+      "note": "巡夜使缝制素绸温囊轻收惊散残魂，妥护送归茶轩"
+    },
+    {
+      "src": "ore.zhongtian.youdu_suyi_plain_silk",
+      "dst": "underworld.zhongtian.siming_lantern_oil_watch",
+      "rel": "produces",
+      "weight": 0.88,
+      "note": "幽都素衣灯吏日常素袍正料，暖灯下素雅不惊新魂"
+    },
+    {
+      "src": "ore.zhongtian.youdu_suyi_plain_silk",
+      "dst": "underworld.zhongtian.night_watch_envoy_mandate",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "巡夜使素衣提灯缉恶亦着此绢，素朴端凝不扬官威"
+    },
+    {
+      "src": "ore.zhongtian.youdu_suyi_plain_silk",
+      "dst": "wy-v02-rel-009",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "契合昆仑幽冥地府慈悲规制，素绢暖手不作森寒仪仗"
+    },
+    {
+      "src": "ore.zhongtian.wangchuan_qingsu_linen",
+      "dst": "underworld.zhongtian.chuxie_sandal_sizing_linen",
+      "rel": "produces",
+      "weight": 0.92,
+      "note": "初歇驿艾水净巾与软编蒲草履内衬布主材，拭去病尘"
+    },
+    {
+      "src": "ore.zhongtian.wangchuan_qingsu_linen",
+      "dst": "underworld.zhongtian.ferry_cabin_rushmat_shawls",
+      "rel": "produces",
+      "weight": 0.9,
+      "note": "前五驿焙衣棚常烘此绢棉大披巾，护老弱伤卒渡银江"
+    },
+    {
+      "src": "ore.zhongtian.wangchuan_qingsu_linen",
+      "dst": "herb.zhongtian.wangchuan_qingchen_bud",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "织成后入忘川清尘茶嫩叶与艾草温汤漂净，不抹记忆"
+    },
+    {
+      "src": "ore.zhongtian.wangchuan_qingsu_linen",
+      "dst": "underworld.zhongtian.unclaimed_keepsake_burial_garden",
+      "rel": "produces",
+      "weight": 0.86,
+      "note": "百载无主旧信物入归花葬匣前，皆以净魂素绢包护"
+    },
+    {
+      "src": "ore.zhongtian.wangchuan_qingsu_linen",
+      "dst": "loc.zhongtian.wangchuan_first_ferry_station",
+      "rel": "located_in",
+      "weight": 0.84,
+      "note": "忘川十驿首驿炙巾房常年织焙并分派至前五驿码头"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "织霞云锦丝",
+      "predicate": "裁制特性与行价",
+      "object": "由织霞丝巷小满湖桑头茧温水缫染，天然避江雾，法袍加缝避潮衬十四至三十二散晶",
+      "entry_id": "ore.dongcang.zhixia_yunjin_silk",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "秋露桂香绫",
+      "predicate": "固香辟蠹规法",
+      "object": "以松阴秋蚕细丝织绫并于白露刷扫冷蒸桂露阴晾三宿，封匣三载留香辟纸蠹",
+      "entry_id": "ore.dongcang.yunshang_gui_brocade",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "沧澜青麻夏布",
+      "predicate": "遇水韧性",
+      "object": "由沧澜青骨水苎麻三茬嫩茎手绩密织，浸江水反增筋骨且日晒两刻即干",
+      "entry_id": "ore.dongcang.canglan_ramie_linen",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青竹熟桐油伞纸",
+      "predicate": "刷油晾晒铁规",
+      "object": "楮皮宣竹厚胚须匀刷三道碎玉溪熟桐油并穿堂阴晾足九日，社规严禁火烤催干",
+      "entry_id": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "碎玉溪熟桐油",
+      "predicate": "炼成火候标准",
+      "object": "霜落老桐籽冷榨后配樟屑松脂陶缸慢炼，滴冷水成珠不散方成，零售二散晶一壶",
+      "entry_id": "ore.dongcang.youzhu_amber_tung_oil",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青冥墨纹鞘檀",
+      "predicate": "采料与定槽古约",
+      "object": "仅拾青冥风折枯檀埋沙阴干五载，白虹老匠接单前必试持剑者手温再定鞘槽宽窄",
+      "entry_id": "ore.dongcang.qingming_scabbard_sandalwood",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "白虹阴樟护锋胎",
+      "predicate": "防潮护刃工艺",
+      "object": "白虹阴沉老樟劈薄退脂阴压三季，以鱼鳔胶贴细麻作双瓣内胎，入梅吸湿不胀翘",
+      "entry_id": "ore.dongcang.baihong_camphor_sheath_core",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "织星月纹锦丝",
+      "predicate": "共生采茧底线",
+      "object": "严守只拾月纹雪丝蛾与星蝶羽化空茧之约，冷泉漂丝后悬玉稳张慢织并矿彩媒染",
+      "entry_id": "ore.nanman.zhixing_star_brocade_silk",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "星茧绞合琴弦",
+      "predicate": "配重定股法",
+      "object": "空茧灵丝混山蚕生丝按山涧湿候配重绞合、白芨胶润定，湿雾走音极微，补弦三至八散晶",
+      "entry_id": "ore.nanman.jiuge_star_silk_string",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "蓝靛蜡染避瘴麻布",
+      "predicate": "驱蚊染制工艺",
+      "object": "青绞嫩麻素坯点蜂蜡后入蓝靛草与陈艾灰染缸冷浸七回脱蜡，现冰裂纹且驱林蚊",
+      "entry_id": "ore.nanman.caiyun_indigo_batik_hemp",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "茜草蜡印油麻布",
+      "predicate": "急药护运性能",
+      "object": "处暑青绞粗麻以朱络茜草染绯并热熨蜂蜡桐油，泼浪不濡且微透气，裹鲜药五日不霉",
+      "entry_id": "ore.nanman.cuijiang_madder_wax_cloth",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "九歌阴干灵桐琴板",
+      "predicate": "护木阴干旧规",
+      "object": "仅拾五音石罅自然枯倒或雷击听瀑灵桐于崖风棚阴干七至十载，严禁采伐活树",
+      "entry_id": "ore.nanman.jiuge_echo_paulownia_board",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "雷纹梓底生漆灰胎",
+      "predicate": "封窖停漆铁律",
+      "object": "七冬雷纹老梓底板配崖雾青漆与自然鹿角霜荫窖分层刮磨，山谷浓雾重时立时封窖停工",
+      "entry_id": "ore.nanman.jiuge_zimu_lacquer_base",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "镇岳赤绒甲毡",
+      "predicate": "制毡配比与用途",
+      "object": "以西漠灵驼春褪底绒混三成赤原羊毛浇红泥碱水擀压七昼夜成暗红硬毡，专作赤铜鳞甲吸震隔寒内衬",
+      "entry_id": "ore.xihuang.zhenyue_armorfelt_wool",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "避风密织驼绒呢",
+      "predicate": "织造工艺与特性",
+      "object": "取白峰驼长绒淡盐水纺纱经双梭斜纹密织并熏胡杨泪脂定边，轻柔垂顺且细沙落面顺纹滑落",
+      "entry_id": "ore.xihuang.galeproof_camel_serge",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "胡杨皮鞣避沙软革",
+      "predicate": "植鞣法与防渗特点",
+      "object": "出栏羊皮不用石灰而浸枯杨老皮涩汤七旬，揉涂热胡麻油与琥珀泪脂，沾水不僵不馊专缝水囊剑缠",
+      "entry_id": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "石蜥复鞣耐火软革",
+      "predicate": "无伤取材与耐火工艺",
+      "object": "取丹霞石蜥自然薄蜕配牛颈软皮，夹涂水磨赤纹火玉细浆压合复鞣，火星溅落弹滑不焦专作炉前护手与风囊",
+      "entry_id": "ore.xihuang.salamander_hearth_leather",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "盐霜压纹鞍革",
+      "predicate": "盐卤熟制与阴干处",
+      "object": "牧牛厚背皮浸瀚海青晶盐卤并以红柳油槌拍压菱纹，悬红尺分水闸桥风道阴干四旬，耐碱抗拉专包驼鞍沙橇",
+      "entry_id": "ore.xihuang.salt_cured_saddle_rawhide",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "枯胡杨细纹雕偶木",
+      "predicate": "选材守则与雕造特性",
+      "object": "严禁伐活树，专挑晒木场风倒老胡杨无疤嫩心边料沙埋三冬水蒸去性，木理细密轻巧专刻木偶暗榫与木雀",
+      "entry_id": "ore.xihuang.poplar_puppet_carving_wood",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "赤焰熏纹灯骨木",
+      "predicate": "烟熏定弧工艺",
+      "object": "取风倒胡杨弯枝与修剪沙枣曲木以红柳烟慢熏十日出虎皮纹，热汽蒸弯定弧不回弹，专造防风灯骨与弯刀鞘胎",
+      "entry_id": "ore.xihuang.ember_aged_lantern_wood",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "温苔夹绒御寒雪裘",
+      "predicate": "护兽底线与保暖结构",
+      "object": "验印合规雪羊皮内夹玄冥温脉青苔绒与白绒草絮并滚赤杨褐边，严禁掺入灯狐毛皮，抖雪即净且贴肤生暖",
+      "entry_id": "ore.beihai.warmmoss_lined_frostpelt",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "海盐油熟冰鱼软皮",
+      "predicate": "熟皮工序与海港用途",
+      "object": "取渔街日常渔获大冻鱼皮粗雪盐搓脂、桦烟微熏并揉海兽油岩松脂，浸寒海不僵专绘防湿航图与缝破冰靴帮",
+      "entry_id": "ore.beihai.brine_cured_icefish_leather",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "不湿冰蚕素缎",
+      "predicate": "空茧守则与防湿工艺",
+      "object": "严禁摘活茧，仅取冰莲丝空茧合吐暖冰丝密织后过无烟凝脂木蜡稀液定面，冰雾落上凝珠滚落不沾湿",
+      "entry_id": "ore.beihai.dewproof_frostsilk_brocade",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "雪蚕防潮拓卷绢",
+      "predicate": "交织结构与文房用途",
+      "object": "冰莲丝空茧外衣作经配鲲鹏冻麻细丝作纬，落梅雪水浆漂成挺括生绢，受雪潮不起皱专裱剑诗湿拓卷与鹤信筒",
+      "entry_id": "ore.beihai.snowsilk_scroll_gauze",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "苍雪陈晾笛骨材",
+      "predicate": "敬牲取材与陈化法",
+      "object": "依苍雪敬牲古礼只收寿终老驯鹿腿管骨清髓埋温干雪灰陈晾三冬并拭白桦油，极寒吹奏不裂且清音传雪三里",
+      "entry_id": "ore.beihai.cangxue_flute_bone",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "冰海鲸骨雕弦片",
+      "predicate": "古礼取材与雕制用途",
+      "object": "取古礼请回的寿终星鲸骨玉薄肋边料与自然脱鹿角冰水慢锯抛光，严寒贴肤不冻粘，专镂防雪盲护目片、琴码与洗儿骨牌",
+      "entry_id": "ore.beihai.whalebone_goggle_carving_plate",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青灰避尘道袍麻",
+      "predicate": "原料配比与坊市基准价",
+      "object": "以东苍水苎麻作经、南蛮青绞麻作纬合织并经草木灰艾水漂洗，全套避尘行装售十至二十二散晶，严忌滚碱猛煮",
+      "entry_id": "ore.global.chenhui_ramie_cloth",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "千针纳底灵革",
+      "predicate": "取皮伦理与纳底工艺",
+      "object": "严禁活杀取皮，只收寿终耕牛与驮驼厚皮经胡杨老皮涩汤慢鞣、叠夹麻布薄涂灵胶并方寸三十六针蜡线纳实，可换底两次",
+      "entry_id": "ore.global.qianzheng_sole_leather",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "素青贴身葛纱",
+      "predicate": "核心特性与养护忌宜",
+      "object": "四圣神山麓山葛嫩皮经淘米水晒漂织成，贴肤凉滑且性平不聚杂气、揣符不擦花墨纹，忌浓碱皂水重搓",
+      "entry_id": "ore.global.suqing_underlining_linen",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "松蜡固缝衣线",
+      "predicate": "制线配方与用场边界",
+      "object": "双股漂麻三过松脂、老蜂蜡与微量封阵素玉粉温锅制成，针脚遇雨不烂且能稳接基础避雨附纹，忌缝高温炉前围裙",
+      "entry_id": "ore.global.songla_rain_binding_twine",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "潮镜素白鲛绡",
+      "predicate": "自然原料与养护规矩",
+      "object": "取东溟潮镜海莲茎丝合退潮拾得古贝足丝织成而不伤海灵，为潮镜避浪绡核心原绡，忌船底火油铁锈与炭烤",
+      "entry_id": "ore.waihai.chaoxiang_mermaid_silk",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "极海桐油抗风帆布",
+      "predicate": "防水防冻工艺与收帆规矩",
+      "object": "粗冻麻斜纹胚双浸环礁桐藤冷榨油并以玉贻自然落足丝锁边，补帆帮雨夜补帆六至十五散晶，湿收须撒干贝灰防粘",
+      "entry_id": "ore.waihai.juhai_tung_canvas",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "孤岛织光防雾网纱",
+      "predicate": "微光成因与易换旧例",
+      "object": "秘湾发光藻丝揉入潮蟹以甲换甘水留下的银甲末，雾夜浮针尖星芒辨航三十步，海客依望星孤岛旧例以清茶淡米易换",
+      "entry_id": "ore.waihai.xingwang_luminous_gauze",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "星鸥晒盐避浪油布",
+      "predicate": "压晶防水法与寒海禁忌",
+      "object": "双层紧织麻胚浸海茴香草油浓盐卤并以微热珊瑚石压烫封纹，供领航船帮包护海图磁坠，入北海严寒前须微温防硬折裂",
+      "entry_id": "ore.waihai.xingou_salt_stormcloth",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "瑶池衔露仙羽纱",
+      "predicate": "采羽底线与下界寄存规",
+      "object": "仅拾素锦鹇与玉羽鹤冬春自然换羽落绒合云竹丝纺成，严禁活拔且无战甲之效，归乡仙人行至问心亭须寄存仙羽袍换凡布",
+      "entry_id": "ore.zhongtian.yaochi_dew_feather_gauze",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青霄霁岚云纱",
+      "predicate": "草木制浆工艺与主用",
+      "object": "观星青云竹嫩瓤经星池雾露浸漂抽丝并过凝云仙晶清浆水定型，防潮辟蠹，专供万象录阁卷套、云台桌巾与新仙常服",
+      "entry_id": "ore.zhongtian.qingxiao_mist_cloud_silk",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "幽都素衣平绢",
+      "predicate": "暖润工艺与地府用途",
+      "object": "本色野蚕丝密织后浸忘川晚霞彼岸花温露并经银炭慢焙，触手软暖无阴寒气，专裁灯吏巡夜使素袍与收护残魂素绸温囊",
+      "entry_id": "ore.zhongtian.youdu_suyi_plain_silk",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "忘川暖炭净魂绢",
+      "predicate": "清尘送暖规范与边界",
+      "object": "粗梳桑绵混本色绢丝经清尘茶嫩叶与艾草温汤漂洗并常焙银炭，持暖两时辰拭去病气泥尘而不抹记忆，严禁用于缚魂催行",
+      "entry_id": "ore.zhongtian.wangchuan_qingsu_linen",
+      "functional": false,
+      "locked": false
+    }
+  ]
+}

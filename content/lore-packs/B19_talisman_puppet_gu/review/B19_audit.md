@@ -412,3 +412,125 @@
 | M1 | 地域 | beihai | 13 | — |
 | M1 | 地域 | zhongtian | 2 | — |
 | M1 | 地域 | waihai | 4 | — |
+
+## 2026-12-03T15:49:53.389Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 未运行（上游未通过） |
+| 2 | 未运行（上游未通过） |
+| 3 | 未运行（上游未通过） |
+| 4 | 未运行（上游未通过） |
+| 5 | 未运行（上游未通过） |
+| 6 | 未运行（上游未通过） |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| error | upstream_invalid | B19 | 已存在的上游批次未通过 1–5 关，请先校验并修复上游 |
+| error | G2.target_kind | B19 / S04_m2_daily_travel_talismans.bundle.json / craft.zhongtian.starmulberry_three_tier_hush_seal / faction_id | 被引用条目的品类不符合此字段 |
+| error | G2.target_kind | B19 / S04_m2_daily_travel_talismans.bundle.json / craft.zhongtian.hearthsmoke_attire_mask_seal / faction_id | 被引用条目的品类不符合此字段 |
+| error | G2.target_kind | B19 / S04_m2_daily_travel_talismans.bundle.json / craft.zhongtian.greenbronze_dual_shroud_seal / faction_id | 被引用条目的品类不符合此字段 |
+| error | G2.target_kind | B19 / S04_m2_daily_travel_talismans.bundle.json / craft.zhongtian.sleeve_star_tassel_echo_seal / faction_id | 被引用条目的品类不符合此字段 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| — | — | — | — | 无 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 92 / 92 | 3 / 3 |
+| M2 | 已声明完成 | 292 / 292 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zheng | 33 | — |
+| M1 | 阵营 | zhongli | 29 | — |
+| M1 | 阵营 | mo | 10 | — |
+| M1 | 阵营 | none | 18 | — |
+| M1 | 阵营 | tianting | 2 | — |
+| M1 | 地域 | global | 8 | — |
+| M1 | 地域 | dongcang | 19 | — |
+| M1 | 地域 | xihuang | 18 | — |
+| M1 | 地域 | nanman | 28 | — |
+| M1 | 地域 | beihai | 13 | — |
+| M1 | 地域 | zhongtian | 2 | — |
+| M1 | 地域 | waihai | 4 | — |
+| M2 | 阵营 | zheng | 33 | — |
+| M2 | 阵营 | zhongli | 173 | — |
+| M2 | 阵营 | mo | 10 | — |
+| M2 | 阵营 | none | 64 | — |
+| M2 | 阵营 | tianting | 12 | — |
+| M2 | 地域 | global | 30 | — |
+| M2 | 地域 | dongcang | 49 | — |
+| M2 | 地域 | xihuang | 46 | — |
+| M2 | 地域 | nanman | 101 | — |
+| M2 | 地域 | beihai | 39 | — |
+| M2 | 地域 | zhongtian | 14 | — |
+| M2 | 地域 | waihai | 13 | — |
+
+## 2026-12-03T15:51:06.187Z · batch · M2
+
+### 六关结果
+
+| 关 | 状态 |
+| --- | --- |
+| 1 | 通过 |
+| 2 | 通过 |
+| 3 | 通过 |
+| 4 | 通过 |
+| 5 | 通过 |
+| 6 | 通过 |
+
+### 问题清单
+
+| 级别 | 代码 | 定位 | 说明 |
+| --- | --- | --- | --- |
+| — | — | — | 无 |
+
+### 本次引用的 lint_allow
+
+| 来源 | 规则 | 词 | 条目 | 理由 |
+| --- | --- | --- | --- | --- |
+| 全局 | legacy_prototype | 蛊宗 | — | 正典宗门全称「织星灵蛊宗」天然包含「蛊宗」二字子串，属正典合法用词；其余旧种子原型名继续拦截。 |
+
+### 里程碑累计条数与配额
+
+| 里程碑 | 批次状态 | 实际条数 / 目标 | 实际片数 / 目标 |
+| --- | --- | ---: | ---: |
+| M1 | 已声明完成 | 92 / 92 | 3 / 3 |
+| M2 | 已声明完成 | 292 / 292 | 8 / 8 |
+
+| 里程碑 | 配额 | 桶组 | 实际 | 目标 |
+| --- | --- | --- | ---: | ---: |
+| M1 | 阵营 | zheng | 33 | — |
+| M1 | 阵营 | zhongli | 29 | — |
+| M1 | 阵营 | mo | 10 | — |
+| M1 | 阵营 | none | 18 | — |
+| M1 | 阵营 | tianting | 2 | — |
+| M1 | 地域 | global | 8 | — |
+| M1 | 地域 | dongcang | 19 | — |
+| M1 | 地域 | xihuang | 18 | — |
+| M1 | 地域 | nanman | 28 | — |
+| M1 | 地域 | beihai | 13 | — |
+| M1 | 地域 | zhongtian | 2 | — |
+| M1 | 地域 | waihai | 4 | — |
+| M2 | 阵营 | zheng | 33 | — |
+| M2 | 阵营 | zhongli | 173 | — |
+| M2 | 阵营 | mo | 10 | — |
+| M2 | 阵营 | none | 64 | — |
+| M2 | 阵营 | tianting | 12 | — |
+| M2 | 地域 | global | 30 | — |
+| M2 | 地域 | dongcang | 49 | — |
+| M2 | 地域 | xihuang | 46 | — |
+| M2 | 地域 | nanman | 101 | — |
+| M2 | 地域 | beihai | 39 | — |
+| M2 | 地域 | zhongtian | 14 | — |
+| M2 | 地域 | waihai | 13 | — |

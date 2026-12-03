@@ -1,0 +1,4833 @@
+{
+  "entries": [
+    {
+      "id": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "title": "霜华东渠分温回汽暖街阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_pipe_descaling_lane",
+      "faction_id": "sect.beihai.shuanghua_geothermal_array_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "霜华东渠半地下地热循环民生阵，以抗缩灰铁石阀分三路导温并回汽凝水，街板化霜不结黑冰，检阀清垢收八至十八散晶，听渠音可换白泉碱块。",
+      "content_core": "霜华东渠清垢修阀坊的半地下青石廊里，终年飘着湿热的松脂蜡香与泉水白汽，阵匠提着铜锤逐段叩听墙脚暗管回声，守的便是霜华东渠分温回汽暖街阵。它上接城内主地热护阵，借寒暖界缝抗缩灰铁铸成的三路石阀和六棱玄冥折光冰晶阵基，把滚烫地脉热汽分成三股：高路直供药汤分池与烘炭院，中路平走街板下温脉滑石火道陶砖暖街化霜，放尽余热的尾汽顺斜槽凝成温水折返东渠，既不白白散失热气，也不叫溢水冻成滑街黑冰。石阀芯抹着北溟星鲸蜕皮脂蜡，冷热骤换照旧顺滑，琥珀甲石蟹顺着暗沟昼夜啃除白泉碱，汽压一降便叩击石盖唤醒值夜学徒。地热阵工会与护城阵社轮流巡坊，替民居清垢换蜡收八至十八散晶，刮下的白泉碱晒块平价卖给染坊。行客钻进石廊避风，若能替老匠听准两段暗管水音，常能换走几块除油去污的白泉碱，顺道打听城中哪条巷子租窟最暖。",
+      "content_secret": "建城初冬曾遇百年严寒，三位出身不同阵营的年轻阵师连夜钻进湿滑石渠，在第七号阀底多凿了一道手掌宽的暗旁通口。三人立誓，日后若再碰上极寒暴雪致使主渠冻堵，守廊人只需拧动暗壁第三块刻梅圆石，就能把富余热汽无偿分引向城北穷巷与收孤暖屋，这枚圆石至今只由历代老掌阀口耳相传。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.formation.beihai.shuanghua_east_canal_heat_loop_array"
+        ]
+      },
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "寒暖界缝抗缩灰铁",
+          "玄冥折光冰晶阵基",
+          "北溟星鲸蜕皮脂蜡",
+          "温脉滑石火道陶砖"
+        ],
+        "anchor": "东渠半地下石廊七座三路石阀与街底回汽暗渠",
+        "exit": "旋闭井口铜轮切出单段支管清垢而不停整街暖脉",
+        "effect": "把沸泉地脉分为高热、暖街、尾温三路循环并回引凝水入渠",
+        "failure": "白泉碱堵厚石阀蜡芯或回汽口进冻风时，石板下会传出闷响且街角温差偏大，需清垢换蜡重稳汽压。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_pipe_descaling_lane"
+        ],
+        "factions": [
+          "sect.beihai.shuanghua_geothermal_array_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜华东渠分温回汽暖街阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "东渠分温回汽阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "霜华回汽暖街阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "title": "暖壁石窟按阀分暖洞府阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_winter_grotto_terrace",
+      "faction_id": "sect.beihai.shuanghua_valve_ward_society",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "霜华三层岩壁租巷散修洞府小阵，拨木栓可分三档计暖，导温玄岩板温而不灼、尾暖转供洗衣廊，月租二十八至六十散晶，退租归零立停暖费。",
+      "content_core": "霜华城外围岩壁凿出的三层暖壁石窟租巷，门楣下每户都嵌着一只巴掌宽的青铜三档刻盘，连着整排暖壁石窟按阀分暖洞府阵。北境冬夜刮骨，许多行脚散修租不起大宗静室，却乐意落脚于此：推开压着厚毡条的矮木门，三面窟壁贴着霜华导温玄岩板，背后走着温脉滑石火道陶砖，拨动门侧木栓就能把窟内暖意调成低耗微温、常住舒暖或入定烘潮三档，脚底温润却绝不烤得人唇干流血。各窟暖气彼此独立，甲户闭关调高半档，绝不抢隔壁乙户的热流；每户用剩的尾暖顺着廊檐细陶管汇入楼下公用沸水洗衣廊，大雪天洗净厚袍拧干搭在玄岩墙边，一夜便干透带松烟香。租巷按月收二十八至六十散晶，退租当日房主与租客当面把木栓旋回零档核清刻盘走纹，决不多算半日暖费。护城阵社每逢小雪前逐户免费抹一遍鲸脂蜡芯，石窟暖角常蜷着揣怀暖焰兔，递片冻梨干便肯钻进旅人袖口打着轻鼾暖手。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "霜华导温玄岩板",
+          "温脉滑石火道陶砖",
+          "北溟星鲸蜕皮脂蜡",
+          "青铜三档刻盘"
+        ],
+        "anchor": "各窟门槛内青铜三档刻盘与三壁导温玄岩板",
+        "exit": "退租时将木栓拨回零档，半盏茶散尽壁暖停计暖资",
+        "effect": "按微温、常住、烘潮三档独立调窟温，尾暖转供公用洗衣廊",
+        "failure": "久不开窗致壁面返潮或木栓蜡垫干裂时，旋盘发紧、床头冷热不均，涂新蜡换垫即复。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_winter_grotto_terrace"
+        ],
+        "factions": [
+          "sect.beihai.shuanghua_valve_ward_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "暖壁石窟按阀分暖洞府阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石窟按阀分暖阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "霜华租窟分暖小阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "title": "雪镇青石阶暗沟除冰阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.taiwei_foothill_snow_market",
+      "faction_id": "sect.beihai.snowtown_frostbite_relief_society",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "太微外山雪镇半里青石梯街除冰阵，滑石暖沟连温石歇脚墩串珠化雪，锯齿暗槽排净融水绝不结滑人黑冰，挑夫卸担坐墩即暖膝且分文不取。",
+      "content_core": "玄冰裂谷九百级蓝冰阶收脚处的半里斜坡青石街，终冬暴雪不断，整条街面却很少结出要命的黑冰，全凭地底那条雪镇青石阶暗沟除冰阵。石板下铺着苍雪耐火滑石凿成的宽浅暖沟，每隔五十步凸出街面一对圆润温石歇脚墩，墩底嵌有刻着寒梅霜纹秘银线的太微承寒冰纹阵磐与玄冥暖脉玉芯，把从裂谷外围导来的余暖串成一线。落雪贴到石阶便化成淡淡白雾，融水立刻顺着阶沿细密锯齿暗槽滑进山涧，脚下只有微微潮意而不存水洼；铁齿冰爪踩在青石板上咔嗒脆响，挑松炭药箱上山的挑夫与刚出冰阶的南域行客都不致滑摔。此阵不归单一山门私产，由雪镇融冻救寒义社、老梅农与太微外山巡阶执事合出银钱维护，每逢大雪夜还加拨半分暖意给街中温石墩，负重脚夫卸担坐上半刻便能缓过僵膝。过路散修在街口雪讯木牌下租冰爪或喝热茶时，顺手拂开暗槽口卡住的冻松针，常能博得茶棚掌柜多添一勺炒雪麦花。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "太微承寒冰纹阵磐",
+          "苍雪火塘耐火滑石",
+          "寒梅渡霜纹秘银",
+          "玄冥地热暖脉玉"
+        ],
+        "anchor": "半里梯街底滑石暖沟与每五十步一对温石歇脚墩",
+        "exit": "卸去雪讯榜侧冰纹总磐银栓即断沟停暖，便于春融掏沙",
+        "effect": "将落雪化雾顺锯齿暗槽排净，石阶不结黑冰且温墩暖膝",
+        "failure": "暴雪夹碎冰塞满锯齿暗槽或阵磐银线受潮松脱时，低阶易结薄亮暗冰，须挑夫清槽补嵌银线。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.taiwei_foothill_snow_market"
+        ],
+        "factions": [
+          "sect.beihai.snowtown_frostbite_relief_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "雪镇青石阶暗沟除冰阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石阶市暗沟除冰阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "雪镇暖沟防滑阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "title": "梅谷炭窑余热化雪护林阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.pine_charcoal_kiln_yard",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "梅谷六连炭窑民间余热除雪阵，经青苔石槽滤净闷窑浊气后导温烘燥义垛松柴、化开驮炭坡冰，既保古梅不受烟熏，又护矮绒鹿稳蹄不滑。",
+      "content_core": "古梅林东北碎石坡脚的六座圆顶夯土炭窑，每逢闷烧枯倒寒松的七昼夜，窑尾排出的余温并不白白散进风雪，而是全被地底的梅谷炭窑余热化雪护林阵兜了回去。窑工先将窑烟引入外接湿青苔石槽洗净焦浊，再顺着温脉滑石火道陶砖折入高挑柴棚地坪与坡道两侧，入口插着梅谷矮鹿树纹角雕出的耐热风闸栓。阵纹运转时，棚外添柴义垛堆着的细劈干松柴与硬炭筐始终干爽利落，不挂白霜；坡道碎石上的暗冰早早化成干爽石面，往返驮炭的棕白矮绒驯鹿踏上去稳当不打滑。更要紧的是，低沉压流阵纹把洗过的淡青微烟死死按在碎石谷底消散，纵使北风倒吹，也不叫半丝燥烟飘进西南边百年古梅林熏伤花蕾。住在柴棚高梁的炭窑听烟寒松鸦极通阵情，一嗅出青苔滤槽淤堵便急啄窑门唤人。旅人若帮窑工码半刻钟炭筐、顺手舀泉水冲净石槽，除了领两捆干柴回赠渡口暖亭，还能向老窑工学两手借余热防潮的土法阵纹。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "温脉滑石火道陶砖",
+          "梅谷矮鹿树纹角",
+          "苍雪火塘耐火滑石",
+          "湿青苔滤烟石槽"
+        ],
+        "anchor": "六连闷窑尾滑石聚热匣与柴棚坡道下火道陶砖槽",
+        "exit": "拉起滤烟槽末树纹鹿角风闸，即刻泄烟散温转入清灰",
+        "effect": "收回闷窑余热烘燥义垛干柴、融净运炭坡冰并压烟护古梅",
+        "failure": "滤烟青苔槽久未换水或冻灰结块堵道时，柴棚升温偏慢且有微烟回涌，待寒松鸦啄门示警便须掏槽换苔。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.pine_charcoal_kiln_yard"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "梅谷炭窑余热化雪护林阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "炭窑余热化雪阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "梅谷护柴除雪阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.smokehouse_frost_dry_array",
+      "title": "熏鱼岸屯除霜控湿小阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.frozen_fish_smokehouse_hamlet",
+      "faction_id": "sect.beihai.donghu_icehole_hearth_league",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "冻湖东岸熏鱼渔屯除霜小阵，引三层冷熏塔松针微温拂过鱼串廊驱走湖雾冰霜，保鱼脯耐存不发霉，并暖护剖鱼石槽防渔户冬日冻裂十指。",
+      "content_core": "寒松熏鱼岸屯的圆木矮屋檐下，成串剖背抹盐的银鱼与胖头鱼在零下干风里嗒嗒轻碰，却极少结出白花花的硬冰壳，全靠十余户老渔家合修的熏鱼岸屯除霜控湿小阵。三层石砌冷熏塔底暗燃着铁皮寒松针与干梅枝，塔基砌出一圈滑石微风环道，连着屋檐下拉紧的浸油冻麻引风索，把松烟里那点不急不躁的余温扯成环廊慢风。湖面扑来的潮冷冻雾撞上这层轻风立刻散向林梢，金黄鱼串只排清里层水汽而不生霜霉，卷进油纸捆送去雪桥驿站能顶七日干粮不坏。阵尾还分出一丝柔暖绕过青石剖鱼冰槽，槽沿涂满探缝灵鲸冰槽脂霜防结新冻，大雪天渔妇剖鱼洗杂不必忍着刺骨冰碴冻裂指缝。栖在松根下的雪尾银貂常趁夜顺廊巡闻，一旦哪串鱼脯因风道偏弱返潮，便叼着麻绳轻拽檐铃提醒。冻湖钓集收市后，行客躲雪借檐，搭手往冷熏塔添两捧松针，老渔户常切下温热鱼脯配蒜瓣相待。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "探缝灵鲸冰槽脂霜",
+          "鲲鹏冰脉冻麻",
+          "苍雪火塘耐火滑石",
+          "铁皮寒松针灰"
+        ],
+        "anchor": "三层冷熏塔底滑石环风道与檐廊浸油冻麻引风索",
+        "exit": "掩上冷熏塔灰门并解开檐角麻索铜扣，半刻即散缓风",
+        "effect": "匀导松针微温驱散湖雾白霜，保鱼脯干香并暖护剖鱼槽",
+        "failure": "大雪倒灌塔顶风帽或檐索结厚冰坠弯时，鱼串易外冻内生潮，须扫雪重涂冰槽脂霜。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.frozen_fish_smokehouse_hamlet"
+        ],
+        "factions": [
+          "sect.beihai.donghu_icehole_hearth_league"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "熏鱼岸屯除霜控湿小阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "岸屯除霜控湿阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "冷熏塔防冻小阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "title": "幽烛崖廊化檐冰挡风阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.guxing_leeward_terrace",
+      "faction_id": "sect.beihai.youzhu_aurora_owl_watch_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "孤星避风崖廊坊三层黑岩长廊化冰挡风阵，潜融檐口危冰导入崖槽，掀牛皮风帘瞬息托住罡风不灭汤炉，行客守进出扣帘旧规即可安稳落脚。",
+      "content_core": "幽烛断崖半腰外凸的黑岩檐下，三层阶梯廊坊紧贴绝壁伸展，廊外罡风刺骨，檐顶若任其结满丈长冰锥，一朝崩坠便是大祸。孤星避风崖廊坊得以安稳容下修靴铺、百货廊、校针阁与骨汤巷，靠的正是衔接护峰主阵散溢余温的幽烛崖廊化檐冰挡风阵。外凸玄武岩檐里暗嵌着成排多孔幽烛玄岩灯石，承接崖腹暖意与星光，把刚凝出寸许的冰柱悄然熔成细水，顺着撒有粗盐砾的崖侧落水槽排出悬崖，绝不滴滴答答落在廊道冻出冰包。最见匠心的是廊口几挂坠着铁砣、缝进黑耳犬紧实冬绒压边的厚牛皮风帘：每当猎户或北原战修掀帘迈步，门框抗缩灰铁槽内的斜向暖气幕便顺势托起三息，把扑面狂风顶在帘外，护住里头翻滚的骨汤灶火与全木校针阁的平稳气流。正魔过客来此皆守硬朗街规：进出随手扣严风帘，极夜守夜人敲响铁铃警报暴风时，各铺伙计连同崖廊递薪黑耳犬一齐巡检风门铁栓，绝不含糊。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "幽烛玄岩灯石",
+          "崖廊黑耳犬褪冬绒",
+          "寒暖界缝抗缩灰铁",
+          "粗盐砾落水槽"
+        ],
+        "anchor": "三层黑岩外檐灯石暗槽与铁砣牛皮风帘内暖气幕",
+        "exit": "风息晴日拨落廊碑旁铁栓即转怠态，仅留灯石微暖",
+        "effect": "潜融岩檐危冰排入崖槽，掀帘瞬息托挡倒灌罡风护汤灶",
+        "failure": "极夜暴雪叠加磁潮骤乱或过客离廊忘扣风帘太久，门内气幕会泄散、阶面回生薄冰，须敲铁铃紧闩重启。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.guxing_leeward_terrace"
+        ],
+        "factions": [
+          "sect.beihai.youzhu_aurora_owl_watch_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽烛崖廊化檐冰挡风阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "崖廊化檐冰阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "孤星廊口挡风阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "title": "冰港闸口茶寮解冻除冰阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.kunpeng_icebreaker_teahouse",
+      "faction_id": "sect.beihai.kunpeng_icebreaker_escort_league",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 63,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏船坞闸口暖灶茶寮联动解冻阵，引铜烟道余热贯墙防木闸与系缆桩冻死，门侧半盏茶化净冰蓑衣，浓雾夜通宵暖炕免费容落水冻渔歇脚。",
+      "content_core": "鲲鹏冰港木工坞闸口系缆桩旁，破冰手暖灶茶寮的三尺厚石墙脚下暗通着冰港闸口茶寮解冻除冰阵。破冰船刚劈浪归港，缆绳和木闸滑槽最怕咸水瞬间冻死成硬疙瘩，单靠铁镐硬凿既慢又伤木骨。老舵手与破冰护航盟匠师想出个一举两得的法子：从堂心铜烟道松节大暖灶分出一支伏地火道，沿抗冻黑礁石埠条石钻出石墙，贴着玄武岩踏石一路绕向闸口滑槽与三根系缆桩，桩环涂满鲲鹏寒脂星蜡膏防粘脆冰。大暖灶滚煮咸姜雪茶与烤冻梨时，溢出灶底的余热便顺陶砖暗槽不断把闸缝新冻融松，门内双层毡门侧的蓑衣挂钩与两排救护热炕也借着同一股暖流常年干爽。刚下船头的汉子跺掉靴底冰壳、挂上结霜蓑衣，喝完两散晶一碗的姜盐雪茶，蓑衣上的冰碴早顺墙脚暗沟滴净。每逢冻雾锁港、九钟海栈响起归航钟，掌柜通宵不撤松节炭，阵热连夜守着闸口与热炕，落水冻渔和轮值守钟人进门便能免费饮茶缓劲。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "抗冻黑礁石埠条石",
+          "鲲鹏寒脂星蜡膏",
+          "温脉滑石火道陶砖",
+          "鲲鹏渡破冰沉铁"
+        ],
+        "anchor": "茶寮铜烟道暖灶与贯墙延至闸口系缆桩的黑礁石槽",
+        "exit": "开海冰尽后扣上铜烟道外挡板，余暖全收堂内煮茶烘衣",
+        "effect": "引茶灶余热融松闸槽与系缆桩坚冰，暖干冰蓑衣并托温热炕",
+        "failure": "浓雾寒夜松节炭火添续不及时或闸槽渗满碎冰渣时，系缆桩易覆脆冰壳，须泼盐汤清槽重燃。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.kunpeng_icebreaker_teahouse"
+        ],
+        "factions": [
+          "sect.beihai.kunpeng_icebreaker_escort_league"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰港闸口茶寮解冻除冰阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "闸口茶寮解冻阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "破冰茶寮暖闸阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.beihai.cangxue_sled_shed_deice_array",
+      "title": "霜角锻棚雪坡清冰烘辕阵",
+      "category": "formation_array",
+      "region": "beihai",
+      "location_id": "loc.beihai.cangxue_antler_sled_shed",
+      "faction_id": "sect.beihai.polar_sled_beacon_wrights",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 61,
+      "realm_visibility": 0,
+      "summary_compact": "苍雪北坪霜角冰橇锻棚与试滑坡防冰烘辕阵，借锻炉与汽槽余热护雪柳弯辕不冻裂，清净试滑坡暗黑冰只留松雪，挑轻橇踩刹试滑稳当不偏辕。",
+      "content_core": "苍雪大营北面雪橇出发坪东头，霜角冰橇修造与冰爪锻棚终日白汽翻涌，棚梁下排着刚蒸弯的雪柳辕木，棚外斜坡连着试滑道。高寒风里最怕两件事：刚蒸软定型的雪柳木遇冷风骤裂出暗纹，以及试滑坡底悄悄冻出一层看不见的黑冰让试橇客连车翻进雪堆。木匠与铁匠便在冻原修橇探标工社相助下，顺着寒钢锻炉烟道与弯辕蒸汽槽布起霜角锻棚雪坡清冰烘辕阵。棚内用耐火滑石暗格兜住炉火余热，令梁下木辕缓冷定型、铆装蓝冰阶咬冰韧寒铁冰爪时不沾冷露；烟道尾暖引向试滑木坡底槽，以两根盐道灰角鹿蜕角标桩定住温限，只融净紧贴木板的那层滑命暗黑冰，却把上头寸厚的压实松雪原样留住。立冬赶工期，风雪里折辕断绳的散修摸进坪来，先喝碗热盐茶等匠人免夜工费焊紧冰爪，再去试滑坡踩两趟刹车，坡旁啄麦粒的白羽雷鸟也会蓬羽挡开空心雪窝，稳稳试完再付定金。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "盐道灰角鹿蜕角",
+          "蓝冰阶咬冰韧寒铁",
+          "冻原红松高脚哨木",
+          "苍雪火塘耐火滑石"
+        ],
+        "anchor": "锻炉烟道暗格、弯辕蒸汽槽与试滑坡底温控导轨",
+        "exit": "拔下坡顶两根灰角鹿角标桩即断坡底温脉，便于清修",
+        "effect": "稳控棚温防雪柳木辕冻裂，清净试滑坡暗黑冰仅留松雪试刹",
+        "failure": "白毛风夹湿雪骤落或锻炉连歇两日，试滑坡边缘易返结亮冰，试橇客须先看白羽雷鸟停步再踩刹。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.cangxue_antler_sled_shed"
+        ],
+        "factions": [
+          "sect.beihai.polar_sled_beacon_wrights"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "霜角锻棚雪坡清冰烘辕阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "锻棚清冰烘辕阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "霜角试坡防黑冰阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.nine_sluice_level_water_array",
+      "title": "九孔分水闸口平水定槽阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.canglan_nine_sluice_watergate",
+      "faction_id": "sect.dongcang.nine_sluice_vein_guard_society",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "沧澜南水门九孔分水闸口平水阵，深浅九槽分层泄压不掀回涡，茶米楼船与乌篷鱼艇按铃平稳过闸，雾天挂白旗封闸卸阵免滞留费，可问闸夫百湖水情。",
+      "content_core": "卯时湖雾刚铺平沧澜南港水面，九孔分水闸口的青铜绞盘一齐咔嗒转动，厚杉木闸板缓升三尺，夹带水草清凉气的湖水稳稳托起排队候渡的船阵，水面连半朵急旋涡都不翻，全靠水下那道九孔分水闸口平水定槽阵。阵基依托沧澜千镜水脉防汛大阵的分眼，在九座青石闸墩迎水面的沧澜沉泥闸墩木与河床千镜河砂青铁消浪齿槽上刻出深浅两套稳流纹：中央三孔深槽专压满载灵茶青莲米的楼船尾浪，东西两侧六孔浅道则把水流抚成匀净慢波，乌篷鱼艇、彩帘画舫和入水拢沙的清淤木蟹各走各槽、船底绝不相碰。九闸护脉水剑社弟子每日提闸前先巡视闸槽，春汛漂木卡齿便下水清障，缝隙渗漏即用听涛牡蛎桐油灰锤砸补严。凡船与法舟过闸一律依老闸夫摇铃先后缓行，严禁掀浪抢道；遇大雾三丈难辨红蓝竹标，闸亭挂白旗封闸并顺势收阵歇槽，滞留货船凭闸印顺延交期不计滞留费。过客拎包粗茶登木亭歇脚，既能看清九槽分流绝活，还能向老闸夫打听百湖暗滩水情。",
+      "content_secret": "第六孔浅道石墩水下三丈处，昔年大汛抢险时被暗礁撞崩过一道斜缝，寻常灰泥屡补屡脱。后来一位路过的隐退魔门阵匠与水官老匠并肩泡在冷湖里整整两夜，用半截残剑青铁铆住石裂，顺手添刻了一枚遇洪自动分压的暗眼。事成后那人只喝了两碗热桂醪便撑竹排离去，至今每逢暴涨，第六孔总是九道水口里最先吐出平浪的一处。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.formation.dongcang.nine_sluice_level_water_array"
+        ]
+      },
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "沧澜沉泥闸墩木",
+          "千镜河砂青铁",
+          "听涛牡蛎桐油灰",
+          "镜水澄琉晶"
+        ],
+        "anchor": "九孔闸墩沉泥立柱暗纹与河床青铁消浪齿槽",
+        "exit": "浓雾挂白旗封闸落板时，绞盘自扣卸阵供木蟹清淤",
+        "effect": "提闸放水三尺不翻暗涡，深槽压楼船尾浪、浅槽稳浮鱼艇",
+        "failure": "春汛枯木卡死铁齿槽或牡蛎桐油灰剥落渗流时，浅孔水面起乱旋，需护脉水剑社下水破障补灰。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_nine_sluice_watergate"
+        ],
+        "factions": [
+          "sect.dongcang.nine_sluice_vein_guard_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "九孔分水闸口平水定槽阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九孔闸口平水阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "分水闸定槽小阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "title": "竹筏浮桥开合平水稳排阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhuqiao_raft_fair",
+      "faction_id": "sect.dongcang.zhuqiao_raft_bamboo_sword_society",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "沧澜大江咽喉竹筏木桥集浮桥平水阵，晨稳竹排与五文荷叶包采菱木盆，暮响三梆拉桥通大楼船时消尽两侧回涌，拉合严丝合缝不偏榫不擦船。",
+      "content_core": "竹筏木桥集扼在沧澜大江汇入千镜水国的阔湾咽喉，二十余条联排大杉木浮船串起南北通途，上游漂下的毛竹排挤满桥北浅滩。大江入湖水势原本最易打横旋，早集卖菱藕的圆木盆若没个稳托，早被浪头磕得东倒西歪。浮桥脚下藏着的竹筏浮桥开合平水稳排阵，正是整座水上大集的稳流枢机：青冥漂浆杉船木的船底龙骨刻满平流细纹，借浸泡愈紧实的沧澜青骨水苎麻缆连向南北两岸的沉泥绞盘主桩。卯时露水未干，阵纹把横斜江水梳理得温顺平整，放排汉子敲竹验材毫不晃脚，水乡妇孺划着桐油圆木盆紧贴桥桩叫卖五文一荷叶包的碧玉菱角与脆嫩雪藕，波纹轻得连荷叶露珠都滚不落。待日头西斜、桥正敲响三声竹梆净桥，两岸壮汉摇动绞盘将中段浮桥向两侧拉开，阵力随麻缆绷紧瞬时转作双翼收浪纹，稳稳兜住过弯大楼船掀起的回涌，船尾刚离湾，浮桥便精准合榫。浮桥踏排竹剑社常在开桥前巡验麻缆铁销，行客挑根火烤青竹手杖，趁暮色过南岸喝碗鱼汤恰到好处。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "青冥漂浆杉船木",
+          "沧澜沉泥闸墩木",
+          "沧澜青骨水苎麻",
+          "千镜河砂青铁"
+        ],
+        "anchor": "二十余条杉木浮船龙骨暗纹与南北岸沉泥绞盘主桩",
+        "exit": "三梆净桥拉通楼船后，合拢扣上铁销即复常规早市平水态",
+        "effect": "平息大江入湖咽喉横流，保晨集木盆稳泊、暮时开桥楼船不擦桩",
+        "failure": "江水暴涨夹沙冲松浮船青麻缆或龙骨油纹剥蚀时，浮桥中段摇晃偏榫，须刷熟桐油并紧缆重校。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhuqiao_raft_fair"
+        ],
+        "factions": [
+          "sect.dongcang.zhuqiao_raft_bamboo_sword_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "竹筏浮桥开合平水稳排阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "浮桥开合平水阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "木桥集稳排阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "title": "青石埕引溪平水澄砂阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingxi_inkstone_carving_yard",
+      "faction_id": "sect.dongcang.qingxi_inkstone_brush_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 59,
+      "realm_visibility": 0,
+      "summary_compact": "凿砚青石埕引溪试墨槽平水澄砂小阵，稳住山溪来水成指厚缓流供石工试发墨，三格沉砂护下游清溪不浊，五文可重开旧砚锋并淘边角试墨石。",
+      "content_core": "松烟旧墨巷西南矮门外的凿砚青石埕，铁凿叮当响个不停，场中一条长石槽终年引清溪活水漫过刚凿平的砚堂。山溪水势晴旱雨涨，水急了冲走试墨细浆，水断了又干结石粉，槽头槽尾那套不起眼的青石埕引溪平水澄砂阵便替老石工免去大把操心。进水口嵌着千镜河砂青铁铸成的窄格水闸，槽底垫以防渗返潮的素羽断潮青石础，把高低不定的溪水轻轻稳成刚好一指厚的缓漫清水，手蘸一抹便能准准试出青溪水坑砚石的发墨快慢。更讲公德的是槽尾由青溪窨水青砖砌出的三道缓流沉砂格：阵纹令水流折返慢沉，把带泥腥味的青石碎粉全部留在池底，清亮尾水才放回清溪，绝不浑浊下游书城文人洗笔的碧渠。每日收工，石工与青溪凿砚制笔公所学徒顺手铲出沉砂石泥拿去填补溪岸塌坡。游历者花五文请老匠替打滑旧砚重开锋纹时，顺着长石槽走一趟，既能瞧见指厚活水稳平不晃的妙处，还能在篷角废料堆挑块青纹边角石就水试磨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "青溪窨水青砖",
+          "素羽断潮青石础",
+          "千镜河砂青铁",
+          "悟道古墨与青溪砚石"
+        ],
+        "anchor": "引溪进水青铁小闸板与试墨长石槽尾三格沉砂池",
+        "exit": "冬月石脆少开荒料时放下进水青铁闸板，排空石槽断阵歇冬",
+        "effect": "稳控入槽溪水成指厚缓流润砚试墨，三格沉净石粉再归清溪",
+        "failure": "春夏山溪涨水冲来枯叶堵死进水栅或沉砂池积粉过半时，槽面水纹起皱浑浊，须停闸清叶铲泥填坡。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingxi_inkstone_carving_yard"
+        ],
+        "factions": [
+          "sect.dongcang.qingxi_inkstone_brush_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青石埕引溪平水澄砂阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "试墨石槽平水阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "凿砚埕澄砂小阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "title": "水驿坡巷铜铃夜灯引鹤阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhixun_paper_crane_post_lane",
+      "faction_id": "sect.dongcang.qingxiao_paper_crane_relay_lodge",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "纸鹤传书水驿巷飞檐长明夜灯阵，薄胎澄琉灯罩嵌荷纹旧鲤鳞破江雾，照亮上下港湿滑石阶并引冷茶纸鹤符准落接信盘，夜递急件与五文家书皆不误期。",
+      "content_core": "串联沧澜凌波云舟修坞与下港水街的青石坡巷，一到戌时江雾漫阶，两侧木楼飞檐下的十八盏薄胎青琉璃灯便次第亮起，连成一串清润不刺眼的水驿坡巷铜铃夜灯引鹤阵。灯檐覆着耐江风掀扯的沧澜扣唇青灵瓦，琉璃罩取镜水澄琉晶余料吹薄，内侧贴上一枚青莲荷纹旧鲤鳞，灯盏添的是冬圩金花油菜榨出的清亮少烟清油。入夜雾气浓到伸手难辨巷阶时，灯光经鲤鳞折射向上挑出半尺柔清弧光，一头把湿滑青石阶照得阶沿分明，方便赶船脚夫与下值书吏稳步上下；另一头替百里外冒雨飞回的冷茶纸鹤传书符标出暗夜航路，纸鹤顺弧光斜掠进巷、收翼稳稳落进青铜接信盘，檐下铜铃随即叮当报信。灯阵由青霄水驿剑札别馆与四海云驿押款柜合出油钱养护，冬至千镜琉璃青灯夜还会敞门借芯。夜行散修路过坡巷，若顺手把落偏在灯影外的湿纸鹤拾还柜台，书吏常给红木悬赏榜的顺水护信短差留个优先名额。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "镜水澄琉晶",
+          "青莲荷纹旧鲤鳞",
+          "沧澜扣唇青灵瓦",
+          "冬圩金花油菜"
+        ],
+        "anchor": "坡巷两侧扣唇青瓦飞檐十八盏青灯与青铜接信盘",
+        "exit": "辰时雾散拔出接信盘侧瓷签，灯阵即转日间蓄光休眠",
+        "effect": "雾夜投柔清弧光照亮湿滑坡阶，并牵引冷茶纸鹤准落接信盘",
+        "failure": "梅雨久浸使灯罩积垢或鲤鳞蒙尘时，引鹤弧光散淡、湿鹤易落偏檐角，需拭净琉璃罩并换新油芯。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhixun_paper_crane_post_lane"
+        ],
+        "factions": [
+          "sect.dongcang.qingxiao_paper_crane_relay_lodge"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "水驿坡巷铜铃夜灯引鹤阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "水驿夜灯引鹤阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "纸鹤巷长明灯阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "title": "素羽驿坪低光分雾夜灯阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.suyu_owl_perch_post",
+      "faction_id": "sect.dongcang.suyu_frontier_night_sword_society",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "暗峰西麓素羽夜哨驿坪低光分雾夜灯阵，贴地三尺照清山道却把栖架上方留给暗夜，绝不刺素羽枭双眼，顺散冷竹清气驱瘴，夜客押一铜钱可借风灯。",
+      "content_core": "幽月暗峰西麓冷松柏林隙的素羽夜哨驿坪，每到戌时初便要同时迎候两拨赶夜者：落架歇翅的雪白素羽枭，和踩着湿石板运盐运茶的听涛夜行货帮。寻常高挂明灯会刺伤素羽枭敏锐夜目，黑灯瞎火又容易叫脚夫在林叉口踏空摔伤。幽月守夜弟子便与素羽西界守夜剑社合手布下这座素羽驿坪低光分雾夜灯阵。沿石台外圈埋着十二座以素羽断潮青石础作底的低矮石灯墩，上盖斜切幽月玄青岩遮光挡板，里层衬了半片细锯齿素月消音翎打散林风呜咽。入夜点灯，柔暗青光被板面精准压在离地三尺以内，脚下碎石山道与灯笼借还亭门槛清清楚楚，三尺往上的七根缠麻高木栖架却仍旧沉在安宁幽暗里，素羽枭饮完山泉、无声点头换班丝毫不受惊扰。灯腔暖气顺带烘散砖棚添入的幽月冷竹粉，把西界夜雾里的湿瘴蚊虫轻柔逼退数丈。夜客押一枚铜钱借防风竹灯笼时，记住栖架三丈内禁喧哗、勿举烈火把，老仆还会多赠一撮热腾腾的冷雾夜哨茶提神。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "素羽断潮青石础",
+          "幽月玄青岩",
+          "素月消音翎",
+          "幽月冷竹香粉"
+        ],
+        "anchor": "驿坪外圈十二座贴地矮石灯墩与玄青岩遮光挡板",
+        "exit": "寅末晨光透林后掩合石灯墩青岩盖板，白昼隐光不耗油",
+        "effect": "贴地三尺铺暗青暖光引夜客，上方留幽暗护素羽枭目兼驱雾瘴",
+        "failure": "有客违规燃起强光火把或误挪玄青岩遮光挡板时，枭群会改栖高枝、灯带驱瘴气机亦随风散乱。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.suyu_owl_perch_post"
+        ],
+        "factions": [
+          "sect.dongcang.suyu_frontier_night_sword_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "素羽驿坪低光分雾夜灯阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "素羽低光夜灯阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "驿坪贴地分雾灯阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "title": "晒帘窄巷无烟青灯护棚阵",
+      "category": "formation_array",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.qingzhu_bamboo_brush_lane",
+      "faction_id": "sect.dongcang.qingzhu_sieve_umbrella_guild",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 61,
+      "realm_visibility": 0,
+      "summary_compact": "青竹晒帘竹篾器巷禁明火专用无烟夜灯结界，冷霜边玉镇发凉青光照亮晚工补伞削篾，护满檐干竹帘与熟桐油伞，遇火星即缩光鸣竹簧示警。",
+      "content_core": "青竹纸镇南段的晒帘竹篾器巷窄得百余步见首不见尾，高棚屋檐垂满发丝般细匀的千目抄纸竹帘与刚刷过三遍熟桐油的琥珀油纸伞。干苦竹丝遇火花就蹿，熟桐油汽最忌明火，巷口石牌早就刻死巷内禁明火五个大字，可梅雨季前后老篾匠往往要赶晚工替行客补伞骨、修水碓木轴，全指望檐角悬着的那串晒帘窄巷无烟青灯护棚阵。青竹竹帘油伞匠社托青竹制笺符庐定图，在二十四只澄琉青灯窑旧罩里嵌进指甲盖大小的翠微冷霜边玉，外糊一层透光琥珀青竹熟桐油伞纸，只引微弱地灵激出清润冷青光，摸上去连灯罩壁都是凉的，丝毫不起热烟与火星。入夜穿巷，巷风卷着青竹鲜香与熟桐油温涩味，冷青灯影把满棚竹帘照得清亮柔和，绝不熏黄嫩宣伞面。灯串连着巷口苦竹警簧箱，一旦外巷飘进半粒火星或哪户油锅热汽偏浓，青灯立刻齐刷刷缩暗半寸、竹簧脆响三声唤来青竹折叶问剑堂弟子巡检。行客傍晚进巷花三十文挑把桐油伞，切记先在巷口熄掉火折子再迈步。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "翠微冷霜边玉",
+          "青竹熟桐油伞纸",
+          "镜水澄琉晶",
+          "苦竹警簧木栓"
+        ],
+        "anchor": "百步窄巷高棚檐角二十四盏无烟冷灯与巷口竹簧警箱",
+        "exit": "晴昼松开巷口苦竹总栓即闭冷灯，仅留感烟竹簧值守",
+        "effect": "发冷润无烟青光照亮晚工补伞削篾，遇飘火星缩光鸣簧示警",
+        "failure": "梅雨久闷使冷霜边玉吸湿结重霜或油纸罩破孔时，冷光发暗且警簧迟钝，需取玉焙干并糊新油纸。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.qingzhu_bamboo_brush_lane"
+        ],
+        "factions": [
+          "sect.dongcang.qingzhu_sieve_umbrella_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "晒帘窄巷无烟青灯护棚阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "窄巷无烟青灯阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "晒帘护棚冷焰阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.karez_alkali_seepseal_array",
+      "title": "坎儿井抗碱锁水防渗阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.karez_silt_clearing_alley",
+      "faction_id": "sect.xihuang.kaner_taosha_shuigong_she",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "坎儿井掏井巷埋设的地下灵法防渗阵，以抗碱块石与胡杨阵胶封堵暗渠缝隙、隔绝咸碱外渗，护住雪水甘洌，助摇绞盘清淤可免费瓢饮甜水。",
+      "content_core": "卯时清凉湿气自青砖竖井口往上冒，绞盘绳索吱呀作响，井壁嵌着一圈圈淡蜜色阵胶线，正是绿洲赖以活命的坎儿井抗碱锁水防渗阵。西荒地下暗渠穿过十余里盐碱沙层，稍有裂缝便会漏光雪水或反渗苦卤。坎儿暗井掏沙门的水工依古法干砌月牙抗碱暗渠石成拱，底部按粗细铺填三层滤水砂，再将烤软的胡杨琥珀固脉阵胶压入石缝并刻录锁水回纹。甘冽潜流贴壁而行，水润与阵胶越浸越紧，把外侧盐碱硬生生挡在石拱之外。\n\n井下阴湿却不发闷，阵纹每隔十丈留出一道透气石孔，方便水工提灯下井查漏。胶线泛柔蜜光说明渠水清甜，一旦哪处石缝被苦碱蚀透，胶面立刻翻出白霜并牵动井亭铜铃轻鸣。暗渠听泉黄耳犬与白尾狐常随掏井老匠伏壁细嗅，先一步指明暗渗位置。此阵只锁地下渗漏，井口石瓢长年敞供凡民商旅解渴，唯禁向井筒倾倒油污或挟带烈火劲下井；立春破冻开渠时搭手摇泥清淤，还能向渠老问到落日关外最新水草近道。",
+      "content_secret": "七号深竖井底侧壁藏有一道三百年前老匠私凿的应急蓄清岔洞，平日借双层灰石楔死，遇大旱断流才会抽楔泄出备存雪水救济困顿驼队，绝不动用绿洲主脉深泉。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.formation.xihuang.karez_alkali_seepseal_array"
+        ]
+      },
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "月牙抗碱暗渠石",
+          "坎儿井三层滤水砂",
+          "胡杨琥珀固脉阵胶"
+        ],
+        "anchor": "掏井巷青砖竖井拱壁与暗渠三层砂石底槽",
+        "exit": "每百步竖井亭敞口供汲水，井下留透气避险石龛",
+        "effect": "封死地下暗渠渗漏并阻隔咸碱苦卤，保雪水长途引流甘甜清凉",
+        "failure": "石缝遇强碱蚀穿时阵胶泛白霜并震响井口铜铃，暗流自动转入旁侧备槽"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.karez_silt_clearing_alley"
+        ],
+        "factions": [
+          "sect.xihuang.kaner_taosha_shuigong_she"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "坎儿井抗碱锁水防渗阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "坎儿井防渗阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "暗渠抗碱锁水阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.redscale_sluice_diversion_array",
+      "title": "红尺暗渠均流分水阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.redscale_sluice_bridge",
+      "faction_id": "sect.xihuang.hongchi_liangshui_zhamen",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "红尺分水闸桥处的暗渠转明槽灵法分水阵，借胡杨闸梁与赤铜浮标沉沙均流，硬守凡田先于灵圃之规，白露帮抄水尺可获热奶皮茶。",
+      "content_core": "暗渠雪水钻出红尺分水闸桥三孔青石洞，迎面撞上一排斜插水底的枯胡杨定水梁，激出细碎凉雾与清脆水声。这道红尺暗渠均流分水阵专管暗渠出露明槽后的沉沙与均配。桥墩朱漆石水尺内置赤铜浮标与导水阵脉，能将急涌水流按刻度平缓分入东西两条支渠，同时借槽底三层滤水砂沉淀粗沙，免得泥砾淤死下游麦田与枣园沟渠。\n\n绿洲水贵如油，红尺量水闸门借此阵把「凡先仙后」的铁律钉进石闸。辰戌两时水官翻转红绳木筹，阵脉顺筹槽启闭闸门，优先放足凡民耕地与饮水缸的定额，余水才轮到修士灵圃。若有人半夜私撬闸板或暗布汲水符强抽支流，赤铜浮标骤沉触发卸水暗门，多余渠水立刻退回公渠，桥头铜铎连敲三声唤来巡渠弟子。旱年水量跌破红线时，阵法自动合拢支闸留出保命活水线；白露核账清淤之日，游历者帮水官抄录水尺刻度，就能在桥头喝上一碗滚烫奶皮茶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "沙风定性胡杨梁",
+          "坎儿井三层滤水砂",
+          "金阳烈日赤铜",
+          "胡杨硅化古木芯"
+        ],
+        "anchor": "三孔青石闸桥墩朱漆水尺与硅化胡杨沉沙底槽",
+        "exit": "桥面人畜货车终年通行，闸侧留旱年救命公汲石阶",
+        "effect": "平缓暗渠出水沉滤粗沙并依筹均分灌溉流量，严护凡田先于灵圃之规",
+        "failure": "遇私撬闸板或强行抽水时赤铜浮标下沉卸流并鸣铎告警，绝不截断下游民渠"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.redscale_sluice_bridge"
+        ],
+        "factions": [
+          "sect.xihuang.hongchi_liangshui_zhamen"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "红尺暗渠均流分水阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红尺分水阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "凡先仙后均水阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.chisha_levee_seepguard_array",
+      "title": "赤沙绑筏坞固堤防渗阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.niupifa_xiubu_wu",
+      "faction_id": "sect.xihuang.chisha_rafter_escort_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "赤沙古渡绑筏旧坞沿岸所布凡法固堤阵，以苇筋红砖与浸油软革锁住河湾湿沙，防春汛淘空堤脚与泥水倒灌引渠，帮扯皮绳可学辨暗流。",
+      "content_core": "牛皮筏扎绑旧坞坐落在赤沙古渡东半里缓水滩湾，岸坡终年弥漫松脂桐油的微焦香气。赤沙天河雨水融冰涨潮时，赭红浊浪专爱掏空沙质堤脚，连带倒灌进旁侧绿洲引水口。赤沙古渡皮筏护商社的老渡工合着土匠，在斜滩下埋设赤沙苇筋夯红砖与百炼回炉熟赤铁桩，砖缝灌满胡杨琥珀固脉阵胶，迎水坡再贴覆胡杨皮鞣避沙软革衬垫，勾连成一道皮实耐冲的凡法固堤防渗阵。\n\n平日水势平缓，阵纹只把河湾泥沙稳稳压实，方便筏工支起高木架晾晒鼓胀涂油的整张牛皮囊，拖拉双排胡杨大筏上下斜滩毫不陷脚。一旦春汛浊浪撞岸，铁桩间导流微纹将冲击力顺弧形沙湾斜卸回主河道，既护住焦油灶与修筏木棚不被漫淹，又挡住浑泥钻入绿洲暗渠进水口。老渡工守着急修破筏绝不抬价的旧例，行客搭手帮忙拉紧皮绳或修补革垫，便能跟着听浪声辨认浅滩暗流。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "赤沙苇筋夯红砖",
+          "百炼回炉熟赤铁",
+          "胡杨皮鞣避沙软革",
+          "胡杨琥珀固脉阵胶"
+        ],
+        "anchor": "缓水沙湾斜坡熟铁木桩群与迎水软革红砖护坎",
+        "exit": "东湾缓滩全幅敞开供牛皮筏牵引下水，高坡留避汛石道",
+        "effect": "锚固河湾松沙并顺弧卸除浊浪冲刷，阻断泥水侧渗污染绿洲引水口",
+        "failure": "特大冰汛冲松迎水铁桩时软革垫自动鼓浮缓冲，河滩木梆响起催促撤离焦油灶"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.niupifa_xiubu_wu"
+        ],
+        "factions": [
+          "sect.xihuang.chisha_rafter_escort_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤沙绑筏坞固堤防渗阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "绑筏坞固堤阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "赤沙滩湾防渗阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "title": "千机榫卯闸阀节水微阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shenhuo_jiqiao_muou_pu",
+      "faction_id": "sect.xihuang.kumu_zaoshun_zhishui_zong",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "千机榫卯木偶铺与治水宗合造的洞府院落玄法节水微阵，干热正午自动合拢胡杨百叶锁住七成水汽，入夜敞开承露，六至十二散晶可配整套。",
+      "content_core": "西荒日头毒辣，院中蓄水石槽与修士洞府冷泉池一到午时便蒸掉小半清水。千机榫卯木偶铺老匠联手枯胡杨榫木治水宗，造出这套不用一枚铁钉的千机榫卯闸阀节水微阵。全阵以枯胡杨细纹雕偶木削出叠瓦式暗榫百叶，轴心嵌丹霞流霞火铜发条，水口立一只嵌有羊脂暖玉粒的袖珍测风木雀。木雀腹内细丝感触燥热，正午热风一起便俯身拨动榫扣，百叶咔哒严密合拢，把水缸与明渠水汽锁在阴凉木盖之下，白昼少耗七成蒸发。\n\n待到日落沙凉、夜气润湿，木雀抬颈松扣，百叶自动斜张成承露浅檐，顺木纹把清夜露水导回槽内。若池水混入碱尘或毒砂，暖玉粒泛白起雾，暗榫立时卡死进水阀不让浊水污了整缸清饮。整套便携百叶微阵在风箱巷铺中售六至十二散晶，院落与洞府皆能自装；孩童拿坏木偶来店里免费补胶换轴时，游历者顺手帮老匠给胡杨齿轮抹上一遍炙蜡，还能讨教几手无钉控水的巧榫法门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "枯胡杨细纹雕偶木",
+          "丹霞流霞火铜",
+          "瑶光天池羊脂暖玉",
+          "望星炙蜡沙船木"
+        ],
+        "anchor": "院落蓄水石槽暗榫木框与进水口暖玉测风木雀",
+        "exit": "侧沿留手掀提水活盖，随时可人工拨榫直取清水",
+        "effect": "烈日燥风时自合木叶削减七成水分蒸发，凉夜斜张承露并隔绝碱浊",
+        "failure": "发条积沙卡滞或暖玉测得浊水时木雀长鸣并平停活盖，绝不锁死取水口"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shenhuo_jiqiao_muou_pu"
+        ],
+        "factions": [
+          "sect.xihuang.kumu_zaoshun_zhishui_zong"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "千机榫卯闸阀节水微阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "榫卯节水微阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "木雀控蒸锁水阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.windbreak_rammed_wall_array",
+      "title": "背风夯土垣双阶挡沙阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.windbreak_salted_tea_hearth",
+      "faction_id": "sect.xihuang.yueya_sluice_caravan_league",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "背风盐茶土炕棚北垣所筑凡法挡沙墙阵，借双阶斜风槽把黑风黄沙托越屋脊，余温穿暖炕，沙暴夜收容归客免宿费且门外留抖沙宽廊。",
+      "content_core": "黑风卷沙扑向胡杨水驿时，沙砾砸在北垣外壁噼啪作响，墙背六间拱顶夯土茶棚却安稳如常，铜锅里甘草咸奶茶照旧咕嘟冒热气。这全赖背风夯土垣双阶挡沙阵的巧工。墙体下层垒镇岳抗沙赤岩砖抵住贴地粗砾削磨，上层砌赤沙苇筋夯红砖隔绝日晒夜寒，墙顶以红柳老炭耐风阵墨绘出两道斜翘导风纹。硬风撞墙后顺着双阶斜面往高空抬升，裹挟黄沙远远抛越棚顶，不叫积沙封死门窗，也不让飞尘落进灶台汤锅。\n\n北垣内侧衬着赤崖暖脉薄铜，把白日赤岩砖蓄下的日头暖意导进连排土炕烟道，夜里少烧半筐红柳柴便满炕温热。月牙盐枣护商义盟每逢入冬前派人重涂红泥阵墨、清扫墙脚沙槽。按照绿洲旧律，黑风悬灯之夜茶棚免收宿费收容避风客，墙东侧背风拱门终年不落死闩，行客只需在门外宽廊抖净靴筒黄沙，掀帘便能端一碗滚热盐茶暖手歇脚。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "镇岳抗沙赤岩砖",
+          "赤沙苇筋夯红砖",
+          "赤崖暖脉薄铜",
+          "红柳老炭耐风阵墨"
+        ],
+        "anchor": "水驿北侧双阶夯土挡沙墙与内壁暖脉铜烟道",
+        "exit": "墙东背风拱门与抖沙宽廊风暴夜常年敞开迎避险客",
+        "effect": "将平吹狂沙顺斜槽抬越屋脊免埋街巷，并引白日砖温入炕供夜宿取暖",
+        "failure": "墙脚积沙漫过下阶导风口时阵墨黯淡，风哨发出低沉呜鸣提示人工清沙"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.windbreak_salted_tea_hearth"
+        ],
+        "factions": [
+          "sect.xihuang.yueya_sluice_caravan_league"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "背风夯土垣双阶挡沙阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夯土双阶挡沙阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "土炕棚背风沙墙阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "title": "栖隼高台分风卸沙墙阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_xunshun_gaotai",
+      "faction_id": "sect.xihuang.zhenyue_falcon_windwatch_hall",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "镇岳栖隼报风高台外围灵法分风沙墙阵，劈散黑沙狂风护出无风回流圈供赤隼金雕安稳落栖，风铁鸣声可提早半日向关内外预警沙暴。",
+      "content_core": "镇岳关西南风口常年狂飙呼啸，六丈高的石木栖隼高台却能听见石槽活水细流与赤隼振羽轻响。寻常刚猛护罩会震伤归巢猛禽，镇岳栖隼报风分堂遂以镇岳抗沙赤岩砖砌出弧形镂空风墙，砖隙嵌赤磁悬丝精砂铁栅条，涂抹戈壁赤砂净洗符朱并悬插赤驿报沙灰隼羽作敏风引子，织成栖隼高台分风卸沙墙阵。大风撞上镂空赤岩墙，被铁栅磁纹柔柔劈作左右两股绕台滑走，粗砂沉落台脚沙沟，胡杨横栖木周遭便留出一圈和缓回流气窝。\n\n不论百里外黑沙暴滚压而来，还是立冬封关前乱风骤起，外出报讯的铁背信隼与金雕皆可顺着回流气窝稳稳收翼降落，饮一口不冻清泉、啄食鲜肉。精砂铁栅随风力强弱发出三段高低清鸣，配合高台三色麻布风幡，能比沙墙抵关早半日通知赤河辟沙碑亭与商道驿站封门避险。守礼游侠卸下弓矢、携肉提泉登台观风，可听守台老卒拆解铁栅风音的门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "镇岳抗沙赤岩砖",
+          "赤磁悬丝精砂铁",
+          "戈壁赤砂净洗符朱",
+          "赤驿报沙灰隼羽"
+        ],
+        "anchor": "六丈高台迎风弧形镂空砖墙与精砂铁分风栅",
+        "exit": "台顶全向敞空不设铁网笼盖，专留猛禽自由起降风道",
+        "effect": "柔劈狂沙在栖木周围形成平稳回流气窝护隼饮歇，并借铁栅风鸣预警沙暴",
+        "failure": "强磁暴扰乱铁栅稳流时符朱骤亮红光，守台人立刻升起黑边风幡并收闭活水闸"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_xunshun_gaotai"
+        ],
+        "factions": [
+          "sect.xihuang.zhenyue_falcon_windwatch_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "栖隼高台分风卸沙墙阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "栖隼分风沙墙阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "报风台卸沙阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "title": "千灯悬窟云母挡沙帘阵",
+      "category": "formation_array",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.qiandeng_panbi_shengti_suo",
+      "faction_id": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "千灯石窟崖壁洞府与攀梯口所挂灵法云母沙帘阵，透入暖阳却贴壁卸落红岩细砂，横风过急则磁粉嗡鸣提醒停借高梯，惊蛰统一换片。",
+      "content_core": "午后丹霞峭壁炙热生风，红岩碎沙顺崖面斜扑进窟口，千灯攀壁绳梯借具所的青石敞轩内却洒满澄亮淡金日光，满架浸蜡麻绳梯干爽不沾半点沙粒。护住整排崖壁洞府的正是千灯悬窟云母挡沙帘阵。千灯守崖清修院同石匠取成片淡金云母叠作鱼鳞活动帘叶，框缝以赤崖血竭封阵固符蜡点牢，门槛浅槽撒入一指宽坠星磁砂校盘嵌阵粉。山风平缓时帘叶半斜通风，光影温暖；细沙袭崖，帘面阵纹立刻轻颤，将刮面砂砾顺斜坡滑泻崖底。\n\n此阵更替悬壁行客把守险风关口。每逢午后贴壁横风陡增或素蛾成群飞舞，门槛磁粉受气流共振发出沙沙急响，值守石匠便依响收起高梯登记木册，暂封高处崖窟攀爬，免得绳梯打摆摔伤行客。惊蛰暮色行辟沙素祭时，清修院会逐窟拆换风蚀起毛的老云母片，散修搭手搬运新片，可免费借得一付鹿皮护掌与石窟安眠香。",
+      "content_secret": "北崖第三洞旧云母框后藏有一道凿穿红岩的隐蔽抽烟斜隙，既能在长夜悄然排净洞内酥油残烟而不惊扰栖崖素蛾，遇突发夜沙滑坡时亦能容三四人伏身暂避。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.formation.xihuang.qiandeng_cliff_sandcurtain_array"
+        ]
+      },
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "千灯石窟金云母片",
+          "赤崖血竭封阵固符蜡",
+          "坠星磁砂校盘嵌阵粉"
+        ],
+        "anchor": "崖窟青石门框鱼鳞云母活帘与门槛磁砂感应槽",
+        "exit": "帘下留半人高顺风掀幅供日常出入，绝不封死崖道退路",
+        "effect": "透入柔和暖光并贴壁卸落红岩细砂，护住石窟壁画、洞府起居与攀梯安全",
+        "failure": "血竭蜡封风化脱落或横风超限时磁槽连响示警，帘叶自动垂平止摆并暂停高梯出借"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.qiandeng_panbi_shengti_suo"
+        ],
+        "factions": [
+          "sect.xihuang.qiandeng_cliff_watch_hermitage"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "千灯悬窟云母挡沙帘阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云母挡沙帘阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "悬窟护梯风帘阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "title": "百药煎巷导烟换气辟瘴阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_decoction_back_alley",
+      "faction_id": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "百药城瓦罐煎药后巷屋檐所架灵法换气辟瘴阵，借百座炭炉余温抽排苦烟与低沉山岚，引溪风入巷，让候药凡民与煎药学徒神清气爽。",
+      "content_core": "青鸾百药城瓦罐煎药后巷窄而深长，百余座青砖矮炭炉终日沸着黑釉药罐，药香浓烈却绝不呛人闷肺，抬眼望去，檐下并排悬着一溜琥珀色烟熏青节竹烟筒。这便是铜铃秤廊外诊分馆主持修造的百药煎巷导烟换气辟瘴阵。地面石板间镶入条状辟瘴青纹瘴林石吸纳贴地阴潮，竹烟筒内壁以丹穴温脉药铜作导流喉，每隔三步悬一只撒满青根艾露辟瘴粉的镂空竹盒。\n\n每当炉火生温，阵纹借自然热气向上拔风，把混杂炭烟、苦汤杂气与夜间沉降的谷底微瘴齐齐抽过青瓦脊背，再从巷头清溪方向徐徐扯进凉润草木风。排到高空的水汽掠过辟瘴粉盒，化作一缕清淡艾香，反而替整条后巷驱走夏蚊。遇南蛮重雾夹杂毒岚逼城时，辟瘴粉青烟骤转淡紫，全巷檐下小铜片叮当传讯，煎药师傅立刻拉下油布挡帘改走高空单向抽风，保住候药病患与散客一口干净气。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "辟瘴青纹瘴林石",
+          "烟熏青节吊脚竹材",
+          "丹穴温脉药铜",
+          "青根艾露辟瘴粉"
+        ],
+        "anchor": "后巷青石地沟青纹石条与檐下青节竹导烟排风筒",
+        "exit": "南北巷口石牌坊全天候敞行，巷中备应急清溪水井",
+        "effect": "借炉灶余热持续拔风抽走浊烟与低沉山岚，引清溪鲜风流贯整条煎药窄巷",
+        "failure": "竹筒药灰积厚或遇烈毒湿瘴时辟瘴粉转紫示警，铜风门自闭防倒灌并催换新粉"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_decoction_back_alley"
+        ],
+        "factions": [
+          "sect.nanman.baiyao_tongling_veranda_clinic"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "百药煎巷导烟换气辟瘴阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "煎药巷换气阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "百药导烟辟瘴阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "title": "免诊暖棚清风避瘴幕阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_free_clinic_porridge_shed",
+      "faction_id": "sect.nanman.qingvine_miasma_rescue_sect",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "免诊碑侧药粥暖棚檐柱所布凡法避瘴幕阵，以蓝靛蜡染布帘与醒瘴薄荷隔绝湿岚毒蚋，放行粥灶暖气，凡民候诊吃粥清爽安稳。",
+      "content_core": "寅末天光未透，免诊碑西角的竹顶药粥暖棚已升起青香米莲子粥的甜暖白气，山谷晨岚绕棚脚盘旋却钻不进半寸。守着这座义诊暖棚的是一道朴素好修的免诊暖棚清风避瘴幕阵。棚架立柱选用带辛凉樟香的避蠹樟心立柱木，柱脚以丹穴水飞朱砂精画聚风避毒小纹，四面挑檐垂下可随时卷舒的蓝靛蜡染避瘴麻布帘，帘底竹囊每日卯时由帮工塞入现揉青鸾醒瘴薄荷嫩梢。\n\n粥灶热气往上漫散时，顶棚竹篾夹层借阵纹把湿重水雾顺背风坡排开，外侧冷岚撞上薄荷蓝布帘便被清凉柑橘气推散三步，连雨季最烦人的山蚂蟥与毒蚊都绕道而飞。此阵用料平实，坏了一根竹囊或淡了药气，候诊山民与过客都能顺手添换鲜薄荷叶；帮粥棚劈柴挑水的游历者既可同坐喝碗热姜粥，还能向青藤验岚救陷门弟子讨教野外露宿挂薄荷帘避瘴的简法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "避蠹樟心立柱木",
+          "蓝靛蜡染避瘴麻布",
+          "丹穴水飞朱砂精",
+          "青鸾醒瘴薄荷"
+        ],
+        "anchor": "暖棚八根樟心立柱朱砂脚纹与檐下薄荷蓝布帘",
+        "exit": "四面布帘轻掀即入，绝不阻拦凡民、采药客与嗅药花斑鹿进棚避雨",
+        "effect": "以清凉薄荷气幕隔离谷底湿岚毒蚊，同时疏导粥灶水汽保棚内干爽透气",
+        "failure": "薄荷失香或山岚过浓时柱脚朱砂微显暗紫，棚角竹筒风铃急促轻敲提示添叶燃艾"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_free_clinic_porridge_shed"
+        ],
+        "factions": [
+          "sect.nanman.qingvine_miasma_rescue_sect"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "免诊暖棚清风避瘴幕阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "药粥棚避瘴幕",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "免诊清风驱岚阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "title": "青鸾试丹小院高窗换气阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "faction_id": "sect.nanman.baiyao_herb_appraisal_guild",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "青鸾借炉试丹小院九间砖房所设玄法高窗换气阵，青莲玉感烟自启铜叶天窗十息换清丹室，不扑灭桑炭火也不吹散药粉，护入门丹修。",
+      "content_core": "青鸾内城南巷九间高窗青砖小院里，桑木炭火静静舔着紫铜小鼎，窗棂高悬一枚淡青色圆玉珠。入门丹修试炼苦寒灵草，最怕火候稍偏炸出呛鼻焦烟，连带诱发屋外湿瘴倒扑进室。南蛮药材鉴真行请阵师布下青鸾试丹小院高窗换气阵，将灵渊净瘴青莲玉作感浊阵眼，以星露细纹银丝连向屋脊丹穴温脉药铜百叶窗，墙脚则以雾崖多孔焙火砖砌出柔风进气孔。\n\n一旦丹鼎溢烟或焦毒微岚升起，青莲玉面瞬生白霜，银丝收紧拉起屋脊铜叶，气流沿墙角冷泉池上方掠入，绕开药案直把顶层浊烟抽上青天。整室十息便可换气一新，柔风偏贴高顶而走，既不惊扰炭炉文火，也不卷飞案头磨好的细药粉。游历者凭义诊功德筹或平价散晶租炉试丹时，守院老药工会先指点高窗银丝的松紧刻度，助生手避开炸炉呛伤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "灵渊净瘴青莲玉",
+          "星露细纹银",
+          "丹穴温脉药铜",
+          "雾崖多孔焙火砖"
+        ],
+        "anchor": "丹室梁下青莲玉感烟珠与屋脊药铜联动高窗",
+        "exit": "院门与冷泉消防水池无锁常通，遇险可推双扇木门直出",
+        "effect": "监测焦烟毒岚并在十息内高空柔风换气，稳住炉火且不扬散案上药粉",
+        "failure": "丹炉失控剧震时青莲玉骤霜并全开天窗，同步打开墙角冷泉泄水暗槽灭火防毒"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_mulberry_furnace_rental_court"
+        ],
+        "factions": [
+          "sect.nanman.baiyao_herb_appraisal_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青鸾试丹小院高窗换气阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "试丹小院换气阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青莲高窗排烟阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "title": "青枝古祠山岚分流避瘴阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.shanshen_clear_tea_cloister",
+      "faction_id": "sect.nanman.jumang_tally_herb_rescue_society",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "青枝古祠奉茶廊石阶下所设灵法分岚避瘴阵，借青纹板岩与青沉香烟劈开傍晚漫坡湿瘴，兼感雨季山洪湿气，过客可免费饮菖蒲清茶歇脚。",
+      "content_core": "句芒林通往青鸾百药城的半山腰上，暮色一落便有灰白湿岚顺沟谷漫涌。行至青枝古祠奉茶廊石阶前，黏腻山雾却齐齐绕廊分成两股往林冠散开，廊内只剩清苦菖蒲茶与淡淡沉香气息。刻木涉溪义诊药社的药师沿古祠外墙埋下弧形辟瘴青纹瘴林石基，石缝以句芒松蜡封缝泥抹实防渗，避蠹樟心檐柱内嵌铜香匣，每日酉时续入一勺无明火缓燃的句芒青沉清岚香粉，结成这座青枝古祠山岚分流避瘴阵。\n\n阵势贴着山势温和分流，不强行驱散林间生灵赖以栖息的清露，只把携带烂叶毒气的重岚引离廊亭三丈外，让背篓下山的采药客能安心歇脚啃烤野果。阵纹还与廊边柏木水尺相连，雨季上游湿气骤增、青纹石阶泛出水珠连成细线时，屋檐响竹便连连清叩，催促山客切莫涉溪赶夜路；往来旅人添一捧干柴换盏热茶，亦能向守廊药师问明前路瘴带消涨。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "辟瘴青纹瘴林石",
+          "句芒青沉清岚香粉",
+          "避蠹樟心立柱木",
+          "句芒松蜡封缝泥"
+        ],
+        "anchor": "山腰古祠茶廊弧形青纹石基与檐柱无火铜香匣",
+        "exit": "石廊两头山道敞通无门禁，随时接纳避雨避瘴采药客",
+        "effect": "顺山势分流有毒低岚护出三丈清朗茶廊，兼凭石面凝珠联动水尺预报山洪",
+        "failure": "连绵暴雨浸湿香匣或浊岚漫阶时，青纹石骤泛青霜并鸣响竹哨提示封道避险"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.shanshen_clear_tea_cloister"
+        ],
+        "factions": [
+          "sect.nanman.jumang_tally_herb_rescue_society"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青枝古祠山岚分流避瘴阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古祠分岚避瘴阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "奉茶廊清岚阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "title": "百草炮制坊青灰除霉防潮阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_herb_slicing_processing_lane",
+      "faction_id": "sect.nanman.baiyao_herbslice_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "百草切片炮制坊巷与药窖铺设的灵法防潮除霉阵，借青灰粉盘与佩兰香草向下吸尽梅雨湿气而不焦干药油，灰盘转深靛即通知回焙复用。",
+      "content_core": "芒种前后南蛮湿热如蒸，刚切好的薄饮片与蜜炙灵根放不到半日就易起白毛发酸。步入百草切片炮制坊巷，满架竹匾里的药片却脆爽干香，细嗅夹着佩兰清甜。青鸾炮制切药匠会沿阶梯工坊架空地板铺设百草炮制坊青灰除霉防潮阵：每排烟熏青节竹药架下嵌浅口青石托盘，满铺石堰驱岚青灰粉与翠江佩兰解湿草，墙脚砖缝以百花蜜蜡封药泥抹紧隔绝地潮。\n\n阵纹不靠烈火硬烤，而是牵引屋内黏湿水汽缓缓下沉，全数吸进石盘青灰粉中，留住药材本身挥发慢的润泽药油，令蜜炙饮片与丹穴山菌干货久存不霉不焦。青灰粉吸饱潮气便由浅灰转作深靛，小徒弟一看盘色便知该端去炭笼回焙晾干，同一盘灰能反复轮用整季。散修请师傅按斤代工切药时，若帮忙翻换靛青灰盘，匠会常多赠两包防霉佩兰草垫在行囊底层。",
+      "content_secret": "三号老切药窖青石盘底下藏着一道直通后山暖泉干脉的杉木暗烘道，唯逢连月暴雨、明盘一夜浸透时才由老匠启栓借地暖抢烘留根药种，绝不外借私藏奇毒。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.formation.nanman.baiyao_herb_cellar_demold_array"
+        ]
+      },
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "石堰驱岚青灰粉",
+          "翠江佩兰解湿草",
+          "百花蜜蜡封药泥",
+          "烟熏青节吊脚竹材"
+        ],
+        "anchor": "阶梯药架底层青石吸湿灰盘与蜜蜡封缝地砖",
+        "exit": "坊巷阶门与透气百叶窗日常开启，灰盘可单屉抽拉更换",
+        "effect": "温和下吸梅雨湿气防切片饮片与山菌生霉，且不烤失草药温润挥发油",
+        "failure": "石盘青灰全转深靛饱和或蜜蜡缝渗潮时，佩兰香气变淡并亮起竹牌催促回焙"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_herb_slicing_processing_lane"
+        ],
+        "factions": [
+          "sect.nanman.baiyao_herbslice_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "百草炮制坊青灰除霉防潮阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青灰除霉防潮阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "切药巷吸湿阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "title": "雾崖焙茶与萤竹除湿控燥阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.fogcliff_tea_roast_court",
+      "faction_id": "sect.nanman.gucha_grafting_cloister",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "雾崖炭焙制茶院兼通竹灯油伞坊的灵法控燥除湿阵，导引老茶炭余温稳住廊内干湿，保茶青不焦、竹篾与油纸伞骨梅雨季不起绿霉。",
+      "content_core": "子夜云雾抱紧雾崖，制茶院三十座炭焙灶只见暗红星火不见明烟，连带山下老竹坪编篾廊与晒伞院也暖干得恰到好处。云园接木茶药院联合竹伞匠人琢磨出雾崖焙茶与萤竹除湿控燥阵，以雾崖多孔焙火砖砌成环廊回温地槽，顶覆桐油杉皮防岚瓦挡去山雾滴水，槽口塞满茶荫避岚香薷枝穗并以丹穴百花陈巢蜡封好接口。\n\n南蛮匠活最忌两个极端：潮重了，雾崖乌龙茶青、萤竹灯骨与彩云油纸伞骨一宿便长绿霉；火猛了，嫩茶烤焦、老竹干裂出毛刺。此阵借多孔火砖缓缓吐温，将廊内湿气收在四成上下，让乌龙茶悠悠焙出兰香，让刷过三道熟桐油的彩伞在阴雨天也能稳稳阴干，萤竹星灯剖出的细篾久放柔韧不脆。外客夜宿制茶院帮翻几轮焙笼抵宿费，天明下崖时还能顺路带把刚阴干的隔岚油纸伞。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "雾崖多孔焙火砖",
+          "桐油杉皮防岚瓦",
+          "茶荫避岚香薷",
+          "丹穴百花陈巢蜡"
+        ],
+        "anchor": "炭焙院三十灶多孔火砖回温槽与防岚杉皮瓦檐",
+        "exit": "院廊凉茶坪与晒伞敞架四通八达，热槽外侧设木踏步防烫脚",
+        "effect": "引暗炭余温匀速控湿，防茶叶竹篾伞骨梅雨生霉亦绝不烘焦干裂",
+        "failure": "炭火偏燥或山雾反潮时香薷穗发辛呛异味，砖槽气孔自张泄热提醒调炭"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.fogcliff_tea_roast_court"
+        ],
+        "factions": [
+          "sect.nanman.gucha_grafting_cloister"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "雾崖焙茶与萤竹除湿控燥阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雾崖焙院控燥阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "焙茶编篾除湿阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "title": "南港药箱封蜡防潮抗咸阵",
+      "category": "formation_array",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_pearl_brokerage_row",
+      "faction_id": "sect.nanman.nangang_reef_compass_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "南港珠贝牙行街连同封蜡药箱院所设玄法防潮抗咸阵，以贝灰珊瑚泥与海药铜轨锁隔咸雾，保百药出海不霉，赤崖采珠客亦可顺廊晒衣。",
+      "content_core": "青鸾百药城的干药顺翠江南下运抵归墟南港，最棘手的是海风里黏牙蚀铁的咸湿海雾。走入新月湾北岸的南港珠贝海货牙行街，珊瑚石骑廊地面却干洁不泛盐霜，刚封好蜡的药箱叠满西院高台，散出温厚蜜蜡与茜草油布清味。南港校潮验贝海艺社以南港贝灰珊瑚泥满抹廊壁防盐粉化，货台下铺设赤崖灸暖海药铜导温轨，箱底垫茜草蜡印油麻布并配百花陈巢蜡封槽，织成南港药箱封蜡防潮抗咸阵。\n\n海雾拍岸而来，珊瑚泥墙吸收游离咸气，海药铜轨引地脉柔暖把箱缝残潮缓缓逼出，既让出海珍药与珠贝干货在跨海航程里半年不潮不霉，也护住牙行铜秤不生绿锈。阵沿巡走的玉甲寄居蟹嗅到哪只药箱封蜡有细缝，便举螯叮叮敲木示警返焙；雨季风急时，附近赤崖拾珠潜水石阶归岸的采珠客，也可借西侧暖风敞廊烘干避水衣，顺手替船东清点药箱抵些船资。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "南港贝灰珊瑚泥",
+          "赤崖灸暖海药铜",
+          "丹穴百花陈巢蜡",
+          "茜草蜡印油麻布"
+        ],
+        "anchor": "珊瑚石骑廊抗咸泥墙与封蜡高台海药铜温轨",
+        "exit": "牙行主街拱廊与侧畔晒衣敞棚常年通行，飓风前敞收渔户急货",
+        "effect": "隔离海风咸雾与返潮水汽，稳固出海药箱蜂蜡封口并防珠贝铜秤锈蚀",
+        "failure": "海药铜轨偏凉或咸雾渗缝时泥墙现白盐斑，巡廊寄居蟹敲箱示警即停装返焙"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nangang_pearl_brokerage_row"
+        ],
+        "factions": [
+          "sect.nanman.nangang_reef_compass_guild"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "南港药箱封蜡防潮抗咸阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南港药箱抗咸阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "封蜡防潮护货阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.global.alley_ember_curtain_array",
+      "title": "坊巷压火水幕阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "四域木构坊巷与锻炉煎药街通用的墙脊防火凡阵，遇窜焰落细雾压星而不误扑炉灶，补云晶砂与验火签只需三散晶。",
+      "content_core": "四域老城木楼挨檐、药铺紧邻炭巷的街段，青砖马头墙腰常嵌着巴掌大的灰滑石阵盘，檐口并排坐着蓄满雨水的粗陶大缸。平日巷里只闻得见淡淡湿石灰与云母粉味；一旦铁匠铺飞出大簇红星、煎药罐裂出油火，热浪刚窜过膝头，墙头陶缸便发出清脆瓦鸣，顺着檐槽洒下一道细密凉雾，几息间把乱扑的明火压成湿灰，却绝不惊扰闭门慢烧的厨房灶火与药炉炭心。\n\n此阵以素面滑石阵盘胚刻简纹，再抹息火清渣云晶砂与赤土调朱封符膏嵌进风火墙接缝，凡俗木工瓦匠照样能帮手修补。雾幕只压凡火与浅层丹火余焰，对高境修士失控的真火并无阻截之力，仅够街邻抢出老幼与账册。每月朔望傍晚，沿街商户轮流添满檐缸、刷去墙缝积灰，游历者若在炭巷百艺摊递上三枚散晶，可请阵匠拓一枚铜钱大的验火竹签，顺道打听城中哪几家老炉铺手艺最稳。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "息火清渣云晶砂",
+          "素面滑石阵盘胚",
+          "赤土调朱封符膏",
+          "窑烧粗陶蓄水缸"
+        ],
+        "anchor": "嵌于坊巷马头风火墙腰的灰滑石阵盘与檐口雨水缸。",
+        "exit": "沿街门廊与巷口青石路常通，凉雾仅落火源半丈。",
+        "effect": "感应离灶窜焰后垂落细凉水雾压灭飞星，不误熄正常炉火。",
+        "failure": "旱季檐缸干涸或云晶砂受潮板结时阵盘只鸣警不落雾，须即刻补水刮槽重敷砂粉。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "坊巷压火水幕阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "风火墙水幕阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "坊市压火阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.global.public_well_silt_filter_array",
+      "title": "公井澄泥净水阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "四域城坊公井与商道水驿通用的净水凡阵，井壁白瓷滤筒借骨玉微息去泥除碱，月底淘井帮手可喝甜井早茶问路况。",
+      "content_core": "清晨卯初，四域市镇街心公井旁总响着碌碡绞绳的嘎吱声，木桶提上来的井水清亮微甜，桶底见不着半粒黄泥碱渣。秘诀藏在井口往下三尺的青石井圈里：匠人用四域白瓷胎石土烧出多孔套筒，外层以水闸蛤灰糯米浆料砌严，内壁卡着八片天河古鲟蜕骨玉片，借浅层地脉微弱灵息牵引水流缓旋，把泥沙、苦碱与飘落的药渣浮草全拦在瓷孔外侧。\n\n凡人茶摊、车马大店与过路散修都靠这口清井烹茶做饭，一桶水不收半文钱，各坊只在季末公摊两块中品灵石或等值铜钱换洗滤砂。此阵专清寻常泥浊、苦卤与杂草腐气，碰上烈性毒药、瘟疫邪煞或高阶妖毒并不能解毒，遇异常腥苦时骨玉片会泛起暗灰水斑提醒停汲。每逢月末清井日，巷老架起麻绳铁钩吊起瓷筒冲刷泥垢，外乡行客顺手搭一把力，常能白喝一碗井水泡的嫩茶，顺便问清出城哪条驿路水源充足。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "fanfa",
+        "materials": [
+          "四域白瓷胎石土",
+          "水闸蛤灰糯米浆料",
+          "天河古鲟蜕骨玉片",
+          "溪涧粗粒白石英砂"
+        ],
+        "anchor": "井口下三尺以蛤灰浆砌牢的多孔白瓷滤筒与八片骨玉环。",
+        "exit": "井口青石栏与汲水碌碡全天敞开，清井日挂竹牌示停。",
+        "effect": "旋流滤除井水泥沙苦碱与浮渣，水味清甜且遇剧毒泛灰警示。",
+        "failure": "半年未淘致瓷孔泥满后出水量减半，吊起骨玉环冲刷并换新石英砂即可复清。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "公井澄泥净水阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白瓷公井阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "坊井澄泥阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.global.kiln_flue_spark_trap_array",
+      "title": "窑炉收星熄烟阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "装在四域龙窑与借炉丹院烟道中段的收星净烟灵阵，青瓷折环沉落火星浓烟，侧匣松烟细灰常被墨工以低价收去制墨。",
+      "content_core": "走过烧瓷龙窑坡或借炉丹院后巷，窑肚里明明烧着橘红旺火，抬头望见高砖烟囱却只吐出几缕轻淡白汽，空气里飘着微暖松木灰香，既不呛嗓子，也没见带火星的黑烟落到邻家晒衣架上。秘密全在烟囱半腰砌入的窑炉收星熄烟阵：三叠施过通窑青瓷草木釉灰的螺旋折环把烈烟转折减速，环壁贴以定脉朱砂矿粉与赤土封膏画出的敛火灵纹，蹿升的火星撞上釉壁便失温熄灭，细碳黑灰顺溜槽沉进墙外冷石落烟匣。\n\n此阵能挡住寻常柴火窑与入门炼丹借炉的呛烟飞灰，但若有人擅用猛火催窑或炸碎高阶丹炉，折环仍会发出闷裂声提醒急撤。每次开窑晾凉后，窑工拉开墙侧落烟匣，里头攒满干爽细腻的纯松烟末，行脚制墨人常提着粗布袋来收，花两三枚散晶就能抱走一斗做行脚墨丸。过客路过窑院时，以木槌轻敲烟道外壁试音，声脆如瓷便知烟路清通。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "通窑青瓷草木釉灰",
+          "赤土调朱封符膏",
+          "定脉朱砂矿粉",
+          "耐火青砖折流套筒"
+        ],
+        "anchor": "砌于砖窑烟囱半腰的三叠螺旋青瓷折烟环与外侧落烟匣。",
+        "exit": "烟囱顶口照常排走凉白水汽，侧墙铁插板随时可抽匣清灰。",
+        "effect": "折减速流熄灭窑火飞星并沉降黑烟硫渣，保邻巷屋檐洁净。",
+        "failure": "烟灰逾月不掏致折环堵涩时炉灶倒烟，须熄火晾凉抽匣刷净釉壁再补朱膏。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "窑炉收星熄烟阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青瓷折烟阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "窑囱熄星阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.global.gutter_sluice_cleanse_array",
+      "title": "街渠分涝清浊阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 60,
+      "realm_visibility": 0,
+      "summary_compact": "藏于四域闹市青石街底的排涝清浊灵阵，燕尾石隔墙在骤雨时分流雨水与油污药渣，巷口石篦刻尺可察水势并雇散工清淤。",
+      "content_core": "大暑雷阵雨砸在四域闹市青石板上，摊贩刚收好油布篷，脚下积水已在半盏茶工夫里顺着十字巷口的花岗石篦卷入地下，街面干爽不漫鞋帮，也闻不到澡巷与酒肆残水翻涌的酸臭气。石板之下埋着一套街渠分涝清浊阵：拱桥燕尾铆心石咬紧双道阶梯隔墙，缝隙抹满水闸蛤灰糯米浆料与百脉合缝灵胶；微弱导水灵纹将洁净雨水直接引入城外芦苇蓄水塘，而洗碗油水、染坊浮泥与零碎菜叶则被慢旋落入可提起的青石沉浊槽。\n\n这阵法只管日常坊巷排涝与油泥粗分，遇百年江潮漫堤仍需城墙大水闸闭关抵挡。每处巷口石篦内壁都刻着三道铜水尺，雨季涨至二尺刻线时，坊卒便提铁钩拉起铜栓放开暗闸泄洪；入秋枯叶落厚前，各坊常贴告示招手脚麻利的过路散修与短工揭篦清槽，干半日活可得四至八枚散晶和一顿热面。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "拱桥燕尾铆心石",
+          "水闸蛤灰糯米浆料",
+          "百脉合缝灵胶",
+          "花岗暗渠镂空石篦"
+        ],
+        "anchor": "十字街底以燕尾铆心石咬合的阶梯分水隔墙与青石沉浊槽。",
+        "exit": "各巷口石篦留有铁钩提环与铜水尺，坊卒随时揭盖启栓。",
+        "effect": "骤雨时速排街面积水并沉降油污杂泥，防止臭气倒灌茶肆民居。",
+        "failure": "秋叶杂布堵死石篦或沉槽满溢会令街口返水，揭篦清淤并补涂灵胶即可恢复。"
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "街渠分涝清浊阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暗渠分浊阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "街底排涝阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.waihai.lantern_haven_breakwater_array",
+      "title": "渔灯泊坞玄岩镇浪阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": "sect.waihai.lantern_haven_hullwright_syndicate",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "极海渔灯避风港外堤与干坞滑道的玄法镇浪阵，六棱玄岩配耐蚀铜槽卸平狂涌，帮清海藻的船客可换热鱼汤与优先修坞位。",
+      "content_core": "极海渔灯避风港的新月环礁外，冬夜海风卷着丈高白浪拍在防波石堤上轰鸣震耳，转过堤口进入干坞滑道，水面却平得只剩缓慢晃荡的油亮细纹，修船匠照旧踩着木架给残破远洋船换板捻缝。护住整座船坞的正是渔灯泊坞玄岩镇浪阵：防波堤迎浪面以抗卤玄柱筑堤岩严密咬砌，岩缝内镶满渔灯海藻耐蚀铜锻成的阶梯消浪梳槽，堤底每隔五丈嵌一块极海凝光渔灯石，借玄阵微光把外海涌浪拆成层层散沫，将冲击力顺着暗孔泄回深海。\n\n此阵与港口的定雾护泊阵一内一外各有专司，只镇港湾涌浪与保护滑道木枕，绝不阻拦遇险失舵的来船冲滩求救。修坞补帆帮的老师傅每日涨潮前在石灶廊挂出麻布浪旗，遇大风过后铜梳槽常缠满韧滑海藻；过路船客与游历者若提竹耙下堤帮着清槽补抹牡蛎礁灰船缝膏，不仅能白吃一大碗滚烫咸鱼汤，船只排修还能往前挪两个号次。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "抗卤玄柱筑堤岩",
+          "渔灯海藻耐蚀铜",
+          "极海凝光渔灯石",
+          "牡蛎礁灰船缝膏"
+        ],
+        "anchor": "避风港新月防波堤迎浪面的六棱玄岩垛与阶梯耐蚀铜梳槽。",
+        "exit": "港湾主航口与干坞滑道常开，遇险船只可直入避浪。",
+        "effect": "分层折散外海狂涌令坞内水面平稳，耐蚀铜皮防藤壶阻塞水路。",
+        "failure": "飓风挟巨藻塞满铜梳槽时坞内起晃浪，须待退潮由修坞匠清藻补填礁灰膏。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.far_sea_lantern_haven"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "渔灯泊坞玄岩镇浪阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "避风港玄岩镇浪阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "渔灯镇浪阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.waihai.stargull_dock_reef_glow_array",
+      "title": "星鸥石埠显礁避撞阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.near_archipelago_star_gull_isles",
+      "faction_id": "sect.waihai.stargull_beacon_keepers_guild",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "星鸥航标屿浅水码头与齿状暗礁带的防礁灵阵，涨潮前水下显银紫光圈并生柔水推舷，小潮黄昏随灯塔徒补彩可换新水深签。",
+      "content_core": "外海近洋星鸥航标屿的珊瑚石埠外，藏着一排低潮露齿、涨潮没顶的锯齿暗礁。暮色刚起时礁石灰白难辨，可潮水才漫过石阶第一格，浪底便逐一亮起碗口宽的柔润银紫光圈，贴礁处浮出一层微弹的柔水波垫；慢速入泊的探海木船若被横风带偏半步，船帮刚挨近光圈边缘就会被一股温和暗流轻轻推开两尺，免去龙骨刮破之险。\n\n此阵由星鸥近洋航标灯塔会沿老礁钙化珊瑚板石刻槽铺成，以潮汐显纹赤珊彩感应涨潮湿气，配星阶空贝夜光粉在水下绽出不刺夜目的冷蓝微光，再用海盐琉璃片罩住阵眼防浪冲刷。阵力专为低速靠泊的渔船商舟护舷，若有狂风催船全速硬冲而不听领航灯号，水垫并不足以托住重船龙骨。每逢小潮退尽的黄昏，灯塔学徒提着陶碟涉水补涂赤珊彩，新来的船客拿一把内陆钢针或干茶包就能换来最新手抄的屿周水深竹签。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "lingfa",
+        "materials": [
+          "老礁钙化珊瑚板石",
+          "潮汐显纹赤珊彩",
+          "星阶空贝夜光粉",
+          "星鸥礁海盐琉璃"
+        ],
+        "anchor": "星鸥石埠外围齿状暗礁刻槽内的海盐琉璃眼与珊瑚石阶桩。",
+        "exit": "石埠正中深水泊道无光圈阻隔，依灯塔白灯直行即可靠岸。",
+        "effect": "涨潮前水下绽柔和星紫光标明暗礁，并以柔水暗流轻推慢速偏航船舷。",
+        "failure": "大浪冲脱海盐琉璃罩或赤珊彩剥落时礁圈暗淡，须小潮日重新补彩镶片。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.near_archipelago_star_gull_isles"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "星鸥石埠显礁避撞阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星鸥显礁阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "珊瑚埠避撞阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.waihai.tide_market_mooring_bollard_array",
+      "title": "潮市系缆稳桩防碰阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.dongming_outer_tide_market",
+      "faction_id": "sect.waihai.tide_market_shell_tally_league",
+      "alignment": "zhongli",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 62,
+      "realm_visibility": 0,
+      "summary_compact": "东溟外海潮信海市半月浮洲泊位的系缆稳桩玄阵，白杉木桩均摊缆力防船身磕碰，退潮前半个时辰桩顶铜螺自鸣低嗡催航。",
+      "content_core": "半月大潮退去，东溟外海珊瑚沙洲刚露出雪白海沙，潮信海市贝筹合股帮与龙宫外殿管事便已成排打下卤浸漂白杉木桩，每根桩顶扣着一只古礁铜纹空螺壳。数百艘四域商船挤靠在临时沙洲泊位换淡水、海图墨与外海奇珍，偏潮滚过时麻绳却绷而不崩，紧挨着的船舷之间泛起一层柔韧水雾隔膜，木肋彼此轻晃而不磕碰掉漆。\n\n此阵以白杉阵桩借东溟汐银矿砂串成环形受力网，把单艘船受的横浪扯力分散到整排木桩，并用听涛石管墨银薄片嵌进桩顶空螺膛内。海市快散场时无需管事高喊，潮水刚往回退半尺，整排空螺壳便齐齐发出低沉悠长的共鸣嗡声，给所有船家留出整整半个时辰收帐解缆。靠泊商船只需往桩孔投一枚贝筹即可系缆，伏耳贴近铜螺细听声调高低，便能估出沙洲还剩几刻没入海面。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "卤浸漂白杉船材",
+          "古礁铜纹空螺壳",
+          "听涛石管墨银",
+          "东溟汐银矿砂"
+        ],
+        "anchor": "半月大潮时插入珊瑚沙洲泊位的卤浸白杉木桩与桩顶铜纹空螺。",
+        "exit": "所有泊位退潮前半时辰齐鸣低嗡，商船解缆即可顺退潮驶离。",
+        "effect": "均摊横浪缆力并在相邻船舷间凝柔雾护垫，兼在沙洲将淹前鸣螺示警。",
+        "failure": "超载巨舟单桩硬拽致汐银砂环断开时阵效暂歇，重插备桩补砂即可复联。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.dongming_outer_tide_market"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "潮市系缆稳桩防碰阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沙洲稳桩阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "潮市铜螺泊阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.waihai.mist_stele_quay_anchor_array",
+      "title": "雾碑险礁听潮护泊阵",
+      "category": "formation_array",
+      "region": "global",
+      "location_id": "loc.waihai.outer_sea_mist_stele_reef",
+      "faction_id": "sect.waihai.mist_reef_sounding_guild",
+      "alignment": "none",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 0,
+      "summary_compact": "外海迷雾界碑礁背风浅澳的紧急避风护泊玄阵，磁礁铜坠在雾潮中敲出引泊节拍，岸边玄龟甲盘指归航顺风窗且免收泊资。",
+      "content_core": "外海迷雾界碑礁耸立在已绘海图最外缘，黑岩如牙，雾潮卷起时普通罗盘指针乱颤，侧涌能把偏航小舟直接拍上礁壁。礁群背风处却藏着一弯十丈宽的平静石澳：澳口潮井垂着磁礁导星青铜铸成的听音坠，无论海雾多浓，井内皆按三短一长稳稳撞出钝厚铜声，引得失向渔舟与测绘快艇避开暗礁滑入缓水区，安稳下锚歇过阵风，再细读崖顶那方告诫低境船只折返的青苔古碑。\n\n雾碑浅礁测深引航会每季派人来换绳清藻，靠泊分文不取，只沿石澳背风棚挂着一只盐霜斑斑的铜筹箱，遇险靠岸的船员临走常留下一捆干麻缆或两囊淡水，接济下一艘误入雾区的船。澳沿石台上拼着雾碑玄龟磁纹蜕甲制成的水向盘，甲纹泛青则外流向陆、适合扯帆返航星鸥屿，泛灰则劝客多等半个潮汐，切莫逞勇硬闯无图远海。",
+      "content_secret": "青苔古碑后方第三级黑岩踏步底面，嵌着一道比现今测深引航会更早的细槽铜刻，槽距按十一拍循环而非五域常见的十干节律；老舵手私下揣测，最早凿通这弯避风澳并定下听音稳潮基座的，很可能是早年漂泊海上的异乡星客，他们留此无名泊口只为让各方迷雾孤舟都能平安歇过黑风夜，后世修阵匠从未把那排旧刻磨平。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.formation.waihai.mist_stele_quay_anchor_array"
+        ]
+      },
+      "body_json": {
+        "grade": "xuanfa",
+        "materials": [
+          "磁礁导星青铜",
+          "雾碑玄龟磁纹蜕甲",
+          "雾碑辨向磁礁石",
+          "听涛石管墨银"
+        ],
+        "anchor": "迷雾界碑礁背风石澳潮井悬坠与岸边玄龟磁纹水向盘。",
+        "exit": "石澳南侧缺口直对星鸥归航水路，甲盘泛青即可顺流起锚。",
+        "effect": "在乱磁雾潮中定声引船入澳并平伏暗礁旋涡，兼测归航风潮。",
+        "failure": "强磁暗流扰动使铜坠偏摆失拍时，澳口涌浪微增，须停船待雾潮缓落再靠岸。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.waihai.outer_sea_mist_stele_reef"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "雾碑险礁听潮护泊阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "界碑礁护泊阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "雾碑避风阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "title": "云渡涤雷清风接引阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 5,
+      "summary_compact": "云渡仙坊入口白玉阶与涤雷暖泉棚的迎新仙阵，焦金鹤羽轻风导散新晋人仙劫后雷烟静电，正魔散妖平权过阶绝不搜查。",
+      "content_core": "新晋人仙初离劫云踏上云渡迎新茶街口，衣摆常还挂着焦烟味与细碎噼啪静电，脚底飘忽难稳。跨过星玉坊门的一刻，沿昆仑云白玉阶石贴地升起一缕齐肩暖风，带着微苦艾叶与冷松清气，轻轻拂过发梢衣袖；残余雷烟与躁动火气被街柱顶上的涤雷鹤焦金尾羽风标顺势引走，化作几点柔软银星散入云海，连赤足或磨破草鞋的远客踩在温润白玉阶上也不会打滑受寒。\n\n阵幕由青霄霁岚云纱风带与青霄凝云仙晶稳住风势，只管导散劫尘、扶稳来客步履，严禁借接引之名探查灵府或设洗煞过关礼；无论正道、魔仙、海妖还是孤身散修踏阶而入，清风皆一视同仁，从不收过门茶敬。过阶十步便是杉木涤雷暖泉棚，值守老仙常笑着递来温热干麻巾，新仙若愿靠着风标木柱歇一口气，还能向老仙讨听几句云渡三日免筹木签的领用门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "xianfa",
+        "materials": [
+          "昆仑云白玉阶石",
+          "涤雷鹤焦金尾羽",
+          "青霄霁岚云纱",
+          "青霄凝云仙晶"
+        ],
+        "anchor": "云渡坊口云白玉阶暗槽与立于街首的焦金鹤羽木风标柱。",
+        "exit": "坊门玉阶与暖泉棚通道全天畅行，绝不盘查出身与境界。",
+        "effect": "以松艾暖风导散劫后残雷静电与燥气，稳护新仙踏阶不滑不寒。",
+        "failure": "百年连渡期新仙扎堆登阶致尾羽蓄电过饱时风势略顿，轮值阵官换插备用焦金羽即复平顺。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "云渡涤雷清风接引阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云渡涤雷接引阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "涤雷清风阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "title": "引桥托翎送茶轻风阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.yundu_welcome_tea_street",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 64,
+      "realm_visibility": 4,
+      "summary_compact": "贯通云渡引桥栖木檐廊与停云茶肆的托翼送香道法阵，平顺气流稳托信鹤衔筒，遇西门孤客响铃更顺风送去姜粥乡茶香。",
+      "content_core": "中天云渡高处云气稀薄，寻常飞禽驮着浸桐油的沉重竹筒滑翔颇费气力。云渡迎新茶街的木檐栖架下，便顺街布着引桥托翎送茶轻风阵：檐梁悬一串问道东坡悬磬云竹截成的短风笛，廊柱内埋寄书鹤青灰渡云翎与瑶池衔露仙羽纱，借云渡星桥自然落砂的微芒托出一道齐胸宽的平顺暖流。引桥星鹤与寄书鹤展开双翅轻点廊檐，便能稳稳滑过长街，爪间或喙中衔着的温玉路引笺与人间家书竹筒纹丝不颠。\n\n这阵微风还藏着一桩体贴老规矩：每当外海孤修或断脉散仙无人接应、在西门柱摇响无主迎客铜铃，檐下云竹风笛会立时转出轻柔三叠竹音，顺手把停云茶肆灶上的滚烫姜粥与四域拼乡青砖茶香一路送至门下。阵风力道极柔，只托禽翼、引茶香与护烛火不灭，吹不起重货云车；歇在街边长凳的游历者抬眼仰望，常能瞧见白鹤贴着暖风带舒展盘旋，茶气暖意扑面而来。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "寄书鹤青灰渡云翎",
+          "瑶池衔露仙羽纱",
+          "问道东坡悬磬云竹",
+          "云渡星桥自然落砂"
+        ],
+        "anchor": "云渡茶街引桥栖木檐下的悬磬云竹短笛与渡云翎导风柱。",
+        "exit": "长街两侧石阶与停云茶肆门扉常开，行人不感逆风阻步。",
+        "effect": "生成平顺托翼暖流稳护信鹤渡筒，并顺风向西门孤客传送姜粥茶香。",
+        "failure": "云海陡起寒潮致羽纱结霜时托流略弱，茶肆伙计烘炭熏干云竹笛即可复常。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.yundu_welcome_tea_street"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "引桥托翎送茶轻风阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "托翎送茶阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "云渡引鹤轻风阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "title": "星符驿坪敛息平风阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.kunlun_star_talisman_post",
+      "faction_id": null,
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 3,
+      "summary_compact": "昆仑星符驿坪换装石台的平风验息道法阵，柔化雪线山罡为庭院清风，坪周素麻风旗以水波纹助归乡仙人自校敛息火候。",
+      "content_core": "昆仑北脊雪线之上的星符驿坪三面迎风，矮石栏外寒风卷雪尖啸如刀，迈进石坪一步却顿觉风势化软，只剩江南夏夜庭院般的轻拂晚风，连案上摊开的粗麻布衣角都不翻折。坪周十二根矮石桩内埋着云渡敛息素玉胎与问心雪脉息锋玉胎，檐角贴着太微青灯映星软金薄箔，借昆仑温雪玉髓的地暖微息，把刚猛山罡揉成一方静气平风坪。\n\n归乡中天仙人在此暂存法驾仙袍、换上粗布青衣与竹杖、佩妥敛息星符后，总要绕坪缓行三圈试步。坪边悬着的素白麻布风旗正是明镜：若身上尚有未收净的仙压或袖中剑鸣余威，麻旗便会泛起一圈淡青涟漪，提醒来客停步再微调星符刻度；待风旗垂如静丝、脚底积雪留痕轻重一如凡人，才算能放心下山入凡市坐茶肆，不致惊散屋檐麻雀或压灭摊头油灯。此阵纯作自校与挡风之用，绝不留记归客姓名去向。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "云渡敛息素玉胎",
+          "问心雪脉息锋玉胎",
+          "太微青灯映星软金",
+          "昆仑温雪玉髓"
+        ],
+        "anchor": "星符驿坪四周十二根素玉息锋石桩与檐角软金箔风旗架。",
+        "exit": "石坪南北登山古阶敞开，风旗无青纹涟漪即可安心启程下山。",
+        "effect": "化雪线烈罡为舒缓平风，并以素麻风旗直观映出未收尽的仙压剑鸣。",
+        "failure": "大雪封栏压折风旗杆时验息略迟，驿吏扫雪换杆并用温雪玉髓润桩即可复明。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.kunlun_star_talisman_post"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "星符驿坪敛息平风阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "驿坪敛息平风阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星符验息风阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "title": "首驿泊岸安魂静水阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_first_ferry_station",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "忘川首驿三丈泊湾的岸畔安魂静水道法阵，绝不催船代橹，只化江波为温平镜水，助老弱伤卒与赤足幼童安稳踏坡登岸。",
+      "content_core": "忘川银江水流宽缓，行近十驿首驿浅湾时，素衣摆渡人收起乌木长橹，只以木柄轻叩船舷三下。船头刚滑进岸畔三丈水面，昏黄纸灯在水中的倒影立时纹丝不动，平底木舟稳得像搁在青石阶上，微凉水汽里泛起一阵淡桂皮暖香，让初抵幽冥、尚带着病怯惊魂的老人与赤足孩童都能扶着双侧麻绳宽板安稳踏上暖蒲草席。\n\n忘川银江历来严禁动用法舟灵阵赶路，此阵亦恪守旧律：既不推船加速，也不代人力摇橹，更不拦阻任何迟疑回望的离魂。阵基只用忘川沉水乌木橹材深植泊湾河床，水下铺设忘川素纹渡舟古木护槛，岸灯亭内常焙忘川暖炭净魂绢，单单吸平靠泊三丈内的回流碎波、散出两分温厚暖意。若某艘渡舟载着仍伏舷低泣的新魂，摆渡人便任舟停在静水湾里多候半刻，不催不喊，直等泪干心定才轻搀登岸。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "忘川沉水乌木橹材",
+          "忘川素纹渡舟古木",
+          "忘川暖炭净魂绢",
+          "银江细卵温石"
+        ],
+        "anchor": "忘川首驿泊湾水下三丈深植的沉水乌木桩与素纹古木护槛。",
+        "exit": "麻绳平坡木栈与渡湾水道全向通达，新魂愿留舟回望绝不催阻。",
+        "effect": "吸平泊口三丈回流碎波并散淡淡桂皮暖意，令靠岸木舟平定不晃。",
+        "failure": "银江上游暴涨夹带枯枝缠桩时浅波微起，驿吏以白蜡长篙拨清枯苇即可复平。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_first_ferry_station"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "首驿泊岸安魂静水阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "忘川首驿静水阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "首驿泊岸阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "title": "清尘西廊息波安魂阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "忘川清尘茶轩竹帘西廊底的息波安魂道法阵，沉水素陶瓮化江流为细雨慢拍，护倒扣茶盏静坐的亡魂平息惊悸而不抹记忆。",
+      "content_core": "忘川清尘茶轩的竹帘西廊探出银江浅滩，专留给那些生怕茶汤冲淡珍重回忆、把粗陶盏倒扣在香杉垫上的过客。凭栏向下望，清浅砾石间错落埋着十余只忘川清尘温陶泥素烧的圆腹共鸣瓮，瓮口半浸银水；中流涌来的杂乱水声穿过陶腹，立时化作慢而匀的细微沙沙声，像夏夜芭蕉叶上的疏雨，顺带挡住廊外人声，把惊慌战栗与病痛余灼一点点抚凉。\n\n此阵以岸边晚霞彼岸花根须固稳滩土，每日寅末茶轩学徒在浅滩漂洗隔夜清尘茶渣，残茶微暖正好顺水润养陶瓮阵息。阵法有条铁规：只抚平魂体惊悸与燥痛，绝不强行抹去半缕旧日念想，更不替茶吏催客举杯。无论是独坐一夜听水的凡人老者，还是背着旧伤静思的修士，伏在竹栏上看浅水一圈圈荡开微暖涟漪，随时可起身续茶或继续沿岸慢行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "grade": "daofa",
+        "materials": [
+          "忘川清尘温陶泥",
+          "忘川清尘茶母株",
+          "忘川晚霞彼岸花",
+          "昆仑温润白玉卵石"
+        ],
+        "anchor": "清尘茶轩竹帘西廊下方浅滩埋设的素烧温陶共鸣瓮与花根石堰。",
+        "exit": "竹帘西廊两端直通茶轩前堂与花岸步径，来去坐留全凭自愿。",
+        "effect": "化江面杂浪喧声为舒缓细雨节律，抚平惊悸躁痛而绝不擦抹记忆。",
+        "failure": "秋汛细沙灌满陶瓮腹腔时水音转闷，茶轩学徒晨间掬出淤沙晒干复埋即清。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.wangchuan_qingchen_teahouse"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "清尘西廊息波安魂阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清尘息波阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "西廊听水安魂阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "title": "照心镜湖澄澜安神阵",
+      "category": "formation_array",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.youming_zhaoxin_mirror_lake",
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "环幽冥照心镜湖六座星砂时漏亭的定水平雾仙阵，稳镜面映真而不施酷痛，每案毕后缓沉旧悲残雾免扰下一位临湖亡魂。",
+      "content_core": "昆仑地府深殿外的照心镜湖由忘川支流蓄成，水面阔而无风，映人眉目清晰见毫。环湖六座星砂时漏亭脚下埋着问心雪脉息锋玉胎沉桩，石沿镶以柔和的太微青灯映星软金边线，构起照心镜湖澄澜安神阵。每当罪魂在蒲团上共情往昔过错、魂息震荡难平，岸边玉桩便把欲起的乱波悄然化平，令镜面始终清明不碎；阵法不设半分严刑酷痛，也不迫魂口供，只保镜光公允沉静。\n\n一案审毕，亭内云渡流砂时漏正好落尽一柱，湖沿软金微芒牵引残留在水面的悲愁滞雾徐徐沉入湖底细泥，随晨昏执事以昆仑青鸾自然落翎拂过湖风，下一位走上石阶的亡魂绝不会误沾前案余哀。岸畔红泥小炭炉终日温着姜枣热茶，清白过客若借镜自观心境，待湖面泛起一圈无声银纹收束归平，便知镜水已净、可安心拂衣离岸。",
+      "content_secret": "凡含冤受屈的清白孤客走上湖沿蒲团静坐歇心，沉于水底的玉芯并不会将这帧清影立刻沉入冷泥，外堤那圈古金柔箔反而会在水际托住三息温黄微光；这是早年立湖的老阵匠暗留的一点私心，盼着蒙尘昭雪的旅人起身时袖角沾的是暖意，而非幽寒水汽。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.formation.zhongtian.zhaoxin_mirror_calm_array"
+        ]
+      },
+      "body_json": {
+        "grade": "xianfa",
+        "materials": [
+          "问心雪脉息锋玉胎",
+          "太微青灯映星软金",
+          "云渡星桥自然落砂",
+          "昆仑青鸾自然落翎"
+        ],
+        "anchor": "照心镜湖岸畔六座星砂时漏亭底的息锋玉桩与软金石沿。",
+        "exit": "环湖青石步径与姜枣茶炉歇棚常通，清白借镜者可随时起身离去。",
+        "effect": "平伏审录时的剧烈水波并缓沉前案残余愁雾，保镜面澄明公允。",
+        "failure": "连逢积年大案致湖底淤雾过厚时镜光略晦，需增以青鸾落翎拂水并休湖半日澄泥。"
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.youming_zhaoxin_mirror_lake"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B18_formation_array",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "照心镜湖澄澜安神阵",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "照心澄澜阵",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "镜湖安神静水阵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "loc.beihai.shuanghua_pipe_descaling_lane",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "总控石阀与回汽暗廊设于东渠清垢修阀坊"
+    },
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "ore.beihai.thermal_seam_coldiron",
+      "rel": "hinges_on",
+      "weight": 0.89,
+      "note": "三路分温石阀仰赖抗缩灰铁抗冷热骤换"
+    },
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "ore.beihai.xuanming_frostquartz_array_stone",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "折光冰晶阵基将主地热汽分导三路循环"
+    },
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "sect.beihai.shuanghua_geothermal_array_guild",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "霜华地热阵工会常年凿碱换蜡稳控汽压"
+    },
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "formation.beihai.shuanghua_geothermal_warmth_array",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "细化承接城内主地热护阵的东渠回汽支脉"
+    },
+    {
+      "src": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "dst": "beast.beihai.thermal_pipe_amber_crab",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "暗沟恒温回水滋养琥珀石蟹并借其叩盖报堵"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "loc.beihai.shuanghua_winter_grotto_terrace",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "嵌入霜华三层暖壁石窟租巷每户散修洞府"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "自东渠回汽暖街阵中路暖管分接各户支汽"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "ore.beihai.shuanghua_thermal_basalt_slab",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "窟壁全赖导温玄岩板匀散热意防骤冷爆裂"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "ore.beihai.warmvein_flue_clay_tile",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "夹墙暗道以滑石火道陶砖承压排导尾暖"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "economy.beihai.geothermal_cave_and_fur_lining_rates",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "按档核暖直接定下霜华单人石窟月租行价"
+    },
+    {
+      "src": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "dst": "beast.beihai.ember_belly_snow_hare",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "恒温暖壁吸引揣怀暖焰兔栖居租巷暖角"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "loc.beihai.taiwei_foothill_snow_market",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "贯通太微外山雪镇石阶市半里斜坡梯街"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "ore.beihai.taiwei_frostvein_anchor_slate",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "歇脚暖墩底嵌不挂霜的承寒冰纹阵磐"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "ore.beihai.cangxue_hearth_soapstone",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "耐火滑石暖沟蓄热耐骤冷且不烫损鞋底"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "sect.beihai.snowtown_frostbite_relief_society",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "雪镇融冻救寒义社联合老梅农按旬巡槽"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "formation.beihai.taiwei_ice_palace_aurora_array",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "承接太微护山大阵外溢地温护持山脚梯街"
+    },
+    {
+      "src": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "dst": "custom.beihai.term_xiaohan",
+      "rel": "seasonal_echo",
+      "weight": 0.79,
+      "note": "小寒幽梅绽放赶早集时加暖石阶迎客"
+    },
+    {
+      "src": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "dst": "loc.beihai.pine_charcoal_kiln_yard",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "依附梅谷寒松炭窑场六连闷窑与添柴义垛"
+    },
+    {
+      "src": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "dst": "ore.beihai.warmvein_flue_clay_tile",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "棚下余热暗道以耐炸滑石火道陶砖砌就"
+    },
+    {
+      "src": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "dst": "ore.beihai.meigu_fork_antler_shed",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "窑尾风闸栓以导热慢的矮鹿树纹角雕成"
+    },
+    {
+      "src": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "dst": "beast.beihai.meigu_charcoal_pack_reindeer",
+      "rel": "ripples_to",
+      "weight": 0.81,
+      "note": "融净运炭坡暗冰让驮炭矮绒鹿稳步穿林"
+    },
+    {
+      "src": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "dst": "beast.beihai.kiln_smoke_pinejay",
+      "rel": "verifies",
+      "weight": 0.79,
+      "note": "滤烟石槽淤堵失灵时由听烟寒松鸦啄门警报"
+    },
+    {
+      "src": "formation.beihai.smokehouse_frost_dry_array",
+      "dst": "loc.beihai.frozen_fish_smokehouse_hamlet",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "布于冻湖东岸寒松熏鱼岸屯冷熏塔与鱼串廊"
+    },
+    {
+      "src": "formation.beihai.smokehouse_frost_dry_array",
+      "dst": "ore.beihai.narwhal_sluice_brine_wax",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "剖鱼冰槽涂敷冰槽脂霜滑冰不沾新冻"
+    },
+    {
+      "src": "formation.beihai.smokehouse_frost_dry_array",
+      "dst": "herb.beihai.kunpeng_frost_hemp",
+      "rel": "hinges_on",
+      "weight": 0.83,
+      "note": "檐下耐冻引风吊索以冰脉冻麻浸蜡绞成"
+    },
+    {
+      "src": "formation.beihai.smokehouse_frost_dry_array",
+      "dst": "sect.beihai.donghu_icehole_hearth_league",
+      "rel": "hinges_on",
+      "weight": 0.81,
+      "note": "冻湖暖火义社每逢大雪协检岸屯防风帽"
+    },
+    {
+      "src": "formation.beihai.smokehouse_frost_dry_array",
+      "dst": "beast.beihai.smokehouse_silver_mink",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "廊下干爽匀暖引雪尾银貂夜巡嗅警返潮鱼脯"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "loc.beihai.guxing_leeward_terrace",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "覆护孤星避风崖廊坊三层外凸黑岩廊檐与门帘"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "formation.beihai.guxing_youzhu_snowmelt_ward_array",
+      "rel": "expands",
+      "weight": 0.89,
+      "note": "接引孤星护峰主阵散温专司崖廊化冰挡风"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "ore.beihai.youzhu_basalt_lantern_stone",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "岩檐暗槽借多孔玄岩灯石蓄导柔暖潜融冰锥"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "ore.beihai.guxing_hound_black_undercoat",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "廊门风帘以黑耳犬冬绒压边密闭滞风"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "sect.beihai.youzhu_aurora_owl_watch_hall",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "孤星栖鸮观极堂极夜报风并协检檐口灯石"
+    },
+    {
+      "src": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "dst": "beast.beihai.guxing_cliff_post_hound",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "递薪黑耳犬穿廊顶严风帘助守廊内暖气"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "loc.beihai.kunpeng_icebreaker_teahouse",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "以破冰手暖灶茶寮铜烟道暖灶与外闸石槽为枢"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "ore.beihai.blackreef_antifrost_pier_stone",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "外延闸槽靠抗冻黑礁条石百年冻融不酥裂"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "ore.beihai.kunpeng_starcaulk_oilwax",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "系缆桩与门槽刷涂寒脂星蜡膏防脆冰死锁"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "sect.beihai.kunpeng_icebreaker_escort_league",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "鲲鹏破冰护航盟冬夜协守烟道并查验闸槽"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "formation.beihai.cangming_nine_bell_harbor_array",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "呼应九钟引航大阵保障归港破冰舟稳系闸桩"
+    },
+    {
+      "src": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "dst": "custom.beihai.rite_beiming_icebreak_shrine_fair",
+      "rel": "seasonal_echo",
+      "weight": 0.77,
+      "note": "春祈开冰社新舟下水前借阵温清通木工坞闸口"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "loc.beihai.cangxue_antler_sled_shed",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "串联霜角冰橇修造锻棚弯辕汽槽与棚外试滑坡"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "ore.beihai.saltfreight_grey_antler",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "坡顶温限标桩用盐道灰角鹿蜕角雕制定温"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "ore.beihai.bluestep_crampon_coldiron",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "棚内恒温防潮护持咬冰韧寒铁铆装冰爪齿"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "sect.beihai.polar_sled_beacon_wrights",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "冻原修橇探标工社立冬前后巡修坡底温槽"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "custom.beihai.term_lidong",
+      "rel": "seasonal_echo",
+      "weight": 0.81,
+      "note": "立冬冰道压实通宵赶工时全开烘辕与清冰"
+    },
+    {
+      "src": "formation.beihai.cangxue_sled_shed_deice_array",
+      "dst": "beast.beihai.sled_bell_ptarmigan",
+      "rel": "ripples_to",
+      "weight": 0.77,
+      "note": "试滑坡松雪平整引白羽雷鸟随橇前驱报雪窝"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "loc.dongcang.canglan_nine_sluice_watergate",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "嵌布于沧澜南水门九孔青石闸墩与河床槽底"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "formation.dongcang.canglan_mirror_flood_guard_array",
+      "rel": "expands",
+      "weight": 0.89,
+      "note": "承接千镜防汛大阵分眼专责日常提闸平水定槽"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "ore.dongcang.zhuqiao_waterproof_sluice_oak",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "立柱暗纹刻于百年不朽的沉泥闸墩木上"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "ore.dongcang.canal_silt_blue_iron",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "河床防锈青铁消浪齿槽平压楼船尾浪回流"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "sect.dongcang.nine_sluice_vein_guard_society",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "九闸护脉水剑社晨巡闸齿并清汛期卡木"
+    },
+    {
+      "src": "formation.dongcang.nine_sluice_level_water_array",
+      "dst": "economy.dongcang.canglan_water_bill_clearing",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "封闸卸阵护航与水票雾停免息行规相呼应"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "loc.dongcang.zhuqiao_raft_fair",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "埋设于竹筏木桥集杉木浮桥龙骨与两岸绞盘桩"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "ore.dongcang.qingming_oiled_cedar_hullwood",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "平水暗纹雕于入水微涨自封缝的漂浆杉船木"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "ore.dongcang.zhuqiao_waterproof_sluice_oak",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "两岸开合绞盘承重主桩依赖沉泥闸墩木"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "sect.dongcang.zhuqiao_raft_bamboo_sword_society",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "浮桥踏排竹剑社暮时开桥前例行查验缆纹"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "custom.dongcang.folk_chushu_waterchestnut_boats",
+      "rel": "seasonal_echo",
+      "weight": 0.81,
+      "note": "处暑早市稳波护持桐油圆木盆贴桩卖嫩菱"
+    },
+    {
+      "src": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "dst": "formation.dongcang.nine_sluice_level_water_array",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "先一步梳平大江入湖水势减轻下游九孔闸水压"
+    },
+    {
+      "src": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "dst": "loc.dongcang.qingxi_inkstone_carving_yard",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "布于凿砚青石埕引溪进水口与试墨长石槽尾"
+    },
+    {
+      "src": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "dst": "ore.dongcang.qingxi_rainwash_greenbrick",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "三格沉砂池由外润内干的窨水青砖严密砌就"
+    },
+    {
+      "src": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "dst": "ore.dongcang.suyu_slate_dampproof_plinth",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "槽基铺断潮青石础锁住地湿保石埕干爽"
+    },
+    {
+      "src": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "dst": "sect.dongcang.qingxi_inkstone_brush_guild",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "凿砚制笔公所逐日铲净沉砂并查验进水铁栅"
+    },
+    {
+      "src": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "dst": "sect.dongcang.qingxi_whetstone_ink_sword_cottage",
+      "rel": "ripples_to",
+      "weight": 0.79,
+      "note": "匀净指厚试墨缓流兼供邻近试墨剑庐磨砥校准"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "loc.dongcang.zhixun_paper_crane_post_lane",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "悬布于纸鹤传书水驿巷青石坡道两侧飞檐"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "ore.dongcang.qinglian_lotus_koi_scale",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "薄胎灯罩嵌荷纹旧鲤鳞遇雾泛清辉引纸鹤"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "ore.dongcang.canglan_glazed_drip_tile",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "飞檐扣唇青灵瓦替长明灯阵挡暴雨江风"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "sect.dongcang.qingxiao_paper_crane_relay_lodge",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "青霄水驿剑札别馆与云驿柜台合维灯油灯罩"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "custom.dongcang.folk_glass_suideng",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "冬至青灯夜俗依例敞门互借灯芯照亮夜航路"
+    },
+    {
+      "src": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "dst": "beast.dongcang.post_cloud_crane",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "柔和弧光夜里同步指引碧渠传信青羽鹤落檐"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "loc.dongcang.suyu_owl_perch_post",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "环布于暗峰西麓素羽夜哨驿坪十二座贴地石灯墩"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "ore.dongcang.suyu_slate_dampproof_plinth",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "断潮青石础隔绝林地返潮保矮灯干爽稳亮"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "ore.dongcang.youyue_dark_slate",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "斜切玄青岩挡板将灯光压于三尺内不刺枭目"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "sect.dongcang.suyu_frontier_night_sword_society",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "素羽西界守夜剑社与幽月夜巡默契换油护阵"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "formation.dongcang.youyue_darkpeak_moonveil_array",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "将暗峰敛声避躁法理落到夜行驿坪低光灯阵"
+    },
+    {
+      "src": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "dst": "herb.dongcang.youyue_lengyue_yecha",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "灯阵清雾驱瘴便于守哨弟子与货帮夜烹冷雾茶"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "loc.dongcang.qingzhu_bamboo_brush_lane",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "悬架于青竹晒帘竹篾器巷百步高棚檐角"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "ore.dongcang.cuiwei_frost_rim_jade",
+      "rel": "hinges_on",
+      "weight": 0.87,
+      "note": "灯芯借冷霜边玉镇敛微灵发凉光且验潮湿"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "ore.dongcang.qingzhu_tongyou_umbrella_paper",
+      "rel": "hinges_on",
+      "weight": 0.83,
+      "note": "灯罩外糊熟桐油伞纸防雨防尘透琥珀冷芒"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "sect.dongcang.qingzhu_sieve_umbrella_guild",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "青竹竹帘油伞匠社每逢梅雨前拭玉换罩"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "sect.dongcang.qingzhu_windblade_sword_hall",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "苦竹警簧鸣响时坡顶问剑堂弟子即时巡巷防火"
+    },
+    {
+      "src": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "dst": "formation.dongcang.qingxi_bookcity_moisture_shield_array",
+      "rel": "expands",
+      "weight": 0.78,
+      "note": "同源青竹符庐护物法理延伸至油纸竹帘无烟夜照"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "loc.xihuang.karez_silt_clearing_alley",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "沿着坎儿井掏井巷地下暗渠与青砖竖井拱壁通体布设"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "sect.xihuang.kaner_taosha_shuigong_she",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "由坎儿暗井掏沙门水工按季下井查缝补胶维护"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "ore.xihuang.yueya_alkali_canal_liner_stone",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以月牙抗碱暗渠石干砌成拱隔断地下苦卤盐碱"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "ore.xihuang.huyang_amber_array_resin",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "借胡杨琥珀固脉阵胶封实石缝并凭霜色预警渗碱"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "custom.xihuang.lichun_karez_thaw_open",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "立春月牙开渠清淤时同步查验暗渠石拱与阵胶完整"
+    },
+    {
+      "src": "formation.xihuang.karez_alkali_seepseal_array",
+      "dst": "herb.xihuang.qunan_bingpi_melon",
+      "rel": "produces",
+      "weight": 0.75,
+      "note": "锁住清甜暗渠雪水润育渠南翠皮冰瓜与绿洲鲜果"
+    },
+    {
+      "src": "formation.xihuang.redscale_sluice_diversion_array",
+      "dst": "loc.xihuang.redscale_sluice_bridge",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "依红尺分水闸桥三孔青石墩与出水明槽修筑而成"
+    },
+    {
+      "src": "formation.xihuang.redscale_sluice_diversion_array",
+      "dst": "sect.xihuang.hongchi_liangshui_zhamen",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "由红尺量水闸门辰戌两时翻筹司掌分水并巡护阵眼"
+    },
+    {
+      "src": "formation.xihuang.redscale_sluice_diversion_array",
+      "dst": "ore.xihuang.karez_graded_filter_gravel",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "依托三层滤水砂在暗渠转明槽口沉滤粗沙护沟渠"
+    },
+    {
+      "src": "formation.xihuang.redscale_sluice_diversion_array",
+      "dst": "custom.xihuang.bailu_canal_silt_audit",
+      "rel": "seasonal_echo",
+      "weight": 0.85,
+      "note": "白露验水尺挂红绳木筹定冬灌班次时重校分水浮标"
+    },
+    {
+      "src": "formation.xihuang.redscale_sluice_diversion_array",
+      "dst": "formation.xihuang.karez_alkali_seepseal_array",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "承接上游抗碱防渗暗渠清流并按凡先仙后均配下游"
+    },
+    {
+      "src": "formation.xihuang.chisha_levee_seepguard_array",
+      "dst": "loc.xihuang.niupifa_xiubu_wu",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "埋设在赤沙古渡东半里牛皮筏扎绑旧坞缓水沙湾沿岸"
+    },
+    {
+      "src": "formation.xihuang.chisha_levee_seepguard_array",
+      "dst": "sect.xihuang.chisha_rafter_escort_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "归赤沙古渡皮筏护商社同沿岸土匠合管维护堤桩"
+    },
+    {
+      "src": "formation.xihuang.chisha_levee_seepguard_array",
+      "dst": "ore.xihuang.tannin_sandproof_sheep_leather",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "迎水护坎覆贴胡杨皮鞣避沙软革以缓冲汛浪淘沙"
+    },
+    {
+      "src": "formation.xihuang.chisha_levee_seepguard_array",
+      "dst": "custom.xihuang.yushui_chisha_raft_launch",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "雨水赤沙融冰试筏前逐桩验固堤防渗阵护住斜滩"
+    },
+    {
+      "src": "formation.xihuang.chisha_levee_seepguard_array",
+      "dst": "loc.xihuang.yueya_fenshui_zhabao",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "挡住春汛浑泥倒灌并稳护绿洲暗渠分水闸堡进水段"
+    },
+    {
+      "src": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "dst": "loc.xihuang.shenhuo_jiqiao_muou_pu",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "由风箱巷千机榫卯木偶铺坐店老匠制售并试装院槽"
+    },
+    {
+      "src": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "dst": "sect.xihuang.kumu_zaoshun_zhishui_zong",
+      "rel": "belongs_to",
+      "weight": 0.85,
+      "note": "枯胡杨榫木治水宗共定无钉暗榫与夜露回导形制"
+    },
+    {
+      "src": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "dst": "ore.xihuang.poplar_puppet_carving_wood",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以枯胡杨细纹雕偶木刻制暗榫百叶做到干湿不卡滞"
+    },
+    {
+      "src": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "dst": "ore.xihuang.yaoguang_tianchi_warm_jade",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "进水木雀镶羊脂暖玉粒感测浊碱并及时卡停进水阀"
+    },
+    {
+      "src": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "dst": "loc.xihuang.jingsha_qushi_xiang",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "净沙引水渠市多家院落与洞府皆装此微阵保水承露"
+    },
+    {
+      "src": "formation.xihuang.windbreak_rammed_wall_array",
+      "dst": "loc.xihuang.windbreak_salted_tea_hearth",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "筑在背风盐茶土炕棚北侧防风土垣与连排暖炕烟道间"
+    },
+    {
+      "src": "formation.xihuang.windbreak_rammed_wall_array",
+      "dst": "sect.xihuang.yueya_sluice_caravan_league",
+      "rel": "belongs_to",
+      "weight": 0.85,
+      "note": "月牙盐枣护商义盟每逢入冬重绘阵墨并清挖墙脚沙槽"
+    },
+    {
+      "src": "formation.xihuang.windbreak_rammed_wall_array",
+      "dst": "ore.xihuang.hongni_straw_adobe_brick",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "墙体上层以赤沙苇筋夯红砖砌筑锁温隔热耐受大风"
+    },
+    {
+      "src": "formation.xihuang.windbreak_rammed_wall_array",
+      "dst": "ore.xihuang.zhenyue_windcut_redrock_brick",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "下层垒镇岳抗沙赤岩砖抵挡粗砂贴地削磨并白昼蓄热"
+    },
+    {
+      "src": "formation.xihuang.windbreak_rammed_wall_array",
+      "dst": "economy.xihuang.guyan_desert_inn_hearth_tariffs",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "大漠驿棚借挡沙余温少烧红柳柴从而稳住平价炕宿费"
+    },
+    {
+      "src": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "dst": "loc.xihuang.zhenyue_xunshun_gaotai",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "环绕镇岳关西南风口六丈栖隼高台迎风面修筑"
+    },
+    {
+      "src": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "dst": "sect.xihuang.zhenyue_falcon_windwatch_hall",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "由镇岳栖隼报风分堂巡检铁栅并据风鸣悬旗发讯"
+    },
+    {
+      "src": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "dst": "ore.xihuang.scarlet_lodestone_concentrate",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "砖隙嵌赤磁悬丝精砂铁栅条柔劈强风并发出三段风鸣"
+    },
+    {
+      "src": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "dst": "ore.xihuang.chiyi_goshawk_wind_plume",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "插悬赤驿报沙灰隼羽辨测贴地旋风助守台人判风向"
+    },
+    {
+      "src": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "dst": "loc.xihuang.pisha_beiting",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "高台铁栅风鸣比沙暴早半日传讯赤河风口辟沙碑亭升旗"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "dst": "loc.xihuang.qiandeng_panbi_shengti_suo",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "悬于千灯攀壁绳梯借具所敞轩与北崖整排石窟洞口"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "dst": "sect.xihuang.qiandeng_cliff_watch_hermitage",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "由千灯守崖清修院同守窟石匠轮值验蜡换片维护"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "dst": "ore.xihuang.qiandeng_amber_mica",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "取淡金云母薄片叠成活动鱼鳞帘透光不入红岩细砂"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "dst": "custom.xihuang.jingzhe_qiandeng_sand_ward",
+      "rel": "seasonal_echo",
+      "weight": 0.85,
+      "note": "惊蛰辟沙祭逐窟替换风蚀老云母片并重封血竭蜡"
+    },
+    {
+      "src": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "dst": "formation.xihuang.qiandeng_grotto_blueprint_vault_array",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "先在窟口挡去九成外沙以减轻内室防沙藏图阵损耗"
+    },
+    {
+      "src": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "dst": "loc.nanman.baiyao_decoction_back_alley",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "沿百药城瓦罐煎药后巷屋檐与青石地沟贯通架设"
+    },
+    {
+      "src": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "dst": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "由铜铃秤廊外诊分馆督修竹筒烟道并定时换添辟瘴粉"
+    },
+    {
+      "src": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "dst": "ore.nanman.miasma_repel_cyan_slate",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "地沟嵌辟瘴青纹瘴林石吸纳贴地潮气并防低岚滞留"
+    },
+    {
+      "src": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "dst": "ore.nanman.qingluan_calamus_miasma_powder",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "竹烟筒悬盒装填青根艾露辟瘴粉熏净毒雾且变紫告警"
+    },
+    {
+      "src": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "dst": "formation.nanman.baiyao_city_antidote_mist_array",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "与全城避瘴民生阵上下呼应专管煎药窄巷排烟换气"
+    },
+    {
+      "src": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "dst": "loc.nanman.baiyao_free_clinic_porridge_shed",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "布在免诊碑侧药粥暖棚八根樟心立柱与四面挑檐间"
+    },
+    {
+      "src": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "dst": "sect.nanman.qingvine_miasma_rescue_sect",
+      "rel": "belongs_to",
+      "weight": 0.85,
+      "note": "青藤验岚救陷门定期巡检柱脚朱砂纹并传授简法避瘴"
+    },
+    {
+      "src": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "dst": "ore.nanman.qingzhi_camphor_stilt_timber",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "借避蠹樟心立柱木天生辛香驱避山蚂蟥与湿季蚊蚋"
+    },
+    {
+      "src": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "dst": "herb.nanman.qingluan_xizhang_mint",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "帘底竹囊每日添换鲜揉青鸾醒瘴薄荷维持清凉避岚幕"
+    },
+    {
+      "src": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "dst": "loc.nanman.shanshen_clear_tea_cloister",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "城内粥棚与山腰青枝古祠奉茶廊互通晨岚浓淡与简法"
+    },
+    {
+      "src": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "dst": "loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "装设在青鸾借炉试丹小院九间高窗青砖试丹房内"
+    },
+    {
+      "src": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "dst": "sect.nanman.baiyao_herb_appraisal_guild",
+      "rel": "belongs_to",
+      "weight": 0.85,
+      "note": "南蛮药材鉴真行统管试丹院阵具校调并保障租炉安全"
+    },
+    {
+      "src": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "dst": "ore.nanman.qinglian_miasma_jade",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "屋梁悬灵渊净瘴青莲玉作感烟阵眼一遇毒雾即起白霜"
+    },
+    {
+      "src": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "dst": "ore.nanman.danxue_warm_herb_bronze",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "屋脊导风百叶以丹穴温脉药铜锻造抗酸苦药烟久不锈蚀"
+    },
+    {
+      "src": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "dst": "economy.nanman.baiyao_herb_futures_tally",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "稳妥排烟降低炸炉损药率使义诊功德筹借炉更加实惠"
+    },
+    {
+      "src": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "dst": "loc.nanman.shanshen_clear_tea_cloister",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "砌于青枝古祠奉茶廊山坡石阶基座与樟木檐柱之间"
+    },
+    {
+      "src": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "dst": "sect.nanman.jumang_tally_herb_rescue_society",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "刻木涉溪义诊药社每日添续清岚香粉并巡查雨季水尺"
+    },
+    {
+      "src": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "dst": "ore.nanman.jiuge_agarwood_chime_incense",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "依托无明火缓燃的句芒青沉清岚香粉清散潮瘴静人心神"
+    },
+    {
+      "src": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "dst": "custom.nanman.folk_herb_gathering_oath",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "呼应丹穴采药留根约常年向迷雾山客敞廊施赠驱瘴清茶"
+    },
+    {
+      "src": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "dst": "loc.nanman.miasma_edge_ward_pavilion",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "与横断瘴林口青藤避瘴亭互为前后山道歇脚清瘴节点"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "loc.nanman.baiyao_herb_slicing_processing_lane",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "遍布百草切片炮制坊巷阶梯工坊架空地板与药架下层"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "sect.nanman.baiyao_herbslice_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "青鸾炮制切药匠会看盘色督换吸湿青灰并统一炭笼回焙"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "ore.nanman.shiyan_terrace_slate_ash",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "石盘满铺可回焙的石堰驱岚青灰粉温和下吸潮气"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "herb.nanman.cuijiang_shuipei_herb",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "配铺翠江佩兰解湿草抑霉除闷并护住饮片清甜药气"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "loc.nanman.baiyao_mushroom_dried_goods_row",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "相邻丹穴山菌干货行亦借同款青灰吸湿盘护存云冠干菌"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "custom.nanman.term_mangzhong",
+      "rel": "seasonal_echo",
+      "weight": 0.8,
+      "note": "芒种熟药大量进坊切晒时全巷启用青灰除霉阵护货"
+    },
+    {
+      "src": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "dst": "economy.nanman.baicao_herb_market_ethics",
+      "rel": "verifies",
+      "weight": 0.75,
+      "note": "温和防潮护住饮片药龄品相兑现百药城验价公信"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "loc.nanman.fogcliff_tea_roast_court",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "起于雾崖炭焙制茶院三十座暗炭焙灶与环廊回温地槽"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "sect.nanman.gucha_grafting_cloister",
+      "rel": "belongs_to",
+      "weight": 0.85,
+      "note": "由云园接木茶药院老茶师协理炭候并与竹伞匠户共维"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "ore.nanman.fogcliff_charcoal_kiln_brick",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以雾崖多孔焙火砖砌槽匀缓吐温避免烘焦茶青与竹篾"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "ore.nanman.caiyun_tung_oil_bark_shingle",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "廊顶覆桐油杉皮防岚瓦挡去山雾滴水且不压弯竹木架"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "loc.nanman.zhixing_bamboo_lantern_workshop",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "萤竹星灯编篾坊套用此控燥地槽护住冬至岁灯细竹篾"
+    },
+    {
+      "src": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "dst": "loc.nanman.jiuge_oilpaper_umbrella_lane",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "油纸伞绘坊借温和干风在雨季稳妥阴干桐油伞面"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "loc.nanman.nangang_pearl_brokerage_row",
+      "rel": "located_in",
+      "weight": 0.95,
+      "note": "沿南港珠贝牙行街珊瑚骑廊与药箱高台贯通铺设"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "sect.nanman.nangang_reef_compass_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "归南港校潮验贝海艺社检修铜轨并验查出海药箱封蜡"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "ore.nanman.nangang_coral_shell_mortar",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "廊壁满抹南港贝灰珊瑚泥锁隔咸潮盐霜且久吹不粉化"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "ore.nanman.redcliff_moxa_hearth_copper",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "货台下嵌赤崖灸暖海药铜温轨持续驱散箱底残余湿气"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "loc.nanman.nangang_dampproof_medicrate_yard",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "与南港防潮药箱封蜡院暖炕配合保百药出海半年不霉"
+    },
+    {
+      "src": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "dst": "loc.nanman.redcliff_reef_divers_stone_steps",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "赤崖拾珠潜水石阶归岸采珠客常借暖廊烘干避水衣"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "ore.global.calming_hearth_mica_sand",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "墙脊压火阵须敷云晶砂定温，方能只压窜火不熄灶心"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "ore.global.soapstone_blank_array_disc",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "街坊阵匠常取平价滑石阵盘胚刻纹嵌墙，旧纹可重磨"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "loc.dongcang.baihong_forge_back_alley",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "白虹冷炭巷紧挨锻炉，沿墙布此阵防飞星引燃松炭垛"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "loc.nanman.baiyao_decoction_back_alley",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "百药城煎药后巷百炉连排，凭水幕压火阻隔裂罐窜焰"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "law.global.immortal_mortal_covenant",
+      "rel": "verifies",
+      "weight": 0.75,
+      "note": "仙凡商户公摊蓄水缸与云晶砂，落实护民防火乡约"
+    },
+    {
+      "src": "formation.global.alley_ember_curtain_array",
+      "dst": "formation.global.kiln_flue_spark_trap_array",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "龙窑与炼炉巷常同配屋檐压火阵与烟道收星阵双护街坊"
+    },
+    {
+      "src": "formation.global.public_well_silt_filter_array",
+      "dst": "ore.global.siyu_porcelain_stone_clay",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "白瓷胎石土烧成多孔井壁滤筒，拦住泥沙与苦碱浮渣"
+    },
+    {
+      "src": "formation.global.public_well_silt_filter_array",
+      "dst": "ore.global.shuizha_shell_lime_mortar",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "水闸蛤灰糯米浆砌严井圈缝隙，阻截街面浊水渗入"
+    },
+    {
+      "src": "formation.global.public_well_silt_filter_array",
+      "dst": "loc.xihuang.jingsha_qushi_xiang",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "净沙渠市明渠井口仿行此阵，滤去西荒碱沙供客饮"
+    },
+    {
+      "src": "formation.global.public_well_silt_filter_array",
+      "dst": "economy.global.four_domains_tea_tariffs",
+      "rel": "ripples_to",
+      "weight": 0.75,
+      "note": "四域平价茶寮多取公井清甜水烹茶，稳住常价续水行规"
+    },
+    {
+      "src": "formation.global.public_well_silt_filter_array",
+      "dst": "law.global.earthvein_overflow_civil_share",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "以浅脉溢息润净街心公井，使凡人坊邻均沾甘泉之利"
+    },
+    {
+      "src": "formation.global.kiln_flue_spark_trap_array",
+      "dst": "ore.global.tongyao_qingci_glaze_ash",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "通窑青瓷釉灰烧成的折烟环耐急冷急热，稳熄烟道飞星"
+    },
+    {
+      "src": "formation.global.kiln_flue_spark_trap_array",
+      "dst": "ore.global.redclay_talisman_paste",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "赤土调朱封符膏密闭折流套筒石缝，严防烈烟外泄"
+    },
+    {
+      "src": "formation.global.kiln_flue_spark_trap_array",
+      "dst": "loc.dongcang.chengni_kiln_slope",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "澄泥烧窑坡阶梯龙窑装此阵，保坡下民居免落窑灰"
+    },
+    {
+      "src": "formation.global.kiln_flue_spark_trap_array",
+      "dst": "loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "青鸾借炉试丹小院烟道配此阵，沉降初学丹修炸炉浓烟"
+    },
+    {
+      "src": "formation.global.kiln_flue_spark_trap_array",
+      "dst": "ore.global.pine_soot_travel_inkcake",
+      "rel": "produces",
+      "weight": 0.85,
+      "note": "烟囱侧匣沉落的干爽纯松烟灰，常供墨工压制行脚墨丸"
+    },
+    {
+      "src": "formation.global.gutter_sluice_cleanse_array",
+      "dst": "ore.global.qiaodun_dovetail_rivet_stone",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "燕尾铆心石锁紧暗渠分流隔墙，暴雨急冲依然稳固"
+    },
+    {
+      "src": "formation.global.gutter_sluice_cleanse_array",
+      "dst": "ore.global.baimai_spirit_glue",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "暗渠转角微缝涂抹百脉灵胶防渗，防止油浊倒浸街基"
+    },
+    {
+      "src": "formation.global.gutter_sluice_cleanse_array",
+      "dst": "loc.beihai.shuanghua_pipe_descaling_lane",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "霜华清垢修阀坊借暗渠沉浊槽形制，定期清刮暖管白碱"
+    },
+    {
+      "src": "formation.global.gutter_sluice_cleanse_array",
+      "dst": "loc.dongcang.canglan_nine_sluice_watergate",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "闹市浊水先经街底暗阵沉泥，再汇九孔闸免淤航道"
+    },
+    {
+      "src": "formation.global.gutter_sluice_cleanse_array",
+      "dst": "custom.global.term_dashu",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "大暑雷雨季临前，各坊水工必巡验暗渠石篦与铜水尺"
+    },
+    {
+      "src": "formation.waihai.lantern_haven_breakwater_array",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "布设于极海渔灯避风港新月防波堤迎浪面与干坞滑道口"
+    },
+    {
+      "src": "formation.waihai.lantern_haven_breakwater_array",
+      "dst": "sect.waihai.lantern_haven_hullwright_syndicate",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "极海渔灯修坞补帆帮轮值清理铜梳海藻并维护堤基玄岩"
+    },
+    {
+      "src": "formation.waihai.lantern_haven_breakwater_array",
+      "dst": "ore.waihai.saltproof_basalt_pier_block",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "抗卤玄柱筑堤岩久浸浓卤不起盐霜，撑起镇浪主堤骨"
+    },
+    {
+      "src": "formation.waihai.lantern_haven_breakwater_array",
+      "dst": "ore.waihai.lantern_kelp_brine_bronze",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "耐蚀铜铸成阶梯消浪梳槽，自生油皮不附藤壶"
+    },
+    {
+      "src": "formation.waihai.lantern_haven_breakwater_array",
+      "dst": "formation.waihai.far_sea_lantern_mist_harbor_array",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "与定雾护泊阵内外协同，外开雾道、内平干坞涌浪"
+    },
+    {
+      "src": "formation.waihai.stargull_dock_reef_glow_array",
+      "dst": "loc.waihai.near_archipelago_star_gull_isles",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "嵌布于星鸥航标屿浅水珊瑚石埠与外围锯齿暗礁带"
+    },
+    {
+      "src": "formation.waihai.stargull_dock_reef_glow_array",
+      "dst": "sect.waihai.stargull_beacon_keepers_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "星鸥近洋航标灯塔会逢小潮黄昏涉水补涂赤珊彩与贝粉"
+    },
+    {
+      "src": "formation.waihai.stargull_dock_reef_glow_array",
+      "dst": "ore.waihai.tideglow_reef_vermilion",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "赤珊彩感大潮湿气泛亮，抢在淹礁前醒目勾出石牙边线"
+    },
+    {
+      "src": "formation.waihai.stargull_dock_reef_glow_array",
+      "dst": "ore.waihai.starcalyx_shell_lume_powder",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "空贝夜光粉水下绽柔和冷光，显礁不刺夜航舵手目"
+    },
+    {
+      "src": "formation.waihai.stargull_dock_reef_glow_array",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "赴潮信海市的四域商船常先泊星鸥石埠校水深认标"
+    },
+    {
+      "src": "formation.waihai.tide_market_mooring_bollard_array",
+      "dst": "loc.waihai.dongming_outer_tide_market",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "半月大潮时沿东溟潮信海市珊瑚沙洲临时泊位成排立桩"
+    },
+    {
+      "src": "formation.waihai.tide_market_mooring_bollard_array",
+      "dst": "sect.waihai.tide_market_shell_tally_league",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "贝筹合股帮与龙宫外殿管事共司插桩启阵与退潮收桩"
+    },
+    {
+      "src": "formation.waihai.tide_market_mooring_bollard_array",
+      "dst": "ore.waihai.brine_cured_white_cedar",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "卤浸白杉久泡咸水不胀不蛀，担起沙洲活动系缆阵桩"
+    },
+    {
+      "src": "formation.waihai.tide_market_mooring_bollard_array",
+      "dst": "ore.waihai.coral_bronze_conch_shell",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "桩顶铜纹空螺借潮压自鸣低嗡，准时提醒百船退潮解缆"
+    },
+    {
+      "src": "formation.waihai.tide_market_mooring_bollard_array",
+      "dst": "beast.waihai.tidebell_barnacle_conch",
+      "rel": "verifies",
+      "weight": 0.78,
+      "note": "测汛铜螺常攀附稳桩底节，与桩顶空螺互验涨落水线"
+    },
+    {
+      "src": "formation.waihai.mist_stele_quay_anchor_array",
+      "dst": "loc.waihai.outer_sea_mist_stele_reef",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "藏于迷雾界碑礁背风玄武岩浅澳，供偏航小舟避风"
+    },
+    {
+      "src": "formation.waihai.mist_stele_quay_anchor_array",
+      "dst": "sect.waihai.mist_reef_sounding_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "雾碑测深引航会按季换缆清藻，免费供遇险海舟停靠"
+    },
+    {
+      "src": "formation.waihai.mist_stele_quay_anchor_array",
+      "dst": "ore.waihai.mistreef_magnetic_bronze",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "磁礁青铜听音坠抵住乱磁扰动，在浓雾中稳敲引泊节拍"
+    },
+    {
+      "src": "formation.waihai.mist_stele_quay_anchor_array",
+      "dst": "ore.waihai.mist_stele_turtle_scute",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "玄龟磁纹蜕甲拼成岸上水向盘，以色变明示归航流"
+    },
+    {
+      "src": "formation.waihai.mist_stele_quay_anchor_array",
+      "dst": "law.global.outer_sea_mist_barrier",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "于海图边界设无偿避风泊澳，护低境船只读碑安稳折返"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "铺设于云渡迎新茶街坊口白玉阶与涤雷暖泉棚檐廊"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "ore.zhongtian.hearth_crane_ember_plume",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "焦金鹤尾羽作街首风标，导散新晋人仙劫后雷烟静电"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "ore.zhongtian.kunlun_cloud_white_step_jade",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "云白玉阶石承接地脉温息，护初登仙阶者踏步防滑不寒"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "court.zhongtian.yundu_thunder_ash_bathhouse",
+      "rel": "ripples_to",
+      "weight": 0.88,
+      "note": "入口轻风先卸体表余电焦尘，再引新仙入暖泉棚洗尘"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "court.zhongtian.yundu_demon_path_equal_seat",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "清风平等迎客禁设洗煞盘查，护持正魔散仙平权入坊"
+    },
+    {
+      "src": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "dst": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "坊口涤雷清风衔接街内托翎暖流，一路引客抵停云茶肆"
+    },
+    {
+      "src": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "dst": "loc.zhongtian.yundu_welcome_tea_street",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "贯穿云渡迎新茶街引桥木檐栖架与停云茶肆外街"
+    },
+    {
+      "src": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "dst": "ore.zhongtian.mail_crane_slate_quill",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "青灰渡云翎稳控廊内气流梯度，托举信鹤衔重筒不颠簸"
+    },
+    {
+      "src": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "dst": "herb.zhongtian.eastslope_windchime_cloud_bamboo",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "悬磬云竹短笛鸣三叠柔和竹音，牵引茶香迎候独行新仙"
+    },
+    {
+      "src": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "dst": "court.zhongtian.yundu_star_crane_guide_roster",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "平顺托翼暖流助轮班引桥星鹤稳衔玉笺领客入暂歇舍"
+    },
+    {
+      "src": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "dst": "court.zhongtian.yundu_stray_guest_star_shelter",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "西门迎客铃响时顺风送姜粥茶香，暖慰无保孤脉来客"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "dst": "loc.zhongtian.kunlun_star_talisman_post",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "布设于昆仑北脊雪线之上的星符驿坪换装石台四周"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "dst": "ore.zhongtian.kunlun_aura_veiling_jade_blank",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "敛息素玉胎埋作坪周阵眼，映测佩身星符收束火候"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "dst": "ore.zhongtian.wenxin_quiet_core_jade",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "息锋玉胎安伏归客残余剑气，免入凡市惊扰禽鸟炉灯"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "dst": "court.zhongtian.kunlun_inkjade_step_trial",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "素麻风旗青纹直观示警外泄仙压，配合落地试步自校"
+    },
+    {
+      "src": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "dst": "law.zhongtian.celestial_attenuation_law",
+      "rel": "expands",
+      "weight": 0.85,
+      "note": "把中天清气垂降与敛息归乡律化作可观可校的石坪平风"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "loc.zhongtian.wangchuan_first_ferry_station",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "深植于忘川十驿首驿三丈浅泊湾与平坡登岸木栈水底"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "ore.zhongtian.wangchuan_ebony_oar_heartwood",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "沉水乌木桩稳镇浅湾底流，使靠泊平底渡舟静止无晃"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "ore.zhongtian.wangchuan_quiet_ferry_timber",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "水下素纹古木护槛散桂皮清暖，缓去初抵新魂脚底寒怯"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "underworld.zhongtian.ferrymen_wooden_oars_code",
+      "rel": "verifies",
+      "weight": 0.9,
+      "note": "恪守忘川禁阵催船古规，仅平泊口三丈碎波而绝不代橹"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "underworld.zhongtian.ferry_cabin_rushmat_shawls",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "静水稳定船舷后，驿吏得以架平坡扶老弱幼童从容下舟"
+    },
+    {
+      "src": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "dst": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "首驿稳舟登岸与清尘西廊息波相承，缓抚亡魂心绪"
+    },
+    {
+      "src": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "dst": "loc.zhongtian.wangchuan_qingchen_teahouse",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "藏于忘川清尘茶轩临水竹帘西廊下方的浅滩砾石间"
+    },
+    {
+      "src": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "dst": "ore.zhongtian.wangchuan_qingchen_pottery_clay",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "素烧温陶共鸣瓮沉于浅滩，把中流杂浪转为疏雨般轻响"
+    },
+    {
+      "src": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "dst": "herb.zhongtian.wangchuan_warm_bian_flower",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "晚霞彼岸花根须固稳浅滩温土，令西廊水雾柔暖不寒"
+    },
+    {
+      "src": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "dst": "underworld.zhongtian.qingchen_west_veranda_wait",
+      "rel": "ripples_to",
+      "weight": 0.9,
+      "note": "护持倒扣陶盏暂不饮茶的亡魂，听水安坐不受催逼"
+    },
+    {
+      "src": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "dst": "underworld.zhongtian.qingchen_tea_leaves_shore_return",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "晨间浅滩轻漂的隔夜清尘茶渣入水，日日润养陶瓮阵息"
+    },
+    {
+      "src": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "dst": "loc.zhongtian.youming_zhaoxin_mirror_lake",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "环幽冥照心镜湖六座星砂时漏亭脚与青石湖沿布设"
+    },
+    {
+      "src": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "dst": "ore.zhongtian.wenxin_quiet_core_jade",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "息锋玉桩沉稳湖岸水脉，化平审录时魂息激起的躁波"
+    },
+    {
+      "src": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "dst": "ore.zhongtian.yundu_bridge_star_sand",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "配合岸亭流砂时漏节律缓沉旧案悲雾，保下场镜面澄净"
+    },
+    {
+      "src": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "dst": "underworld.zhongtian.zhaoxin_mirror_empathy_protocol",
+      "rel": "verifies",
+      "weight": 0.9,
+      "note": "护持照心镜湖静坐共情审录，只保镜光澄真而不加酷痛"
+    },
+    {
+      "src": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "dst": "underworld.zhongtian.mirror_dusting_feather_rite",
+      "rel": "ripples_to",
+      "weight": 0.85,
+      "note": "晨昏青鸾落翎拂雾时同校湖沿阵桩，令镜水久清"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "霜华东渠分温回汽暖街阵",
+      "predicate": "日常功能与养护费",
+      "object": "以抗缩灰铁三路石阀分导高热、暖街、尾温并回汽凝水，清垢换蜡收八至十八散晶",
+      "entry_id": "formation.beihai.shuanghua_east_canal_heat_loop_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "暖壁石窟按阀分暖洞府阵",
+      "predicate": "调温与计费规矩",
+      "object": "每户散修石窟凭门侧青铜三档刻盘独立调温，尾暖转供公用洗衣廊，退租拨零立停费",
+      "entry_id": "formation.beihai.shuanghua_grotto_valve_heat_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "雪镇青石阶暗沟除冰阵",
+      "predicate": "防滑除冰机制",
+      "object": "借滑石暖沟与每五十步一对温石歇脚墩化雪入锯齿暗槽，石阶不结黑冰且供挑夫免费暖膝",
+      "entry_id": "formation.beihai.taiwei_snow_market_step_deice_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "梅谷炭窑余热化雪护林阵",
+      "predicate": "余热护柴与护林方式",
+      "object": "经湿青苔石槽滤净闷窑浊烟后导热烘燥添柴义垛并化坡冰，同时压低余烟不伤古梅蕾",
+      "entry_id": "formation.beihai.meigu_kiln_wasteheat_deice_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "熏鱼岸屯除霜控湿小阵",
+      "predicate": "控湿与防冻效用",
+      "object": "导冷熏塔松针微温拂散冻湖白霜保鱼脯耐存不霉，并以尾暖护持剖鱼石槽不冻指",
+      "entry_id": "formation.beihai.smokehouse_frost_dry_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "幽烛崖廊化檐冰挡风阵",
+      "predicate": "除冰挡风机制",
+      "object": "借檐口多孔玄岩灯石潜融危冰排入崖槽，掀牛皮风帘瞬息以暖气幕挡住倒灌罡风",
+      "entry_id": "formation.beihai.guxing_terrace_icicle_wind_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "冰港闸口茶寮解冻除冰阵",
+      "predicate": "暖灶联动闸口效用",
+      "object": "引茶寮铜烟道余热贯墙融松木闸与系缆桩坚冰，并温干蓑衣、彻夜暖托救护热炕",
+      "entry_id": "formation.beihai.kunpeng_teahouse_gate_thaw_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "霜角锻棚雪坡清冰烘辕阵",
+      "predicate": "烘辕与试坡防冰作用",
+      "object": "借锻炉与汽槽余热护雪柳弯辕不裂冻纹，清净试滑木坡底暗黑冰仅留压实松雪供试刹",
+      "entry_id": "formation.beihai.cangxue_sled_shed_deice_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "九孔分水闸口平水定槽阵",
+      "predicate": "分层平水与封闸规程",
+      "object": "深三孔压楼船尾浪、浅六孔稳浮乌篷与清淤木蟹，大雾挂白旗封闸即卸阵顺延船期",
+      "entry_id": "formation.dongcang.nine_sluice_level_water_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "竹筏浮桥开合平水稳排阵",
+      "predicate": "早市稳排与开桥收浪作用",
+      "object": "晨集平息江口横流稳托采菱木盆，暮响三梆拉桥通楼船时转作双翼收浪纹防擦桥桩",
+      "entry_id": "formation.dongcang.zhuqiao_pontoon_stillwater_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青石埕引溪平水澄砂阵",
+      "predicate": "试墨平水与护溪机制",
+      "object": "稳控入槽溪水为指厚缓流润砚试发墨，槽尾三格窨水青砖沉砂池滤净石粉再放归清溪",
+      "entry_id": "formation.dongcang.qingxi_inkstone_trough_level_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "水驿坡巷铜铃夜灯引鹤阵",
+      "predicate": "雾夜照明与引鹤作用",
+      "object": "飞檐十八盏嵌鲤鳞薄胎青灯于雾夜投柔清弧光，照亮湿滑坡阶并牵引冷茶纸鹤准落接信盘",
+      "entry_id": "formation.dongcang.zhixun_post_lane_lamp_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "素羽驿坪低光分雾夜灯阵",
+      "predicate": "贴地照道与护枭机制",
+      "object": "以斜切玄青岩挡板将矮灯暗青光压在离地三尺内引客驱瘴，上方留暗夜不刺素羽枭双眼",
+      "entry_id": "formation.dongcang.suyu_post_dim_foglamp_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "晒帘窄巷无烟青灯护棚阵",
+      "predicate": "禁明火照明与防火警报",
+      "object": "借冷霜边玉发凉润无烟青光照亮夜间补伞削篾，遇外飘火星或浓油汽立时缩光鸣竹簧示警",
+      "entry_id": "formation.dongcang.qingzhu_lane_smokeless_lamp_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "坎儿井抗碱锁水防渗阵",
+      "predicate": "核心防渗构件与告警机制",
+      "object": "以月牙抗碱暗渠石干砌成拱并压填胡杨琥珀固脉阵胶，遇苦碱蚀透则胶面翻白霜并震响井亭铜铃",
+      "entry_id": "formation.xihuang.karez_alkali_seepseal_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "红尺暗渠均流分水阵",
+      "predicate": "强制执行的水权铁律",
+      "object": "辰戌两时凭红绳木筹先放足凡民田渠与饮水定额再供修士灵圃，私撬闸板触发赤铜浮标卸水回公渠",
+      "entry_id": "formation.xihuang.redscale_sluice_diversion_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "赤沙绑筏坞固堤防渗阵",
+      "predicate": "护岸与引水防护作用",
+      "object": "以苇筋红砖、熟赤铁桩与避沙软革锚固赤沙缓湾堤脚，顺弧卸除春汛浊浪并阻断浑泥渗入绿洲引水口",
+      "entry_id": "formation.xihuang.chisha_levee_seepguard_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "千机榫卯闸阀节水微阵",
+      "predicate": "昼夜自动控水特性与市价",
+      "object": "靠暖玉测风木雀触发无钉胡杨百叶正午合盖削减七成蒸发、入夜斜张承露，整套在风箱巷售六至十二散晶",
+      "entry_id": "formation.xihuang.shenhuo_shutter_aqueduct_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "背风夯土垣双阶挡沙阵",
+      "predicate": "挡沙取暖与暴风夜收容规矩",
+      "object": "借双阶斜风槽将狂沙抬越茶棚屋脊并把赤岩砖日温导进暖炕，黑风悬灯夜敞门免宿费收容归客",
+      "entry_id": "formation.xihuang.windbreak_rammed_wall_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "栖隼高台分风卸沙墙阵",
+      "predicate": "护禽回流与沙暴预警机制",
+      "object": "以镂空赤岩砖墙与精砂铁栅劈散狂沙在栖木周围留出平稳回流圈，铁栅风鸣可提早半日向关内外预警沙暴",
+      "entry_id": "formation.xihuang.zhenyue_falcon_sandwall_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "千灯悬窟云母挡沙帘阵",
+      "predicate": "崖窟挡沙与停梯警戒方式",
+      "object": "以叠片淡金云母帘透阳卸沙，贴壁横风超限时门槛磁砂共振急响提醒借具所暂封高梯，惊蛰统一换片",
+      "entry_id": "formation.xihuang.qiandeng_cliff_sandcurtain_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "百药煎巷导烟换气辟瘴阵",
+      "predicate": "换气动力与毒岚变色预警",
+      "object": "借百座煎药炭炉余热经青节竹筒向上拔风抽排苦烟山岚并引清溪鲜风，遇毒岚时青根艾露辟瘴粉转紫示警",
+      "entry_id": "formation.nanman.baiyao_decoction_flue_vent_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "免诊暖棚清风避瘴幕阵",
+      "predicate": "平价避瘴用料与日常维护",
+      "object": "以避蠹樟心立柱配蓝靛蜡染麻布帘隔绝湿岚毒蚊，帘底竹囊每日添换青鸾醒瘴薄荷嫩梢且四面敞通",
+      "entry_id": "formation.nanman.baiyao_clinic_porridge_draft_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青鸾试丹小院高窗换气阵",
+      "predicate": "感烟启窗与文火保护特性",
+      "object": "梁下青莲玉遇焦烟毒雾骤霜牵开屋脊药铜百叶，十息内高空柔风换清丹室而不扑灭桑炭火与药粉",
+      "entry_id": "formation.nanman.baiyao_furnace_court_airlock_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青枝古祠山岚分流避瘴阵",
+      "predicate": "山道分岚与山洪联动预警",
+      "object": "沿茶廊石阶埋弧形青纹板岩并燃无火青沉香粉分流有毒低岚，雨季石阶凝珠连线即鸣响竹配合水尺防洪",
+      "entry_id": "formation.nanman.shanshen_cloister_miasma_veil_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "百草炮制坊青灰除霉防潮阵",
+      "predicate": "温和吸湿与灰盘循环机制",
+      "object": "架空药架下嵌石盘铺石堰驱岚青灰粉与翠江佩兰温和下吸梅雨湿气，灰盘吸饱转深靛后炭笼回焙可整季复用",
+      "entry_id": "formation.nanman.baiyao_herb_cellar_demold_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "雾崖焙茶与萤竹除湿控燥阵",
+      "predicate": "控湿区间与跨坊共用范围",
+      "object": "借多孔焙火砖回温地槽与桐油杉皮瓦将湿气稳在四成上下，兼顾雾崖焙茶、萤竹编篾与油纸伞阴干防霉",
+      "entry_id": "formation.nanman.fogcliff_roast_bamboo_dry_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "南港药箱封蜡防潮抗咸阵",
+      "predicate": "抗咸防潮结构与验箱协同",
+      "object": "以贝灰珊瑚泥廊壁隔绝咸雾并借海药铜温轨稳固药箱蜂蜡封口，巡廊玉甲寄居蟹遇漏缝敲箱示警返焙",
+      "entry_id": "formation.nanman.nangang_medicrate_saltdamp_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "坊巷压火水幕阵",
+      "predicate": "触发边界",
+      "object": "感应离灶窜焰后垂落细凉水雾压灭飞星，绝不误熄灶心炉火，且不阻高境失控真火",
+      "entry_id": "formation.global.alley_ember_curtain_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "公井澄泥净水阵",
+      "predicate": "净水界限",
+      "object": "以白瓷滤筒与古鲟骨玉片滤去泥沙苦碱杂渣，不解烈毒但遇剧毒会令骨玉泛灰示警",
+      "entry_id": "formation.global.public_well_silt_filter_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "窑炉收星熄烟阵",
+      "predicate": "副产利用",
+      "object": "借三叠青瓷折烟环熄灭飞星并把干爽松烟细灰沉入侧匣，常供墨工低价收制行脚墨丸",
+      "entry_id": "formation.global.kiln_flue_spark_trap_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "街渠分涝清浊阵",
+      "predicate": "巡检规矩",
+      "object": "以燕尾铆心石隔墙在街底分排雨水并沉降油泥，巷口石篦刻三道铜水尺供坊卒启栓排涝",
+      "entry_id": "formation.global.gutter_sluice_cleanse_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "渔灯泊坞玄岩镇浪阵",
+      "predicate": "护坞分工",
+      "object": "以抗卤玄岩与耐蚀铜梳槽卸平极海避风港干坞涌浪，与港外定雾护泊阵一内一外协同护航",
+      "entry_id": "formation.waihai.lantern_haven_breakwater_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "星鸥石埠显礁避撞阵",
+      "predicate": "护舷边界",
+      "object": "涨潮前水下显银紫光圈并以柔水暗流轻推慢速偏航木船，不能拦住全速硬冲重舟",
+      "entry_id": "formation.waihai.stargull_dock_reef_glow_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "潮市系缆稳桩防碰阵",
+      "predicate": "退潮示警",
+      "object": "以卤浸白杉木桩均摊潮市百船缆力，并在珊瑚沙洲没海前半个时辰借桩顶铜螺齐鸣催航",
+      "entry_id": "formation.waihai.tide_market_mooring_bollard_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "雾碑险礁听潮护泊阵",
+      "predicate": "避风义规",
+      "object": "以磁礁青铜坠在雾潮中稳敲引泊节拍，迷雾界碑礁背风石澳免收泊资并备玄龟水向盘指归航",
+      "entry_id": "formation.waihai.mist_stele_quay_anchor_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "云渡涤雷清风接引阵",
+      "predicate": "迎新铁律",
+      "object": "以焦金鹤尾羽轻风导散新晋人仙劫后雷烟静电，正魔散妖一视同仁且禁设洗煞盘查",
+      "entry_id": "formation.zhongtian.yundu_thunder_calming_breeze_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "引桥托翎送茶轻风阵",
+      "predicate": "双重功用",
+      "object": "在云渡茶街檐下生成托翼暖流稳护信鹤渡筒，并遇西门迎客铃响时顺风传送姜粥茶香",
+      "entry_id": "formation.zhongtian.yundu_crane_corridor_draft_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "星符驿坪敛息平风阵",
+      "predicate": "自校验息",
+      "object": "柔化昆仑雪线罡风为石坪平风，并以素麻风旗泛淡青涟漪提示归乡仙人微调敛息星符",
+      "entry_id": "formation.zhongtian.kunlun_post_veiling_breeze_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "首驿泊岸安魂静水阵",
+      "predicate": "禁催古规",
+      "object": "严守忘川禁用法阵催船之律，只吸平首驿三丈泊湾碎波并散桂皮暖意助老弱稳步登岸",
+      "entry_id": "formation.zhongtian.wangchuan_first_quay_stillwater_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "清尘西廊息波安魂阵",
+      "predicate": "护念守则",
+      "object": "以沉水素烧温陶瓮化江流为细雨轻响，抚平西廊静坐亡魂惊悸而绝不擦抹生前珍重记忆",
+      "entry_id": "formation.zhongtian.qingchen_veranda_hushwater_array",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "照心镜湖澄澜安神阵",
+      "predicate": "澄镜护礼",
+      "object": "稳平照心镜湖水面而不施酷痛，每案毕后随星砂时漏缓沉旧案悲雾以保后客不受余哀所扰",
+      "entry_id": "formation.zhongtian.zhaoxin_mirror_calm_array",
+      "functional": false,
+      "locked": false
+    }
+  ]
+}

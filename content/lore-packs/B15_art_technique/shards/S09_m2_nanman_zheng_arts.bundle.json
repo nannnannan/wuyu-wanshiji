@@ -1,0 +1,4792 @@
+{
+  "entries": [
+    {
+      "id": "art.nanman.baiyao_leafvein_spirit_eye",
+      "title": "青囊观叶灵瞳诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_root_tally_weighing_veranda",
+      "faction_id": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮铜铃秤廊外诊分馆所传炼气识药瞳诀，蘸朝露净目聚木水微气，晨雾中立辨药龄切口、留根真伪与毒草混芽。",
+      "content_core": "青鸾百药城清晨山雾未散，留根验契铜铃秤廊檐下铜铃轻响，铜铃秤廊外诊分馆的学徒皆先修青囊观叶灵瞳诀。行功前取冷井朝露点拭双目内眦，引一缕清凉木水微气绕过眉骨聚于睛明，睁眼刹那眼睑微润微酸，药筐中根茎年轮与叶背细脉顿显浅青淡褐之分。凡依丹穴采药留根约采下的鲜薯与灵藤，断口灵泽温润，旁侧必留次生须芽；若是贪心整株掘绝或陈根泡水充鲜，切面便浮起一层灰滞暗晕，在晨雾灯光下也瞒不过这双清目。此诀兼善分拣毒藤混生嫩苗，免得山民挑夫误食伤胃。唯极耗目液，一次不可连察逾半个时辰，烈日强光与浓烟灶旁皆须散功闭目歇养，切忌直视炽烈火炉。外地行客清早在秤廊替老药师过目几筐丹穴粉心铁棍薯，顺手帮挑夫登记药契，常能得老馆主传授点露聚瞳的起手呼吸。",
+      "content_secret": "老辈私下偶有提及，这套净目法起初并非为了防奸商作假。当年寒雾压岭，几位孤寡采药妇背着冻坏芯子的苦根徒步下山却换不到米钱，创法医修心有不忍，才琢磨出在晨霜里一眼看清冻伤须尖的眼功，好教她们进林时少走冤枉路。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.baiyao_leafvein_spirit_eye"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "晨蘸井露拭内眦，引木水微气聚睛明，于秤廊雾光下反复观叶脉切口",
+        "effects": [
+          "晨雾微光下辨识药材真实药龄与泡水充鲜旧痕",
+          "查验根茎断口是否留母续芽，兼分混生毒草嫩叶",
+          "助外诊医徒速察草药鲜度，防止腐根混入义诊药罐"
+        ],
+        "risks": [
+          "连察半个时辰即眼眶酸涩流泪，须闭目敷凉布歇息",
+          "忌于烈日反光与灶火浓烟旁强行催瞳，易灼伤目络"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青囊观叶灵瞳诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "观叶灵瞳",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青囊灵瞳",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.woodblock_herb_trace_eye",
+      "title": "墨巷描脉识草眼",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_woodblock_prescription_alley",
+      "faction_id": "sect.nanman.cuiwei_herb_planting_cottage",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 56,
+      "realm_visibility": 0,
+      "summary_compact": "翠微种药庐弟子于悬壶墨巷临摹梨木药谱炼成的炼气凡法，静凝眉心细气识干叶锯齿与汁痕，专防干药掺假抄错方。",
+      "content_core": "悬壶刻方拓谱墨巷终日飘着梨木屑、松烟墨与水飞朱砂的淡香，翠微种药庐送药入城的年轻弟子常在雨天借廊案习练墨巷描脉识草眼。此法不凭鲜草露气，专治压干缩皱的陈药与字迹漫漶的旧医方：习者伏案蘸丹穴水飞朱砂描摹药图时，将一缕细气缓沉眉心，眼波随笔尖逐寸数清叶缘缺刻、茎节毛刺与干裂汁渍，久之看一眼干捆草把便能还原鲜株轮廓。南蛮梅雨季药铺偶见以次充好或外客误将相似藤叶混装，借此眼一扫药包缝隙，双瓣退热藤与麻口野藤立见高下，义诊堂配药抄方也不易出错。此功唯重静坐端详，临敌搏杀毫无威势，亦看不透厚陶坛或石壁后的物事。过客若携他域少见干草标本入墨巷换拓药谱，帮着研匀半瓷盒朱砂膏，伏案老药徒多半乐意顺手传几句观干识脉的口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "late",
+        "grade": "fanfa",
+        "practice": "雨日伏案蘸水飞朱砂临摹梨木药图，凝细气于眉心细数干叶缺刻折痕",
+        "effects": [
+          "自压干缩皱的药捆中辨出叶齿特征，识破掺杂假草",
+          "核对古旧偏方拓本细字，避免抄录误写药名分量",
+          "昏黄油灯下读谱验药不易眼花，护持久坐心神安稳"
+        ],
+        "risks": [
+          "须静神细察方准，奔走搏杀间全无护身克敌之用",
+          "无法穿透厚陶罐与木箱，仅限直视干鲜草木与图谱"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_woodblock_prescription_alley"
+        ],
+        "factions": [
+          "sect.nanman.cuiwei_herb_planting_cottage"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "墨巷描脉识草眼",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "描脉识草眼",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "墨巷识草眼",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.spore_lantern_cave_gaze",
+      "title": "萤伞辨菌微明瞳",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_mushroom_dried_goods_row",
+      "faction_id": "sect.nanman.jade_mushroom_pickers_hall",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "玉菌焙香采药社筑基暗洞灵瞳法，不燃明火而凝瞳缘幽绿微芒，于溶洞暗河畔分辨成熟落伞青珀菌与灰紫毒孢雾絮。",
+      "content_core": "丹穴山菌干货行炭笼微暖，玉菌焙香采药社的老采菌客却常告诫后辈，入萤伞瘴雾溶洞绝不可燃火把惊萎嫩菌，唯靠萤伞辨菌微明瞳借暗生明。筑基初期修士在洞口湿风中先闭目三息散尽外间日影，再将清润水木液化灵气敛于瞳仁外环，双目不放亮光，却能在伸手不见五指的钟乳暗河边，清楚分辨青琥珀菌伞褶下的湿润微光与成熟落伞边缘。溶洞低洼处偶有呛人腐孢雾团贴水浮游，此瞳能早三步望见雾中灰紫絮点，教采菌小队绕开滑石与毒菌斑块，持陶罐稳拾落伞而不伤钙华滩菌丝母床，再以桐油药布防潮运出。唯出洞迎白昼日光时须先垂帘遮眼半盏茶，若骤然仰望骄阳极易刺痛泪涌。芒种至小暑雨夜，游历者随菌社弟子背陶罐赴洞口候风拾菌，守规不燃火折者，多可于炭笼焙菌时求教暗瞳敛光法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "暗室或溶洞口闭目三息散日影，引筑基清气凝瞳环幽芒，借微光辨菌褶",
+        "effects": [
+          "无火暗洞中清晰视物，不惊扰畏光菌海与栖岩小灵",
+          "提前三步察觉有毒腐孢雾絮，分辨成熟落伞与幼菌",
+          "配合陶罐拾菌护住暗河钙华滩菌丝，维持岁岁复生"
+        ],
+        "risks": [
+          "出洞骤遇烈日极易刺目酸痛，必须蒙巾闭目缓歇",
+          "高热干燥火窟中水木瞳气速散，视距骤缩至数尺"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_mushroom_dried_goods_row"
+        ],
+        "factions": [
+          "sect.nanman.jade_mushroom_pickers_hall"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "萤伞辨菌微明瞳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "辨菌微明瞳",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "萤伞灵瞳",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.wax_seal_moisture_sight",
+      "title": "封蜡察潮验药目",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_dampproof_medicrate_yard",
+      "faction_id": "sect.nanman.redcliff_warmcopper_sea_clinic",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "赤崖温铜济港社传于南港封蜡院的炼气验箱眼功，借干暖微气平扫蜂蜡油纸反光，免拆箱即识药货受潮针眼漏隙。",
+      "content_core": "归墟南港海雾咸湿，顺翠江漂来的千斤草药若不严密封蜡，出海不过三日便要发霉变酸。赤崖温铜济港社驻守南港防潮药箱封蜡院的年轻医修，人人先学封蜡察潮验药目。干炭暖炕旁蜂蜡油香阵阵，习者俯身与药箱盖面平齐，指节轻叩杉木板同时渡出一缕干暖微气掠过丹穴百花陈巢蜡膜，目力随之贴光游走。完好干透的药箱蜡面匀亮温润，凡内里草根未焙透或针眼漏进海湿，蜡纹底下立时映出一星发暗的水晕，常与院里巡箱的玉甲寄居蟹敲螯示警相互印证，免去拆封再焙的折腾，也保外海孤岛医馆与远航船队按时收到净药。此法只辨湿气与蜡缝密合，辨不出药材年份与毒性，箱面沾满盐霜时须先拭净再察。行客若到封蜡院搭手刷蜡纸、照看货台暖炭，值守医修常会顺手点拨这套贴光察潮的眼路。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "late",
+        "grade": "fanfa",
+        "practice": "于暖炕药箱畔平视蜡膜，叩板送干暖微气掠过封口，辨识微晕湿迹",
+        "effects": [
+          "免拆蜂蜡油纸即察出箱内草药返潮与针眼漏缝",
+          "配合封蜡辨潮玉甲寄居蟹复核远航药货干湿成色",
+          "亦可用于检视随身油布药囊与干粮筒是否渗露"
+        ],
+        "risks": [
+          "仅辨潮气与封口密合，无法判别草药药龄或毒性",
+          "箱面若沾满盐霜油泥须先拭净，否则反光失准"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nangang_dampproof_medicrate_yard"
+        ],
+        "factions": [
+          "sect.nanman.redcliff_warmcopper_sea_clinic"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "封蜡察潮验药目",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "察潮验药目",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "封蜡验目",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.silverbell_dew_scent_eye",
+      "title": "银铃听露辨香瞳",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_silver_bell_smithy",
+      "faction_id": "sect.nanman.caiyun_silver_bell_etiquette_house",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 60,
+      "realm_visibility": 1,
+      "summary_compact": "彩云银铃聘礼馆依托打银巷创制的筑基识香灵瞳，轻叩星露细纹银铃震散露气，凭目察花粉雾丝立辨蜜香与麻毒。",
+      "content_core": "银铃蛊匣打银巷整日叮当不断，上阶便是彩云银铃聘礼馆，馆中女修常往返银匠铺检验三叠暗榫药匣与定情双音对铃，由此练出银铃听露辨香瞳。行法时须取一枚星露细纹银打就的寸许小铃，指腹轻弹贴近花藤或药匣缝口，清亮余音震动晨露微雾刹那，将筑基清气引入双目，便见清甜蜜蕊腾起乳白细丝，若混有麻喉毒藤汁液或腐瘴药气，雾丝立现沉坠淡青与灰缕，连星露银铃壁上的微色变化亦尽收眼底。此瞳既帮药商验查香薄荷与露花纯度，也能替定情男女验出银匣暗榫是否严密防潮。唯在狂风骤雨或锣鼓喧天处，铃音波纹易散，观香便难准，且不可近身浓烟脂粉铺，以免杂香扰目。游历者上银巷定制银丝药匣，若耐心替银匠拉匀一盘细丝，馆中证礼女修常愿赠一枚试音小铃并口授听露观丝之法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "轻弹星露细纹银铃贴近花露药匣，借清音震雾同时凝气观香丝色泽",
+        "effects": [
+          "凭雾丝浮沉分辨清甜药露花与麻喉毒藤汁液",
+          "察看三叠暗榫银药匣缝隙是否渗潮串味",
+          "协助采香人与证礼馆校准清香薄荷与对铃成色"
+        ],
+        "risks": [
+          "狂风骤雨与喧闹集市中铃音波纹易碎，辨香失准",
+          "浓烈灶烟与劣质脂粉气会浊乱气丝，须退清风处重验"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_silver_bell_smithy"
+        ],
+        "factions": [
+          "sect.nanman.caiyun_silver_bell_etiquette_house"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "银铃听露辨香瞳",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听露辨香瞳",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "银铃辨香瞳",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qingvine_miasma_filter_breath",
+      "title": "青藤滤岚三息诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.miasma_edge_ward_pavilion",
+      "faction_id": "sect.nanman.qingvine_miasma_rescue_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "横断瘴林口青藤验岚救陷门广传的炼气避瘴吐纳灵法，三息浅吸舌凝苦涎、胸推寸膜，助初入南蛮者稳过湿岚山道。",
+      "content_core": "横断瘴林雾界前立着八角铁木避瘴亭，檐下验岚铜羽随风轻晃，盆中青根艾露辟瘴粉烧出笔直青蓝烟柱。青藤验岚救陷门不藏私，凡进山采药的散修与初到南蛮的行客，皆可在亭前免费领学青藤滤岚三息诀。起手先以鲜薄荷叶轻抹人中，鼻翼浅吸七分清气至咽喉略停，舌尖抵住上腭将混入其中的酸腥湿岚凝作一口苦涩清涎吐落草丛，随即缓沉胸廓将余气往鼻唇外推开一寸干爽气膜。行过腐叶低谷与晨雾溪口，胸口不再发闷发晕，比单吞昂贵清肺丹更耐久。唯遇浓烈紫瘴或毒兽喷吐腥雾时，单靠三息难以硬扛，必须即刻撤回亭界并撒辟瘴粉示警。若生来带避瘴肤息，修此诀更是事半功倍。旅人进林前在亭中购一管辟瘴粉、帮弟子抄清当日雾界警牌，守亭师兄便会手把手校直三息节拍。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "薄荷点人中立避瘴亭雾界，练七分鼻吸、舌凝苦涎吐浊与外推寸膜三拍",
+        "effects": [
+          "过滤山林日常酸湿薄岚，免除进谷行路胸闷头昏",
+          "鼻唇外常覆一寸清爽气膜，大幅减少清肺丹消耗",
+          "舌尖回苦程度可实时映照雾气浓淡，提醒及时折返"
+        ],
+        "risks": [
+          "遇浓紫烈瘴或毒沼暗喷难以硬撑，须速撤高风处",
+          "吐浊须彻底，若贪快咽下苦涎反致胃脘胀寒作呕"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青藤滤岚三息诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "滤岚三息诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青藤避瘴息",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.redginger_hearth_warm_breath",
+      "title": "赤姜焙肺暖息功",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.redginger_hearth_hamlet",
+      "faction_id": "sect.nanman.redginger_hearth_medic_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "赤姜焙火驱岚社传于暖炕山村的炼气驱寒凡法，饮红糖赤姜汤后借辛温气沉两胁逼出山岚湿寒，最宜跨域初至旅人。",
+      "content_core": "石堰寨上缘的赤姜焙坑山腰村终日白汽缭绕，竹烟筒吐出青鸾岭赤皮药姜特有的辛甜焦香。赤姜焙火驱岚社的门人见惯西荒、北海行商翻越横断山岭后水土不服，便把门中基础吐纳拆成赤姜焙肺暖息功，坐在五文一碗红糖姜汤的暖炕沿就能入门。热汤下肚趁喉间微辣，习者挺脊轻吸一口炕旁姜汽，引暖意自膻中缓沉两胁，再收腹令浊气从鼻端细长吐出，呼气带酸凉白雾，三轮过后肩颈寒湿顿轻，连日淋雨惹来的关节酸沉也随细汗散去，夜宿山坡湿草棚时还能借体暖烘松贴身衣衫。此功重温散而不重猛攻，偏燥热体质的修士盛夏伏天切莫贪练，以免口舌生疮。青鸾关东济旅药社也常推荐过关旅人兼习此息；行客在焙姜村帮翻半筐姜片或买两包蜜渍老姜，老药师便顺口指点沉胁逼湿的火候。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "middle",
+        "grade": "fanfa",
+        "practice": "热饮红糖赤姜汤坐暖炕沿，引辛温气自膻中沉两胁，长呼逼散湿寒",
+        "effects": [
+          "发散梅雨山岚浸骨寒湿，缓解淋雨后肩背关节酸沉",
+          "助外域初入南蛮修士调和肺腑，减轻水土不服倦意",
+          "宿营潮湿林坡时运息一轮，可借体暖烘松贴身湿衣"
+        ],
+        "risks": [
+          "伏天燥热或自身火气偏盛者贪练易咽干鼻衄",
+          "重在驱寒化湿，面对烈性剧毒瘴气须另配合解毒丹"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.redginger_hearth_hamlet"
+        ],
+        "factions": [
+          "sect.nanman.redginger_hearth_medic_sect"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤姜焙肺暖息功",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "焙肺暖息功",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "赤姜暖息",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.tungoil_raft_mist_breath",
+      "title": "烤竹辟湿渡江息",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.cuijiang_tung_oil_raftyard",
+      "faction_id": "sect.nanman.sanchong_rapid_sword_lodge",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 56,
+      "realm_visibility": 0,
+      "summary_compact": "三叠滩护筏剑寮在烤竹扎排场磨出的炼气行江息法，合竹篙点浪吐浊闭腠，隔绝冷雾江水泼溅与辛呛桐油菖蒲烟气。",
+      "content_core": "急流三叠渡口上游砾石滩终年炭火微红，烤竹刷油扎排场里毛竹经火烤弯翘头，刷上菖蒲灰桐油后气味辛烈。常年护送急药竹筏的三叠滩护筏剑寮弟子，常在滩头边帮老匠选竹边修烤竹辟湿渡江息。江峡晨雾贴水最冷，练此息不拘盘坐，双足踩稳湿滑青竹，长篙点入江心那一瞬沉腹长吐浊气，趁起篙借浪前滑的半拍轻吸半丈以上清风，气行皮膜令周身汗孔微收。冷浪溅上裤脚不易透骨，扎排场浓呛的桐油烟气与佩兰解湿草晒味也呛不到肺腑，更是日后衔接翠江散瘴御筏术的稳当底子。若离了开阔江风深入闷热无风密林，闭孔久了反觉闷汗难散，遇红竹封渡汛期更不可仗息抢渡。过客搭药筏下翠江时帮老匠翻烤毛竹、按稳油布货捆，护筏剑手往往肯在船头手授这门合篙换气的实学。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "late",
+        "grade": "fanfa",
+        "practice": "踏湿滑竹排合撑篙节奏沉腹吐浊，起篙吸高处流风，微收周身皮膜腠理",
+        "effects": [
+          "江峡冷雾浪花泼溅不易寒透筋骨，稳住踏筏步盘",
+          "隔绝扎排场刺鼻桐油烟气与江面腐草水腥",
+          "长途撑篙护药气力绵长，便于顺接高阶御筏法门"
+        ],
+        "risks": [
+          "入无风闷热洼地若仍紧闭腠理，易积闷热心烦",
+          "遇三叠险滩红竹封渡汛期不可仗息强行抢渡"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cuijiang_tung_oil_raftyard"
+        ],
+        "factions": [
+          "sect.nanman.sanchong_rapid_sword_lodge"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "烤竹辟湿渡江息",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "辟湿渡江息",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "烤竹渡江息",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.cliff_orchid_thinair_breath",
+      "title": "悬藤敛岚息雾诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.cloudvine_cliff_ledge_post",
+      "faction_id": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 59,
+      "realm_visibility": 0,
+      "summary_compact": "听溪背篓互助盟在采兰悬台传授的筑基闭息避岚灵法，遇峭壁骤升冷峡毒岚锁息锁骨窝三十数，稳扣崖绳不惊崖灵。",
+      "content_core": "青藤避瘴亭外绝壁栈道尽头悬着采兰歇脚台，铁木锚桩绑紧粗麻绳，向下便通横断云兰折峰秘壑。听溪背篓互助盟为护采兰客平安归返，专授筑基灵法悬藤敛岚息雾诀。绝壁折峰兼承西荒干风与南蛮花雨，冷峡骤雾常毫无先兆贴崖涌起，此时人悬半空无处闪避，唯立刻微收下颌，将一口清气锁存锁骨浅窝，凭周身毛孔极缓吞吐微息，可安稳熬过三十息浓岚过境。期间手腕沉稳不颤，玉勺轻承横断云雾幽兰三成叶尖清露而不伤叶箭，更无剧烈喘咳惊扰畏喧嚣的云兰崖灵，待雾散后回拉绳索亦手心不滑。唯锁息期间双臂不可猛力纵跃挥兵，若强行发力冲撞，锁骨清气立散反呛浓岚。旅人在悬台挂名竹牌、帮盟众检修铁木锚桩并守不摘幼株旧约，老采兰人多肯带至风口亲授这手保命闭息法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "于悬崖风口扣绳定桩，练收颌锁息于锁骨浅窝三十数而双手稳持玉勺",
+        "effects": [
+          "峭壁骤涌浓岚时稳闭口鼻三十息，免遭呛晕脱绳",
+          "呼吸几近无声，崖缝采露时不惊扰胆怯云兰崖灵",
+          "高处寒风骤袭时稳住心脉，防止指节发僵失力"
+        ],
+        "risks": [
+          "锁息中严禁剧烈纵跃或运劲拼杀，否则气散呛岚",
+          "一次过境后须在清风处舒缓吐纳十息，不可连闭"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cloudvine_cliff_ledge_post"
+        ],
+        "factions": [
+          "sect.nanman.wanyaoxi_basket_mutual_sect"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "悬藤敛岚息雾诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "敛岚息雾诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "悬藤闭息诀",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.salt_tide_sea_mist_breath",
+      "title": "海风清潮吐纳诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_salt_tideshade_clinic",
+      "faction_id": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 59,
+      "realm_visibility": 1,
+      "summary_compact": "避瘴守涛剑亭与南港避潮医馆共传的筑基清潮息法，引金水清气润喉涤盐雾、平耳眩，专化南溟咸岚湿痹与晕浪。",
+      "content_core": "归墟避潮驱岚医馆架空建于南港西风石阶上，廊前大锅终年温着免资姜藻祛潮汤。内陆山岚多酸闷，南溟海雾却挟蚀肤盐霜、腐藻腥毒与船坞漆气，避瘴守涛剑亭老守礁人遂与医馆合定海风清潮吐纳诀。筑基中期修士面朝海风微张唇齿，引一缕清锐金水灵息慢润齿龈与咽喉，将随呼吸入肺的咸黏海雾凝化清痰吐出，再导轻柔水韵绕耳后安抚内耳，甲板颠簸晕眩与湿痹沉困随之轻解。立夏南风转暖、潮雾黏厚时，随商船护航的正道弟子常靠此诀连守数夜礁灯甲板而不损嗓音气血，也便于紧接施展避瘴分澜止雨诀。唯此功偏重清润降咸，行至西荒大漠干风地界反觉喉干口燥，须改行常息。远航散修在医馆喝罢姜藻汤、帮学徒晾晒海风镇湿马齿草，坐诊前辈多愿细讲这门清潮吐纳的换气门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "面海风立石廊，引金水清息润咽喉涤盐雾，缓导水韵绕耳后定眩晕",
+        "effects": [
+          "清涤南溟咸蚀海雾与船坞漆味，护持肺嗓清朗",
+          "安抚风浪颠簸引起的耳眩晕船，稳住甲板立姿",
+          "立夏潮季减轻湿痹酸痛，便于连夜值守商船礁灯"
+        ],
+        "risks": [
+          "西荒等干燥大漠中行此清降息法易致唇裂喉燥",
+          "遇海啸巨浪与外海毒潮仍须服丹并倚舟阵避风"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.nangang_salt_tideshade_clinic"
+        ],
+        "factions": [
+          "sect.nanman.bizhang_fisher_watch_pavilion"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "海风清潮吐纳诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清潮吐纳诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "海风清潮息",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.shiyan_springrain_terrace_finger",
+      "title": "石堰梯田春霖指",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.shiyan_terrace_village",
+      "faction_id": "sect.nanman.shiyan_terrace_water_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "石堰分水护秧宗镇宗筑基木水玄法，卯时借溪雾弹洒细密春霖指劲，唤醒雹伤灵稻药秧、疏通石堰淤口兼柔化经脉滞涩。",
+      "content_core": "横断万药岭东腰三十六级石堰叠水梯田每逢卯时起闸，水流漫过刻木水筹，青香稻苗与药畦齐声摇露。石堰分水护秧宗传下的石堰梯田春霖指，便是顺这股山泉春气磨出的筑基玄法。习者立于堰口，指腹先浸清凉溪水，引水木交融真气透出食中二指，轻弹间化作十余缕细若牛毛的温润春霖灵丝。落在遭山雹打蔫的青香米秧或幼药枝头，不过盏茶工夫叶片便重新挺润；点向堵死石渠的烂泥碎石，柔劲层层震散淤结而不裂青石堰墙。若与同道切磋过招，春霖指专克燥烈刚劲，点中腕脉只卸力舒筋，绝不留暗瘀，生就春霖沐露节气灵根者演来尤为顺畅。唯须近活水润气，深秋霜重或离水荒旱处耗气加倍。外来游历者愿陪宗门弟子夜巡石堰补缝换筹，清早放水时常蒙长老指点弹指化霖的轻重分寸。",
+      "content_secret": "护秧宗暗里留有一招双人合演的暖幕变式，需彼此全然托付的二人分立上下两道田埂，趁春雹骤降前交错弹指，两层细雨灵丝在半空织出淡青温穹，能替整层幼秧挡下冷雹；相传是一对守堰大半辈子的道侣在灾年共创。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.shiyan_springrain_terrace_finger"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "卯时立石堰水口浸指溪雾，引水木灵气透双指，练细密弹丝化雨润秧",
+        "effects": [
+          "细密春霖指丝润活受冻雹伤的青香米秧与娇嫩药苗",
+          "柔劲震松石堰水口泥沙淤塞，不损田埂条石根基",
+          "切磋交手可卸燥烈拳锋、点穴舒滞而不伤对方经脉"
+        ],
+        "risks": [
+          "干燥无水荒地施展耗气倍增，灵丝润泽减半",
+          "忌以指劲强催药材拔节暴长，否则根空叶枯坏地力"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "石堰梯田春霖指",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梯田春霖指",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "春霖指",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.ancient_tea_graft_seal_finger",
+      "title": "古茶接穗润枝指",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.ancient_tea_graft_garden",
+      "faction_id": "sect.nanman.gucha_grafting_cloister",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 63,
+      "realm_visibility": 1,
+      "summary_compact": "云园接木茶药院筑基后期护木玄法，鹿骨刀削口敷松脂蜡后二指贴缝渡木元，三息衔通古茶风折断枝，亦可急合浅创。",
+      "content_core": "生春谷外坡七阶青石云台飘散清苦茶香，古茶树嫁接云园严守只接风折断枝、绝不伤活脉的古约，云园接木茶药院的古茶接穗润枝指便以此戒立心。暴风折断老茶枝桠后，茶师持温润鹿骨刀齐斜削平切口，嵌妥断穗并抹匀松脂封蜡，随即食中二指轻覆蜡缝两侧，沉气缓渡一缕匀细温和的纯木真元。三息之间，指腹能清晰感触砧木与断穗树皮浆液彼此勾连，原本垂萎的芽尖微微舒直，成活率较寻常接木高出大半。行旅途中同伴若遭棘刺或刀刃划开浅创，此指隔净布轻按片刻亦能收血止痛，唯无力接续断骨重伤。门规最严之处在于绝不可妄折健壮活枝拿来练手，违者逐出云园。清明时节旅人轻步入园品落露青芽清茶，代古茶接穗护林外院护送湿苔穗箱往建木吊桥，常可得老茶师指点接枝控元要诀。",
+      "content_secret": "院中老茶师另藏一手回生微窍：给跌落超过两日的旧断枝续命前，先借舌尖温润一滴山泉点在蜡缝里侧再施指法，往往还能救活半成残穗；此窍唯待弟子守戒三秋、从未擅剪一枝活木后才口耳相传。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.ancient_tea_graft_seal_finger"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "practice": "鹿骨刀削风折茶枝敷松脂蜡，食中二指按缝三息匀渡温和纯木真元",
+        "effects": [
+          "三息内诱导砧木与风折茶穗皮层浆液相融成活",
+          "照料娇嫩外域灵枝寄养，减缓移栽水土凋萎",
+          "野外急难时隔净布轻按浅层刀划棘伤，速止渗血"
+        ],
+        "risks": [
+          "真元须极匀极缓，稍急即灼死嫩芽皮层前功尽弃",
+          "门规严禁妄折活枝试指，重创断骨亦非此指所能治"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.ancient_tea_graft_garden"
+        ],
+        "factions": [
+          "sect.nanman.gucha_grafting_cloister"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "古茶接穗润枝指",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "接穗润枝指",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "润枝指",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_livingvine_listen_palm",
+      "title": "活藤听木辨朽诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_bridgewright_shed",
+      "faction_id": "sect.nanman.jianmu_vine_bridge_warden_court",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 58,
+      "realm_visibility": 0,
+      "summary_compact": "建木活藤护桥外院所传炼气护木灵法，掌根贴藤送轻澜辨空朽虫道，并温和劝引活藤缠紧无钉木榫以固树冠吊桥。",
+      "content_core": "太古建木外围巨枝丫口悬着建木活藤修桥棚，风吹藤索沙沙作响，棚内不用半颗铁钉，全仗建木绞筋古藤梁遇梅雨胀紧卯口撑起云桥。建木活藤护桥外院弟子每日巡桥所倚正是活藤听木辨朽诀。起手将掌根轻贴湿润老藤或木梁榫口，震出一道极轻柔的木韵微澜，凝神体察掌心回震：实心健藤回响沉韧悠长，暗藏虫蛀空洞或积水发朽的危段则回震发空发闷，常能抢在暴雨大风前配合金臂灵猴塞苔标记并换上新楔。修妥卯口后，再沿嫩藤顺势轻抚三遍，温润木息便能劝引活藤细须自缠紧实，无需硬绑勒伤树皮，有听竹巧榫心者更能辨出三尺外暗榫松隙。此诀对金石铁器毫无回音，亦忌用力猛拍震裂老木。过客在修桥棚帮刷菖蒲灰桐油抵渡篮脚价，若举止轻缓不惊扰栖棚灵猴，老匠多肯教几招贴掌听木的实在手艺。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "late",
+        "grade": "lingfa",
+        "practice": "悬棚掌根轻贴活藤与木梁榫口，发轻柔木韵微澜辨回震，顺抚劝藤缠紧",
+        "effects": [
+          "雨前巡检吊桥活藤与木梁，提前查出虫蛀空朽隐患",
+          "温和引动嫩藤须蔓自行缠紧卯口，免铁钉伤及古木",
+          "林间宿营前轻按巨树枝杈，可探枝干是否稳妥承重"
+        ],
+        "risks": [
+          "对金属铁器与坚硬岩壁无从听辨，仅限草木藤竹",
+          "运掌过重反会震伤老藤脉络，违背护林无伤之戒"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_bridgewright_shed"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_vine_bridge_warden_court"
+        ]
+      },
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "活藤听木辨朽诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听木辨朽诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "活藤辨朽",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.root_nursery_dew_sprout_art",
+      "title": "留根阴棚催苗诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.root_nursery_hollow",
+      "faction_id": "sect.nanman.mulberry_bark_mending_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 55,
+      "realm_visibility": 0,
+      "summary_compact": "青桑补木药蚕堂传于留根阴棚坳的炼气育苗凡法，双掌虚托湿泥母根渡木土温息，催生白毫新须并助桑木愈合风裂。",
+      "content_core": "石堰寨背阴湿谷搭满干蕨遮阴棚，采药人常背着裹湿苔的野生母根来留根药秧阴棚坳换三盘壮苗补种荒坡。青桑补木药蚕堂的年轻弟子往来两坡照料药苗桑树，人人都会留根阴棚催苗诀。此法温厚平和，双掌合拢虚托沾满腐殖湿泥的母根土球，自掌心劳宫穴缓吐一缕春土微暖的木土灵息，不求拔苗骤长，只稳稳护住受损断口，令须根一夜之间抽齐细白新毫，埋入阴棚药畦便能扎稳地气；旧药阶检出的蜡封旧种也常送来此处先催新芽。暴雨过后，弟子也用同股温息拌药泥轻涂风折桑皮，助青苔愈木琥珀甲一同封合树伤。此诀不可贪急强催年份，一味灌气只会撑爆幼根；凡带外域良种或完好母根来坳里换秧的游历者，帮着拌泥装盘半晌，守棚弟子常顺手传授这门暖根育秧的入门手诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "early",
+        "grade": "fanfa",
+        "practice": "阴棚内双掌虚托湿泥母根球，自劳宫穴缓吐木土温息催发细白新须",
+        "effects": [
+          "护住采摘受损的野生母根断口，一夜催齐白毫新须",
+          "提高药秧移栽荒坡与旧药阶的扎根成活率",
+          "暴雨后拌药泥涂抹风裂古桑幼皮，助树伤平滑愈合"
+        ],
+        "risks": [
+          "严忌急灌灵气妄催药龄，过度催发反致幼根溃烂",
+          "纯属农桑育苗缓息，遇凶兽敌袭无护身攻伐之能"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "留根阴棚催苗诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "阴棚催苗诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "留根催苗",
+          "kind": "alias",
+          "weight": 0.75
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jiuge_qingxian_sword_song",
+      "category": "art_technique",
+      "title": "清弦折雾剑歌",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_silk_string_loft",
+      "faction_id": "sect.nanman.jiuge_echo_paulownia_society",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "九歌听桐琴社以星茧琴弦系柄的筑基音律剑灵法，起手拇指轻拨弦音引细刃清颤，借羽调水韵劈散山谷湿岚并安抚受惊林兽。",
+      "content_core": "星丝绞弦试音阁悬在溪涧上空，每逢朔望前夜，青竹水榭里满是新绞星茧生丝的清腥味与焙桐炭火气。九歌听桐琴社的年轻剑客常坐于临水栏边，从琴柄末端扯出半尺星茧琴弦扣上左手无名指，待晨雾贴着溪面卷来，拇指轻轻一拨，细脊软剑便随弦音发出如溅寒玉的细颤。这套《清弦折雾剑歌》脱胎于听瀑校弦古意，起手先沉肩听水，引一缕凉润水木真元贯入掌心与剑脊，出剑不求斩金截铁的狠劲，专借高频弦颤切开黏稠山岚，让三丈内的湿雾顷刻化作细密露珠坠地。\n\n在南蛮深谷行路，遇上被雷声或毒雾吓躁的山兽，剑客只需斜挑剑锋带出一段匀净羽调，便能震散乱风、截断盲目扑撞，叫兽群辨清退路而不留血痕。老掌柜总提醒初习者，剑随弦走，弦随心稳，连阴梅雨时须先烘燥丝弦再试锋，切莫在满肚火气时强拉硬绷。游历者若在试音阁替匠人摇半个时辰绞弦木轮，或清唱一段家乡小调供琴社定音，便可借一柄去锋青铜试音剑，在溪畔学完起手三式折雾调。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "左手扣星茧系柄弦轻拨定音，右手持细脊软剑随羽调微颤送气，晨雾溪畔慢练走弧。",
+        "effects": [
+          "剑脊高频清颤可切散浓湿谷岚，令行路视野豁然明净",
+          "柔韧音刃卸偏受惊山兽扑势，止躁退敌且不妄伤生灵"
+        ],
+        "risks": [
+          "梅雨时节未烘燥琴弦便强催真元，易致弦断反抽虎口",
+          "剑锋偏轻柔，硬撼西荒重戟巨盾时极易震折剑身"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "清弦折雾剑歌",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "清弦剑歌",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "星丝系柄剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jiuge_stonechime_water_sword",
+      "category": "art_technique",
+      "title": "九曲石磬分音剑",
+      "region": "nanman",
+      "location_id": "loc.nanman.caiyun_stone_chime_craftyard",
+      "faction_id": "sect.nanman.jiuge_stone_chime_guild",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 1,
+      "summary_compact": "九曲水磬清音社依水车五音石磬所悟金丹剑道玄法，以剑脊叩击落水间歇将紊乱来劲分为五道清波卸开，最擅雨夜临崖守险。",
+      "content_core": "磬石水轴修作坊半露在石渠出口，终日飘着湿冷青石粉与老樟油的味道。每当夜色沉下，水车木叶翻卷溪水拍打沉渠五音磬石，叮咚清响隔着石阶传出半里。九曲水磬清音社的剑修便借这口永不停歇的天然节拍立剑，悟出《九曲石磬分音剑》。此剑不抢先手，专抓水滴石磬之间的半拍空隙，手腕微沉、剑脊轻贴来势，引金丹纯清真元在剑格处转折五次，把迎面扑来的狂风、飞石或凌乱罡劲拆成宫商角徵羽五股细波，顺着衣袖两侧滑入渠水或泥地。\n\n施展时剑身无刺眼寒芒，唯有一圈圈凉沁沁的微震自掌骨扩散至双肩，令连番抵挡后的心脉依旧平直如水。昔年山洪暴涨冲塌九曲石闸，社中三位金丹剑师并肩立于窄堤，凭分音剑势硬生生替下游梯田挡偏了半夜滚木碎岩，衣襟湿透却未震伤半寸经脉。游历者若在朔望夜帮匠院削几枚防潮竹楔、扶稳沉渠木轴，老匠常会赠一块边角五音磬石作剑坠，并许你在瀑布石阶下借水声校拍试剑。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "临水车石磬听辨落水空拍，以剑脊轻迎溪流缓转五劲，令呼吸与心跳同归水律。",
+        "effects": [
+          "剑脊触劲可将猛烈冲击拆为五道清波卸偏，守势极稳",
+          "长时护堤守隘仍保心脉清凉，大幅缓解真元震荡淤堵"
+        ],
+        "risks": [
+          "错判来劲快慢而贪拍抢攻，五劲叠撞会震麻整条右臂",
+          "离了水木润泽的极燥荒漠，分音清波余韵衰减近四成"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "九曲石磬分音剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石磬分音剑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "水磬守势剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "category": "art_technique",
+      "title": "桐鼓三拍定心剑",
+      "region": "nanman",
+      "location_id": "loc.nanman.jumang_drumcraft_alley",
+      "faction_id": "sect.nanman.caiyun_flower_drum_hall",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "彩云桐崖花鼓礼乐馆由迎宾三拍花鼓演化的炼气启蒙剑凡法，重步轻剑、踏拍护身，善稳山路慌乱心气并驱赶林间惊窜野兽。",
+      "content_core": "午后的花鼓蒙皮制鼓巷总是热热闹闹，新掏空的风倒桐樟筒排满屋檐，松脂厚麻布与旧革绷紧后透着清爽木香，巷尾传来一连串厚实饱满的拍掌试音。桐崖花鼓礼乐馆的教习常领着刚引气的山寨少年，手持未开锋的厚背樟木剑或三尺林间防身短剑，合着咚、哒、哒的迎宾三拍花鼓步起势。首拍沉脚踩实青石，二拍平剑护胸吐浊，三拍顺肩斜撩带起一团微温风声，整套架子全无花哨腾挪，却最能把发软的膝弯和慌乱的呼吸拉回正轨。\n\n山民采菌或少年走夜路遇上雾里窜出的山猪毒蛇，心口一紧容易手脚发僵，照着三拍鼓点踏步横扫，既能稳住下盘不跌入滑沟，剑风带起的沉闷木振声也能惊退多数林兽。制鼓巷里连檐下栖息的彩雀都听熟了这套拍子，常跟着振翅合鸣。远来游历者若肯帮巷口匠人拉几趟藤绳绷鼓皮，匠人便会顺手赠一副老樟响竹，待戌初花鼓坪点灯，尽可下场跟着众少年排演一轮三拍定心剑。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "late",
+        "grade": "fanfa",
+        "practice": "合花鼓重轻轻三拍踏稳马步，以厚背木剑或防身短剑随拍平扫吐浊，专练下盘稳健。",
+        "effects": [
+          "以沉稳鼓拍瞬间收束慌乱呼吸，化解初行山林时的怯意",
+          "钝厚木振剑风可震退窜路毒虫野彘，护住赶夜路凡民"
+        ],
+        "risks": [
+          "步拍拖沓或只挥腕不沉腰，易在湿滑石阶上自绊扭脚",
+          "纯为守步启蒙凡法，遇上筑基以上快剑切莫硬拼正面"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "桐鼓三拍定心剑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "花鼓三拍剑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "迎宾三拍剑步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jiuge_reedpipe_wind_jian",
+      "category": "art_technique",
+      "title": "芦笙截岚短剑诀",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_reed_flute_workshop",
+      "faction_id": "sect.nanman.jiuge_jade_flute_lane",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "九歌竹韵小院融紫铜簧气门与二尺竹叶短剑的筑基灵法，拔剑收鞘皆以唇齿吐纳催响鞘口铜簧，一剑截开酸岚并兼作峡谷鸣音传讯。",
+      "content_core": "芦笙削竹校笛廊临巷敞窗，案上沸着温雾茶汤，老匠人先以热茶润透老竹内膛，再削薄紫铜片装作簧舌。九歌竹韵小院的年轻弟子行旅山峡时嫌长琴笨重，便托制笛廊在二尺竹叶短剑的硬竹鞘口暗嵌一枚小巧紫铜簧，借芦笙运气的吞吐门道创出《芦笙截岚短剑诀》。出剑前舌尖轻抵上颚蓄一口清凉山气，拔刃刹那以短促细息拂过鞘口铜簧，清越铜音随青光破空，化作一道半月风刃利落截断扑面酸岚，收剑入鞘则余音顿止，连草尖露水也不多抖半滴。\n\n这门剑诀进可窄巷护身，退能在大雾深峡吹响三短一长的铜簧呼哨，替迷失方向的采风伴侣或药队标定方位。周瑾瑜早年爱在竹廊斗酒试笛，也常随手指点过路后生如何把吹簧的气口换成出剑的腰劲，切忌闷头猛吹憋红了脸。行客只要捎一捆阴干老山竹送进校笛廊，不但能请匠人免费给旧剑鞘配装紫铜讯簧，还能在檐下蹭一盏热雾茶，把拔剑吐气的火候练顺。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "于短剑竹鞘嵌紫铜簧，拔刃瞬间吐细气催响铜舌，以短促清音带出半月风刃。",
+        "effects": [
+          "近身瞬发窄弧风刃，利落截开山峡酸岚与垂挂毒蔓",
+          "拔收之际凭铜簧长短音向浓雾中的同伴报信辨位"
+        ],
+        "risks": [
+          "铜簧沾泥受潮易哑音，哑簧强行拔剑会令风劲失准",
+          "连拔七剑不换深息，极易气逆咳嗽并震痛两肋软骨"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "芦笙截岚短剑诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "铜簧短剑诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "芦笙鞘音剑",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "category": "art_technique",
+      "title": "焦尾澄心七律剑典",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_lacquer_qin_alley",
+      "faction_id": "sect.nanman.jiuge_qin_pavilion_rites",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 3,
+      "summary_compact": "九歌琴阁参悟七载阴干灵桐与崖雾生漆所传元婴剑道道法，剑势按七律缓行，百步之内涤净狂躁杀意与心火偏执，令对锋重归清明。",
+      "content_core": "九歌斫琴调漆巷凿在顺风石崖下，一进巷口便闻见生漆微涩的冷香与干透灵桐的清甜。老琴师选风倒枯桐须阴干七载、刮灰上漆十二遍方能出声，九歌琴阁前辈观此慢工，遂将礼乐问心融入元婴剑境，写成《焦尾澄心七律剑典》。剑典不尚疾电骤雨般的压迫，反以缓为尊，挥剑按黄钟至应钟七律徐徐推展，淡如秋月落湿桐的清辉铺开百步，胸骨间隐隐回荡低沉弦鸣。置身剑域者，无论因斗狠积郁还是误触荒煞而双目赤红，狂躁心火皆会被七律清韵层层滤静，兵刃交击重归纯粹法度较量。\n\n当年云书瑶随师姐在百族花街采风，曾见两位因商路旧怨拔刀相向的金丹散修在七律剑光下默然收刃，坐回檐下喝完一壶桂花茶便揭过陈账。剑典铁戒极严：动剑前须先叩问自身有无居高临下的傲气，若怀轻慢施舍之心起势，七律清辉立散。逢山雾过重、调漆窖封门歇工的雨日，过客若静坐巷口陪老琴师烘一炉木犀清茶，常能听他从桐木断纹讲到慢剑养心的关窍。",
+      "content_secret": "调漆巷最深处那间常年落锁的北窖石壁上，暗刻着半段未编入公开典册的第八无声尾拍，原为送别远渡沧溟的知音所留。据传唯在甘愿放下胜负执念、又真切挂念某位远行故人时，于剑势将歇未歇的一瞬轻合剑鞘，方能令百步清辉化出暖如故园灯火的护魂余韵。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.art.nanman.jiuge_paulownia_moon_sword_canon"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "practice": "以七载阴干桐木意蕴养剑心，运元婴清灵沿七律慢推剑弧，静听胸骨弦鸣稳守气机。",
+        "effects": [
+          "百步缓锋剑域涤静敌我狂躁杀气，破除心火失控幻象",
+          "以柔韧音律剑光化解重兵霸道震劲，保比试止于切磋"
+        ],
+        "risks": [
+          "心存傲慢说教或暗藏私怨时起势，七律逆折反伤自身识海",
+          "起势极重从容，遭多名同阶强敌骤然合围时需同伴护翼"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "焦尾澄心七律剑典",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "澄心七律剑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "焦尾慢剑典",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.baiyao_bamboo_flex_glide",
+      "category": "art_technique",
+      "title": "楠竹借弹穿坡步",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_bamboo_tray_oilpaper_yard",
+      "faction_id": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "听溪背篓互助盟自老楠竹篾韧劲悟出的炼气山道轻身凡法，借弯竹回弹与滚踵卸滑，满背湿药穿行泥坡竹海仍步稳不晃。",
+      "content_core": "晒药竹匾与桐油帘作坊占着东北坡脚一大片敞亮竹棚，院里常年弥漫鲜剖老楠竹的青涩汁香与热锅熬煮桐油的焦香。听溪背篓互助盟的药客每日背着几十斤鲜药或宽口竹匾上下湿滑林坡，从匠人试弯竹篾的手法里悟出《楠竹借弹穿坡步》。练步不用猛催灵气往脚底硬灌，关键在落脚前微松膝踝，脚跟先顺着青苔坡面轻滚卸力，待身形借势前倾，足尖正好点在斜生的青节楠竹根或湿岩棱上，顺着竹竿自然弯弹的巧劲轻飘飘送出下一丈。\n\n练熟这门凡法后，就算暴雨刚歇、林间黄泥黏脚，采药人背着堆成小山的药篓也能在密竹间灵巧穿梭，竹匾里的嫩芽草叶纹丝不撒，双腿还不觉发酸。作坊老匠常笑言，竹子宁弯不折才经得住山风，走坡人腰膝硬邦邦才会摔跟头。过路散修花两枚散晶来作坊裁防潮油布时，若顺手帮着编半扇晒药匾或校一回崖壁滑索，背篓盟的脚夫乐意领你去后坡竹林走三趟，把滚踵借弹的诀窍倾囊相授。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "lianqi",
+        "entryPhase": "middle",
+        "grade": "fanfa",
+        "practice": "负半篓青石穿行湿润竹坡，松踝滚踵卸去滑势，足尖顺弯竹自然弹劲轻点腾移。",
+        "effects": [
+          "雨后湿泥青苔坡道稳健快行，满负药篓亦不颠簸撒漏",
+          "顺借竹木弹性代步，长途越岭极大减轻腿脚气力耗损"
+        ],
+        "risks": [
+          "误踩枯朽空心老竹极易崩节踩空，须先辨竹皮色泽",
+          "专善山地竹林腾挪，平阔官道或无借力石滩增速有限"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "楠竹借弹穿坡步",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "借弹穿坡步",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "楠竹走坡步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.shiyan_sluice_ripple_step",
+      "category": "art_technique",
+      "title": "石堰踏竹渡渠步",
+      "region": "nanman",
+      "location_id": "loc.nanman.shiyan_terrace_village",
+      "faction_id": "sect.nanman.shiyan_terrace_water_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "石堰分水护秧宗巡护三十六级叠水梯田的筑基轻身灵法，足底含一寸清风软垫，轻点窄石埂与架空竹渠而水不溢、秧不折。",
+      "content_core": "卯时木筹轻敲，石堰叠水梯田寨三十六级青石水闸次第拉起，山泉顺着架空的劈半毛竹连筒哗啦啦漫过药畦，空气里全是青香稻叶与湿薄荷的甜凉气。石堰分水护秧宗的弟子巡渠补堰时，绝不容许粗手大脚踩塌湿软田埂或折断抽穗灵稻，遂创出这套《石堰踏竹渡渠步》。起势引水风灵息沉向涌泉穴，在鞋底凝出一寸微凉气垫，脚尖点上仅半掌宽的湿滑石堰唇或悬空摇晃的引水竹槽，整个人便借渠水浮荡之势掠出数丈，身后涟漪细如柳叶，连稻尖晨露都少有震落。\n\n逢夏夜暴雨涨水、顶筒欲裂的紧要关头，护秧弟子便是凭这门轻功提着竹斧草绳飞渡层层叠水，在浊浪扑进药畦前抢先拆筒分洪，护住全寨口粮与留根母种。寨老常说，脚步轻重最见心肠，肯替嫩秧收三分脚力的人，行道自然走得远。游历者若在芒种前后宿于梯田暖楼，主动陪守堰弟子打着油纸灯夜巡一趟石渠，除了能吃上热腾腾的青香新米饭，还能在清晨水声里求学全套渡渠步口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "引水风灵息聚于足心凝软垫，卯时沿叠水窄堰与架空竹渠慢步试轻，以不惊稻露为准。",
+        "effects": [
+          "窄埂竹槽与浅溪水面踏波疾行，稳护田埂嫩苗不崩折",
+          "雨夜急奔抢修分洪闸口时转身极灵，不惧泥滑失足"
+        ],
+        "risks": [
+          "足心泄气不匀易将脆竹水筒踩裂，反遭急流卷跌",
+          "过久悬踏深潭无根水面会骤耗灵元，须隔三步借实石回气"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "石堰踏竹渡渠步",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "踏竹渡渠步",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "石堰轻身步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qingming_lanternbamboo_windstep",
+      "category": "art_technique",
+      "title": "青冥萤竹御岚轻功",
+      "region": "nanman",
+      "location_id": "loc.nanman.cloudvine_cliff_ledge_post",
+      "faction_id": "sect.nanman.silvervine_canopy_foragers",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 1,
+      "summary_compact": "银藤栖枝采露宗行于青冥萤节灵竹海与绝壁雾隙的金丹御风玄法，展油布宽袖借山谷上升暖岚无声滑渡六十丈，绝不惊动栖禽云兰。",
+      "content_core": "悬藤采兰歇脚台挑在绝壁栈道尽头，脚下是翻涌如海的青冥萤节灵竹梢，暮色刚起时，竹节自带微凉荧辉，随谷风起伏成一片青绿星浪。银藤栖枝采露宗的采药高修脚穿软底藤鞋，从不靠硬踩枝干蛮力跃涧，而是借这门《青冥萤竹御岚轻功》读懂山风脾气。起跃前先凝神细看竹叶翻背的弧度，确认谷底升起一股湿润暖岚，随即轻抖浸过桐油的青麻宽袖兜住微风，金丹风木真元沿两肋散开，身形无声滑离悬台，贴着萤竹尖端一气轻渡五六十丈，衣袂扫过却连一叶竹梢也未曾摇响。\n\n山林素有二更息声、严禁明火惊兽的古约，采露宗弟子借此无声轻功既能在雾隙间平稳采摘崖兰古菌，也能在雨季滑坡时火速背负受伤药客越涧脱险。旅人若按规矩在歇脚台挂上刻名竹牌、立誓不摘幼兰新株，常能在暮色里遇见喝露茶歇脚的长老，顺手请教怎么从竹叶微倾辨出最稳的借风升流。",
+      "content_secret": "采露宗老执事口口相传一条藏于绝壁北侧的静风暗道，每逢连旬暴雨引发山体塌方、常规崖绳尽断时，唯有将宽袖反拢贴胸、借萤竹节间逸出的细微灵雾托身贴壁横移，方能绕过碎石流直通云兰深壑接应被困同行。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.art.nanman.qingming_lanternbamboo_windstep"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "着软底藤鞋与轻油布宽袖，观萤竹叶背辨识谷底上升暖岚，引风木灵元贴梢无声滑渡。",
+        "effects": [
+          "借谷岚升流无声横渡六十丈竹海绝壁，不惊栖禽灵植",
+          "浓雾峭壁救护坠崖药客时稳如平地，大幅减免御空灵耗"
+        ],
+        "risks": [
+          "雷暴前夕谷风骤乱倒卷，强行展袖极易被乱流掀撞崖石",
+          "袖幅沾满浓稠泥浆或破口漏风时，滑渡距离立减逾半"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青冥萤竹御岚轻功",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "萤竹御岚轻功",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "竹海御岚步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.redcliff_updraft_boom_step",
+      "category": "art_technique",
+      "title": "赤崖悬索御风身法",
+      "region": "nanman",
+      "location_id": "loc.nanman.redcliff_crane_hoist_terrace",
+      "faction_id": "sect.nanman.sanchong_rapid_sword_lodge",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "三叠滩护筏剑寮与南港救险手在赤崖悬臂吊货石坪磨出的筑基借风身法，踏紧绷桐油麻索乘海崖升风起落，疾风骤浪中抢渡抛缆稳如盘石。",
+      "content_core": "赤崖悬臂吊货石坪临着深水湾，三座高大铁木吊机起降铜锭与重木，起吊前清脆铜铃响彻海湾，咸涩海沫混着桐油麻索味直往鼻腔里钻。三叠滩护筏剑寮的弟子常随急药竹筏顺江入港，雨季骤风突袭时常要替船坞抢系断缆或腾跃快舟救人，日子久了，便结合崖下强劲的海风升流练成《赤崖悬索御风身法》。身法讲求听风而不逆风：足弓扣住湿滑桐油粗索借其微颤弹起，待悬崖石缝涌出的暖海风掀动衣角，顺势拧腰旋身，轻巧落向三丈外的吊臂横梁或摇晃船头，脚底稳稳吸住湿岩不打半寸滑。\n\n海湾盘旋的悬臂听铃银燕鸥天生晓得哪段崖壁升风最托翼，剑寮老手总叫弟子先看燕鸥贴崖侧滑的弧线，再学踩索换气。纵是急风拍得石坪浪花四溅，练成此法者也能一手提救生藤绳、一手持护身短剑从容穿梭。游历者午后若帮石坪摇铃清场或盘理湿麻缆，守坪老剑客便会指明两处海风最匀的石缝，让你在空索上练熟顺风借劲的起手式。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "late",
+        "grade": "lingfa",
+        "practice": "观崖畔海燕贴风走势，足弓扣紧绷麻索借颤起跳，乘崖缝海风升流旋腰落点湿岩。",
+        "effects": [
+          "狂风湿礁与悬空缆索间踏步稳健，骤浪救险抛缆极快",
+          "顺借海崖升风腾挪换向，轻巧避开重货滑落与暗浪拍击"
+        ],
+        "risks": [
+          "退潮无风或误入背风死角时升力顿失，贸然纵跃易坠浪",
+          "未戴防滑麻袜赤足猛蹬新刷桐油缆，脚心极易打滑磨伤"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤崖悬索御风身法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤崖悬索步",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "吊臂御风身法",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.zhixing_firefly_silver_needle",
+      "category": "art_technique",
+      "title": "萤露银针渡脉法",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_healer_pavilion",
+      "faction_id": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "铜铃秤廊外诊分馆合萤露蛊医诊棚共研的筑基医修银针灵法，先借星蝶落腕辨明瘴淤，再以星露细纹银针慢渡清凉木气疏通陈伤。",
+      "content_core": "萤露蛊医诊棚搭在寨口古榕浓荫下，石桌常年温着清甜菖蒲煮水，洗净的星露细纹银针摊在蓝靛素布上泛着柔和微光。铜铃秤廊外诊分馆的医修常来此与织星一脉合诊，将温和探脉与针灸渡气融作《萤露银针渡脉法》。施针前并不忙着扎穴，先唤一只温顺星蝶轻落伤者寸口，看蝶翼微颤与冷光聚散定准瘴气结块所在，再捻起细如蚕丝的银针斜入浅表三窍，指腹贴着针尾送出一丝凉润如山露的木水真元，哄着淤塞阴毒顺针孔缓散，绝不强冲凡民脆弱血脉。\n\n无论挑夫肩颈积年的山岚湿痛，还是初阶修士误吸毒雾引起的胸闷指麻，经此三针渡气便觉一股清凉自腕脉淌入肺腑，片刻额头渗出微汗而胸臆舒畅。苗灵汐与分馆医官素来叮嘱后辈：渡气在哄不在压，针尖须随伤者呼气进退，见星蝶振翅示意气散便即拔针。游历者路过诊棚，既可按竹牌公价请医修施针拔除陈年湿岚，也能帮忙用菖蒲汤煮洗银针，换教习指点腕间三处清心解乏浅穴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "middle",
+        "grade": "lingfa",
+        "practice": "先凭温顺星蝶探定寸口淤结，再捻星露银针斜刺浅窍，指腹慢送凉润木水气疏导。",
+        "effects": [
+          "温和化解血脉陈年瘴淤与湿寒酸痛，不伤凡人脆弱经络",
+          "借星蝶微光定穴极准，大幅降低昏暗野地误针偏穴之患"
+        ],
+        "risks": [
+          "伤者正值剧烈高热或烈酒上头时渡凉气，易激起寒颤呕逆",
+          "医修自身躁急猛灌真元，银针过载发烫反会灼痛浅表脉壁"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "萤露银针渡脉法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "银针渡脉法",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "萤露渡气针",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.miasma_edge_nine_seal_needle",
+      "category": "art_technique",
+      "title": "青藤封岚九窍针",
+      "region": "nanman",
+      "location_id": "loc.nanman.miasma_edge_ward_pavilion",
+      "faction_id": "sect.nanman.qingvine_miasma_rescue_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 1,
+      "summary_compact": "青藤验岚救陷门镇守瘴林雾界的金丹急救针灸玄法，九枚竹银混制针环封锁骨心脉，隔绝烈瘴入心并渡清气续命三个时辰。",
+      "content_core": "横断瘴林雾界前的八角铁木亭檐下，一排验岚铜羽随风轻碰，炉里焚着木犀艾香稳稳辟出十丈清界。青藤验岚救陷门专司从深林毒岚里背出中瘴昏厥的药客，在无数次抢命途中淬出这套《青藤封岚九窍针》。深谷腐岚一旦顺口鼻蹿入心包，寻常清肺丹根本来不及化开，救险医修须在十息内掏出浸过醒瘴薄荷露的九枚竹芯包银针，沿锁骨窝、喉下与膻中布成圆环，先凭金丹木灵封死毒岚上冲之路，再以掌心隔衣覆住针阵中央，匀缓渡入一口澄净生机稳住肺气。\n\n九针落定，伤者发青的唇色渐回淡红，毒雾被牢牢圈在胸廓外缘三个时辰不得寸进，足够同伴背着他沿青冥竹道撤回后方医馆彻底排毒。救陷门立有死规：封岚针只锁毒护命，绝非根治，须在三时辰内寻净泉解药拔针，切莫见伤者苏醒便草率拔针赶路。游历者进瘴林前可在避瘴亭诚信药柜平价购清肺丹，若逢浓雾清晨搭手校对檐下验岚铜羽，值守医修常会传你锁骨两处最实用的急救止喘针法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "以薄荷药露润九枚竹芯银针，十息内环刺锁骨与膻中封断瘴路，隔掌匀渡清木真元。",
+        "effects": [
+          "瞬间锁闭心包与肺络，令深林剧瘴三个时辰不得攻心",
+          "以纯净渡气托住昏厥伤者呼吸，赢下背负撤离瘴林生机"
+        ],
+        "risks": [
+          "封针逾三个时辰未辅解毒汤药排清，滞留毒岚会反蚀针孔",
+          "渡气时医修须屏闭自身毛孔，稍有分神极易反吸余瘴入肺"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青藤封岚九窍针",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "封岚九窍针",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青藤护脉急针",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jiuge_chime_meridian_needle",
+      "category": "art_technique",
+      "title": "听瀑五音护脉针",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_score_copying_hall",
+      "faction_id": "sect.nanman.jiuge_echo_pulse_clinic",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 1,
+      "summary_compact": "听瀑舒音调脉馆合九歌音律与医道针法的金丹护脉玄法，以小石磬轻叩清音灵银针尾，借细微五音震波抚平心悸哑喉与破境气乱。",
+      "content_core": "听瀑古谱抄录馆旁的干栏厢房里，常年飘着木犀熏纸与陈皮茶香，案头并排放着牛角小槌、巴掌大的五音小石磬与一匣听瀑清音灵银针。听瀑舒音调脉馆的医修见识过太多练歌伤喉、久坐参谱致心悸失眠的乐客，遂将五音共振引入针灸，创成《听瀑五音护脉针》。落针时分五音择穴，耳后、颈侧与腕内五枚灵银针仅入肌肤三分，医修不急着推气，先以小磬对准针尾轻叩一记清越羽音，再低哼和声导引真元顺针身微颤送入经络，把纠缠成结的躁气轻轻抖松。\n\n受诊者耳畔只闻一声细如雨滴瓷盏的清鸣，旋即觉喉头干涩消退、心口发紧处如暖茶滑过，对音修失声、剑修练功岔气或夜噩难眠均有奇效。凡入馆求诊者，医修定先请人喝半盏温木犀茶定神，严禁在争吵动怒时落针。游历者若肯献上一阙偏远山寨尚未录册的安神古谣给抄谱馆，不仅能免诊金换两粒清声丸，还可体验一回完整的五音叩针理脉。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "以听瀑清音灵银针浅刺五音对应穴，小石磬轻叩针尾并低哼导气，凭微震疏解郁结。",
+        "effects": [
+          "以五音微颤直达喉耳心包经络，速愈音修失声与练功心悸",
+          "抚平破境前后的真元细碎逆冲，安神定睡且绝无昏沉药性"
+        ],
+        "risks": [
+          "叩磬音律走调或用力过猛，震波倒灌会令受诊者耳鸣头晕",
+          "诊室嘈杂鼓乐喧天时无法借纯音共鸣，护脉之效折半"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "听瀑五音护脉针",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "五音叩针法",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "音律护脉针",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "category": "art_technique",
+      "title": "赤崖温铜灸络法",
+      "region": "nanman",
+      "location_id": "loc.nanman.nangang_salt_tideshade_clinic",
+      "faction_id": "sect.nanman.redcliff_warmcopper_sea_clinic",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "赤崖温铜济港社专为南港水手与船匠创制的筑基温针灸灵法，以空心海药铜针填银背陈艾温灸送气，深透骨节驱除海湿盐疮与漆毒。",
+      "content_core": "归墟避潮驱岚医馆架在南港西风口的青石高脚柱上，门廊大锅终日沸着免费姜藻祛潮汤，里间飘满清苦醇厚的陈艾烟气，一进屋便把衣襟上黏腻的海盐潮味烘得干爽。赤崖温铜济港社的医修常年照料船坞捻缝匠、采珠客与赤崖吊货脚夫，针对海风浸骨的湿痹、船漆麻指与珊瑚毒创，以赤崖海药铜铸成空心粗针，内填揉碎的潭畔银背陈艾，创出《赤崖温铜灸络法》。施术时先将铜针在温沙盘里烘暖，浅插肘膝与脚踝穴位，点燃针顶绿豆大的艾绒再以温和火木灵息缓推，让一股干燥绵长的暖意顺铜管直透骨缝。\n\n许多跑惯远洋的老舵手阴雨天膝盖如针扎，躺上竹榻灸完半炷香，关节发紧发冷的旧疾立松大半，连手背溃烂的盐疮也能收口结痂。医馆铁规夜夜长留急诊灯，不论正道商船还是红莲浪客负伤叩门一律平价施灸。行旅若顺手帮门廊择洗半篮干艾叶，既可喝碗热姜汤，还能花数枚散晶配一管便携铜灸针，向老医工学三处防晕浪祛湿的日常温穴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "zhuji",
+        "entryPhase": "early",
+        "grade": "lingfa",
+        "practice": "选海药空心铜针填银背陈艾绒，沙盘烘暖后浅刺骨节穴位，借火木温息引热透络。",
+        "effects": [
+          "干暖药气直透骨缝驱除海湿老寒，舒缓水手关节僵痛",
+          "温通淤滞微脉加速盐疮漆毒收口，兼解晕浪冷汗不止"
+        ],
+        "risks": [
+          "艾火过旺或久留一穴不动，易在湿嫩皮肉上燎出灸泡",
+          "外伤流血未止及燥热火毒症切忌温灸，反助瘀血胀痛"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤崖温铜灸络法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "温铜灸络法",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "海药铜针灸",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.baiyao_shengchun_golden_needle",
+      "category": "art_technique",
+      "title": "生春温脉金针诀",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_woodblock_prescription_alley",
+      "faction_id": "sect.nanman.baiyao_free_clinic_hall",
+      "alignment": "zheng",
+      "importance": "S",
+      "activation": "keyword",
+      "priority": 86,
+      "realm_visibility": 4,
+      "summary_compact": "药王义诊堂流传的化神医道护脉道法，以三十六枚丹穴温脉铜金针效法三时生春之律，分三息渡气续接断裂灵脉且零丹毒后患。",
+      "content_core": "悬壶刻方拓谱墨巷终日飘着梨木刨花与旧墨药香，门前竹架垂着一幅幅细刻经络的木版医图。药王义诊堂历代主治医官在此整理过无数守关重伤、破境脉裂的险案，结合青莲润脉与古药木生机，凝出化神级医道道法《生春温脉金针诀》。诀法重在顺脉不强催：取三十六枚以丹穴温脉药铜合赤金炼就的软锋长针，沿脊柱与四肢大脉依次落定，仿照冬融、春生、夏固三步节候分三轮渡气。首轮暖松僵死脉壁，次轮引自身纯净生机如细雨润土般搭桥续接断口，末轮撤针收气，教伤者本源气血自行循旧纹长合。\n\n昔年白芷仙在免诊碑前救治一位因硬抗荒潮而丹田龟裂的守关老卒，连施三日生春金针，事后照例递上一枚清甜青梅干压苦，老卒休养半载竟重执长枪守关。此诀绝不掺烈性催生药力，护脉之后零抗药残毒，唯独极耗医修本源清气，救完一名重伤高修便须静养数旬。行旅若攒足义诊功德筹，或携外域奇草手绘图步入刻方墨巷，可拓走基础脉序简图，听老医官细讲辨识脉口何时堪受渡气的实务。",
+      "content_secret": "墨巷尽头雕版库的暗格里收着一块从未对外刷印的残版，上面留着当年一位正道老医官替濒死红莲魔修续接灼裂心脉的变式针序。那套变式刻意在膻中留出半寸空隙不封死炽烈魔焰，只以柔木生机替其托住脉壁，令那人醒后既保住性命，也没丢掉一身快意不羁的本命战火。",
+      "secret_gate": {
+        "profiles": [
+          "narrator",
+          "probe.lore"
+        ],
+        "flags": [
+          "secret.art.nanman.baiyao_shengchun_golden_needle"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "huashen",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "practice": "以三十六枚温脉药铜金针沿脊与四肢落位，按融冻、搭桥、固根三轮慢渡生机。",
+        "effects": [
+          "温和续接破境或守关震断之灵脉，痊愈后零丹毒残障",
+          "三轮渡气顺护伤者原有道基脉纹，不夺其本命功法属性"
+        ],
+        "risks": [
+          "单次救治同阶重伤极耗医修生机，连施易损自身寿元气血",
+          "伤者执念崩毁拒不求生时强行续脉，金针渡气会中途逸散"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "生春温脉金针诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "生春金针诀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "三十六温脉金针",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qinglian_dew_vessel_detox",
+      "title": "青莲滤岚凝露法",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_decoction_back_alley",
+      "faction_id": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 2,
+      "summary_compact": "青莲灯巡一脉传下的金丹净毒玄法，起手带冷荷微辛，借三层碧雾罩分层滤清瓦罐药烟与山谷湿毒，专解百草杂瘴并护煎药匠人。",
+      "content_core": "梅雨闷湿压低百药城瓦罐煎药后巷的青石檐，百余只黑釉陶罐同时翻滚苦汤，浓烈药汽混着南岭阴岚直呛人肺。灵渊青莲宗灯巡金丹执事立在巷口风眼，双袖轻合，丹田水木真元循瓦罐文火分馏之理升起三层薄碧莲幕。最外一层托起轻浮酸雾，中层凝住剧毒瘴气化作灰绿浊滴滑落石灰瓷缸，内层则滤出一捧带冷荷微辛的甘润清露。老煎药匠喘一口气便觉胸口松敞，误吸毒岚的采药客含下三滴莲露，喉间灼痛即刻平复。此法不以蛮力驱散毒烟，免得刮进邻街染坏晾晒药材，只求就地清分浊清。逢阴雨天，游历者若提一捆晒干的翠江佩兰到后巷搭手看管炭火，常能见青莲执事现场示演三层控雾手印，顺带学得一缕护肺清息。修习者须每日辨闻十味生药寒热气味，若只靠真元硬罩而分不清草性，三层莲膜便会混浊黏滞，反将温和药香一并压死。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "采青莲净瘴露气入丹田，对照黑釉瓦罐文武火候分馏之理，先辨百草寒温药气再炼三层水木清膜。",
+        "effects": [
+          "悬起三层碧色莲雾罩，将复合毒瘴与烈药浓烟分层析出清露与毒渣",
+          "凝得冷荷甘露护润中毒者肺腑经脉，不冲撞原有汤药药力"
+        ],
+        "risks": [
+          "未熟识药草性味而强行分层，莲膜易失衡黏连反将良药灵气一并压浊",
+          "滤出的灰绿毒渣若未即时导入石灰陶缸封存，遇闷热回潮会二次蒸毒"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_decoction_back_alley"
+        ],
+        "factions": [
+          "sect.nanman.qinglian_miasma_lamp_patrol"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲滤岚凝露法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "滤岚凝露法",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "青莲三层滤瘴",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qinglian_mire_to_humus_sutra",
+      "title": "青莲化浊返沃道诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "faction_id": "sect.nanman.qinglian_lotus_terrace_rites",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 3,
+      "summary_compact": "灵渊青莲宗元婴水木道法，起诀脚底漾开青莲纹，引菌丝慢轮化腐毒烂泥与药渣为松软黑沃春泥，腥臭瞬转雨后松土幽香。",
+      "content_core": "申末的百药城西渠药渣肥田埠总堆满乌黑药滓，雨季闷潮时，混入毒根残汁的沟泥直冒淡紫腥泡。十里青莲坪派驻的元婴长老脱履赤足踏上青石湿岸，掌心向下轻按，脚底水波荡开一圈细密青莲纹。元婴木脉真轮缓转三息，不以烈火焚毁毒泥，反而唤醒泥下万千细微菌丝与水生莲根，将剧毒腐汁层层拆解吞吐。不过一炷香工夫，翻涌腥气的黑沼渐趋澄静，泥色转作油亮松软的肥沃腐殖土，飘起雨后松针混熟麦秸的暖香。药农摇来平底木舟铲肥，顺手把新鲜青香米与带露嫩菜卸在石阶上致谢。这道正法最得南蛮百草共生真韵，遇大荒毒沼或瘟疫废田皆可慢工复生，唯独讲究顺水土节律。外客傍晚在埠头帮药农分拣石灰毒渣与温性药渣，若守得住耐心，偶能得长老点拨一两句以浊养清的吐纳心要。",
+      "content_secret": "创诀的青莲前辈年轻时遇过一场凶猛谷疫，情急下引真火连泥带毒焚了三日，疫气虽灭，半面山坡的老茶林却十年不发新芽。此后前辈改以慢轮化浊，并留下一条不载外册的私约：凡用此法复生百亩毒沼，施法者必亲手在岸边泥里按进一粒未剥壳的青莲籽，提醒自己治毒须留生机，切莫贪快图净而断绝地脉后路。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.qinglian_mire_to_humus_sutra"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "practice": "元婴木脉真轮沉入湿土，配合泥下菌丝与水莲根系呼吸吞吐，循慢轮化毒之理将腐性逐层转为生机。",
+        "effects": [
+          "将剧毒沼泥、药肆毒渣与疫后败土反炼为温润沃泥，滋养灵稻药圃",
+          "平息水土中郁结的腐煞浊气，令干涸受污的溪渠重聚清润水脉"
+        ],
+        "risks": [
+          "心浮气躁强催转轮求快，腐毒未及拆解便会倒冲足底伤及元婴木脉",
+          "连日于寸草不生的枯焦石地强行施法，无菌丝应和将白耗三成真元"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_herb_dregs_compost_wharf"
+        ],
+        "factions": [
+          "sect.nanman.qinglian_lotus_terrace_rites"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲化浊返沃道诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "化浊返沃道诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "青莲返沃法",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qinglian_calamus_antidote_seal",
+      "title": "青莲菖蒲镇蛊印",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_stilt_tea_inn",
+      "faction_id": "sect.nanman.qingvine_miasma_rescue_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 73,
+      "realm_visibility": 2,
+      "summary_compact": "青藤验岚救陷门与青莲一脉合修的金丹手印，捻石菖蒲辛香结九瓣清印，温和安抚逼出失控野蛊毒虫而不暴虐伤脉。",
+      "content_core": "藤桥南岸的木犀吊脚避瘴栈常收留误触荒林野蛊的过客。遇上伤者高热谵语、皮下毒虫乱窜时，驻栈的救陷门金丹师叔便端来半碗捣碎的青根泉石菖蒲汁，以指尖蘸翠绿清液凌空连点，结出一枚九瓣旋转的碧色莲印。印落眉心与腕脉的刹那，袖口散出清冽辛爽的菖蒲叶香，夹着微弱泉水叮咚回响。这枚手印讲究疏导退蛊，先借青莲凉意护住伤者神识与心脉，再以苦辛草木清气安抚受惊发狂的野虫，引其顺着浸蜜竹管自行爬出体外，绝不生生碾死在人血肉里引发二次剧毒。此举正合南蛮人妖止戈、善蛊不虐的旧约，连织星灵蛊宗弟子见了也常抱拳致意。入夜在避瘴栈喝木犀茶时，若肯诚心向师叔讨教辨认野蛊与善蛊之别，多半能获赠一截泡过灵露的干菖蒲根防身，顺便听一段清泉坳石槽试毒的旧年趣事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "practice": "临菖蒲试毒清泉坳九阶石槽辨闻百虫喜恶草香，以金丹木水真元揉合石菖蒲清汁凝炼九瓣手印。",
+        "effects": [
+          "以清凉苦辛莲印护住中蛊者心脉，温和诱出暴躁野蛊毒虫不留残毒",
+          "印成时生十步清冽草木气息，驱散林间嗜血瘴蚊与失智毒蚁"
+        ],
+        "risks": [
+          "强以杀伐劲力硬拍伤者经脉，野蛊受激爆浆反致毒血攻心",
+          "未先问明是否为织星同心善蛊便贸然施印，极易误伤他人伴生灵虫"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_stilt_tea_inn"
+        ],
+        "factions": [
+          "sect.nanman.qingvine_miasma_rescue_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲菖蒲镇蛊印",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "菖蒲镇蛊印",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "九瓣退蛊手印",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qinglian_sheath_lotus_sword",
+      "title": "青莲敛锋截毒剑道",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.miasma_edge_ward_pavilion",
+      "faction_id": "sect.nanman.qinglian_dew_sheath_hall",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 79,
+      "realm_visibility": 3,
+      "summary_compact": "青莲系穗问剑舍所传元婴截毒剑道，浸露青麻穗稳住剑心，出鞘一斩凝十丈水幕剑道，冻落浓瘴毒雾而不伤同行草木。",
+      "content_core": "横断瘴林雾界前的八角铁木避瘴亭外，偶有秋岚倒灌、毒雾吞路，困住深山采药人。青莲系穗问剑舍的元婴剑修赶到亭前，先将缠在剑柄的青麻穗浸入随身莲露葫芦，随后单手按柄缓步入雾。剑出半鞘时并无刺耳破空啸音，只闻初雨敲打宽阔荷叶的轻响，一道十丈明净水幕剑道随锋而展，将翻滚黑紫毒雾平平剖作两壁。剑脊贴着毒雾边缘一掠，漫天剧毒丝缕便凝成指尖大小的翠色冰珠簌簌坠地，草叶间藏身的无毒萤虫与青雀却丝毫未受剑气惊伤。这门剑道由青浪分澜的软韧路数升格而来，胜在锋芒内敛、界限分明，翠江青红双莲竹筏论剑时也常借此式定界止锋。过往剑客在避瘴亭帮着校验铜羽风向，若心性沉稳，常可受邀到北岸水廊浮木桩上切磋三招敛锋起手式，顺手讨一盏温润的莲叶驱岚茶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "practice": "以灵渊净瘴青莲玉嵌柄、青麻穗浸莲露温养剑意，长年于浮木水桩上苦练出剑无风、收锋不溅水珠的控劲。",
+        "effects": [
+          "挥剑剖开十丈明净水幕剑道，护送重伤队伍安稳穿行浓烈毒瘴林海",
+          "剑脊掠过可将弥散毒雾与毒兽喷涎凝作碧珠坠地，不伤周遭生灵"
+        ],
+        "risks": [
+          "怀争强斗狠之心骤然放开杀意剑罡，水幕立破反将浓瘴卷入己方队列",
+          "剑穗干枯沾油未及时以莲露润洗，水木剑气滞涩难以定界成幕"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.miasma_edge_ward_pavilion"
+        ],
+        "factions": [
+          "sect.nanman.qinglian_dew_sheath_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲敛锋截毒剑道",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "敛锋截毒剑",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "青莲水幕剑道",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "title": "青莲九脉解疫清幕诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.wanyaoxi_creek_post",
+      "faction_id": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 77,
+      "realm_visibility": 3,
+      "summary_compact": "听溪背篓互助盟联手青莲医长共守的元婴护域道法，依溪流铺展九道青光清幕，阻隔溶洞菌孢毒疫并保鲜药三日不蔫。",
+      "content_core": "芒种至小暑雨夜，溶洞伏流冷风偶会推着毒菌孢雾溢出峡口，顺溪水直扑万药岭双溪交汇的药谷听溪转运驿。风雨廊桥刚挂出赤色警旗，坐镇的元婴医长便踏立石桥心，手托青竹药杖引动元婴木火清气，顺着两条汇流山溪铺出九道微光荡漾的青莲清幕。清幕贴水而行、罩住整座溪驿与渡口竹筏，幕外菌雾腥潮翻涌，幕内却清爽微甜，凡人背篓药夫呼吸顺畅，灶上熬着的解暑汤药不酸不败，竹篓里刚采下的鲜嫩灵草更能三日保青不蔫。此诀耗损元婴真气甚剧，单人独撑不过两个时辰，故互助盟早定下接力规矩：元婴医长稳住溪眼总枢，八名金丹药修分持竹杖立于桥墩轮替渡气。游历者逢雨夜困在听溪驿，若主动帮着给守桥药修递热姜茶、搬油布盖药篓，天明雾散时必得互助盟赠一枚通行竹牌与手抄净息短口诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "late",
+        "grade": "daofa",
+        "practice": "以元婴木火真气合溪流水势分作九脉导流，须熟记山谷风向与九处水眼节拍，并与同道练成竹杖接力渡气之术。",
+        "effects": [
+          "沿溪谷展开九道护域青莲清幕，彻底阻隔突发瘴疫与溶洞毒菌孢雾",
+          "清幕笼罩内温湿自调，保鲜药背篓与煎煮药汤久存不腐不失灵性"
+        ],
+        "risks": [
+          "元婴修士逞强孤守不让金丹同道接力，超时透支极易折损寿元伤及婴胎",
+          "九道水眼有一处被倒木堵塞未清，清幕便生豁口致毒雾集中倒灌"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.wanyaoxi_creek_post"
+        ],
+        "factions": [
+          "sect.nanman.wanyaoxi_basket_mutual_sect"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲九脉解疫清幕诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九脉解疫清幕",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "青莲护驿清幕",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_deadwood_windstep",
+      "title": "建木枯枝听风踏云步",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_bridgewright_shed",
+      "faction_id": "sect.nanman.jianmu_vine_bridge_warden_court",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 75,
+      "realm_visibility": 2,
+      "summary_compact": "建木活藤护桥外院所传金丹踏枝身法，听枯枝虫孔风笛辨木芯虚实，借林间上升暖岚卸去七成身重，踏朽枝不断且不落寸苔。",
+      "content_core": "立夏南风掠过建木外围百丈巨枝丫口，建木活藤修桥棚上方的雷蚀枯枝发出阵阵低沉笛鸣。护桥外院的金丹木匠系紧软底麻鞋，腰挎桐油刷与活藤绳卷，纵身步出悬桥外缘。这门踏云步不靠硬提真元死飞，落脚前先凭耳力与足底灵觉分辨枯枝虫孔吹出的风音：声浑厚者木芯尚实，声尖脆者内已空朽。脚尖顺着谷底升腾的暖风轻轻一点苔皮，卸去七成身重，借活藤榫卯般的弹韧弧度斜掠三丈，连一片脆干银苔也不曾踩碎。遇狂风吹断吊桥绞索时，修桥弟子全凭此步在悬空朽杈间连环腾挪、凌空接紧藤缆。游历者若肯在修桥棚替外院刷满两段菖蒲灰桐油，老桥匠往往乐意指点如何听风辨枝，并借一双浸过松脂的防滑软藤鞋供其在安全矮杈试走三步，顺带折抵往返云桥的渡篮脚价。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "early",
+        "grade": "xuanfa",
+        "practice": "入建木枯枝听风悬廊辨听虫孔风音，摹仿古藤活榫的伸缩弹性，练成足心借暖流卸重、点朽即走的轻劲。",
+        "effects": [
+          "凭枯枝风孔回响瞬间判别木心虚实，在百丈枯杈与断桥悬索间稳步穿行",
+          "足尖借上升林风托身折跃，掠过脆弱菌苔与嫩芽时毫不留印折枝"
+        ],
+        "risks": [
+          "大雨堵满虫孔致风音失真时仍盲目快步，极易踩塌空朽脆枝坠入深林",
+          "身法换气时贪快猛蹬发力，会震断活藤悬桥接口并招致林司责罚"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_bridgewright_shed"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_vine_bridge_warden_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木枯枝听风踏云步",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听风踏云步",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "建木枯枝步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "title": "朽杈拾露踏菌轻身诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_cloud_fungus_loft",
+      "faction_id": "sect.nanman.jianmu_fallen_bough_custodians",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 68,
+      "realm_visibility": 2,
+      "summary_compact": "建木拾朽护根外院传习的金丹柔息身法，足底凝如湿菌丝般吸缓气垫，提满篓古菌穿行悬空朽杈而无风无震不惊栖禽。",
+      "content_core": "立春至芒种的晴朗清晨，朽枝采菌晒篓阁外三百步的雷劈枯杈浮满松软云苔与半透明的建木朽杈云绒菌。这些灵菌脆得经不起半点罡风刮擦，普通身法带起的衣袂疾流便能震碎整片菌伞。建木拾朽护根外院的金丹弟子系上麻藤安全索，运转此诀将足底真元松开织成柔韧吸缓气垫。落足朽杈时悄无声息，松苔只陷下半寸浅印便慢慢弹回原状；绕枝转身则师法藏菌飞松鼠的折尾贴滑，衣角紧敛贴身，单手稳稳托起满篓带露鲜菌，另一手还能从容替树缝放进几只补皮甲虫。整套身法全无火气与劲风，树冠深处栖息的角彩雉睁眼瞥过也不飞逃。过客在晒篓阁花三散晶喝一碗鲜菌暖汤，只要领木牌守住禁斧禁火的护木约，便能随弟子远观踏菌借力的落地步点，并留两成拾获干菌换一囊烘透的松香云绒干。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "在朽枝晒篓阁静观飞松鼠折枝滑落之态，练成足底真元散作柔绵气垫、步过无风无震的敛息身法。",
+        "effects": [
+          "踏足漂浮云苔与脆朽树杈毫不震落古菌，可满载竹篓在树腔间静步往返",
+          "行进时敛尽衣袂罡风与脚步回震，近身穿林不惊扰树栖灵鸟幼兽"
+        ],
+        "risks": [
+          "半途遭遇突风而下意识猛提刚猛真元稳身，吸缓气垫炸散会震塌满杈菌群",
+          "背负超重铁器或沾带明火气息施展，足底木水柔息立时失灵打滑"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_cloud_fungus_loft"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_fallen_bough_custodians"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "朽杈拾露踏菌轻身诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "踏菌轻身诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "朽杈柔息步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_windcrest_feather_glide",
+      "title": "云梢追羽御岚凌虚身",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_windgauge_teahouse",
+      "faction_id": "sect.nanman.jianmu_windwatch_feather_court",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 80,
+      "realm_visibility": 3,
+      "summary_compact": "云梢测风护羽外院传承的元婴高空身法，借热岚涡柱静音滑翔横渡十里树冠，衣袂带微凉花露风而不惊青鸾暖巢。",
+      "content_core": "挑出建木迎风枝尖的云梢测风露茶亭四面悬满长短竹笛与三色绸幡，高空三层横风在此交错盘旋。云梢测风护羽外院的元婴巡林长老收起茶盏，踏上亭外独枝，先闭目感应冷暖气流分界，再展袖顺着林冠升腾的热岚涡柱无声拔起。身法取法琥珀飞狐收肩滑翔的弧度与青鸾借风的从容，不必硬耗真元逆风猛冲，只需脚尖轻拨云絮顺涡盘升百丈，转瞬便能横渡数十里树冠，抢在雷火劈落前赶赴枯梢扑救或护送南港羽禽急信。长老掠过青鸾筑巢的背风高枝时，元婴灵息收得比落羽还轻，只拂过一缕微凉温玉花露风，连巢边熟睡的绒雏也不曾翻身。秋分霜降间，外客在露茶亭花二散晶饮茶候信，若帮着整理无火羽筒并校准竹笛风向，或许能目睹元婴前辈凌风登往枯梢凝珀栖云境的潇洒身姿。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "practice": "于云梢测风亭辨识高空三层横风与热岚涡柱，摹仿琥珀飞狐收肩滑翔并习青鸾静音落羽之韵。",
+        "effects": [
+          "顺高空热岚涡柱借势拔升百丈，轻快横渡数十里树冠迅疾巡火送信",
+          "凌空掠行全无锐风爆鸣，贴近灵禽巢穴与云梢珀碗仍静谧无扰"
+        ],
+        "risks": [
+          "秋雷暴雨前气压骤塌仍强行贴云顶滑翔，易被下沉冷风卷入乱枝暗涡",
+          "身法未收净剑煞锋芒便擅闯青鸾高枝空域，必遭护羽群禽合鸣逐出"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_windgauge_teahouse"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_windwatch_feather_court"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "云梢追羽御岚凌虚身",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "追羽凌虚身",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "云梢御岚步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.silvervine_cliff_dew_step",
+      "title": "悬藤踏兰影步",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.cloudvine_cliff_ledge_post",
+      "faction_id": "sect.nanman.silvervine_canopy_foragers",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 67,
+      "realm_visibility": 2,
+      "summary_compact": "银藤栖枝采露宗专攻绝壁的金丹身法，借垂崖银苔藤柔弹弧度连点三折，夜雾中凭苔微光落足绝不踩损云兰幼株。",
+      "content_core": "青藤避瘴亭外的绝壁栈道尽头悬着一方铁木锚桩台，往下百丈即是终年湿滑的横断云兰折峰秘壑。银藤栖枝采露宗的金丹采药客在台边留名挂好竹牌，不急着垂直下坠，只将腰身一松，握住垂壁银苔长藤顺弧荡出。悬藤踏兰影步的精髓藏在连环三折的脚踝巧劲里：第一折借藤蔓回弹避开暗涌湿瘴，第二折足尖轻点青苔湿岩卸去坠势，第三折凌空收腰稳稳悬停于半寸石隙上方，手背轻托盛开的云雾幽兰而不碰断旁边半根幼芽。暮色深沉起雾时，崖壁严禁明火，习此步者只需眯眼辨认银苔藤自身散发的幽微冷光，便能在百丈绝壁间穿梭自如。它与建木听风步一擅垂崖摆荡、一擅横枝听风，合称南蛮山林双巧步。过客在歇脚台守约不摘幼株，常能得宗门师兄借一根浸蜡老藤指点三折收腰要诀。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "practice": "系铁木锚绳于横断绝壁练就荡藤卸坠之法，夜间熄火凭银苔微光校准足尖三折收腰与避株落点。",
+        "effects": [
+          "借悬壁藤蔓弹力连点三折横移，在湿滑绝壁与坠石暗雾间从容闪避",
+          "半空收腰定身精准控距，崖隙采摘名贵云兰绝不踩折周遭幼苗"
+        ],
+        "risks": [
+          "未先轻扯试探藤根腐朽便全力借力摆荡，断藤失衡极易撞向锋利崖棱",
+          "贪图迅捷点亮火折照路，刺目强光既惊散崖灵又招来夜伏毒蝠扑击"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.cloudvine_cliff_ledge_post"
+        ],
+        "factions": [
+          "sect.nanman.silvervine_canopy_foragers"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "悬藤踏兰影步",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "踏兰影步",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "银藤三折步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_root_marrow_stride",
+      "title": "建木缩根移影大身法",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_vine_hammock_inn",
+      "faction_id": "sect.nanman.jianmu_trial_grove_office",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 81,
+      "realm_visibility": 3,
+      "summary_compact": "建木试炼林司核准传授的元婴借木缩地身法，将木息沉入活木韧皮借树汁脉动移形数里，步出时衣袍只沾松香与银苔微尘。",
+      "content_core": "栖藤听叶吊床栈藏在建木背风枝坳里，二更后只余银苔幽微冷光与风吹叶浪沙沙作响。凡持万妖圣庭建木试炼林司青木牌的元婴正修，遇林中急情不必绕走盘曲藤桥，只需赤掌贴住巨木粗糙温厚的活皮，放空杀念，将元婴木息缓缓沉入韧皮之下。感应到脚下树汁上涌的温润潮动时，迈步踏入阴影枝坳，半息过后身形已从三五里外另一处同脉树瘤干腔里悄然步出，发梢衣褶只沾着淡淡松脂清气与几点银苔微尘。这门大身法与树冠高空的御岚凌虚身合称建木元婴双行法，重在「借道先叩问、过脉不留伤」。凡心怀掠夺灵材之意、或身携暴烈火煞者贴木起诀，活木韧皮立时收紧闭脉，连半步也挪动不得。宿客在吊床栈用热药水泡完脚，偶听守林司执事闲谈木脉走向，便知南蛮古木皆是有灵性记忆的活山河。",
+      "content_secret": "巨木老脉记恩甚久。早年有位散修曾在暴雨夜替雷劈裂口涂满松蜡泥，救活一整段枝干；数十年后那人遭异域毒潮重创、神识昏沉根本无法掐诀，只靠最后一点气力将手背贴上枯皮默唤当年旧事，整段木脉竟自行舒展牵引，将昏迷的恩人径直送进五十丈下温暖干燥的避雨石腔内避险。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.jianmu_root_marrow_stride"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "middle",
+        "grade": "daofa",
+        "practice": "凭青木牌获巨木应允后，静坐盘根处令元婴木息与树汁上涌节拍相合，练就踏皮借脉、移影无痕的缩步法度。",
+        "effects": [
+          "借建木贯通百里的活木根脉瞬间移影数里，疾援林患或避险入树瘤干腔",
+          "借道行进与古木同频呼吸，落脚处不伤半寸韧皮且不留踪迹灵波"
+        ],
+        "risks": [
+          "未先叩脉征得古木容许或携烈火煞气硬闯，韧皮紧锁反将身形震出重伤",
+          "远离同源活木脉络进入枯死焦林时施展，易在半途断脉迷失方向"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_vine_hammock_inn"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_trial_grove_office"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木缩根移影大身法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "缩根移影身法",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "建木缩根步",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.jianmu_root_cadence_empathy",
+      "title": "建木盘根听律感灵诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_elephant_mud_yard",
+      "faction_id": "sect.nanman.yaoting_five_elders_council",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 79,
+      "realm_visibility": 3,
+      "summary_compact": "万妖圣庭与南蛮正道共订的元婴感灵道法，敛尽威压合树髓低沉木律，借蹄震与林息平等听懂古象幼兽的呼唤险情。",
+      "content_core": "青苔玄象歇道坪的红土清晨总泛着暖润草腥气，建木古象幼群晃着长鼻与人族向导合练托木清障，竹号声此起彼伏。万妖圣庭五大瑞兽长老议事林与南蛮正道合力校订的这门元婴感灵诀，正是所有护林高修踏入深林前的第一课。修者盘坐银皮巨根之间，先把元婴威压尽数收归丹田，闭目将自身心跳调到与脚下树髓上涌的低沉木律同拍。三息过后，脚底大地不再沉寂：古象踏过红土传来的闷震、灵鹿在石泉边试水的轻踢、哪段巨枝遭蠹虫咬穿的暗响、甚至远坡小妖破境前忐忑的吐纳，皆化作明晰温润的意念映入心海。此诀严禁掺杂半丝驱使控制念头，纯粹以平等聆听换取林间信任。游历者在歇道坪备几块淡盐饼与鲜甜春笋赠予幼象，学熟三声让道竹号，便算摸到了盘根听律的最初门槛。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "early",
+        "grade": "daofa",
+        "practice": "先入建木盘根听律堂褪去神识威压，调稳呼吸心脉与树髓木律同拍，渐次辨析群兽蹄震与林木微鸣。",
+        "effects": [
+          "跨越人妖言语隔阂，平等感应十里林间瑞兽幼群的呼唤、迷途与滑坡警兆",
+          "与古象开道群心意相通合力清障护路，令暴躁受惊灵兽闻息即安"
+        ],
+        "risks": [
+          "心存居高临下的驯驭妄念强行探入兽灵识海，必遭树髓木律反震致双耳失聪",
+          "在万兽受灾悲鸣处开启全感而不及时收心，极易被庞杂悲绪冲乱元婴神台"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_elephant_mud_yard"
+        ],
+        "factions": [
+          "sect.nanman.yaoting_five_elders_council"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "建木盘根听律感灵诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "盘根听律诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "建木感灵道法",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.shengchun_flora_pulse_communion",
+      "title": "万灵草木互息感灵诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.ancient_tea_graft_garden",
+      "faction_id": "sect.nanman.jianmu_tea_graft_stewards",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 74,
+      "realm_visibility": 2,
+      "summary_compact": "古茶接穗护林外院传授的金丹草木感灵玄法，掌贴树干互渡温润木元，借冷暖甘苦微感读懂古茶旱涝与药树夜迁征兆。",
+      "content_core": "古茶树嫁接云园的七阶石台上浮着湿凉山岚，清晨叶尖挂满清露。古茶接穗护林外院的金丹执事轻步绕过幼苗，掌心稳稳贴住一株风折老茶树裂口，施展万灵草木互息感灵诀。一丝温润不燥的金丹木元缓缓渡入韧皮，树干则将一季风霜雨露的细微脉息反哺回执事掌心：根下偏凉带涩，说明西侧暗泉渗水过盛；梢头微焦泛苦，则是午后烈日伤及新枝；若是挪步古药树传来轻快的鼓点颤动，便意味着今夜将拔根避涝迁往高坡。借这份互息感灵，护林人给风折断枝嫁接封泥时能严丝合缝对准木纹水脉，七日即可抽出嫩青新芽。游历者放轻脚步入园免费讨一盏青芽茶，若愿替外院扛一箱湿苔茶穗送往云桥，不但能挣十枚散晶，还能听执事讲讲如何辨识草木喜恶冷暖，顺带记下几处林间清泉活眼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "middle",
+        "grade": "xuanfa",
+        "practice": "于古茶云园与生春谷雾径静观药草向背，练成掌心渡出微温木元、以冷暖甘苦触觉听懂草木脉息的互感法。",
+        "effects": [
+          "贴手即知灵茶古药的旱涝虫蚀、地下伏流改道与挪步古树夜迁先兆",
+          "嫁接风折茶穗与修补雷伤药皮时精准对脉，七日回青且绝不催伤本源"
+        ],
+        "risks": [
+          "私心试图借互息强榨百年古药灵髓，草木气机立转寒毒逆蚀掌心经脉",
+          "沾染浓烈烈酒或辛辣熏烟触碰灵株，极易误读脉息反把涝根当旱枝浇死"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.ancient_tea_graft_garden"
+        ],
+        "factions": [
+          "sect.nanman.jianmu_tea_graft_stewards"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "万灵草木互息感灵诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "草木互息诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "万灵护林感灵",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "title": "萤竹万灵和鸣息诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jiuge_bamboo_rice_night_market",
+      "faction_id": "sect.nanman.caiyun_flower_drum_hall",
+      "alignment": "zheng",
+      "importance": "B",
+      "activation": "bound",
+      "priority": 69,
+      "realm_visibility": 2,
+      "summary_compact": "桐崖花鼓礼乐馆融音律与红尘烟火创制的金丹感灵玄法，在竹筒炭香与鼓点间调出林间常息，令萤虫彩雀停肩并化人妖隔阂。",
+      "content_core": "花鼓夜演坪下坡拐进萤竹筒饭夜市，百步红泥炭槽滋滋烤着五色药草竹筒糯饭，酸笋溪鱼煲热气腾腾，混着溪畔蛙鸣与轻快桐木鼓点。桐崖花鼓礼乐馆的金丹正修并不避嫌这股市井喧暖，反而借此磨炼萤竹万灵和鸣息诀。修者手捧二散晶买来的烫手竹筒饭，呼吸随鼓点与晚风竹叶沙沙声起伏，将周身锋锐灵压化作草木虫鸟全然不设防的林间常息。气息调稳时，成串渡夜萤灵虫会绕着衣袖提灯引路，彩云花鼓彩雀大着胆子跳上肩头啄米粒，连初化形入市而紧张发抖的山林小妖闻到这股暖息，紧绷的肩膀也会慢慢松下来。每逢灵渊翠江溪灵秋报竹筏社，馆中弟子常借此诀牵起百族山民与溪林灵兽的合乐欢宴。游历者边剥热竹筒边听摊主聊山菌舟期，若跟着夜市鼓点匀缓吐纳，常会惊讶发现衣襟上已悄悄停了三两只微光萤虫。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "jindan",
+        "entryPhase": "late",
+        "grade": "xuanfa",
+        "practice": "于彩云夜市烟火、花鼓节拍与晚风虫鸣间收敛金丹锋芒，以避瘴和音之息调成万灵皆亲近的平和常息。",
+        "effects": [
+          "完全敛去修士威压生出林间常息，引渡夜萤虫照路并令山禽灵蝶自然停肩",
+          "借花鼓轻拍同步安抚受惊小妖与山林群兽，化解市集人妖初见时的戒心"
+        ],
+        "risks": [
+          "心底藏着伪善机心故意诱捕亲近的灵虫小兽，和鸣常息瞬间反浊招群鸟鸣警",
+          "在杀伐厮杀场中仓促套用此诀降压，防御松懈极易错失护身先机"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jiuge_bamboo_rice_night_market"
+        ],
+        "factions": [
+          "sect.nanman.caiyun_flower_drum_hall"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "萤竹万灵和鸣息诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "万灵和鸣息诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "萤竹常息法",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "art.nanman.wanling_equal_breath_covenant",
+      "title": "万灵同契润心大道诀",
+      "category": "art_technique",
+      "region": "nanman",
+      "location_id": "loc.nanman.jianmu_pulley_dock_terrace",
+      "faction_id": "sect.nanman.gucha_grafting_cloister",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 82,
+      "realm_visibility": 3,
+      "summary_compact": "南蛮正道与万妖圣庭共证的元婴圆满共生道法，以茶芽凝平等伴生契，绝无主仆压迫，临险可互渡护心清气共担瘴雷。",
+      "content_core": "贯通句芒林底与建木树冠的垂篮绞盘上下台逢整时鸣响铜钟，登篮者皆须验木契、寄明火。常年往返树冠与茶园的元婴圆满修士，多在云园接木茶药院前辈见证下修习这门万灵同契润心大道诀。缔契时，人族修士与情投意合的瑞兽灵妖或百年古茶树灵各自奉出一滴本源清露，融进一枚初展青木茶芽，彼此灵台轻轻互映，却各自保住完整本名与自由去留，彻底摒弃任何强控缚魂的卑劣手段。契成之后，寻常日子里哪怕隔着千山雾海，也能从心口一丝暖意知晓彼此安泰；遇毒潮或破境雷劫时，更能越空互渡一缕护心清气分担三分险苦。这门道法也是元婴圆满叩关化神前的守心妙法，提醒长生路上走远了的修士始终记得林间泥露与老友体温。过客在绞盘台寄存佩刀候钟时，常能望见肩停灵鸟、眉宇温润的同契长老笑谈南蛮百年花信。",
+      "content_secret": "元婴圆满行将叩开化神大门时，部分苦修百载的修士难免生出俯瞰众生的孤冷倦意。此诀最深处藏着一重双向护持暗印：当人修神魂初现冰凉麻木寒兆，远在深林的同契树灵或瑞兽不必等人召唤，便会借那枚茶芽印记反向送来一捧沾着早露、焦炭茶香与林风暖意的鲜活记忆，将渐冷结霜的道心温柔拉回烟火尘世。",
+      "secret_gate": {
+        "profiles": [
+          "narrator"
+        ],
+        "flags": [
+          "secret.art.nanman.wanling_equal_breath_covenant"
+        ]
+      },
+      "body_json": {
+        "path": "zheng",
+        "entryRealm": "yuanying",
+        "entryPhase": "peak",
+        "grade": "daofa",
+        "practice": "人修与自愿相伴的灵兽树灵各献本源清露融于青木茶芽，在圣庭与茶院见证下平等互映灵台，不立主仆。",
+        "effects": [
+          "缔结去留自由的平等同心伴生契，远隔山海仍可感知彼此安危冷暖",
+          "遭遇剧毒瘴潮或破境心火动荡时，双向互渡护心清气共稳道台"
+        ],
+        "risks": [
+          "一方违背初心萌生强迫役使之念，茶芽契印即刻枯碎并令施压者灵台受创",
+          "同契挚友遭逢重创而己身隐忍不察，契脉共鸣会牵动元婴真气剧烈震荡"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.jianmu_pulley_dock_terrace"
+        ],
+        "factions": [
+          "sect.nanman.gucha_grafting_cloister"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B15_art_technique",
+      "updated_at": "2026-12-03T00:00:00Z",
+      "keys": [
+        {
+          "key": "万灵同契润心大道诀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "万灵同契诀",
+          "kind": "alias",
+          "weight": 0.8
+        },
+        {
+          "key": "润心伴生道法",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "art.nanman.baiyao_leafvein_spirit_eye",
+      "dst": "loc.nanman.baiyao_root_tally_weighing_veranda",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "清早秤廊验药复称时常以观叶灵瞳诀察看鲜根切口"
+    },
+    {
+      "src": "art.nanman.baiyao_leafvein_spirit_eye",
+      "dst": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "铜铃秤廊外诊分馆以青囊观叶灵瞳诀教习门下药徒"
+    },
+    {
+      "src": "art.nanman.baiyao_leafvein_spirit_eye",
+      "dst": "custom.nanman.folk_herb_gathering_oath",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "瞳诀借切口灵泽验核采药客是否恪守丹穴留根旧约"
+    },
+    {
+      "src": "art.nanman.baiyao_leafvein_spirit_eye",
+      "dst": "herb.nanman.baiyao_huanggeng_yam",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "晨雾中凭灵瞳分辨铁棍薯老根与泡水充鲜次品"
+    },
+    {
+      "src": "art.nanman.baiyao_leafvein_spirit_eye",
+      "dst": "talent.nanman.gift_yulin_bianye",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "具百林识叶舌者兼修观叶灵瞳可目舌互证识毒草"
+    },
+    {
+      "src": "art.nanman.woodblock_herb_trace_eye",
+      "dst": "loc.nanman.baiyao_woodblock_prescription_alley",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "种药弟子雨天常于悬壶墨巷廊案习练描脉识草眼"
+    },
+    {
+      "src": "art.nanman.woodblock_herb_trace_eye",
+      "dst": "sect.nanman.cuiwei_herb_planting_cottage",
+      "rel": "belongs_to",
+      "weight": 0.88,
+      "note": "翠微种药庐门徒借此凡法辨识干草捆束与旧方拓本"
+    },
+    {
+      "src": "art.nanman.woodblock_herb_trace_eye",
+      "dst": "ore.nanman.danxue_levigated_cinnabar_ink",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "伏案临摹须蘸水飞朱砂精红批标注易混毒藤折痕"
+    },
+    {
+      "src": "art.nanman.woodblock_herb_trace_eye",
+      "dst": "herb.nanman.qingluan_jinbai_tuire_vine",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "干叶识脉能迅速从杂捆中检出真品双瓣退热藤"
+    },
+    {
+      "src": "art.nanman.woodblock_herb_trace_eye",
+      "dst": "art.nanman.baiyao_leafvein_spirit_eye",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "墨巷识干叶与秤廊观鲜根互为表里，同护百药鉴真"
+    },
+    {
+      "src": "art.nanman.spore_lantern_cave_gaze",
+      "dst": "loc.nanman.baiyao_mushroom_dried_goods_row",
+      "rel": "located_in",
+      "weight": 0.88,
+      "note": "丹穴山菌干货行炭笼畔常由老采菌客口授暗洞瞳诀"
+    },
+    {
+      "src": "art.nanman.spore_lantern_cave_gaze",
+      "dst": "sect.nanman.jade_mushroom_pickers_hall",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "玉菌焙香采药社将微明瞳定为夜入溶洞必修灵法"
+    },
+    {
+      "src": "art.nanman.spore_lantern_cave_gaze",
+      "dst": "secret.nanman.lantern_spore_karst_cavern",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "萤伞溶洞菌海禁携明火，须倚此瞳借微芒辨路拾伞"
+    },
+    {
+      "src": "art.nanman.spore_lantern_cave_gaze",
+      "dst": "herb.nanman.lantern_spore_amber_cap",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "暗河微光下精准区分成熟落伞青珀菌与未熟幼菇"
+    },
+    {
+      "src": "art.nanman.spore_lantern_cave_gaze",
+      "dst": "custom.nanman.term_bailu",
+      "rel": "seasonal_echo",
+      "weight": 0.72,
+      "note": "白露前后山洞寒湿渐凝，瞳气避孢之效尤为紧要"
+    },
+    {
+      "src": "art.nanman.wax_seal_moisture_sight",
+      "dst": "loc.nanman.nangang_dampproof_medicrate_yard",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "南港防潮药箱封蜡院暖炕货台专行此验箱察潮眼功"
+    },
+    {
+      "src": "art.nanman.wax_seal_moisture_sight",
+      "dst": "sect.nanman.redcliff_warmcopper_sea_clinic",
+      "rel": "belongs_to",
+      "weight": 0.88,
+      "note": "赤崖温铜济港社派驻验箱医修凭此法守住海运药质"
+    },
+    {
+      "src": "art.nanman.wax_seal_moisture_sight",
+      "dst": "ore.nanman.danxue_aged_comb_wax",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "眼功须借丹穴百花陈巢蜡温润膜光映出内潮微晕"
+    },
+    {
+      "src": "art.nanman.wax_seal_moisture_sight",
+      "dst": "beast.nanman.medicine_crate_wax_barnacle_crab",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "封蜡验目常与玉甲寄居蟹敲螯示警相互印证返焙"
+    },
+    {
+      "src": "art.nanman.wax_seal_moisture_sight",
+      "dst": "economy.nanman.nangang_redmud_freight_credit",
+      "rel": "ripples_to",
+      "weight": 0.76,
+      "note": "免拆箱验潮撑起南港红泥船契的零霉烂药货信誉"
+    },
+    {
+      "src": "art.nanman.silverbell_dew_scent_eye",
+      "dst": "loc.nanman.zhixing_silver_bell_smithy",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "打银巷试音验匣的日常孕育出银铃听露辨香瞳"
+    },
+    {
+      "src": "art.nanman.silverbell_dew_scent_eye",
+      "dst": "sect.nanman.caiyun_silver_bell_etiquette_house",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "彩云银铃聘礼馆证礼女修习此瞳验匣辨香兼校对铃"
+    },
+    {
+      "src": "art.nanman.silverbell_dew_scent_eye",
+      "dst": "ore.nanman.zhixing_dew_vein_silver",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "施法须持星露细纹银小铃，借清音与银色共察毒瘴"
+    },
+    {
+      "src": "art.nanman.silverbell_dew_scent_eye",
+      "dst": "herb.nanman.zhixing_sweet_silkworm_mint",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "轻叩银铃即可凭雾丝清浊校验药薄荷鲜露纯度"
+    },
+    {
+      "src": "art.nanman.silverbell_dew_scent_eye",
+      "dst": "talent.nanman.qiao_gudao_bianxiang_xi",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "有辨香通蛊息奇窍者修此瞳，识毒距可延展数丈"
+    },
+    {
+      "src": "art.nanman.qingvine_miasma_filter_breath",
+      "dst": "loc.nanman.miasma_edge_ward_pavilion",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "横断瘴林口青藤避瘴亭常年免费向进山行客授此三息"
+    },
+    {
+      "src": "art.nanman.qingvine_miasma_filter_breath",
+      "dst": "sect.nanman.qingvine_miasma_rescue_sect",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "青藤验岚救陷门将滤岚三息诀列为入林护命第一课"
+    },
+    {
+      "src": "art.nanman.qingvine_miasma_filter_breath",
+      "dst": "ore.nanman.qingluan_calamus_miasma_powder",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "遇烈瘴须以青根艾露辟瘴粉烟色示警并及时撤退"
+    },
+    {
+      "src": "art.nanman.qingvine_miasma_filter_breath",
+      "dst": "talent.global.gift_bizhang_fuxi",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "避瘴肤息配以三息吐纳，进出湿岚林道最节气力"
+    },
+    {
+      "src": "art.nanman.qingvine_miasma_filter_breath",
+      "dst": "art.nanman.bizhang_miasma_clearing_saber",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "滤岚守肺与劈雾短刀相配，构成采药队行林基础"
+    },
+    {
+      "src": "art.nanman.redginger_hearth_warm_breath",
+      "dst": "loc.nanman.redginger_hearth_hamlet",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "赤姜焙坑山腰村暖炕沿边最宜就姜汤初习暖息功"
+    },
+    {
+      "src": "art.nanman.redginger_hearth_warm_breath",
+      "dst": "sect.nanman.redginger_hearth_medic_sect",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "赤姜焙火驱岚社传授此暖息法助过客发散湿寒"
+    },
+    {
+      "src": "art.nanman.redginger_hearth_warm_breath",
+      "dst": "herb.nanman.qingluan_pass_ember_ginger",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "起手须借青鸾岭赤皮药姜辛温热汤引动胸胁暖气"
+    },
+    {
+      "src": "art.nanman.redginger_hearth_warm_breath",
+      "dst": "custom.nanman.term_mangzhong",
+      "rel": "seasonal_echo",
+      "weight": 0.78,
+      "note": "芒种梅雨湿重时，焙肺暖息驱散寒湿最为应时"
+    },
+    {
+      "src": "art.nanman.redginger_hearth_warm_breath",
+      "dst": "sect.nanman.qingluan_pass_travellers_clinic",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "青鸾关东济旅药社常荐过关外客兼习暖息防岚寒"
+    },
+    {
+      "src": "art.nanman.tungoil_raft_mist_breath",
+      "dst": "loc.nanman.cuijiang_tung_oil_raftyard",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "烤竹刷油扎排场砾石滩头是渡江息的日常练功处"
+    },
+    {
+      "src": "art.nanman.tungoil_raft_mist_breath",
+      "dst": "sect.nanman.sanchong_rapid_sword_lodge",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "三叠滩护筏剑寮弟子皆以此渡江息稳步护送急药筏"
+    },
+    {
+      "src": "art.nanman.tungoil_raft_mist_breath",
+      "dst": "herb.nanman.cuijiang_shuipei_herb",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "行江后常煎翠江佩兰解湿草化散闷湿配合吐纳"
+    },
+    {
+      "src": "art.nanman.tungoil_raft_mist_breath",
+      "dst": "ore.nanman.caiyun_tung_oil_bark_shingle",
+      "rel": "verifies",
+      "weight": 0.74,
+      "note": "渡江息隔烟本领亦护持工匠刷涂桐油杉皮防岚瓦"
+    },
+    {
+      "src": "art.nanman.tungoil_raft_mist_breath",
+      "dst": "art.nanman.cuijiang_mist_dispel_raft_art",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "合篙换气根基扎实后可顺势进阶翠江散瘴御筏术"
+    },
+    {
+      "src": "art.nanman.cliff_orchid_thinair_breath",
+      "dst": "loc.nanman.cloudvine_cliff_ledge_post",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "悬藤采兰歇脚台风口锚桩旁常练这套崖间闭息诀"
+    },
+    {
+      "src": "art.nanman.cliff_orchid_thinair_breath",
+      "dst": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "听溪背篓互助盟向守约采兰客传授悬藤闭息保命法"
+    },
+    {
+      "src": "art.nanman.cliff_orchid_thinair_breath",
+      "dst": "secret.nanman.hengduan_cloud_orchid_fold",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "横断云兰折峰秘壑骤岚频发，悬绳入壑必依此诀"
+    },
+    {
+      "src": "art.nanman.cliff_orchid_thinair_breath",
+      "dst": "herb.nanman.hengduan_cloud_orchid",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "轻息不喘方能在绝壁以玉勺稳承云雾幽兰叶尖露"
+    },
+    {
+      "src": "art.nanman.cliff_orchid_thinair_breath",
+      "dst": "heart.nanman.windbell_col_bamboo_lamp",
+      "rel": "obsession_anchor",
+      "weight": 0.74,
+      "note": "悬崖护命闭息与雾脊守灯执念同承南蛮走山守望情"
+    },
+    {
+      "src": "art.nanman.salt_tide_sea_mist_breath",
+      "dst": "loc.nanman.nangang_salt_tideshade_clinic",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "南港避潮医馆西风石廊是习练海风清潮吐纳的首选地"
+    },
+    {
+      "src": "art.nanman.salt_tide_sea_mist_breath",
+      "dst": "sect.nanman.bizhang_fisher_watch_pavilion",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "避瘴守涛剑亭老守礁人与医馆合订此清潮护肺吐纳"
+    },
+    {
+      "src": "art.nanman.salt_tide_sea_mist_breath",
+      "dst": "herb.nanman.nangang_yanfeng_grass",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "内运清潮息外敷镇湿马齿草，专克盐疮湿痹与海岚"
+    },
+    {
+      "src": "art.nanman.salt_tide_sea_mist_breath",
+      "dst": "custom.nanman.term_lixia",
+      "rel": "seasonal_echo",
+      "weight": 0.76,
+      "note": "立夏南风转暖海雾黏厚，出海前必以清潮息润肺"
+    },
+    {
+      "src": "art.nanman.salt_tide_sea_mist_breath",
+      "dst": "art.nanman.bizhang_southsea_rain_ward",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "体内清潮稳眩后方能在风浪甲板稳施避瘴分澜止雨诀"
+    },
+    {
+      "src": "art.nanman.shiyan_springrain_terrace_finger",
+      "dst": "loc.nanman.shiyan_terrace_village",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "三十六级石堰叠水梯田卯时起闸声中常演春霖指劲"
+    },
+    {
+      "src": "art.nanman.shiyan_springrain_terrace_finger",
+      "dst": "sect.nanman.shiyan_terrace_water_sect",
+      "rel": "belongs_to",
+      "weight": 0.95,
+      "note": "石堰分水护秧宗以春霖指为水利护秧镇宗筑基玄法"
+    },
+    {
+      "src": "art.nanman.shiyan_springrain_terrace_finger",
+      "dst": "talent.global.root_term_spring_rain_dew",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "具春霖沐露节气灵根者弹指化雨，润秧之效倍增"
+    },
+    {
+      "src": "art.nanman.shiyan_springrain_terrace_finger",
+      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
+      "rel": "produces",
+      "weight": 0.84,
+      "note": "春霖指常于春雹后扶救幼秧，护得翠江青香米丰收"
+    },
+    {
+      "src": "art.nanman.shiyan_springrain_terrace_finger",
+      "dst": "heart.nanman.terrace_water_seed_fellowship",
+      "rel": "obsession_anchor",
+      "weight": 0.8,
+      "note": "雨前拆筒护田与双人弹指挡雹同出梯田守望执念"
+    },
+    {
+      "src": "art.nanman.ancient_tea_graft_seal_finger",
+      "dst": "loc.nanman.ancient_tea_graft_garden",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "古茶树嫁接云园七阶青石台为接穗润枝指立戒传法处"
+    },
+    {
+      "src": "art.nanman.ancient_tea_graft_seal_finger",
+      "dst": "sect.nanman.gucha_grafting_cloister",
+      "rel": "belongs_to",
+      "weight": 0.94,
+      "note": "云园接木茶药院专传此玄法续接风折老茶与娇嫩灵枝"
+    },
+    {
+      "src": "art.nanman.ancient_tea_graft_seal_finger",
+      "dst": "herb.nanman.gucha_yinlu_herb",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "台缝伴生避岚香薷驱蚜护株，配合指法保新穗少病"
+    },
+    {
+      "src": "art.nanman.ancient_tea_graft_seal_finger",
+      "dst": "custom.nanman.term_chunfen",
+      "rel": "seasonal_echo",
+      "weight": 0.84,
+      "note": "春分至清明树液初动，施接穗润枝指成活最旺"
+    },
+    {
+      "src": "art.nanman.ancient_tea_graft_seal_finger",
+      "dst": "sect.nanman.jianmu_tea_graft_stewards",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "茶药院与古茶接穗护林外院互换断穗共守不伤活脉约"
+    },
+    {
+      "src": "art.nanman.jianmu_livingvine_listen_palm",
+      "dst": "loc.nanman.jianmu_bridgewright_shed",
+      "rel": "located_in",
+      "weight": 0.94,
+      "note": "建木活藤修桥棚巨枝丫口终日以此掌法查验藤索木榫"
+    },
+    {
+      "src": "art.nanman.jianmu_livingvine_listen_palm",
+      "dst": "sect.nanman.jianmu_vine_bridge_warden_court",
+      "rel": "belongs_to",
+      "weight": 0.94,
+      "note": "建木活藤护桥外院将活藤听木辨朽诀授予修桥弟子"
+    },
+    {
+      "src": "art.nanman.jianmu_livingvine_listen_palm",
+      "dst": "ore.nanman.jianmu_vine_joinery_rattan",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "掌澜专辨建木绞筋古藤梁内里是否虫蛀或积水发朽"
+    },
+    {
+      "src": "art.nanman.jianmu_livingvine_listen_palm",
+      "dst": "beast.nanman.jianmu_knot_mending_monkey",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "巡桥弟子常循金臂灵猴塞下的湿苔记号贴掌复核朽藤"
+    },
+    {
+      "src": "art.nanman.jianmu_livingvine_listen_palm",
+      "dst": "talent.nanman.qiao_zhuyun_zhuomu_xin",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "秉听竹巧榫心者修辨朽诀，可听出三尺外暗榫松隙"
+    },
+    {
+      "src": "art.nanman.root_nursery_dew_sprout_art",
+      "dst": "loc.nanman.root_nursery_hollow",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "留根药秧阴棚坳湿泥育盘间日常施展催苗温息手诀"
+    },
+    {
+      "src": "art.nanman.root_nursery_dew_sprout_art",
+      "dst": "sect.nanman.mulberry_bark_mending_sect",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "青桑补木药蚕堂用此凡法育药秧并愈合暴雨风裂桑皮"
+    },
+    {
+      "src": "art.nanman.root_nursery_dew_sprout_art",
+      "dst": "beast.nanman.baiyao_root_guard_fawn",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "留根踏苔小灵獐示位采回的副根常借此诀一夜生须"
+    },
+    {
+      "src": "art.nanman.root_nursery_dew_sprout_art",
+      "dst": "secret.nanman.shiyan_forgotten_seed_terraces",
+      "rel": "produces",
+      "weight": 0.78,
+      "note": "旧圃封种药阶检出的蜡封古种多送阴棚借催苗诀复醒"
+    },
+    {
+      "src": "art.nanman.root_nursery_dew_sprout_art",
+      "dst": "art.nanman.shiyan_springrain_terrace_finger",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "阴棚催稳新须后移栽石堰梯田，恰由春霖指接续润养"
+    },
+    {
+      "src": "art.nanman.jiuge_qingxian_sword_song",
+      "dst": "loc.nanman.jiuge_silk_string_loft",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "试音阁临溪悬轩为清弦剑歌日常校弦练剑处"
+    },
+    {
+      "src": "art.nanman.jiuge_qingxian_sword_song",
+      "dst": "sect.nanman.jiuge_echo_paulownia_society",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "九歌听桐琴社门人常习此音律软剑护山行路"
+    },
+    {
+      "src": "art.nanman.jiuge_qingxian_sword_song",
+      "dst": "ore.nanman.jiuge_star_silk_string",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "剑柄系弦须用防潮配重的星茧绞合琴弦方能清颤"
+    },
+    {
+      "src": "art.nanman.jiuge_qingxian_sword_song",
+      "dst": "art.nanman.jiuge_waterfall_tuning_art",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "由听瀑校弦的耳力指法进阶为以弦引剑折雾"
+    },
+    {
+      "src": "art.nanman.jiuge_qingxian_sword_song",
+      "dst": "custom.nanman.rite_qin_dew_silver_bell",
+      "rel": "seasonal_echo",
+      "weight": 0.78,
+      "note": "春分听音收徒拨空弦三拍与剑歌起手定音相承"
+    },
+    {
+      "src": "art.nanman.jiuge_stonechime_water_sword",
+      "dst": "loc.nanman.caiyun_stone_chime_craftyard",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "石渠出口修作坊的水车磬声为此剑校准拍节之地"
+    },
+    {
+      "src": "art.nanman.jiuge_stonechime_water_sword",
+      "dst": "sect.nanman.jiuge_stone_chime_guild",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "九曲水磬清音社借水律守堤传承此金丹分音剑"
+    },
+    {
+      "src": "art.nanman.jiuge_stonechime_water_sword",
+      "dst": "ore.nanman.jiuge_five_tone_resonance_stone",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "剑坠常系边角五音磬石以在临敌前校准落拍清颤"
+    },
+    {
+      "src": "art.nanman.jiuge_stonechime_water_sword",
+      "dst": "heart.nanman.nine_bend_broken_string_score",
+      "rel": "obsession_anchor",
+      "weight": 0.82,
+      "note": "谷雨削楔补律的静心执念与石磬分音剑拍相合"
+    },
+    {
+      "src": "art.nanman.jiuge_stonechime_water_sword",
+      "dst": "secret.nanman.jiuge_echo_waterfall_cleft",
+      "rel": "branches_to",
+      "weight": 0.8,
+      "note": "练就五音卸劲后常赴听瀑石罅听激流破瓶颈"
+    },
+    {
+      "src": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "dst": "loc.nanman.jumang_drumcraft_alley",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "花鼓蒙皮制鼓巷午后拍鼓试音即为此剑启蒙拍源"
+    },
+    {
+      "src": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "dst": "sect.nanman.caiyun_flower_drum_hall",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "桐崖花鼓礼乐馆戌初领山寨少年同练迎宾三拍剑"
+    },
+    {
+      "src": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "dst": "beast.nanman.caiyun_flowerdrum_finch",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "巷檐花鼓彩雀振翅合拍常替初习少年校准步点"
+    },
+    {
+      "src": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "dst": "custom.nanman.caiyun_jindan_flower_drum_feast",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "白露花鼓百草宴开席前常以三拍定心剑起舞迎客"
+    },
+    {
+      "src": "art.nanman.jiuge_reedpipe_wind_jian",
+      "dst": "loc.nanman.jiuge_reed_flute_workshop",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "芦笙削竹校笛廊专替此剑竹鞘嵌装校音紫铜簧"
+    },
+    {
+      "src": "art.nanman.jiuge_reedpipe_wind_jian",
+      "dst": "sect.nanman.jiuge_jade_flute_lane",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "九歌竹韵小院采风弟子常佩铜簧短剑穿行山峡"
+    },
+    {
+      "src": "art.nanman.jiuge_reedpipe_wind_jian",
+      "dst": "talent.nanman.qiao_zhuyun_zhuomu_xin",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "身负听竹巧榫心奇窍者最易自削贴唇鞘口铜簧"
+    },
+    {
+      "src": "art.nanman.jiuge_reedpipe_wind_jian",
+      "dst": "npc.nanman.zhou_jinyu",
+      "rel": "involves_actor",
+      "weight": 0.8,
+      "note": "周瑾瑜常在竹廊饮酒时随手指点后生拔剑吐气诀窍"
+    },
+    {
+      "src": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "dst": "loc.nanman.jiuge_lacquer_qin_alley",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "七律剑典悟自斫琴调漆巷七载阴干刮灰之慢工"
+    },
+    {
+      "src": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "dst": "sect.nanman.jiuge_qin_pavilion_rites",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "为九歌琴阁以音问心一脉镇阁高阶澄心剑道道法"
+    },
+    {
+      "src": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "dst": "ore.nanman.jiuge_echo_paulownia_board",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "剑意缓锋共鸣常借九歌阴干灵桐琴板试震校准"
+    },
+    {
+      "src": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "dst": "art.nanman.jiuge_guichun_zither_tune",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "将归春七弦抚平躁郁之道由琴音延展入元婴剑域"
+    },
+    {
+      "src": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "dst": "npc.nanman.yun_shuyao",
+      "rel": "involves_actor",
+      "weight": 0.8,
+      "note": "云书瑶随师采风曾见证此剑七律平息花街旧怨"
+    },
+    {
+      "src": "art.nanman.baiyao_bamboo_flex_glide",
+      "dst": "loc.nanman.baiyao_bamboo_tray_oilpaper_yard",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "采药脚夫于晒药竹匾作坊观老楠竹韧劲悟出此步"
+    },
+    {
+      "src": "art.nanman.baiyao_bamboo_flex_glide",
+      "dst": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "听溪背篓互助盟向进山药客普传此湿坡借弹步法"
+    },
+    {
+      "src": "art.nanman.baiyao_bamboo_flex_glide",
+      "dst": "ore.nanman.qingjie_smoked_stilt_bamboo",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "步法起落发力法度源自青节竹材弯而不折的韧性"
+    },
+    {
+      "src": "art.nanman.baiyao_bamboo_flex_glide",
+      "dst": "art.nanman.shiyan_sluice_ripple_step",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "熟习山坡滚踵借弹后极易衔接梯田窄堰踏竹步"
+    },
+    {
+      "src": "art.nanman.shiyan_sluice_ripple_step",
+      "dst": "loc.nanman.shiyan_terrace_village",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "石堰叠水梯田寨三十六级水渠为此步日常巡行场"
+    },
+    {
+      "src": "art.nanman.shiyan_sluice_ripple_step",
+      "dst": "sect.nanman.shiyan_terrace_water_sect",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "石堰分水护秧宗门人必修此步以护嫩苗抢修水闸"
+    },
+    {
+      "src": "art.nanman.shiyan_sluice_ripple_step",
+      "dst": "heart.nanman.terrace_water_seed_fellowship",
+      "rel": "obsession_anchor",
+      "weight": 0.86,
+      "note": "雨前齐拆顶筒护田留种的执念催生此轻柔不折秧步"
+    },
+    {
+      "src": "art.nanman.shiyan_sluice_ripple_step",
+      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "练步以掠过梯田青香米穗而不震落晨露为功成准绳"
+    },
+    {
+      "src": "art.nanman.shiyan_sluice_ripple_step",
+      "dst": "secret.nanman.shiyan_forgotten_seed_terraces",
+      "rel": "branches_to",
+      "weight": 0.82,
+      "note": "凭此踏竹渡渠步方可轻越残堰探访石堰封种古阶"
+    },
+    {
+      "src": "art.nanman.qingming_lanternbamboo_windstep",
+      "dst": "loc.nanman.cloudvine_cliff_ledge_post",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "悬藤采兰歇脚台正俯瞰萤竹海为御岚滑渡起跳处"
+    },
+    {
+      "src": "art.nanman.qingming_lanternbamboo_windstep",
+      "dst": "sect.nanman.silvervine_canopy_foragers",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "银藤栖枝采露宗以此无声御岚轻功践行林间息声约"
+    },
+    {
+      "src": "art.nanman.qingming_lanternbamboo_windstep",
+      "dst": "herb.nanman.qingming_lantern_bamboo",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "夜航滑渡须观青冥萤节灵竹叶背辨识谷底升流方向"
+    },
+    {
+      "src": "art.nanman.qingming_lanternbamboo_windstep",
+      "dst": "art.nanman.qingming_windbell_forest_ward",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "在风铃听岚察风基础上进阶为展袖借气流无声渡涧"
+    },
+    {
+      "src": "art.nanman.qingming_lanternbamboo_windstep",
+      "dst": "secret.nanman.hengduan_cloud_orchid_fold",
+      "rel": "branches_to",
+      "weight": 0.82,
+      "note": "熟习绝壁借岚滑渡后可安全穿梭横断云兰折峰秘壑"
+    },
+    {
+      "src": "art.nanman.redcliff_updraft_boom_step",
+      "dst": "loc.nanman.redcliff_crane_hoist_terrace",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "赤崖悬臂吊货石坪的巨木吊臂与粗缆为此步演练场"
+    },
+    {
+      "src": "art.nanman.redcliff_updraft_boom_step",
+      "dst": "sect.nanman.sanchong_rapid_sword_lodge",
+      "rel": "belongs_to",
+      "weight": 0.88,
+      "note": "三叠滩护筏剑寮护药入港时以此身法协助风浪抢缆"
+    },
+    {
+      "src": "art.nanman.redcliff_updraft_boom_step",
+      "dst": "beast.nanman.crane_bell_tide_tern",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "初习者常效仿悬臂听铃银燕鸥贴崖滑翔找准海风升流"
+    },
+    {
+      "src": "art.nanman.redcliff_updraft_boom_step",
+      "dst": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "石坪抢缆受海湿扭伤的护港弟子多转以温铜灸络调养"
+    },
+    {
+      "src": "art.nanman.zhixing_firefly_silver_needle",
+      "dst": "loc.nanman.zhixing_gu_healer_pavilion",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "萤露蛊医诊棚古榕荫下为星蝶探脉与银针渡气常诊处"
+    },
+    {
+      "src": "art.nanman.zhixing_firefly_silver_needle",
+      "dst": "sect.nanman.baiyao_tongling_veranda_clinic",
+      "rel": "belongs_to",
+      "weight": 0.88,
+      "note": "铜铃秤廊外诊分馆医修跨坊交流并传习此温和银针法"
+    },
+    {
+      "src": "art.nanman.zhixing_firefly_silver_needle",
+      "dst": "ore.nanman.zhixing_dew_vein_silver",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "针身须采导气柔润的星露细纹银拉丝锻成方不伤浅脉"
+    },
+    {
+      "src": "art.nanman.zhixing_firefly_silver_needle",
+      "dst": "beast.nanman.star_butterfly_symbiote",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "落针前借温顺织星灵蝶轻停寸口辨明瘴毒淤结准确位置"
+    },
+    {
+      "src": "art.nanman.zhixing_firefly_silver_needle",
+      "dst": "npc.nanman.miao_lingxi",
+      "rel": "involves_actor",
+      "weight": 0.8,
+      "note": "苗灵汐常与外诊医官协作以星蝶微光核对山民旧伤脉象"
+    },
+    {
+      "src": "art.nanman.miasma_edge_nine_seal_needle",
+      "dst": "loc.nanman.miasma_edge_ward_pavilion",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "瘴林口青藤避瘴亭为抢救深林中瘴药客落针首站"
+    },
+    {
+      "src": "art.nanman.miasma_edge_nine_seal_needle",
+      "dst": "sect.nanman.qingvine_miasma_rescue_sect",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "青藤验岚救陷门以九窍封岚针作雾界急救核心绝学"
+    },
+    {
+      "src": "art.nanman.miasma_edge_nine_seal_needle",
+      "dst": "herb.nanman.qingluan_xizhang_mint",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "九枚竹芯银针施术前必浸青鸾醒瘴薄荷露以稳针口清气"
+    },
+    {
+      "src": "art.nanman.miasma_edge_nine_seal_needle",
+      "dst": "secret.nanman.calamus_antidote_spring_gorge",
+      "rel": "branches_to",
+      "weight": 0.82,
+      "note": "九针锁毒续命三时辰后常急送菖蒲试毒清泉坳拔除余毒"
+    },
+    {
+      "src": "art.nanman.miasma_edge_nine_seal_needle",
+      "dst": "art.nanman.qingming_lanternbamboo_windstep",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "封住伤者心脉后常配萤竹御岚轻功火速背离深谷雾界"
+    },
+    {
+      "src": "art.nanman.jiuge_chime_meridian_needle",
+      "dst": "loc.nanman.jiuge_score_copying_hall",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "调脉厢房紧邻听瀑古谱抄录馆以木犀熏纸静心候诊"
+    },
+    {
+      "src": "art.nanman.jiuge_chime_meridian_needle",
+      "dst": "sect.nanman.jiuge_echo_pulse_clinic",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "听瀑舒音调脉馆专以此五音叩针法治愈歌者哑喉心悸"
+    },
+    {
+      "src": "art.nanman.jiuge_chime_meridian_needle",
+      "dst": "ore.nanman.jiuge_bell_resonance_silver",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "银针必选余音澄澈的听瀑清音灵银方能传震入络"
+    },
+    {
+      "src": "art.nanman.jiuge_chime_meridian_needle",
+      "dst": "talent.nanman.quad_miasma_music_adapt",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "南蛮四脉避瘴和音禀修者最易兼通五音辨律与针尾导气"
+    },
+    {
+      "src": "art.nanman.jiuge_chime_meridian_needle",
+      "dst": "art.nanman.jiuge_stonechime_water_sword",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "两法同宗五音石磬微震理路，一以剑卸外劲一以针抚内脉"
+    },
+    {
+      "src": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "dst": "loc.nanman.nangang_salt_tideshade_clinic",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "归墟避潮驱岚医馆高脚厢房为常年温针施灸治海湿之所"
+    },
+    {
+      "src": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "dst": "sect.nanman.redcliff_warmcopper_sea_clinic",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "赤崖温铜济港社以此空心铜针艾灸术济助往来水手船匠"
+    },
+    {
+      "src": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "dst": "ore.nanman.redcliff_moxa_hearth_copper",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "空心粗针须采传热绵稳的赤崖灸暖海药铜锻造"
+    },
+    {
+      "src": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "dst": "herb.nanman.caiyun_bonfire_mugwort",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "针顶所填艾绒优选香气纯正驱湿极佳的潭畔银背香艾"
+    },
+    {
+      "src": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "dst": "heart.nanman.redcliff_miasma_lantern_thaw",
+      "rel": "obsession_anchor",
+      "weight": 0.8,
+      "note": "暖潮夜灯替远海孤客烘去寒霜的温情与此灸法医心相映"
+    },
+    {
+      "src": "art.nanman.baiyao_shengchun_golden_needle",
+      "dst": "loc.nanman.baiyao_woodblock_prescription_alley",
+      "rel": "located_in",
+      "weight": 0.92,
+      "note": "悬壶刻方拓谱墨巷雕版存录此诀基础脉序与护脉医案"
+    },
+    {
+      "src": "art.nanman.baiyao_shengchun_golden_needle",
+      "dst": "sect.nanman.baiyao_free_clinic_hall",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "药王义诊堂历代高阶医官以此化神金针道法续接断脉"
+    },
+    {
+      "src": "art.nanman.baiyao_shengchun_golden_needle",
+      "dst": "ore.nanman.danxue_warm_herb_bronze",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "三十六枚软锋金针以丹穴温脉药铜合赤金炼成以保温和"
+    },
+    {
+      "src": "art.nanman.baiyao_shengchun_golden_needle",
+      "dst": "art.nanman.qinglian_spring_dew_vitality",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "承续青莲春露润脉无毒理路并升华为三轮金针续断道法"
+    },
+    {
+      "src": "art.nanman.baiyao_shengchun_golden_needle",
+      "dst": "npc.nanman.bai_zhixian",
+      "rel": "involves_actor",
+      "weight": 0.84,
+      "note": "白芷仙曾以此诀连施三日替守关重伤老卒续回龟裂灵脉"
+    },
+    {
+      "src": "art.nanman.qinglian_dew_vessel_detox",
+      "dst": "loc.nanman.baiyao_decoction_back_alley",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "梅雨闷湿时常于瓦罐煎药后巷施展滤清浓烟"
+    },
+    {
+      "src": "art.nanman.qinglian_dew_vessel_detox",
+      "dst": "sect.nanman.qinglian_miasma_lamp_patrol",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "青莲净瘴灯巡金丹执事主修的分层滤毒玄法"
+    },
+    {
+      "src": "art.nanman.qinglian_dew_vessel_detox",
+      "dst": "herb.nanman.qinglian_miasma_lotus",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "须采净瘴水莲寒露养出三层分馏莲膜"
+    },
+    {
+      "src": "art.nanman.qinglian_dew_vessel_detox",
+      "dst": "loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "滤出的温性药露残渣顺西渠运往肥田埠堆肥"
+    },
+    {
+      "src": "art.nanman.qinglian_dew_vessel_detox",
+      "dst": "art.nanman.qinglian_lotus_dew_chant",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "由筑基清吟散雾进阶为金丹三层精准滤毒"
+    },
+    {
+      "src": "art.nanman.qinglian_mire_to_humus_sutra",
+      "dst": "loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "元婴长老常在西渠药渣肥田埠施诀化浊返沃"
+    },
+    {
+      "src": "art.nanman.qinglian_mire_to_humus_sutra",
+      "dst": "sect.nanman.qinglian_lotus_terrace_rites",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "灵渊青莲宗十里青莲坪守谷元婴秘传道法"
+    },
+    {
+      "src": "art.nanman.qinglian_mire_to_humus_sutra",
+      "dst": "law.nanman.verdant_cycle_symbiosis",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "恪守南蛮百草共生与灵瘴自清律化毒归泥"
+    },
+    {
+      "src": "art.nanman.qinglian_mire_to_humus_sutra",
+      "dst": "herb.nanman.cuijiang_terraced_jade_rice",
+      "rel": "produces",
+      "weight": 0.82,
+      "note": "化浊返沃所得黑泥滋养翠江梯田青香米丰登"
+    },
+    {
+      "src": "art.nanman.qinglian_mire_to_humus_sutra",
+      "dst": "custom.nanman.term_mangzhong",
+      "rel": "seasonal_echo",
+      "weight": 0.78,
+      "note": "芒种湿热腐瘴滋生时于西渠梯田集中化泥"
+    },
+    {
+      "src": "art.nanman.qinglian_calamus_antidote_seal",
+      "dst": "loc.nanman.zhixing_stilt_tea_inn",
+      "rel": "located_in",
+      "weight": 0.88,
+      "note": "救陷门师叔常在木犀吊脚避瘴栈施印救护"
+    },
+    {
+      "src": "art.nanman.qinglian_calamus_antidote_seal",
+      "dst": "sect.nanman.qingvine_miasma_rescue_sect",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "青藤验岚救陷门与青莲一脉合传的退蛊手印"
+    },
+    {
+      "src": "art.nanman.qinglian_calamus_antidote_seal",
+      "dst": "secret.nanman.calamus_antidote_spring_gorge",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "须临菖蒲试毒清泉坳九阶石槽习练辨性退蛊"
+    },
+    {
+      "src": "art.nanman.qinglian_calamus_antidote_seal",
+      "dst": "herb.nanman.jumang_root_spring_calamus",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "借青根泉石菖蒲辛烈清汁定印温和安抚毒虫"
+    },
+    {
+      "src": "art.nanman.qinglian_calamus_antidote_seal",
+      "dst": "law.nanman.canopy_gu_music_truce_code",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "疏导退蛊不暴杀虫灵印证人妖听琴止戈旧约"
+    },
+    {
+      "src": "art.nanman.qinglian_sheath_lotus_sword",
+      "dst": "loc.nanman.miasma_edge_ward_pavilion",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "秋岚倒灌时常于瘴林口青藤避瘴亭外拔剑开道"
+    },
+    {
+      "src": "art.nanman.qinglian_sheath_lotus_sword",
+      "dst": "sect.nanman.qinglian_dew_sheath_hall",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "青莲系穗问剑舍高境元婴传承的截毒剑道"
+    },
+    {
+      "src": "art.nanman.qinglian_sheath_lotus_sword",
+      "dst": "ore.nanman.qinglian_miasma_jade",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "剑柄嵌净瘴青莲玉方能顺畅展放十丈水幕"
+    },
+    {
+      "src": "art.nanman.qinglian_sheath_lotus_sword",
+      "dst": "law.nanman.double_lotus_raft_duel_code",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "青红双莲竹筏论剑常借此剑道划定清净分界"
+    },
+    {
+      "src": "art.nanman.qinglian_sheath_lotus_sword",
+      "dst": "art.nanman.qinglang_counteredge_sword",
+      "rel": "expands",
+      "weight": 0.85,
+      "note": "上承青浪分澜软韧剑意，升华为元婴水幕截毒"
+    },
+    {
+      "src": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "dst": "loc.nanman.wanyaoxi_creek_post",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "双溪交汇的药谷听溪转运驿为清幕常设主枢"
+    },
+    {
+      "src": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "dst": "sect.nanman.wanyaoxi_basket_mutual_sect",
+      "rel": "belongs_to",
+      "weight": 0.88,
+      "note": "听溪背篓互助盟联合青莲医长共维的护驿道法"
+    },
+    {
+      "src": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "dst": "secret.nanman.lantern_spore_karst_cavern",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "每逢萤伞溶洞毒菌孢雾溢出峡口即刻展幕阻疫"
+    },
+    {
+      "src": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "dst": "heart.nanman.mud_road_healer_vow",
+      "rel": "obsession_anchor",
+      "weight": 0.85,
+      "note": "践行丹穴涉泥救疫心火志，宁耗元婴真气护全驿"
+    },
+    {
+      "src": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "dst": "art.nanman.qinglian_dew_vessel_detox",
+      "rel": "ripples_to",
+      "weight": 0.8,
+      "note": "清幕挡住大股孢雾后余瘴转交滤岚凝露法细清"
+    },
+    {
+      "src": "art.nanman.jianmu_deadwood_windstep",
+      "dst": "loc.nanman.jianmu_bridgewright_shed",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "建木活藤修桥棚外院弟子凌空接缆必练此步"
+    },
+    {
+      "src": "art.nanman.jianmu_deadwood_windstep",
+      "dst": "sect.nanman.jianmu_vine_bridge_warden_court",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "建木活藤护桥外院代代相传的金丹踏枝身法"
+    },
+    {
+      "src": "art.nanman.jianmu_deadwood_windstep",
+      "dst": "secret.nanman.jianmu_deadwood_wind_corridor",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "金丹修者须入枯枝听风悬廊借虫孔笛音校步"
+    },
+    {
+      "src": "art.nanman.jianmu_deadwood_windstep",
+      "dst": "custom.nanman.term_lixia",
+      "rel": "seasonal_echo",
+      "weight": 0.76,
+      "note": "立夏南风初盛时虫孔风音最清亮最宜入门校步"
+    },
+    {
+      "src": "art.nanman.jianmu_deadwood_windstep",
+      "dst": "ore.nanman.jianmu_vine_joinery_rattan",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "步法借力节奏脱胎于古藤活榫的弹性伸张"
+    },
+    {
+      "src": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "dst": "loc.nanman.jianmu_cloud_fungus_loft",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "朽枝采菌晒篓阁周遭朽杈为演练柔息轻步之所"
+    },
+    {
+      "src": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "dst": "sect.nanman.jianmu_fallen_bough_custodians",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "建木拾朽护根外院巡林采菌专用的金丹身法"
+    },
+    {
+      "src": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "dst": "secret.nanman.jianmu_hollow_bough_loft",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "进出朽杈云菌空境全凭无风步护脆菌不被震碎"
+    },
+    {
+      "src": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "dst": "herb.nanman.bough_cloud_velvet_fungus",
+      "rel": "produces",
+      "weight": 0.82,
+      "note": "柔息轻步方能完整拾回自然松落的朽杈云绒菌"
+    },
+    {
+      "src": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "dst": "beast.nanman.jianmu_spore_cheek_squirrel",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "折枝贴滑与静敛落地之态师法建木藏菌飞松鼠"
+    },
+    {
+      "src": "art.nanman.jianmu_windcrest_feather_glide",
+      "dst": "loc.nanman.jianmu_windgauge_teahouse",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "巡林长老多从云梢测风露茶亭独枝借风腾起"
+    },
+    {
+      "src": "art.nanman.jianmu_windcrest_feather_glide",
+      "dst": "sect.nanman.jianmu_windwatch_feather_court",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "云梢测风护羽外院镇院传承的元婴高空身法"
+    },
+    {
+      "src": "art.nanman.jianmu_windcrest_feather_glide",
+      "dst": "secret.nanman.jianmu_amber_nest_canopy",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "秋分升登枯梢凝珀栖云境须凭此身法借高风线"
+    },
+    {
+      "src": "art.nanman.jianmu_windcrest_feather_glide",
+      "dst": "beast.nanman.jianmu_gliding_amber_fox",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "高枝横渡时的收肩滑翔法度取法建木琥珀飞狐"
+    },
+    {
+      "src": "art.nanman.jianmu_windcrest_feather_glide",
+      "dst": "beast.nanman.qingluan_plumage_lineage",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "静音不惊暖巢的凌风法度深得青鸾一脉敬重"
+    },
+    {
+      "src": "art.nanman.silvervine_cliff_dew_step",
+      "dst": "loc.nanman.cloudvine_cliff_ledge_post",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "悬藤采兰歇脚台为下崖施展踏兰影步的起点"
+    },
+    {
+      "src": "art.nanman.silvervine_cliff_dew_step",
+      "dst": "sect.nanman.silvervine_canopy_foragers",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "银藤栖枝采露宗专攻横断绝壁的金丹轻身步"
+    },
+    {
+      "src": "art.nanman.silvervine_cliff_dew_step",
+      "dst": "secret.nanman.hengduan_cloud_orchid_fold",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "深入横断云兰折峰秘壑全仗三折摆荡避开险雾"
+    },
+    {
+      "src": "art.nanman.silvervine_cliff_dew_step",
+      "dst": "herb.nanman.hengduan_cloud_orchid",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "半空收腰定身不伤幼芽的步法因采云雾幽兰而生"
+    },
+    {
+      "src": "art.nanman.silvervine_cliff_dew_step",
+      "dst": "art.nanman.jianmu_deadwood_windstep",
+      "rel": "ripples_to",
+      "weight": 0.78,
+      "note": "与建木听风步合称双巧步，一擅垂壁一擅横枝"
+    },
+    {
+      "src": "art.nanman.jianmu_root_marrow_stride",
+      "dst": "loc.nanman.jianmu_vine_hammock_inn",
+      "rel": "located_in",
+      "weight": 0.88,
+      "note": "栖藤听叶吊床栈背风枝坳常作借脉起行之处"
+    },
+    {
+      "src": "art.nanman.jianmu_root_marrow_stride",
+      "dst": "sect.nanman.jianmu_trial_grove_office",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "须凭建木试炼林司核发青木牌方得修习此身法"
+    },
+    {
+      "src": "art.nanman.jianmu_root_marrow_stride",
+      "dst": "secret.nanman.jianmu_bark_hollow_refuge",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "紧急借脉脱险时的默认落脚点常设在树瘤石巢"
+    },
+    {
+      "src": "art.nanman.jianmu_root_marrow_stride",
+      "dst": "wy-v06-rlm-007",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "全仗太古建木祖林贯通百里的活木脉络牵引移形"
+    },
+    {
+      "src": "art.nanman.jianmu_root_marrow_stride",
+      "dst": "art.nanman.jianmu_windcrest_feather_glide",
+      "rel": "ripples_to",
+      "weight": 0.82,
+      "note": "树内缩根与高梢御岚并称建木祖林元婴双行法"
+    },
+    {
+      "src": "art.nanman.jianmu_root_cadence_empathy",
+      "dst": "loc.nanman.jianmu_elephant_mud_yard",
+      "rel": "located_in",
+      "weight": 0.88,
+      "note": "青苔玄象歇道坪为初修合练听震感灵的常驻坪"
+    },
+    {
+      "src": "art.nanman.jianmu_root_cadence_empathy",
+      "dst": "sect.nanman.yaoting_five_elders_council",
+      "rel": "belongs_to",
+      "weight": 0.92,
+      "note": "万妖圣庭五大瑞兽长老议事林共订的感灵道法"
+    },
+    {
+      "src": "art.nanman.jianmu_root_cadence_empathy",
+      "dst": "secret.nanman.jianmu_root_cadence_vault",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "初悟树髓低沉木律须入盘根听律堂敛息静听"
+    },
+    {
+      "src": "art.nanman.jianmu_root_cadence_empathy",
+      "dst": "realm.global.yao_spirit_eight_stages_parity",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "以平等聆听取代威压御灵印证妖灵同源破境礼"
+    },
+    {
+      "src": "art.nanman.jianmu_root_cadence_empathy",
+      "dst": "beast.nanman.ancient_stone_elephant_herd",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "与建木古象开道群借足底震律互通林道险情"
+    },
+    {
+      "src": "art.nanman.shengchun_flora_pulse_communion",
+      "dst": "loc.nanman.ancient_tea_graft_garden",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "古茶树嫁接云园七阶石台为日常习练护脉之处"
+    },
+    {
+      "src": "art.nanman.shengchun_flora_pulse_communion",
+      "dst": "sect.nanman.jianmu_tea_graft_stewards",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "古茶接穗护林外院执事接枝护木必学的感灵诀"
+    },
+    {
+      "src": "art.nanman.shengchun_flora_pulse_communion",
+      "dst": "secret.nanman.shengchun_herb_mist_trial_path",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "在生春谷辨毒径礼让挪步药苗是感灵入微试金石"
+    },
+    {
+      "src": "art.nanman.shengchun_flora_pulse_communion",
+      "dst": "beast.nanman.walking_medicine_trees",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "凭掌心木息读懂挪步古药树夜迁避涝的微颤先兆"
+    },
+    {
+      "src": "art.nanman.shengchun_flora_pulse_communion",
+      "dst": "heart.nanman.shengchun_root_ledge_ledger",
+      "rel": "obsession_anchor",
+      "weight": 0.82,
+      "note": "承袭生春草庐留根药圃执念，只扶风伤断枝"
+    },
+    {
+      "src": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "dst": "loc.nanman.jiuge_bamboo_rice_night_market",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "修者常在萤竹筒饭夜市炭香与鼓点间调炼常息"
+    },
+    {
+      "src": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "dst": "sect.nanman.caiyun_flower_drum_hall",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "桐崖花鼓礼乐馆融百族鼓韵与烟火创制的正诀"
+    },
+    {
+      "src": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "dst": "custom.nanman.rite_cuijiang_autumn_spirit_fair",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "灵渊翠江溪灵秋报竹筏社常借此诀引人妖同欢"
+    },
+    {
+      "src": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "dst": "talent.nanman.quad_miasma_music_adapt",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "身具四脉避瘴和音禀者调出林间常息尤为顺畅"
+    },
+    {
+      "src": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "dst": "beast.nanman.firefly_lantern_beetles",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "收敛威压后可引翠江渡夜萤灵虫绕袖提灯照路"
+    },
+    {
+      "src": "art.nanman.wanling_equal_breath_covenant",
+      "dst": "loc.nanman.jianmu_pulley_dock_terrace",
+      "rel": "located_in",
+      "weight": 0.86,
+      "note": "同契修士常经垂篮绞盘上下台往返林底与树冠"
+    },
+    {
+      "src": "art.nanman.wanling_equal_breath_covenant",
+      "dst": "sect.nanman.gucha_grafting_cloister",
+      "rel": "belongs_to",
+      "weight": 0.9,
+      "note": "云园接木茶药院前辈常为平等伴生同契作证"
+    },
+    {
+      "src": "art.nanman.wanling_equal_breath_covenant",
+      "dst": "realm.global.yuanying_peak_weather_resonance",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "元婴圆满叩关化神前以此诀借万灵暖意稳守本心"
+    },
+    {
+      "src": "art.nanman.wanling_equal_breath_covenant",
+      "dst": "heart.nanman.jianmu_spring_flower_pact",
+      "rel": "obsession_anchor",
+      "weight": 0.85,
+      "note": "与建木云桥花信约互为表里，重长情守诺不缚自由"
+    },
+    {
+      "src": "art.nanman.wanling_equal_breath_covenant",
+      "dst": "custom.nanman.rite_seedling_ascension_farewell",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "飞升前寄苗悬铃饯别老友的旧俗正发端于此同契"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "青囊观叶灵瞳诀",
+      "predicate": "核心辨草用途",
+      "object": "南蛮铜铃秤廊外诊分馆炼气灵法，蘸朝露聚瞳辨别药材真实药龄、留根切口与混生毒草",
+      "entry_id": "art.nanman.baiyao_leafvein_spirit_eye",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "墨巷描脉识草眼",
+      "predicate": "干药鉴真法门",
+      "object": "翠微种药庐于悬壶刻方拓谱墨巷临摹梨木药图炼成的炼气凡法，凭叶齿汁痕识破干药掺假",
+      "entry_id": "art.nanman.woodblock_herb_trace_eye",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "萤伞辨菌微明瞳",
+      "predicate": "暗洞无火辨菌法",
+      "object": "玉菌焙香采药社筑基灵法，瞳环凝幽绿微芒替代明火，于萤伞溶洞辨识熟落青珀菌与腐孢雾",
+      "entry_id": "art.nanman.spore_lantern_cave_gaze",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "封蜡察潮验药目",
+      "predicate": "海运药箱验潮法",
+      "object": "赤崖温铜济港社传于南港封蜡院的炼气凡法，免拆箱扫视陈巢蜡膜光晕即察内潮漏缝",
+      "entry_id": "art.nanman.wax_seal_moisture_sight",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "银铃听露辨香瞳",
+      "predicate": "铃音观雾辨香法",
+      "object": "彩云银铃聘礼馆筑基灵法，轻弹星露细纹银铃震散晨露，借雾丝色泽分辨花蜜露与麻毒藤汁",
+      "entry_id": "art.nanman.silverbell_dew_scent_eye",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青藤滤岚三息诀",
+      "predicate": "南蛮入门避瘴息",
+      "object": "青藤验岚救陷门在横断瘴林口免费传授的炼气灵法，借三拍浅吸吐苦涎推寸膜过滤日常湿岚",
+      "entry_id": "art.nanman.qingvine_miasma_filter_breath",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "赤姜焙肺暖息功",
+      "predicate": "姜汤驱湿吐纳法",
+      "object": "赤姜焙火驱岚社炼气凡法，饮红糖赤姜汤后导辛温气沉两胁逼散山岚寒湿，宜外域初至旅人",
+      "entry_id": "art.nanman.redginger_hearth_warm_breath",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "烤竹辟湿渡江息",
+      "predicate": "翠江护筏行江息",
+      "object": "三叠滩护筏剑寮在烤竹扎排场修习的炼气凡法，合撑篙节奏换气闭腠以御冷雾浪花与桐油烟",
+      "entry_id": "art.nanman.tungoil_raft_mist_breath",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "悬藤敛岚息雾诀",
+      "predicate": "绝壁骤岚闭息法",
+      "object": "听溪背篓互助盟筑基灵法，悬绳采云兰遇峡岚骤涌时锁息锁骨浅窝三十数，稳绳不惊崖灵",
+      "entry_id": "art.nanman.cliff_orchid_thinair_breath",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "海风清潮吐纳诀",
+      "predicate": "南溟海雾清潮息",
+      "object": "避瘴守涛剑亭与避潮医馆合传筑基灵法，引金水清息涤海盐雾毒、平甲板晕浪并缓潮季湿痹",
+      "entry_id": "art.nanman.salt_tide_sea_mist_breath",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "石堰梯田春霖指",
+      "predicate": "梯田润木镇宗玄法",
+      "object": "石堰分水护秧宗筑基玄法，借山泉溪雾弹洒细密春霖指丝润活雹伤幼秧、疏通石堰淤口",
+      "entry_id": "art.nanman.shiyan_springrain_terrace_finger",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "古茶接穗润枝指",
+      "predicate": "风折茶枝接木玄法",
+      "object": "云园接木茶药院筑基后期玄法，恪守只接风折断枝古戒，二指按蜡缝渡木元令砧穗三息衔通",
+      "entry_id": "art.nanman.ancient_tea_graft_seal_finger",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "活藤听木辨朽诀",
+      "predicate": "树冠吊桥辨朽灵法",
+      "object": "建木活藤护桥外院炼气灵法，掌根贴藤送微澜听辨虫蛀空朽，并温和劝引活藤缠紧无钉木榫",
+      "entry_id": "art.nanman.jianmu_livingvine_listen_palm",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "留根阴棚催苗诀",
+      "predicate": "阴棚护根育秧凡法",
+      "object": "青桑补木药蚕堂传于留根阴棚坳的炼气凡法，双掌渡木土温息催发母根白毫新须并助愈桑皮风裂",
+      "entry_id": "art.nanman.root_nursery_dew_sprout_art",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "清弦折雾剑歌",
+      "predicate": "核心法度与器用",
+      "object": "九歌听桐琴社所传筑基中期正道剑道灵法，以星茧琴弦系连剑柄，拨弦引细脊软剑高频清颤劈散山谷湿岚并安抚受惊山兽",
+      "entry_id": "art.nanman.jiuge_qingxian_sword_song",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "九曲石磬分音剑",
+      "predicate": "核心法度与功用",
+      "object": "九曲水磬清音社所传金丹初期正道剑道玄法，借水车石磬落拍空隙以剑脊把猛烈来劲拆为五道清波卸偏，专擅护堤守险",
+      "entry_id": "art.nanman.jiuge_stonechime_water_sword",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "桐鼓三拍定心剑",
+      "predicate": "核心法度与功用",
+      "object": "彩云桐崖花鼓礼乐馆自迎宾三拍花鼓演化的炼气后期正道启蒙剑凡法，重步稳膝、以木振剑风收束慌乱气息并惊退林间野兽",
+      "entry_id": "art.nanman.jumang_flowerdrum_cadence_sword",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "芦笙截岚短剑诀",
+      "predicate": "核心法度与功用",
+      "object": "九歌竹韵小院所传筑基初期正道音剑灵法，于二尺短剑竹鞘嵌装紫铜簧，拔刃吐气催响铜舌截断山峡酸岚并可吹哨传讯",
+      "entry_id": "art.nanman.jiuge_reedpipe_wind_jian",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "焦尾澄心七律剑典",
+      "predicate": "核心法度与戒律",
+      "object": "九歌琴阁元婴初期正道剑道道法，剑势循七律缓行展开百步清辉涤静敌我狂躁杀意与心火偏执，怀傲慢私怨起势则反伤识海",
+      "entry_id": "art.nanman.jiuge_paulownia_moon_sword_canon",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "楠竹借弹穿坡步",
+      "predicate": "核心法度与功用",
+      "object": "听溪背篓互助盟自老楠竹篾韧劲所悟炼气中期正道轻身凡法，借松踝滚踵与弯竹回弹稳行湿泥滑坡，满负药篓仍不颠簸撒漏",
+      "entry_id": "art.nanman.baiyao_bamboo_flex_glide",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "石堰踏竹渡渠步",
+      "predicate": "核心法度与功用",
+      "object": "石堰分水护秧宗筑基初期正道轻身灵法，足心聚一寸水风软垫轻点窄石堰与架空竹渠，用于日常巡渠与雨夜抢修分洪而不伤稻苗",
+      "entry_id": "art.nanman.shiyan_sluice_ripple_step",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青冥萤竹御岚轻功",
+      "predicate": "核心法度与功用",
+      "object": "银藤栖枝采露宗金丹初期正道御风玄法，辨识萤节灵竹叶背风向后展轻油布宽袖借山谷暖岚无声滑渡六十丈绝壁，绝不惊动栖禽灵植",
+      "entry_id": "art.nanman.qingming_lanternbamboo_windstep",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "赤崖悬索御风身法",
+      "predicate": "核心法度与功用",
+      "object": "三叠滩护筏剑寮筑基后期正道借风身法灵法，于赤崖悬臂吊货石坪足扣桐油粗索并顺乘海崖升风起落湿岩，专为风浪抢缆救险所设",
+      "entry_id": "art.nanman.redcliff_updraft_boom_step",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "萤露银针渡脉法",
+      "predicate": "核心法度与功用",
+      "object": "铜铃秤廊外诊分馆与萤露蛊医诊棚共传的筑基中期正道医修灵法，先借温顺星蝶探定寸口瘴淤，再以星露细纹银针慢渡木水清气疏通陈伤",
+      "entry_id": "art.nanman.zhixing_firefly_silver_needle",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青藤封岚九窍针",
+      "predicate": "核心法度与时限",
+      "object": "青藤验岚救陷门金丹初期正道急救针灸玄法，十息内以浸过醒瘴薄荷露的九枚竹银针环封锁骨膻中并渡清气，阻绝剧瘴攻心三个时辰",
+      "entry_id": "art.nanman.miasma_edge_nine_seal_needle",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "听瀑五音护脉针",
+      "predicate": "核心法度与功用",
+      "object": "听瀑舒音调脉馆金丹中期正道音医合修玄法，以听瀑清音灵银针浅刺五音穴并凭小石磬轻叩针尾传震导气，专治音修哑喉与破境心悸",
+      "entry_id": "art.nanman.jiuge_chime_meridian_needle",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "赤崖温铜灸络法",
+      "predicate": "核心法度与功用",
+      "object": "赤崖温铜济港社筑基初期正道温针灸灵法，以海药空心铜针填潭畔银背陈艾烘暖施灸，引火木干暖药气透入骨缝祛除海湿盐疮与漆毒",
+      "entry_id": "art.nanman.redcliff_warmcopper_moxa_needle",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "生春温脉金针诀",
+      "predicate": "核心法度与境界",
+      "object": "药王义诊堂化神初期正道医修护脉道法，以三十六枚温脉药铜金针分融冻、搭桥、固根三轮慢渡生机续接断裂灵脉，零丹毒残障且不改原有道基",
+      "entry_id": "art.nanman.baiyao_shengchun_golden_needle",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青莲滤岚凝露法",
+      "predicate": "滤毒机制",
+      "object": "仿瓦罐文火分馏悬起三层碧雾罩，分离毒瘴与清露而不刮散邻街药香",
+      "entry_id": "art.nanman.qinglian_dew_vessel_detox",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青莲化浊返沃道诀",
+      "predicate": "核心法理",
+      "object": "元婴木脉真轮唤起泥下菌丝与莲根慢轮化毒，将西渠腐渣烂泥转为黑沃春泥",
+      "entry_id": "art.nanman.qinglian_mire_to_humus_sutra",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青莲菖蒲镇蛊印",
+      "predicate": "退蛊原则",
+      "object": "以青根泉石菖蒲清汁配九瓣莲印护住心脉并温和诱出野蛊，严禁血肉内硬碾毒虫",
+      "entry_id": "art.nanman.qinglian_calamus_antidote_seal",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青莲敛锋截毒剑道",
+      "predicate": "剑意特征",
+      "object": "以浸露青麻穗与青莲玉稳锋，挥剑展十丈明净水幕将剧毒丝缕凝成翠珠坠地",
+      "entry_id": "art.nanman.qinglian_sheath_lotus_sword",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "青莲九脉解疫清幕诀",
+      "predicate": "接力规程",
+      "object": "由元婴医长稳守双溪总枢、八名金丹药修持竹杖轮替渡气，阻隔溶洞孢雾护驿保鲜",
+      "entry_id": "art.nanman.qinglian_nine_pulse_mist_veil",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "建木枯枝听风踏云步",
+      "predicate": "辨枝要领",
+      "object": "落足前先听枯枝虫孔风笛回响判别木芯虚实，借上升暖岚卸去七成身重点朽不断",
+      "entry_id": "art.nanman.jianmu_deadwood_windstep",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "朽杈拾露踏菌轻身诀",
+      "predicate": "护菌法度",
+      "object": "足底真元散作吸缓气垫且全无衣袂劲风，可在悬空朽杈满载鲜菌静步往返不惊栖禽",
+      "entry_id": "art.nanman.jianmu_cloud_fungus_hover_step",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "云梢追羽御岚凌虚身",
+      "predicate": "御风礼制",
+      "object": "顺高空热岚涡柱静音滑翔横渡十里树冠巡火送信，掠过青鸾高巢只带微凉花露风",
+      "entry_id": "art.nanman.jianmu_windcrest_feather_glide",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "悬藤踏兰影步",
+      "predicate": "夜行法度",
+      "object": "借悬壁银苔藤弹性连点三折并半空收腰避开云兰幼芽，夜间熄火仅凭银苔冷光辨落点",
+      "entry_id": "art.nanman.silvervine_cliff_dew_step",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "建木缩根移影大身法",
+      "predicate": "借脉前提",
+      "object": "须持建木试炼林司青木牌并获活木韧皮容许，携掠夺私念或烈火煞气则木脉闭锁拒载",
+      "entry_id": "art.nanman.jianmu_root_marrow_stride",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "建木盘根听律感灵诀",
+      "predicate": "共鸣方式",
+      "object": "褪去元婴威压调稳心跳与树髓低沉木律同拍，借蹄震与林息平等听懂古象幼兽呼唤",
+      "entry_id": "art.nanman.jianmu_root_cadence_empathy",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "万灵草木互息感灵诀",
+      "predicate": "辨脉体感",
+      "object": "掌贴古树互渡温润木元，借冷暖甘苦微感预知旱涝伏流改道与挪步古药树夜迁先兆",
+      "entry_id": "art.nanman.shengchun_flora_pulse_communion",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "萤竹万灵和鸣息诀",
+      "predicate": "修炼场景",
+      "object": "在夜市竹筒炭香与花鼓节拍间敛压调出林间常息，令萤虫彩雀停肩并化人妖初见隔阂",
+      "entry_id": "art.nanman.bamboo_hearth_ten_thousand_echo",
+      "functional": false,
+      "locked": false
+    },
+    {
+      "subject": "万灵同契润心大道诀",
+      "predicate": "同契底线",
+      "object": "人修与灵兽树灵各献本源清露融于茶芽结平等伴生契，各保本名与去留自由绝无主仆强迫",
+      "entry_id": "art.nanman.wanling_equal_breath_covenant",
+      "functional": false,
+      "locked": false
+    }
+  ]
+}
