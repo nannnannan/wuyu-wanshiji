@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ContextConfigSchema, NpcIntentSchema, roleWindowSettings } from '../packages/shared/src/index.ts';
+import { ContextConfigSchema, LORE_PACK_BATCHES, NpcIntentSchema, PackMetaSchema, roleWindowSettings } from '../packages/shared/src/index.ts';
 import type { CategoryCode, DeltaOp, LorePick, NarratorBrief, NpcIntent, ReadSnapshot, RelationStage, SeedBundleInput } from '../packages/shared/src/index.ts';
 import { chars } from '../apps/server/src/context/budget/index.ts';
 import { assembleFrontLayout, frontScenePrefix, sceneActors } from '../apps/server/src/context/layout/index.ts';
@@ -22,6 +22,11 @@ import { manualClock, textResult } from './s5-fixture.ts';
 type Lore = SeedBundleInput['entries'][number];
 function pack<C extends CategoryCode>(code: string, category: C): Extract<Lore, { category: C }>[] {
   return (readContent('lore-packs/' + code + '_' + category + '/bundle.json') as { entries: Extract<Lore, { category: C }>[] }).entries;
+}
+function expectedPackEntries(code: string, category: CategoryCode): number {
+  const meta = PackMetaSchema.parse(readContent('lore-packs/' + code + '_' + category + '/pack-meta.json'));
+  const spec = LORE_PACK_BATCHES.find((batch) => batch.code === code)!;
+  return meta.milestones_completed.reduce((total, m) => total + spec.milestones[m].entries, 0);
 }
 const core = pack('B20', 'npc_core');
 const archetypes = pack('B21', 'npc_archetype');
@@ -107,10 +112,14 @@ function withWriter<T>(fn: (writer: ReturnType<typeof openSaveWriter>, actorEnti
   try { return fn(writer, actorEntity); } finally { writer.close(); dir.cleanup(); }
 }
 
-describe('V2-S2 · real M1 persona projections', () => {
-  it('parses all 84 core and 245 archetype cards, including every voice bank and bridge', () => {
-    expect(core).toHaveLength(84);
-    expect(archetypes).toHaveLength(245);
+describe('V2-S2 · real persona projections', () => {
+  it('parses all completed-milestone core and archetype cards, including every voice bank and bridge', () => {
+    const expectedCore = expectedPackEntries('B20', 'npc_core');
+    const expectedArchetypes = expectedPackEntries('B21', 'npc_archetype');
+    expect(expectedCore).toBeGreaterThanOrEqual(84);
+    expect(expectedArchetypes).toBeGreaterThanOrEqual(245);
+    expect(core).toHaveLength(expectedCore);
+    expect(archetypes).toHaveLength(expectedArchetypes);
     for (const entry of core) {
       const parsed = parsePersona(entry.category, entry.content_core);
       expect(parsed.kind, entry.id).toBe('core');

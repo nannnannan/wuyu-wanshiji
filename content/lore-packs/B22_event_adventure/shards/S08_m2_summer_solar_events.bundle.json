@@ -1,0 +1,5208 @@
+{
+  "entries": [
+    {
+      "id": "event.dongcang.m2_adv_041",
+      "title": "立夏松烟暖炉暗笺局",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_wanderer_hearth_inn",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "立夏骤雨歇于松烟巷散修客栈，年轻剑客欲押青瓷袖炉凑水路盘缠，宋蕊珠听出悬轴藏笺，褚承禾拆穿假珠客趁潮压价，局势悬而待解。",
+      "content_core": "立夏头一场闷湿骤雨刚过，松烟巷散修客栈天井仍滴着檐水，竹木烘衣架上挂满潮蓑衣与剑鞘，铁锅里免费小米姜粥白汽蒸腾。一名雨水时刚在白虹东街行过定颜濯锋礼的年轻剑客，凭半片对缝竹牌从前院地窖取出故友寄放的防潮竹筒，顺手解下一匹云锦与一只澄泥青瓷梅纹温手袖炉，打算趁入夏改裁薄袍并把袖炉折价换些去镜水沉星渊的盘缠。\n\n斜对面绸缎铺掌柜褚承禾提布兜来天井喝姜粥，右眉一挑摸过云锦经纬，慢声道出这匹料子虽是好绸却被窖气闷出隐潮，得先熏芸香草晾透再剪。旁座一名趁雨蹭粥的浮滑珠贩立刻凑近，借口袖炉入夏无用、云锦带潮不值几枚散晶，急着把两样东西打包低价收走。靠窗长凳上晃着鞋尖的宋蕊珠早认出这人曾在海市调包灌铅次珠，又听见袖炉镂梅青铁盖落案时声发沉闷，当场压低左眉举起温热黄铜强光琉璃镜照进银丝悬轴底下，只见炭碗夹层压着一卷折成细条的受潮拓笺，边角隐约绘着沉星渊中层芦棚温茶浮寮的三色水深线。\n\n年轻剑客既急着凑足盘缠，又怕擅动夹层误了故友嘱托；那珠贩见算盘落空，仍赖在橡木长桌旁拿先开价的歪理硬缠。宋蕊珠守着公道牙钱与客栈规矩寸步不让，褚承禾则取来干橘皮准备借微温袖炉替湿筒除潮。满院热粥香气里，几股心思静静拧在桌案之间。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_wanderer_hearth_inn"
+        ],
+        "npcs": [
+          "npc.dongcang.song_ruizhu",
+          "archetype.dongcang.m2_res_011"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.baihong_wanderer_hearth_inn",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏松烟暖炉暗笺局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "松烟巷袖炉暗笺",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏傍晚行旅到松烟巷散修客栈烘蓑衣舀姜粥时，橡木长桌边传出青瓷袖炉磕案的闷响与宋蕊珠的冷笑声。",
+        "beats": [
+          "褚承禾慢声拆穿云锦受潮与珠贩虚压料价的猫腻，顺手从布兜摸出一包干芸香草，示意别叫湿气坏了好绸与防潮竹筒。",
+          "宋蕊珠以温热强光琉璃镜照透梅纹袖炉悬轴夹层，确认藏笺绘有镜水沉星渊芦棚浮寮的水深三色标记，珠贩却借口先开价赖着不走。",
+          "年轻剑客握紧定颜濯锋后友人相托的旧竹筒左右为难，天井住客纷纷围近静观客栈长桌如何定下公道规矩。"
+        ],
+        "choices": [
+          "凑近橡木桌替宋蕊珠照看袖炉悬轴，细辨藏笺上沉星渊浮寮的三色水线与残诀来历。",
+          "顺手帮褚承禾添两粒干橄榄核炭烘暖袖炉除湿，一起立住客栈不许欺客的规矩请走假珠贩。",
+          "主动替年轻剑客按公道价收下多余旧物或邀其拼船同行，顺势把镜水沉星渊的水路打听透彻。",
+          "只管舀一碗滚烫小米姜粥坐到廊下慢喝，听宋蕊珠毒舌数落假珠客，当一段松烟巷雨夜趣闻。"
+        ],
+        "consequence": "若伸手斡旋，既能结下宋蕊珠与褚承禾的实在交情，也可获知镜水沉星渊芦棚温茶浮寮的秋汛系泊与重水警示；纵使袖手喝粥，巷里公道照旧立得住。",
+        "drift": "若行旅转身离去不管，三季之后到了寒冬，宋蕊珠早已凭估珠行规把假珠贩撵出松烟巷，褚承禾替剑客缝好夹袍并帮烘净藏笺，剑客借立秋水汛安稳抵达浮寮物归原主。",
+        "portals": [
+          "这青瓷袖炉摇着怎么发闷，里头藏东西了？",
+          "褚掌柜，这匹云锦真叫潮气闷坏了不成？",
+          "大热天谁还在客栈里抢一只温手袖炉？"
+        ]
+      }
+    },
+    {
+      "id": "event.xihuang.m2_adv_042",
+      "title": "立夏红石清碱分麦局",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.shacong_yangtang_zaoshi",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "立夏寅末沙葱羊汤红石早市，新授氅镖手因误汲碱水致铜壶结垢、半袋麦返潮，马承电拒磨潮麦，邹凌沙修壶拆穿粮牙浑水压价。",
+      "content_core": "立夏寅末，戈壁晨风已有几分干暖，城南沙葱羊汤红石早市拱洞里滚着十余口黑铁羊汤锅，土馕坑刚揭盖，芝麻麦饼焦香漫出半条石巷。一支从南线归城的短途小驼队停在洞口歇脚，领队年轻镖手前不久刚在孤烟客栈行过西漠筑基定颜授氅礼，腰带内侧还烙着新鲜的定岁沙印。他这趟急着交割一批耐碱胡麦与数只赤崖薄铜熬茶行壶，好赶在夏至前把保价货单送往城北暖玉刻符匠作回廊。\n\n不料昨夜扎营误汲了苦碱沟水，两只赤崖薄铜行壶内壁结出厚白碱壳、防沙翻盖暗舌卡死，鞍侧两袋胡麦也被渗水浸得发黏。石碾磨坊掌柜马承电眉梢沾满白麦粉，抓一把麦粒捏出潮意，大嗓门立刻震得拱洞嗡嗡作响，硬邦邦宣称潮麦绝不上自家石碾。偏偏一旁随行的外埠粮牙趁火打劫，借口壶坏麦潮把整批货混作次品压去三成保价。\n\n蹲在木条凳边喝羊汤的邹凌沙顺手替镖手捏过铜行壶磨毛的耐火革柄，眼尖瞧出内侧几袋干爽头茬麦完好无损，且壶身只需温醋布清碱、换缠石蜥软革便能复原。马承电心里其实惦记着把几包好麦匀出来托邹凌沙捎给火种堂孤童烙甜饼，嘴上却死守磨坊二十年招牌不肯松口。热腾腾的羊汤白雾里，分麦清碱与护单议价两件事正僵在拱洞石案前。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.shacong_yangtang_zaoshi"
+        ],
+        "npcs": [
+          "npc.xihuang.zou_lingsha",
+          "archetype.xihuang.m2_res_011"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.shacong_yangtang_zaoshi",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏红石清碱分麦局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红石早市分麦修壶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏寅末在红石早市端起沙葱羊汤时，最里端拱洞爆出马承电拒磨潮麦的洪亮喊声，邹凌沙正拎着骨锥查验一只卡盖铜行壶。",
+        "beats": [
+          "马承电甩着沾粉大手把发黏麦袋推回驼鞍边，宁可少做生意也不肯磨出闷酸糙面，外埠粮牙趁势要将整批干湿胡麦混压成贱价。",
+          "邹凌沙当众点出赤崖薄铜行壶只因苦碱卡住翻盖暗舌、革柄磨毛，拆开干麦袋一抖清脆作响，拆穿粮牙浑水摸鱼的算盘。",
+          "新授氅的年轻镖手捏着发往暖玉刻符匠作回廊的保价货单满头大汗，亟待赶在早市散场前把好麦分拣上秤、铜壶清碱复位。"
+        ],
+        "choices": [
+          "搭手把几袋干爽胡麦与受潮麦粒分开过筛，帮马承电留出实诚新面并守住保价秤头。",
+          "借一碗热醋水和粗布帮邹凌沙清净赤崖薄铜行壶碱壳，递上蜡线一起抢修耐火革柄。",
+          "按保价明细与外埠粮牙当面对账，顺路探问夏至暖玉刻符匠作回廊的交割风声。",
+          "坐稳木条凳把八文羊汤配芝麻干馕吃个痛快，听拱洞里粗嗓门斗嘴消磨寅末时光。"
+        ],
+        "consequence": "出手相助可换得邹凌沙顺手紧固随身革带与马承电一包炒麦路粮，还提前牵出夏至暖玉刻符回廊的保价脉络；旁观也能把西荒早市的实在规矩看明白。",
+        "drift": "若行旅不管此事径直离城，三季之后入冬，邹凌沙已替镖手修好铜壶并凑钱买下那批好麦磨成新面捎进火种堂，粮牙因坏了早市名声再难在城南收成大单。",
+        "portals": [
+          "这铜行壶盖子怎么卡死了，沾碱水了？",
+          "马掌柜好大火气，这批胡麦真全返潮了？",
+          "早市头一锅羊汤里，怎有人抢着压麦价？"
+        ]
+      }
+    },
+    {
+      "id": "event.nanman.m2_adv_043",
+      "title": "立夏榕角雨签争舱局",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_medicinal_tea_ginger_corner",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "立夏骤雨袭来，急递玉签传回翠江百草浴礼鲜药受困山洪的急讯，平承旺欲调船抢运，覃桐音死守新捻桐油船缝防闷湿，两难相持。",
+      "content_core": "立夏头一阵急雨砸得百药城西街古榕叶哗哗作响，老茶砖与姜糖水摊角的青竹敞棚挤满避雨背夫与船手，大铜壶咕嘟冒着赤皮姜糖辛甜白汽。一只湿透羽翼的急递青雀扑落檐竹，脚环摘下一枚柳叶青莲玉雕成的建木悬藤传音玉签。山货背夫脚帮头平承旺捏紧尾端靛青蝶丝结贴耳细听，里头传来翠江水巷采药老农急促口信与几声山哨：上游突涨溪水，原定留给芒种筑基定颜百草浴礼的七味鲜草与佩兰药苗被截在半坡，必须两日内拼船转进百药城，否则连夏至青鸾挂灯竹栈的防瘴验药也要脱节。\n\n平承旺当即要把明日运送阴干船杉板的竹排仓位腾出来抢运鲜药苗，不料刚端起双倍姜丝热糖水的覃桐音一掌拍响木凳，利嘴当场怼了回去。那艘新修福船刚抡捻凿打实麻丝、刮匀桐油石灰腻子，还没阴透就硬塞湿淋淋的带泥药篓，一趟水路闷软船缝，回头出海吃的可是整船汉子的命。平承旺嗓门亮直不肯让药农半年心血烂在泥坡，覃桐音指缝嵌着浅褐桐油灰同样死磕手艺底线；更棘手的是玉签尾段被雨声盖住半截哨调，接应岔口一时听不分明，檐下堆着的干油布与双层竹格又少人搭手改拼。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_medicinal_tea_ginger_corner"
+        ],
+        "npcs": [
+          "npc.nanman.qin_chuanwu",
+          "archetype.nanman.m2_res_011"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.baiyao_medicinal_tea_ginger_corner",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏榕角雨签争舱局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古榕摊角急药拼船",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏大雨倾盆时躲进古榕姜糖水摊角，正好撞见平承旺捏着刚解下的青莲玉签皱眉，覃桐音在一旁敲着木凳与他争舱。",
+        "beats": [
+          "平承旺重放建木悬藤传音玉签，确认翠江梯田备给百草浴礼的七味鲜草受困雨坡，可尾段约定渡口的山哨调子夹在雨声里含糊难辨。",
+          "覃桐音拍凳拦住急着搬货的脚夫，明言新捻桐油灰船缝绝不可闷进湿药篓，却也盯着棚边干油布与架空竹格暗自盘算折中法子。",
+          "树干上明日发往翠江与青鸾渡关的拼车木牌在雨风里晃成一排，几名散修与药客纷纷停杯打探究竟能不能准时起脚。"
+        ],
+        "choices": [
+          "借过建木悬藤传音玉签细辨尾段山哨与水流回响，帮二人把翠江接应岔口核对清楚。",
+          "帮覃桐音架起高脚双层竹格、铺实干油布隔水层，既护住桐油船缝又腾出透风药舱。",
+          "协助平承旺重排古榕树干上的拼车木牌并搭手分担脚程，顺路记下夏至竹栈验药的门道。",
+          "花两枚散晶续满一碗滚烫赤皮姜糖水靠榕根避雨，听南蛮船工与脚帮头痛快斗嘴。"
+        ],
+        "consequence": "若协助解围，能收获覃桐音挑船验木的实话指点与平承旺的明码拼车便门，并早一步接上夏至青鸾挂灯药客竹栈的防瘴脉络；静坐喝茶亦惬意自在。",
+        "drift": "若行旅不管此局径自上路，三季后到了霜寒时节，覃桐音到底连夜赶出隔水竹架帮平承旺抢回大半鲜药，芒种百草浴礼照常开席，两人斗嘴却反倒更熟络。",
+        "portals": [
+          "那枚青莲玉签里头，传回什么急信了？",
+          "阿音姑娘别急，湿药篓当真会把船缝闷坏？",
+          "雨这么大，树上明日拼船的木牌还算数吗？"
+        ]
+      }
+    },
+    {
+      "id": "event.beihai.m2_adv_044",
+      "title": "立夏暖巷笛听泉碱局",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_spring_tea_roast_alley",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "bound",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "立夏融雪夹碱堵闷暖泉雪芽焙茶巷地热暗管，焙案回潮引得游商疑心玄岩闷茶灵壶失准，穆霜笙吹笛听碱，童承路急送干炭掏槽破局。",
+      "content_core": "北海立夏仍有零星碎雪掠过木檐，白日转暖后大量化冻雪水涌入霜华西市石沟，暖泉雪芽焙茶巷原本恒温清甜的活泉水骤然发凉。几家茶坊正把头茬带霜毫的暖泉雪芽铺上玄冥暖玉石板收青，地温一降，嫩芽立刻回潮发涩，连门外活泉石槽里茶客用竹丝篓打赌慢煮的雪鸡卵都半晌凝不住心。\n\n一名早年行过寒梅筑基定颜点霜礼的冰原游商，本打算趁立夏冰路初通订走二十柄暖泉玄岩闷茶灵壶与一批蜡封新芽，端起一盏回潮新茶喝出青涩，当场怀疑茶坊掺了陈芽、玄岩壶的抗缩灰铁内胆也蓄温失准，放话要退单改往冻梨暖粥早点巷筹备北运补给。巷尾制笛小木阁的门帘一掀，穆霜笙怀揣两颗焐暖黑皮冻梨快步走来，俯身把素白七孔雪鹿骨笛抵上石沟青砖，顺着地气慢吹三声低呜，一听沉闷回颤便断明症结：并非茶芽与玄岩壶有假，而是冬日泉碱混着化冻泥沙堵死了上游三丈处的暖水岔管。\n\n巷尾烧炭师傅童承路扛着头窑无烟红松炭刚绕开煮蛋槽进巷，听见喊声立刻磕响两截铁脆干炭塞进茶坊应急暖炉，又抽出小铜炭钩撬开检修青砖。暗管弯头卡着厚碱块与腐桦皮，急水冲得手滑，既需有人按骨笛声稳住下游分水闸，也得当众替游商试温闷茶还玄岩壶清白。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_spring_tea_roast_alley"
+        ],
+        "npcs": [
+          "npc.beihai.mu_shuangsheng",
+          "archetype.beihai.m2_res_011"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.shuanghua_spring_tea_roast_alley",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏暖巷笛听泉碱局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "焙茶巷听管试岩壶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏途经暖泉雪芽焙茶巷，忽见活泉石槽白汽变薄、游商拍案要退玄岩闷茶壶，穆霜笙正伏在青砖上吹起低呜骨笛。",
+        "beats": [
+          "穆霜笙借雪鹿骨笛回音锁准上游三丈的堵碱弯头，直指暖玉焙案降温纯属化冻泥沙卡管，绝非茶坊以次充好。",
+          "童承路磕响红松干炭替茶坊救急稳火，挥动小铜炭钩俯身掏管，却被冰凉融水冲得难以单手撬出卡死的厚碱与腐桦皮。",
+          "冰原游商摩挲着玄岩闷茶灵壶的矮鹿角盖钮半信半疑，扬言若一炷香内暖泉复温试不出回甘，便转去冻梨早点巷另采北运货。"
+        ],
+        "choices": [
+          "听穆霜笙骨笛节奏下沟稳住分水木闸，与童承路合力撬净暗管弯头的陈年泉碱。",
+          "待活泉重涌沸暖后，亲手抓一撮新芽冲进暖泉玄岩闷茶灵壶，当场替茶坊与游商试温解嫌。",
+          "帮茶坊掌柜抢翻暖玉石板上回潮的雪芽嫩叶，顺口向游商打听夏至冻梨暖粥巷的货路。",
+          "退到明窗下花两枚散晶慢品暖茶，守着石槽里的竹丝小篓看两枚雪鸡卵何时煮透。"
+        ],
+        "consequence": "搭手疏管可获穆霜笙赠一颗怀焐甜冻梨与童承路一袋无烟红松炭，并提前听见夏至冻梨早点巷的运雪动向；袖手吃茶亦能续满一壶免费暖泉水。",
+        "drift": "若行旅不管此局转身离开，三季之后到了深冬，童承路请来两家茶坊伙计合力清通了暖管，游商秋末回巷赔礼续单，穆霜笙的骨笛又成了茶巷开春检管的准尺。",
+        "portals": [
+          "这姑娘拿骨笛贴着青砖吹，在听什么？",
+          "暖泉怎么突然变凉了，雪蛋都煮不熟？",
+          "玄岩闷茶壶蓄温不准，到底是谁的岔子？"
+        ]
+      }
+    },
+    {
+      "id": "event.dongcang.m2_adv_045",
+      "title": "小满南楼镊辨假钞局",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_south_tower_clinic_lane",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满梅雨漫过白虹南楼伤药与品雨廊，海舟管事持混假飞钱买药，卫青霜横杖守门，陶云蘅以紫铜镊识伪并在松炭铜手炉内查出旧潮表。",
+      "content_core": "小满江雨下得绵密不休，护城河水涨平青石阶，白虹南楼伤药与品雨廊里药草清苦与雨打芭蕉声交织成片。一艘提前替小暑白鹭古渡分茗宴采办画舫青瓷具与外伤药膏的东溟商舟刚靠岸，管事淋得湿透，攥着一叠沧澜旧飞钱与两枚青瓷兑付牌直冲药堂药碾，急着赶潮头回听涛城转赴外海。\n\n廊口铁木杖笃一声顿地，值守老卒卫青霜披着黛青素羽避露油绸斗篷横杖拦人，面容肃然命他先在铁片上刮净鞋泥、套上檐钩备用干斗篷再按先后排队，绝不许弄脏看伤学徒待诊的石地。等进了西首临河偏间，陶云蘅抽出乌发间两寸紫铜验玉镊，夹起青瓷牌轻磕紫檀案沿，清响里立时带出一声沉哑，再拿磨出亮茧的指腹摩挲飞钱纸边，当场揪出三张仿刻旧墨的假飞钱。\n\n那管事惊得连声叫屈，供出这叠钱是前日在渡口替人垫收一只白虹松炭护腕铜手炉才换来的。陶云蘅旋开扁八角青铁炉外的阴沉香樟木护环，发现炉底干爽夹藏着半页听涛城旧潮表，密密注着东溟扶桑墟暗礁折返灯塔的青焰暗钟时辰，青牛角拨片上还刻着相熟窑匠暗记。陶云蘅嘴上把管事骂个狗血淋头，却已打算顺藤清查渡口假钞源头；卫青霜拄杖留意廊外窥探耳目，雨巷里的平静一下绷出了细弦。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_south_tower_clinic_lane"
+        ],
+        "npcs": [
+          "npc.dongcang.tao_yunheng",
+          "archetype.dongcang.m2_res_012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.baihong_south_tower_clinic_lane",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满南楼镊辨假钞局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南楼雨廊假钞潮表",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满细雨里走近白虹南楼伤药与品雨廊避雨，撞见卫青霜横杖拦住淋湿商客，临河偏间传出陶云蘅紫铜镊磕案的清响。",
+        "beats": [
+          "卫青霜铁面按规矩让湿透管事刮净泥鞋并递上备用油绸斗篷，隔开喧哗护住药堂里候诊抓膏的年轻学徒。",
+          "陶云蘅紫铜镊听音识破假青瓷牌与三张仿墨飞钱，拧开白虹松炭护腕铜手炉樟木护环，抖出一页东溟折返灯塔旧潮表。",
+          "管事急着凑齐药资赶潮回听涛城筹办画舫分茗宴，陶云蘅一面扣账记下暗记、一面提防渡口假钞贩子闻风脱身。"
+        ],
+        "choices": [
+          "细看松炭铜手炉上的窑匠暗记与潮表残页，帮陶云蘅核对真假飞钱并顺线追查渡口来路。",
+          "守在品雨廊口替卫青霜照看排队秩序与暖炭热巾，盯住雨幕里在河岸张望的可疑眼线。",
+          "替急着赶潮的商舟管事垫换一帖平价剑伤膏，借机讨教东溟扶桑墟暗礁灯塔的航汛规矩。",
+          "提半盏温茶登南楼敞廊坐看雨打芭蕉，不插手验钞纷争，静待梅雨歇后慢行。"
+        ],
+        "consequence": "若协助验钞追线，可换来陶云蘅口硬心软的防骗提点与卫青霜顺手相借的避露斗篷，并握住通往扶桑墟折返灯塔的潮讯线索；楼上品雨亦清净自得。",
+        "drift": "若行旅不管此事转身下楼，三季后入冬，陶云蘅凭窑社暗账顺藤揪出了渡口仿钞黑坊替药堂追回散晶，商舟虽晚了一潮也赶在小暑前办妥了画舫分茗宴。",
+        "portals": [
+          "陶掌柜这把紫铜镊一敲，牌子怎哑了？",
+          "这只松炭铜手炉里怎么还藏着一张海潮表？",
+          "南楼药堂门前谁又没刮鞋泥叫卫婆婆拦了？"
+        ]
+      }
+    },
+    {
+      "id": "event.xihuang.m2_adv_046",
+      "title": "小满润沙护盐稳灯局",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.runsha_yaochaxiang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满东堤忽卷干热旋风，中暑躁客闯进润沙甘草药茶巷险污茶桶药匾并撞松云母提灯，苗青禾拎杠拦人，白明汐护盐稳契寻解。",
+      "content_core": "小满日头高挂东堤，老胡杨树荫后的润沙甘草药茶巷本飘着甘草片与金阳晨露茶芽的清苦香气，午后却突卷一阵反常干热旋风，挟着碎砾往青石巷里灌。晒盐女白明汐刚从青晶盐湖推完一旬头茬青晶细盐归巷，指缘还带卤水咬出的细白小口，这批盐一份交给巷口早市女厨苗青禾熬清润羊汤，一份给老医馆配洗眼净沙水，另留半袋预备托商队捎往镇岳瓮城南市筹坊街，赶小暑过秤储给赤原边卒备酿腌肉。\n\n恰在旋风扑来时，几名满身赤沙的年轻趟子手牵着躁动骡马冲进巷口躲阴，不仅把牲口拴近门口免费甘草淡茶桶，甩抖沙氅时更险些把碎尘扑进沿墙晒药竹匾，慌乱间还一肘撞飞了白明汐提着的沙梁云母挡风提灯。亏得千灯金云母片耐砸不碎、活枢铜百叶遇风自收护住灯芯，可胡杨木框卡榫震松了一角，塞在灯底的一纸镇岳过秤盐契也差点卷上屋檐。\n\n苗青禾见青石板污了沙泥、免费淡茶桶险遭糟蹋，立刻拎起灶脚三道赤磁铁箍短杠板脸踏前拦住躁客，顺手先按住为首那名唇干发晕的年轻伙计灌了半碗淡甘草茶。原是这几人替赤霄外坊筹备旧部秋酿与边关夏运赶得太急、中暑眼花才失了礼数，眼下既愧对药巷又怕耽误筹坊街过秤期，一巷药香风沙里一时人声杂沓。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.runsha_yaochaxiang"
+        ],
+        "npcs": [
+          "npc.xihuang.bai_mingxi",
+          "archetype.xihuang.m2_res_012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.runsha_yaochaxiang",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满润沙护盐稳灯局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "润沙巷干风护盐灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满午后躲进润沙甘草药茶巷喝碗蜜枣饮时，干热旋风扑巷而来，苗青禾拎着赤磁铁箍短杠挡在免费淡茶桶前。",
+        "beats": [
+          "几名中暑晕头的趟子手失手撞翻沙梁云母挡风提灯并惊动沿墙竹匾，白明汐一把压住头茬青晶细盐袋，急追随风翻飞的过秤盐契。",
+          "苗青禾横杠护住甘草淡茶桶不准骡马靠近，见领头伙计面色发白唇干起皮，反倒先按住人灌下两口淡甘草茶再去算青石板账。",
+          "灯架胡杨木榫震松且铜百叶转轴卡了细沙，趟子手既想赔礼扫净石巷，又愁错过小暑前镇岳瓮城南市筹坊街的收秤班期。"
+        ],
+        "choices": [
+          "先帮白明汐抢收沿墙晒药竹匾与过秤盐契，拿软毛刷替沙梁云母提灯清净转轴并敲紧木榫。",
+          "帮苗青禾把受惊骡马牵出胡杨树荫拴稳，并取井水擦净青石板、替中暑伙计敷块凉巾。",
+          "出面说合两边，顺手接下捎带半袋头茬青晶细盐与盐契去镇岳南市筹坊街的顺路差事。",
+          "退到老药铺廊下花五文端碗胡杨蜜枣饮慢啜，看苗女厨先救暑再讲规矩的利落性子。"
+        ],
+        "consequence": "搭手稳局可讨得白明汐一小包头茬青晶细盐与苗青禾早灶留碗之约，并顺利接入小暑镇岳瓮城筹坊街的货讯；静坐躲荫亦能享一段绿洲凉风。",
+        "drift": "若行旅不管此局转身出巷，三季后到了寒冬，趟子手醒过暑气主动赔礼扫净药巷并护送头茬盐按期抵关，小雪赤原换盏碎碗宴上老卒还夸起这批青晶细盐顶用。",
+        "portals": [
+          "好大一阵干风，谁把云母提灯撞翻了？",
+          "苗大姐拎着铁箍短杠拦谁呢，茶桶洒了吗？",
+          "这袋青晶细盐真要送去镇岳南市过秤？"
+        ]
+      }
+    },
+    {
+      "id": "event.nanman.m2_adv_047",
+      "title": "小满试丹紫灯识劣香",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满闷潮将雨，青鸾借炉试丹小院内萤滩提灯忽现紫晕，花锦缨识出聘香粉混入醉眠草，黄青歌查出风绳遭卡，丹房安危一触即发。",
+      "content_core": "小满将雨，青鸾借炉试丹小院里九间青砖高窗尽数扯开铜叶百叶排烟，圆石冷泉井边飘满桑木炭气与花锦缨在南三号院慢熬桂花头油的暖甜香气。一对分属彩云百族与山外药坊的年轻男女来求花锦缨作跨族红线媒证，顺道捧来一匣女方亲戚买回的香粉，想借紫铜小鼎焙干留待白露花鼓百草宴献艺助兴。\n\n香匣刚在檐下启盖，廊柱悬着的一盏萤滩竹骨防岚提灯底碟里的青根艾露辟瘴粉忽然蒸气微颤，蜜黄灯晕边缘立时翻出一圈醒目淡紫。花锦缨指间绕动的朱红冰蚕绸骤然勒停，轻弹腰间星露银铃望气辨香，一眼看破香粉里暗掺了晒蔫醉眠草末：若贸然进桑木炉焙烤，焦烟一出不单熏昏新手，还会顺廊串进隔壁丹房毁掉别人整炉青芽丹。就在此时，攀在屋脊巡查多孔焙火砖的泥木匠黄青歌嗅到甜腻异味，拎着折尺工具篮滑下竹梯，赫然发现二号院的高窗铜叶风绳被人拿湿麻绳暗中系死了半截，炉烟根本抽不上天。\n\n细问之下，那匣香粉原是女方亲戚在靛蓝蜡染晒布坡外贪便宜向游商误购，线索正牵向小暑后的晒布坡集市。此刻院里还有几名凭免诊碑功德筹借炉的穷丹徒正紧盯火候，贸然喧嚷极易惹得新手手抖炸炉，静院里顿时藏起无声急势。",
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_mulberry_furnace_rental_court"
+        ],
+        "npcs": [
+          "npc.nanman.hua_jiuwei",
+          "archetype.nanman.m2_res_012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满试丹紫灯识劣香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "试丹院紫晕防岚灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满在青鸾借炉试丹小院井边歇脚时，廊下萤滩竹骨防岚提灯边缘忽转淡紫，花锦缨勒停手中红绸、黄青歌提篮跃下竹梯。",
+        "beats": [
+          "花锦缨轻叩星露银铃点破聘香粉暗混醉眠草末，顺手盖严香匣防止气味飘进正在起火的九间试丹房。",
+          "黄青歌利落查明二号院铜叶百叶风绳遭湿麻绳卡滞，压低嗓音不惊动里头刚攒功德筹的新手丹徒，急需有人稳住梯脚悄声解结。",
+          "受骗的跨族小儿女面露慌张，递出香匣底部的染坊游商印记，指向小暑靛蓝蜡染晒布坡的劣香来路。"
+        ],
+        "choices": [
+          "稳住竹梯替黄青歌递上楠竹楔与小刀，悄无声息解开二号院卡滞的高窗铜叶风绳。",
+          "配合花锦缨端稳萤滩竹骨防岚提灯筛净劣香、换添辟瘴新粉，顺便安抚吓坏的求媒小儿女。",
+          "拓下香匣落款与染坊暗印，记清线索以便小暑前往靛蓝蜡染晒布坡追查劣香游商。",
+          "坐到檐下石桌旁替老丹工续杯清茶，安安静静看两位女匠不惊一炉火便化解风波。"
+        ],
+        "consequence": "搭手解围可得花锦缨一盒防潮桂花香丸与黄青歌修炉防潮指点，更提前掌握小暑靛蓝晒布坡的暗线；静观不语也能听老丹工讲清南蛮辟瘴门道。",
+        "drift": "若行旅不管此局径自离院，三季后到了霜寒时节，黄青歌早已逐院加固铜叶风绳并立下查窗规矩，花锦缨小暑带镖寻去晒布坡追回货银，那对小儿女白露花鼓宴上终成良缘。",
+        "portals": [
+          "那盏竹骨提灯的灯晕，怎么发紫了？",
+          "花大媒停手不绕红绸了，香匣里有蹊跷？",
+          "二号试丹房的风绳怎么拉不动，卡住了？"
+        ]
+      }
+    },
+    {
+      "id": "event.beihai.m2_adv_048",
+      "title": "小满修鞍黑冰残语牌",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_sled_tack_harness_yard",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满融雪返冻致鹿橇挽具修鞍坪结黑冰，寄语玉牌传回冰脊磁偏残讯，颜青竹拦鞭撒灰，常星仪欲重校罗盘却遇重橇车夫催行。",
+      "content_core": "北海小满午暖暮寒，融水顺着西雪门斜坡淌过，日落便凝成一层薄滑透明的黑冰，连苍雪霜角驯鹿踩上都极易打滑。一架从苍雪冬猎营提前拉运干松柴与玄冰灯坯料、准备留作大雪暖塘宴用的轻橇刚冲进鹿橇挽具修鞍坪，年轻橇手心急停刹，下意识举起带铁环的马鞭要抽，被颜青竹三步抢前横起无铁桦木板喝止。小伙子连忙收鞭致歉，从皮袄内袋摸出一枚裹着冰鱼软皮套的寒梅雪纹寄语玉牌，说是半路替雪獒邮队顺捎给东角石亭常星仪的急信。\n\n常星仪扬声让近旁带铁扣的汉子全退回红松桩外三步，摘去手套光手攥温玉牌五息，梅纹里立时传出急促口信：通往太微外山雪镇的冰脊受小满融水暗裂，旧磁偏表偏出两度半。偏偏后半段因邮袋浸了热汤水汽变得断续含糊，只隐约挤出船主、石阶市与浮水灯几个字眼。不巧此刻两架满载冻鱼的重橇正候在坪口准备抢天黑滑出西雪门，老车夫嫌重校冰铜罗盘耽搁半个时辰，执意趁亮上坡。常星仪紧托罗盘绝不拿人命赌半刻，颜青竹正低身贴地匀撒草木灰掺细沙、替南来散修压实靴底防滑符，而那枚残音玉牌稍沾干雪便会消音，整座修鞍坪一时紧绷如弦。",
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_sled_tack_harness_yard"
+        ],
+        "npcs": [
+          "npc.beihai.chang_xingyi",
+          "archetype.beihai.m2_res_012"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.shuanghua_sled_tack_harness_yard",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满修鞍黑冰残语牌",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "修鞍坪残音寄语牌",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满傍晚在修鞍坪木榜看顺路橇班时，颜青竹横举桦木板喝停响鞭轻橇，常星仪正攥着一枚发出断续杂音的雪纹玉牌皱眉。",
+        "beats": [
+          "颜青竹拦下差点惊鹿的铁环鞭，蹲身在黑冰弯道贴地匀撒草木灰与细沙，顺手提醒南来客压紧靴底霜银咬冰定步符。",
+          "常星仪靠掌温从寒梅雪纹寄语玉牌里听出冰脊裂偏两度半的急警，可后半截关于太微雪镇石阶市的传话却因受潮断续不全。",
+          "两架冻鱼重橇急着赶班期催促放行，常星仪立在红松桩内寸步不让，急需无铁人手帮清周边磁扰并速记玉牌残音。"
+        ],
+        "choices": [
+          "卸下随身铁器退至桩外，帮常星仪挪开周边铁件并逐字记清玉牌残音，助她快校冰铜罗盘。",
+          "拎起干草木灰筐帮颜青竹把西雪门黑冰坡道铺实，顺道劝住性急的老车夫稍候一刻稳路。",
+          "向轻橇小伙子细问雪獒邮队行经太微外山雪镇的见闻，提前摸清小暑石阶市与浮水暖灯的风讯。",
+          "牵着缰绳退到坪北银衣地衣暖槽边喂鹿暖手，静看雪原星算与防滑女工稳住出城秩序。"
+        ],
+        "consequence": "伸手相助可获常星仪手写一份三日磁偏小笺与颜青竹亲授防滑定步符用法，顺势接入小暑太微雪镇石阶市支线；旁观也能摸透冰原行橇铁律。",
+        "drift": "若行旅转身不管径直离坪，三季后入冬大雪夜，常星仪仍凭硬脾气拦住重橇校稳偏角保众人平安抵镇，颜青竹也攒下赏银替老母换进了背风暖石窟。",
+        "portals": [
+          "常算师手里那块雪纹玉牌，怎么听不清了？",
+          "西雪门坡道结了黑冰，重橇现在真不能走？",
+          "颜姑娘把响鞭拦下，那架轻橇捎来什么急信？"
+        ]
+      }
+    },
+    {
+      "id": "event.dongcang.m2_adv_049",
+      "title": "芒种北门稳坛烘海图",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_north_bamboo_gate_market",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种卯末北门听竹剑阶早市收摊在即，海客偕新结分泉契的小星鸥闯摊险撞防蠹醋坛，蒋承野稳坛散珠，蒋清酢护坛间瞥见盐晶潮拱海图。",
+      "content_core": "芒种晨雾浸湿青霄北麓石阶，白虹北门听竹剑阶早市飘满鲜笋肉包与豆酱热汤香气。竹海酿醋女厨蒋清酢案边码着六口封泥厚实的防蠹陈醋浆小坛，酸度刚刚调准三分半，正等辰末前交给堂兄蒋承野的水路竹排，发往芸香古籍修复馆修补前朝旧舆图。\n\n眼看日头渐高、距辰末扫街收摊只剩两刻，一名满裤脚咸霜的年轻炼气海客领着一只刚开灵智、脖系素桃木牌的小星鸥急匆匆奔下竹阶。一人一鸥前些日子刚依同心伴生分泉契礼共饮活泉结为同行知交，这趟急着把半箱航海杂具托渡口水票运走，顺手捧出一柄浸过海雾的藕花澄泥提梁温茶壶，想向奉茶铜缸讨一壶滚水给冻得瑟缩的小星鸥暖暖翅尖。谁料小星鸥嗅见豆酱鲜笋汤香扑棱窜上案角，险些把头一口修书醋坛掀翻。\n\n蒋承野反应极快，腰间抽出铜头竹筹棍顺手使一招青竹折叶剑的转腕卸力，贴坛轻托把百斤重坛稳回原处，自己腰畔黑漆袖珍算盘却被绳梢带落，乌木算珠噼里啪啦滚满青石板。蒋清酢一手护稳竹笠、一手盛起半匙温汤安抚湿羽小星鸥，目光却扫见温茶壶藤梁夹缝里滑出半卷潮软海图，上头隐约画着盐晶潮拱浅洞天的退潮红漆水线。辰末收摊锣声将近，拾珠核票、护坛装排与烘图暖鸥三桩急活顿时挤成一团。",
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_north_bamboo_gate_market"
+        ],
+        "npcs": [
+          "npc.dongcang.jiang_qingcu",
+          "archetype.dongcang.m2_res_013"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.baihong_north_bamboo_gate_market",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种北门稳坛烘海图",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "听竹早市灵鸥茶壶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种卯末赶早赴北门听竹剑阶早市喝笋汤时，一只沾霜小星鸥扑上醋摊，蒋承野稳坛震散满地黑漆算珠。",
+        "beats": [
+          "蒋承野一棍卸力护住发往芸香馆的防蠹醋坛，却顾着压坛腾不出手，眼看辰末收摊将至，渡口水票与散落算珠急需清点。",
+          "蒋清酢舀半匙热笋汤稳住受惊小星鸥，顺手接过海客的藕花澄泥提梁温茶壶，发现老藤提梁间夹出一卷受潮盐晶潮拱海图。",
+          "年轻海客既窘迫着替伙伴赔礼、又愁误了早市竹排发船与晴昼烘图的时辰，周边挑山货郎已开始卷起草鞋摊准备让道。"
+        ],
+        "choices": [
+          "俯身帮蒋承野捡齐乌木算珠、核清对缝水票，一起把六口防蠹醋坛稳稳送上渡口竹排。",
+          "接过藕花澄泥提梁温茶壶投进两粒余炭，替海客慢慢烘展盐晶潮拱海图并听他细说退潮水线。",
+          "帮蒋清酢擦净案板、喂温水安抚小星鸥，顺道替登记亭拎桶山泉赚碗热腾腾的豆酱鲜笋汤。",
+          "花四文买双防滑麻草鞋系牢，端着三文笋汤退到石亭边看兄妹俩利落收拾早市残局。"
+        ],
+        "consequence": "搭手相帮可换来蒋清酢多加半勺老竹醋的热汤与蒋承野一句减费拼船准话，还能抄录盐晶潮拱浅洞天的晴昼潮候；旁观吃早点也轻松惬意。",
+        "drift": "若行旅不管此局转身登阶，三季后到了严冬，蒋氏兄妹合力按时把醋坛送达芸香馆，海客也借秋晴重访盐晶潮拱采得海盐琉璃，岁末还特意寄回一盒咸鱼干谢礼。",
+        "portals": [
+          "那只小星鸥怎么扑到醋坛子上去了？",
+          "算珠滚了一地，辰末竹排还赶得上吗？",
+          "提梁温茶壶缝里滑出来的是哪处海图？"
+        ]
+      }
+    },
+    {
+      "id": "event.xihuang.m2_adv_050",
+      "title": "芒种驿坪焊锅校木雀",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.ximen_xingtuo_yizhanping",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种暮色西门星驼驿栈坪，偕分泉小星驼的散修撞裂行沙套锅与报向木雀，商帮管事欲强编磁矿重车，凤承辉补锅，侯松仪校偶护约。",
+      "content_core": "芒种日落余晖染红瑶光城西大拱门，西门星驼驿栈坪上归队星驼低鸣喝水，护商悬赏红榜前围满挑拣边关短差的散修。一名孤身散修牵着一头才开灵智、颈悬素桃木牌的小赤鬃星驼走进修车棚，一人一驼半月前刚照同心伴生分泉契礼结成知交，准备揭榜赶在大暑前护送一批防磁备件去镇岳赤铜补甲巷。偏偏小星驼方才在城外碎石坡受惊蹭岩，把鞍侧那套红石套口行沙炊锅的折片挡沙圈撞歪、铜衬锅盖磕裂一道细缝，连同锅内准备请侯松仪复校的一只胡杨报向木雀也沾了赤磁碎屑。\n\n棚外补锅匠凤承辉推下额头单眼琉璃镜一摸锅底，立时拍腿念叨这么厚实的回炉熟赤铁与暖脉薄铜绝不能丢，拉起皮风箱便要抹灶灰找渗点、焊锡封胡杨琥珀胶。邻棚的侯松仪屈指轻弹木雀干胡杨芯，眉心压出一道浅纹：木雀翼轴已吸进细微磁屑，若不换掉改配无磁薄铜轴套，进了镇岳赤沙岭准报偏方位，可眼下红榜上另一支明早卯时发车的老驼队正急催她的防陷沙橇连杆。\n\n偏巧一名图省事的商帮管事凑上来，嫌修旧锅配铜套磨蹭，鼓动散修弃旧换新，还想把未惯磁矿的小星驼强塞进铁矿重车编队充数。凤承辉死磕旧锅能再扛五年，侯松仪则寸步不让护着无磁规矩与平等契约体面，两棚灯火映着暮色沙尘，人手一时捉襟见肘。",
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.ximen_xingtuo_yizhanping"
+        ],
+        "npcs": [
+          "npc.xihuang.hou_songyi",
+          "archetype.xihuang.m2_res_013"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.ximen_xingtuo_yizhanping",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种驿坪焊锅校木雀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星驼驿坪补锅校偶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种黄昏在西门星驼驿栈坪看护商红榜时，修车棚外风箱呼呼作响，凤承辉捧着磕裂套锅念叨不止，侯松仪正凝眉弹试一只胡杨木雀。",
+        "beats": [
+          "凤承辉灌水抹灶灰寻出红石套口行沙炊锅铜衬盖的细缝，准备连同侯松仪急需的无磁薄铜轴套一块开炉锡焊。",
+          "侯松仪既要替明早卯时发车的老驼队赶完防陷沙橇连杆，又须清净报向木雀里的赤磁铁屑，两头工期在入夜前撞成死结。",
+          "商帮管事催着把新结分泉契的小赤鬃星驼塞进磁铁矿重车队，散修护着伙伴寸步不肯退，红榜下围观驼客议论纷纷。"
+        ],
+        "choices": [
+          "蹲到焊摊旁帮凤承辉拉风箱、揉净行沙炊锅焦渍，助他腾出手立等敲出无磁薄铜轴套。",
+          "轻手替侯松仪清扫木案齿轮细屑、按分寸递圆凿，帮她赶在丑时前装妥沙橇连杆与木雀。",
+          "据分泉契礼与防磁旧例劝退商帮管事，顺手与散修互通前往大暑镇岳赤铜补甲巷的同行路讯。",
+          "牵马到胡杨木槽边歇脚喝盏凉茶，蹲红榜下听老补锅匠一边擦镜片一边评点商帮脾性。"
+        ],
+        "consequence": "搭手帮工可获凤承辉免费焊修随身铜铁杂具与侯松仪一枚防磁胡杨木楔，并接上大暑镇岳赤铜补甲巷的线索；静坐听闲谈亦能摸清西门商帮底细。",
+        "drift": "若行旅转身不管径直入城，三季后到了初春，凤承辉到底连夜焊牢了套锅并替木雀配出薄铜轴套，侯松仪拒了管事无理编队，散修与小星驼大暑前稳妥抵达了补甲巷。",
+        "portals": [
+          "这口行沙套锅才裂一丝，真值得连夜焊补？",
+          "那只胡杨木雀沾了磁屑，进沙岭会指偏路？",
+          "人家刚结分泉契的小星驼，怎能塞进矿车队？"
+        ]
+      }
+    },
+    {
+      "id": "event.nanman.m2_adv_051",
+      "title": "西渠芒种分渣槽与佩兰试篓",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种阴湿将雨，百药城西渠药渣肥田埠因温渣混入烈根起争执，廖青蕈携分格布袋辨毒，穆承业横耙护渠，阶畔另有幼狐候行分泉契礼。",
+      "content_core": "芒种前连日闷湿，申末酉初的百药城西渠药渣肥田埠浮着一层微苦草木热气。全城药肆怕落骤雨，独轮木车一辆接一辆抢着往青石三格收渣槽倾倒温性药渣。古茶园采青管事穆承业摇着平底乌木舟靠拢栈板，船舱码满鲜嫩菜薹与带露野笋，才用长木耙翻开槽底，便闻出甘草陈皮渣里夹着半铲外敷烈根余料。他当即把木耙横在栈板前寸步不让，护住清渠活水与古茶坡根基；赶着交差的药肆学徒焦急辩说晚火催人，眼看双方僵在青石阶上。鉴真行验菌执事廖青蕈蹲在槽边，轻叩左腕空竹节响铃细闻湿气，解下随身的背篓分格避湿布袋，将槽中可疑药渣按寒温干湿拨入四格蓝靛内袋，借袋底佩兰干草的清甜气味隔开串味，一眼分出哪车该装舟沤肥、哪半铲须拉往坡后干石灰窖封埋。渠岸乌木舟篷阴下，一只常随廖青蕈嗅菌的青尾寻菌小狐叼着半枚星蝶空茧壳探头张望，原是它与城里一名厚道药徒已定好趁晚凉在活水阶边行同心伴生分泉契礼，却被槽口喧闹惊得缩回篷后。穆承业船头还捆着一小包待大暑送去织星寨星蝶育茧栖廊的干爽菌曲，正愁雨前走不开身。行旅途经青渠石阶，既可搭手分渣护水，也可促成一桩清静结友，或只讨把野笋看场烟火收尾。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种阴云压低西渠水面，行旅申末行至百药城西渠药渣肥田埠，撞见穆承业横耙拦车、廖青蕈解开分格布袋蹲槽辨渣时，此局已在岸畔展开。",
+        "beats": [
+          "穆承业翻出混在温槽底层的暗褐烈根渣，死守洁水肥田老规拒绝装船，急着返铺收灶的药肆学徒面红耳赤，后面几辆独轮木车堵在栈板口动弹不得。",
+          "廖青蕈抬腕叩响空竹铃，用背篓分格避湿布袋将四处取样分格兜净、借佩兰草气逐一闻定毒温，提出温渣即刻装舟、毒渣分车推往干石灰窖的折中办法。",
+          "渠边争声稍歇，船篷下胆怯的青尾小狐衔着星蝶空茧缓步挪向盛着活泉的竹瓢，穆承业也拎出油布裹紧的菌曲包，张望可有顺路赴星蝶育茧栖廊的游历者。"
+        ],
+        "choices": [
+          "借背篓分格避湿布袋帮廖青蕈分拣混渣，顺手推一趟独轮斗车把挑出的烈根余料送进坡后干石灰窖封土，换来船娘笑赠的露水野笋与验菌门道。",
+          "替穆承业与药肆学徒居中说和，按三格青石槽旧制理顺先验后卸的竹牌次序，并顺手接下把菌曲捎往星蝶育茧栖廊的口信，牵出大暑后续缘由。",
+          "放轻脚步提来素铜灯与竹瓢，陪年轻药徒与青尾寻菌小狐在背风活水石坪平心行完同心伴生分泉契礼，绝不催逼幼兽强立主从。",
+          "袖手靠在乌木舟缆桩边抿口粗茶、剥两根嫩笋听完西渠闹腾，待暮色萤虫飘出水面便自行拍衣回城。"
+        ],
+        "consequence": "不论搭手推车、见证结友还是闲坐听风，西渠都不设门第门槛。帮过廖青蕈与穆承业的行旅会在百药城药农圈落个厚道口碑，大暑赴星蝶育茧栖廊亦添熟路。",
+        "drift": "若行旅转身离去，廖青蕈终究凭分格布袋筛净烈渣并拿自家菌露安抚了学徒，穆承业与药肆重定了申末验渣竹牌；三季后青尾小狐早已与药徒分泉同行，那包菌曲则延至秋晴才补送到栖廊。",
+        "portals": [
+          "西渠埠头喊声起来了，采茶老穆横着木耙拦住药渣车不肯装船。",
+          "廖青蕈蹲在青石槽边拆开四格布袋嗅湿药，腕上竹铃响个不停。",
+          "乌木舟篷下躲着只叼空茧的小狐狸，正探头张望阶上盛泉竹瓢。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_herb_dregs_compost_wharf"
+        ],
+        "npcs": [
+          "npc.nanman.liao_qingxun",
+          "archetype.nanman.m2_res_013"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "西渠芒种分渣槽与佩兰试篓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "西渠药渣换笋",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_052",
+      "title": "暖滩芒种滑石炉与獭滩平换",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_otter_barter_dock",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种寒川融冰撞歪防雾灯柱，暖滩冰獭易鲜渡有外客拿潮枣哄换冰鱼欲套灵獭，任沧盐提滑石炊炉煨汤定场，郭承亭拦滩护规。",
+      "content_core": "北海芒种虽无插秧农忙，寒川上游融开的浮冰却顺支流漂进不冻河湾，清晨撞歪了护渔商社一盏河湾防雾灯柱，连带早市驳船也晚了半个时辰。午后地热尾泉蒸起细白水雾，一只毛色油亮、刚开灵智的玄冥暖玉獭叼着两条银腹冰鱼游上扁平青石滩，原本等着熟面渔童摆上甜枣，却撞上两名初到霜华的外域商客。二人嫌好枣价高，摸出半袋返潮发酸的陈枣想蒙混换鱼，见灵獭拍尾不肯，竟从袖中抽出细麻套绳意欲强抓小兽。栈桥侧磨骨摊主郭承亭左睑还沾着细白骨灰，听见獭鸣急促，立刻放下锉刀与半修的鱼叉骨柄跨步挡在石阶口，冷脸重申暖滩禁欺禁套的坊规。海盐渔姑任沧盐不露半点高境威压，只把刚刮净白盐霜的宽昆布搁回杉木架，提着一只拨开半寸风门的苍雪滑石行旅小炊炉稳稳墩在暖石边，炉上滑石炖锅翻滚着雾泉菌菇鱼骨热汤，咸鲜香气漫过雾岸，既让受惊灵獭缓下戒心，也叫两名外客自惭收手。滩口老石旁，常与这只灵獭共追鱼群的渔家少年捧着洗净竹瓢与手削素桃木牌，眼巴巴盼着灵獭肯饮半瓢活泉、行一桩同心伴生分泉契礼；渡头更有茶客围着滑石炊炉细看鹿角卡扣，打听大暑前后寒梅暖灶茶坊修灶换炭的门路。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种午后雾漫暖滩冰獭易鲜渡，行旅踏上湿润木栈桥，见郭承亭拦住持绳外客、任沧盐拎着热气腾腾的滑石炊炉走近平石滩时，此局已在水雾间展开。",
+        "beats": [
+          "两名生客拿发酸潮枣敷衍换鱼不成，掏出套绳惊得暖玉獭叼鱼退向水沿，郭承亭搁下磨骨锉刀拦在滩口，语气虽不粗暴却寸步不让。",
+          "任沧盐支起苍雪滑石行旅小炊炉煨沸昆布菌鱼汤，借温热炉气与几枚脆甜好枣安抚暖玉獭，又顺口讲明暖滩不冻湾人人共守的平换旧规。",
+          "水雾散开几分，歪斜的防雾灯柱急待扶正以备晚航，渔家少年抱着竹瓢静候灵獭点头结友，茶客则盘问起大暑寒梅暖灶茶坊添置耐火滑石炉的去处。"
+        ],
+        "choices": [
+          "替任沧盐与郭承亭讲透暖滩以甜枣软饼平换鲜鱼、严禁套捕的坊规，递出干净干粮麦饼缓和僵局，顺带搭手扶正河湾防雾灯柱。",
+          "蹲在栈桥边帮任沧盐看顾苍雪滑石行旅小炊炉的风门火候，顺势向郭承亭请教打磨自然蜕骨与虎口试毛刺的细活，并打听大暑寒梅暖灶茶坊的炭讯。",
+          "备两碟清果在温石滩边静作见证，看渔家少年与暖玉獭全凭本心决定是否共饮活泉、互换桃木牌与颈毛行同心伴生分泉契礼。",
+          "袖手坐到暖滩青石边向郭承亭讨半碗滚烫羊骨菌汤暖胃，看灵獭收走甜枣扎进水雾，喝完热汤便沿河湾回城逛市。"
+        ],
+        "consequence": "暖滩渡口素重平淡厚道，行旅无论扶灯、见证结友还是喝碗热汤离开皆无拘束；肯护坊规的过客常得任沧盐赠一包头茬昆布盐霜，大暑赴寒梅暖灶茶坊亦有熟客照应。",
+        "drift": "若行旅袖手离开，任沧盐只几句平实话便令两名外客收起套绳赔礼退去，郭承亭傍晚唤来渔户修直了灯柱；三季后暖玉獭与渔家少年终在秋霜前点头分泉结友，渡口也多了一块木牌写明甜枣换鱼旧矩。",
+        "portals": [
+          "暖滩平石上几只冰獭拍着鱼尾直叫，外地客拿潮枣换鱼闹僵了。",
+          "任沧盐提着苍雪滑石小炊炉走上栈桥，炖锅滚出的鱼汤香透浓雾。",
+          "骨器摊主郭承亭放下锉刀拦在滩口，说谁也不能拿绳套小灵獭。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_otter_barter_dock"
+        ],
+        "npcs": [
+          "npc.beihai.ren_cangyan",
+          "archetype.beihai.m2_res_013"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.shuanghua_otter_barter_dock",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "暖滩芒种滑石炉与獭滩平换",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖滩冰獭换枣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_053",
+      "title": "接引坪夏至霜简与旧伞海信",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.baihong_tenli_dismount_stalls",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至骤雨涌进白虹十里接引坪歇脚摊，船商疑脚夫偷听潮溪灯露玉简扣钱，方知微查冷霜白痕解冤，沈青舟护湿伞，东案老客正送鹤解契。",
+      "content_core": "夏至正午日头正毒，一阵骤雨卷着雷声忽然砸落白虹十里接引坪，御剑客纷纷在青灰界碑内敛芒入鞘，快步钻进竹顶歇脚摊凉棚。逢三六九日，修伞匠沈青舟刚替东竹别院律算女助教方知微支起五色补丁大油伞，南头骡车栈便闹成一团。原是一名外海船商托拼箱骡车捎带一枚青竹霜边留信玉简入城，简中录着大暑朔望夜赴海藻提灯潮汐残湾撇取浮蕾灯露、兑制耐雾桐油的潮信与港钟口诀；船商不知听谁嚼舌，坚称脚夫半道拆听泄了海路密信，死活扣下两箱货钱与骡车脚力。方知微拂去袖口粉笔微尘，左腕黄杨算筹噼啪排开核完运契，随后请众人凑近检看刚抽出阴樟滑套的玉简：冷霜玉皮莹润净白，初听时必凝的一线白霜全然未起，明摆着口信原封未动。偏巧旁边一名性急商客嫌雨水打湿油伞和艾笺，掏出火符便要强烤，沈青舟十指沾着桐油光，立刻收伞护货拦下急火，细声说明未干熟桐油遇火即毁。凉棚最东头避人青石案前，一位鬓霜老游侠正依伴生寿尽解契送别俗，舀山溪水洗净旧草绳印，摆下一碗温粟粥与封进木匣的小铜铃，默默目送随行半生的老驿鹤归山。行旅在棚下避雨，恰好置身算账、护伞、远海潮讯与静默别离的交汇处。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至雷阵雨骤临白虹十里接引坪歇脚摊，行旅入棚躲雨时撞见方知微持霜边玉简验账、沈青舟护伞拦火符，此局便在雨帘与茶香间铺开。",
+        "beats": [
+          "外海船商揪着骡车脚夫不肯结清拼箱散晶，一口咬定玉简里的潮汐残湾灯露口诀已遭偷听，方知微摊开三十六枚黄杨竹筹逐笔核验契约与签印。",
+          "方知微抽出阴樟滑套亮出冷霜玉皮无霜未读的明证，洗清脚夫委屈；同一刻沈青舟急忙护住淋湿的五色补丁油伞，劝退举着火符想急烘伞面与艾笺的躁客。",
+          "雨势转细，脚夫感恩之余顺口聊起大暑朔望夜海藻提灯潮汐残湾三声港钟退舟的旧规，凉棚东角老游侠则轻道珍重，静候老驿鹤步入山雾。"
+        ],
+        "choices": [
+          "帮方知微复核骡车水单并当众说明青竹霜边留信玉简首次唤声起白霜的理路，替脚夫讨回公道脚钱，顺便问清船商所述海藻提灯潮汐残湾的朔望潮窗。",
+          "替沈青舟把湿伞架到通风竹架上阴晾，拦住急火烘烤的商客，花几文请教老竹削骨刷熟桐油与浮蕾灯露耐雾调油的手艺。",
+          "听从伴生送别旧俗放轻步履绕开东头石案，绝不凑近窥探追问，待老驿鹤飞入青岚后再递一碗三文温桑茶给独坐的老游侠。",
+          "袖手在凉棚石凳刮净鞋底泥水，要一粗瓷碗冰镇酸梅汤慢慢喝完，听罢雨声与算筹噼啪，云开便径直迈步进白虹城。"
+        ],
+        "consequence": "无论助方知微定账、帮沈青舟护伞还是独自避雨饮茶，歇脚摊始终仙凡同价。守理搭手者既能结缘东竹别院律算堂，也顺势摸清海藻提灯潮汐残湾的入湾潮窗与港钟。",
+        "drift": "若行旅喝罢茶径直离开，方知微仍凭冷霜无痕逼船商补清运费，沈青舟免费替脚夫修好破伞；三季后老游侠早已云游南下，灯露玉简送入白虹城，翌年大暑又引出新采露艇。",
+        "portals": [
+          "接引坪凉棚避雨吵成一团，方知微正拿一枚青竹玉简核验白霜。",
+          "沈青舟护着刚刷熟桐油的旧伞不让火符烘，说急火一烤整柄报废。",
+          "骡车脚夫念叨着外海潮溪灯露口诀，凉棚东头却静悄悄摆着旧铃。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.baihong_tenli_dismount_stalls"
+        ],
+        "npcs": [
+          "npc.dongcang.fang_zhiwei",
+          "archetype.dongcang.m2_res_014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.baihong_tenli_dismount_stalls",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "接引坪夏至霜简与旧伞海信",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白虹夏至霜简",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_054",
+      "title": "暖玉回廊夏至磁偏与保价契",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.nuanyu_kefu_huilang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至天池北弯暖玉刻符匠作回廊水轮避暑，花青汐带脚夫找赵允衡对账，症结落在失修偏环的测星铜仪，北荫石案老驼客正行解契送别。",
+      "content_core": "夏至西荒白昼漫长酷热，唯有瑶光天池北弯的暖玉刻符匠作回廊挡住烈日，二十余张临窗木案水轮沙沙转动，满廊清凉润玉气。散伙押车女镖伙花青汐发尾三枚旧赤铜边筹叮当乱响，刚把镇岳关返程短镖交卸妥当，便带着三名满脸沙灰的凡人脚夫与一名嘴硬的瓷商冲到东头红柳长案前。原是车队夜过赤磁沙丘，瓷商自带的一具望星浑环测星铜仪读数偏出半格，逼得车队多绕二十里避风沟、晚进城半个时辰；瓷商一口咬定花青汐带路拖沓，不仅拒签保价回执，还扣下后车脚夫的夜班贴钱。瀚海坎儿井水利公所女账房赵允衡唇角带浅烫蜡印，五指在紫铜算盘上急拨核清里程与时辰，又把铜仪拎到窗光下细瞧：轴槽里积满误滴的厚油与板结碱尘，分明是瓷商涉风沙后舍不得花六散晶消磁校环，反把器损推到脚夫头上。赵允衡轻吹红封蜡铜勺浮沫，摆明不肯任人克扣凡人血汗，真闹赖账她腰边短枪篙也不虚设。回廊北侧水阴石案旁，一位退隐老驼客正循伴生寿尽解契送别俗，舀清池水替步履渐沉的老青鬃星驼洗净蹄印，解下伴行十八年的铜铃封进木匣，石案上摆着温软蜜枣粟粥。花青汐核完单还惦记着下趟赶回镇岳老卒滚骨羊汤铺，替老驼客捎去几句旧交口信。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至午后行旅步入天池北弯暖玉刻符匠作回廊避暑磨玉，撞见花青汐拉着扣薪货主在赵允衡长案前对账查验测星铜仪时，此局便已展开。",
+        "beats": [
+          "花青汐为三名被扣夜班贴钱的脚夫寸步不让，把行路水契与延误时辰摊上红柳案，瓷商仍举着望星浑环测星铜仪强辩是镖伙绕远拖时。",
+          "赵允衡拨响紫铜算盘核准沙道里数，请临窗老玉匠同验铜仪金云母窥片与赤磁外环，当场点破轴槽厚油粘碱、久未消磁才是偏道根源。",
+          "瓷商语塞权衡赔付之际，回廊北荫处老驼客温声送别年迈星驼，花青汐趁空整理行囊，寻思下趟返镇岳老卒滚骨羊汤铺顺路核销旧账。"
+        ],
+        "choices": [
+          "帮赵允衡与花青汐核验望星浑环测星铜仪的碱尘厚油与磁偏实录，依保价公契把延误缘由说透，替后车脚夫稳稳追回夜班工钱。",
+          "向临窗刻工借支细羊毫帮着扫净铜仪轴槽，顺势讨教星漠观星校环门道，或在廊角杂摊淘一枚老驼客旧木印加刻避风小铭。",
+          "放轻步子不去惊扰老驼客与老星驼的净手解铃之礼，礼成后替花青汐记下捎往镇岳老卒滚骨羊汤铺的商筹托付。",
+          "袖手倚着红石花窗听水轮磨玉的沙沙水声，买块边角暖玉免工刻两字平安铭，啜盏凉茶便悠然游湖去。"
+        ],
+        "consequence": "无论助公所算清保价账、细究测星铜仪护养还是廊边赏玉避暑，行旅皆进退自如。替凡人脚夫说过公道话的游历者易得赵允衡与花青汐青眼，来日奔赴镇岳老卒滚骨羊汤铺也有实在引路。",
+        "drift": "若行旅袖手离开，赵允衡依旧凭保价公契与偏环实证迫使瓷商足额发薪，花青汐领着脚夫结清工钱离廊；三季后老星驼在天池南坡安然老去，瓷商则老实把铜仪送回望星北巷重校，再不敢赖到镖伙头上。",
+        "portals": [
+          "暖玉回廊东头算盘响得急，花青汐拉着货主在赵允衡案前对账。",
+          "一具望星测星铜仪摊在红柳案上，轴槽厚油粘满碱尘偏了半格。",
+          "回廊北荫石案摆着温粟粥与解下的驼铃，老驼客正静送老星驼。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.nuanyu_kefu_huilang"
+        ],
+        "npcs": [
+          "npc.xihuang.zhao_yunheng",
+          "archetype.xihuang.m2_res_014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.nuanyu_kefu_huilang",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "暖玉回廊夏至磁偏与保价契",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "回廊校环核账",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_055",
+      "title": "药客竹栈夏至哑铃与雨夜温茶",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.baiyao_night_lantern_herb_hostel",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至急雨灌入青鸾挂灯药客竹栈，返潮九格药匣铜铃转哑透出新瘴，萧青砚备温茶分流转诊，潘桐韵封棚拒烤急火，廊角老药农静送灵猿。",
+      "content_core": "夏至夜雾闷热，骤雨顺着青鸾卸兵坪倾泻下来，青鸾挂灯药客竹栈二层吊脚楼檐下的竹编星蝶灯在雨风里暖黄摇晃。两名浑身泥水的采药客背着一口青鸾九格防潮药匣冲上竹阶，衣袖外缘渗着几点淡紫湿斑；才一卸匣合盖，搭扣上的药铜小铃竟转出沉哑闷响。原来二人抄捷径涉过深林暗涧，泥水冲裂了药匣暗榫蜜蜡，格内鲜药返潮捂烂并带出罕见新瘴。夜诊廊灯下的防瘴医萧青砚一见袖斑脸色便沉，先用木诊尺敲桌拦住急着猛灌滚烫醒潮茶的壮汉，交代晾温再饮免耗津液，同时迅速辨瘴填好转诊竹签，叮嘱重瘴须趁夜直送悬壶总阁，断不能窝在通铺拖延。采药客心疼满匣灵根，慌忙冲进后院敞棚，想借漆伞女匠潘桐韵的炭炉强烤烘干药匣；潘桐韵刚因雨夜雾重挂牌封棚停漆，闻言一步挡在阴干七道的桐油伞架前，既拦下急火毁蜜蜡坏漆膜的莽举，又指点应先送底楼通风浅窖摊凉未染毒药格。一楼避雨长廊静角，一位白发老采药人守着热艾汤与一碟蒸熟野栗，按伴生寿尽解契送别俗替满嘴灰须的老嗅药猿洗净腕印、收好旧铜铃，准备明晨送老友归山。萧青砚记完新瘴脉象，正思量明早谁能把这份瘴讯顺道递进萤露蛊医诊棚。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至急雨拍打芭蕉叶，行旅投宿青鸾挂灯药客竹栈时听见九格药匣铜铃闷响、廊下诊尺敲桌与后院护棚争声，此局便在星蝶灯下展开。",
+        "beats": [
+          "返潮的青鸾九格防潮药匣搭扣铜铃哑声示警，萧青砚查出采药客袖口染有深林新瘴，敲尺止住猛灌热茶并立开转诊竹签要求连夜送医。",
+          "采药客舍不得舍弃药匣闯入后院求借急火烘干，潘桐韵依生漆阴干铁律封棚拦人，双方在雨沟积水漫阶的敞棚口僵持不下。",
+          "廊角老药农静静陪老嗅药猿分食最后两颗温热蒸栗，萧青砚则在诊灯下急录新瘴异色，盘算着早市托熟客递往萤露蛊医诊棚预警。"
+        ],
+        "choices": [
+          "帮萧青砚把未返潮的几格鲜药移入底楼青石通风浅窖摊存，劝妥采药客收起侥幸并护送染瘴者持转诊竹签赴悬壶总阁。",
+          "冒雨搭手替潘桐韵清通后院排水竹沟、挪稳阴干漆伞胎，顺势请教九格樟木药匣重刷百花蜜蜡封泥与辨铃听湿的诀窍。",
+          "绕开廊角老药农与老灵猿的安静送别免扰清宁，次日晴晨顺路帮萧青砚把深林新瘴录签捎去萤露蛊医诊棚。",
+          "袖手留在门廊舀一盆热艾汤烫去满脚山泥，慢喝半盏晾温的醒潮茶、围炉烤块红薯听雨，安歇一宿便背囊起程。"
+        ],
+        "consequence": "竹栈行规素来平价宽容，行旅无论分忧转诊、疏沟护漆还是单纯烫脚歇夜都各得其乐。搭过手的过客会收获萧青砚自备的醒潮茶包或潘桐韵修伞暗记，后续行至萤露蛊医诊棚也能接上新瘴线头。",
+        "drift": "若行旅歇宿不管，萧青砚仍劝动采药客连夜转诊脱险，潘桐韵冒雨疏沟保住漆伞；三季后老灵猿早已归山，药匣补蜡重行山路，新瘴风讯则经渡客绕行十余日才传进萤露诊棚。",
+        "portals": [
+          "竹栈廊下那口九格樟木药匣晃着直闷响，铜铃声哑得不对劲。",
+          "萧青砚拿木诊尺敲桌喊慢喝，后院潘桐韵挂牌封棚拦住借火客。",
+          "雨夜廊角摆着温热蒸栗和解下的旧铜铃，老药农正陪老猿话别。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.baiyao_night_lantern_herb_hostel"
+        ],
+        "npcs": [
+          "npc.nanman.pan_tongyun",
+          "archetype.nanman.m2_res_014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.baiyao_night_lantern_herb_hostel",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "药客竹栈夏至哑铃与雨夜温茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "竹栈雨夜药匣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_056",
+      "title": "早点巷夏至脆冰讯与蜡麻囊",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.shuanghua_frozen_pear_oat_lane",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至长昼晒空寒川冰底，梅青微赶赴冻梨暖粥早点巷向苏寒啸报冻情，遇运冰客抢抄脆道且烤近蜡麻行囊，巷尾老卒正摆暖粥送别老狐。",
+      "content_core": "北海夏至日影斜长，连日日光把霜华城外寒川东弯的冰面晒出暗藏空腔。黎明铜灶初开，短拱石板的冻梨暖粥早点巷飘出浓稠苍雪赤霜燕麦粥香，采冰女工梅青微寅时跺冰辨出脆层、立完红柳拦桩后快步进巷，先替独居阿婆打完热粥，转身就向坐于迎风门角的太微雪宫巡山大长老苏寒啸报备冻情。话音未落，两名赶着送货的商坊运冰伙计大步抢进石巷，靴底冰碴未在门槛外跺净便挤占长凳，还满不在乎地嫌东弯官道绕远，扬言背着新置的冻港蜡麻防雪行囊不怕寒湿，偏要趁早硬抄脆冰近路；其中一人更顺手把浸满寒脂星蜡的厚麻行囊靠在了滚烫大铜灶壁边烘潮。梅青微把大冰锯往青石地一墩厉声拦人，既怕冰裂陷车也惜货损；眉梢结着白霜的苏寒啸不动怒气，只以腰间青铜听管轻叩木框，淡淡点明寒川冰裂牵动东渠分温石阀水压，且星蜡行囊贴火猛烤不出半刻便要化蜡报废。巷尾僻静长凳上，一位退下冰道的白须老卒正循伴生寿尽解契送别俗，把掌柜多添了赤霜果干的温粥和捂软的黑皮冻梨推到毛色泛灰的老雪狐面前，静静收起旧木牌。梅青微行囊暗袋里还夹着一卷受潮的旧冰志，正愁抽不出空捎去梅烟防蛀熏书馆熏燥存档。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至晨雾漫过冻梨暖粥早点巷，行旅来喝头锅燕麦粥时撞见梅青微墩锯拦下抢道运冰客、苏寒啸轻叩铜管示警，此局便在粥香里展开。",
+        "beats": [
+          "梅青微刚向苏寒啸报完寒川东弯冰底空腔，两名抢道运冰伙计便踩着满靴冰碴冲进巷口，嚷着凭蜡麻行囊护货也要硬抄脆冰近路。",
+          "苏寒啸提醒门外跺雪旧矩并点破紧靠铜灶的冻港蜡麻防雪行囊即将化蜡，梅青微趁势把行囊挪开火壁，当众讲明脆冰踏空连累地热暗渠的凶险。",
+          "巷口风波缓下，巷尾老卒低声与年迈雪狐话别，梅青微则翻出受潮旧冰志，念叨着不知哪位路客肯顺手捎往梅烟防蛀熏书馆防蛀。"
+        ],
+        "choices": [
+          "赶在星蜡融化前挪开冻港蜡麻防雪行囊，帮梅青微劝住冒进的运冰伙计，顺势向苏寒啸请教踏雪听冰空实与地热暖脉的门道。",
+          "帮梅青微端粥给巷口阿婆，接下替她把受潮旧冰志带往梅烟防蛀熏书馆的托付，牵出书馆熏书校盘的后续缘由。",
+          "守着伴生送别规矩静步避开巷尾长凳不加窥问，只悄悄在掌柜木案多留三文钱，请掌柜替老卒再添两个热葱油麦饼。",
+          "袖手寻张避风长木凳坐下，花三文端碗赤霜燕麦暖粥配一颗冰甜黑皮冻梨慢慢品完，听罢北境夏至冰讯便起身逛街。"
+        ],
+        "consequence": "早点巷三文热粥仙凡同桌，行旅无论出手劝止、捎送冰志还是独享暖粥皆随本心。踏实护规的过客易入冷面热肠的苏寒啸眼底，后续踏入梅烟防蛀熏书馆也有熟人口讯可循。",
+        "drift": "若行旅吃完早点径自走开，苏寒啸辰时即带阵社封定东弯险冰，两名伙计后怕改道并回阁重烫星蜡；三季后老雪狐已安然归林，那卷旧冰志则由苏寒啸巡山顺手交进熏书馆。",
+        "portals": [
+          "早点巷口大冰锯墩得砰砰响，梅青微拦住抢抄脆冰道的运冰伙计。",
+          "苏寒啸坐在迎风门角敲青铜听管，提醒灶边那只蜡麻行囊快化蜡了。",
+          "巷尾木凳静摆着热燕麦粥和捂软冻梨，老卒正陪白须雪狐道别。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.shuanghua_frozen_pear_oat_lane"
+        ],
+        "npcs": [
+          "npc.beihai.su_hanxiao",
+          "archetype.beihai.m2_res_014"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.shuanghua_frozen_pear_oat_lane",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "早点巷夏至脆冰讯与蜡麻囊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "冻梨巷报冰讯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_057",
+      "title": "九孔闸小暑拓碑与桐油传灯",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.canglan_nine_sluice_watergate",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小暑早汛前解石青抢拓九孔分水闸口水位古碑，严拦一对返航道侣碑侧刻名，韩承雪借桐油防风提灯劝改传灯合卺，船舱另藏东溟银砂讯。",
+      "content_core": "小暑湿风贴着沧澜南港掠过，九孔分水闸口的青铜绞盘吱呀起落，几具清淤木蟹刚收拢回北栈避汛。趁着早汛未漫石阶，浮桥踏排竹剑社刻工女修解石青在闸东青砖棚前铺稳七分润的宣纸，准备抢拓八十年前老闸夫一凿一锤记下的暗礁水位古碑。不料闸东停靠的一条乌篷小艇跳下一对刚从东溟潮信海市返航的年轻筑基道侣：二人历经海雾同行情意相投，正打算今夜借一盏耐横风的苇湾桐油防风提灯行一场简素的道侣传灯分焰合卺礼，男修却一时兴起摸出刻刀，想把两人的名姓添刻到百年水文碑侧作长久记号。解石青铁锤背轻叩青石，冷声斥回法器，言明这行古字关乎千镜水坊性命、绝不容私刻乱纹。守在闸东红漆糖担后的凡人小贩韩承雪正盯着青皮灵蔗糖锅细泡，火候寸步不让，嘴上却笑呵呵圆场，拎起两盏双层旋风烟帽的苇湾桐油防风提灯递给这对小侣，道破传灯合卺贵在互引灯芯、各自挺立，何必动人家百年护闸碑。小侣羞愧收刀，敞开船舱取出半袋自东溟汐银浅滩残垣小境淘得的亮细汐银砂赔礼兼寻人试墨，还顺带聊起初二十七小潮见白旗即退的浅滩门道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑汛风初起，行旅路过九孔分水闸口候渡时撞见解石青严拦道侣刻碑、韩承雪守着糖锅递出桐油防风提灯劝和，此局便在闸水声中铺开。",
+        "beats": [
+          "年轻筑基男修误把闸东水位古碑当成寻常纪游石刻，掏刀留名被解石青铁锤叩石当场拦住，宣纸在湿风里被吹得哗哗翻卷。",
+          "韩承雪守稳蔗糖锅细泡不肯急出软糖，顺手推出两盏苇湾桐油防风提灯，几句家常话点透道侣传灯分焰合卺礼不重排场、唯重互护后背的真意。",
+          "小侣惭愧赔罪并搬出半袋亮细汐银砂，既有心请熟人见证今夜江风传灯，也愿同懂行的过客细聊汐银浅滩残垣小境小潮淘砂与研墨规矩。"
+        ],
+        "choices": [
+          "替解石青压稳防风草帘与湿宣纸，等潮气收至七分共拓乌金水志，顺带听她讲清九孔闸分流与历代闸夫护汛的旧事。",
+          "顺着韩承雪的话头替年轻道侣备好清茶粗点，在闸东石棚前见证二人以苇湾桐油防风提灯互引灯芯、互赠旧物行传灯合卺礼。",
+          "与小侣闲聊东溟汐银浅滩残垣小境初二十七小潮平水窗与防水符墨调法，顺便请韩承雪替候闸船户代写一封双折冷茶回音鹤符家书。",
+          "袖手靠在红漆糖担旁耐心等足半息火候，买一只脆亮糖鹤含在嘴里，看楼船乌篷摇铃过闸，风定便自往水坊逛去。"
+        ],
+        "consequence": "闸口船来船往皆按先后摇铃，行旅拓碑、证礼、问潮或含糖看水全凭自在。助解石青护碑者易得她指点金石拓艺，结识返航道侣更能顺理成章摸准东溟汐银浅滩残垣小境的登洲时辰与避险白旗。",
+        "drift": "若行旅含糖径去，解石青独自压石拓成水志存棚，那对道侣经韩承雪点醒诚心赔礼；三季后二人早已于秋分捧桐油风灯成素礼，船中汐银砂调成的防水墨还替闸亭撑过秋雨。",
+        "portals": [
+          "九孔闸东石棚前吵起来了，解石青正严拦一对想在古水碑刻字的道侣。",
+          "糖画老汉韩承雪守着蔗糖锅不肯早出勺，手里还拎着两盏桐油风灯。",
+          "乌篷船头摆着半袋亮闪闪的东溟银砂，船主正打听传灯分焰的老规矩。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.canglan_nine_sluice_watergate"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_shiqing",
+          "archetype.dongcang.m2_res_015"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.canglan_nine_sluice_watergate",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "九孔闸小暑拓碑与桐油传灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "九孔闸口风灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_058",
+      "title": "筹坊街小暑测风雀与三叠帆",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_nanshi_changjie",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小暑镇岳瓮城南市筹坊街热风切变，测风铜雀连啄预警黑风，孙素帆抢补三叠主帆，方承康扣湿沙重磅护明账，骑楼小辈正询传灯素礼。",
+      "content_core": "小暑午后镇岳关外热风燥卷，镇岳瓮城南市筹坊街的青石板晒得发烫，铁杆公磅棚下正聚着赶在黑风前结筹的矿车与沙船客。一名赤砂矿商急着把六筐丹霞原矿过秤折成赤铜边筹，口口声声要回去替家中子侄大摆阔气订亲酒，偏嫌公磅记账员方承康死板非要抖净筐底湿红沙复秤，两人在叮当晃动的大铁杆秤下脸红脖子粗。斜对面素帆修篷针线棚檐口，一只夹在护粮沙船桅杆上的神火千机测风铜雀忽然翼羽折角、急促低头连啄三下，细脆铜响瞬间盖过人声：关外地平线已起侧风切变，不出两刻便是贴地干黑风。补帆女修孙素帆双掌刚按过一面主帆，听出经纬暗裂三寸，闻警立刻穿引涂蜡粗麻线与黄铜顶针抢缝三叠锁风衬布，免得护粮沙船在封道风口扯裂主帆。矿商那对性子耿直的小辈趁乱躲进骑楼避风，悄悄拉住孙素帆打听道侣传灯分焰合卺礼的简素仪轨，直言不愿长辈借订亲攀比彩礼，只想用旧风灯与磨圆旧物平实定约。眼看风沙卷进南门，一名抢卸矿筐的凡人脚夫失脚闪了腰胯，方承康忙着拎出井水冷镇的渠南蜜瓜清酿压暑，高声念叨须赶紧扶人去镇岳接骨正伤医馆热敷火玉石。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑午后热风刮过镇岳瓮城南市筹坊街，行旅闻见测风铜雀急啄三响、铁杆公磅棚争执骤起而孙素帆急穿蜡线时，此局已在骑楼下展开。",
+        "beats": [
+          "神火千机测风铜雀翼羽折角急啄示警黑风将至，孙素帆按布辨出三寸暗裂，急需在鸣钟封道前给护粮沙船抢锁三叠防风帆边。",
+          "公磅棚下矿商急着折筹办奢靡喜宴，拒抖筐底湿红沙，方承康扛着铁杆秤寸步不让护住南市明账，骑楼下矿商小辈却私下向孙素帆讨教传灯素礼。",
+          "黑风前锋卷着砂砾扑进街口，卸货脚夫不慎扭伤腰胯，方承康分出井桶冰瓜酿稳住人心，急寻得空之人搭手把伤者送往镇岳接骨正伤医馆。"
+        ],
+        "choices": [
+          "替孙素帆拉平帆布、递上三棱补帆钢针与松油润轴膏，赶在黑风封道前补牢主帆并替测风铜雀校轴，顺带识得她按布听裂的手艺。",
+          "帮方承康压住公磅棚矿筐抖干湿沙、照实核清赤铜边筹，并借机替那对小辈向固执矿商说明传灯分焰合卺礼屏绝攀比彩礼的厚道旧俗。",
+          "搭手扶起闪腰脚夫稳步送往镇岳接骨正伤医馆热敷正伤，既免风沙耽误医治，也顺势接通医馆与边关守卒的人情脉络。",
+          "袖手退进赤砖骑楼遮风处，向方承康讨碗井水冰镇的蜜瓜清酿解暑，仰头看看育孤木牌墙新登账目，等黑风歇息再自行出关。"
+        ],
+        "consequence": "黑风封道时骑楼历来敞门分热姜汤，行旅帮补帆、护公秤、送伤夫或静避风沙皆顺情合礼。风前搭手者常得孙素帆赠防风蜡线或方承康提点行市，往镇岳医馆亦多熟面。",
+        "drift": "若行旅躲罢黑风径自离去，一刻后黑风果真扑城，骑楼敞门分了半夜热姜汤；孙素帆抢补主帆又匿捐两成添冬布，方承康抖沙重秤，三季后矿商终松口任小辈简办传灯亲事。",
+        "portals": [
+          "筹坊街沙船杆上的测风铜雀猛啄三下，孙素帆抓起蜡线抢补主帆。",
+          "公磅棚下铁秤叮当直晃，方承康揪着矿商非要把筐底湿红沙抖净。",
+          "赤砖骑楼里一对小辈正打听传灯合卺旧礼，不肯按老规铺张彩礼。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_nanshi_changjie"
+        ],
+        "npcs": [
+          "npc.xihuang.sun_sufan",
+          "archetype.xihuang.m2_res_015"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_nanshi_changjie",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "筹坊街小暑测风雀与三叠帆",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南市铜雀测风",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_059",
+      "title": "晒布坡小暑抚桐琴与护蓝堰",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_indigo_batik_slope",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小暑烈日下靛蓝蜡染晒布坡骤起暑雷，外客倾残蜡遭尹承信拦阻，喧声惊动幼玄象逼近陶缸，熊岳岚拍耳稳兽，竹桥折腰桐琴适时待响。",
+      "content_core": "小暑正午日色炽亮，织星寨西侧靛蓝蜡染晒布坡上百丈深蓝灵布迎着南风翻涌，七级青石台间漫着蓝靛草发酵的微酸青气与蜂蜡甜香。天际忽然压下一片墨青暑雷云，坡脚却先起争执：一名来订避瘴锦披的外客洗笔图省事，提着残蜡污水便往石堰清沟里倒。花鼓摊修鼓皮匠尹承信左耳牛角音叉坠直晃，当即敲响鼓槌横身拦住，守着石堰清水寸步不让。高声争辩恰撞上头顶一声闷雷，惊得随青桑补木药蚕堂大护法熊岳岚巡林补木皮归来、正在竹桥浅涧饮水的丈高幼玄象烦躁扬鼻，沉重四蹄直往第三级蓝靛陶缸台与刚绷紧新牛皮的一排花鼓挪去。熊岳岚手握无刺圆头赤铜象钩沉稳轻拍象耳发出笃笃沉响，暂且挡在缸台前不令伤人，却也腾不出手抢收百竿晾布。竹桥畔恰有一名九歌采风乐客卸下背囊中的九歌生漆折腰桐琴，这床荫窖七漆、张挂星茧丝弦的旅途古琴不惧湿雷跑音，若以温和山谣轻拂合上尹承信花鼓慢拍，极易安抚幼象焦躁；惟须切记万不可夹带半分杀念音攻，否则琴弦自断反增惊扰。坡顶草檐下，一对相知多年的蚕坡年轻弟子正洗净双手执铜蜡刀互绘星蝶方巾，备作道侣传灯分焰合卺礼的随身旧物，原定雨收后还去竹筒青李酿酒窖打两筒新酿，此刻也急着过来帮染娘收布。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑午雷将落，行旅登织星寨西侧靛蓝蜡染晒布坡观染布时，撞见尹承信敲槌护清沟、幼玄象受惊逼近蓝靛陶缸而熊岳岚拍耳稳兽，此局随之铺开。",
+        "beats": [
+          "外客欲向石堰清溪倾倒残蜡污水被尹承信持槌拦下，争嚷撞上头顶暑雷，惊动浅涧歇脚的幼玄象低鸣迈向陶缸台与花鼓摊。",
+          "熊岳岚以圆头赤铜象钩稳拍象耳护住染缸与路客，竹桥边九歌采风乐客解开九歌生漆折腰桐琴布囊，寻懂音律或节拍者共抚温和山谣定兽心神。",
+          "热风夹着大滴雨点砸落晒布坡，百竿蓝靛灵布急需抢收，坡顶那对筹备传灯合卺礼的蚕坡弟子也拎着刚绘好的星蝶方巾与蓝靛斗笠赶下石阶。"
+        ],
+        "choices": [
+          "接过或协助拨响九歌生漆折腰桐琴，奏一曲清润平缓的山谣呼应熊岳岚的铜钩节拍与尹承信鼓点，在骤雨落前安抚幼玄象归步浅涧。",
+          "帮尹承信妥善处置残蜡污桶、守住石堰清流，再同染娘与蚕坡弟子抢收百竿靛蓝晾布并借戴防露斗笠，换听花鼓绷皮与蓝靛固色手艺。",
+          "雨势歇后回坡顶草檐洗净双手执铜蜡刀试绘星蝶手帕，向那对准备传灯分焰合卺礼的弟子道声喜，并顺路打听竹筒青李酿酒窖开窖行情。",
+          "袖手留在坡顶草檐下端碗清凉蓝草茶避雨，静听桐琴鼓声与雷雨过后的山风掀布，雨住便自行沿竹桥逛去。"
+        ],
+        "consequence": "晒布坡讲究惜水净手、和气待客，行旅抚琴稳兽、抢收蓝布或檐下品茶各有滋味。护过石堰与幼象的过客能得熊岳岚与尹承信真心以礼相交，顺步去竹筒青李酿酒窖也能接上山寨果酿佳话。",
+        "drift": "若行旅只管檐下避雨，熊岳岚凭驯象老法稳住幼象，尹承信借出防露斗笠抢收大半晴布，外客愧服清渠；三季后乐客把此事谱成新谣献馆，蚕坡道侣也提着青李酿在秋分分焰成礼。",
+        "portals": [
+          "晒布坡头暑雷滚近，受惊幼玄象踏在陶缸边，熊岳岚正轻拍象耳。",
+          "修鼓匠尹承信敲槌拦住倒残蜡的客，嚷着绝不能污了石堰清溪。",
+          "竹桥边有人解开九歌折腰桐琴试弦，说清润山谣最能稳住象群。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_indigo_batik_slope"
+        ],
+        "npcs": [
+          "npc.nanman.xiong_yuelan",
+          "archetype.nanman.m2_res_015"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_indigo_batik_slope",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "晒布坡小暑抚桐琴与护蓝堰",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒布坡桐琴鼓",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_060",
+      "title": "石阶市小暑浮灯与犬驿暖粥",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.taiwei_foothill_snow_market",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小暑融雪湿雾漫过太微外山雪镇石阶市，生客御风入镇还欲拿沸水直冲霜晶浮灯药盆，何滨海顿棍正旧规，盛承院护裂爪雪犬，棚下挑夫请证传灯。",
+      "content_core": "北海小暑昼暖夜湿，九百级蓝冰阶融下的细雪水浸润着太微外山雪镇石阶市，地底滑石暖沟蒸出淡淡白雾，檐下铜铃随风脆响。破冰船主何滨海刚自鲲鹏渡卸完盐烤海青鱼骨与温脉青苔靴垫，正守在炭火茶棚核对街口雪讯木牌常价；北口雪犬驿站里，喂食员盛承院接下一队跑完长雪路的白眉挽橇犬，忙着拌温鱼骨粥、给几只磨裂肉垫的雪犬洗爪涂海豹脂。木盆温药水里稳稳漂着一盏霜晶药汤浮水暖灯，冰晶石莲壁正透出澄亮琥珀光，示明水温不烫不凉、最宜舒缓刚卸套仍在喘热气的雪犬。不料两名赶着上山赴约的外域年轻修士贴着蓝冰阶御风掠进长街，擦着挑夫肩头险些惊翻冰筐，又嫌邮橇换犬耽误行程，其中一人拎起茶炉上的滚沸大壶便要往药盆里直冲催暖。沸水直泼灯壁必炸冰晶细纹，更会烫伤裂爪雪犬，盛承院抄着大木勺急声护盆；何滨海已拔出领间玄铁撬棍往滑石暖墩重重一顿，浑厚嗓门震住街雾，却不摆元婴架子，只厉声重申石阶市落剑步行、护生不插队的三条老规，转手掰下炭炉刚烤好的海青鱼肥腹邀二人坐下听理。茶棚檐下，一对并肩跑完三年冰阶的年轻挑夫捧着两盏旧素灯与新修厚毛靴，腼腆请何滨海见证一场道侣传灯分焰合卺礼，也聊起上方蓝冰阶挑夫歇脚寮的补靴风讯。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小暑暮雾笼住太微外山雪镇石阶市，行旅踏青石梯街上行，见何滨海玄铁撬棍顿地喝止御风生客、盛承院急护浮灯药盆时，此局已在北口铺开。",
+        "beats": [
+          "两名急赶山路的生客违规贴街御风，还拎起滚沸茶壶欲往浸着霜晶药汤浮水暖灯的犬爪药盆直冲，险些激裂冰晶灯壁并烫伤刚卸套的白眉犬。",
+          "何滨海顿棍喝令落剑步行并讲明雪镇三条旧规，盛承院顺势指着灯壁澄亮琥珀光说明辨温护犬之理，炭炉烤鱼香渐渐化开了街口剑拔弩张。",
+          "两名生客羞愧收剑帮搬温水之际，茶棚下那对年轻冰阶挑夫轻声捧出两盏旧素灯，请何滨海与过客见证传灯合卺，并谈及蓝冰阶挑夫歇脚寮的歇脚门路。"
+        ],
+        "choices": [
+          "抢步挡住滚沸茶壶护住霜晶药汤浮水暖灯，帮盛承院依灯壁雾色校好温水，给裂爪白眉犬轻涂海豹脂并听记北坡邮橇雪讯。",
+          "帮何滨海向初来北境的修士说清雪镇落剑步行与封谷不抬价的旧约，接过温脉青苔靴垫围炉吃块盐烤海青鱼，结交破冰老舵主。",
+          "随何滨海同坐炭火茶棚，以粗茶素祝辞见证那对挑夫道侣互引灯芯、互赠旧物，顺势领了口信沿九百蓝冰阶探访蓝冰阶挑夫歇脚寮。",
+          "袖手坐到五十步一设的滑石暖墩上歇喘，啃块脆皮雪麦饼配热松炭茶，抄下街口炭笔雪讯榜便自按脚程去留。"
+        ],
+        "consequence": "石阶市不属一宗私产、全凭众人守规成暖，行旅护灯照犬、说理吃鱼、证灯道喜或暖墩歇脚皆自如安稳。肯惜犬守规的游历者易得何滨海与盛承院好感，登往蓝冰阶挑夫歇脚寮亦多照应。",
+        "drift": "若行旅喝罢热茶径去，何滨海几句硬实话便令两名生客服气赔礼并帮换温水，霜晶浮灯安然无恙；三季后白眉犬照旧稳跑邮路，挑夫道侣则在秋分互引素灯、于歇脚寮摆酒庆喜。",
+        "portals": [
+          "雪镇石阶市北口吵起来了，有人拎着滚沸茶壶要往浮灯药盆里倒。",
+          "何滨海一记玄铁撬棍顿在暖墩上，喝住贴着挑夫御风进镇的生客。",
+          "炭火茶棚下两盏旧素灯摆在一处，年轻挑夫正请老舵主做个见证。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.taiwei_foothill_snow_market"
+        ],
+        "npcs": [
+          "npc.beihai.he_binhai",
+          "archetype.beihai.m2_res_015"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.taiwei_foothill_snow_market",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "石阶市小暑浮灯与犬驿暖粥",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雪镇浮灯护犬",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_061",
+      "title": "大暑坞坡潮卷与封泥梅罐之争",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.lingbo_cloudship_drydock",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "大暑凌波云舟修坞赶修秋航龙骨，归航测绘艇险将洗舱桐油水泼向酱园东坡，吴沧漪与杨青歌拦人查扣时，松烟避潮行卷布袋滚出外海潮井拓卷与三季试心青梅罐。",
+      "content_core": "大暑午后暑气笼住凌波云舟修坞十二丈悬空松木船架，红松木屑与桐油气混着热风掠过下水坡。东侧石院外，老酱园管事杨青歌刚替过路船工备满厚胎灰陶缸的冷浸荷蔗凉茶，便撞见一艘自外海归航的测绘小艇图快图便，要把半桶浑浊洗舱桐油水顺坡倒进泄水浅沟。杨青歌拎起铜缸匙串当场拦阻，东下水坡渔政木棚里的女渔政吴沧漪也提着涂满扶风松珀蜡的竹筹尺大步赶来，两人一前一后把毛躁船主截在青石排水坎前。推搡间，船主腰间挎着的松烟避潮行卷布袋脱手滚落石阶，多亏松蜡双针滚边锁住潮气，主格里那卷墨迹犹新的外海听涛石管潮井水文潮尺拓影竟丝毫未浸湿，中格却滚出一只封着黄泥的小青梅罐与半支未刻名素梨木签。盘问之下才知，这船主与检榫堂一位随舟巡榫客照三季同行试心定约俗定下磨合之约，今夏刚近第二季尾声，他急于交出潮井拓影腾出十日去赴约，一时失了分寸才乱倾脏水。杨青歌护着二十八口老酱缸与东坡净水，执意罚他疏通暗渠并搬压菜石三日；吴沧漪核过浅湾鱼苗未受污，既不肯纵容排污旧忌，又眼热这份可佐沧澜秋汛测候的潮井水文拓本，一时两难权衡。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑午后行旅登临凌波云舟修坞东下水坡，在老酱园荷蔗凉茶缸旁歇脚避暑，正逢洗舱浑水泼向排水坎引发拦阻争执时，此局顺势铺开。",
+        "beats": [
+          "杨青歌按住石渠闸板喝停倾倒桐油水的测绘船主，吴沧漪抽竹筹尺探验坡下水色，确认污液尚未泄入沧澜河口鱼苗浅湾。",
+          "船主慌忙辩解时松烟避潮行卷布袋滑落石阶，蜡线封缝护住了外海听涛石管潮井水文拓影，却让油纸格里的试心素梨木签与封泥青梅罐一并滚出。",
+          "船主坦承急着赶赴与巡榫客的三季同行试心之约，杨青歌仍坚持按规矩罚其清淤，吴沧漪则端详潮井拓影，思量如何公道折中又不耽人守约。"
+        ],
+        "choices": [
+          "出面帮吴沧漪与杨青歌拟个实诚折中：让船主认罚清淤半日并抄录一份潮井水文拓影贴示渔政棚，既守河岸净规又不误其赴约。",
+          "趁着布袋晾干的工夫，向船主与吴沧漪细问外海听涛石管潮井残境的平潮清音窗口与竹刮清藤壶门道，顺手记下潮尺刻线要点。",
+          "帮船主把素梨木签与青梅罐重新归进松烟布袋中格，顺路往鲁班星尺检榫堂替他给那位巡榫客捎句迟到半日的坦诚口信。",
+          "投两文铜钱在杨青歌外廊陶缸舀碗冷浸荷蔗凉茶，坐阴凉石墩上小口顺气听热闹，不替任何一方拿主意。"
+        ],
+        "consequence": "无论行旅居中调停、追问外海潮井门道还是饮茶袖手，修坞严禁排污的老规矩皆纹丝不动；搭过手者既得吴沧漪与杨青歌青眼，也能带走关于听涛石管潮井残境的准信。",
+        "drift": "若行旅转身离去，船主自知理亏，老老实实替杨青歌疏通东坡暗渠并抄交潮井拓本，虽迟了两日私约，检榫堂巡榫客反赞他认罚爽利，三季后谷雨重逢仍启开青梅罐刻名定约。",
+        "portals": [
+          "酱园凉茶缸边吵起来了，吴渔政拿竹筹尺截住了乱倒桐油水的船主。",
+          "修坞下水坡滚出只松烟布袋，里头掉出外海潮井拓卷和青梅罐。",
+          "听人说检榫堂有对试心定约的小年轻，大暑天差点因半桶脏水误约。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.lingbo_cloudship_drydock"
+        ],
+        "npcs": [
+          "npc.dongcang.wu_cangyi",
+          "archetype.dongcang.m2_res_016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.lingbo_cloudship_drydock",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "大暑坞坡潮卷与封泥梅罐之争",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "修坞避潮卷袋",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_062",
+      "title": "大暑补甲巷听锤辨焊与木签旧约",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_zhanjia_xiubuxiang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "大暑镇岳赤铜补甲巷燥风扑炉，俞青竹拒装可疑沙船旧铜箍，船东亮丹霞黑曜试金鉴板对质，盲眼女琴师孔清徽拨弦合叩震出拼焊暗裂，牵出舵手三季试心赶期隐情。",
+      "content_core": "大暑烈日烘烤着镇岳关东暖石墙，赤铜补甲巷七座矮煤炉灶热浪翻涌，青石冷淬水槽水面浮满细碎赤磁砂铁。巷尾木棚里，补桅女木匠俞青竹正给一艘沙船削斜接双燕尾榫，拆检旧桅根赤铜套箍时却冷脸停斧，断定这截套箍乃后世拼焊凑数的次料，走入黑风沙海不出三十里便要崩裂。急于出漠的船东心疼工期，当场拍出一块丹霞黑曜试金鉴板与袖珍叩音铜锤，叫板要当面划砂听锤断是非。邻院暖石耳房的盲眼女琴师孔清徽拄杖闻声步出，双目虽覆烟灰粗纱带，耳力却清澈入微；她请俞青竹拿小铜锤贴鉴板轻叩套箍边缘，自己抬指拨响怀中老沙枣木七弦琴中弦，清音与锤响相叠，立时震出一缕藏不住的发涩暗裂闷声。孔清徽指腹顺套箍内槽慢摩，竟又摸出半行风化边关旧铸铭，同时看出船东身旁年轻舵手腰间露出的素梨木签。原来舵手与烽燧坡脚换班茶棚那边一位制毡姑娘立了三季同行试心定约俗，怕耽误归期失了第三季启罐重逢，才悄悄劝船东拿低价二手套箍应付过关。俞青竹死守榫紧料实的铁规，船东骑虎难下，孔清徽则掂出这批旧铜铭与神火百炼坊流散边关的炉料相干，须送往烽燧坡脚茶棚请老熔炉匠掌眼回火。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑晌午行旅穿过镇岳赤铜补甲巷避晒讨水，在巷尾木棚撞见船东举着丹霞黑曜试金鉴板与俞青竹争执套箍真伪时，此局便已展开。",
+        "beats": [
+          "俞青竹以胡杨木尺指着断桅茬口拒装拼焊旧铜箍，船东不服耽误商期，亮出丹霞黑曜试金鉴板与袖珍铜锤要求当场试音验成色。",
+          "孔清徽步出耳房，让铜锤贴黑曜鉴板轻叩并拨响七弦琴中弦共振，一击识破暗裂拼焊，指腹还摩挲出套箍内壁的边关旧炉铸铭。",
+          "年轻舵手自知瞒不住，掏出素梨木签道明急赶三季试心约期的苦衷，场中工期、安危与旧铭溯源三股纠葛一时悬而未决。"
+        ],
+        "choices": [
+          "帮俞青竹按黑曜鉴板粉痕与单弦涩音标清裂口，劝服船东宁肯多等三日也要换真箍，并安慰舵手平安归帆才最对得起三季试心约。",
+          "接下孔清徽的托付，记清套箍旧铸铭纹样，顺路将这截残箍与口信带去烽燧坡脚换班茶棚请熟识熔炉大匠严赤锋验料回火。",
+          "留在补桅木棚替俞青竹递木楔、听孔清徽细讲单弦听甲与指腹读风化碑文的法门，换一笔实在的器物辨伤见识。",
+          "靠在巷口阴凉墙根讨口白峰驼绒水袋凉水，静听琴弦脆响与铁锤叮当，看完船东低头认栽便起身走街。"
+        ],
+        "consequence": "守住真料底线者会赢得俞青竹的木匠实惠与孔清徽的清音点拨；愿代送残箍与铭讯者，可顺势牵入烽燧坡脚换班茶棚后续的炉料风波，旁观亦无半点折损。",
+        "drift": "若行旅不曾插手，俞青竹硬顶催促扣留沙船三日重打真箍，船东出漠遇大风沙毫发无损后特地提酒赔礼；残箍由驼商辗转送往茶棚，舵手迟归五日反因重稳护命赢得姑娘笑启青梅罐。",
+        "portals": [
+          "补甲巷尾吵得热闹，船东拍出黑曜试金鉴板和俞木匠较劲呢。",
+          "孔琴师拨了一记中弦配小铜锤，当场震出沙船铜箍里藏的拼焊暗裂。",
+          "有个沙船舵手藏着素梨木签急着赶试心约，差点拿次铜箍凑合出漠。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_zhanjia_xiubuxiang"
+        ],
+        "npcs": [
+          "npc.xihuang.kong_qinghui",
+          "archetype.xihuang.m2_res_016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_zhanjia_xiubuxiang",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "大暑补甲巷听锤辨焊与木签旧约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "补甲巷试金听弦",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_063",
+      "title": "大暑栖廊宫音定蝶与潮囊验香",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_cocoon_nursery_gallery",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "大暑骤雨惊动星蝶育茧栖廊萤蓝新蝶，一对三季试心道侣携潮味药包避雨被姚青米铁面拦路，歇潮拾茧的欧珠汐听出女修彩云五音校律磬坠宫音可稳躁蝶，局势顿生转机。",
+      "content_core": "大暑午后一场闷雷骤雨浇透织星寨东坡，月纹桑林水雾涌入三面敞风的星蝶育茧栖廊，檐下百环无盖青藤栖圈里萤蓝星蝶受雷惊扰，绕着半透明银茧焦躁盘旋。西径苔石口，一对按三季同行试心定约俗结伴南游的年轻药修与琴修仓促避雨，男修背篓里刚从毒藤药材验货集带出的草药袋被雨打湿，透出刺鼻浓草汁味，当场被香粉作坊主姚青米冷脸拦在青瓦坊外。姚青米使封蜡察潮验药目一扫便知药囊边缝漏潮，执意不许这股呛味踏近栖廊半步；女修急着向看廊人求一缕自然破壳空茧丝修补琴轸，又怕连累同伴触犯寨规，急得手指紧攥腰间彩云五音校律磬坠。恰在廊下歇潮拾空茧的深海女采珠欧珠汐静听风声，见女修衣襟碰响磬坠灵银珠，一声不随湿候偏移的标准清亮宫音散入木廊，盘旋的星蝶竟真放缓翅频轻落藤圈。欧珠汐捻着左腕熟桐油麻绳开口缓颊，既护着姚青米不放浓味入廊的死规矩，又点破男修那包返潮毒藤药材渗缝蹊跷，疑与毒藤药材验货集近日一批潮损药货有关，须有人趁早去集市核验药源。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑雷雨初歇，行旅漫步星蝶育茧栖廊西径苔石路躲雨，恰逢姚青米拦阻浑身湿药味的游历道侣并惊动廊下欧珠汐时，此局自然展开。",
+        "beats": [
+          "姚青米凭封蜡察潮验药目察觉男修药袋渗潮串出毒藤呛味，铁面挡在青瓦坊口，严禁其踏入星蝶育茧栖廊惊扰羽化新蝶。",
+          "女修腰间彩云五音校律磬坠无意磕响一声恒定标准宫音，欧珠汐敏锐察觉躁动萤蓝星蝶随之宁静，提出借三丈外远叩宫音稳蝶之法。",
+          "姚青米暂留潮湿药囊验看封蜡破口，欧珠汐指出药货返潮痕迹与毒藤药材验货集流出的旧批次相似，那对试心道侣亦不知该留廊待茧还是折返验货。"
+        ],
+        "choices": [
+          "帮姚青米递干桑叶与月纹桑爽身粉替男修净手隔味、寄封湿药袋，让女修退在三丈外轻叩彩云磬坠以清音安抚星蝶，静候晨起空茧。",
+          "接下核查潮损药样的顺路活计，听欧珠汐与姚青米交代封蜡漏缝细节，随后转赴毒藤药材验货集探个究竟。",
+          "向欧珠汐讨教大潮采珠与栖廊拾空茧的稳心节奏，顺道帮那对试心道侣排解雨途窘迫，留下一段清爽交情。",
+          "从姚青米门楣取一包免费素草避蚊纸粉，倚在青瓦檐下避雨听清脆宫音与星蝶细碎羽声，静观几人自定去留。"
+        ],
+        "consequence": "守礼避味与轻叩宫音可让栖廊星蝶安然落藤，姚青米会慷慨传授辨囊防潮窍门，欧珠汐亦添几分赏识；愿查潮药来路者，自然接上毒藤药材验货集后续脉络。",
+        "drift": "若行旅袖手旁观，姚青米仍按铁规把潮药袋封进西径石缸，欧珠汐借磬坠叩响三声宫音安稳栖廊，次日晨拾空茧赠予女修；潮药漏口迟至下季才在验货集曝出，小道侣三季期满仍安好启罐定情。",
+        "portals": [
+          "栖廊西径口姚青米黑着脸拦人了，说带湿毒藤味进廊会惊飞星蝶。",
+          "欧珠娘歇潮拾空茧时听见一枚彩云磬坠，一声宫音竟稳住了躁动星蝶。",
+          "有对试心同行的小道侣在雷雨里犯了难，既怕坏寨规又惦记空茧丝。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_cocoon_nursery_gallery"
+        ],
+        "npcs": [
+          "npc.nanman.ou_zhuxi",
+          "archetype.nanman.m2_res_016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_cocoon_nursery_gallery",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "大暑栖廊宫音定蝶与潮囊验香",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "栖廊磬坠安蝶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_064",
+      "title": "大暑暖灶茶坊试阀与冰灯寄约",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.hanmei_warmstove_teashop",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "北海大暑极昼融雪渗入寒梅暖灶茶坊支温陶管，高暖川急查风阀、林青秀死守熏房风门，撞上抱映极双鱼刻冰封焰灯进院烘潮的试心冰橇手，修管护灶与赶约捎信一时交错。",
+      "content_core": "大暑极昼白夜把北海古梅林晒出清淡湿气，下沉半尺的寒梅暖灶茶坊里铜吊壶咕嘟慢煎干梅雪芽茶，滑石泥炕却比昨夜微凉半指。总阵司高暖川摘下半只发烫的夹滑石粉厚牛皮手套，贴炕沿试过三息温度，又拿紫铜音棒一敲灶脚，立时听出连着后院鱼干熏房的支温陶管渗了融雪积水。他抄起六角铜扳手快步奔进后院，正撞见一名年轻冰橇手抱着只映极双鱼刻冰封焰灯与半罐封泥青梅往熏灶口凑，想借松针暖烟烘散淋湿的灯帽回风烟道。熏房看灶人林青秀鼻尖一抽闻出烟色发闷，当下黑脸按住风闸铁环寸步不让，斥其乱动火门会熏苦整筐银鱼脯；高暖川更急，生怕支阀淤泥不趁白夜泄压清净，拖到入秋寒冻整条火道涨裂。一问方知，这橇手与寒涧雪麦水磨坊那边一位篷匠学徒正值三季同行试心定约俗尾期，特意趁大暑淡季早早买好双鱼刻冰封焰灯备着大雪点双芯，过浅冰滩时不慎翻橇受潮，既怕咸雾蚀了灯顶极光凝露晶，又身负替水磨坊老锻铁主向城里捎问温脉清垢阵凿的急口信。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大暑极昼白夜行旅掀帘踏入寒梅暖灶茶坊饮热梅茶，听见后院鱼干熏房传出高暖川急促敲管声与林青秀拦人护灶的喝止时，此局顺势铺开。",
+        "beats": [
+          "高暖川贴炕测温查出支温陶管渗雪，提着铜扳手与石蜡泥赶往后院抢修，恰遇冒失冰橇手捧着受潮的映极双鱼刻冰封焰灯凑近熏灶火口。",
+          "林青秀紧按风闸铁环不准外客乱碰熏房松针烟道，高暖川也急着泄压清管，两头夹击把生怕灯顶凝露晶受潮的冰橇手堵在门槛边。",
+          "冰橇手摊开封泥青梅罐与水磨坊急信，道出提前备双鱼灯待三季期满与替寒涧雪麦水磨坊催问温脉阵凿的两难处境。"
+        ],
+        "choices": [
+          "搭手替高暖川顶住北侧泄压木楔并递石蜡泥，修通支温陶管后借一缕稳净余温，按法帮橇手清刮双鱼灯回风烟道蜡灰除潮。",
+          "帮林青秀翻理熏筐嫩银鱼脯、细闻松针甜烟火候，顺手听她讲清茶坊东墙三十年古梅花候账与收自然落梅瓣抵茶钱的规矩。",
+          "主动替心焦的冰橇手跑一趟寒涧雪麦水磨坊，把陶管清垢窍门与阵凿回信一并带过去，自然接上水磨坊那边的活计。",
+          "安稳坐回前堂滑石泥炕脱靴烘暖，花三散晶要一壶干梅雪芽茶配两枚烤冻梨，隔着棉帘听后院叮当修管的热闹动静。"
+        ],
+        "consequence": "伸手相助修管护灶者，高暖川会记下一份爽利袍泽情，林青秀亦常多塞两尾厚背嫩鱼脯；代递水磨坊口信者更可自然切入寒涧雪麦水磨坊后续局势。",
+        "drift": "若行旅不理会，高暖川独力拆管清出淤泥后顺手指点橇手擦干双鱼灯烟道，林青秀临走也塞了鱼干给橇手垫肚；三季后大雪降临，那盏双鱼封焰灯稳稳点亮双芯，暖灶泥炕亦整冬安稳。",
+        "portals": [
+          "寒梅暖灶茶坊炕沿凉了半指，高总司正拎着铜扳手在后院急查风道呢。",
+          "林青秀死按着熏房铁环不放手，拦住个抱冰晶双鱼灯乱凑火口的橇手。",
+          "听茶客闲聊，那橇手藏着试心青梅罐，还急着回寒涧雪麦水磨坊送信。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.hanmei_warmstove_teashop"
+        ],
+        "npcs": [
+          "npc.beihai.gao_nuanchuan",
+          "archetype.beihai.m2_res_016"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.hanmei_warmstove_teashop",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "大暑暖灶茶坊试阀与冰灯寄约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "暖灶试阀双鱼灯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_065",
+      "title": "立夏水窗公秤验盏与鹤哨船票",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.wanbao_feiqian_arcade",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "立夏沧澜万宝飞钱行水廊鲜鱼过秤起争执，商帮管事欲压秤兼扣苍麓雨青开片茶盏，朱承雨拍秤护短、邱松苓注沸茶识破劣酒渗漏，牵出渔家少年听鹤伴生礼与外海校盘古图。",
+      "content_core": "立夏新水漫过沧澜九孔水闸，万宝飞钱行双孔临水兑付窗前乌篷船首尾相接，黄铜算盘声与水票唱筹声连成一片。一艘刚靠岸的鲜鱼货船正卸鱼过秤，大商帮采买管事借口入夏鱼鲜易泄水，硬要压低两成斤两，还要顺手扣下船头一只苍麓雨青开片茶盏折抵水脚。水廊外称鱼公秤牙人朱承雨扛起包铜星乌木大秤往青石墩一顿，定盘平头寸步不让，当场护住满脸急色的渔家少年。争吵惊动了后巷松阴药膳小灶的掌勺女修邱松苓，她腰插尺二长铁筷、提壶滚烫镜水春茗走出院门，提议莫空口争执，先借这只薄胎雨青茶盏注沸茶一试。清茶入盏，冰裂纹却微暗发涩，细嗅还飘出一缕外海货舱渗漏的浊烈酒气，显是商帮底舱酒坛漏液串味累及鱼箱，而非渔户掺水弄虚。船篷檐上，一只与少年按松荫分茶听鹤结伴礼同心结友的白羽灵鹤正焦急低啼，少年腰间青线铜哨跟着轻晃；他原急着把这船鲜银鱼贴现成青玉飞钱牌，买只测深木龟按父辈留下的草图赴外海磁礁漂木校盘残境校准罗盘，如今账目与茶盏皆卡在水廊，两边一时僵持不下。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏辰末行旅至沧澜万宝飞钱行水廊兑票或赴后巷喝药膳汤，撞见朱承雨拍乌木大秤拦阻商帮压价、邱松苓提沸茶试盏时，此局随之铺展。",
+        "beats": [
+          "商帮采买管事借立夏鱼货折损压秤两成并欲强扣苍麓雨青开片茶盏，公秤牙人朱承雨亮出包铜星定盘星，铁面护住渔家少年。",
+          "邱松苓提沸茶入盏，借苍麓雨青茶盏遇烈酒发暗示警的特性当众验明渗味出自商帮自家漏酒坛，令管事理屈词穷。",
+          "渔家少年抚定船篷伴生白鹤，吐露急换飞钱玉牌置办测深木龟、欲趁晴晨雾薄赴外海磁礁漂木校盘残境校偏角的打算，引来围观水客议论。"
+        ],
+        "choices": [
+          "站到公秤台旁替朱承雨核清桐油水票折头与水脚公价，帮渔家少年稳妥办妥青玉飞钱牌，杜绝管事再借杂项克扣。",
+          "随邱松苓回后巷药膳小灶吹散老鸭茯苓汤油花，按法以温水细涮雨青茶盏去浊味，并顺势向少年打听外海磁礁漂木校盘残境的雾薄入潭窗口。",
+          "依松荫分茶听鹤结伴礼规矩敛息缓步，备半盏不烫嘴的松针温茶与两尾鲜小银鱼安抚船篷受惊白鹤，结一段清雅水乡善缘。",
+          "倚在照壁汇兑费率牌旁喝碗邱松苓摊上的陈姜清汤，听水窗算盘噼啪与河面橹声，瞧个公道收场便转身逛市。"
+        ],
+        "consequence": "助公秤验盏者可得朱承雨的沧澜水市门路与邱松苓留温的砂锅清汤，若细问草图更能摸清外海磁礁漂木校盘残境的潮雾规律；冷眼看罢也不沾是非。",
+        "drift": "若行旅置之不理，朱承雨拉来飞钱行朝奉按明码水脚裁定公价，邱松苓端汤打圆场让商帮赔了茶盏润资；三季后少年已携白鹤赴磁礁漂木静水潭校妥罗盘，养净的雨青盏留在了灶案试汤。",
+        "portals": [
+          "飞钱行水窗外朱牙人拍乌木大秤了，正跟压价扣茶盏的商帮管事硬顶。",
+          "后巷邱掌勺拿沸茶往雨青开片盏里一倒，当场试出货舱漏酒的蹊跷。",
+          "有个腰系听鹤青线铜哨的渔家少年，正为换飞钱赴外海校盘犯愁呢。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.wanbao_feiqian_arcade"
+        ],
+        "npcs": [
+          "npc.dongcang.qiu_songling",
+          "archetype.dongcang.m2_res_017"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.wanbao_feiqian_arcade",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏水窗公秤验盏与鹤哨船票",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "飞钱水廊开片盏",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_066",
+      "title": "立夏羊汤棚摸袖商筹与旧驼铃债",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_laozu_yangtangpu",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "立夏傍晚镇岳老卒滚骨羊汤铺热汽扑帘，客商借瀚海袖中玉珠商筹暗压退伍老卒盐货价并欲抵扣养老伴驼铜铃，董书岚拍醒木点破虚实、任承盛护短压场，牵出关东干粮坊旧契。",
+      "content_core": "立夏傍晚燥风刮过镇岳关南市东口，下挖三尺的滚骨羊汤铺掀毡扑出滚烫羊骨与望星沙葱辛香。评话女先生董书岚刚拍响紫檀醒木，铺里靠墙木桌却起了暗涌：一名外路皮货客商与退伍改跑短帮的伤掌老卒，双手探入宽毡袍袖拨弄一串瀚海袖中玉珠商筹，暗议一笔红柳盐砖货款。那老卒的踏沙老驼曾与他行过西荒分盐系铃伴驼礼，如今牙口衰老走不动大漠，老卒恪守万里商帮古约要送老伙计去胡杨甘泉林善终养老，急着把压仓盐砖折现凑草料费；客商却欺他旧伤指感迟钝，在袖中偷错两颗白虹寒铜档珠压去三成实价，还想顺带低价折走老卒腕上那枚同炉铜牌与伴驼哑铜暖铃。蹲在灶边拌盐泥补灶沿的封坛泥瓦工任承盛一眼看穿端倪，握着圆口铁泥抹子脸色沉了下来；董书岚扇骨轻叩案角，嘴利不饶人地喝破莫拿暖玉冷铜欺负过命老卒，顺手甩出冷井湿帕按住气得虎口发烫的老卒腕脉化散心火。客商面皮发烧，嘴硬推说这笔银钱急着赶去关东夯土烙馕干粮坊结清夏至备粮契，双方僵在蒸腾汤汽里。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏暮色行旅钻进镇岳老卒滚骨羊汤铺喝汤听评话，撞见宽毡袖下摸玉珠商筹起争执、董书岚拍醒木截话压火时，此局随之铺开。",
+        "beats": [
+          "老卒为凑足送衰老伴驼赴胡杨林养老的草料钱出让红柳盐砖，外路客商借瀚海袖中玉珠商筹暗错寒铜档珠压价，还觊觎其同炉铜牌与哑铜铃。",
+          "任承盛停下补灶铁抹子沉脸挡在桌前，董书岚拍醒木犀利戳破袖中猫腻，并递冷井湿帕替老卒稳住翻涌心火，防其在铺中动武吃亏。",
+          "客商下不来台，借口须替关东夯土烙馕干粮坊垫付夏至备粮与药酒款项才手紧，老卒与旁客一时辨不清是托词还是真有粮坊账务纠葛。"
+        ],
+        "choices": [
+          "当众借过瀚海袖中玉珠商筹，凭暖玉冷铜触感差与隐槽进位把实价摊上桌面，守住老卒送老伴驼养老的体面本钱与同炉铜牌。",
+          "帮任承盛在灶沿拍实盐泥顺道请教沙坡退步脚位，再听董书岚续拍醒木讲完西荒真史，顺势化解铺中紧绷火气。",
+          "应下替两边跑一趟关东夯土烙馕干粮坊核实夏至备粮契与药酒行情的差事，把商筹蘸蜡画押的账底查个水落石出。",
+          "往炉膛添一捆红柳枯枝换两勺滚骨热汤，撒满沙葱粗盐配热馍吃个痛快，只听评话响木不揽旁人账目官司。"
+        ],
+        "consequence": "公道复核商筹者能得董书岚刮目与任承盛传授沙坡稳步心得，若顺藤查往关东夯土烙馕干粮坊，更能牵出夏至备粮风波；袖手听书喝汤亦落得自在舒坦。",
+        "drift": "若行旅未加干预，董书岚妙语连珠把客商臊得抬不起头，任承盛又唤来两名夜哨归来的老卒作保，客商不敢坏了伴驼养老古规只得平价画押；三季后老驼安居胡杨林，汤铺木柱旁多挂了一枚亮铜小铃。",
+        "portals": [
+          "滚骨羊汤铺吵开了，董先生拍醒木戳穿有人袖里错拨玉珠商筹。",
+          "退伍老卒要送老伴驼去胡杨林养老，差点被客商低价哄走哑铜铃。",
+          "任承盛黑着脸按住铁抹子，客商嘴硬说急着给关东烙馕坊结粮契。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_laozu_yangtangpu"
+        ],
+        "npcs": [
+          "npc.xihuang.dong_shulan",
+          "archetype.xihuang.m2_res_017"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_laozu_yangtangpu",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏羊汤棚摸袖商筹与旧驼铃债",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "羊汤棚玉珠商筹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_067",
+      "title": "立夏诊棚风签验符与烂藤药筹",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_gu_healer_pavilion",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "立夏萤露蛊医诊棚湿风暗压，黄澜汐测海泥预判急雨、邵承帆核验抗咸药箱，拦下腰间句芒留根合契木符温颤示警仍欲硬闯烂藤桥的采药客，顺带安抚受呛伴生星蝶。",
+      "content_core": "立夏南风转湿，织星寨口古榕浓荫下的萤露蛊医诊棚飘着苦艾与青根菖蒲的微辛药气。榕下石台边，南溟女占候黄澜汐把铜木测湿尺插进海泥钵一验黏度，当即拉响铜口大海螺连吹警戒调，快嘴叱道海泥黏增三分、东南云脚发紫，两日内必起急雨湿风。西凳上，刚从归墟南港押货归来的海港卸货记筹员邵承帆哗啦啦攥紧三十六根红漆竹筹，催促脚夫将二十四箱赤姜干与十二箱蜡封海藻挪离滴水檐。偏在这关口，一名山外采药散修挑着药篓急着冲过溪谷老藤桥去月纹桑溪阶药圃交货，腰间那枚在验契亭领来的句芒留根合契木符却频频发暖轻颤，正中青木灵珀隐透微光。黄澜汐眼尖按住药担，点破心珀示警必是前方悬桥老藤内芯已朽、雨前踏桥极易跌谷；更糟的是，散修篓角塞着未封严的刺鼻劣质熏香，把棚檐藤环上两只刚随本寨学徒行完星蝶落肩分蜜伴生礼的探脉星蝶呛得低飞乱撞。散修既急着交货换晶又舍不得误期，邵承帆一边拍筹护箱一边念叨月纹桑溪阶药圃修栈老木匠急需确切朽藤口信，棚前一时忙乱胶着。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏午后行旅至织星寨口萤露蛊医诊棚歇脚避湿，听见黄澜汐吹响海螺警讯并一把拦住腰佩发暖木符的采药散修时，此局随即展开。",
+        "beats": [
+          "黄澜汐拔尺验出南溟海泥黏度陡增，预判湿风急雨将至，邵承帆急点三十六根红漆竹筹抢搬抗咸封蜡药箱避开滴水檐。",
+          "采药散修硬要抢雨前走老藤桥赴月纹桑溪阶药圃，却未理会腰间句芒留根合契木符心珀温颤示警，篓里劣香还惊扰了檐下伴生探脉星蝶。",
+          "黄澜汐嘴毒手暖死拦不放，邵承帆指出月纹桑溪阶药圃老木匠正待山道险讯，散修在赶期交货与惜命绕路间举棋不定。"
+        ],
+        "choices": [
+          "搭手帮邵承帆按三十六筹清单把药箱移进干爽东角并补封蜡缝，听他道明南港船期、山岚征兆与青枝古祠避瘴规律。",
+          "陪黄澜汐细核句芒留根合契木符温颤方位与湿尺黏度，说服散修听从海螺讯暂避，并依星蝶落肩古礼清泉净手奉芭蕉蜜露安抚受惊星蝶。",
+          "记下木符蜡面刻录的朽藤桥段坐标，趁雨未落先绕浅滩稳路往月纹桑溪阶药圃给修栈老木匠黄石木送去准信。",
+          "坐到诊棚杉木义诊牌旁喝碗驱瘴粗茶，听黄澜汐连珠炮般数落天象、看邵承帆有条不紊拨筹对账，自在歇过湿闷半晌。"
+        ],
+        "consequence": "帮抢药箱与安抚伴生星蝶者会收获黄澜汐赠予的防潮竹风签与邵承帆的船期准信；愿绕道报讯者则自然衔接月纹桑溪阶药圃后续事务，袖手旁观亦无妨碍。",
+        "drift": "若行旅转身自去，黄澜汐连吹急调海螺硬把散修劝留诊棚，邵承帆托熟识山民绕道往药圃报信换了朽藤；三季后雨季褪尽，散修把刻满蜡格的合契木符交回验契亭刮平重蜡，逢客便谢诊棚救命之恩。",
+        "portals": [
+          "诊棚口黄占候吹海螺拦人了，说海泥湿尺涨了三分前头老藤桥要出事。",
+          "有个外乡采药客腰间句芒合契木符烫得直颤，还硬想抢雨前过溪。",
+          "邵记筹正攥着红漆竹筹抢搬封蜡赤姜箱，嘴里还念叨月纹桑药圃修栈讯。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_gu_healer_pavilion"
+        ],
+        "npcs": [
+          "npc.nanman.huang_lanxi",
+          "archetype.nanman.m2_res_017"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_gu_healer_pavilion",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏诊棚风签验符与烂藤药筹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "诊棚风签合契符",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_068",
+      "title": "立夏熏书馆磁偏盘与铁爪踏冰之争",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.plumsmoke_book_curing_house",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "立夏雪镇背阴青石阶夜冻黑冰，南来测绘散修踩铁爪闯梅烟防蛀熏书馆欲查雪道图，钟承湖横身拦阻、丁雪岭识破其铁刀吸偏无铁桦木极光校磁盘，门外灯狐亦异动示警。",
+      "content_core": "立夏北海白夜渐长，太微外山雪镇背阴石阶昼化夜凝，覆上一层溜滑暗黑冰。傍晚梅烟防蛀熏书馆内，枯梅细枝灰与玄岩星蕨叶隔滑石板焖出清苦冷烟，凡人碾麦工钟承湖刚送来头道无筋寒麦糊粉搅浆拂灰，高窗门外却喀吱闯进一名脚套铁齿冰爪、腰悬厚背铁刀的南来测绘散修。来客捧着一只指针乱晃的无铁桦木极光校磁盘，急吼吼便要直奔后间翻阅寄熏在雪杉架上的旧年雪道冰裂变脉图。平日话极少的钟承湖立刻板起沾着白麦粉的脸横身挡路，死守馆内不许穿铁爪刮花石板、不许私翻旁人寄熏残卷的硬规。长租后间绘图的寒梅雪道清障剑客丁雪岭闻声踱出，先将铁鞘阔剑稳稳倚在三步外门廊，扫了一眼那只木匣便道破根由：这校磁盘并无损坏，纯因散修背铁刀过近又忘换立夏新抄的不冻墨十日磁偏签，才把寒铁细针吸偏七度。与此同时，门缝外蹲着一只昔年按雪原分饼暖炉结狐礼与散修结伴的橘尾灯狐，本该春暖自去，此刻却伏在湿阶边低呜嗅冰，分明察觉背阴黑冰暗裂与北溟渡口潮信有异，馆中气氛顿时紧绷。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏傍晚行旅循梅烟冷香走入雪镇梅烟防蛀熏书馆避风，正遇钟承湖拦下踩铁齿冰爪闯馆的散修、丁雪岭自后间出面点破罗盘偏针时，此局随即展开。",
+        "beats": [
+          "南来测绘散修穿铁齿冰爪硬闯熏书馆索看寄熏冰裂图，钟承湖横身挡在雪杉熏架前，严守禁刮石板与禁私翻他人书卷的旧例。",
+          "丁雪岭把阔剑倚至三步之外，指点散修远离铁刃并用不冻墨校换无铁桦木极光校磁盘十日磁偏签，细针咔哒咬回真北。",
+          "门缝外按暖炉结狐礼结缘的橘尾灯狐迟迟不肯离去，对着背阴黑冰与北溟渡口方向低嗅焦躁，令散修与丁雪岭生出渡口暗冰异动之疑。"
+        ],
+        "choices": [
+          "帮钟承湖递上半截鲲鹏稳礁踏冰符请散修脱去铁爪、卸刀三步外，陪丁雪岭抄换不冻墨磁偏签，学清极光磁潮辨北门道。",
+          "依雪原分饼暖炉结狐礼规矩虚掩门缝、掰半块热雪麦饼配泡软冻红果静待灯狐安神，顺着灯狐嗅迹辨明背阴阶下哪段黑冰最脆。",
+          "应承将新校好的立夏磁偏表签与黑冰异动口信捎往渡口青盐煮茶摊，提醒过客与报时人留神夏至渡口暗潮。",
+          "顺手搭把劲帮钟承湖拂去六排雪杉熏架浮灰抵份熏书费，接一碗热麦茶静看丁雪岭与散修化误为友。"
+        ],
+        "consequence": "守规助校磁盘者会得丁雪岭分享背阴黑冰走位心得与钟承湖的麦茶款待；愿往渡口青盐煮茶摊传讯者，可顺势牵动北海渡口后续局势。",
+        "drift": "若行旅袖手离开，散修在丁雪岭与钟承湖一稳一硬的劝阻下乖乖脱爪卸刀重校磁偏签，致谢后自赴北溟渡口；三季后小雪重降，橘尾灯狐叼来地衣回访石寮，渡口茶摊也捎回平安谢信。",
+        "portals": [
+          "熏书馆门口钟承湖难得黑脸拦人了，有个客商穿着铁齿冰爪往里硬闯。",
+          "丁清障一眼瞧出那人桦木校磁盘没坏，纯是被腰间铁刀吸偏了七度。",
+          "门缝外蹲着只不肯春去的橘尾灯狐，冲着雪阶黑冰和渡口方向直低呜。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.plumsmoke_book_curing_house"
+        ],
+        "npcs": [
+          "npc.beihai.ding_xueling",
+          "archetype.beihai.m2_res_017"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.plumsmoke_book_curing_house",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "立夏熏书馆磁偏盘与铁爪踏冰之争",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "熏书馆桦木校磁盘",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_069",
+      "title": "小满丝巷沉松压图与双灯旧约",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.zhixia_silk_dye_lane",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满织霞丝巷踏车缫丝声脆，急躁茶商拍散晶冲进渠尾墨坊催急墨险吹散头烟松灰，遭秦青砚冷拒、胡知风拦阻，青溪沉松镇纸尺压出的远洋星纹草图牵出双灯定情与望星孤岛之约。",
+      "content_core": "小满晴风穿过织霞丝巷，高架晾绸投下藕粉与丹霞色碎影，渠底水力踏车吱呀不绝。渠尾背风廊的老墨作坊门前却起了急促争执：一名怀揣厚袋散晶的年轻茶商快步冲进门槛，张口就要加价急购两锭耐盐标记墨，袖风一扫险些将制墨老工秦青砚半上午细收的松烟头灰吹进水渠。六十出头的秦青砚银发墨簪一颤，立时冷脸拒客，寸步不肯破她不接急单的老规矩。歇港住在邻楼二阁的云舟测风女大副胡知风闻声轻跃下梯，左腕暗红浸油测风绸啪地抖风截停鲁莽来客，三言两语才问清缘由。原是茶商与一位跑外海的测绘女修约好今夏在画舫运河埠行千镜映茶双灯定情礼，女修偏须先随商舟赴远海望星孤岛星萼贝阶听汐残境平换星萼花条并绘星香测潮图，临行托他备齐一对青溪沉松镇纸尺与秦青砚的耐盐墨锭，好在敞窗船案上压住卷边海图、落墨不洇。茶商唯恐误了小满潮信拖延定情佳期才失礼拍钱；胡知风瞥见沉松镇纸尺下压着一角异域星纹草图，既护着旧邻头烟规矩，又觉茶商腰间那口旧粗铁短剑鞘音发散，正合秦青砚当年青石听砥辨暗伤的绝活。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满午后行旅漫步织霞丝巷渠尾背风廊，撞见急躁茶商险些掀飞秦青砚头烟松灰、歇港女大副胡知风跃下木梯截住争执时，此局顺势铺开。",
+        "beats": [
+          "年轻茶商拍散晶硬催耐盐标记墨，袖风险扫走轻过柳絮的松烟头灰，秦青砚恪守拒接急单老例冷面逐客。",
+          "旧邻胡知风抖响浸油测风绸压住风口并拦下茶商，问出对方急备青溪沉松镇纸尺与耐盐墨，是为护航心上人远赴星萼贝阶听汐残境再归行双灯定情礼。",
+          "胡知风察觉茶商佩剑粗铁有暗颤声，提醒其与其拍钱添乱，不如静心按工期候墨并请秦青砚听砥验刃，茶商一时窘在原地。"
+        ],
+        "choices": [
+          "帮秦青砚拉稳背风粗麻帘护住松烟头灰，劝茶商收起阔气散晶诚恳赔礼，再请老妪顺手以青石听砥法替那口粗铁短剑听辨暗裂。",
+          "凑到临渠木案旁协助胡知风用青溪沉松镇纸尺压平受潮海图、细试耐盐墨不洇火候，趁机打听望星孤岛星萼贝阶听汐残境的茶砖换花与请灯引路古规。",
+          "与急躁茶商聊起千镜映茶双灯定情礼重在敞窗互答三句家常琐问的本意，劝他沉稳候船比乱砸散晶更让远行心上人安心。",
+          "转去丝巷染缸长廊嗅一嗅栀子丹桂染汤清香，啃块白鹭烟渚青桑荷叶饼听踏车吱呀，由着邻里自行把风波揉平。"
+        ],
+        "consequence": "护住头烟松灰者能得秦青砚青眼甚至免费听剑一次，随胡知风校图则收获远海星萼贝阶听汐残境的可靠礼俗准信；闲步逛巷亦尽享水乡小满清趣。",
+        "drift": "若行旅未作停留，胡知风先借半锭自存耐盐旧墨替茶商应急，再把润蜡沉松镇纸尺包妥递出；三季后女修携星萼花枝平安归港，两人在画舫埠稳点双灯，专程提茶回巷向秦青砚赔礼。",
+        "portals": [
+          "织霞丝巷渠尾老墨坊吵开了，阔客拍散晶催急墨险吹飞松烟头灰。",
+          "胡大副从二阁跃下拦人，说那对青溪沉松镇纸尺下压着远海星图。",
+          "茶商急凑耐盐墨送心上人去望星孤岛，好赶回画舫埠行双灯定情礼。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.zhixia_silk_dye_lane"
+        ],
+        "npcs": [
+          "npc.dongcang.hu_zhifeng",
+          "archetype.dongcang.m2_res_018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.zhixia_silk_dye_lane",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满丝巷沉松压图与双灯旧约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "丝巷镇纸测风图",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_070",
+      "title": "小满医馆火玉敷伤与跛马蹄痕",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_zhenggu_shangguguan",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满镇岳接骨正伤医馆飘出胡麻温香，秦铁壁敷石治膝之际，后院货东虐打跛马并欲拿滚烫镇岳火玉温经敷石骤浸凉水，袁青微挡鞭验出北道塌方蹄痕，牵出地窖驿仓蹊跷粮车。",
+      "content_core": "小满时节镇岳关早晚风凉，接骨正伤医馆两进夯土静院里漫着红柳嫩皮煎药与炒热赤沙焦香。守城副将秦铁壁刚卸值班来敷微僵左膝，把一枚烘暖点油的镇岳火玉温经敷石贴在膝弯，后院栓马桩便炸开一声焦躁马嘶。院外一对去年寒露在望星台行过星漠并肩披氅传灯礼的正魔跨宗护商道侣搀扶伤肩进馆正骨，雇车的阔气货东却跟在后头狠抽前蹄红肿的驿马，硬催天黑前赶去镇岳地窖粮草驿仓卸货。守在后巷的边关驿马钉掌匠袁青微立刻铁面挡鞭、寸步不退，顺手单膝蹲地刮看马掌铁痕，立时变色：蹄铁外棱磨出深斜碎砾沟，这车队分明刚强闯过北道塌方暗坡。毛躁货东见马踝滚烫，竟伸手去抢堂前炭盆刚烘热的火玉敷石要丢进后院凉水槽给马冰敷，急得药童惊呼火玉趁热骤浸冷水便会炸裂。秦铁壁听声大步跨出堂门，玄铁片甲擦响不绝，先沉掌按稳马缰并摸出怀中带咸香的城头烤馕掰给颤抖道侣，又盯着袁青微拓下的北道碎砾磨痕暗生警觉，疑心这货东宁肯折马抄险也要急塞镇岳地窖粮草驿仓，里头另有猫腻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满黄昏行旅路过镇岳接骨正伤医馆求敷跌打或寻人钉马掌，听见后院栓马桩马嘶挡鞭、货东抢夺滚烫火玉敷石引发喧闹时，此局随之铺展。",
+        "beats": [
+          "货东在医馆后院狠抽跛足驿马催赶粮仓卸货，袁青微铁面按缰挡鞭拒钉，并借蹄铁外棱斜沟断定车队刚硬闯过北道塌方险坡。",
+          "货东情急之下欲拿炭火旁滚烫的镇岳火玉温经敷石骤浸凉水给马消肿，险些炸毁火玉，秦铁壁披甲跨门截手，并分出城头烤馕稳住负伤的正魔跨宗护商道侣。",
+          "秦铁壁细看袁青微刮出的黑砾碎渣，质疑货东宁肯损马涉险也要抢在立秋前赶抵镇岳地窖粮草驿仓的缘由，院内一时僵持。"
+        ],
+        "choices": [
+          "抢步稳住滚烫的镇岳火玉温经敷石待其自然凉透，按法点上两滴胡麻石榴护油，协助医馆照先治后算铁例替那对跨宗道侣温敷护肩。",
+          "蹲到节水微阵凉水槽旁帮袁青微安抚惊马、换装双倒角新铁掌，顺带学她凭马掌磨痕判别北道路况与塌方碎砾的硬本事。",
+          "陪秦铁壁查验货车水囊规制与北道辙印，接下替他先往镇岳地窖粮草驿仓递口信核对粮车进出账底的顺路托付。",
+          "坐到医馆夯土阶边分啃半张咸香城头烤馕，静看秦铁壁暗往账盒底塞铜筹替穷脚夫清账、袁青微按规治马，不插手车帮是非。"
+        ],
+        "consequence": "护下火玉并帮钉马掌者可获袁青微修蹄辨路心得与秦铁壁的诚恳袍泽敬意；愿查粮车去向者，顺理成章接入镇岳地窖粮草驿仓的立秋局势。",
+        "drift": "若行旅转身离去，袁青微硬扣缰绳逼得货东停鞭，秦铁壁按关规扣车查清北道塌方并暗塞铜筹替道侣清了药费；三季后入冬，这对跨宗道侣披着互换的旧毡披风提两袋胡麻护油重返医馆谢恩。",
+        "portals": [
+          "医馆后院袁钉掌铁面挡鞭，说跛马蹄铁磨痕透着北道塌方蹊跷。",
+          "毛躁货东险把滚烫火玉敷石丢进凉水槽，被秦副将一把按住。",
+          "跨宗护商道侣披着互换旧毡刚进医馆，货东却急催赶往地窖粮仓。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_zhenggu_shangguguan"
+        ],
+        "npcs": [
+          "npc.xihuang.qin_tiebi",
+          "archetype.xihuang.m2_res_018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_zhenggu_shangguguan",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满医馆火玉敷伤与跛马蹄痕",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "医馆火玉验马蹄",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_071",
+      "title": "小满竹酒窖衡香驱湿岚",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_bamboo_wine_cellar",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满连雨涨溪，冷泉竹筒青李酿酒窖漫上浓岚，外客错填赤崖巧衡避岚香球卡轴倒烟，沈延寿欲拆球沸洗，湛青绫护酒拦醉客，待行旅择向。",
+      "content_core": "小满连绵山雨下得南溪水涨，竹筒青李酿酒窖的半地窖石阶渗满清凉泉气，谷底湿岚顺着竹檐低低卷进棚来。离芒种只剩半月，寨里一对走过三年采药路的年轻道侣刚定下两筒头窖青李竹酒，打算留到芒种行古茶荫下织灯合卺礼时启封。偏巧一名刚涉过咸水滩的外域走脚客来讨酒喝，嫌山岚湿重，亮出一枚赤崖巧衡避岚香球替大伙儿熏雾。他贪图香浓，把青沉清岚香粉硬按到九分满，又没先拿沸水煮净球轴盐霜，双环巧衡当场卡死，受潮香烟混着浓酒气一股脑倒灌窖口，眼看既要呛坏待糊蜡的新竹筒，还要顺风飘去东侧惊扰育茧廊的星蝶。刚踩着一双红泥旧布鞋进棚晒鞋的老医圣沈延寿抬鼻一闻便沉下脸，毒舌数落走脚客不懂器性、胡填湿灰害人，挽起粗麻袖就打算架起沸水盆当场拆洗，再顺手教训对方莫拿劣香糊弄山民。溪阶泥灶旁的补网阿婆湛青绫却急忙端稳姜蜜热汤锅，手里横起磨亮枣木梭子先拦住几个带酒气凑热闹的散客免得误闯育茧廊，又好声劝沈老收几分脾气别吓走订合卺酒的新人，更惦记香球内环铜轴已有细微偏磨，须记清货单待立秋转交银铃蛊匣打银巷请银匠复校。冷泉滴答声里，酒香、姜辣与湿艾烟缠作一团，全凭过路旅人自选站位。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满雨日行至竹筒青李酿酒窖避雨讨酒，或在溪弯冷泉石阶撞见窖口白烟倒灌、沈延寿与湛青绫围绕一枚卡轴铜香球各执一词时，局势自然敞开。",
+        "beats": [
+          "赤崖巧衡避岚香球双环受盐霜与过满香灰卡滞，浓艾烟混着青李酒气倒灌半穴酒窖，惊得棚下订合卺酒的年轻道侣缩步护筒。",
+          "沈延寿搁下晒在砖沿的沾泥布鞋，厉声斥责走脚客胡乱填香，提铜盆就要引冷泉烧沸水拆轴重洗。",
+          "湛青绫挥动枣木梭子挡开酒气熏天的围观客，护住未封蜡的合卺竹筒并劝走脚客莫争口舌，念及磨损铜轴须留待立秋送往打银巷精修。"
+        ],
+        "choices": [
+          "替沈延寿生起泥灶沸水，轻煮香球洗净盐霜并刮余灰至七分，重调双环巧衡使清岚烟平稳散雾。",
+          "帮湛青绫用新搓的麻绳提酒兜移妥合卺青李竹筒，再请微醺看客去溪边喝碗醒酒浓茶、避开育茧廊。",
+          "出面居中调停，让走脚客向酒窖与道侣致歉并写清铜轴修整单，约定立秋送往银铃蛊匣打银巷补校。",
+          "不涉器修与口角，蹲在泥灶边喝半碗驱湿姜蜜热汤、含一片沈延寿递来的老陈皮，看雨雾渐散。"
+        ],
+        "consequence": "助洗香球者可得沈延寿指点两句南蛮避湿脉诀；护酒拦客者获湛青绫赠一只结实麻网提酒兜并结识备礼道侣；居间记单则提前牵起立秋打银巷的旧话头；静饮离去亦得一身暖意。",
+        "drift": "若游历者转身离开，沈延寿仍会嘴硬心软地将香球沸水煮净救回双环，湛青绫也稳妥把两筒合卺酒埋进冷泉湿沙；芒种那对道侣如期在古茶荫下挂灯成礼，磨损铜轴则于立秋辗转送入银铃蛊匣打银巷续修。",
+        "portals": [
+          "冷泉酒窖漫出一股呛人艾烟，泥灶边老医圣正皱眉骂人。",
+          "补网阿婆横起枣木梭子，急拦满身酒气的客商靠近育茧廊。",
+          "溪阶旁一对道侣抱紧青李竹筒，发愁芒种合卺酒被烟呛坏。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_bamboo_wine_cellar"
+        ],
+        "npcs": [
+          "npc.nanman.shen_yanshou",
+          "archetype.nanman.m2_res_018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_bamboo_wine_cellar",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满竹酒窖衡香驱湿岚",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "竹窖清香球",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_072",
+      "title": "小满蓝冰阶卤针探暗裂",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.ice_step_porter_lodge",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "小满蓝冰阶表层回暖渗卤，运模商队误烤冻礁浮卤测磁冰航针引发针沉告警，宋北辰欲挂白旗停运复查，徐青霞急补靴掌护冰模。",
+      "content_core": "北海小满白日初暖，太微外山九百级蓝冰阶向阳处表冰微融，背阴岩阶却易在午后渗入咸冷暗卤，山风一转又常卷起回春白毛风。三百级岩凹的蓝冰阶挑夫歇脚寮里白汽蒸腾，一支急着赶午时登完后六百级的运货商队正催着挑夫起担，箱里除药材松炭外，还夹带着为冬日行极光双鱼封焰结侣礼的新人提前托运的暖焰雕灯冰坯模。领队嫌手套冻僵，一时疏忽把贴胸挂着的冻礁浮卤测磁冰航针凑到长槽松炭炉沿烘烤，星蜡封口微微发软；再出门往冰阶一试，鹿角腔内骨磁短针竟猛沉一格哒哒叩壁！脚下究竟是真渗了卤水暗缝，还是卤液受热微胀误报，一时间众口纷纭。刚帮老挑夫卸完炭篓的宋北辰拿软鹿皮靴尖连跺三下冰面，听出回音沉闷，立刻按住门框白旗坚持先停担复探，守死护航盟绝不拿挑夫脚底性命赌运气的铁矩。东角铁楦边的女鞋匠徐青霞一边扯过穿光底靴的随行客硬给绑上防滑草绳、叮当敲钉铁掌，一边数落商队连明火忌烤卤针的常识都不顾，却也暗替箱里娇贵的雕灯坯料犯愁，思量若真封阶便先寄存石寮，留到立秋再稳妥转交古梅落瓣雪酿窖。满屋姜羊骨汤热气中，走或留尚未落槌。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小满攀登九百级蓝冰阶途经三百级歇脚寮暖脚，或在炉边撞见商队领队争辩冰航针沉响、宋北辰抬手欲挂停运白旗时，局势自然铺展。",
+        "beats": [
+          "商队领队烤手套时不慎令冻礁浮卤测磁冰航针受热软蜡，出寮试阶时骨磁短针猛沉叩壁，引发真裂还是误报的争执。",
+          "宋北辰跺靴听冰后坚持按护航盟旧规挂白旗暂缓登阶，取冷雪准备校复磁针并亲探上方拐弯冰缝。",
+          "徐青霞在铁楦边边敲铁掌边训斥穿光底靴硬闯的随行客，顺手替受潮货箱搭毡护住结侣雕灯坯模。"
+        ],
+        "choices": [
+          "帮宋北辰以冷雪敷凉星蜡封口、稳住冻礁浮卤测磁冰航针，随他踩阶复测三百六十级拐弯处有无真暗缝。",
+          "坐去徐青霞铁楦旁搭手搓松蜡麻线，替商队急客钉牢防冰铁掌、缠紧防滑草绳并劝大伙儿先泡热盐水缓脚。",
+          "替商队与老挑夫清点怕磕碰的结侣雕灯坯模，商议若白旗落下便暂存歇脚寮，约好立秋转送古梅落瓣雪酿窖。",
+          "不参与停运争论，花两枚铜钱舀一碗滚烫咸姜羊骨萝卜汤蹲炉边暖手，听挑夫侃去年小寒雪街提灯的旧事。"
+        ],
+        "consequence": "随宋北辰探缝立信者可得他传两句听冰踏步窍门并结爽快善缘；助徐青霞钉掌缠绳可换一双结实耐滑松蜡草绳垫；清点暂存冰模则为立秋雪酿窖早早系好线头；静喝热汤亦暖透筋骨。",
+        "drift": "若游历者下阶离去，宋北辰仍会顶住商队埋怨复探出上方一道渗卤细缝，果断挂白旗停运半日并用铁楔稳阶；徐青霞赶夜替全队钉牢铁掌；那箱雕灯坯模安稳存过盛夏，立秋按约送抵古梅落瓣雪酿窖。",
+        "portals": [
+          "蓝冰阶歇脚寮外白旗半卷，商队正同青年猎手争着赶路。",
+          "炉边那枚鹿角冰航针哒哒叩壁，没人说得清底冰裂没裂。",
+          "东角女鞋匠边敲铁掌边数落光底靴外客，手下却递过热盐水。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.ice_step_porter_lodge"
+        ],
+        "npcs": [
+          "npc.beihai.song_beichen",
+          "archetype.beihai.m2_res_018"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.ice_step_porter_lodge",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "小满蓝冰阶卤针探暗裂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "蓝冰阶测卤针",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_073",
+      "title": "芒种夜舫丝匣寄剑残局",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.yefang_moon_teahouse_quay",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种湿夜，寿尽老剑客依忘川青灯礼封剑古剑冢外坪，留白虹听竹游弈丝匣残局于映月夜舫，顾承舟守规息争，尤青酒护匣待有缘人赴坪拭刃。",
+      "content_core": "芒种梅雨将至，千镜湖夜风微潮，映月夜舫茶肆七艘相连的楠木画舫挑起青琉璃船灯，炭炉红光顺着雕花窗格漾在水波里。白虹城一位寿元将尽的老散修剑客，近日遵寿尽忘川青灯送别礼清债归物，先亲手将佩剑封土安放于西北十里的白虹古剑冢外坪，又托船夫把一只卷存未完残局的白虹听竹游弈丝匣送到夜舫散座。老剑客留话简明：谁能在桑丝棋枰上续出三手不争锋锐的收官棋，便代他提一盏素青船灯登外坪，替旧剑拭一遍白虹松油。几名好胜年轻剑修闻讯挤满敞轩，争着落子破杀，吵嚷间险些碰翻桌角照旧俗留给远客的空茶盏。酉时刚封炉登舫的顾承舟袖口还带热铁白烟气，拇指慢搓腰间试火短锤上的旧白麻布，沉声按住剑拔弩张的客群，点明老剑客留的是退刃敛锋之局、不容拿争强斗狠糟践送别心意。岸边竹棚的灯笼竹骨匠尤青酒刚替老人扎好素青双层船灯，瞧见有人拉扯桑丝枰角险些弄潮白芨浆，当即快步上舫护匣，既怕移乱原局棋子，更不肯把耐风船灯草草交给浮躁之徒带上白虹古剑冢外坪。琴声水光里，残局空着三手，素灯静悬柳岸。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种酉时后登映月夜舫茶肆饮茶听琴，或见柳岸竹棚下悬着一盏素青船灯、散座众人正围着一副带子卷收的桑丝棋枰争执不休时，局势自然展开。",
+        "beats": [
+          "船夫送来寿尽老剑客遗留的白虹听竹游弈丝匣，几名剑修争相以强攻杀招续棋，险些打翻桌上待客空盏。",
+          "顾承舟按住剑客手腕重申夜舫禁动气旧规，道出这盘棋求的是退剑收锋、绝非血气相搏。",
+          "尤青酒提着新扎的素青双层竹骨船灯跨板护匣，催促众人莫拉皱潮软的桑丝枰面，静候沉心解局人赴白虹古剑冢外坪拭刃。"
+        ],
+        "choices": [
+          "坐入散座替顾承舟稳住气口，静观白虹听竹游弈丝匣残局，试着以弃锋守隅的三手温润收官回应老剑客遗意。",
+          "帮尤青酒以干麻布轻吸桑丝棋枰边沿潮气、复校素青船灯竹骨，顺势问清白虹古剑冢外坪献松油拭锈的规矩。",
+          "领下素青船灯与松油瓶，乘夜雾或晨风启程赴白虹古剑冢外坪，按礼轻拭旧刃而不妄拔，感应一式沉稳收锋剑韵。",
+          "不掺和棋局剑约，只点一壶五散晶的镜水春茗配热荷叶菱角糕，倚窗赏灯听后舱素琴，自享一夜水风。"
+        ],
+        "consequence": "温润收官者可获顾承舟举盏相敬并领灯登白虹古剑冢外坪拭刃悟韵；助护丝匣船灯者得尤青酒赠一枚小巧耐风竹骨提灯；冷眼饮茶者亦安然听得一段东苍散修退剑佳话。",
+        "drift": "若游历者饮茗离舫，顾承舟当夜仍会劝散躁客收妥丝匣，次晨自提尤青酒编的素青船灯独赴古剑冢外坪拭尽旧刃三遍松油；三季后残局存茶肆老柜，供立秋剑客静赏。",
+        "portals": [
+          "夜舫散座摊开一副桑丝残局，几个年轻剑修吵得险翻空盏。",
+          "柳岸竹棚新挂起一盏素青船灯，竹骨姑娘紧护着樟木棋匣。",
+          "袖带铁烟气的宽厚大匠坐在窗边，摇首说这盘棋不求杀招。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.yefang_moon_teahouse_quay"
+        ],
+        "npcs": [
+          "npc.dongcang.gu_chengzhou",
+          "archetype.dongcang.m2_res_019"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.yefang_moon_teahouse_quay",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种夜舫丝匣寄剑残局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "夜舫丝匣残局",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_074",
+      "title": "芒种烽燧棚听磁检旧矛",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_fengsui_huanban_chapeng",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种关外干风骤急，寿尽老哨卒依忘川青灯礼赠旧矛护膝予新卒，严赤锋以绿洲听磁百炼锻锤敲出暗裂力阻草发，柳青慧劝敛声静送旧人。",
+      "content_core": "芒种时节镇岳关外干热横风一阵紧似一阵，烽燧坡脚换班茶棚里的黑铜大壶滚着沙坡甘草砖茶，炉沿铁盘烤得粗布沙帕阵阵暖香。棚旁老石屋檐下新挑起一盏素陶青油灯，一位守了四十年狼烟台的老哨卒阳寿将尽，正遵寿尽忘川青灯送别礼清点旧物。老人神智清朗，嘱托亲友把攒下的一捆退伍铁矛头、报风旧铃和几副厚驼绒护膝扛到换班茶棚，留给新上垛的年轻兵卒挡风护身。押运杂役瞧着旧矛刃口尚亮，催着赶在午后交班前直接配发图快。蹲棚喝砖茶的熔炉大匠严赤锋扫一眼便觉不对，抄起绿洲听磁百炼锻锤朝矛颈轻敲两下，三叠清亮磁鸣里果真夹着短促闷音！大匠当即沉脸拦住，指明里头藏了风沙冷裂与砂眼，真碰上硬物先崩断新兵虎口，非要逐根听磁筛出隐患件拿温沙慢退火补锻不可。一旁避风石坪上擀毛毡的柳青慧拎着甜井水桶快步劝和，提醒棚外素青灯悬着，切忌高声嚷嚷惊扰临行老人围炉话旧；她自己正拿指津符验去苦碱水洗老卒旧绒，打算连夜补缝成新护膝，顺带把拆出的碎铁残铃单列造册，待处暑送往镇岳栖隼报风高台那处回炉小坩灶重铸铜铃。滚茶焦香里，护新卒与送旧人两头并急。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种过镇岳关马道入烽燧坡脚换班茶棚避风喝茶，恰见檐外悬起素青油灯、严赤锋挥锤听音拦住急着分矛的哨卒杂役时，局势自然接上。",
+        "beats": [
+          "寿尽老哨卒托送一捆旧铁矛与驼绒护膝到茶棚交接新兵，严赤锋以绿洲听磁百炼锻锤一敲便测出暗裂闷响。",
+          "严赤锋拍案叫停草率配发，坚持逐根验裂退火补缺，杂役却发愁午后换班在即赶不及交割器械。",
+          "柳青慧端过烤热沙帕压低大伙儿嗓门免惊青灯老屋，手下忙着验水洗绒改缝护膝，记单备送废铁去报风高台回炉。"
+        ],
+        "choices": [
+          "替严赤锋托稳旧矛逐根过绿洲听磁百炼锻锤，分出完好与暗裂铁件，搭手拉风箱助他温沙慢退火补缺。",
+          "帮柳青慧提无苦碱的甜井水漂净驼绒、改缝新卒护膝，再放轻步子往素青灯老屋添一壶热莲子茶致意。",
+          "替茶棚与换班哨卒写清旧器验单，给合格铁矛系红布先发，把挑下的碎铁铜铃封袋约好处暑送往栖隼报风高台。",
+          "敛息坐进矮石棚，花一枚散晶喝碗微苦回甘的沙坡甘草砖茶，听下垛老卒轻声追忆那位守台前辈的半生趣事。"
+        ],
+        "consequence": "助严赤锋听磁补矛者可得他顺手弹指查验随身兵刃暗裂；帮柳青慧洗绒添茶可获赠一副厚实防风驼绒护膝；理单封铁则自然续上处暑高台回炉旧约；静坐喝茶亦尽览边关厚谊。",
+        "drift": "若游历者喝完砖茶出关，严赤锋仍会压低火气验补整捆旧矛，不教暗裂铁上垛；老哨卒在茶香笑谈里安然辞世，余下废铁旧铃于处暑送抵栖隼报风高台回炉重铸新铃。",
+        "portals": [
+          "烽燧茶棚旁挑着素青油灯，赤膊大匠却正挥锤敲验旧铁矛。",
+          "老毡匠拿指津符试井水，低声劝棚里人莫高声惊扰送别礼。",
+          "换班哨卒端着甘草砖茶发愁，午后上垛前不知该领哪批铁矛。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_fengsui_huanban_chapeng"
+        ],
+        "npcs": [
+          "npc.xihuang.yan_chifeng",
+          "archetype.xihuang.m2_res_019"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_fengsui_huanban_chapeng",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种烽燧棚听磁检旧矛",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "烽燧棚听磁锤",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_075",
+      "title": "芒种验货集冷碾研陈藤",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_toxic_vine_bazaar",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种卯雾罩坪，寿尽老药农将青灰铁船双轮药碾与陈藤托归验货集，外客无签欲携火炉强购，冯青松铁面拦约，汪青环急护清槽防麻汁。",
+      "content_core": "芒种卯时山雾厚重，寨南碎石坡的毒藤药材验货集铺满青芭蕉叶，生草汁涩苦气混着石灰燥气在雾里浮沉。守集四十载的老药农近日檐下挑起素陶青油灯，行寿尽忘川青灯送别礼前清账归物，特意把毕生用惯的一口青灰铁船双轮药碾与三捆留根采下的陈年乌斑蛇藤托交早集，交代碾作平价解蛇虫膏粉分给采药人与渔户。谁料开秤不久，两名路过的外域丹徒见冷铁药碾不生燥热极为罕见，既拿不出百药城药牌与本寨医签，又想掏重金连陈藤带药碾一并买断，腰间还挎着热气腾腾的炙手丹炉，嚷着要当场烤焙验粉。晨巡进坪的总巡山长老冯青松肩头刚落湿松针，一眼扫见明火丹炉与空空如也的留根竹签槽，手指扣紧火焚半截老竹笛冷声喝止，重申验货坪禁明火、无医签不称斤、更不容人拿现银拆走老药农留给寨子的公碾。西头芭蕉叶摊的赶海女客汪青环背着晒干紫贝壳粉与海盐洗藤灰来易膏，眼尖见对方伸手乱翻陈藤险沾断口麻汁，立刻挥撬贝铁钩拦开喊人去石槽蘸盐水洗毒，更嘴辣点破上回药槽还没拿粗麦麸空碾清净旧香，这般蛮干只怕毁药伤人。辰雾未散，界石边是非渐聚。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种卯时踏入寨南毒藤药材验货集寻访山草，撞见冯青松扣笛喝止携丹炉的外域买客、汪青环挥钩护住一口船形冷铁药碾时，局势自然浮现。",
+        "beats": [
+          "老药农临终依忘川青灯礼托归青灰铁船双轮药碾与陈藤，外域丹徒无医签却欲高价买断，还险些掀开炙手丹炉烤藤。",
+          "冯青松巡山入坪立按半截焦竹笛喝停交易，核查留根竹签与防火规矩，绝不允私卖公碾。",
+          "汪青环拦住险沾毒藤麻汁的生手并指路石槽蘸盐水，急寻粗麦麸先空碾净槽，防旧麻根余汁污染新研解毒膏粉。"
+        ],
+        "choices": [
+          "帮冯青松核清老药农托付清单与留根竹签，劝外域丹徒把丹炉收进寒玉匣、改凭正经医签求换现成解蛇虫膏。",
+          "搭手帮汪青环倒粗麦麸进青灰铁船双轮药碾空碾净槽，再合着紫贝壳粉与海盐细研陈藤，守住温脉药性不散。",
+          "替老药农亲友登记剩余留根藤苗与修补竹篓单子，约定处暑送往萤竹星灯编篾坊一并移栽照料。",
+          "退到留根界石旁蘸盐水净手，听汪青环聊几句黑礁大潮退水落贝的鲜活海闻，不插手早集口角。"
+        ],
+        "consequence": "助护早集规矩可得冯青松赠炒松仁与避火诀；协力麦麸净槽研药获汪青环分赠解麻海盐膏及潮讯；记藤苗册牵出处暑编篾坊新缘；静观亦知南蛮验药实矩。",
+        "drift": "若游历者雾散自去，冯青松仍会请退越规外客，守着老药农在亲友谈笑间安然辞世；汪青环与老掌柜净槽碾成百罐平价蛇虫膏；余下藤苗于处暑转抵萤竹星灯编篾坊护芽。",
+        "portals": [
+          "卯雾碎石坡上巡山老长老扣紧半截焦笛，喝令外客收起丹炉。",
+          "赶海女客挥铁钩拦住乱抓毒藤的手，直喊快去石槽蘸盐水。",
+          "青芭蕉叶旁摆着老药农托公的冷铁船碾，槽壁还留旧药气。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_toxic_vine_bazaar"
+        ],
+        "npcs": [
+          "npc.nanman.feng_qingsong",
+          "archetype.nanman.m2_res_019"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_toxic_vine_bazaar",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种验货集冷碾研陈藤",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "验货集冷铁药碾",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_076",
+      "title": "芒种寒涧磨坊轻凿清碱",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.snow_oat_watermill",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "芒种泉水暴涨结碱滞轮，老磨师临终悬青灯牵挂石槽，学徒误抄铁锤欲砸霜华清垢温脉阵凿，萧孤星喝止亲修，邱承岭急罩油布护新麦。",
+      "content_core": "芒种北境积雪消融，寒梅古林西缘的不冻浅温泉涧水量陡增，浑厚矿碱一层叠一层糊死跨溪石槽，铁皮寒松大水轮转得忽快忽慢，屋内滑石双磨也跟着发沉。掌了六十年水磨的老磨师阳寿将尽，已遵寿尽忘川青灯送别礼把麦坊公账交割清楚，矮楼檐下静静悬起素陶青油灯，临行前唯独放心不下水轮底下那道铜钱厚的白泉碱，怕入秋拖累全镇紫霜青燕麦冬储。磨坊年轻学徒情急之下借来护城阵社的霜华清垢温脉阵凿，却没看清此凿忌冷铁猛砸、专靠木槌轻叩尾柄借冰晶环贴壁微震剥碱，举起冷铁大锤便要往玄冥暖玉柄上狠落，眼看既要炸毁阵凿、还要震断槽底温脉暗纹，飞溅的泉雾更直扑旁边卸下的新麦袋。下游淬铁棚的老锻铁主萧孤星拎着三尺熟铁钳大步跨到门槛前，冷脸一声毒骂当场夺锤，嘴上嫌学徒糟践器物，手里却掂起阵凿琢磨亲自下涧清碱，偏他惯打重星铁，下重手亦恐震偏细纹。西棚油布篷匠邱承岭正拎热炒麦面来换抗冻铁环扣，见状连忙抖开两张星蜡油布替麦袋挡雾，一边笑劝萧老铁主莫把清碱凿当铁锚砸，一边竖指示意素青灯在前、手脚放轻别惊了老磨师围炉饮茶，顺带惦记水轮松脱的旧铁箍须记账待处暑送霜银修锋冰爪铺补打。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种闻焦甜炒麦香走近寒涧雪麦水磨坊，见矮楼檐挑素陶青油灯、萧孤星拎钳夺下学徒冷铁锤而邱承岭忙着甩油布护麦时，局势自然展开。",
+        "beats": [
+          "温泉涧矿碱厚结滞住寒松水轮，急着替寿尽老磨师了却心愿的学徒举冷铁锤欲猛砸霜华清垢温脉阵凿尾柄。",
+          "萧孤星大步喝止夺锤，既斥学徒不懂器性又挽袖欲亲下石槽清碱，唯恐自身雄浑重劲反伤精致导温阵纹。",
+          "邱承岭迅速铺开星蜡油布罩严干麦防潮拒入湿磨，低声提醒众人檐下正行忘川送别礼，莫喧闹惊了老磨师。"
+        ],
+        "choices": [
+          "递上硬木槌配合萧孤星收束灵力轻叩霜华清垢温脉阵凿，借贴壁细震将白泉碱整片酥落而不伤石槽暗纹。",
+          "帮邱承岭扎牢星蜡油布麦篷，再舀一碗莲子清茶与新焙脆麦片轻步进楼，陪老磨师静听往年冬储磨麦趣事。",
+          "帮磨坊丈量松脱的水轮铁箍与备修雪橇抓钩尺码，记妥货单约定处暑送往霜银修锋冰爪铺重锻。",
+          "不插手清碱修轮，只在泉雾浅锅棚买一小袋足秤现炒青燕麦粉，静待水轮渐复低沉匀响后自去。"
+        ],
+        "consequence": "协力轻凿清碱者可得萧孤星顺手添星铁末重淬一件随身铁器；帮邱承岭护麦陪茶者获赠一块耐风浸蜡油布包囊；记单约锻则为处暑冰爪铺早早搭好话头；买粉而去亦得满袖麦香。",
+        "drift": "若游历者买罢炒麦粉自行离去，萧孤星仍会强压火气换用木槌，耐着性子把整条石槽白碱震清并免费补紧水轮铁箍；老磨师听得双磨复匀，围炉含笑辞世；松脱旧具账单于处暑送往霜银修锋冰爪铺配齐。",
+        "portals": [
+          "水磨坊矮楼檐挑起素青灯，大水轮被白泉碱卡得吱呀发沉。",
+          "宽背老铁主冷脸夺下学徒铁锤，骂他差点砸裂温脉阵凿。",
+          "篷匠急甩星蜡油布护住干麦袋，连声叫大伙儿放轻手脚。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.snow_oat_watermill"
+        ],
+        "npcs": [
+          "npc.beihai.xiao_guxing",
+          "archetype.beihai.m2_res_019"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.snow_oat_watermill",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "芒种寒涧磨坊轻凿清碱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "水磨坊阵凿清碱",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m2_adv_077",
+      "title": "夏至晨露水市晴雨验图",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.chenlu_fish_pontoon_market",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至寅末浮排鱼市雾重，千镜澄琉晴雨圭突凝冰雾预白撞雨，陆时章急赴景明沉水古书窟校传薪真图，许承明难决是否先盖渔艇延契章。",
+      "content_core": "夏至寅末天色微青，东湾水汊的晨露水市鱼鲜坊早已灯火连排，活水穿竹排冲净鱼腥，银鱼跃盆、嫩藕脆白。今岁夏至双闸泄洪，下游三里的景明沉水古书窟恰在今日露阶敞开九日，景明水府一位老闸工也定于明晨行宗门传薪交印授简礼，临退前急须入窟拓校前朝圩田分水原图，好拆穿商行混进交接清册里的伪水志。偏巧船头悬着的千镜澄琉晴雨圭内腔忽然凝起厚密冰花绒雾，荷纹鲤鳞微翘轻叩晶壁，明示两时辰内湖面恐落白撞暴雨！一旦骤雨催迫双闸提前落板，一则古书窟窗口将骤然收紧，二则满湾待称鲜鱼的小艇都要受阻误期。刚喝完嫩姜丝江鲫早粥、往青石木箱添了两块熟鱼饼喂水獭的老山长陆时章披着素边桂香绫，执圭辨雾又翻检残简，誓要趁雨前赶入景明沉水古书窟拓出真章保住老闸工清白交印，却再三告诫入窟须绝明火、闻岸上三记铜锣必退。木亭里的验银飞钱柜员许承明推正细铜丝水晶镜，替渔户擦干晶石露水过秤时眉头紧锁：九闸官方报汛鹤符尚未飞到，若凭晴雨圭提前盖免罚延契章恐回行担责，若干等又怕暴雨突至害渔家吃亏。湖风渐潮，早市两难正待定夺。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至寅末赴晨露水市鱼鲜坊喝早粥挑鲜，或见浮排木亭前晴雨圭骤凝绒雾、陆时章与许承明各为入窟校图与渔艇延契犯难时，局势自然引开。",
+        "beats": [
+          "老闸工传薪交印在即却遭伪水志搅局，此时千镜澄琉晴雨圭内壁倏凝冰雾、鲤鳞轻叩，预告两时辰内白撞暴雨将至。",
+          "陆时章放下朱笔与萝卜干瓦碟，定计趁雨前亲赴景明沉水古书窟拓证真图，严嘱同往者禁携明火燥丹并听锣撤离。",
+          "许承明守在浮排流动木亭替满湾渔艇验晶，在官方报汛鹤符未抵前，左右为难于是否先按晴雨圭预警盖免罚延契章。"
+        ],
+        "choices": [
+          "助陆时章核定晴雨圭凝雾时辰，趁雨落前同赴景明沉水古书窟，严守禁火闻锣旧规拓出前朝圩田真水图。",
+          "帮许承明先行造册记明各艇靠排时刻与晴雨圭雾候，替赶风返航的渔户稳妥留证、护住免罚延契契据。",
+          "走去青石木箱旁添鱼饼安抚闻潮躁动的引雾水獭，再搭手帮老渔娘把鲜剥碧玉菱角与雪藕抬进避雨竹棚。",
+          "不问水图与水票，花几枚散晶在浮排矮凳喝碗滚热江鲫早粥、嚼几片陆时章案头常备的晒脆萝卜干，静看骤雨起落。"
+        ],
+        "consequence": "随陆时章入窟拓真图者可亲历景明沉水古书窟避水奇景并得赠一页古水图拓本；帮许承明造册留证者获水市渔户敬重与验晶便利；投饼护棚可获水獭留赠几撮防水落绒；静粥观雾亦得满口清鲜。",
+        "drift": "若游历者喝罢早粥离湾，陆时章仍会雨前独入古书窟拓出真图，次日助老闸工清白交印；许承明接报汛鹤符后冒雨替渔艇补齐延契章；立秋小汛新执事依真图清槽，东湾无涝。",
+        "portals": [
+          "浮排船檐那枚琉璃晴雨圭突凝白雾，渔娘们慌着收菱角。",
+          "披桂香绫的老山长握着朱笔直看河心，急着雨前下沉水书窟。",
+          "木亭验银柜员擦着晶石露水发愁，报汛鹤符还没飞到东湾。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.chenlu_fish_pontoon_market"
+        ],
+        "npcs": [
+          "npc.dongcang.lu_shizhang",
+          "archetype.dongcang.m2_res_020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.chenlu_fish_pontoon_market",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "夏至晨露水市晴雨验图",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "水市晴雨圭验汛",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m2_adv_078",
+      "title": "夏至关东馕坊双膛护火",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.zhenyue_huma_nangkangfang",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至馕坊传薪交印前赶烙跨漠硬馕，丹霞蜥革双膛风箱卡灰倒喷火星，邓沙洲护炉守赊馕旧账，鲍承德拦泼冷水抢护偏院沙枣温心酿。",
+      "content_core": "夏至大漠烈日灼土，关东夯土烙馕干粮坊六口红泥深膛馕坑连轴烧红柳炭，焦胡麻香顺巷直飘。掌管作坊三十年的老掌柜定在今午行宗门传薪交印授简礼，把坑印与那本孤客赊陈馕的旧账簿交给年轻坊主，偏逢出关星驼商队与北渠巡队集中催取三百张防潮硬馕。忙乱间，借来助火的丹霞蜥革双膛风箱推杆久未抹松油润轴膏，风口金云母逆止风阀又积满老灰，新学徒用力一拽竟卡死半寸，暗红火星顺风道倒喷出来！前院馕坑火候骤乱，面饼眼看外焦里生；后进偏院借馕坑外墙余温慢养的十余坛瀚海沙枣温心酿更被骤涌烈热烘得直冒急泡，差点滚沸焦苦。背着晃水大粗麻水囊来取巡渠干粮囊的护闸武修邓沙洲一个箭步扯下铜框眼罩挡在炉妇前，急喊停拽防崩裂耐火蜥革，眼尾还死盯着那摞孤客赊馕旧账，决不容趁乱毁账断了济困旧例。后院作坊主鲍承德抄着铜酒勺抢出，鼻尖熏得通红，一把夺下慌乱学徒准备浇向热风嘴的冷水桶免得炸碎云母瓣，一边催人挪开偏院温酒坛，一边焦心若误了刷蜡封囊，白露发往关外星驼卸货校车院的商单怕要脱节。焦麦香与果酒热雾交织满院，正需稳手收局。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至午间闻焦胡麻香拐进关东夯土烙馕干粮坊买干粮，恰撞见风箱倒吐火星、邓沙洲挡在馕坑前而鲍承德急拦冷水桶时，局势自然展开。",
+        "beats": [
+          "馕坊交印前赶烙跨漠硬馕，丹霞蜥革双膛风箱因推杆缺油、金云母阀积灰卡滞，骤然倒喷火星乱了坑火。",
+          "邓沙洲推开炉妇严禁硬拉伤革，同时护住老掌柜待交割的孤客赊陈馕账簿，不让传薪旧例因意外中断。",
+          "鲍承德喝止学徒用冷水直泼热风嘴炸裂云母，急着挪护偏院险些滚苦的瀚海沙枣温心酿并忧心白露商单。"
+        ],
+        "choices": [
+          "帮邓沙洲待风嘴退温后拆清金云母逆阀积灰、给推杆抹匀松油润轴膏，复原双膛风箱稳火续烙跨漠硬馕。",
+          "帮鲍承德把偏院温心酿稳挪进隔水阴凉槽救回枣香，再顺手将几张焦边馕收整留给孤客作平价陈馕。",
+          "替新老坊主清核孤客赊馕账与白露商契，留步见证对燃松木火筹、立下不断赊陈馕旧例的传薪交印礼。",
+          "不插手修箱护酒，买两张现出坑的胡麻硬馕与一小壶温好的沙枣酿，坐巷口树荫下听满院忙碌声歇脚。"
+        ],
+        "consequence": "助修风箱可得邓沙洲赠清井水防潮袋与北渠路讯；护酒救坛获鲍承德请饮沙枣温心酿；见证交印清账则为白露校车院埋好线头；树荫独享馕香亦甚自在。",
+        "drift": "若游历者买馕自去，邓沙洲与鲍承德仍会联手清灰润轴修妥风箱、挪稳药酒坛；老掌柜如期对燃松筹交印，孤客赊三张陈馕旧例未改；干粮囊于白露准点运抵关外星驼校车院。",
+        "portals": [
+          "关东馕坊风箱忽喷火星，护闸汉子一把拦住慌神炉妇。",
+          "偏院药酒掌柜夺下冷水桶，直喊泼热风嘴会炸裂云母片。",
+          "老掌柜紧抱旧账簿站在馕坑边，发愁今午传薪交印礼误了时辰。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.zhenyue_huma_nangkangfang"
+        ],
+        "npcs": [
+          "npc.xihuang.deng_shazhou",
+          "archetype.xihuang.m2_res_020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.zhenyue_huma_nangkangfang",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "夏至关东馕坊双膛护火",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "馕坊修双膛风箱",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m2_adv_079",
+      "title": "夏至月纹桑阶慢壶守圃",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.zhixing_moon_mulberry_terrace",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至药圃行传薪交印礼，骤雨冲歪高空引泉竹槽，外客又欲往红绳雾崖多孔慢火砂药壶舀蜜，黄石木死守枯木修槽，祁承阁沉脸护壶。",
+      "content_core": "夏至雷阵雨初歇，骄阳一晒，东山溪谷的月纹桑溪阶药圃腾起满坡清润草叶气，十二层半月土阶上阳坡矮桑滴翠、阴坎星蝶银露兰挂珠。守圃半生的老圃长择今晨行宗门传薪交印授简礼，要向年轻药徒交托分水竹印并重立只采中下嫩叶、严禁踩踏银兰畦的三约。偏巧昨夜急雨泡软第三阶垫木，高空毛竹引泉槽歪斜漏水，清泉直往背阴兰畦冲泥；石埂口竹檐下，一只系红绳的雾崖多孔慢火砂药壶正离炭半炷香咕嘟收着清暑苦根汤，准备供观礼乡邻解乏，却被初来客商误认作甜茶罐，舀起一勺百花蜜便要倒进壶口，眼看要坏了微孔砂胎养熟的专方药性！背着削藤铁斧上坡检桩的老木匠黄石木厚茧掌拍出空响，粗嗓门喝令所有人退回青石埂，断然拒掉客商砍活毛竹应急的提议，死守只捡东涧风倒枯料修槽的匠矩。石埂口果脯铺主祁承阁顶着茜草避潮斗笠抢步遮住砂药壶，沉脸点明红蓝麻绳分急缓方、一壶绝不沾蜜腥油垢的铁规，转眼又端出新烘酸角脯和冷桑茶安抚慌张来客，顺带念叨白露还要往空茧漂丝石堰送桑叶茶，此番水槽与交印哪头都出不得岔子。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至晴晨沿青石埂登月纹桑溪阶药圃赏兰讨茶，恰逢引泉竹槽漏水冲畦、黄石木拒砍活竹而祁承阁急护红绳黑釉砂药壶时，局势自然铺开。",
+        "beats": [
+          "药圃老圃长备行传薪交印授简礼，昨夜暴雨冲歪高空毛竹引泉槽，泉水偏洒阴坎星蝶银露兰畦。",
+          "黄石木拍柱验出垫木泡酥，严拦急客踩进幼畦，更硬顶住砍坡边活竹图便的劝说，坚持取风倒枯木修榫。",
+          "石埂口外客险些把百花蜜倒入系红绳的雾崖多孔慢火砂药壶，祁承阁疾步拦勺护住微孔药性，顺带忧心白露石堰茶约。"
+        ],
+        "choices": [
+          "帮黄石木从东涧沟扛回风干老竹与风倒铁木楔，站在青石埂外稳手递榫，扶正引泉槽而不踏伤半片银兰。",
+          "帮祁承阁照看红蓝绳雾崖多孔慢火砂药壶收汤火候，替新老圃长分盏备齐清暑苦根汤与解腻酸角脯。",
+          "留步观礼，听老圃长三拭分水竹印、对燃松筹立护兰留叶三约，并顺路记下白露赴空茧漂丝石堰捎茶的口信。",
+          "寻处桑荫石阶坐定，慢尝祁承阁白送的两片酸角脯与落桑茶、嚼半颗黄石木分的粉葛丸，闲看溪雾过坡。"
+        ],
+        "consequence": "助黄石木枯料修槽者可学得识木听空窍门并获削一支顺手防滑藤杖；帮祁承阁护壶分汤者得赠一包新烘酸角青李干与落桑茶；观礼记信则自然接通白露空茧漂丝石堰；荫下品果亦十分清闲。",
+        "drift": "若游历者尝罢酸角脯下山，黄石木午时前仍会扛来风倒铁木楔牢竹槽保住桑兰；祁承阁护全砂药壶敬完清暑汤，交印礼安稳告成；白露新徒收下桑叶银露如期送往空茧漂丝石堰。",
+        "portals": [
+          "月纹桑坡高空竹槽漏水冲向兰畦，老木匠硬拒旁人砍活竹。",
+          "果脯铺主伸手拦住糖勺，直喊红绳慢火药壶绝不能沾甜蜜。",
+          "青石埂上摆起分水竹印与双截松筹，药圃老圃长今晨交印。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.zhixing_moon_mulberry_terrace"
+        ],
+        "npcs": [
+          "npc.nanman.huang_shimu",
+          "archetype.nanman.m2_res_020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.zhixing_moon_mulberry_terrace",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "夏至月纹桑阶慢壶守圃",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "桑阶慢火砂药壶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m2_adv_080",
+      "title": "夏至寒梅渡口铜钎校阀",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.green_salt_tea_stall",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "夏至融冰风口茶摊传薪交印前，灶底地热石阀突沸，后生险将热校蜡铜钎浸雪水，韩夜潮听潮镇争渡货商，骆青晴稳手换蜡芯护灶约。",
+      "content_core": "北海夏至迎来难得的融冰清昼，寒梅渡石阶顶风口却依旧猎猎吹风，三座双层羊皮厚毡棚里玄岩灶大铜锅翻滚着青盐炒麦花咸茶。守摊三十载的老摊主选在今晨行宗门传薪交印授简礼，要把灶印、风口脚价木牌与茶棚底下连着的地热引暖石阀交给义火社年轻弟子，嘱他永守续汤半价与敞开问路旧例。偏在交印当口，地下泉压随潮一涌，灶底分温石阀热气乱窜，茶锅沸漫灶沿；接班后生刚拿分温石阀校蜡铜钎探完温差，手忙脚乱竟拎着滚烫铜钎朝门外融雪冰水桶插去，险些令空心响铜杆骤冷弯折！恰在此时，棚外两队外乡货商急着抢拼橇头位吵得面红耳赤，大有掀帘闯棚论理之势。稳坐风口矮凳的听潮刀客韩夜潮披着结盐霜厚鲸皮大氅，刚拿黑旋海螺贴左耳听罢三息暗呜，知晓冰下潮声发空尚不可抢渡，一面单手按刀喝止欲掀帘寻衅的货商、重申茶摊禁闹事与木牌明价铁规，一面沉声叫停差点拿冰水毁铜钎的鲁莽后生。刚巡渡归来的报时女修骆青晴推帘入棚，辫尾铜铃轻响，婉拒了阔商塞银求提早翻顺风牌的请托，径自接过铜钎趁余温刮净残蜡、照十二道分度环校妥新蜡芯，还顺手替老摊主理清白露发往梅林冰蚕裁氅坊定厚毡的旧账。热咸茶雾里，人情与规矩一并落秤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夏至行至寒梅渡口青盐煮茶摊避风讨碗咸茶，恰见玄岩灶溢汽、韩夜潮按刀稳住躁动货商而骆青晴接过测温铜钎救阀时，局势自然铺展。",
+        "beats": [
+          "茶摊老主备行传薪交印礼时灶底地热石阀骤沸，接班后生惊慌中险把滚烫的分温石阀校蜡铜钎直浸冰水桶。",
+          "韩夜潮收起黑旋海螺，一面向外喝停争抢头橇掀帘吵闹的货商，一面沉声制止毁钎之举并报出冰下暗潮实情。",
+          "骆青晴拒收阔商私钱不改公开风讯木牌，接手铜钎按熔蜡刻度复校阀温换芯，顺手替老主核妥白露裁氅坊毡账。"
+        ],
+        "choices": [
+          "帮骆青晴趁余温刮净校蜡铜钎残蜡、依十二道熔蜡刻度复核石阀温差，稳妥旋换新模铸的暖玉蜡芯。",
+          "随韩夜潮步出厚毡帘向货商细述黑旋海螺听出的残冰暗潮，劝众人按风口柱木牌明价有序候渡、先饮咸茶压寒。",
+          "留步见证老摊主三拭灶印、与弟子对燃松木火筹立下续汤半价旧约，顺道记下白露赴梅林冰蚕裁氅坊捎毡账的口信。",
+          "不管阀温潮讯，掏三枚铜钱要一碗多撒烤鱼干的热青盐麦花茶，窝在厚毡棚里听北境风讯歇脚暖身。"
+        ],
+        "consequence": "助骆青晴校钎换芯者可熟知地热调温门道并获她赠一盏防风小油灯；帮韩夜潮稳住货商者得听潮刀客敬一碗双倍鱼干咸茶与冰道讯息；见证灶约记账则顺连白露裁氅坊；独饮咸茶亦觉寒噤尽散。",
+        "drift": "若游历者饮茶离渡，骆青晴仍会换妥暖玉蜡芯助老主圆满交印；韩夜潮守木牌明价压住货商，待潮底空呜平息方领橇稳渡；白露新摊主依旧账将冬毡单送往梅林冰蚕裁氅坊。",
+        "portals": [
+          "渡口青盐茶摊灶底突沸，后生拎着滚烫铜钎险往雪桶插。",
+          "风口披鲸皮大氅的刀客按住重刀，冷声拦下争渡掀帘的货商。",
+          "辫尾系铃的报时姑娘拒了私钱，正照蜡刻环稳手校换石阀芯。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.green_salt_tea_stall"
+        ],
+        "npcs": [
+          "npc.beihai.han_yechao",
+          "archetype.beihai.m2_res_020"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.green_salt_tea_stall",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-04T09:00:00Z",
+      "keys": [
+        {
+          "key": "夏至寒梅渡口铜钎校阀",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青盐茶摊校蜡钎",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "loc.dongcang.baihong_wanderer_hearth_inn",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏松烟暖炉暗笺局生于松烟巷散修客栈天井长桌与地窖口"
+    },
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "npc.dongcang.song_ruizhu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "宋蕊珠听出袖炉沉响并以强光琉璃镜照见夹层暗笺、斥退假珠贩"
+    },
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "archetype.dongcang.m2_res_011",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "褚承禾慢声点破云锦闷潮并取芸香草替受潮竹筒与袖炉除湿"
+    },
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "treasure.dongcang.qingci_plum_sleeve_warmer",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "澄泥青瓷梅纹温手袖炉悬轴炭碗夹层藏有水廊拓笺成为局势枢纽"
+    },
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "secret.dongcang.jingshui_reed_hearth_raft",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "袖炉暗笺绘有沉星渊中层芦棚温茶浮寮三色水深线并牵引后续水路"
+    },
+    {
+      "src": "event.dongcang.m2_adv_041",
+      "dst": "custom.dongcang.baihong_dingyan_sword_rinse",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "年轻剑客所取防潮竹筒正承白虹筑基定颜濯锋礼五十载存卷旧俗"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "loc.xihuang.shacong_yangtang_zaoshi",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏红石清碱分麦局生于城南沙葱羊汤红石早市拱洞磨坊前"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "npc.xihuang.zou_lingsha",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "邹凌沙查出铜壶卡碱与革柄磨损并当众拆穿粮牙混压麦价"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "archetype.xihuang.m2_res_011",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "马承电死守招牌拒磨潮麦却暗惦好麦匀给火种堂孤童烙饼"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "treasure.xihuang.chiya_copper_tea_kettle",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "赤崖薄铜熬茶行壶因苦碱结垢卡盖与革柄磨毛成为议价争端焦点"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "event.xihuang.m2_adv_054",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "此批胡麦与铜行壶保价货单直接续接夏至暖玉刻符匠作回廊交割局"
+    },
+    {
+      "src": "event.xihuang.m2_adv_042",
+      "dst": "custom.xihuang.chiyan_dingyan_cloak_rite",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "年轻镖手腰带内侧定岁沙印遥映西漠筑基定颜授氅礼守路重诺"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "loc.nanman.baiyao_medicinal_tea_ginger_corner",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏榕角雨签争舱局生于百药西街古榕老茶砖与姜糖水摊角"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "npc.nanman.qin_chuanwu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "覃桐音死守新捻桐油灰船缝怕闷湿底线并筹谋架空隔水竹格"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "archetype.nanman.m2_res_011",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "平承旺收听急递玉签并统筹拼船木牌抢运翠江受困鲜草药苗"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "treasure.nanman.jianmu_vine_voice_tally",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "建木悬藤传音玉签携回受困口信与模糊岔口哨调成为全局枢机"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "event.nanman.m2_adv_055",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "抢运回城的鲜药草料与防潮运序续接夏至青鸾挂灯药客竹栈局势"
+    },
+    {
+      "src": "event.nanman.m2_adv_043",
+      "dst": "custom.nanman.cuijiang_dingyan_dew_wash",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "翠江受困佩兰与七味鲜草正供芒种南蛮筑基定颜百草浴礼所用"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "loc.beihai.shuanghua_spring_tea_roast_alley",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏暖巷笛听泉碱局生于霜华西市暖泉雪芽焙茶巷活泉石沟畔"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "npc.beihai.mu_shuangsheng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "穆霜笙以七孔雪鹿骨笛抵砖听音精准找出暗管堵碱弯头"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "archetype.beihai.m2_res_011",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "童承路急送头窑无烟红松炭稳炉并执小铜炭钩掀砖掏除泉碱"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "treasure.beihai.shuanghua_basalt_tea_kettle",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "游商质疑暖泉玄岩闷茶灵壶蓄温失准成为茶巷自证清白的焦点"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "event.beihai.m2_adv_056",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "冰原游商北运补给与退单风声续接夏至冻梨暖粥早点巷活态局势"
+    },
+    {
+      "src": "event.beihai.m2_adv_044",
+      "dst": "custom.beihai.hanmei_dingyan_snow_wash",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "游商曾行寒梅筑基定颜点霜礼的雪原情谊牵出暖巷实诚茶缘"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "loc.dongcang.baihong_south_tower_clinic_lane",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满南楼镊辨假钞局生于白虹南楼伤药与品雨廊及临河偏间"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "npc.dongcang.tao_yunheng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "陶云蘅执紫铜镊识破假青瓷牌与假飞钱并追查铜手炉暗记来源"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "archetype.dongcang.m2_res_012",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "卫青霜横杖按规矩拦客护药堂并借出备用避露油绸斗篷"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "treasure.dongcang.baihong_brazier_wrist_warmer",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "白虹松炭护腕铜手炉樟木护环下藏有听涛城潮表残页与窑匠暗记"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "secret.dongcang.fusang_tide_warning_beacon",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "炉底潮表残页详注东溟扶桑墟暗礁折返灯塔青焰暗钟撤返时辰"
+    },
+    {
+      "src": "event.dongcang.m2_adv_045",
+      "dst": "custom.dongcang.jingshui_jindan_tea_boat_feast",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "东溟商舟采办茶具与伤药正是提前备战小暑镜水结丹画舫分茗宴"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "loc.xihuang.runsha_yaochaxiang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满润沙护盐稳灯局生于东堤老胡杨荫后润沙甘草药茶巷"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "npc.xihuang.bai_mingxi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "白明汐护住头茬青晶细盐与过秤盐契并抢修震松木榫的云母提灯"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "archetype.xihuang.m2_res_012",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "苗青禾拎赤磁铁箍短杠护茶桶晒匾并先灌甘草淡茶救治中暑趟子手"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "treasure.xihuang.shaliang_mica_wind_lantern",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "沙梁云母挡风提灯被撞松木榫并泄出镇岳过秤盐契成为冲突关键"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "event.xihuang.m2_adv_058",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "头茬青晶细盐的镇岳过秤盐契直接续接小暑镇岳瓮城南市筹坊街局势"
+    },
+    {
+      "src": "event.xihuang.m2_adv_046",
+      "dst": "custom.xihuang.duanji_jindan_wine_smash",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "趟子手急赶赤霄外坊备酿夏盐遥映小雪赤原结丹换盏碎碗宴旧情"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "loc.nanman.baiyao_mulberry_furnace_rental_court",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满试丹紫灯识劣香生于百药内城青鸾借炉试丹小院井畔与二号院"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "npc.nanman.hua_jiuwei",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "花锦缨凭星露银铃辨破聘香粉暗掺醉眠草末并护住小院炉火"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "archetype.nanman.m2_res_012",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "黄青歌查明二号试丹房铜叶高窗风绳遭湿麻绳卡死并抢修排烟"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "treasure.nanman.cuijiang_bamboo_mist_lantern",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "萤滩竹骨防岚提灯底碟艾粉遇毒岚灯晕转紫提前预警劣香隐患"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "event.nanman.m2_adv_059",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "香匣底游商染坊落款续接小暑靛蓝蜡染晒布坡追源活态局势"
+    },
+    {
+      "src": "event.nanman.m2_adv_047",
+      "dst": "custom.nanman.caiyun_jindan_flower_drum_feast",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "年轻男女原欲焙干香粉献艺遥映白露彩云结丹花鼓百草宴人妖同欢"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "loc.beihai.shuanghua_sled_tack_harness_yard",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满修鞍黑冰残语牌生于霜华西雪门内鹿橇挽具修鞍坪东角石亭"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "npc.beihai.chang_xingyi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "常星仪听辨寄语玉牌磁偏急警并拦住焦躁重橇坚持重校冰铜罗盘"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "archetype.beihai.m2_res_012",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "颜青竹横举无铁桦木板喝止惊鹿响鞭并撒灰防滑、指导压实定步符"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "treasure.beihai.hanmei_warmjade_voice_tag",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "寒梅雪纹寄语玉牌受水汽影响只余半截磁偏与雪镇残音牵动全局"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "event.beihai.m2_adv_060",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "玉牌残音提及船主与浮水灯续接小暑太微外山雪镇石阶市局势"
+    },
+    {
+      "src": "event.beihai.m2_adv_048",
+      "dst": "custom.beihai.cangxue_jindan_hearth_feast",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "苍雪轻橇提前运进干松柴与玄冰灯坯遥映大雪苍雪结丹冰灯暖塘宴"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "loc.dongcang.baihong_north_bamboo_gate_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种北门稳坛烘海图生于白虹北门听竹剑阶早市醋坛摊与石亭边"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "npc.dongcang.jiang_qingcu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "蒋清酢护稳发往芸香馆的防蠹醋坛并端热笋汤安抚湿羽小星鸥"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "archetype.dongcang.m2_res_013",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "蒋承野使青竹折叶剑转腕稳坛却震散算珠、急待核清早市渡口水票"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "treasure.dongcang.ouhua_clay_tea_kettle",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "藕花澄泥提梁温茶壶老藤夹缝滑出受潮海图并可借余炭烘展海图"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "secret.waihai.saltglass_tide_arches",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "受潮海图标明盐晶潮拱浅洞天晴昼退半潮露三时辰水线刻槽"
+    },
+    {
+      "src": "event.dongcang.m2_adv_049",
+      "dst": "custom.global.rite_tongxin_equal_pact",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "海客与颈系桃木牌的小星鸥正循同心伴生分泉契礼平等同行"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "loc.xihuang.ximen_xingtuo_yizhanping",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种驿坪焊锅校木雀生于瑶光西门星驼驿栈坪修车棚与红榜旁"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "npc.xihuang.hou_songyi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "侯松仪察出报向木雀吸进赤磁铁屑并顶住工期护住无磁尺寸与平等契礼"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "archetype.xihuang.m2_res_013",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "凤承辉坚持锡焊琥珀胶补牢旧行沙套锅并愿立等现敲无磁薄铜轴套"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "treasure.xihuang.hongshi_nesting_camp_pot",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "红石套口行沙炊锅磕裂铜衬锅盖并藏带残损木雀成为驿坪焊校枢机"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "event.xihuang.m2_adv_062",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "散修护送防磁备件的红榜短差续接大暑镇岳赤铜补甲巷局势"
+    },
+    {
+      "src": "event.xihuang.m2_adv_050",
+      "dst": "custom.global.rite_tongxin_equal_pact",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "散修与颈挂桃木牌的小赤鬃星驼依同心伴生分泉契礼结伴拒编重矿车"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "loc.nanman.baiyao_herb_dregs_compost_wharf",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种申末西渠药渣肥田埠收槽验渣与幼狐候礼之所"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "npc.nanman.liao_qingxun",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "廖青蕈蹲槽叩竹铃验湿药并分格辨毒护清渠"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "archetype.nanman.m2_res_013",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "穆承业横耙拦截混毒药渣车并托捎菌曲往栖廊"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "treasure.nanman.wicker_inn_herb_cloth_pouch",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "背篓分格避湿布袋四格隔味辨温毒并借佩兰抑潮"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "event.nanman.m2_adv_063",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "穆承业托捎干爽菌曲牵出大暑星蝶育茧栖廊后续"
+    },
+    {
+      "src": "event.nanman.m2_adv_051",
+      "dst": "custom.global.rite_tongxin_equal_pact",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "青尾寻菌小狐衔空茧候与厚道药徒行分泉契礼"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "loc.beihai.shuanghua_otter_barter_dock",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种融冰雾漫暖滩冰獭易鲜渡栈桥与平石滩"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "npc.beihai.ren_cangyan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "任沧盐提滑石炊炉煨鱼汤定场并护暖滩平换坊规"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "archetype.beihai.m2_res_013",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "郭承亭搁下磨骨锉刀拦滩护灵獭并赠热羊骨汤"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "treasure.beihai.cangxue_soapstone_travel_stove",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "苍雪滑石行旅小炊炉煨沸热汤安抚灵獭并引茶客问炉"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "event.beihai.m2_adv_064",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "渡头茶客打听耐火炊炉炭讯牵出大暑寒梅暖灶茶坊"
+    },
+    {
+      "src": "event.beihai.m2_adv_052",
+      "dst": "custom.global.rite_tongxin_equal_pact",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "渔家少年捧竹瓢桃木牌静候暖玉獭自愿分泉结友"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "loc.dongcang.baihong_tenli_dismount_stalls",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至骤雨下白虹十里接引坪歇脚摊凉棚与骡车栈"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "npc.dongcang.fang_zhiwei",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "方知微摊黄杨筹核骡车水单并验霜简白痕洗冤"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "archetype.dongcang.m2_res_014",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "沈青舟支五色补丁伞护货拦下火符急烘未干油纸"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "treasure.dongcang.qingzhu_frostrim_voice_slip",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "青竹霜边留信玉简以玉缘无霜明证口信未遭偷听"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "secret.waihai.kelp_lantern_creek_fold",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "玉简所录灯露口诀与三声港钟规矩直指海藻提灯潮汐残湾"
+    },
+    {
+      "src": "event.dongcang.m2_adv_053",
+      "dst": "custom.global.rite_tongxin_parting_release",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "凉棚东头石案老游侠净手封铃静送老驿鹤归山"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "loc.xihuang.nuanyu_kefu_huilang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至天池北弯暖玉刻符匠作回廊水轮避暑长案"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "npc.xihuang.zhao_yunheng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "赵允衡拨紫铜算盘查偏环缘由并护脚夫保价工钱"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "archetype.xihuang.m2_res_014",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "花青汐带后车脚夫赴廊对账并顺捎镇岳旧讯"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "treasure.xihuang.wangxing_brass_astrolabe",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "望星浑环测星铜仪因轴槽厚油碱尘久未消磁致偏环"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "event.xihuang.m2_adv_066",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "花青汐返程托带商筹旧讯续接镇岳老卒滚骨羊汤铺"
+    },
+    {
+      "src": "event.xihuang.m2_adv_054",
+      "dst": "custom.global.rite_tongxin_parting_release",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "回廊北荫老驼客净蹄解铃摆温粟粥送别年迈星驼"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "loc.nanman.baiyao_night_lantern_herb_hostel",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至急雨夜青鸾挂灯药客竹栈廊灯诊桌与后院伞棚"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "npc.nanman.pan_tongyun",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "潘桐韵挂牌封棚护阴干漆伞并拦下急火烘匣之举"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "archetype.nanman.m2_res_014",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "萧青砚敲诊尺晾温醒潮茶并速开重瘴转诊竹签"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "treasure.nanman.baiyao_layered_camphor_herb_box",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "青鸾九格防潮药匣蜜蜡受冲返潮令铜铃转哑示警"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "event.nanman.m2_adv_067",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "萧青砚手录深林新瘴风讯顺道递往萤露蛊医诊棚"
+    },
+    {
+      "src": "event.nanman.m2_adv_055",
+      "dst": "custom.global.rite_tongxin_parting_release",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "廊角老药农摆蒸栗解旧铜铃静候明晨送老嗅药猿归山"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "loc.beihai.shuanghua_frozen_pear_oat_lane",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至晨雾中冻梨暖粥早点巷大铜灶与长木凳"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "npc.beihai.su_hanxiao",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "苏寒啸坐迎风门角敲铜管听冻情并示警灶火化蜡"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "archetype.beihai.m2_res_014",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "梅青微墩冰锯拦脆冰冒进客并托捎受潮旧冰志"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "treasure.beihai.kunpeng_waxhemp_snow_pack",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "冻港蜡麻防雪行囊紧贴铜灶险化星蜡并牵出护货之理"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "event.beihai.m2_adv_068",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "梅青微托捎受潮寒川旧冰志续接梅烟防蛀熏书馆"
+    },
+    {
+      "src": "event.beihai.m2_adv_056",
+      "dst": "custom.global.rite_tongxin_parting_release",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "巷尾退休老卒摆热燕麦粥与软冻梨静送白须老雪狐"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "loc.dongcang.canglan_nine_sluice_watergate",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小暑早汛前沧澜九孔分水闸口东墩石棚与糖担道"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "npc.dongcang.xie_shiqing",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "解石青抢拓百年水位残碑并严拦年轻道侣碑侧刻名"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "archetype.dongcang.m2_res_015",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "韩承雪守青皮蔗糖锅火候并以风灯劝改素礼传灯"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "treasure.dongcang.reed_bay_wind_lantern",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "苇湾桐油防风提灯耐江面横风成为道侣合卺传灯之器"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "secret.waihai.silver_sand_barter_shoal",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "返航道侣携汐银砂分享小潮白旗退舟讯指路汐银浅滩残垣小境"
+    },
+    {
+      "src": "event.dongcang.m2_adv_057",
+      "dst": "custom.global.rite_daolv_chuandeng_vow",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "年轻道侣收起刻刀转行分焰而不夺光的传灯合卺素礼"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "loc.xihuang.zhenyue_nanshi_changjie",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小暑热风下镇岳瓮城南市筹坊街公磅棚与针线棚"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "npc.xihuang.sun_sufan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "孙素帆闻铜雀示警急补三叠主帆并答询传灯旧俗"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "archetype.xihuang.m2_res_015",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "方承康坚持抖净筐底湿红沙重磅并备冰瓜酿照应伤夫"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "treasure.xihuang.shenhuo_windgauge_bronze_sparrow",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "神火千机测风铜雀提前连啄三下预警关外干黑风"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "event.xihuang.m2_adv_070",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "风前护送闪腰卸货脚夫引出镇岳接骨正伤医馆后续"
+    },
+    {
+      "src": "event.xihuang.m2_adv_058",
+      "dst": "custom.global.rite_daolv_chuandeng_vow",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "矿商小辈拒铺张彩礼于骑楼求询道侣传灯分焰素礼"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "loc.nanman.zhixing_indigo_batik_slope",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小暑午雷将雨时的靛蓝蜡染晒布坡陶缸台与竹桥涧"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "npc.nanman.xiong_yuelan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "熊岳岚以无刺圆头赤铜象钩拍耳稳住受惊幼玄象"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "archetype.nanman.m2_res_015",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "尹承信敲鼓槌护石堰清溪并借蓝靛斗笠帮收晾布"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "treasure.nanman.jiuge_lacquer_travel_qin",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "九歌生漆折腰桐琴奏温和山谣合鼓点平复玄象惊躁"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "event.nanman.m2_adv_071",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "蚕坡道侣约往打新果酿牵出竹筒青李酿酒窖后续"
+    },
+    {
+      "src": "event.nanman.m2_adv_059",
+      "dst": "custom.global.rite_daolv_chuandeng_vow",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "蚕坡年轻弟子亲绘星蝶蜡染方巾作传灯合卺互赠旧物"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "loc.beihai.taiwei_foothill_snow_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小暑融雪湿雾中的太微外山雪镇石阶市与北口犬驿"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "npc.beihai.he_binhai",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "何滨海顿玄铁撬棍护落剑步行旧规并烤鱼证挑夫传灯"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "archetype.beihai.m2_res_015",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "盛承院急护浮灯药盆并替裂爪白眉犬涂海豹脂喂温粥"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "treasure.beihai.shuanghua_glaze_bath_lamp",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "霜晶药汤浮水暖灯以琥珀光辨温且忌沸水直泼炸裂"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "event.beihai.m2_adv_072",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "年轻挑夫托带补靴口信续接蓝冰阶挑夫歇脚寮后续"
+    },
+    {
+      "src": "event.beihai.m2_adv_060",
+      "dst": "custom.global.rite_daolv_chuandeng_vow",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "并肩跑雪道的年轻挑夫捧旧素灯请何滨海证传灯合卺礼"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "loc.dongcang.lingbo_cloudship_drydock",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "大暑洗舱污液拦阻与潮卷试心风波发生于凌波云舟修坞东下水坡与老酱园外廊。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "npc.dongcang.wu_cangyi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "女渔政吴沧漪携竹筹尺核查排污并权衡外海潮井水文拓本与渔政规矩。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "archetype.dongcang.m2_res_016",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "酱园管事杨青歌守住河岸洁净与荷蔗凉茶水井，当场拦下倾倒桐油水的船主。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "treasure.dongcang.songyan_scroll_cloth_pouch",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "松烟避潮行卷布袋挡住泼水护妥潮井拓卷，跌出青梅罐与木签引出局势隐情。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "secret.waihai.tide_organ_basalt_well",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "布袋所携远古水文潮尺拓影与汛期潮音记注自然指向听涛石管潮井残境。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_061",
+      "dst": "custom.global.rite_daolv_three_seasons_trial",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "布袋滚出的未刻名素梨木签与封泥青梅罐呼应三季同行试心定约俗。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "loc.xihuang.zhenyue_zhanjia_xiubuxiang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "大暑听锤辨焊与断桅换箍对质展开于镇岳赤铜补甲巷尾木棚与暖石耳房前。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "npc.xihuang.kong_qinghui",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "盲眼女琴师孔清徽以七弦中弦合叩锤识破拼焊暗裂，并指腹摩出边关旧铸铭。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "archetype.xihuang.m2_res_016",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "补桅女木匠俞青竹拒装拼焊次箍，死守双燕尾榫与沙船出漠安危底线。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "treasure.xihuang.danxia_obsidian_assay_plate",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "船东拍出丹霞黑曜试金鉴板与叩音铜锤对质，反成拆穿残箍暗裂的铁证。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "event.xihuang.m2_adv_074",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "旧铸铭残箍须送往烽燧坡脚换班茶棚请熔炉大匠验料，续接同域局势。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_062",
+      "dst": "custom.global.rite_daolv_three_seasons_trial",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "年轻舵手怀藏素梨木签急赶重逢约期，映出三季同行试心定约俗的人情拉扯。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "loc.nanman.zhixing_cocoon_nursery_gallery",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "大暑雷雨后稳蝶验潮之局发生于织星寨东坡星蝶育茧栖廊与西径青瓦作坊口。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "npc.nanman.ou_zhuxi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "歇潮拾空茧的欧珠汐听出磬坠宫音可稳躁蝶，并点破返潮毒藤药袋来路蹊跷。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "archetype.nanman.m2_res_016",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "香粉作坊主姚青米凭封蜡察潮验药目识破湿囊呛味，铁面护住栖廊清净。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "treasure.nanman.caiyun_chime_pitch_pendant",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "彩云五音校律磬坠不随湿候偏移的标准宫音，成为三丈外安抚惊蝶的关键。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "event.nanman.m2_adv_075",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "药包封蜡渗潮痕迹直指毒藤药材验货集潮损药货，续接同域验货局势。"
+    },
+    {
+      "src": "event.nanman.m2_adv_063",
+      "dst": "custom.global.rite_daolv_three_seasons_trial",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "结伴南游的药修与琴修尚在试心期内，雨中磕绊恰见三季同行试心定约俗真意。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "loc.beihai.hanmei_warmstove_teashop",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "大暑极昼抢修支温陶管与护灶烘灯风波发生于寒梅暖灶茶坊前堂及后院熏房。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "npc.beihai.gao_nuanchuan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "总阵司高暖川贴炕测温听管查出融雪渗水，急挥铜扳手清管稳暖。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "archetype.beihai.m2_res_016",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "熏房看灶人林青秀紧按风闸铁环护住松针洗烟火候，不许外客乱凑火门。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "treasure.beihai.aurora_twin_fish_vow_lamp",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "冰橇手怀抱受潮的映极双鱼刻冰封焰灯求借暖烟，引发护灶与除潮纠葛。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "event.beihai.m2_adv_076",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "冰橇手身负寒涧雪麦水磨坊催问温脉清垢阵凿的急信，续接同域水磨局势。"
+    },
+    {
+      "src": "event.beihai.m2_adv_064",
+      "dst": "custom.global.rite_daolv_three_seasons_trial",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "橇手揣着封泥青梅罐提前备灯待期满，呼应三季同行试心定约俗。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "loc.dongcang.wanbao_feiqian_arcade",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏鲜鱼公秤验盏与水票贴现之争发生于沧澜万宝飞钱行双水窗外回廊及后巷。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "npc.dongcang.qiu_songling",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "药膳掌勺邱松苓提沸茶试开片茶盏，当众洗清渔家少年被污掺水的冤屈。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "archetype.dongcang.m2_res_017",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "公秤牙人朱承雨扛包铜星乌木大秤守住平头斤两，硬顶压价扣盏的商帮管事。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "treasure.dongcang.canglu_yuqing_celadon_cup",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "苍麓雨青开片茶盏注沸茶遇劣酒发暗示警，成为拆穿货舱漏酒真相的关键证物。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "secret.waihai.lodestone_driftwood_bar",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "渔家少年换飞钱置测深木龟赴外海校罗盘的草图，自然引向磁礁漂木校盘残境。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_065",
+      "dst": "custom.dongcang.rite_songyin_crane_oath",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "少年腰系青线铜哨与船篷白羽灵鹤守礼相伴，呼应松荫分茶听鹤结伴礼。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "loc.xihuang.zhenyue_laozu_yangtangpu",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏摸袖商筹争议与拍醒木压火一幕发生于镇岳老卒滚骨羊汤铺半地下棚内。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "npc.xihuang.dong_shulan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "评话女先生董书岚拍醒木点破暗错档珠，并以冷井湿帕替老卒散去急火。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "archetype.xihuang.m2_res_017",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "退伍封坛泥瓦工任承盛按抹子替老同袍压场护短，守住西荒老卒体面。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "treasure.xihuang.xiuzhong_jade_tally_abacus",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "瀚海袖中玉珠商筹的暖玉冷铜隐槽进位，既是客商设局处亦是当众复核铁证。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "event.xihuang.m2_adv_078",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "客商推托的夏至备粮契账务线索，顺势续接关东夯土烙馕干粮坊同域局势。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_066",
+      "dst": "custom.xihuang.rite_camel_bell_kinship",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老卒筹款送老伴驼赴胡杨林善终并死护同炉铜牌，映照西荒分盐系铃伴驼礼。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "loc.nanman.zhixing_gu_healer_pavilion",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏急雨预警、抢搬药箱与拦客验符展开于织星寨口老榕下萤露蛊医诊棚。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "npc.nanman.huang_lanxi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "女占候黄澜汐插尺量海泥吹响海螺警调，嘴毒手暖死拦莽撞闯桥的采药客。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "archetype.nanman.m2_res_017",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "卸货记筹员邵承帆攥红漆竹筹抢护抗咸封蜡药箱，并惦记向药圃传递山道讯。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "treasure.nanman.jumang_split_cedar_tally",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "句芒留根合契木符心珀持续发暖轻颤，直观示警前方溪谷悬桥老藤内芯已朽。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "event.nanman.m2_adv_079",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "朽藤桥段刻记须绕道送报修栈老木匠，自然续接月纹桑溪阶药圃同域局势。"
+    },
+    {
+      "src": "event.nanman.m2_adv_067",
+      "dst": "custom.nanman.rite_star_butterfly_bond",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "诊棚檐下新结伴探脉星蝶遭劣香惊扰需清泉蜜露安抚，呼应星蝶落肩分蜜伴生礼。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "loc.beihai.plumsmoke_book_curing_house",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏脱铁爪、校磁偏盘与门外灯狐示警发生于太微外山雪镇梅烟防蛀熏书馆。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "npc.beihai.ding_xueling",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "清障剑客丁雪岭倚剑三步外点破铁刃吸针，并助散修用不冻墨重校十日磁偏签。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "archetype.beihai.m2_res_017",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "碾麦工钟承湖板脸横拦踩铁齿冰爪闯馆者，死守馆内护板与禁私翻残卷旧规。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "treasure.beihai.aurora_ironfree_calibration_compass",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "无铁桦木极光校磁盘遭铁刀吸偏七度，待离铁换签咬回真北成为破局枢机。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "event.beihai.m2_adv_080",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "新校立夏磁偏签与黑冰异动口信指向北溟渡口，续接渡口青盐煮茶摊局势。"
+    },
+    {
+      "src": "event.beihai.m2_adv_068",
+      "dst": "custom.beihai.rite_snowfox_hearth_oath",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "昔年结伴的橘尾灯狐春暖未去、虚掩门缝递热饼安神，呼应雪原分饼暖炉结狐礼。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "loc.dongcang.zhixia_silk_dye_lane",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满护头烟松灰、压图校墨与听刃验剑发生于织霞丝巷渠尾背风老墨坊外。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "npc.dongcang.hu_zhifeng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "云舟女大副胡知风跃梯截住鲁莽茶商，护旧邻规矩并识破镇纸下远洋星图来历。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "archetype.dongcang.m2_res_018",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "制墨老工秦青砚拒接阔客急单护住头烟松灰，兼可凭青石听砥耳力辨旧剑暗伤。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "treasure.dongcang.qingxi_chenmu_paperweight",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "青溪沉松镇纸尺压平受潮远洋星纹图并防湖风掀页，牵出女修远航望星孤岛之约。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "secret.waihai.starcalyx_shell_terrace",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "沉松镇纸下压着的异域星纹草图与星香测潮线索直指星萼贝阶听汐残境。"
+    },
+    {
+      "src": "event.dongcang.m2_adv_069",
+      "dst": "custom.dongcang.rite_yunshang_mirror_lamp",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "茶商为赶回画舫运河埠行千镜映茶双灯定情礼而失措，映出敞窗重家常的礼俗本心。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "loc.xihuang.zhenyue_zhenggu_shangguguan",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满挡鞭护马、救下火玉敷石与验北道碎砾磨痕发生于镇岳接骨正伤医馆内外院。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "npc.xihuang.qin_tiebi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "守城副将秦铁壁卸甲敷膝时截住毛躁货东，分城头烤馕护伤客并生粮车警觉。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "archetype.xihuang.m2_res_018",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "驿马钉掌匠袁青微铁面挡鞭拒虐马，借蹄铁斜沟一眼断出北道塌方实况。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "treasure.xihuang.zhenyue_ember_jade_poultice_stone",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "滚烫镇岳火玉温经敷石险被货东骤浸冷水炸裂，成为止噪护器与转入温敷的关窍。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "event.xihuang.m2_adv_082",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "货东宁折驿马也要抢赴粮仓的蹊跷行迹，自然续接镇岳地窖粮草驿仓立秋局势。"
+    },
+    {
+      "src": "event.xihuang.m2_adv_070",
+      "dst": "custom.xihuang.rite_desert_cloak_lamp",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "负伤扶伴的正魔跨宗护商道侣披着互换旧毡披风，呼应星漠并肩披氅传灯礼。"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "loc.nanman.zhixing_bamboo_wine_cellar",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满连雨浓岚倒烟与护合卺酒风波发生于冷泉竹筒青李酿酒窖"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "npc.nanman.shen_yanshou",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "沈延寿泥鞋歇脚窖口，拆验盐霜卡轴香球并斥走脚客乱填湿香"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "archetype.nanman.m2_res_018",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "湛青绫守姜蜜汤锅、横梭拦醉客避育茧廊并护未封合卺青李竹筒"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "treasure.nanman.redcliff_gimbal_miasma_censer",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "整桩局势系于赤崖巧衡避岚香球填灰过满受盐霜卡轴之沸水拆洗"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "event.nanman.m2_adv_083",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "香球内环偏磨铜轴记单留待立秋送往银铃蛊匣打银巷复校细纹"
+    },
+    {
+      "src": "event.nanman.m2_adv_071",
+      "dst": "custom.nanman.rite_banyan_tea_lantern",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "小满护下头窖合卺青李竹酒，遥应半月后芒种古茶荫下织灯合卺礼"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "loc.beihai.ice_step_porter_lodge",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小满停运验裂与钉掌护模风波发生于三百级蓝冰阶挑夫歇脚寮"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "npc.beihai.song_beichen",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "宋北辰跺靴听冰坚持按护航盟旧规挂白旗复探暗裂护挑夫安危"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "archetype.beihai.m2_res_018",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "徐青霞在铁楦边急替光底靴客钉掌绑绳并搭毡护住雕灯坯模"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "treasure.beihai.kelp_reef_brine_dip_compass",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "误烤冻礁浮卤测磁冰航针致针沉叩壁，成为复探真裂与否之枢机"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "event.beihai.m2_adv_084",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "暂存石寮的雕灯冰坯模约妥立秋转送古梅落瓣雪酿窖续接秋事"
+    },
+    {
+      "src": "event.beihai.m2_adv_072",
+      "dst": "custom.beihai.rite_aurora_ice_lamp_vow",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "商队托运的双鱼封焰雕灯坯模遥应北海小寒极光双鱼封焰结侣礼"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "loc.dongcang.yefang_moon_teahouse_quay",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种夜舫丝匣残局与素青船灯之约发生于映月夜舫茶肆散座柳岸"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "npc.dongcang.gu_chengzhou",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "顾承舟封炉登舫按住争强剑客，守住夜舫待客空盏与退剑棋意"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "archetype.dongcang.m2_res_019",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "尤青酒手扎素青双层竹骨船灯，上舫护匣免桑丝受潮移子"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "treasure.dongcang.baihong_silk_weiqi_case",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "老剑客卷存三手收官残局的白虹听竹游弈丝匣乃全局引线"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "secret.dongcang.baihong_outer_sword_mound",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "续妥温润收官棋者可领素青船灯与松油赴白虹古剑冢外坪拭刃悟韵"
+    },
+    {
+      "src": "event.dongcang.m2_adv_073",
+      "dst": "custom.global.rite_wangchuan_sendoff",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老剑客清债归物寄匣托灯，正合五域寿尽忘川青灯送别礼遗风"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "loc.xihuang.zhenyue_fengsui_huanban_chapeng",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种验矛退火与洗绒送旧风波发生于镇岳关烽燧坡脚换班茶棚"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "npc.xihuang.yan_chifeng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "严赤锋敲锤听出旧铁矛暗裂，力阻草发并坚持温沙退火补缺"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "archetype.xihuang.m2_res_019",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "柳青慧劝敛声静送临行老卒，验甜水洗绒缝新护膝并登记废铁"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "treasure.xihuang.oasis_echo_forging_hammer",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "绿洲听磁百炼锻锤三叠磁鸣辨明旧矛暗裂砂眼，定下补锻分流"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "event.xihuang.m2_adv_086",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "筛下碎铁与旧报风铃封袋记册，约妥处暑送往镇岳栖隼报风高台回炉"
+    },
+    {
+      "src": "event.xihuang.m2_adv_074",
+      "dst": "custom.global.rite_wangchuan_sendoff",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老哨卒屋檐挑素青油灯托赠旧矛护膝，紧扣寿尽忘川青灯送别礼"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "loc.nanman.zhixing_toxic_vine_bazaar",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种卯雾护公碾与麦麸净槽研陈藤事发生于毒藤药材验货集"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "npc.nanman.feng_qingsong",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "冯青松扣焦竹笛铁面核验医签留根约，喝止携丹炉强购公碾外客"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "archetype.nanman.m2_res_019",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "汪青环挥钩拦生手防麻汁并倡议麦麸清槽，配贝粉海盐细研陈藤"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "treasure.nanman.qinghui_iron_herb_roller",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "老药农托公的青灰铁船双轮药碾归属与麦麸清槽系整场焦点"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "event.nanman.m2_adv_087",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "老药农所留藤苗与补篓单子约妥处暑送往萤竹星灯编篾坊续管"
+    },
+    {
+      "src": "event.nanman.m2_adv_075",
+      "dst": "custom.global.rite_wangchuan_sendoff",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老药农临终清账托公药碾陈藤，呼应寿尽忘川青灯送别礼清净家风"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "loc.beihai.snow_oat_watermill",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种温泉结碱滞轮与轻凿清槽事发生于寒涧雪麦水磨坊"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "npc.beihai.xiao_guxing",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "萧孤星拎钳夺锤斥学徒蛮砸，收束重劲亲助磨坊清碱保阵纹"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "archetype.beihai.m2_res_019",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "邱承岭甩星蜡油布罩护干麦防潮，并提醒众人轻声勿惊青灯老磨师"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "treasure.beihai.shuanghua_scale_array_chisel",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "须改木槌轻叩霜华清垢温脉阵凿传贴壁微震，方能清碱不损槽纹"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "event.beihai.m2_adv_088",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "水轮旧铁箍与麦队抓钩修单约妥处暑送往霜银修锋冰爪铺重锻"
+    },
+    {
+      "src": "event.beihai.m2_adv_076",
+      "dst": "custom.global.rite_wangchuan_sendoff",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老磨师檐挑素青油灯牵挂石槽清碱，紧贴寿尽忘川青灯送别礼温情"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "loc.dongcang.chenlu_fish_pontoon_market",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至寅末晴雨圭凝雾预警与延契争议发生于晨露水市鱼鲜坊"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "npc.dongcang.lu_shizhang",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "陆时章早粥喂獭间执圭辨雾，定计趁雨前下古书窟拓图驳伪志"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "archetype.dongcang.m2_res_020",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "许承明守木亭验晶核票，权衡报汛鹤符未至前如何稳妥护住渔艇延契"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "treasure.dongcang.qianjing_crystal_weather_dial",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "千镜澄琉晴雨圭突凝冰花绒雾、鲤鳞轻叩，拉响雨前抢拓与防汛警讯"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "secret.dongcang.jingshui_sunken_script_vault",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "趁骤雨落闸前可随陆时章严守禁火闻锣古规，入景明沉水古书窟拓真图"
+    },
+    {
+      "src": "event.dongcang.m2_adv_077",
+      "dst": "custom.global.rite_torch_seal_handover",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "景明老闸工次日传薪交印须清真伪水志，呼应宗门传薪交印授简礼"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "loc.xihuang.zhenyue_huma_nangkangfang",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至交印前赶烙跨漠硬馕与风箱护火事发生于关东夯土烙馕干粮坊"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "npc.xihuang.deng_shazhou",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "邓沙洲挡火星护炉妇、止硬拉伤革并死守孤客赊陈馕旧账不废"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "archetype.xihuang.m2_res_020",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "鲍承德拦泼冷水护云母逆阀，并抢挪偏院险些沸苦的沙枣温心酿"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "treasure.xihuang.danxia_salamander_bellows",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "丹霞蜥革双膛风箱清灰润轴与否决定馕火稳乱与后院药酒安危"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "event.xihuang.m2_adv_090",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "刷蜡跨漠干粮囊与温心酿商单约妥白露交入关外星驼卸货校车院"
+    },
+    {
+      "src": "event.xihuang.m2_adv_078",
+      "dst": "custom.global.rite_torch_seal_handover",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "老掌柜对燃松木火筹交印立不断赊馕约，正行宗门传薪交印授简礼"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "loc.nanman.zhixing_moon_mulberry_terrace",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至修引泉竹槽与护慢火砂药壶风波发生于月纹桑溪阶药圃"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "npc.nanman.huang_shimu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "黄石木拍柱验腐拒砍活竹，死守只取东涧风倒枯料修竹槽之匠矩"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "archetype.nanman.m2_res_020",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "祁承阁拦蜜勺护住红绳砂药壶药性，并端酸角脯桑茶安抚观礼众邻"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "treasure.nanman.fogcliff_porous_decoction_pot",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "红蓝绳分方之雾崖多孔慢火砂药壶忌混甜腥，乃备礼敬茶关键器物"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "event.nanman.m2_adv_091",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "新药徒交接名录后，白露桑叶茶与果脯口信续接空茧漂丝石堰"
+    },
+    {
+      "src": "event.nanman.m2_adv_079",
+      "dst": "custom.global.rite_torch_seal_handover",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "药圃老圃长三拭分水竹印对燃松筹授徒，践行宗门传薪交印授简礼"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "loc.beihai.green_salt_tea_stall",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夏至灶阀突沸救钎与听潮拦渡风波发生于寒梅渡口青盐煮茶摊"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "npc.beihai.han_yechao",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "韩夜潮凭黑旋海螺听空冰暗潮，按刀拦闹事货商并喝止冰水浸热钎"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "archetype.beihai.m2_res_020",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "骆青晴拒阔商私钱守公开风牌，接手铜钎校换石阀暖玉蜡芯"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "treasure.beihai.shuanghua_valve_wax_caliper",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "保住分温石阀校蜡铜钎免骤冷弯折并照刻度换芯，系平抑灶沸之核心"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "event.beihai.m2_adv_092",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "茶摊新老交接理妥的冬毡货账，约于白露送往梅林冰蚕裁氅坊订货"
+    },
+    {
+      "src": "event.beihai.m2_adv_080",
+      "dst": "custom.global.rite_torch_seal_handover",
+      "rel": "seasonal_echo",
+      "weight": 1,
+      "note": "茶摊老主三拭灶印立续汤半价旧约，紧扣宗门传薪交印授简礼"
+    }
+  ],
+  "canon_facts": [
+    {
+      "subject": "立夏松烟暖炉暗笺局",
+      "predicate": "势能局势",
+      "object": "立夏松烟巷客栈内宋蕊珠与褚承禾联手拆穿假珠客趁潮压价并发现梅纹袖炉暗藏沉星渊浮寮水深拓笺",
+      "entry_id": "event.dongcang.m2_adv_041",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏红石清碱分麦局",
+      "predicate": "势能局势",
+      "object": "立夏红石早市马承电拒磨潮麦而邹凌沙清碱修壶并拆穿外埠粮牙趁潮浑水压低暖玉回廊保价麦单",
+      "entry_id": "event.xihuang.m2_adv_042",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏榕角雨签争舱局",
+      "predicate": "势能局势",
+      "object": "立夏暴雨中平承旺接获翠江鲜草受困传音玉签欲调舱抢运而覃桐音守紧新捻桐油船缝共谋隔水折中",
+      "entry_id": "event.nanman.m2_adv_043",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏暖巷笛听泉碱局",
+      "predicate": "势能局势",
+      "object": "立夏融雪堵闷焙茶巷暗管引游商疑心玄岩闷茶灵壶失准由穆霜笙吹笛听碱与童承路送炭掏槽协力破局",
+      "entry_id": "event.beihai.m2_adv_044",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满南楼镊辨假钞局",
+      "predicate": "势能局势",
+      "object": "小满白虹南楼卫青霜横杖守门而陶云蘅以紫铜镊识破假飞钱并在松炭铜手炉中查出扶桑灯塔旧潮表",
+      "entry_id": "event.dongcang.m2_adv_045",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满润沙护盐稳灯局",
+      "predicate": "势能局势",
+      "object": "小满干风突袭润沙药茶巷时苗青禾拎杠护桶救暑而白明汐稳住头茬青晶细盐、镇岳盐契与云母提灯",
+      "entry_id": "event.xihuang.m2_adv_046",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满试丹紫灯识劣香",
+      "predicate": "势能局势",
+      "object": "小满青鸾试丹小院萤滩防岚提灯转紫示警令花锦缨识破醉眠草劣香而黄青歌抢解遭卡高窗铜叶风绳",
+      "entry_id": "event.nanman.m2_adv_047",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满修鞍黑冰残语牌",
+      "predicate": "势能局势",
+      "object": "小满修鞍坪结黑冰时颜青竹拦鞭撒灰而常星仪据雪纹寄语玉牌残音拦下焦躁重橇坚持重校冰铜罗盘",
+      "entry_id": "event.beihai.m2_adv_048",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种北门稳坛烘海图",
+      "predicate": "势能局势",
+      "object": "芒种北门早市蒋承野稳坛散珠而蒋清酢安抚分泉小星鸥并在藕花温茶壶夹缝发现盐晶潮拱浅洞天海图",
+      "entry_id": "event.dongcang.m2_adv_049",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种驿坪焊锅校木雀",
+      "predicate": "势能局势",
+      "object": "芒种西门驿栈坪凤承辉坚持焊补行沙炊锅而侯松仪复校吸磁胡杨木雀并合力拒把分泉小星驼编入磁矿车队",
+      "entry_id": "event.xihuang.m2_adv_050",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "西渠芒种分渣槽与佩兰试篓",
+      "predicate": "势能局势",
+      "object": "芒种申末百药城西渠药渣肥田埠因温渣混毒起执，廖青蕈借分格布袋辨毒护渠，穆承业横耙守规并托捎菌曲往星蝶育茧栖廊。",
+      "entry_id": "event.nanman.m2_adv_051",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "暖滩芒种滑石炉与獭滩平换",
+      "predicate": "势能局势",
+      "object": "芒种寒川融冰雾漫暖滩冰獭易鲜渡，任沧盐提滑石炊炉煨汤护平换坊规，郭承亭拦滩护灵獭并牵出大暑寒梅暖灶茶坊炭讯。",
+      "entry_id": "event.beihai.m2_adv_052",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "接引坪夏至霜简与旧伞海信",
+      "predicate": "势能局势",
+      "object": "夏至骤雨下白虹十里接引坪歇脚摊因潮溪灯露玉简生疑，方知微验冷霜白痕解冤，沈青舟护湿伞，口诀直指海藻提灯潮汐残湾。",
+      "entry_id": "event.dongcang.m2_adv_053",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "暖玉回廊夏至磁偏与保价契",
+      "predicate": "势能局势",
+      "object": "夏至暖玉刻符匠作回廊水轮避暑间，花青汐带脚夫寻赵允衡核账，查实测星铜仪失修偏环并续接镇岳老卒滚骨羊汤铺旧讯。",
+      "entry_id": "event.xihuang.m2_adv_054",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "药客竹栈夏至哑铃与雨夜温茶",
+      "predicate": "势能局势",
+      "object": "夏至急雨夜青鸾挂灯药客竹栈因九格药匣返潮哑铃现深林新瘴，萧青砚分流转诊，潘桐韵封棚拒烤急火并捎讯往萤露蛊医诊棚。",
+      "entry_id": "event.nanman.m2_adv_055",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "早点巷夏至脆冰讯与蜡麻囊",
+      "predicate": "势能局势",
+      "object": "夏至长昼晒虚寒川冰底，梅青微于冻梨暖粥早点巷向苏寒啸报冻情并拦冒进运冰客，护住蜡麻行囊并托捎旧冰志往熏书馆。",
+      "entry_id": "event.beihai.m2_adv_056",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "九孔闸小暑拓碑与桐油传灯",
+      "predicate": "势能局势",
+      "object": "小暑早汛前解石青于九孔分水闸口护古水文碑，韩承雪借苇湾桐油防风提灯劝道侣改行传灯素礼，返航客并露汐银浅滩潮讯。",
+      "entry_id": "event.dongcang.m2_adv_057",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "筹坊街小暑测风雀与三叠帆",
+      "predicate": "势能局势",
+      "object": "小暑镇岳瓮城南市筹坊街测风铜雀连啄预警黑风，孙素帆抢补三叠主帆，方承康护公磅明账并照应伤夫往镇岳接骨正伤医馆。",
+      "entry_id": "event.xihuang.m2_adv_058",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "晒布坡小暑抚桐琴与护蓝堰",
+      "predicate": "势能局势",
+      "object": "小暑暑雷逼近靛蓝蜡染晒布坡，尹承信拦残蜡护清沟，熊岳岚拍耳稳受惊幼玄象，九歌折腰桐琴适时待响并续接竹筒青李酿酒窖。",
+      "entry_id": "event.nanman.m2_adv_059",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "石阶市小暑浮灯与犬驿暖粥",
+      "predicate": "势能局势",
+      "object": "小暑融雪湿雾漫太微外山雪镇石阶市，何滨海顿棍正落剑旧规，盛承院护霜晶浮灯与裂爪雪犬，挑夫道侣请证传灯并接蓝冰阶歇脚寮。",
+      "entry_id": "event.beihai.m2_adv_060",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大暑坞坡潮卷与封泥梅罐之争",
+      "predicate": "势能局势",
+      "object": "大暑凌波云舟修坞东坡因洗舱浑水起争，吴沧漪与杨青歌拦人查出松烟布袋所藏潮井拓卷与试心青梅罐。",
+      "entry_id": "event.dongcang.m2_adv_061",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大暑补甲巷听锤辨焊与木签旧约",
+      "predicate": "势能局势",
+      "object": "大暑镇岳赤铜补甲巷中，孔清徽单弦合鉴板铜锤识破沙船拼焊残箍，护住俞青竹实料铁规并牵出舵手试心赶期旧约。",
+      "entry_id": "event.xihuang.m2_adv_062",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大暑栖廊宫音定蝶与潮囊验香",
+      "predicate": "势能局势",
+      "object": "大暑雷雨后姚青米在星蝶育茧栖廊西径拦下返潮药囊，欧珠汐识出彩云磬坠宫音可稳躁蝶并牵出验货集潮药线索。",
+      "entry_id": "event.nanman.m2_adv_063",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "大暑暖灶茶坊试阀与冰灯寄约",
+      "predicate": "势能局势",
+      "object": "北海大暑寒梅暖灶茶坊支温陶管渗雪，高暖川与林青秀修管护灶之际撞上抱受潮双鱼封焰灯的冰橇手，牵出寒涧水磨坊急信。",
+      "entry_id": "event.beihai.m2_adv_064",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏水窗公秤验盏与鹤哨船票",
+      "predicate": "势能局势",
+      "object": "立夏沧澜万宝飞钱行水廊鲜鱼过秤起争，朱承雨护秤、邱松苓以雨青开片茶盏验明商帮漏酒，牵出渔家少年听鹤伴生与外海校盘草图。",
+      "entry_id": "event.dongcang.m2_adv_065",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏羊汤棚摸袖商筹与旧驼铃债",
+      "predicate": "势能局势",
+      "object": "立夏镇岳老卒滚骨羊汤铺中，董书岚拍醒木点破客商借玉珠商筹暗压退伍老卒盐价，任承盛护短压场并牵出关东烙馕干粮坊粮契线索。",
+      "entry_id": "event.xihuang.m2_adv_066",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏诊棚风签验符与烂藤药筹",
+      "predicate": "势能局势",
+      "object": "立夏萤露蛊医诊棚海泥示警急雨将至，黄澜汐与邵承帆抢搬药箱并拦下腰佩温颤句芒合契木符的采药客，牵出月纹桑药圃朽藤修栈讯。",
+      "entry_id": "event.nanman.m2_adv_067",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "立夏熏书馆磁偏盘与铁爪踏冰之争",
+      "predicate": "势能局势",
+      "object": "立夏雪镇梅烟防蛀熏书馆中，钟承湖拦住踩铁爪闯馆散修，丁雪岭点破铁刀吸偏桦木校磁盘，并随门外橘尾灯狐异动察觉渡口暗冰征兆。",
+      "entry_id": "event.beihai.m2_adv_068",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满丝巷沉松压图与双灯旧约",
+      "predicate": "势能局势",
+      "object": "小满织霞丝巷渠尾老墨坊外，秦青砚拒急单护头烟、胡知风拦住鲁莽茶商，青溪沉松镇纸尺下压出的远洋星图牵出双灯定情与望星孤岛之约。",
+      "entry_id": "event.dongcang.m2_adv_069",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满医馆火玉敷伤与跛马蹄痕",
+      "predicate": "势能局势",
+      "object": "小满镇岳接骨正伤医馆后院，袁青微挡鞭验出北道塌方马蹄磨痕，秦铁壁护下滚烫火玉敷石并照拂跨宗护商道侣，生出地窖驿仓粮车之疑。",
+      "entry_id": "event.xihuang.m2_adv_070",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满竹酒窖衡香驱湿岚",
+      "predicate": "势能局势",
+      "object": "小满连雨浓岚日，沈延寿与湛青绫在竹筒青李酿酒窖围绕盐霜卡轴的赤崖巧衡避岚香球及芒种合卺竹酒形成多向局势。",
+      "entry_id": "event.nanman.m2_adv_071",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "小满蓝冰阶卤针探暗裂",
+      "predicate": "势能局势",
+      "object": "小满蓝冰阶表冰微融时，宋北辰与徐青霞于歇脚寮因误烤冻礁浮卤测磁冰航针沉响而展开停运复探与补掌护模局势。",
+      "entry_id": "event.beihai.m2_adv_072",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种夜舫丝匣寄剑残局",
+      "predicate": "势能局势",
+      "object": "芒种夜舫散座上，顾承舟与尤青酒围绕寿尽老剑客遗留的白虹听竹游弈丝匣残局与赴白虹古剑冢外坪拭刃之约守规息争。",
+      "entry_id": "event.dongcang.m2_adv_073",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种烽燧棚听磁检旧矛",
+      "predicate": "势能局势",
+      "object": "芒种关外干风起，严赤锋与柳青慧在烽燧换班茶棚围绕寿尽老哨卒遗赠旧矛的听磁验裂补锻与素青灯静礼展开局势。",
+      "entry_id": "event.xihuang.m2_adv_074",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种验货集冷碾研陈藤",
+      "predicate": "势能局势",
+      "object": "芒种卯雾早集里，冯青松与汪青环在毒藤药材验货集围绕老药农托公的青灰铁船双轮药碾守约拦火并倡麦麸净槽研药。",
+      "entry_id": "event.nanman.m2_adv_075",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "芒种寒涧磨坊轻凿清碱",
+      "predicate": "势能局势",
+      "object": "芒种不冻涧结碱滞轮，萧孤星与邱承岭于寒涧雪麦水磨坊拦锤护霜华清垢温脉阵凿并罩油布护麦，了却青灯老磨师心事。",
+      "entry_id": "event.beihai.m2_adv_076",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "夏至晨露水市晴雨验图",
+      "predicate": "势能局势",
+      "object": "夏至寅末千镜澄琉晴雨圭突凝冰雾，陆时章急赴景明沉水古书窟拓校传薪真水图，许承明则在浮排木亭权衡渔艇延契凭证。",
+      "entry_id": "event.dongcang.m2_adv_077",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "夏至关东馕坊双膛护火",
+      "predicate": "势能局势",
+      "object": "夏至馕坊传薪交印前夕丹霞蜥革双膛风箱卡灰喷火，邓沙洲护炉守赊馕旧账，鲍承德拦冷水护云母阀并抢护偏院温心酿。",
+      "entry_id": "event.xihuang.m2_adv_078",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "夏至月纹桑阶慢壶守圃",
+      "predicate": "势能局势",
+      "object": "夏至药圃传薪交印前竹槽歪漏，黄石木拒砍活竹死守枯料修榫，祁承阁拦蜜勺护住红绳雾崖多孔慢火砂药壶药性。",
+      "entry_id": "event.nanman.m2_adv_079",
+      "functional": true,
+      "locked": false
+    },
+    {
+      "subject": "夏至寒梅渡口铜钎校阀",
+      "predicate": "势能局势",
+      "object": "夏至融冰渡口茶摊传薪交印前灶阀突沸，韩夜潮听潮稳住争渡货商并喝止冰水浸热钎，骆青晴接手校蜡铜钎换妥暖玉蜡芯。",
+      "entry_id": "event.beihai.m2_adv_080",
+      "functional": true,
+      "locked": false
+    }
+  ]
+}
