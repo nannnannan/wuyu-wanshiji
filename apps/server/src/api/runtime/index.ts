@@ -50,7 +50,9 @@ function openLocalRuntime(options: RuntimeOptions) {
       world, dataDirectory, router, heartbeatMs, lifetime,
       dev: options.dev ?? process.env.NODE_ENV === 'development',
       vector: createWorldVectorRecall(world, router, lifetime.signal, {
-        timeoutMs: vectorTimeoutMs, queryInstruction: () => router.contextSettings()?.vectorQueryInstruction,
+        warmup: true,
+        timeoutMs: vectorTimeoutMs,
+        queryInstruction: () => router.contextSettings()?.vectorQueryInstruction,
       }),
       reranker: createWorldReranker(router, lifetime.signal, {
         timeoutMs: rerankTimeoutMs, model: () => router.contextSettings()?.rerankModel,

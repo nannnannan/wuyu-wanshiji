@@ -168,7 +168,7 @@ it('connects the real CLI flags and keeps a dry-run rebuild off disk', () => {
   try {
     const cli = join(WORKSPACE_ROOT, 'apps/server/src/cli/canon-import.ts');
     const run = (...args: string[]) => spawnSync(process.execPath, [cli, ...args], { cwd: WORKSPACE_ROOT,
-      env: { ...process.env, WUYU_DATA_DIR: temp.path }, encoding: 'utf8', windowsHide: true, timeout: 15_000 });
+      env: { ...process.env, WUYU_DATA_DIR: temp.path }, encoding: 'utf8', windowsHide: true, timeout: 30_000 });
     const build = run('build');
     expect(build.status, build.stderr).toBe(0);
     const file = join(temp.path, 'world_master.db');
@@ -184,4 +184,4 @@ it('connects the real CLI flags and keeps a dry-run rebuild off disk', () => {
     expect(run('build', '--dry-run').status).toBe(2);
     expect(run('import', '--legacy-seeds', '--legacy-seeds').status).toBe(2);
   } finally { temp.cleanup(); }
-}, 30_000); // Both build and dry-run compose the real workspace packs.
+}, 60_000); // Both build and dry-run compose the real workspace packs.

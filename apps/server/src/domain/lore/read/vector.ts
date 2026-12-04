@@ -14,6 +14,23 @@ export type VectorRecall = (query: VectorQuery, view: LoreView) => Promise<Vecto
 export const DEFAULT_VECTOR_TIMEOUT_MS = 600;
 export const MAX_VECTOR_TIMEOUT_MS = 10_000;
 export const PRODUCTION_VECTOR_TIMEOUT_MS = 1_500;
+export const HOST_IS_LITTLE_ENDIAN = new Uint8Array(new Uint16Array([1]).buffer)[0] === 1;
+
+const UNIT_NORM_TOLERANCE = 1e-5;
+
+export interface StoredVectorBlobRecord {
+  readonly entry_id?: unknown;
+  readonly vec?: unknown;
+}
+
+interface PrepackedVectorMatrix {
+  readonly ids: readonly string[];
+  readonly rows: Float32Array;
+  readonly prefix: number;
+  readonly tailNorms: Float32Array;
+}
+
+let pendingPrepacked: PrepackedVectorMatrix | undefined;
 
 function validateTimeout(timeoutMs: number): void {
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > MAX_VECTOR_TIMEOUT_MS) {
@@ -21,21 +38,92 @@ function validateTimeout(timeoutMs: number): void {
   }
 }
 
-function normalize(vector: ArrayLike<number>, dimension: number): Float32Array {
+function prefixForDimension(dimension: number): number {
+  return dimension >= 256 ? Math.floor(dimension * 11 / 128) * 8 : dimension;
+}
+
+function sumSquares(values: Float32Array, start: number, end: number): number {
+  const unrolled = end - (end - start) % 8;
+  let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0;
+  let i = start;
+  for (; i < unrolled; i += 8) {
+    const v0 = values[i]!, v1 = values[i + 1]!, v2 = values[i + 2]!, v3 = values[i + 3]!;
+    const v4 = values[i + 4]!, v5 = values[i + 5]!, v6 = values[i + 6]!, v7 = values[i + 7]!;
+    a += v0 * v0; b += v1 * v1; c += v2 * v2; d += v3 * v3;
+    e += v4 * v4; f += v5 * v5; g += v6 * v6; h += v7 * v7;
+  }
+  let sum = (a + b) + (c + d) + (e + f) + (g + h);
+  for (; i < end; i++) {
+    const v = values[i]!;
+    sum += v * v;
+  }
+  return sum;
+}
+
+function finalizePackedRow(target: Float32Array, offset: number, dimension: number, prefix: number): number | null {
+  const split = offset + prefix;
+  const end = offset + dimension;
+  const headSq = sumSquares(target, offset, split);
+  const tailSq = prefix < dimension ? sumSquares(target, split, end) : 0;
+  const normSq = headSq + tailSq;
+  if (!Number.isFinite(normSq) || normSq <= 0) return null;
+  const norm = Math.sqrt(normSq);
+  if (Math.abs(norm - 1) <= UNIT_NORM_TOLERANCE) {
+    return prefix < dimension ? Math.sqrt(tailSq) : 0;
+  }
+  for (let i = offset; i < end; i++) target[i] = target[i]! / norm;
+  return prefix < dimension ? Math.sqrt(sumSquares(target, split, end)) : 0;
+}
+
+function packArrayLikeRow(source: ArrayLike<number>, dimension: number, prefix: number, target: Float32Array, offset: number): number {
+  if (source.length !== dimension) throw new Error('Embedding dimension mismatch');
+  if (source instanceof Float32Array) {
+    target.set(source, offset);
+    const tail = finalizePackedRow(target, offset, dimension, prefix);
+    if (tail === null) throw new Error('Invalid embedding norm');
+    return tail;
+  }
+  let normSq = 0;
+  for (let i = 0; i < dimension; i++) {
+    const v = source[i]!;
+    normSq += v * v;
+  }
+  if (!Number.isFinite(normSq) || normSq <= 0) throw new Error('Invalid embedding norm');
+  const norm = Math.sqrt(normSq);
+  if (Math.abs(norm - 1) <= UNIT_NORM_TOLERANCE) {
+    for (let i = 0; i < dimension; i++) target[offset + i] = source[i]!;
+  } else {
+    for (let i = 0; i < dimension; i++) target[offset + i] = source[i]! / norm;
+  }
+  return prefix < dimension ? Math.sqrt(sumSquares(target, offset + prefix, offset + dimension)) : 0;
+}
+
+function normalize(vector: ArrayLike<number>, dimension: number, copyIfUnit = true): Float32Array {
   if (vector.length !== dimension) throw new Error('Embedding dimension mismatch');
-  let norm = 0;
-  for (let i = 0; i < dimension; i++) norm += vector[i]! ** 2;
-  if (!Number.isFinite(norm) || norm <= 0) throw new Error('Invalid embedding norm');
-  const base = Math.sqrt(norm);
+  let normSq = 0;
+  if (vector instanceof Float32Array) {
+    normSq = sumSquares(vector, 0, dimension);
+  } else {
+    for (let i = 0; i < dimension; i++) {
+      const v = vector[i]!;
+      normSq += v * v;
+    }
+  }
+  if (!Number.isFinite(normSq) || normSq <= 0) throw new Error('Invalid embedding norm');
+  const norm = Math.sqrt(normSq);
+  if (Math.abs(norm - 1) <= UNIT_NORM_TOLERANCE) {
+    if (vector instanceof Float32Array) return copyIfUnit ? new Float32Array(vector) : vector;
+    const out = new Float32Array(dimension);
+    for (let i = 0; i < dimension; i++) out[i] = vector[i]!;
+    return out;
+  }
   const normalized = new Float32Array(dimension);
-  for (let i = 0; i < dimension; i++) normalized[i] = vector[i]! / base;
+  for (let i = 0; i < dimension; i++) normalized[i] = vector[i]! / norm;
   return normalized;
 }
 
 function tailNorm(vector: Float32Array, from: number): number {
-  let norm = 0;
-  for (let i = from; i < vector.length; i++) norm += vector[i]! ** 2;
-  return Math.sqrt(norm);
+  return from < vector.length ? Math.sqrt(sumSquares(vector, from, vector.length)) : 0;
 }
 
 function dot(rows: Float32Array, query: Float32Array, from: number, start: number, end: number): number {
@@ -70,16 +158,109 @@ export class VectorMatrix {
   constructor(rows: readonly { id: string; values: ArrayLike<number> }[], dimension: number) {
     if (!Number.isSafeInteger(dimension) || dimension < 1) throw new Error('Invalid embedding dimension');
     this.dimension = dimension;
-    const sorted = [...rows].sort((a, b) => compareText(a.id, b.id));
-    this.#ids = sorted.map((row) => row.id);
-    if (new Set(this.#ids).size !== sorted.length) throw new Error('Duplicate embedding ID');
-    this.#rows = new Float32Array(dimension * sorted.length);
-    this.#prefix = dimension >= 256 ? Math.floor(dimension * 11 / 128) * 8 : dimension;
-    this.#tailNorms = new Float32Array(this.#prefix < dimension ? sorted.length : 0);
-    for (const [i, row] of sorted.entries()) {
-      const values = normalize(row.values, dimension);
-      this.#rows.set(values, i * dimension);
-      if (this.#prefix < dimension) this.#tailNorms[i] = tailNorm(values, this.#prefix);
+    const packed = pendingPrepacked;
+    if (packed) {
+      pendingPrepacked = undefined;
+      this.#ids = packed.ids;
+      this.#rows = packed.rows;
+      this.#prefix = packed.prefix;
+      this.#tailNorms = packed.tailNorms;
+      return;
+    }
+    let ordered = true;
+    for (let i = 1; i < rows.length; i++) {
+      if (compareText(rows[i - 1]!.id, rows[i]!.id) > 0) {
+        ordered = false;
+        break;
+      }
+    }
+    const sorted = ordered ? rows : [...rows].sort((a, b) => compareText(a.id, b.id));
+    const count = sorted.length;
+    const ids: string[] = [];
+    for (let i = 0; i < count; i++) {
+      const id = sorted[i]!.id;
+      if (i > 0 && id === ids[i - 1]) throw new Error('Duplicate embedding ID');
+      ids.push(id);
+    }
+    this.#ids = ids;
+    this.#rows = new Float32Array(dimension * count);
+    this.#prefix = prefixForDimension(dimension);
+    this.#tailNorms = new Float32Array(this.#prefix < dimension ? count : 0);
+    for (let i = 0; i < count; i++) {
+      const tail = packArrayLikeRow(sorted[i]!.values, dimension, this.#prefix, this.#rows, i * dimension);
+      if (this.#prefix < dimension) this.#tailNorms[i] = tail;
+    }
+  }
+
+  static fromLittleEndianRecords(
+    records: readonly StoredVectorBlobRecord[],
+    dimension: number,
+    littleEndianHost = HOST_IS_LITTLE_ENDIAN,
+  ): VectorMatrix | undefined {
+    if (!Number.isSafeInteger(dimension) || dimension < 1 || !Number.isSafeInteger(dimension * 4)) {
+      throw new Error('Invalid embedding dimension');
+    }
+    if (!records.length) return undefined;
+    const rowBytes = dimension * 4;
+    let candidatesCount = 0;
+    let ordered = true;
+    let prevCandidateId: string | undefined;
+    for (let i = 0; i < records.length; i++) {
+      const record = records[i]!;
+      const id = record.entry_id;
+      const vec = record.vec;
+      if (typeof id !== 'string' || !(vec instanceof Uint8Array) || vec.byteLength !== rowBytes) continue;
+      if (ordered && prevCandidateId !== undefined && compareText(prevCandidateId, id) > 0) ordered = false;
+      prevCandidateId = id;
+      candidatesCount++;
+    }
+    if (!candidatesCount) throw new Error('No usable stored embeddings');
+
+    const source = ordered
+      ? records
+      : records
+          .filter((r): r is { readonly entry_id: string; readonly vec: Uint8Array } =>
+            typeof r.entry_id === 'string' && r.vec instanceof Uint8Array && r.vec.byteLength === rowBytes)
+          .sort((a, b) => compareText(a.entry_id, b.entry_id));
+
+    const prefix = prefixForDimension(dimension);
+    let rowsBuffer = new Float32Array(candidatesCount * dimension);
+    const rowsBytes = littleEndianHost
+      ? new Uint8Array(rowsBuffer.buffer, rowsBuffer.byteOffset, rowsBuffer.byteLength)
+      : undefined;
+    let tailNorms = new Float32Array(prefix < dimension ? candidatesCount : 0);
+    const ids: string[] = [];
+    let writeRow = 0;
+
+    for (let i = 0; i < source.length; i++) {
+      const record = source[i]!;
+      const id = record.entry_id;
+      const vec = record.vec;
+      if (typeof id !== 'string' || !(vec instanceof Uint8Array) || vec.byteLength !== rowBytes) continue;
+      const offset = writeRow * dimension;
+      if (rowsBytes) {
+        rowsBytes.set(vec, writeRow * rowBytes);
+      } else {
+        const bytes = new DataView(vec.buffer, vec.byteOffset, rowBytes);
+        for (let j = 0; j < dimension; j++) rowsBuffer[offset + j] = bytes.getFloat32(j * 4, true);
+      }
+      const tail = finalizePackedRow(rowsBuffer, offset, dimension, prefix);
+      if (tail === null) continue;
+      if (writeRow > 0 && id === ids[writeRow - 1]) throw new Error('Duplicate embedding ID');
+      if (prefix < dimension) tailNorms[writeRow] = tail;
+      ids.push(id);
+      writeRow++;
+    }
+    if (!writeRow) throw new Error('No usable stored embeddings');
+    if (writeRow < candidatesCount) {
+      rowsBuffer = rowsBuffer.slice(0, writeRow * dimension);
+      if (prefix < dimension) tailNorms = tailNorms.slice(0, writeRow);
+    }
+    pendingPrepacked = { ids, rows: rowsBuffer, prefix, tailNorms };
+    try {
+      return new VectorMatrix([], dimension);
+    } finally {
+      pendingPrepacked = undefined;
     }
   }
 
@@ -90,7 +271,7 @@ export class VectorMatrix {
   topK(query: ArrayLike<number>, mask: Uint8Array, k = 12, min = 0.35): FtsHit[] {
     if (mask.length !== this.#ids.length) throw new Error('Embedding mask is not aligned to the matrix');
     const dim = this.dimension;
-    const needle = normalize(query, dim);
+    const needle = normalize(query, dim, false);
     const rows = this.#rows;
     const prefix = this.#prefix;
     const tail = tailNorm(needle, prefix);

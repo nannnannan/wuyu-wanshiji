@@ -14,14 +14,15 @@ export { expandPersona, parsePersona, personaNamecard, personaPaletteStage, rela
 export type { ParsedPersona, PersonaSlice } from './persona-slicer.ts';
 export { readSavePath } from './save-context.ts';
 export {
-  createVectorRecall, DEFAULT_VECTOR_TIMEOUT_MS, MAX_VECTOR_TIMEOUT_MS, PRODUCTION_VECTOR_TIMEOUT_MS, requestVector, VectorMatrix,
+  createVectorRecall, DEFAULT_VECTOR_TIMEOUT_MS, HOST_IS_LITTLE_ENDIAN, MAX_VECTOR_TIMEOUT_MS, PRODUCTION_VECTOR_TIMEOUT_MS,
+  requestVector, VectorMatrix,
 } from './vector.ts';
-export type { EmbeddingProvider, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
+export type { EmbeddingProvider, StoredVectorBlobRecord, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
 export {
   DEFAULT_VECTOR_QUERY_INSTRUCTION, formatVectorQueryInput, isNativeFullDimensionModel, QWEN3_EMBEDDING_MODEL_PATTERN,
   readVectorIndex, shouldRequestEmbeddingDimensions,
 } from './vector-storage.ts';
-export type { StoredVectorIndex } from './vector-storage.ts';
+export type { ReadVectorIndexOptions, StoredVectorIndex } from './vector-storage.ts';
 export { buildPublicEmbeddingText, computeEmbeddingTextHash } from './embedding-text.ts';
 export type { PublicEmbeddingSource, PublicTextLimits } from './embedding-text.ts';
 export {
