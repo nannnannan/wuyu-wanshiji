@@ -1,0 +1,3658 @@
+{
+  "entries": [
+    {
+      "id": "event.dongcang.m3v_xie_jinglan_adv",
+      "title": "禁灵竹亭蒙目拆招",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_xie_jinglan_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "谷雨夜东崖禁灵竹亭阵纹启封，谢惊澜以暗浪墨绸缚目带蒙眼凭心跳辨人，邀来客摸黑拆招并颤声嘱莫摘墨绸，下崖入市却轻拈袖角辨向。",
+      "content_core": "谷雨戌时，东苍听潮剑阁东崖飘起细密冷雨，听潮东崖禁灵竹亭的青石地砖自动泛起淡墨阵纹，将亭内一切灵力与神识尽数压息。亭中长灯昏黄，谢惊澜以暗浪墨绸缚目带蒙住双眼，只提两柄未开刃的青竹木剑，在海潮起落与雨打竹叶的缝隙里独自演剑。来客拎着一壶松针冷茶踏湿阶而上，鞋底轻磕竹门槛的瞬间，她腕间剑锋骤停，侧耳静听半息，顺着心跳节拍准确辨出来人方位。亭内既不能动用半点灵诀，她反手抛来另一柄木剑，邀来客趁夜摸黑拆招试手。交锋十余合，木剑磕碰声清脆，她步步进逼却始终留着三分回旋余地；待来客欺身欲替她拂去额前雨水，她指尖一紧，低声叮嘱切莫伸手摘下眼上墨绸，尾音带着难得一见的轻颤。石案上松针冷茶渐凉，崖下潮声阵阵，若天明后两人结伴下崖穿过山脚喧闹早市，人声嘈杂掩去海风，这位剑阁首座又会不动声色地轻拈来客袖角，借那一点布料牵引稳步前行。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "谷雨细雨夜携松针冷茶登听潮东崖，或雨夜途经山道听见禁灵竹亭内传来急促清脆的木剑破风声时，自然踏入此局。",
+        "beats": [
+          "禁灵竹亭阵纹随夜雨启封，亭内灵识尽散，谢惊澜蒙着暗浪墨绸缚目带听声辨步，抛来青竹木剑邀来客纯凭身手拆招。",
+          "十余合短兵相接后，两人在昏黄灯影下错身逼近，来客抬手掠过她眉梢，谢惊澜呼吸微乱，轻声拦住来客，不准摘下眼上墨绸。",
+          "收剑对坐共饮松针冷茶，崖雨渐歇，两人商议天明后是否同去山脚早市，喧嚣声里她下意识寻着来客衣袖边角轻拈定神。"
+        ],
+        "choices": [
+          "接住青竹木剑依约摸黑拆招，顺着她的心跳与雨声节奏放慢步幅，守约不碰她眼上的暗浪墨绸缚目带。",
+          "收剑停步，先斟两盏松针冷茶搁在石桌边，轻叩桌面标出茶杯位置，陪她在亭里听一阵海潮闲话。",
+          "不急着拆招，借灯影细看竹亭地砖禁灵阵纹的起落规律，向她讨教东苍听潮剑阁无灵演剑的发力门道。",
+          "应下天明同去山脚闹市之约，只将衣袖往她手边自然垂落半分，方便她在嘈杂人流里随时轻拈辨向。"
+        ],
+        "consequence": "依约拆招且守礼不摘墨绸者，可获谢惊澜指点听声辨位的一式竹剑卸力巧劲；陪她下崖入市则令她在闹市中不再紧绷防备，后续在东崖竹亭重逢时她会提前备好温茶。",
+        "drift": "若无人登崖赴约，谢惊澜会独自在禁灵竹亭演完百零八式无灵竹剑，待子时雨停后收剑回阁；三日后早市人潮最密时，她仍会系紧墨绸绕道崖边小径避开喧哗。",
+        "portals": [
+          "山脚茶摊老翁念叨东崖竹亭雨夜总响木剑声，带壶松针冷茶上去或许能讨教两招。",
+          "谷雨夜风卷着潮气掠过听潮崖道，竹亭里孤灯未熄，隐约传出青竹破风与轻缓收势的呼吸声。",
+          "两名早起扫阶的剑阁外门弟子嘀咕，昨夜禁灵竹亭的阵纹又亮了半宿，案上还多了一双未收的木剑。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_xie_jinglan_site"
+        ],
+        "npcs": [
+          "npc.dongcang.xie_jinglan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_xie_jinglan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "禁灵竹亭蒙目拆招",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "东崖竹亭蒙目拆招",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_pei_qingke_adv",
+      "title": "律典静斋夜审增条",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_pei_qingke_site",
+      "faction_id": "sect.dongcang.m3v_pei_qingke_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "白露子夜青霜律典静斋灯火未熄，严扣立领的戒律首座裴清恪被撞见私藏闲话密笺，闻坦荡追问后以紫檀朱批戒律尺镇纸，彻夜增改千年旧律。",
+      "content_core": "白露子夜，东苍青霜戒律堂后院万籁俱寂，檐角铁马偶作轻响，唯有青霜律典静斋的窗纸透出一豆稳静灯火。戒律首座裴清恪依旧将玄青立领扣至喉下，身姿端直地坐于长案后，正逐页核校传世千年的《青霜旧律》，左手边横压着那柄包浆温润的紫檀朱批戒律尺。案角紫檀暗格半掩未合，露出一沓染着淡墨香的私人密笺，纸页间竟用极工整的蝇头小楷逐字抄录着来客往日随口说过的闲话，句旁还密密麻麻缀着朱砂眉批，连当日茶味冷暖都记得分明。偏巧来客趁夜来静斋递交手写检讨，顺手搁下一盒新制松烟墨。推门刹那，穿堂夜风拂起密笺边角，裴清恪疾手以戒律尺压住纸页，冷清耳廓却在灯影下悄然泛起薄红。面对来客坦荡不绕弯的追问，她原本严丝合缝的戒律辞令忽地卡住半拍，沉默良久，竟当着来客的面研开那盒松烟墨，提笔在千年旧律卷尾亲手补录一条专为一人留白的例外细则，笔锋稳劲，落墨处却透着破例的郑重。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "白露深夜前往青霜律典静斋递交检讨并顺手带一盒松烟墨，或夜巡路过静斋窗外撞见首座彻夜翻改旧律时触发此局。",
+        "beats": [
+          "来客叩门送检讨与松烟墨，穿堂夜风掀开案角暗格半页密笺，露出裴清恪私下逐字批注的往日闲话记录。",
+          "裴清恪以紫檀朱批戒律尺疾压密笺，强撑冷清仪态按律问询，却被来客坦诚直白的几句问话问得礼法辞令一时语塞。",
+          "灯花轻爆，她终究没有合上旧律，反而研开新墨，在传世千年的《青霜旧律》末尾彻夜增写一条特批附注。"
+        ],
+        "choices": [
+          "假作未见暗格密笺，只把新制松烟墨推到她手边，顺着她平日口吻认真核对检讨书里的每一处字句。",
+          "坦荡点破那页朱批闲话正是自己上月随口提过的旧事，问她既记在心上，为何平日偏要板着脸依律训诫。",
+          "替她添半盏热茶并拨亮灯芯，安静坐在案侧看她以紫檀朱批戒律尺对齐行距，不催促也不打断她增补律文。",
+          "将检讨书规矩留在门案铜镇下，叮嘱她夜露深重莫要熬坏眼睛，行礼后轻手掩门退回廊下。"
+        ],
+        "consequence": "以坦诚相待或静伴研墨者，可得裴清恪亲笔落印的青霜堂夜行免查手令，并在旧律附注中留下一条受戒律堂护持的例外条款；顺势点破密笺则会让她后续见你时不再只搬死板条文。",
+        "drift": "若无人深夜叩斋，裴清恪会将密笺重新锁入暗格，独自对照旧律斟酌至寅时初刻，次日晨课照旧严审堂规，只把拟好的例外附注夹在戒律尺下留待来日定稿。",
+        "portals": [
+          "戒律堂值夜执事低声提醒，过了亥时静斋灯还亮着，去交检讨最好顺手带盒好松烟墨。",
+          "白露夜风凉透青霜堂回廊，静斋半掩的竹帘后传来戒律尺轻叩桌面与翻动古卷的沙沙声。",
+          "听见堂内文书议论，向来寸步不让的首座近来常把旧律原卷留在案头，连研墨的松烟都换了新香。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_pei_qingke_site"
+        ],
+        "npcs": [
+          "npc.dongcang.pei_qingke"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_pei_qingke_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "律典静斋夜审增条",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青霜静斋夜审增律",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_wei_qingci_adv",
+      "title": "后巷通缉夜的玉简共鸣",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_wei_qingci_site",
+      "faction_id": "sect.dongcang.m3v_wei_qingci_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "霜降冷雨夜大理寺后巷巡灯逼近，来客催动鸳鸯残纹传讯玉简向匿名知音求援，院门骤开，白日通缉人的卫青辞拆钗藏人入室，亮出另一半玉简。",
+      "content_core": "霜降冷雨浇透景明长街，大理寺执剑司的青铜巡灯在青石坊巷间往来穿梭，雨点砸在油布蓑衣上沙沙作响。白日里高束马尾、按剑宣读通缉文书的铁面女判官卫青辞刚结束晚巡，卸去外袍佩剑回到大理寺后巷听雨小院。恰在此时，身怀残破通缉令的来客躲避巡夜差役退入后巷湿冷檐下，眼见巷口急促脚步与灯影逼近，只得掏出贴身收了数年的鸳鸯残纹传讯玉简，向那位素未谋面却总在深夜温言宽慰自己的匿名笔友发去遇险暗号。灵息刚落，一墙之隔的小院里骤然传出一声清越玉鸣，紧闭的乌木侧门悄无声息拉开半尺。门内女子早已拆下白日束发玉钗，乌发散落素衫肩头，左手紧攥着另一半纹路严丝合缝的传讯玉简，满眼惊愕尚未褪尽，巷口马蹄声已至转角。卫青辞咬牙未发一言，探手扣住来客濡湿的手腕便将人拉进暖灯闺房，反手落闩，又顺手把桌上一碗还温着的红枣小米粥推到屏风后，心跳快得连自己都压不住。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "霜降雨夜携残破通缉令退入大理寺后巷避雨，或危急间向匿名传讯玉简旧友发出遇险暗号时触发此局。",
+        "beats": [
+          "执剑司巡夜灯火封住前街，来客缩入后巷暗影，以鸳鸯残纹传讯玉简向多年匿名笔友发出约定的遇险暗语。",
+          "听雨小院内响起同频玉鸣，拆下发钗的卫青辞推门现身，白日冷面判官与深夜温柔知音的身份在灯影下骤然重叠。",
+          "差役脚步逼近巷门，卫青辞顾不得追问旧事，先将人藏进点着暖灯的内室，低声叮嘱屏息待巡灯过去再细算公私账。"
+        ],
+        "choices": [
+          "顺势随她进屋落闩，待窗外巡灯远去后，举起手中半枚玉简轻声念出两人往年常写的问安起手语。",
+          "停在门槛外半步，将残破通缉令折好递给她，直言不想连累她在大理寺的前程，若要拿人便趁此刻动手。",
+          "先接过她塞来的干布巾擦干袖口雨水，小声向她说明这桩通缉背后被栽赃的实情线索，请她按律明察。",
+          "只借后巷檐角避过这一队巡灯，隔着半掩木门道一声保重，将玉简揣回怀里转身翻墙离去。"
+        ],
+        "consequence": "入室相认并道明实情者，卫青辞会暗中调出执剑司卷宗重核通缉原委，并留下一枚后巷避雨出入木牌；主动退避不连累她，则会让她在次日私下通过玉简发来脱身路线与安抚长信。",
+        "drift": "若来客未发暗号径直绕离后巷，卫青辞会在听雨小院灯下久等笔友回信未果，次日仍高束马尾按律带队搜街，只是悄悄将悬赏文书上的画像撤换成了最模糊的一版。",
+        "portals": [
+          "雨夜茶寮脚夫压低声音说，大理寺后巷巡灯最严，可巷尾听雨小院偏偏常留一盏暖灯到三更。",
+          "怀里那枚陪伴多年的残纹玉简行经执剑司后街时忽然微微发烫，隐隐与墙内传出共鸣。",
+          "巡夜差役提灯跑过石板路，冷雨打湿了墙角半张残破通缉令，正好飘落在听雨小院侧门前。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_wei_qingci_site"
+        ],
+        "npcs": [
+          "npc.dongcang.wei_qingci"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_wei_qingci_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "后巷通缉夜的玉简共鸣",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大理寺后巷玉简共鸣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_ji_mingyi_adv",
+      "title": "西角炭房夜分焦皮薯",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_ji_mingyi_site",
+      "faction_id": "sect.dongcang.m3v_ji_mingyi_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "大雪寒夜景明旧宫西角炭房巷，垂帘执玺的监国长公主姬明仪微服穿旧棉袄蹲泥灶烤薯，被一句寻常冷暖问候触动心防，掰半块焦皮红薯相赠。",
+      "content_core": "大雪夜风卷着细雪扑打景明高耸宫墙，旧宫西角炭房巷里早已收市，只剩腿脚微跛的退伍老卒守着一座半塌的泥巴矮灶煨火取暖。白日里垂帘执玺、掌管景明皇室秘阁司千年黑档的监国长公主姬明仪，此刻卸下沉重凤簪与云锦朝服，只裹着一件洗得发白的旧青布棉袄，腰间那枚冰凉沉重的秘阁玄铁总钥藏在厚衣襟内。她蹲在矮灶前用生锈火钳慢慢拨开松炭灰，静静盯着里头最后一个烤得表皮微焦、滋滋渗出蜜色糖油的红薯。来客冒雪钻进旧炭房想买口热食垫腹，顺手替打盹的老卒抱来一捆干松柴添进灶膛，又随口问了这位微服女子一句夜风这般刺骨，手脚烤暖了没有、明早可还要赶早市。姬明仪执钳的指尖微顿，满朝文武只懂得揣摩她的圣意与底牌，已不知多少年无人平淡问过她冷暖。她垂眼细细吹去炭灰，掰开滚烫的焦皮烤薯，将冒着白气、心最甜软的那一半稳稳递到了来客手心。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大雪寒夜前往景明旧宫西角炭房买最后一个烤红薯，或替看炉老卒添柴避雪偶遇微服女子时触发此局。",
+        "beats": [
+          "朔风吹落宫墙积雪，西角炭房只余一灶余火，穿旧棉袄的姬明仪悄然蹲在灶边拨炭，腰间秘阁玄铁总钥隐隐露出一角冷铁纹。",
+          "来客添柴入灶，随口关心起风雪冷暖与烤薯火候，寻常家常话轻易越过这位监国长公主常年筑起的戒心。",
+          "焦皮烤薯出炉香气四溢，姬明仪未亮尊贵身份，只将最暖甜的半块掰给来客，自己捧着另一半靠墙听雪。"
+        ],
+        "choices": [
+          "不问她的来历与衣襟下藏着何物，接过半块焦皮烤薯坐到矮凳上边吹气边吃，顺口聊起今年冬雪厚薄。",
+          "瞧见她棉袄袖口沾了炭灰，先递去一块干净粗帕，又替老卒把炭房漏风的破草帘重新拴紧。",
+          "认出她腰间秘阁玄铁总钥的形制却不动声色，只借炭火闲谈试探近来景明朝野秘档的风向。",
+          "把买红薯的几枚铜钱压在老卒手边粗瓷碗下，谢过赠薯之情，拍去肩头积雪便起身踏雪归去。"
+        ],
+        "consequence": "以平常心陪她分薯取暖者，姬明仪会悄悄记下这份难得的烟火人情，日后若在皇室秘阁司涉案，她会凭玄铁总钥亲手压下刁难卷宗；替老卒修帘添柴则得老卒指点旧宫暗巷近道。",
+        "drift": "若寒夜无人闯入炭房，姬明仪会独坐灶前吃完那枚烤薯，留下双倍炭钱给熟睡老卒，趁四更宫门换防前悄然步回深宫秘阁继续批阅黑档。",
+        "portals": [
+          "西市更夫缩着脖子笑道，旧宫西角那间破炭房夜半总飘烤红薯香，去晚了连焦皮都买不着。",
+          "大雪封巷，泥灶火光从炭房草帘缝里透出来，隐约有个穿旧青棉袄的身影蹲在火边翻烤红薯。",
+          "退伍老卒念叨近来寒夜总有位气度极稳的姑娘来讨口灶火，给钱爽快却从不肯坐热炕。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_ji_mingyi_site"
+        ],
+        "npcs": [
+          "npc.dongcang.ji_mingyi"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_ji_mingyi_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "西角炭房夜分焦皮薯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "旧宫炭房夜分烤薯",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_nangong_tingji_adv",
+      "title": "静默楼残卦与活影穿帮",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_nangong_tingji_site",
+      "faction_id": "sect.dongcang.m3v_nangong_tingji_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "小寒晴夜东苍静默楼无声竹庭，南宫听寂端坐三步外板脸起卦，裂纹古铜龟甲遇来客骤裂，灯下她的灵息活影却悄悄伏地抱住来客影子脚踝。",
+      "content_core": "小寒晴夜，东苍观星静默楼的无声竹庭落满清冷月色，连檐下风铃都早被棉绳绑紧不令作响。南宫听寂生来耳识敏锐，世间客套与虚言落在她耳中皆如刺耳铁器噪鸣，平日总不得不深居简出，唯独来客步入三步之内，四下杂音便尽数化为清澈沉寂。这夜来客登门求问一卦，她刻意在石案三步外端坐，神色清冷地托起裂纹古铜龟甲起卦推演星象。谁料卦象未成，古铜龟甲刚沾来客袖间灵风便咔嚓震开一道细长新裂，铜钱滚落案面，卦兆尽成空白。南宫听寂强作镇定，仍板着脸按观星古仪低声解说天机吉凶，指尖却稳稳按住震颤的铜甲不肯松手，借着那难得的寂静贪恋呼吸。偏巧廊檐高悬的琉璃宫灯斜照青砖，将两人影子拉得修长。来客低头一瞥，赫然看见石案下属于南宫听寂的那道灵息活影早已撇下本体，悄悄挪过三步青砖，正双手紧抱着来客影子的脚踝不肯撒手，连被她暗自用力跺脚提醒都纹丝不动。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小寒晴夜前往静默楼无声竹庭求卦却震裂古铜龟甲，或在琉璃灯影下撞见女卦师脚下活影正抱住自己脚踝时触发此局。",
+        "beats": [
+          "来客踏入无声竹庭求问前程，南宫听寂板脸托起裂纹古铜龟甲推演，龟甲却因天机静界震出一道新裂而失灵。",
+          "她维持冷清仪态继续按古礼口述星象，耳畔难得迎来久违的清净无声，嘴上催人莫近，脚下却暗自收力。",
+          "琉璃灯火照亮青砖，她的活影当场穿帮，正死死抱住来客的影子脚踝，令这位高冷观星女卦师耳根瞬间烧红。"
+        ],
+        "choices": [
+          "憋住笑意不直接戳穿活影，只顺着石案往前轻挪半步，让两道影子在灯下自然靠得更近些。",
+          "垂眼指着青砖上那道不肯松手的活影，柔声问她这算不算静默楼附赠的额外卦象。",
+          "关切查看她掌中那枚裂纹古铜龟甲，掏出随身灵胶或软布替她包好，免得残甲继续损毁。",
+          "礼貌搁下卦金后退一步拉开距离，体贴地把安静与台阶留给她，只约好改日再来听她解星。"
+        ],
+        "consequence": "顺势近步护甲或温和解围者，南宫听寂会悄悄放开无声竹庭的禁入竹牌，允许来客随时避开外界喧嚣前来静坐，并借观星楼星图暗中点破一处将近的祸机。",
+        "drift": "若来客浑然未觉灯影异状、拿了残卦便走，南宫听寂会在人影离庭后气鼓鼓地踩自家活影三脚，随后独自蹲在青砖上抚平古铜龟甲的新裂，记下那人步履的轻重节拍。",
+        "portals": [
+          "观星楼外门小童压低声音提醒，静默楼那位女卦师最厌嘈杂，进庭说话千万放轻些。",
+          "小寒夜色清朗，无声竹庭琉璃灯下传出古铜龟甲轻裂的脆响，地上影子竟比人先动了一步。",
+          "茶楼说书人闲聊，东苍静默楼最近有桩怪事，向来铁口直断的女卦师深夜老低头踩自家影子。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_nangong_tingji_site"
+        ],
+        "npcs": [
+          "npc.dongcang.nangong_tingji"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_nangong_tingji_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "静默楼残卦与活影穿帮",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "无声竹庭活影穿帮",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_mo_qingwan_adv",
+      "title": "梅雨暗阁补画现真身",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_mo_qingwan_site",
+      "faction_id": "sect.dongcang.m3v_mo_qingwan_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "芒种梅雨浸湿青溪西巷旧画暗阁，畏雨宣纸墨灵墨轻纨缩于油纸伞下微颤，来客送白芨浆糊补画指尖相触，她锁骨页眉骤现朱砂小楷批注心跳。",
+      "content_core": "芒种梅雨连绵不绝，青溪西巷青石板浮着厚重潮雾，东苍旧画裱糊秘阁深处的暗阁点着两只除湿老松炭盆，木架上悬满待修的古轴残卷。鹤骨清癯的墨轻纨本是烟雨孤本宣纸卷化形的墨灵，平生最畏沾染半滴雨水，此刻檐漏顺着青瓦溅起细密雨丝，她只得缩在干爽油纸伞檐下抱着画轴轻轻发颤，素白袖摆边缘已隐约晕开一点淡墨湿痕。来客拎着一瓶新熬温热的白芨浆糊叩门补画，见状顺手合拢漏风木窗，又递去一张在炭盆边烤暖的干桑皮帕子替她隔潮。两人交接浆糊瓶时指尖不经意相碰，温热气息渡过微凉指腹，墨轻纨素白脸颊骤然泛起薄红，呼吸轻促。灯火微晃间，她微敞的素领锁骨处如宣纸页眉般悄然浮现出一行细密工整的朱砂小楷，一字不差地批注着来客此刻微微加快的心跳节拍。墨轻纨察觉异样，慌忙抬袖欲遮，却怕动作太急扯裂身畔那卷待补的古画，一时羞窘得进退两难。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种梅雨夜携一瓶白芨浆糊前往青溪西巷旧画裱糊暗阁修画，或雨夜见清癯少女缩在油纸伞下畏雨微颤时触发此局。",
+        "beats": [
+          "梅雨潮气侵入旧画裱糊暗阁，烟雨孤本宣纸卷灵息不稳，畏雨的墨轻纨缩在油纸伞下护住画卷微微发颤。",
+          "来客递上温热白芨浆糊并关窗隔湿，指尖轻触的瞬间，墨轻纨锁骨页眉自行浮现朱砂小楷，如实批注来客心跳。",
+          "墨轻纨羞窘抬袖遮掩真身异象，手里还牵着半湿古画边角，生怕惊动旁人又舍不得松开来客带来的暖意。"
+        ],
+        "choices": [
+          "不动声色将油纸伞往她头顶再倾三分，移开视线专心帮她托稳画轴边角，等她平复心绪再一起调匀白芨浆糊。",
+          "借着灯光轻声念出她锁骨页眉那行朱砂小楷，笑着说这批注写得太准，确实连自己都瞒不住。",
+          "把除湿松炭盆往干案下挪近半尺，细心用干桑皮帕子替她吸干袖摆晕开的墨迹，护住宣纸卷灵韵。",
+          "将白芨浆糊稳妥放在裱案铜镇旁，留下一把上好桐油伞抵在门边，轻声道改日天晴再来取画。"
+        ],
+        "consequence": "护画隔潮且体贴留白者，墨轻纨会以宣纸墨灵本源替来客修复一卷残缺秘图，并赠一枚防潮定墨的朱砂书签；念破批注则令她在晴日里更愿主动靠近你研墨习字。",
+        "drift": "若梅雨夜无人叩访，墨轻纨会紧裹油纸伞守在炭盆旁熬过整夜湿气，待天明雨势稍歇便独自调浆修补旧画，只把那页微皱的烟雨孤本悄悄收进暗格最深处。",
+        "portals": [
+          "青溪巷口裱画老匠念叨，这鬼梅雨连下七天，西巷暗阁那位姑娘最怕受潮，正缺一瓶新熬白芨浆糊。",
+          "雨幕漫过西巷低矮屋檐，暗阁门缝透出温润炭香，伞下隐约有清癯身影抱着宣纸画轴轻颤。",
+          "听街坊闲谈，旧画暗阁夜深时常传出极细的朱砂落纸声，可凑近看却只见满屋空案与一卷古画。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_mo_qingwan_site"
+        ],
+        "npcs": [
+          "npc.dongcang.mo_qingwan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_mo_qingwan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "梅雨暗阁补画现真身",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青溪暗阁梅雨补画",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m3v_ji_suozhou_adv",
+      "title": "幽廊夜量衣与交钥自缚",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m3v_ji_suozhou_site",
+      "faction_id": "sect.dongcang.m3v_ji_suozhou_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "寒露深秋夜锁月幽廊裁衣阵室，嵇锁舟执冰玉量骨软尺量尽来客骨骼尺寸，私印绝契露馅之际锁阵闭合，她却颤手交出阵眼玄冰钥匙求反锁。",
+      "content_core": "寒露深秋夜，东苍锁月隐世阵脉深处的锁月幽廊寂静无声，裁衣阵室内铜灯如豆，紫檀衣架上悬满织有微细阵纹的素锦法袍。阵主嵇锁舟借替来客修补破损旧袍为由，邀人立于高大铜镜前，亲手执起冰凉柔韧的冰玉量骨软尺，贴着肩峰、脊骨与腕骨一寸寸仔细量度，连袖口垂落的弧度都不放过，呼吸微凉而专注。早先市集鉴宝老匠曾惊呼，来客佩剑鞘衬、玉佩扣眼与随身旧物内侧，竟不知何时被人以极细金针微雕了米粒大小的锁月私有绝契私印，连剑穗暗扣都藏着细纹。软尺绕过腕际刹那，四壁青石地砖幽光顺着量出的尺寸悄然连成一圈圆满锁月大阵，将整个裁衣阵室与外界彻底隔绝。阵成一刻，这位向来偏执掌控一切的女阵主却反倒停下动作，垂下长睫，微颤着指尖从袖中捧出唯独能启闭阵眼的玄冰钥匙，主动塞进来客掌心，声音低得发哑，恳求来客用这座她亲手炼成的绝阵反过来将她锁住。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "寒露夜前往锁月幽廊裁衣阵室取修补好的法袍，或经鉴宝老匠提醒发现随身剑鞘内衬藏有米粒私印后来此查问时触发此局。",
+        "beats": [
+          "嵇锁舟执冰玉量骨软尺替来客复核袍身尺寸，动作极缓极密，铜镜映出她眼底压抑的偏执占有欲。",
+          "来客提起剑鞘内衬暗藏的锁月私印，话音未落，四壁阵纹恰好借衣尺灵息合拢，锁月绝阵轰然闭锁。",
+          "掌控大阵的嵇锁舟并未逼迫来客，反而颤手交出唯一阵眼玄冰钥匙，将去留与禁锢的权柄全盘托付出来。"
+        ],
+        "choices": [
+          "接过那枚冰凉的玄冰钥匙却不落锁，反手按住她微微发抖的手腕，告诉她不必靠锁阵留人，你本就不会不告而别。",
+          "依她所请轻轻合上阵眼机括，留在幽廊铜灯下陪她把法袍最后几针阵线缝完，平复她骤起的失控焦虑。",
+          "把鉴宝老匠指出的剑鞘私印摆在案前，与她认真立下规矩：今后动你的随身器物，须先过你点头。",
+          "将玄冰钥匙轻轻放回铜镜前的锦盒里，取了修好的法袍推门入夜风，约定待她心绪安稳再来赴茶。"
+        ],
+        "consequence": "接钥安抚或与她立下坦诚契约者，嵇锁舟会主动撤去随身旧物上带束缚意味的绝契，改刻一枚危急时可护身的锁月替死阵印，并向你敞开锁月阵脉密库。",
+        "drift": "若来客未查出私印亦未赴夜约，嵇锁舟会在裁衣室独自对着空衣架复量尺寸至天明，把那枚玄冰钥匙系在腕间红绳上，派阵傀将叠得齐整的法袍悄悄送到客栈门外。",
+        "portals": [
+          "东苍旧器铺鉴宝老匠擦亮放大琉璃镜直摇头，说你剑鞘内衬刻了道极罕见的米粒锁月私印。",
+          "锁月幽廊值守侍女递来素帖，言说修补好的法袍已备妥，阵主请你寒露入夜后亲赴裁衣阵室复量尺寸。",
+          "坊间传闻东苍近来不少游侠随身旧物莫名多出极细私印，细查纹路皆指向锁月幽廊。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.dongcang.m3v_ji_suozhou_site"
+        ],
+        "npcs": [
+          "npc.dongcang.ji_suozhou"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m3v_ji_suozhou_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "幽廊夜量衣与交钥自缚",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "锁月幽廊夜量衣",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_helian_zhuo_adv",
+      "title": "沙暴夜孤帐缝伤局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_helian_zhuo_site",
+      "faction_id": "sect.xihuang.m3v_helian_zhuo_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "霜降沙暴夜席卷赤沙校场，女战帅赫连灼卸下烬铁破沙重甲露汗湿红绫中衣硬缝深伤，唯独被避沙来客俯身吹气上药时破天荒娇气喊疼。",
+      "content_core": "霜降夜风卷起漫天黑黄沙暴，重重砸在西荒赤沙镇边卫校场的厚牛皮毡帐上，帐绳绷得嗡嗡作响。红绫军帐内牛油大烛摇曳，刚从沙海血战归来的西荒女战帅赫连灼亲手解开锁扣，将沾满暗红血泥与粗沙的烬铁破沙重甲卸落铜架，露出汗湿贴身的红绫中衣与被大漠烈日晒成蜜糖色的小麦肌肤。她左肩后侧豁开一道深长刀伤，温热鲜血顺着劲瘦脊背滑进衣领，这位军中盛传不知痛为何物的绝痛战神却连眉峰都未皱半分，抓起烈酒壶便要往伤口硬浇，另一手已经穿好粗麻伤针准备自行缝合。恰逢避沙暴借宿烽燧的来客掀帘入帐，见状递去自带的温和烈酒与细研金疮药，接过药瓶俯身替她清创撒粉，怕药力太烈刺痛，下意识凑近伤口轻轻吹了口气。温热柔和的气流拂过肩背，赫连灼原本绷得像铁块的脊背猛地一缩，竟红着耳尖倒吸凉气，头一回带点委屈地低声喊出疼字。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "霜降沙暴夜借宿西荒烽燧校场避风，掀开红绫军帐递去烈酒与金疮药时自然撞见此局。",
+        "beats": [
+          "沙暴狂吼封死校场，赫连灼卸下烬铁破沙重甲，身着汗湿红绫中衣准备用粗针烈酒硬缝肩背深伤。",
+          "来客递上细研金疮药接手清创，俯身轻吹药粉缓解刺痛，向来在沙场咬牙不吭声的女战帅骤然卸下硬壳，娇气喊疼。",
+          "烛火暖融，帐外飞沙走石，赫连灼恼羞别过脸去，却乖乖坐直脊背任由来客一针一线替她包扎妥当。"
+        ],
+        "choices": [
+          "放轻手劲多吹两口气替她散去药粉辣意，哄着她慢慢缝好伤口，顺手将温热烈酒递到她唇边压惊。",
+          "笑着打趣军中都传赫连战帅铜皮铁骨不知疼，一边麻利缠紧干净纱布，一边替她把重甲擦净防沙。",
+          "不提她喊疼的窘态，只借烛光细查刀伤边缘是否残留西荒异兽毒沙，先替她稳住血脉灵息。",
+          "包扎妥当后留下一整瓶上好金疮药与半壶烈酒，拉紧军帐防风帘门，退回外侧烽燧哨房避沙。"
+        ],
+        "consequence": "轻手吹气安抚并细心包扎者，赫连灼会赠予一枚赤沙镇边卫亲兵调令腰牌，往后行走西荒大漠遇沙匪袭扰皆可凭牌得卫队驰援；查出残毒更能免去她数日后军演旧伤复发之患。",
+        "drift": "若沙暴夜无人入帐，赫连灼会咬着羊皮带单手把肩伤硬缝完毕，灌下半壶烈酒合衣靠在重甲旁浅眠，次日天明照旧披甲点兵，无人知晓她后背渗湿了半件红绫中衣。",
+        "portals": [
+          "赤沙烽燧守卒顶着狂沙高喊，大沙暴要封路了，快去校场边那顶红绫军帐躲躲风头。",
+          "红绫大帐内飘出浓烈烧刀子酒味混着血腥气，烛影里有人正叮当解下厚重铁甲。",
+          "西荒边军老兵围着炭盆吹牛，说自家赫连帅铁打的身子骨，挨十刀都不带吭半声的。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_helian_zhuo_site"
+        ],
+        "npcs": [
+          "npc.xihuang.helian_zhuo"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_helian_zhuo_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "沙暴夜孤帐缝伤局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "红绫军帐沙暴缝伤",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_qin_sheyue_adv",
+      "title": "黑金帖买下落掀桌局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_qin_sheyue_site",
+      "faction_id": "sect.xihuang.m3v_qin_sheyue_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "秋分暮色流金阁二楼雅间，黑衣客拍出黑金帖天价买来客下落，财迷东家秦赊月拍案拒售，守诺不妄杀却拨响赤金断契玉算盘三日法拍仇家山门。",
+      "content_core": "秋分暮色染红西荒西市，流金飞钱行西市分柜的流金阁亮起满楼金漆灯笼，楼下兑付飞钱的驼商往来如织。二楼算珠雅间里，向来精明爱财的东家秦赊月正倚案核算各地飞钱差价，她素有铁规，阁中奇珍消息皆明码标价，拨起那架赤金断契玉算盘从不肯吃半文亏。偏巧此刻，三名黑衣客捧着描金黑帖登楼，将一叠足够买下半条西市商街的天价飞钱拍在紫檀案上，指名要买来客的行踪下落。来客恰好上楼兑付飞钱，立在雕花屏风外听了个分明。秦赊月扫清黑帖上的名姓，唇边惯常的生意笑意瞬间冷了下去，啪地一声连帖带匣推翻案角，脆声直言满楼珍宝与消息皆可议价，唯独帖上之人是她账本里唯一的非卖品。她守诺不肯在西市妄动杀戒，却当场反手拨响赤金断契玉算盘，连夜调集西市商盟所有旧债与飞钱律条，放话三日之内便要将幕后买凶的仇家山门拆骨法拍抵债。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋分暮色前往西市流金阁兑付飞钱，行至二楼算珠雅间外撞见黑衣客拍出黑金帖开天价买人下落时触发此局。",
+        "beats": [
+          "黑衣客携黑金悬赏帖与天价飞钱登门流金阁二楼，仗着财势逼秦赊月交出来客的落脚处与行程。",
+          "平日一文必较的秦赊月看清名姓后当场变脸拍案，直言此人乃流金阁账本唯一非卖品，令黑衣客滚出雅间。",
+          "秦赊月恪守不妄杀之诺，立刻拨动赤金断契玉算盘清查仇家债契，准备借飞钱律条三日内将对方山门依法查封法拍。"
+        ],
+        "choices": [
+          "绕过雕花屏风现身案前，把要兑付的飞钱票搁在赤金玉算盘边，笑着问东家这笔护短的账打算怎么跟自己算。",
+          "悄悄记下黑衣客腰间暗纹与落款印记，待他们狼狈下楼后进门与秦赊月核对对方山门的欠款底册。",
+          "帮她把翻倒的茶盏扶正，递去一支朱笔提醒她留一分余地，免得西市商盟借机反咬流金阁违约。",
+          "不急着现身搅局，在楼下茶座慢饮一盏西荒沙枣茶，静看秦赊月如何凭商道律条三日拆光仇家家底。"
+        ],
+        "consequence": "现身共商债契者，秦赊月会免去来客在西荒全境流金飞钱行的兑付手续费，并赠予一枚可随时调动西市商讯的赤金筹码；顺藤核清底册则能提前截获仇家暗中转移的灵矿契书。",
+        "drift": "若来客在楼下未曾上楼，秦赊月仍会当场轰走黑衣客，连夜动用飞钱律条冻结幕后山门所有商路，三日后西市布告栏便会贴出那座山门被流金阁依法拍卖抵债的红纸告示。",
+        "portals": [
+          "西市钱庄伙计小声嘀咕，刚有几个黑衣客提着黑金匣子上了流金阁二楼，出手阔绰得吓人。",
+          "上楼兑付飞钱时，二楼雅间忽传茶匣翻落脆响，随后是清亮急促的玉算盘拨珠声。",
+          "西市商贩们交头接耳，说流金阁那位财迷东家今夜脾气大发，连天价黑金帖都直接掀了桌子。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_qin_sheyue_site"
+        ],
+        "npcs": [
+          "npc.xihuang.qin_sheyue"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_qin_sheyue_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "黑金帖买下落掀桌局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "流金阁黑金帖拒售",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_li_zhaoye_adv",
+      "title": "铁面女债主拎箱入驻局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_li_zhaoye_site",
+      "faction_id": "sect.xihuang.m3v_li_zhaoye_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "傍晚青瓦小院门环急响，铁面女债主黎照夜拎着紫檀账箱径自搬入西厢，借旧年未清朱砂复利督债留宿，箱底却藏着金箔粘合的旧婚书。",
+      "content_core": "申时末，赤棘旧巷飘起风沙与炭烟气，青瓦小院的破木门忽然被人用黄铜锁环叩得笃笃作响。门轴吱呀推开，西荒飞钱清欠司主事黎照夜立在夕照里，玄青窄袖袍角沾着长途沙尘，手里稳稳提着一只上锁紫檀提梁账箱。她不问寒暄，先把一摞盖满朱砂印的陈年借契摊上石桌，声线冷硬，称昔年那笔护院灵石连本带息至今未清，按清欠司规矩须派专人贴身核账，话音未落便自行推开西厢窗棂拂灰安顿。街坊皆知西荒商律铁面无私，偏生这位女债主算盘珠子拨得噼啪脆响，临入暮却挽袖生起院角破灶，把顺路捎来的青菜与腌肉下锅慢炖。紫檀箱锁芯刻着禁撬灵纹，表层压满永不清零的朱砂死账，夹层暗格里却藏着一纸撕碎后用金箔一寸寸粘回原样的旧婚书。若真有人凑齐灵石摆上石桌要当场结清，她捏着朱笔的手指反倒会紧上一瞬，耳尖泛红，翻出更细的陈年杂费条目不肯画押销契；院门外已有早年仇家余党探头窥视，暗流仍未散尽。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "黄昏在赤棘旧巷青瓦小院独坐啃干饼时，听见铜环急叩与账箱落阶声，看见玄青官袍身影径自推门核账并搬入西厢，便会撞进此局。",
+        "beats": [
+          "黎照夜把盖满朱砂印的旧契摊在石桌上，逐笔细算多年复利，宣布在灵石结清前由她亲驻西厢督债，寸步不离小院。",
+          "入夜风凉，她一边冷着脸在油灯下拨算盘，一边顺手修好漏风的西厢木栓，还在破灶上多添了一碗热肉汤摆在门槛石边。",
+          "紫檀账箱因主人心绪微动泄出一缕旧纸檀香，箱底金箔粘合的旧婚书与当年退婚避祸的隐情随时可能被察觉。"
+        ],
+        "choices": [
+          "不急着争辩账目真假，先接过她灶上热汤并顺手替她把沉重的紫檀账箱抬进西厢，留她吃顿安稳晚饭再慢慢翻旧账。",
+          "当场取出灵石与典当契纸摆上石桌要一次性连本带息结清，静看这位铁面债主如何急红耳尖另寻加息由头。",
+          "借递茶擦桌之机细察紫檀箱夹层露出的金箔边角，顺势追问昔年退婚当日她究竟替小院挡下了哪路仇家。",
+          "暂不揭破旧怨，先起身掩紧院门去巷口暗查窥视的生面孔，替清欠司摸清旧敌余党在赤棘巷的落脚处。"
+        ],
+        "consequence": "留饭宽待可令黎照夜卸下几分官腔，次日清晨院里多出一筐新鲜菜蔬与一张改薄了利息的新契；当场结清灵石则逼出她慌忙添记的杂费死账，反令彼此距离更近；追查巷口眼线可得瀚海商路黑市线索，顺藤摸瓜指向迦南穹殿。",
+        "drift": "若院主闭门避见或连夜远行，黎照夜会在门环拴上朱砂封条并照常替破院修好屋瓦；三日后她清走巷口窥视的仇家眼线，拎着紫檀箱退回清欠司，却每逢初一十五仍托脚夫往门缝塞一包干饼与一张续息单。",
+        "portals": [
+          "在家啃干饼时院门被铜环拍响，铁面女债主拎着沉甸甸的紫檀账箱径自搬进了西厢。",
+          "赤棘旧巷街坊都在传，飞钱清欠司主事亲自守着一座破青瓦院催债，偏偏傍晚院里总飘肉汤香。",
+          "听说黎照夜那只紫檀账箱外人一碰就定身，里头压着张永不清零的朱砂死账。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_li_zhaoye_site"
+        ],
+        "npcs": [
+          "npc.xihuang.li_zhaoye"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_li_zhaoye_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "铁面女债主拎箱入驻局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "女债主拎箱搬进西厢",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "紫檀账箱旧婚书",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_lou_jianan_adv",
+      "title": "银铃黑市破赝品局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_lou_jianan_site",
+      "faction_id": "sect.xihuang.m3v_lou_jianan_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "瀚海地底金沙垂纱穹殿夜开黑市拍卖，压轴古宝暗藏移花接木破绽，蒙面女掌槌楼迦南稳坐金纱后敲槌试探，散场偏门留灯候客递茶掀纱。",
+      "content_core": "子夜瀚海风沙渐歇，赤砂岩凿成的迦南金沙垂纱拍卖穹殿燃起千盏乳香长明灯。入殿宾客一律戴面具验飞钱金筹，主台高悬数重金纱，纱后仅见一抹清瘦侧影，玉腕微抬便有细碎银铃声绕梁。瀚海丝路十三关总行执掌楼迦南亲任今夜掌槌，前九件珍玩落槌利落，直叫满殿大商团屏息竞价。轮到压轴古宝登场，木匣方启，灵光耀目，台下已有几家商号红着眼举牌抬价。细看之下，那件古宝底座铭文火候偏新，灵脉接口处隐约夹着一层极薄的西荒蚀金砂，分明是有人买通鉴宝暗桩掺进来的高仿赝品。主台薄纱后银铃顿了半拍，楼迦南并未当众喝停，反倒轻敲玉槌拖慢读秒，隔着金纱把目光静静落在台下最先皱眉的来客身上。高台之下几路买主虎视眈眈，若当场拆穿势必令暗桩狗急跳墙；若按兵不动，总行百年信誉便要吃个暗亏。待半个时辰后穹殿散场，后台偏门会留出一线暖光，桌上已备好沉星黑玄金铸成的十三关终身免税黑金牌与半壶微凉的姜茶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夜入瀚海丝路地底的迦南金沙垂纱拍卖穹殿，戴面具验筹落座后，见压轴古宝底座泛出蚀金砂暗纹、主台银铃忽然一顿，即卷入此局。",
+        "beats": [
+          "压轴古宝掀匣引爆满场高价，唯有底座隐秘裂纹透出以次充好的蚀金砂气味，暗桩正混在竞价席里推波助澜。",
+          "金纱后的楼迦南轻敲玉槌放缓节奏，既不主动揭破也不急着落槌，借拍卖暗语试探台下看破破绽的来客如何表态。",
+          "散场钟鸣后偏殿留灯，卸下繁重面具的沙漠女王揉着发酸手腕，隔着最后一重蝉翼薄纱静候知情者推门入内。"
+        ],
+        "choices": [
+          "不掀台面，借飞钱暗筹递上一枚刻着蚀金砂三字的传音玉简，助楼迦南顺水推舟把赝品反手卖回给设局的暗桩。",
+          "起身朗声点破古宝底座灵纹破绽，当众替总行挽回颜面，同时逼得潜伏席间的幕后买主现身露底。",
+          "静观其变等到散场，提一壶温热红糖姜茶推开后台偏门，先递茶再听她亲口说说那枚十三关黑金牌的真正代价。",
+          "只记下赝品铭文与暗桩去向，不领总行赏赐，顺着黑市商客闲谈转头去查西荒雷泽近来紧俏的避雷奇货。"
+        ],
+        "consequence": "暗传玉简破局最合楼迦南心意，散场偏门将为你敞开，她会亲手递出十三关终身免税黑金牌并默许你抬手掀开蝉翼薄纱；当众拆穿则获满殿喝彩与丰厚鉴宝赏银，却会引来敌对商团记恨；顺藤追查雷泽货路则自然牵出紫雷坳避雷茶棚。",
+        "drift": "若来客全程沉默离场，楼迦南会在三槌将落前自行借验纹之名撤拍赝品，散场后暗卫连夜清理两名内鬼，次月十三关商税骤升半成，穹殿主台薄纱又多加了一重暗金流苏。",
+        "portals": [
+          "瀚海地底黑市今夜开拍压轴古宝，听老行家私下嘀咕那匣子里藏着移花接木的破绽。",
+          "十三关总行楼掌柜亲自坐镇穹殿敲槌，谁能帮她悄无声息揪出鉴宝暗桩，赏格高得吓人。",
+          "散场后金纱后台总飘着姜茶味，可从没人敢越雷池半步去碰那重银铃薄纱。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_lou_jianan_site"
+        ],
+        "npcs": [
+          "npc.xihuang.lou_jianan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_lou_jianan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "银铃黑市破赝品局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "地下黑市拍卖赝品",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "金沙垂纱穹殿掀纱",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_wenren_ji_adv",
+      "title": "雷劫云下头排喝茶局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_wenren_ji_site",
+      "faction_id": "sect.xihuang.m3v_wenren_ji_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "西荒紫雷坳劫云压顶，前考雷女官闻人霁支起铜柱避雷凉棚卖茶观劫，边掉生理泪珠边拽客坐头排嗑核桃，暗持残损玉笔将紫雷拆成细电弧。",
+      "content_core": "西荒雷泽骤起闷雷，铅灰劫云滚滚压到紫雷坳半空，寻常散修早躲到十里外石坡后头，偏偏劫云正下方支着一座四根铜柱撑起的简陋凉棚。铜柱缠满接地铁链，棚角铁壶沸腾，飘出焦香苦茶与炭烤青核桃的味道。棚主闻人霁原是贬谪凡尘的旧考雷女官，如今穷得连补阵铜签都得精打细算，却把头排雅座标价三枚散晶，逢人避雨就一把拽进棚里按在竹凳上。此时半空正有一名破境散修硬扛紫雷，电蛇四下乱窜，眼看一道歪斜余雷要劈向凉棚西角。闻人霁被辣烟呛得生理泪珠啪嗒直掉，嘴里凶巴巴骂着来客乱跑添乱，手里却迅速抽出那支带三道金补裂纹的残损考雷朱批玉笔，凌空点出几道旧仙篆。狂暴紫雷撞上笔锋顿时被拆成温顺细电弧，顺着铁链嘶嘶导入黑土，反倒替炭炉添了把恰到好处的旺火。棚案边压着几张盖满考雷私印的两文包子欠条，若来客肯递帕子或顺手递包热干粮，她一边擦泪一边就要硬塞你一套避雷阵诀抵账。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "行经西荒雷泽突遇劫云聚顶，寻处避雨时被铜柱凉棚里的女棚主一把拽进劫云正下方头排竹凳，闻见焦香苦茶与青核桃味便触发此局。",
+        "beats": [
+          "劫云轰鸣落下偏斜余雷，众观劫散修惊呼后退，闻人霁却端着烤核桃盘催人坐稳，莫白瞎头排观劫的好视野。",
+          "残损考雷朱批玉笔点破电蛇，将紫雷拆作细碎电弧导入地链，她被风烟呛出满眼生理泪珠，仍板着脸强调茶资三枚散晶概不赊欠。",
+          "渡劫散修气息骤乱，第二波紫雷即将劈偏，凉棚西角一根接地铁链突然崩松，棚主既要稳笔调雷又腾不出手按链。"
+        ],
+        "choices": [
+          "先替她稳稳踩住崩松的接地铁链，待余雷散尽再递上一块干净素帕，顺口买下两碗雷火苦茶配热核桃。",
+          "掏出随身带着的热面饼与几枚散晶押在案上，打趣她两文包子都要盖仙印打欠条的旧毛病，看她红着眼眶据理力争。",
+          "借头排观劫良机专心体悟玉笔拆解雷纹的轨迹，事后请教她如何在西荒雷火交汇处分辨地脉火眼。",
+          "喝完半碗避雷茶便拱手告辞，只留三枚散晶压在杯底，不打听这位前考雷女官为何流落雷泽。"
+        ],
+        "consequence": "帮按铁链并递帕子会让闻人霁嘴硬心软，偷着把你的随身护符多画一道细弧避雷篆，还郑重给你写张盖私印的欠条；问询火脉则能听她提及赤霄熔岩谷近来业火异动，顺路引向钟离赤烬孤屿。",
+        "drift": "若旅人不敢进棚而在远处观望，闻人霁会一脚踩住松链、单手挥残笔硬生生调偏紫雷，自己袖口焦黑半寸却保住了渡劫散修一条命；傍晚收摊时她数着零星散晶叹气，把卖剩的烤核桃全塞进破布袋。",
+        "portals": [
+          "去西荒雷泽避雨时千万留神，紫雷坳劫云正底下竟有人支凉棚卖避雷茶，还拽着路人坐头排嗑核桃。",
+          "那位爱掉眼泪的疯阵师手里有支裂了金纹的白玉笔，听说真能把天上劈歪的紫雷拨成细电弧。",
+          "谁要是送她两文钱的热包子，她非得掏出一方旧仙印认认真真给你写张欠条不可。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_wenren_ji_site"
+        ],
+        "npcs": [
+          "npc.xihuang.wenren_ji"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_wenren_ji_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "雷劫云下头排喝茶局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "劫云下方凉棚嗑核桃",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "考雷朱批玉笔避雷茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_zhongli_chijin_adv",
+      "title": "熔岩谷赤手托青焰局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_zhongli_chijin_site",
+      "faction_id": "sect.xihuang.m3v_zhongli_chijin_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "西荒赤霄熔岩谷热风卷出逸散青色火莲，黑玄石孤院三丈外立着禁步红碑，钟离赤烬业火失控急喝止步，却见火苗落入外客掌心温顺如暖灯。",
+      "content_core": "西荒赤沙古渡坊外的熔岩盐湖热浪滚滚，耐火黑玄石砌成的赤烬冷石独院孤悬赤莲丛中，院门三丈外立着红漆禁步石碑。午后地脉火气骤涌，院内一朵失控逸散的青色火莲顺风飘过石碑，沾到枯岩瞬间烧出焦黑坑洼。素衣赤足的孤女钟离赤烬追到碑前，眉心秘纹花钿灼得发红，急声喝令误入的游历者立刻后退，生怕自己触物即焚的赤霄业火再添一条冤魂。可那朵青焰飘到外客面前，竟没灼伤皮肉，反倒在伸出的掌心里收成一簇温顺晃动的小暖灯，连袖口粗布都没焦黑半分。钟离赤烬僵在三丈红线之内，盯着那只完好无损的掌心久久回不过神，指尖下意识攥紧了衣角。独院里无木无纸，只常备温水与净巾，石案一角还放着她早先以心血刻成的单向代痛血契古玉。若外客此时携着旧伤，她垂眸便能瞧出经脉暗疾，心里既怕烫伤来人又忍不住想把那块能替人承伤的古玉悄悄塞进对方行囊。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "误闯赤霄熔岩谷禁步红碑外，见一朵触石即焦的青色火莲迎风飘来，听见黑玄石独院里传来急切止步声，便撞入此局。",
+        "beats": [
+          "地脉热风卷出失控青色火莲，钟离赤烬追至三丈红碑边急声喝退，自己却不敢再往前迈出半步。",
+          "青焰落入外客掌心后骤然敛去暴烈火毒，温顺如一盏不烫手的小暖灯，令半生孤居的红莲孤女彻底愣在原地。",
+          "院内石案上的单向代痛血契古玉微光轻颤，她发现外客身上隐有旧伤，眉心花钿忽明忽暗，动了暗签古契替人承伤的心思。"
+        ],
+        "choices": [
+          "稳稳托着掌心温顺的青色火莲走近半步，隔着红碑请她亲手试一试这簇不烫人的微火，打消她生人勿近的戒心。",
+          "应声入内讨一碗她常备的温水净巾擦去满脸热灰，坐在黑玄石阶上陪她说会儿西荒市井闲话，不急着问火毒来历。",
+          "察觉石案上那枚泛着心血微光的代痛古玉，当面按住她的手腕摇头拒签，约定有伤一起寻药而不准她独自替人硬扛。",
+          "把青焰轻吹回赤莲丛中，礼貌退回红碑之外拱手辞行，顺路向渡坊商客打听赤棘暗香软榻小楼的解火药膏。"
+        ],
+        "consequence": "托焰相近与婉拒代痛古契会让钟离赤烬眼底泛起久违暖意，她愿赠你一缕不灭青焰引路，眉心花钿此后见你与其他女子走近便会隐隐发烫；退步寻药则自然牵出赤沙古渡坊西偏巷的荆淬棠小楼。",
+        "drift": "若游历者闻喝即退、未触青焰，钟离赤烬会咬破指尖以本命火诀强行收回失控火莲，自己掌背添一道新灼痕；傍晚她把红漆禁步石碑又往外挪了半丈，独自守着冷石独院听熔岩风声。",
+        "portals": [
+          "误闯赤霄熔岩谷禁地时留心头顶，飘出来的青色火莲沾石就化，可偏偏有人说它落到有缘人掌心暖洋洋的。",
+          "赤沙古渡坊外那座黑玄石孤院三丈外立着红碑，住着个谁也不敢靠近的赤霄孤女，屋里连半张纸都没有。",
+          "听说孤院石案上压着块西荒古玉，旁人一碰就起水泡，唯独能把心上人的内伤悄无声息挪到她自己肩背上。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_zhongli_chijin_site"
+        ],
+        "npcs": [
+          "npc.xihuang.zhongli_chijin"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_zhongli_chijin_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "熔岩谷赤手托青焰局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "徒手接青色火莲",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "赤烬冷石独院血契古玉",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.xihuang.m3v_jing_cuitang_adv",
+      "title": "剑尖抵喉前凑半寸局势",
+      "category": "event_adventure",
+      "region": "xihuang",
+      "location_id": "loc.xihuang.m3v_jing_cuitang_site",
+      "faction_id": "sect.xihuang.m3v_jing_cuitang_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "黄昏独入赤棘暗香软榻小楼谈西荒奇毒交易，魔门妖姬荆淬棠以淬棠细银剑抵喉设局，却早藏半颗解药于袖口，迎锋前凑半寸反令她耳红手抖。",
+      "content_core": "赤沙古渡坊西偏巷的红木二层小楼檐垂绛红鲛纱，窗台常焚甜海棠软香。赤霄淬棠暗香阁主荆淬棠斜倚软榻，明面上议一桩西荒毒草与暗器保养买卖，指尖却早将淬棠软香细银剑滑出袖口。待来客刚接过那盏暗掺迷息散的冷茶，银光一闪，薄如秋水的剑尖已稳稳抵住咽喉，她眼尾微挑，言辞放得又狠又慢，开口便要对方交出随身秘契换半颗解药。偏生这位外人眼中杀伐果决的魔门妖姬是个纸老虎，剑柄尾端早就暗藏好足量海棠解毒散，连迷息散的份量都下得极轻，只够让人眼皮微沉。倘若来客不退反进，迎着冰凉剑锋坦然前凑半寸，或是顺势扣住她拿剑的手腕与细腰，那截削铁如泥的细银剑立刻会先往后缩三寸；她耳尖瞬间烧红，强装的冷笑彻底垮掉，手腕微抖着嘴硬威胁，反倒先把袖口解药瓷瓶滚落进对方掌心。窗外夜风吹动鲛纱，暗香阁探子正回报南蛮翠江上游有异药现世。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "黄昏独闯赤沙古渡坊西偏巷的赤棘暗香软榻小楼谈交易，闻见甜海棠软香并遇一抹薄银剑尖抵住喉结，即入此局。",
+        "beats": [
+          "荆淬棠斜倚红木软榻递上冷茶，趁谈价间隙亮出淬棠软香细银剑抵喉，摆出一副拿捏生死的强势姿态。",
+          "剑锋虽寒却连皮肤都舍不得划破半分，她袖口隐约透出解毒海棠香，显然早替来客留好了退路。",
+          "只要来客迎锋前凑半寸或顺势欺身反扣，她便瞬间耳红手抖、剑退三寸，原本气势汹汹的毒局立时反客为主。"
+        ],
+        "choices": [
+          "不避剑锋，迎着冰凉银刃缓缓前凑半寸，笑问她袖口里那瓶早就备好的海棠解药究竟打算藏到几时。",
+          "顺手拂开茶盏，探掌轻扣她发抖的细腕夺下解药瓷瓶，借势坐上软榻边缘与她把买卖价码重新算清。",
+          "干脆仰头喝尽那盏份量极轻的迷息冷茶，闭目靠在椅背上，赌这位嘴硬心软的暗香阁主根本舍不得真动手。",
+          "退后半步按规矩放下订金灵石，只谈西荒暗器保养与南蛮药材行情，不搅进她设下的贴身试探。"
+        ],
+        "consequence": "迎锋前凑或反扣细腕会让荆淬棠彻底失了主导权，红着耳尖交出解药与真价单，并私下托你帮忙留意南蛮青灯岭罕见药草；按规矩交易则得精良暗器护油，同时听见暗香阁探子提及翠江上游寒竹药轩的传闻。",
+        "drift": "若来客见剑即退、翻窗离楼，荆淬棠会盯着空荡荡的冷茶盏撇嘴嘟囔半晌，收剑回鞘把预备的解药瓷瓶扔回抽屉；次日小楼依旧挂牌售药，只是窗台甜海棠香换成了清苦些的艾草味。",
+        "portals": [
+          "独闯西偏巷那座垂着绛红鲛纱的暗香小楼谈交易，听说阁主爱拿细银剑抵人喉结试胆量。",
+          "赤霄暗香阁的荆淬棠名声凶得很，可坊间老客私下笑称，真迎着剑尖前凑半寸她反倒先耳红手抖。",
+          "小楼软榻边总飘着甜海棠香，那盏冷茶里就算掺了迷息散，袖口也早替人备好了整瓶解药。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.xihuang.m3v_jing_cuitang_site"
+        ],
+        "npcs": [
+          "npc.xihuang.jing_cuitang"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.xihuang.m3v_jing_cuitang_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "剑尖抵喉前凑半寸局势",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "独闯暗香小楼谈交易",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "淬棠软香细银剑解药",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_hua_wujiu_adv",
+      "title": "寒轩雨夜撕遗册",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_hua_wujiu_site",
+      "faction_id": "sect.nanman.m3v_hua_wujiu_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮青灯岭雨夜煞潮涌动，花无咎咳血以枯桃木血莲簪独镇山河，青灯座下却压着排妥后事的编号锦囊与遗册，静待有人当面撕册抢命。",
+      "content_core": "南蛮翠江上游入夜落起连绵苦雨，青灯岭半山的寒竹药轩青石阶湿滑如镜，檐下青铜古灯在瘴风里摇曳不灭。身着粗布素袍的花无咎刚替山脚流民煎完苦艾药汤，裂谷深处便卷来一股腥冷妖潮。她扶着竹柱低咳出血丝，随手拔下发间雷击枯桃木血莲簪横空一划，左绽金莲结界护住整座药轩与流民草棚，右燃黑焰将百里煞气硬生生按回裂谷，自己却因透支心脉摇晃半步。进屋替她抢收药草的来客，无意间撞见青灯铜座下压着一叠编好甲乙丙丁序号的素布锦囊，最底下一册墨迹未干的粗纸薄本，竟把往后十年的退路、药田交接乃至她自己的无字墓碑都写得条理分明。花无咎擦去唇角血痕，神色平静得叫人心疼，轻声劝来客收好锦囊别管她这副油尽灯枯的身子；唯有当面把那本安排后事的遗册撕成碎纸、强行替她抢命之人，才能逼出她素来克制眼底骤然泛红的贪恋与动容。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雨夜登青灯岭寒竹药轩帮素衣女尼收药草，见她拔簪镇退妖潮后低咳不止，并瞥见青灯座下压着的编号锦囊与遗册，即启此局。",
+        "beats": [
+          "裂谷妖潮顺雨势上涌，花无咎拔下枯桃木血莲簪左金莲右黑焰独镇百里，护住药轩外流民却震裂旧伤。",
+          "青铜古灯座下露出按年编排的素布锦囊与一册遗书，字字皆是替旁人留好的十年退路，独独没给她自己留半寸生路。",
+          "她捧着苦艾药碗温声道别，指尖冰凉却仍笑着宽慰来客，等待对方是顺从接囊离去，还是亲手撕碎遗册把她拽回人间。"
+        ],
+        "choices": [
+          "当着她的面把那本写满后事与墓碑尺寸的遗册撕个粉碎，按住她微颤的手腕端来热药，明确告知余生由你陪她一起抢命。",
+          "先帮她稳住心脉、扶正发间枯桃木血莲簪，逐一清点编号锦囊里的药方，追问南蛮何处有能根治裂谷煞毒的续命灵草。",
+          "不动声色把药轩外淋湿的苦艾草全数搬进干屋，添旺炭盆替她熬一锅清甜红枣姜汤，静静守到雨歇煞退。",
+          "尊重她不喜喧哗的性子，只接过第一只指路锦囊下山报信，顺翠江水巷去彩云旧佛巷寻人筹措净煞药资。"
+        ],
+        "consequence": "当面撕册抢命会彻底击碎花无咎独自谢幕的念头，她眼眶泛红不再推拒你的照料，并允你同修青灯护短心法；下山筹药则顺水巷直通彩云檀香旧佛巷，引出戒律女尼容见慈的暗骰坊。",
+        "drift": "若来客未翻青灯座下锦囊便匆匆下山避雨，花无咎会独自吞下苦药打坐压血，天亮前把遗册重新封回铜灯底座；待下一场妖潮再起，青灯渡厄庵门前的苦艾草又多长了一丛。",
+        "portals": [
+          "青灯岭雨夜总飘苦艾药味，寒竹药轩里那位咳血的素衣女尼一人一簪便能按住裂谷妖潮。",
+          "有人替花无咎收药草时，瞧见青铜古灯座下压着一排编了号的素布锦囊，里头像写满了十年后的安排。",
+          "山脚流民都说花姑娘心善得叫人发慌，连自己的无字墓碑都早早挑好了向阳石坡。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_hua_wujiu_site"
+        ],
+        "npcs": [
+          "npc.nanman.hua_wujiu"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_hua_wujiu_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "寒轩雨夜撕遗册",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青灯座下编号锦囊",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "枯桃木血莲簪抢命",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_rong_jianci_adv",
+      "title": "暗骰坊生死破戒局",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_rong_jianci_site",
+      "faction_id": "sect.nanman.m3v_rong_jianci_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮彩云檀香旧佛巷后院暗通莲台暗骰坊，贪婪邪修设灌铅生死局强扣赌契，眼尾朱砂泪痣的戒律女尼容见慈轻拨念珠，笑着破戒易骰护短。",
+      "content_core": "南蛮翠江水巷西畔的彩云檀香旧佛巷一墙隔两界：前街古庵檀香袅袅、木鱼声清越，绕过观音壁暗门便是热浪翻涌的地下莲台暗骰坊。入夜时分，一名横行水巷的邪修借灌铅黑骰设下生死赌局，逼得欠债寒门散修押上手指与卖身契，连出面仗义执言的游历者也被团团围住，非要连同护身灵物一并押上赌台。正当邪修狞笑摇盅之际，暗门垂帘轻掀，素衣女尼容见慈缓步登台。她眼尾缀着一粒极淡的朱砂泪痣，左手缠着听脉辨谎的乌沉算心珠，口诵善哉，笑意温婉得全无杀气。落座接过荷官位置后，她指尖轻抚两枚温润羊脂玉骰，明面上句句依黑街铁律唱盘，开盅刹那却不惜违背半生不妄手、不欺心的清规，悄然以佛魔双劲震碎邪修暗扣的灌铅机关、易转玉骰点数。满堂哗然间，她一边微笑着把邪修一伙连人带桌掀翻出整条黑街，一边压低声音轻笑，言称今夜破了戒，散场后须得有人陪她回前庵跪佛抄经。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "入夜行经彩云檀香旧佛巷尾，听见古庵后墙传来清脆掷骰声，推开暗门替寒门散修赎回被扣赌契时撞入此局。",
+        "beats": [
+          "邪修以灌铅暗骰设下生死局，强扣寒门散修赌契并拦住出头相助的游历者，逼其当场押命对赌。",
+          "素衣女尼容见慈捻着乌沉算心珠笑吟吟登台坐庄，一听骰盅声响便识破邪修手脚，却不急着动武掀场。",
+          "开盅定生死的一瞬，她眼尾朱砂泪痣微亮，独为护住台前之人破戒催动羊脂玉骰易点，笑着掀翻整座邪修赌案。"
+        ],
+        "choices": [
+          "顺势接过她递回的赌契还给寒门散修，待黑街风波平息，老老实实陪这位破戒女尼回前庵点香跪佛抄完三卷经。",
+          "趁邪修尚未掀桌前先出言点破灌铅黑骰的破绽，替容见慈免去亲手破戒易点的麻烦，与她联手依黑街铁律清场。",
+          "坐到庄家侧席细观她乌沉算心珠听脉辨谎的本事，顺口打听南蛮黑街近来谁在暗中收购赤瘴林失踪灵狐的消息。",
+          "赎回寒门散修的卖身契后拱手谢过，不问莲台暗骰坊与前街古庵的渊源，趁夜色悄然离开旧佛巷。"
+        ],
+        "consequence": "陪她回前庵抄经会让容见慈收起笑面佛的疏离，把一枚温热羊脂玉骰压进你掌心当作黑街信物；打听灵狐消息则能从暗骰坊茶寮听来赤瘴谷飘散参汤香的奇闻，直指魔渊暖泉石殿。",
+        "drift": "若旅人未插手赌契争端而绕巷离开，容见慈仍会在最后一刻现身掀翻邪修赌案、保下寒门散修性命，只是未动破戒易骰之念；次日清晨前街古庵木鱼声如常，后院赌坊则多挂了一块禁携灌铅骰的铁牌。",
+        "portals": [
+          "彩云旧佛巷尾夜里总传出清脆掷骰声，前街诵经后院开盘，全巷都守着那位素衣女尼立下的铁律。",
+          "莲台暗骰坊昨夜有邪修拿灌铅黑骰逼人押命，听说容见慈念着善哉笑着就把人家整条黑街掀了。",
+          "谁要是能让眼尾带朱砂泪痣的容师傅亲手破戒出千，散场后准得被拽去古庵陪她抄一整宿佛经。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_rong_jianci_site"
+        ],
+        "npcs": [
+          "npc.nanman.rong_jianci"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_rong_jianci_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "暗骰坊生死破戒局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "旧佛巷尾掷骰赎契",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "乌沉算心珠羊脂玉骰",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_ruan_qingmei_adv",
+      "title": "魔渊头号人质拒赎局",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_ruan_qingmei_site",
+      "faction_id": "sect.nanman.m3v_ruan_qingmei_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮赤瘴暖泉石殿终年飘着当归老参汤香，曾化作小黑狐同眠半年的魔渊女尊阮青魅嘴硬劫人充作头号人质，沐后却抱干布巾赖着擦干湿发。",
+      "content_core": "南蛮赤瘴谷外缘毒雾翻涌，深处却藏着一座依热泉凿建的青灰石殿，地脉硫磺水经九道玉槽滤净成温汤，殿内终年飘着当归与老参慢炖的浓香。青魅魔宫女尊阮青魅半年前重伤流落凡尘，化作一只通体漆黑的小狐狸缩在游历者被窝里蹭睡了整整半年。伤愈显出真身后，这位凶名赫赫的墨狐女尊羞愤难当，索性一挥黑纱把旧主连人带行囊劫回暖泉石殿，对外宣称扣了正道头号人质，放话非天价赎金不放。偏生药火堂每日只顾着文火慢炖温补药膳，她嘴上冷冰冰训斥人质莫妄想逃跑，转头却捧着干布巾从温汤里走出来，发间别着那支玄墨暖玉狐耳发簪，顺理成章往人怀里一靠，理直气壮赖着对方替自己擦干湿发。外人碰那支墨玉发簪立遭冰寒弹雷，唯独被熟识掌心轻轻扶正时簪首会迅速发烫。此刻殿外已有正魔两道使者捧着赎单候在瘴林口，她耳朵尖悄悄竖起，就等人质开口表态究竟走还是留。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "赴南蛮魔渊外缘打听失踪半年的小黑狐下落，循着赤瘴林里格格不入的当归参汤香步入暖泉石殿，便撞进这场拒赎之局。",
+        "beats": [
+          "墨狐女尊阮青魅摆出魔宫威仪将你宣为头号人质，却只让药火堂端来滚烫滋补参汤，丝毫不见半点血煞拷问。",
+          "沐罢温汤的她抱着干布巾坐到石榻边，嘴上嫌弃人质手笨，却偏偏歪头递过发梢，发间墨玉狐耳暖发簪一经触碰便迅速发烫。",
+          "瘴林外传来正道使者递交赎单的传音铃声，她指尖悄悄捏紧衣袖，嘴硬催你赶紧滚蛋，眼尾却紧盯着你的反应。"
+        ],
+        "choices": [
+          "接过干布巾慢慢替她擦干长发，顺手扶正那支发烫的墨玉狐耳簪，对外传话称药火堂的参汤还没喝够、这笔赎单不认。",
+          "一边替她揉开湿漉漉的发结，一边故意唤一声昔日给小黑狐取的乳名，逗得高傲女尊炸毛护耳却舍不得真推开。",
+          "先尝完桌上温补药膳，替她去瘴林口把多事使者客气打发走，顺道向药火堂执事打听南蛮别处秘境动静。",
+          "照规矩收下药火堂赠予的避瘴丹，笑着与她约定他日再回来蹭汤，先行借使者商队走出赤瘴谷。"
+        ],
+        "consequence": "亲手拒赎留殿会让阮青魅嘴角压不住微扬，虽仍口称扣押人质，实则把药火堂进出令牌与墨玉狐耳簪的认主印记一并交到你手；借使者商队离谷则会带出南蛮深处另一脉奇香秘闻。",
+        "drift": "若游历者真随赎人使者头也不回地离开赤瘴谷，阮青魅会在石殿里气得把半锅参汤全赏给药火堂弟子；不过半月，游历者投宿的客栈窗台便会再次出现一只湿漉漉、叼着干布巾的小黑狐。",
+        "portals": [
+          "去魔渊外缘打听失踪灵狐时别光看脚下，赤瘴林深处居然天天飘着浓郁的当归参汤香。",
+          "青魅魔宫最近对外放话抓了位头号人质，可药火堂每天只管炖补汤，连半根刑鞭都没拿出来过。",
+          "听说那位凶名赫赫的墨狐女尊发间别着支墨玉狐耳簪，外人一碰就弹雷，唯有被熟人扶正时会悄悄发烫。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_ruan_qingmei_site"
+        ],
+        "npcs": [
+          "npc.nanman.ruan_qingmei"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_ruan_qingmei_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "魔渊头号人质拒赎局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤瘴林参汤香小黑狐",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "墨玉狐耳暖发簪擦湿发",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_miao_yinluo_adv",
+      "title": "午夜当铺碎空瓶",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_miao_yinluo_site",
+      "faction_id": "sect.nanman.m3v_miao_yinluo_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "月晦子夜，南蛮夜灯当街尽头旧铺传出琉璃碎响，赤足大祭司缪银珞顶十斤沉银冠守在柜后，正为一只崩裂空瓶与半生退让的旧契犯难。",
+      "content_core": "月晦子夜，南蛮雾气沉沉压低夜灯当街的竹檐，百余盏鱼油灯火摇曳不定。街尾那间不挂金字牌匾、只悬一串褪色红绳铜铃的执念当铺半掩木门，柜台后忽传一声极清脆的琉璃碎响。大祭司缪银珞赤着双足踩在冰凉青石寒玉砖上，脚踝金铃轻颤，头顶那顶重达十斤的沉银冠垂下细密流苏，遮住她微微发颤的眼睫。柜案上摊着一张泛黄旧当票，一只原本用来封存心事的琉璃空瓶裂作数瓣，残片间滚出一枚系着红线的银铃坠子。半生以来，缪银珞替寨民扛起祭坛香火、替外客封存懊悔与离愁，凡有人讨要便总是笑着退让一步，唯独今夜有位不速之客仗着旧约凭证，要强行赎走柜架最里层那只贴着红签、留给有缘人的空瓶。她按住柜沿的指节泛白，脚踝金铃在寒玉上磕出细碎凉音，喉间压着少见的执拗与不甘，却又不愿当街动用祭司威压惊散满巷夜灯。檐下湿风穿堂而过，烛影把她纤瘦肩线拉得很长，柜前空着一张竹凳，正等着过路旅人推门落座。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "月晦之夜行经南蛮夜灯当街，寻访收留心事的旧铺，听见门内寒玉砖上金铃轻响伴着琉璃碎裂之声时，便会撞见这桩僵局。",
+        "beats": [
+          "琉璃空瓶跌裂在青玉柜案上，讨债的灰袍客甩出陈年抵押契，逼缪银珞按铺规让出里架最后一只无主心愿瓶。",
+          "缪银珞赤足退后半步，十斤沉银冠压得颈侧微紧，指尖却死死扣住柜内那枚红签空瓶不肯松手，难得露出半分不愿退让的固执。",
+          "街外湿雾卷进门缝，铜铃齐齐轻晃，柜案上的算盘珠被夜风吹落两颗，满铺待典当的旧物气息一时有些浮躁。"
+        ],
+        "choices": [
+          "推门跨过门槛，以身上微末心事作押，按当铺旧例先一步定下那只红签空瓶，替她挡回灰袍客的逼迫。",
+          "蹲身拾起青玉砖上的琉璃碎瓣，递上一块干爽布巾提醒她寒玉伤足，静听她道出这只空瓶为何偏偏不肯出让。",
+          "站在廊下与灰袍客闲话几句，借月晦夜灯当街的市集旧规拆解对方契纸漏洞，让这桩硬赎不攻自破。",
+          "只在檐下听完金铃余韵，买一盏鱼油小灯照路，不插手铺内账目，转身汇入雾色深处的夜市人流。"
+        ],
+        "consequence": "若替她守住红签空瓶或细心拾捡碎琉璃，缪银珞会取下冠侧一枚温热银铃系在旅人腕间，并留下一张不计利息的守约当票；若凭市规劝退来客，则会换来她亲手烹煮的一碗驱寒姜茶与南蛮雾谷的近道口信。",
+        "drift": "若旅人径直离去，缪银珞会在子夜三刻以半副银冠灵韵作抵打发灰袍客，独自扫净琉璃碎屑，次日闭铺三日重修旧架，只在月晦夜继续亮灯候客。",
+        "portals": [
+          "夜灯当街卖鱼油灯的老妪低声提起，街尾那间收心事的旧当铺今晚关了半扇门，里头传出砸瓶子的动静。",
+          "寒雾里一阵清冷金铃声贴着青石板滚出来，隐约夹着银冠流苏碰撞的细响。",
+          "两名典当完旧梦的寨民匆匆出门，嘟囔着大祭司平日最肯让步，今夜竟为一只空瓶硬顶着不肯撒手。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_miao_yinluo_site"
+        ],
+        "npcs": [
+          "npc.nanman.miao_yinluo"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_miao_yinluo_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "午夜当铺碎空瓶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "缪银珞夜灯当铺",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "寒玉金铃碎瓶",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_yu_chaolu_adv",
+      "title": "第七日清晨红笺重逢",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_yu_chaolu_site",
+      "faction_id": "sect.nanman.m3v_yu_chaolu_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "七日朝露散尽的清晨，雾谷竹楼满床朱砂竹笺被山风吹散，枯骨瞳少女郁朝露醒来眼神陌生，却唯独在灰白天地里望见来客身上灼目朱彩。",
+      "content_core": "晨雾刚从南蛮深谷的翠竹梢头退去，竹楼二层敞开的木窗漏进一缕冷白曦光，檐角露珠滴答砸在青石阶上。郁朝露披着素麻外衫坐在竹榻边，脚边散落着数十片被山风吹乱的朱砂竹笺。她天生一双枯骨瞳，平日望向山川草木与众生百态皆是一片沉寂灰白，又受七日忘尘之症所困，每逢第七日卯时醒来，前六日点滴记忆便如朝露蒸发，偏偏口吐深情字句还会引动心脉石化。竹楼栏杆外，一片写满工整红字的竹简飘落石阶，上面用朱砂细细记着昨夜未写完的提醒与画得歪斜的背影。此刻木门轻响，郁朝露抬起灰白微茫的眸子，防备地攥紧枕边半截石化的玉兰枝，可当视线落向门前旅人衣襟时，她瞳仁骤然定住，漫天灰白里唯独眼前这道身影带着温热鲜活的朱色光彩。她唇瓣微动，生怕多说半句柔肠话语便让指尖再添一寸霜石，只伸手轻轻拉住床头垂落的红绳，等着来客先开口打破满屋寂静。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨行经南蛮雾谷竹楼外，在青苔石阶上拾起一片字迹温热的朱砂竹简，推开虚掩竹门恰逢郁朝露第七日初醒时自然开启此局。",
+        "beats": [
+          "山风卷过竹榻，满床按日序编排的朱砂竹笺散落一地，最新那片记着人名与茶温的竹简正滑落在门槛边。",
+          "郁朝露眼底满是初醒的警惕与茫然，直到枯骨瞳映出旅人周身独一份的朱彩，绷紧的肩线才稍稍一松。",
+          "她指节边缘隐约浮出一缕淡白石纹，急忙抿住唇角不敢倾吐半分心意，只把写满红字的竹笔悄悄递到案沿。"
+        ],
+        "choices": [
+          "弯腰将散落的朱砂竹笺按落款日序一片片拾起叠好，递回她掌心，只聊今晨雾谷露水与窗外新笋，不逼她开口动情。",
+          "将石阶上拾到的那片残简轻轻放在竹案上，蘸取案头余留朱砂添写两句今日新约，替她把断掉的记忆重新接稳。",
+          "先去灶间温一壶驱湿的陈皮桂花茶端上竹楼，坐到窗边等她自己慢慢读完床头红笺，再由她决定如何相认。",
+          "将拾得的竹简压在门外石灯笼下，轻叩两声木栏示意竹笺未失，便沿雾谷小径悄然下山，留她独自安神。"
+        ],
+        "consequence": "耐心整理竹笺并守口不催情话者，可助她稳住心脉石纹，获赠一枚刻着朱砂小字的引雾竹牌；留茶静候者，会在次日清晨收到她亲手补写的新竹笺与雾谷旧窑的炭火线索。",
+        "drift": "若旅人未入竹楼，郁朝露会花去整个上午跪在竹席上逐片重读红笺，记起自己不该落泪也不该多言，午后独自下楼扫净石阶，在门楣重新挂起一串挡风朱砂简。",
+        "portals": [
+          "雾谷小径石阶上躺着一片浸了露水的朱砂竹简，字迹清秀，写着第七日醒来莫怕门口穿深衣的人。",
+          "竹楼二层传来细碎竹片碰撞声，采药山民路过时说那位姑娘每逢七日晨起总要重理一屋子红字简。",
+          "晨雾里飘出一阵淡淡朱砂混着陈皮茶香，楼窗边垂下一条系着小铜铃的红绳。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_yu_chaolu_site"
+        ],
+        "npcs": [
+          "npc.nanman.yu_chaolu"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_yu_chaolu_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "第七日清晨红笺重逢",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "郁朝露朱砂竹笺",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "雾谷竹楼枯骨瞳",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.nanman.m3v_zhen_jinlv_adv",
+      "title": "十二时辰发条将停夜",
+      "category": "event_adventure",
+      "region": "nanman",
+      "location_id": "loc.nanman.m3v_zhen_jinlv_site",
+      "faction_id": "sect.nanman.m3v_zhen_jinlv_sect",
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮旧窑院夜雨微凉，以七十片碎青瓷金缮而成的发条偶甄金缕背心齿轮渐缓，十二时辰将尽之际，她取出黄铜钥匙递向旅人掌心同寻七情。",
+      "content_core": "入夜的南蛮旧窑院还留着白日烧瓷散尽的余温，瓦檐滴水声细密轻缓，长案上摆满生漆碗、金粉碟、毛笔与修坯竹刀。青砖廊下忽然传来一连串极轻极脆的嗒嗒声，节奏由密转疏，末了只剩一声微弱的卡扣轻叹。甄金缕扶着潮湿门框站定，月光洒在她素白瓷肌上，七十道经大漆与真金细细拼补的金缮裂纹泛起温润细光。她胸口与背脊的十二时辰机括已近尾声，平日再灵巧的瓷指此刻略显僵硬，却仍稳稳摸向颈后暗槽，取出一枚带着微温的雕花黄铜钥匙。窑院墙角一盏防风琉璃灯映出她清澈平静的瓷眸，生来没有凡人七情的她，自被金缮重塑那日起，便总想弄清什么是心跳发烫、什么是舍不得分别，案头还留着她今日临摹的七情小楷。如今发条只余最后半刻钟余力，她不愿自己独自停在冰冷瓷架上等到天明，一步一顿走到旅人面前，将黄铜钥匙轻轻放进对方掌心，等着这一夜是由谁替她拧紧新一轮十二时辰。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夜访南蛮旧窑院采买大漆与真金粉时，听见身后青砖廊下清脆的机括齿轮渐次停转，转身便见甄金缕捧着黄铜钥匙静立灯下。",
+        "beats": [
+          "甄金缕背心发条发出最后三声轻响，步伐明显慢了下来，瓷踝金缮缝隙在油灯下映出细碎暖光。",
+          "窑院老匠人早已熄火歇息，院中无人知晓这具青瓷发条偶的机括深浅，若再耽搁片刻她便会陷入沉眠。",
+          "她将雕花黄铜钥匙递到旅人手心，歪头轻声问及今夜星色是否也算书上所说的欢喜，神态里满是毫无设防的托付。"
+        ],
+        "choices": [
+          "接过黄铜钥匙，扶她坐到铺了厚棉垫的旧木椅上，按十二时辰刻度不疾不徐为她上紧发条，再借灯检视金缮接缝。",
+          "先取案上少许大漆与细金粉，替她描补方才行路时微松的一道腕间瓷缝，待漆面稍干再稳稳拧动发条。",
+          "握住她微凉的瓷手一起坐看窑院夜色，趁发条尚未停尽听她讲完今日新学的一桩人间细事，再决定何时续转机括。",
+          "将黄铜钥匙轻放回她手边青瓷碟内，替她拉过一件防潮棉披风遮住夜露，待天明老匠人起身后再行照料。"
+        ],
+        "consequence": "亲手上紧发条或细致补漆者，会换来甄金缕将一枚记刻七情初悟的金缮小瓷片赠予留念，并听她道出北海商船托运旧瓷的去向；陪她夜话者，则会让她的机括律动多出一分随人呼吸起伏的温软节拍。",
+        "drift": "若旅人没有接过钥匙，甄金缕会在瓷架前自行坐正，随着最后一声机括轻响安静合眸，直到翌日清晨老窑工开院时才替她重新上弦。",
+        "portals": [
+          "旧窑院门外摆摊卖生漆的徒弟说起，院里那位周身带金纹的姑娘近来每到亥时末总爱绕着长案慢走。",
+          "青砖廊下传出一串清脆却越来越慢的发条声，像漏刻里将尽的水滴。",
+          "窑房案头多了一枚雕着山茶花纹的黄铜钥匙，旁边的宣纸上用工整小楷写着七情条目。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.nanman.m3v_zhen_jinlv_site"
+        ],
+        "npcs": [
+          "npc.nanman.zhen_jinlv"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.nanman.m3v_zhen_jinlv_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "十二时辰发条将停夜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "甄金缕青瓷发条偶",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "旧窑院黄铜钥匙",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_yan_chenbi_adv",
+      "title": "冰海黑船夜扣抵债客",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_yan_chenbi_site",
+      "faction_id": "sect.beihai.m3v_yan_chenbi_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "北海暴雪封港，旅人借登玄铁破冰黑船避寒，却被魔船夫人燕沉璧笑着记成抵债客，舱内炭盆正暖，她低哑烟嗓唤人同分一尾慢煨银鳕。",
+      "content_core": "鹅毛大雪压住北海冰港，潮声冻在嶙峋浮冰之下，栈桥缆绳挂满冰凌，唯有那艘通体漆黑的破冰楼船亮着一排暖红纱灯。甲板上刚清完两头闯船的深海冰妖，水手们正抬着被徒手捏碎成齑粉的妖丹壳子匆匆退下，空气里还浮着淡淡海腥与松烟味。暖舱珠帘后，炭火烧得噼啪作响，魔船夫人燕沉璧卸下外头那件沾雪玄狐大氅，身形丰腴舒展地窝在铺满厚绒毯的矮榻里，手里捏着双象牙细箸，正极有耐心地替瓷盘里那尾刚煨好的北海银鳕挑去细刺。方才借登甲板避雪的旅人刚被大副引到舱口，她便懒洋洋抬眸，微哑带钩的烟嗓隔着暖雾漫过来，半真半假地报出一笔天价停泊炭火账，说今晚暴雪封航，交不出灵石便暂留舱里当个抵债客。账簿摊在炭盆旁，压着一枚刻有海兽纹的黑铁船筹，其实炉上早多温了一副青瓷碗筷与半壶老梅酒，外头风雪嘶吼，舱内却暖得让人卸下三分戒备，进退皆由过客自定。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "北海暴雪封港之夜借登玄铁破冰黑船避寒，刚踏过甲板听见暖舱内微哑烟嗓含笑唤人时，便会落入这场半假半真的扣债局。",
+        "beats": [
+          "船头大副捧出盖着魔船印信的借宿账册，标价高得离谱，显见是船主有意留客过夜的托词。",
+          "燕沉璧窝在红泥炭盆边，方才徒手捏碎深海妖丹的狠辣劲全收进了宽袖里，此刻只软着声气抱怨鱼刺太细、一个人吃酒太冷清。",
+          "舱外冰浪撞击船壳发出闷响，她随手把黑铁船筹推到矮几边缘，笑着等来客是照账赔钱、以劳抵债，还是干脆落座共饮。"
+        ],
+        "choices": [
+          "大方跨进暖舱在炭盆对面落座，接过她递来的温酒与无刺鱼腹，笑称这笔炭火账拿几段南蛮风物故事来抵。",
+          "从行囊里取出几味干爽暖身香料添进炭盆，按北海行船老规矩奉上合宜船资，既不吃亏也不落她面子。",
+          "借口替她清点甲板余下的妖丹碎料，顺道向水手打听北海寒鸦坡与冰港近来的风雪异动。",
+          "拱手谢过避雪之情，按市价留下一小袋碎灵石压在门帘边，趁风势稍歇踏着冰阶自行离船入港。"
+        ],
+        "consequence": "留舱共饮对谈者，可得燕沉璧抛来一枚免检通行的黑铁船筹，并从她口中获知寒鸦坡枯梅院的近闻；奉香按规结算者，临行前会收到水手悄悄塞进包裹的一罐腌渍北海鱼干与暖手炭囊。",
+        "drift": "若旅人执意离船，燕沉璧只在珠帘后轻笑一声，自斟半杯老梅酒将银鳕分给当值老水手，天明雪霁后拔锚起航，留下一港关于黑船夫人难得好脾气的谈资。",
+        "portals": [
+          "北海冰港避雪的脚夫搓着手说，黑船今晚挂了红纱灯，夫人心情不错，登船讨碗热酒未必真收账。",
+          "玄铁船舷上传来一阵低哑慵懒的烟嗓，混着红泥炭火与煨银鳕的焦香飘出老远。",
+          "大副提着灯笼站在跳板边，逢人便笑问有没有带够抵一宿炭火钱的好故事。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_yan_chenbi_site"
+        ],
+        "npcs": [
+          "npc.beihai.yan_chenbi"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_yan_chenbi_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰海黑船夜扣抵债客",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "燕沉璧北海魔船",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "破冰黑船烟嗓炭盆",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_jiang_wusheng_adv",
+      "title": "枯梅院撞破魔头念合葬",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_jiang_wusheng_site",
+      "faction_id": "sect.beihai.m3v_jiang_wusheng_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "北海寒鸦坡飞雪漫天，旅人避风步入枯梅院讨茶，无意撞见被外界误尊为嗜血魔尊的姜无声躲在侧刘海后，正对着寒兰低声念叨合葬碑文。",
+      "content_core": "北海寒鸦坡风雪紧催，半山腰那座传闻由嗜血魔尊盘踞的枯梅院终年冷清，石墙外立着好事者刻下的禁地警示，寻常修士绕道十里不敢靠近。院中那株老梅枯枝覆雪，廊下石台摆着一盆照料得极细致的素心寒兰，灶屋烟囱正往风雪里吐出一缕淡淡松烟。姜无声垂着遮住半边眉眼的黑长侧刘海，整个人缩在宽大墨青棉袍里，手里捏着一把小铜喷壶，正压低声音对着兰叶碎碎念叨，从今日雪大怕冻坏根须，一路慌乱地念到了日后若真遇上肯陪自己安静喝茶的人，百年之后合葬碑上该刻哪几种花纹。偏偏院门年久失修未曾闩紧，来客踏雪推门避寒的咯吱声惊落了枝头积雪。姜无声浑身一僵，铜壶差点脱手，耳尖瞬间透红，却因极度怕生发不出半句圆场话，整个人连着肩背僵在枯梅后，只剩侧刘海下露出的那只眸子慌张乱转，生怕外人把她当成外头谣传的凶煞血尊，更怕方才那几句痴傻念白全进了对方耳朵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "风雪天赴北海寒鸦坡躲雪讨茶，行至枯梅院外听见院墙内有人对着花草小声自言自语，推门入内时恰巧撞破这一幕。",
+        "beats": [
+          "姜无声刚念完半句合葬碑刻什么梅纹好看，听见门轴轻响便僵在原地，手里的铜喷壶歪斜着洒出一小片冷水。",
+          "院外石碑上还留着好事者刻下的血尊禁地警示，与廊下这位攥紧衣角、恨不得把自己藏进兰盆后的姑娘反差极大。",
+          "灶屋里刚烧开的松针雪水正冒着白气，茶壶嘴呜呜作响，姜无声想请人进屋烤火又不敢抬头，只拿鞋尖轻轻蹭着青砖。"
+        ],
+        "choices": [
+          "装作方才被风雪吹得耳背什么也没听清，只赞一句这盆素心寒兰养得极精神，客气讨一碗灶上滚热的松针茶。",
+          "笑着接过她差点滑落的铜喷壶放稳在石台上，随口说合葬碑太远，倒不如先算算今年立春前能不能熬出两朵梅花。",
+          "隔着三步距离站定，报上路过避雪的来意，递上一小包随身干点心放在石台边缘，留足空间等她缓过神来。",
+          "轻咳一声向院内致歉打扰，顺手替她把失修的木门轻轻带上挡住寒风，转身往寒鸦坡下另寻客栈避雪。"
+        ],
+        "consequence": "体贴顾全她颜面并夸赞寒兰者，会换来姜无声红着耳根端出温热松针茶与烤红薯，临别还会悄悄塞给旅人一枚避风兰草香囊；温言接话化解尴尬者，则能听她小声指点去往听剑阁的避雪近路。",
+        "drift": "若旅人知趣退出门外，姜无声会在枯梅后缓上半柱香，才捂着发烫的脸颊把门栓修好，次日往院门外挂出一块写着风雪可借避、莫惊兰草的小木牌。",
+        "portals": [
+          "寒鸦坡脚卖热汤面的老汉摇头说，枯梅院里那位血尊其实从来不伤人，前阵子还托山民买过两袋养兰花的腐叶土。",
+          "老梅树后飘出一阵极轻的碎碎念，隐约听见碑文与梅花字样，风一吹便散在雪里。",
+          "枯梅院虚掩的木门缝里漏出松针煮茶的清香，灶烟在风雪里袅袅升起。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_jiang_wusheng_site"
+        ],
+        "npcs": [
+          "npc.beihai.jiang_wusheng"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_jiang_wusheng_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "枯梅院撞破魔头念合葬",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "姜无声枯梅院寒兰",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "寒鸦坡侧刘海血尊",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_ling_shuangjiang_adv",
+      "title": "听剑阁闭门讨茶局",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_ling_shuangjiang_site",
+      "faction_id": "sect.beihai.m3v_ling_shuangjiang_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "松雪听剑阁暮雪初停，端庄清冷的孤峰师尊凌霜降批完剑课后忽唤人插上门栓，低声讨一碗温热姜枣茶，案底还藏着半页被她亲手撕碎的旧书信。",
+      "content_core": "申时末，北海孤峰上的听剑阁刚送走最后一批请教剑意的宗门弟子，青石台阶上还留着浅浅鞋印。廊外松枝压雪，阁内熏炉青烟笔直，案头叠着半尺厚刚用朱笔批阅完的剑谱课业。凌霜降一袭月白暗纹道袍坐在紫檀长案后，眉目端庄清冷，仍是众弟子眼中高不可攀的剑道宗师。唯有阁门合拢前的那一瞬，她搁下朱笔，抬眼望向提着食盒来交剑课的旅人，嗓音比平日低柔了半分，轻声嘱咐把那道厚重铜栓落严实。门栓咔哒落定，孤峰清风被隔在雕花窗外，凌霜降微不可察地舒出一口长气，挺了一整日的脊背略微松软下来，指尖轻轻点着案角空茶盏，用只有两人能听清的低音讨要那碗温热的姜枣茶。她袖口滑落半寸，露出昨日独自拦下剑阵余锋护人时留下的浅淡红痕，案脚废纸篓里静静躺着几片撕得极碎的宣纸残角，正是她早年写给自己的决绝绝笔，如今却只盼着眼前这盏热茶莫要凉得太快。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "傍晚提着温热姜枣茶登北海孤峰听剑阁呈交课业，听见端坐案后的师尊轻声唤人顺手插上门栓时，便会步入这间独处茶局。",
+        "beats": [
+          "厚重木门合拢落栓，凌霜降卸下整日面见宗门长老与弟子时的清冷架子，低声问今日姜枣茶里是否多加了两片老红糖。",
+          "她伸手接碗时广袖微滑，腕侧那道硬抗剑气护人留下的浅痕隐约可见，她却故意垂袖掩过不愿多提。",
+          "案角废纸篓里露出几瓣被撕碎的旧宣纸，墨迹依稀可辨早年留下的绝笔字样，显见她已把孤身赴死的念头彻底收了回去。"
+        ],
+        "choices": [
+          "先替她把滚热姜枣茶吹去浮沫递到掌心，再取出随身冷玉伤膏轻轻搁在案边，只温声叮嘱往后莫再一人硬迎剑锋。",
+          "落座案侧陪她慢慢喝完这盏热茶，聊起今日山下见闻与雪后松景，不戳破纸篓里的旧事，任她安心歇这一炷香。",
+          "恭敬呈上剑课心得并请教其中两处剑势转折，借着论剑之机请她手把手纠正握剑力道，让阁内多留一分暖意。",
+          "将温好的姜枣茶与课业稳妥放在紫檀案上，行礼告退并替她掩好外廊防风帘，留她一人在松雪静室里调息安眠。"
+        ],
+        "consequence": "奉茶递膏并体贴叮嘱者，凌霜降会在茶尽后亲手把一枚刻着松雪剑纹的护身玉佩系在旅人腰间，并道出山脚暖雪谷近日有神秘药童出没的传闻；安静陪聊者，则能得她亲笔批注的剑意手札。",
+        "drift": "若旅人放下茶碗便即告退，凌霜降会独自对着那盏渐温的姜枣茶静坐片刻，将废纸篓里的碎纸拢进炭炉烧成轻灰，次日照旧端坐听剑阁授徒。",
+        "portals": [
+          "听剑阁值守小童揉着眼睛嘀咕，师尊今日早早散了晚课，却特意留了松雪阁的暖炉未熄。",
+          "孤峰石阶上传来一阵清甜姜枣暖香，与阁外凛冽剑气格格不入。",
+          "雕花木门半掩处传来极轻的低柔嗓音，嘱咐来人进门后记得插上铜门栓。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_ling_shuangjiang_site"
+        ],
+        "npcs": [
+          "npc.beihai.ling_shuangjiang"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_ling_shuangjiang_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "听剑阁闭门讨茶局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "凌霜降松雪阁姜枣茶",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "孤峰师尊插门栓",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_xi_zhezhi_adv",
+      "title": "荒野捡到迷路小药童",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_xi_zhezhi_site",
+      "faction_id": "sect.beihai.m3v_xi_zhezhi_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "北海暖雪谷外荒径飞雪，昔年退隐的十殿魔尊郗折枝扮作迷路小药童抱篓蹲在枯杨树下，袖底暗藏新剪冬月季与刚洗净的淡淡血腥花香。",
+      "content_core": "北海暖雪谷外的荒野雪径人迹罕至，冷风卷着细雪掠过枯草，老枯杨树下蹲着个裹着厚棉袄、怀抱竹药篓的娇小姑娘。她鼻尖冻得微红，见行路人经过便仰起无辜圆眼，小声说自己进山采药迷了路，顺带抖落两片沾在衣襟上的鲜红冬月季花瓣。外人只当她是哪家医馆走失的笨拙小药童，却不知这位自称郗折枝的姑娘原是退隐多年的十殿魔尊，厌倦了血海厮杀，偏爱在暖雪谷里伺弄满院耐寒月季。方才雪林深处有两名尾随行旅图谋不轨的散修被她随手点晕丢进了雪坑，她刚用捣碎的月季花瓣细细搓净指尖血迹，转头便顺着雪脚印追了出来，打算装作可怜药童顺理成章跟着旅人同行一段。她怀里那只竹篓表面盖着普通当归与甘草，底层却压着几枝带露的暖雪冬月季与一包极烈的外伤金疮药，此刻正睁着亮晶晶的眼眸，等着旅人开口决定收不收留这个来历可疑的小尾巴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "途经北海暖雪谷外荒野雪径，撞见枯杨树下抱着竹药篓自称迷路的姑娘，或赴暖雪谷花棚买冬月季时便会遇上她。",
+        "beats": [
+          "郗折枝抱着半旧竹药篓缩在枯树下，把迷路说得磕磕绊绊，偏偏袖口飘出的冬月季幽香浓得遮不住。",
+          "不远处雪坡隐约传来几声惊鸟扑翅声，雪地上留着两道极整齐的拖拽痕迹，她却眨着眼指着相反方向说那儿风大不能走。",
+          "她从药篓里翻出一块温热的枣泥糕掰成两半，递出更大那块想换一段结伴同行，指腹边缘还沾着一点洗净后残留的淡红花汁。"
+        ],
+        "choices": [
+          "笑着接过半块枣泥糕，顺手帮她背起那只沉甸甸的竹药篓，答应带她一道走回暖雪谷歇脚，不戳破雪坡后的动静。",
+          "蹲下身细看她衣襟上的冬月季花瓣，直问这等暖谷名花怎会出现在荒雪径，试探这位小药童的真实底细。",
+          "替她指明回暖雪谷最稳妥的大路，留下两张驱寒暖身符与一壶热水，祝她早些寻回自家花圃。",
+          "婉拒同行之请，只花几枚灵石从她药篓里买下一枝含苞冬月季，沿原路继续往北海城镇前行。"
+        ],
+        "consequence": "大方收留结伴者，郗折枝会在夜宿时暗中替旅人扫净外围宵小，并赠予一盆经魔息温养、四季常开的暖雪冬月季；留符指路或买花者，日后行经暖雪谷时总能在路口捡到她留下的上品疗伤药包。",
+        "drift": "若旅人径直离开，郗折枝会慢悠悠拍净棉袄上的雪渣，把雪坑里昏迷的散修踢去官道边，抱起药篓哼着小调回暖雪谷继续剪枝养花。",
+        "portals": [
+          "暖雪谷口卖热茶的摊主提醒过客，荒野枯杨树下近来常蹲着个抱药篓的小姑娘，别看她身量纤弱，周遭雪狼都不敢靠近三里。",
+          "凛冽雪风里忽然飘来一阵清甜的冬月季花香，混着极淡的铁锈气息一闪即逝。",
+          "两名行商路过雪径时嘀咕，暖雪谷花棚里那批冬月季开得妖艳，棚主却总爱背着药篓在谷外闲逛。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_xi_zhezhi_site"
+        ],
+        "npcs": [
+          "npc.beihai.xi_zhezhi"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_xi_zhezhi_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "荒野捡到迷路小药童",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "郗折枝暖雪谷冬月季",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "雪径抱药篓姑娘",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_xuan_xuepo_adv",
+      "title": "盛装下战书求偶误会战",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_xuan_xuepo_site",
+      "faction_id": "sect.beihai.m3v_xuan_xuepo_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "北海客栈门前雪尘飞扬，白虎妖王玄雪魄披红袍扛重斧递出虎纹战书，只因白虎族以较技求偶，误把满腔倾慕演成了气势汹汹的邀战局。",
+      "content_core": "午后北海镇客栈门前积雪刚扫出一条窄道，檐下冰棱在冬阳里泛着碎光，一枚压着虎毛的猩红战书忽然破风钉在了门框正中。阶下站着个银发高束的女子，平日只穿利落劲装的白虎妖王玄雪魄今日特意披了件镶金边大红裘袍，肩扛一柄寒光凛冽的玄铁重斧，脚边还捆着一头她清早翻山猎来、足有千斤重的霜鬃巨彘。客栈里看热闹的修士纷纷退避三舍，只当旅人惹下了弥天大祸，却没人看清这位妖王耳尖早已红透，金瞳里藏着十足紧张。按白虎一族古老礼俗，倾慕强者便要盛装登门下战书、奉上最肥壮的猎物当聘礼，再凭拳脚过招定下终身；偏偏玄雪魄不通人族婉转礼数，硬把一桩郑重求偶摆成了生死约战的架势。她把重斧往青石阶上一顿，震落满檐碎雪，扬声催促旅人接书迎战，其实只要有人顺手揉揉她下巴或递碗热羊汤，那股威风凛凛的妖王架势便会瞬间化作喉间低沉呼噜。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "在北海镇客栈门前收到一枚压着白虎尾毛的猩红战书，推门望见盛装红袍、扛斧牵彘的银发女子正昂首邀战时，便会撞入这场求偶误会。",
+        "beats": [
+          "玄雪魄把霜鬃巨彘往客栈青石阶前一放，郑重抱拳宣读虎纹战书，词句听着杀气腾腾，尾音却带着一丝期待夸奖的微颤。",
+          "客栈掌柜与食客躲在门窗后议论纷纷，以为白虎妖王要在此大拆客栈，唯独见多识广的老猎户捂嘴偷笑不肯点破。",
+          "玄雪魄见旅人迟迟不动兵器，金瞳里顿时浮出委屈与慌乱，手里的重斧不知该举该放，悄悄把大红裘袍的毛领往紧拢了拢。"
+        ],
+        "choices": [
+          "笑着拔下门框上的虎纹战书揣入怀中，赞她盛装气派、猎物肥壮，提议先在客栈后院点到为止过上三招再烤肉共饮。",
+          "不拔兵器径直走下石阶，温和点破人族求偶不兴动斧头，顺手替她拂去发梢雪花，试着轻轻挠了挠她的下巴。",
+          "向客栈掌柜借来大灶与香料，邀请这位气势汹汹的白虎妖王一起把霜鬃巨彘炙烤分食，先吃饱再论战书之事。",
+          "拱手婉拒门前比武，托老猎户出面转达人族礼数差异，约定改日备好薄礼再往白虎岭正式回拜。"
+        ],
+        "consequence": "应下三招切磋或温和解开误会者，玄雪魄的金瞳会眯成暖融融的弯月，喉间泛起满足呼噜，临别赠予一枚蕴含白虎护体妖纹的霜牙挂坠；同烤野彘者，则会从她口中听闻北海另一位隐居奇女子的行踪。",
+        "drift": "若旅人闭门不应，玄雪魄会在雪阶上懊恼地蹲坐半个时辰，以为自己猎来的野彘不够肥壮，扛起重斧拖着猎物闷头回山，打算改日换一头更大的再来下书。",
+        "portals": [
+          "客栈门框上钉着一封染了松烟朱墨的虎纹战书，信角别着一根蓬松雪白的虎尾毛。",
+          "街口老猎户笑眯眯地拦住路人，说白虎妖王今日穿了大红裘袍还拖来一头千斤野彘，这哪是寻仇，分明是白虎族下聘。",
+          "北海镇长街传来重斧顿地的闷响，银发红袍的女子正板着脸清点阶前猎物。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_xuan_xuepo_site"
+        ],
+        "npcs": [
+          "npc.beihai.xuan_xuepo"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_xuan_xuepo_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "盛装下战书求偶误会战",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄雪魄虎纹战书",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "白虎妖王扛斧邀战",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "event.beihai.m3v_baili_fuhuan_adv",
+      "title": "暴雨大氅温柔收编夜",
+      "category": "event_adventure",
+      "region": "beihai",
+      "location_id": "loc.beihai.m3v_baili_fuhuan_site",
+      "faction_id": "sect.beihai.m3v_baili_fuhuan_sect",
+      "alignment": "mo",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "北海极渊寒夜暴雨转暴雪，旅人力竭倒卧避风石棚，百里扶寰披玄狐大氅轻声商量合阵，反手一剑震碎魔门追缉黑令，转身只温热姜丝粥护人安歇。",
+      "content_core": "北海极渊外缘入夜骤降寒雨，未过两刻便转为挟风暴雪。半坍的避风石棚里生着一炉无烟灵炭，瓦罐中粟米姜丝粥正冒起细密滚泡。旅人顶风涉雪多时，灵力枯竭、气息散乱，勉力撑到棚口便单膝跪落雪泥。棚内那位身披厚重玄狐大氅的女尊百里扶寰并未急着施压，只提裙蹲下身，慢条斯理将干燥温暖的狐毛大氅解下半边披在来客肩头。她语声极柔，凑近耳畔低声商量，问愿不愿意先把佩剑交由她代握、同她合阵借一宿炉火避寒。话音刚落，棚外雪幕中踏出三名举着黑铁索令的魔渊巡卫，冷喝着要验明生客底细并扣人审问。百里扶寰连眼角笑意都未散去，只漫不经心抬起右手，一缕凝练剑意自袖底掠过，那枚刻满宗门暗纹的黑铁索令霎时碎成漫天冰屑。巡卫骇然收步，在风雪里俯首退走。她随即收剑转身，用木勺盛出满碗热腾腾的姜丝粥，轻轻吹散表面热气递到跟前，眉目温存地问先喝粥还是先烤手，浑然不把方才碎令立威当作大事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "寒夜行经北海极渊外缘遭遇暴雨转暴雪，体力不支跌入避风石棚，闻见粟米姜香并听见软语询问是否愿交剑合阵时触发此局。",
+        "beats": [
+          "暴雪封路，避风石棚内炭火温融，百里扶寰解下玄狐大氅替力竭来客挡住寒风，轻声商量代为执剑合阵过夜。",
+          "三名北海魔渊巡卫持黑铁索令踏雪而至，喝令扣查棚中生客，棚内炉火被门外朔风吹得明灭不定。",
+          "百里扶寰神色如常，反手一剑震碎黑铁索令喝退巡卫，旋即端来吹温的粟米姜粥，静候来客决断去留。"
+        ],
+        "choices": [
+          "顺着她的软语将佩剑暂交她手，借大氅暖意与她合阵守炉，安心喝完这碗姜丝热粥。",
+          "稳住心神婉拒交剑，只接过热粥与她并肩靠着石壁避雪，顺道试探她与魔渊巡卫的旧怨。",
+          "起身替她拨拢炉中灵炭并拾起半片碎令残铁，借此问清极渊冬夜的暗哨分布与行路规矩。",
+          "喝尽半碗热粥稳住气息，趁雪势暂歇抱拳谢过赠氅之恩，披风还归原主后独自踏雪离开。"
+        ],
+        "consequence": "留棚合阵并喝粥者可得百里扶寰赠予一枚暖脉狐毛护符，并获知一条避开魔渊夜巡的隐秘冰道；婉拒交剑而礼数周全者，仍可换得她亲手写就的北海雪原避寒口诀。",
+        "drift": "若过客未入石棚径直绕道，百里扶寰会独自饮尽瓦罐热粥，顺手震碎几枚越界巡令立威，三日后玄狐大氅震慑极渊外围的消息传遍各处雪驿，石棚炭炉仍常留半锅温粥。",
+        "portals": [
+          "雪驿脚夫低声议论，极渊石棚里那位披玄狐大氅的女尊昨夜又碎了巡卫黑令。",
+          "暴雪夜里风口处飘出奇异的粟米姜丝香，隐约有人温声问过路客把剑交她好不好。",
+          "几名退回驿站的魔渊巡卫捧着碎铁令发抖，叮嘱同行莫去打扰石棚里喝粥的贵客。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.beihai.m3v_baili_fuhuan_site"
+        ],
+        "npcs": [
+          "npc.beihai.baili_fuhuan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.beihai.m3v_baili_fuhuan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "暴雨大氅温柔收编夜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百里扶寰避风石棚",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "玄狐大氅碎令护粥",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.zhongtian.m3v_shang_lingwei_adv",
+      "title": "商令微初逢奇遇",
+      "category": "event_adventure",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.m3v_shang_lingwei_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "中天古律石阶前晨雾未散，五尺童颜老祖商令微单手拖玄铁法尺三言两语定下坊契判词，旋即摘下玳瑁琉璃目镜失焦凑近，眯眼细辨来客眉目与灵气。",
+      "content_core": "中天古律石阶前晨雾尚浓，两家争执百年坊市地契的修士正吵得不可开交。人群外忽响起沉稳金属刮地声，一名身量不足五尺、生着玉雪童颜的青袍女修缓步走来，单手拖着一柄比她还要高出一截的玄铁法尺，尺尾在青石砖上拖出一串细碎火星。来人正是执掌千年古律的老祖商令微。她听完双方各自陈词，并未翻检厚重卷宗，只举尺轻敲案角三下，口中念出三行早已失传的古律正条，字字直指契文暗藏的文字空子，两家修士顿时哑口无言、心服口服退下。阶前重归清净，商令微察觉石栏旁立着一名气息迥异的生客，习惯性抬手摘下鼻梁上的玳瑁琉璃目镜。镜片一离眼，她视野登时模糊失焦，只能微微踮起脚尖往前凑近半步，鼻尖险些擦到来客襟前玉佩。她眯起眸子认真端详许久，低声喃喃这股灵气熟得很，偏头问来客可是哪位千年旧友门下的后辈，手中那柄沉重法尺却仍稳稳杵在砖缝里。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨途经中天古律石阶，听见玄铁法尺拖地声与两家争契的吵嚷，撞见商令微摘镜凑近认人时自然入局。",
+        "beats": [
+          "两家坊市掌柜为百年旧契争执不下，商令微单手拖着玄铁法尺走上石阶，三言两语援引古律定分止争。",
+          "围观人群散去后，商令微察觉生客驻足，顺手摘下琉璃目镜揉了揉眼角，视线立时变得雾蒙蒙一片。",
+          "她踮脚凑到半步之内细细辨认来客眉眼与灵气，轻声追问渊源，手中玄铁法尺微微倾斜待客回话。"
+        ],
+        "choices": [
+          "稳立原地任她凑近细看，顺势递上名帖并报出师承来历，免得老祖踮脚费力。",
+          "伸手替她轻轻扶稳滑偏的玄铁法尺，再把她的琉璃目镜递回掌心，请教方才那段古律出处。",
+          "借着两家坊契纠纷的余波，向她打听中天古律碑下封存的秘闻与近年异动。",
+          "轻退半步执晚辈礼作揖致敬，只说路过瞻仰古律断案，不打扰老祖晨间清修。"
+        ],
+        "consequence": "大方递帖或扶尺递镜者可得商令微手书一枚古律通行竹签，日后在中天坊市遇契约刁难可凭签请她裁决；细问古律者则可获知一处旧律石碑的隐秘刻痕线索。",
+        "drift": "若旅人未作停留径自走过，商令微会眯眼辨认半晌后摇摇头重新戴回目镜，拖着玄铁法尺回石阁继续校勘旧卷，三日后古律石阶的判词被抄录张贴在坊口供人传看。",
+        "portals": [
+          "坊市茶客闲聊，商令微老祖清晨又拖着玄铁法尺把两家老赖掌柜判得服服帖帖。",
+          "古律石阶扫地小童叮嘱路人，见着老祖摘目镜凑近千万别乱躲，她只是近视认人。",
+          "有外地修士在石阶外打听，那位五尺童颜却背着千年律名的女前辈今日可在案前。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.m3v_shang_lingwei_site"
+        ],
+        "npcs": [
+          "npc.zhongtian.shang_lingwei"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.zhongtian.m3v_shang_lingwei_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "商令微初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "商令微玄铁法尺",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "古律老祖摘镜认人",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "title": "荀裁琼初逢奇遇",
+      "category": "event_adventure",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.m3v_xun_caiqiong_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "仙廷考功司女官荀裁琼包下中天清茶楼二层，含笑凭值守考绩条文当场合规调走殷勤搭话的年轻仙官，随即就着来客青瓷茶盏浅啜一口，温雅邀坐细叙。",
+      "content_core": "中天城东的清茶楼二层素来是仙廷文吏午后歇脚雅聚之处，临街雕花木窗正对十里荷塘，平日里座无虚席。今日楼下却早早挂出考功司包场木牌，满楼只留临窗一席与两盏浮着嫩芽的云雾春茶，连跑堂小厮都远远候在楼梯转角。半盏茶前，一名仪容俊朗的年轻仙官趁着递帖空档凑近来客桌边，殷勤邀约傍晚同游西湖画舫，话里话外试探着套近乎。话音尚在梁间打转，楼梯口便传来清越环佩轻响。仙廷考功司女官荀裁琼含笑登楼，宽袖轻拂间只亮出一卷朱批考绩簿，语气温雅得挑不出一丝错处，逐条核对过该仙官近三月的值守缺漏与文书延误，当场依规签发外派调令，命其即刻启程赴万里外星砂库清点十年旧账。那仙官满腹委屈却找不出半点律例瑕疵，只得匆匆行礼告退。满楼重归幽静，茶烟袅袅散开。荀裁琼从容落座对席，纤白手指自然拈起方才来客碰过的青瓷茶盏，对着茶沿浅啜一口，眼底藏着几分淡然醋意与笑纹，柔声问这盏头道春茶可还合口，又问方才那位同僚可曾扰了雅兴。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "午后步入中天清茶楼二层品茗，撞见荀裁琼包场并借考功条文当场调走殷勤搭讪的年轻仙官时触发此局。",
+        "beats": [
+          "年轻仙官借着递帖在窗边殷勤套近乎，茶楼掌柜却匆匆撤走其余席面，挂出考功司包场木牌。",
+          "荀裁琼含笑登楼，翻开朱批考绩簿援引三条铁律，分毫不差地将那仙官合规调往万里外核账。",
+          "闲杂人等退尽后，荀裁琼坐回对席，执起来客那盏尚带余温的青瓷茶杯浅啜一口，含笑静候回应。"
+        ],
+        "choices": [
+          "神色泰然地提起紫砂壶替她续上二道茶水，顺着她的话头称赞考功司律法严明。",
+          "笑问方才那份调令是否早有准备，借机试探她对中天仙官升迁调任的真实心思。",
+          "顺手递上一碟桂花茶点，与她聊起万里外星砂库的旧账传闻，借此套取仙廷近况。",
+          "起身拱手谢过茶席清静招待，言称尚有坊市要事待办，从容下楼离去。"
+        ],
+        "consequence": "留席续茶并应对得体者可得荀裁琼亲批一张仙廷文库借阅手谕，借此可查中天旧档；善解其意并谈及星砂库者，还能获知一桩暗藏于考功簿里的宗门秘闻。",
+        "drift": "若来客匆忙告辞未留茶席，荀裁琼会独自把两盏春茶慢慢饮尽，随后把那名被调走的仙官的考绩卷宗归入甲等冷档，三日后茶楼里皆传荀大人包场喝茶时旁人莫要贸然搭话。",
+        "portals": [
+          "清茶楼跑堂小声念叨，考功司荀大人包下整座二楼，只为留一桌安静喝春茶。",
+          "城东文吏聚在廊下啧啧称奇，某某仙官不过多说两句话，就被合规调去万里外点星砂了。",
+          "临窗茶香漫出街角，隐约听见温雅女声轻问茶水温不温热、旁人扰没扰了清兴。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.m3v_xun_caiqiong_site"
+        ],
+        "npcs": [
+          "npc.zhongtian.xun_caiqiong"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.zhongtian.m3v_xun_caiqiong_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "荀裁琼初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "荀裁琼清茶楼包场",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "仙廷考功调走情敌",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.zhongtian.m3v_xin_weiyang_adv",
+      "title": "辛未央初逢奇遇",
+      "category": "event_adventure",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.m3v_xin_weiyang_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "中天夜市子时头锅糖浆刚揭盖，玉简里絮叨不止的昆仑女仙官辛未央御剑赶来，当面却端着矜持仪态，袖底悄悄布寒阵护住一只歪脖子丑糖鹅。",
+      "content_core": "中天长夜灯市刚过子时，街角红灯笼在夜风里微微摇晃，巷尾老糖铺才揭开第一锅琥珀麦芽糖的草盖，清甜焦香立时漫过半条青砖街。檐角忽掠过一道清冽剑光，昆仑驻中天的女仙官辛未央收剑落地，月白道袍纤尘不染，发间玉簪在灯火下泛着微光。平日里在传音玉简上，她能一口气连发几十条碎碎念，从灵糖火候聊到巷口豆花咸甜，甚至连哪家炉火旺一分都要细细点评，活脱脱是个停不下嘴的市井食客；此刻当面撞见熟人，她却瞬间绷紧肩背、垂眸敛袖，摆出昆仑仙官一贯的端庄矜持，连说话都惜字如金。偏生她左手宽袖里悄悄拢着一只糖师傅手滑捏歪了脖子的丑糖鹅，指尖还凝着半圈极克制的微凉寒阵，生怕夜风与灶火把薄脆糖壳烘化。察觉来客目光落向袖口，她耳廓迅速泛起薄红，喉头轻咳一声，一本正经解释此物乃昆仑采风勘验火候的样本，话虽说得滴水不漏，护住丑糖鹅的那缕灵气却分毫不肯撒手，只静静候着来客开口。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "子时逛至中天老糖铺等头锅麦芽糖，撞见辛未央御剑落地并以寒阵悄悄护住歪脖子丑糖鹅时自然入局。",
+        "beats": [
+          "老糖铺刚揭开子时头锅草盖，辛未央踏剑赶至抢下第一只糖画，偏偏糖师傅手滑捏歪了鹅颈。",
+          "当面遇上熟客，素日玉简话痨的辛未央即刻端起清冷矜持架势，将歪脖子丑糖鹅藏进袖底。",
+          "她指尖暗运寒阵替糖鹅保形，嘴上却正色解释这是公务勘验样本，耳尖通红地等待来客搭话。"
+        ],
+        "choices": [
+          "不动声色替她再买一只端正糖鹅凑成一对，顺口夸她护糖寒阵控温精妙。",
+          "邀她同坐檐下长凳分食头锅麦芽糖，绝口不提玉简里的长篇絮叨，由她慢慢放松。",
+          "取出传音玉简故意念出她半个时辰前的吃食点评，笑着看这位昆仑仙官如何圆场。",
+          "含笑作揖道一句子时夜凉，不多打扰她采风勘验，转身继续逛灯市。"
+        ],
+        "consequence": "顺势护她颜面并陪食糖画者可得辛未央私下传讯，获赠一张标满中天深夜美食暗铺的私藏玉简图；逗她开口圆场者，则能换得她回赠一枚清心凝露玉佩。",
+        "drift": "若旅人径直走过未去搭腔，辛未央会在袖底稳稳护着丑糖鹅御剑回府，供在案头寒玉盘里细赏三日，次夜传音玉简又会悄悄响起，连发十余条辩解昨夜当真只是路过。",
+        "portals": [
+          "老糖铺掌柜笑眯眯擦勺，说那位昆仑女仙官子时准点御剑来抢头锅糖，连歪脖子糖鹅都当宝贝。",
+          "灯市巡夜小吏嘀咕，方才谁家仙官在糖铺门口偷偷布了微型寒阵，冷气直往袖子里钻。",
+          "怀中传音玉简刚安静半刻，街角檐下便飘来清冽剑意与一股刚出锅的麦芽糖甜香。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.m3v_xin_weiyang_site"
+        ],
+        "npcs": [
+          "npc.zhongtian.xin_weiyang"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.zhongtian.m3v_xin_weiyang_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "辛未央初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "辛未央歪脖子糖鹅",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "子时御剑抢头锅糖",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3v_chu_wenchao_adv",
+      "title": "褚闻潮初逢奇遇",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_chu_wenchao_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "曾窃仙廷秘库又空手赢城的奇女褚闻潮退隐隔壁老巷，霜降午后隔着矮墙翻晒柿饼与来客拌嘴，随手用秘库旧图镇竹匾，反手抛来最甜霜柿。",
+      "content_core": "霜降午后的老巷安闲清静，暖阳斜斜照过青石板路，青瓦矮墙顶上一字排开数只竹匾，密密麻麻晒着滚满白霜的红澄柿饼，空气里浮着淡淡秋果甜香。隔壁木门吱呀推开，曾九载间单身潜入仙廷秘库、又凭空手赌局赢下一座边城的三界奇女褚闻潮，如今洗尽锋芒退隐在这条烟火老巷里，此刻正挽着素布袖口端着竹筛出来翻晒秋柿。她一眼扫见墙头竹匾空了两处圆印，立时单手叉腰隔墙点名拌嘴，笑骂隔壁邻舍顺手牵羊的本事比当年秘库暗哨还要利落三分。说话间，一阵秋风掀起竹筛垫纸，她随手抄起院中一只装着秘库旧残图的粗陶罐压住纸角，浑不在意那纸角露出的古篆印记足以令五域宗门眼红争抢。嘴上虽嫌来客总爱偷吃自家秋柿，她指尖却已极熟稔地挑出一颗霜最厚、肉最糯的软柿抛过墙头，眉梢轻挑，顺口问今夜锅里熬不熬红枣小米粥，若熬得够稠，便许来客拿这只柿饼顶账。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "霜降晴午行至老巷矮墙下，闻见秋柿清甜并听见隔壁褚闻潮隔墙翻晒柿饼拌嘴时触发此局。",
+        "beats": [
+          "青瓦矮墙上晒满白霜柿饼，褚闻潮发现竹匾少了两颗，挽袖叉腰隔着墙头笑骂拌嘴。",
+          "秋风吹翻竹筛垫纸，她随手拎来一只藏着仙廷秘库残图的粗陶罐当作镇纸压住匾角。",
+          "她挑出最甜糯的一颗霜柿抛过墙来，挑眉试探今晚要不要搭伙熬一锅红枣小米粥。"
+        ],
+        "choices": [
+          "稳稳接住霜柿顺着话茬拌两句嘴，翻身搭手帮她把几只竹匾移到最向阳的瓦檐下。",
+          "指着粗陶罐下露出一角的古篆残图打趣，请她讲讲当年窃秘库、空手赢城的旧事。",
+          "回屋拎出自家腌好的桂花脆萝卜隔墙换柿饼，顺口应下今夜同熬红枣小米粥。",
+          "笑着摆手认栽，把多尝的柿饼钱压在砖缝里，挥挥手独自出门逛秋市。"
+        ],
+        "consequence": "搭手搬匾并应下晚粥者可得褚闻潮赠予一包秘制霜柿与半句极高明的藏锋身法诀窍；细问陶罐残图者，还能从她漫不经心的闲谈里听出仙廷秘库一处旧暗门的方位。",
+        "drift": "若过客只笑不答匆匆离巷，褚闻潮会自己啃着霜柿把竹匾收进堂屋，顺手将陶罐残图折成折扇扇风，入冬后隔壁门环上仍会隔三岔五挂着一小袋晒透的软柿饼。",
+        "portals": [
+          "巷口卖柴老汉夸赞，隔壁新搬来的女邻居手艺极好，晒出的柿饼霜厚肉甜，就是爱隔墙斗嘴。",
+          "有游方散修在老巷外徘徊，疑心传说里空手赢城的褚闻潮就隐居在这排青瓦院中。",
+          "秋风卷过青瓦矮墙，飘来清甜柿香与一声爽朗调笑，催问谁又偷吃了竹匾里最软那颗。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.global.m3v_chu_wenchao_site"
+        ],
+        "npcs": [
+          "npc.global.chu_wenchao"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_chu_wenchao_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "褚闻潮初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "褚闻潮老巷晒柿饼",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "空手赢城奇女拌嘴",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3v_luo_qianyan_adv",
+      "title": "骆千颜初逢奇遇",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_luo_qianyan_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "茶肆临窗刚落座，怀中传音玉简连珠跳字损人，百变游侠骆千颜隐于市井易容设谜，桌角遗落温润灵骨骰与《百愿册》，末页墨字写死赌约直指余生。",
+      "content_core": "长街茶肆二楼临窗木桌上，刚摆出一壶没人认领的温热桂花酿，怀里的传音玉简便接连微震，一连跳出七八行字字带刺的损人传讯，连来客方才上楼踩湿半寸鞋边、袖口沾了片梧桐落叶、甚至挑座位时多看了两眼说书人，全都点得丝毫不差。凭栏俯瞰喧闹长街，街对面卖糖画的灰须老汉、檐下摇扇的青衣卜师，连同茶肆里手脚麻利的端盘伙计，神态举止皆自然无懈，其中必有一人是百变千面游侠骆千颜的易容真身。桌上酒壶旁压着一枚打磨温润的灵骨骰，以及一册翻得边角发卷的《百愿册》。前几十页密密麻麻记满她每至一城留下的奇谜赌约与戏耍权贵的趣闻，字迹张扬肆意；偏生翻到最后那一页，原本空白的宣纸已被浓墨铁画银钩写死，既无反悔退路也无折价筹码，白纸黑字立下赌约，赌的赫然是往后余生同行。怀里玉简此刻又轻震一声，跳出一句促狭催问，问来客今日到底敢不敢掷这一把骰子。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "行经长街茶肆落座时怀中传音玉简连珠刷字损人，望见桌上桂花酿、灵骨骰与《百愿册》时触发此局。",
+        "beats": [
+          "传音玉简不断弹出实时调侃，精准点破来客举手投足的细微破绽，显露发讯之人就在眼皮底下。",
+          "街面糖画摊、卦摊与茶肆跑堂皆有可疑之处，骆千颜以千面易容隐身人群静观其变。",
+          "桌上《百愿册》末页浓墨写死余生赌约，旁边灵骨骰微微发烫，只待来客执骰或识破真身。"
+        ],
+        "choices": [
+          "凭酒气与步幅细微破绽，当场点破人群中骆千颜的易容真身，邀她卸妆同饮桂花酿。",
+          "坦然执起灵骨骰稳手一掷，按《百愿册》规矩接下她在此城布下的新谜局。",
+          "不急着找人，只提笔在传音玉简上连回几句同样犀利的反损，约她今夜檐顶看月。",
+          "将《百愿册》轻轻合拢压回骨骰之下，饮尽半盏桂花酿后留字一张，约定下座城池再续。"
+        ],
+        "consequence": "当场识破易容者可得骆千颜爽快认输，赠予一枚可遮蔽灵息的千面易容薄纱；执骰应局并解开城谜者，则能获知她走遍五域攒下的隐秘江湖暗道图谱。",
+        "drift": "若旅人置之不理离开茶肆，端盘伙计会笑着揭去微不可察的面皮，拎走桂花酿与《百愿册》，三日后另一座城池的茶桌角仍会出现一枚温热的灵骨骰。",
+        "portals": [
+          "茶肆说书人拍案称奇，千面游侠骆千颜近日又入城了，逢人留谜从不露真容。",
+          "几名江湖客盯着手里的传音玉简哭笑不得，抱怨不知哪个损友把自家丑态看得一清二楚。",
+          "临窗空桌上摆着一壶无人认领的桂花酿，酒壶底下压着半本翻旧的《百愿册》。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.global.m3v_luo_qianyan_site"
+        ],
+        "npcs": [
+          "npc.global.luo_qianyan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_luo_qianyan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "骆千颜初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "骆千颜百愿册摇骰",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "千面游侠玉简损人",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.zhongtian.m3v_liu_jiheng_adv",
+      "title": "柳霁衡初逢奇遇",
+      "category": "event_adventure",
+      "region": "zhongtian",
+      "location_id": "loc.zhongtian.m3v_liu_jiheng_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "tianting",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "酉时报时铜漏初响，修满万情前八谱独缺私情的半霜地仙柳霁衡准点落云下凡，怀抱自带旧蓝花瓷碗静立灶房廊下，神色端肃专程来蹭红烧排骨。",
+      "content_core": "中天云阶暮色沉落，晚霞将小院青瓦染上一层暖橘微光。酉时初刻的报时铜漏刚响第一声，一缕裹着半霜清气的淡云便分毫不差停在小院灶房门外，连早一刻晚一刻都未曾有过。修满万情前八谱、偏独独参不透最后一卷私情的地仙柳霁衡步下云头，白日里在仙署当值一丝不苟、审卷极严，一到酉时散值却雷打不动落云下凡寻食。她肩头尚沾着几星未消的冷霜，眉眼清正淡静，怀里却规规矩矩抱着一只自带的旧蓝花瓷碗，静立在门廊下细嗅铁锅里滚出的浓油赤酱甜香。灶间木盖一掀，滚烫白雾扑面而来，红烧排骨裹着琥珀亮汁咕嘟作响。柳霁衡神情依旧肃穆得像在殿前论道，只将那只洗得干干净净的蓝花空碗往前稳稳递出半寸，语气认真地发问今日这锅排骨可添了陈皮去腻，顺带补上一句仙署文书已悉数批完，绝未耽误正事，眼底却直勾勾盯着锅里最肥嫩的那块肋排。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "酉时初刻在灶房炖煮红烧排骨时，见半霜淡云准点落于院门外，柳霁衡端着蓝花瓷碗立在廊下候餐时触发此局。",
+        "beats": [
+          "酉时铜漏声起，柳霁衡准点结束仙署当值落云下凡，肩头寒霜未融却已熟门熟路停在灶房外。",
+          "锅盖揭开香气四溢，这位修满万情前八谱的地仙端起自带的旧蓝花瓷碗，神色端正地往前递出半寸。",
+          "她一本正经核对排骨是否放了陈皮，言明公务已毕只为蹭一顿热饭，静等灶前人盛菜。"
+        ],
+        "choices": [
+          "挑出最软烂入味的几块陈皮排骨盛满蓝花碗，邀她在院中石桌同吃顺带聊聊仙署琐事。",
+          "递上一双滚水烫热的竹筷，拉她坐到灶前帮忙添两把软柴，顺道教她体会人间烟火气。",
+          "趁她端碗细嚼时，温声请教万情前八谱的修行门道，探问最后一卷私情究竟卡在何处。",
+          "笑盈盈替她留出一碟排骨与热米饭请她自便，自己先去回廊收拾晒好的药草。"
+        ],
+        "consequence": "盛满排骨并陪她院中共餐者可得柳霁衡随手凝就的一枚半霜清心丸，可稳固神魂；与她细聊万情谱者，则能领悟一缕克制心魔燥气的冰心剑意。",
+        "drift": "若灶房无人应门，柳霁衡会规规矩矩在石桌上放下一块自仙署带来的清露玉糕当作谢礼，抱着空蓝花碗踏云回返，次日酉时仍会准点落云再来碰碰运气。",
+        "portals": [
+          "邻院大娘掩嘴偷笑，那位仙气飘飘的半霜地仙一到酉时就端着蓝花碗准点下凡，比铜漏还准。",
+          "仙署值守小童纳闷，柳大人每日酉时一到便收笔乘云，袖口竟隐约飘着红烧排骨香。",
+          "灶房外忽然落下一缕清爽霜风，门廊青砖上稳稳多出一双沾着微雪的素色云履。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.zhongtian.m3v_liu_jiheng_site"
+        ],
+        "npcs": [
+          "npc.zhongtian.liu_jiheng"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.zhongtian.m3v_liu_jiheng_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "柳霁衡初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "柳霁衡蓝花碗蹭排骨",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "酉时准点落云地仙",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3v_sikong_xianchan_adv",
+      "title": "司空衔蝉初逢奇遇",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_sikong_xianchan_site",
+      "faction_id": "sect.dongcang.m3v_xie_jinglan_sect",
+      "alignment": "zheng",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 82,
+      "realm_visibility": 0,
+      "summary_compact": "官道驿亭外细雨初歇，风华榜毒舌女执笔司空衔蝉死护私锁糗事彩绘小册，赤足追驿十里拦下将行车马，嘴上犹自硬气却悄悄藏起泛红脚踝。",
+      "content_core": "官道十里驿亭外细雨初歇，青石路面尚积着浅浅水洼，道旁垂柳滴落细碎雨珠，远山雾气还未散尽。素来在五域风华榜上以毒舌辛辣点评天下英豪闻名的女执笔司空衔蝉，此刻竟连绣鞋都遗落在上一处茶驿门槛边，赤着一双沾了细泥与草屑的素足，一口气沿着湿滑驿道追出十里，直奔刚要解缰启程的车马。她身负红尘拾遗圣体，对世间微小烟火与人情褶皱最为敏锐，此刻怀里死死护着一本上了小巧铜锁的彩绘册子，里头密密麻麻画满来客昔日出糗的歪姿与打油短句，平日绝不肯叫外人窥见分毫。连奔十里令她气息微促、几缕湿发贴在微红颊边，偏生性子极倔不肯先露软话。她先把一页墨迹未干的风华榜急稿塞到车辕前，扬着下巴故作挑剔地挑刺几句，随后才低头悄悄把冻得发红的脚踝往湿透裙摆里缩了缩，声音忽然压低半度，轻问走得这般匆忙，究竟是不是存心躲着她。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "细雨初歇于官道驿亭解缰启程时，见司空衔蝉护着上锁彩绘册子赤足追驿十里拦车时自然入局。",
+        "beats": [
+          "车马正待离开十里驿亭，身后湿滑官道传来急促脚步，司空衔蝉竟赤足追来，绣鞋早已落在旧驿。",
+          "她怀里紧抱一本上了铜锁的彩绘小册，先硬气地递上一页风华榜急稿掩饰慌乱。",
+          "气息稍定后，她悄悄把沾泥发红的脚踝藏进裙摆，低声追问来客急着启程是不是故意躲她。"
+        ],
+        "choices": [
+          "立刻勒马停轮，取来干净温帕与车中备履半蹲下来，先替她拭净脚踝上的细泥雨水。",
+          "接过风华榜急稿顺势打趣，问她怀里那本上了铜锁的彩绘小册又添了几页新糗事。",
+          "伸手拉她上车挡住官道湿风，倒一杯滚热姜茶暖手，再慢慢商量下一程是否结伴同行。",
+          "暂缓行程陪她在驿亭石凳坐歇片刻，派驿卒回旧驿取回绣鞋，静听她把未尽之言说完。"
+        ],
+        "consequence": "细心替她拭泥递履者可得司空衔蝉破例赠予一页未公开的风华榜秘闻手稿，并解开彩绘小册的头一页趣画；邀她同车避风者，后续行游五域时可常得她以红尘拾遗圣体点破市井伪装。",
+        "drift": "若车马未停绝尘而去，司空衔蝉会在驿亭石阶上气鼓鼓坐足一炷香，待驿卒送来绣鞋后重新提笔，把这一笔逃驿旧账浓墨重彩记进上锁小册，发誓下一处渡口定要堵个正着。",
+        "portals": [
+          "茶驿小二提着一双遗落的绣鞋满脸焦急，说风华榜那位毒舌女执笔连鞋都顾不上穿就追出去了。",
+          "官道行商啧啧称奇，素来眼高于顶的司空姑娘今日竟抱本铜锁小册在雨后泥路上狂奔十里。",
+          "驿亭檐角水滴未断，车马刚动便听见身后一声带喘却倔强的清亮呼喝，叫人先把缰绳勒住。"
+        ]
+      },
+      "bind_json": {
+        "locations": [
+          "loc.global.m3v_sikong_xianchan_site"
+        ],
+        "npcs": [
+          "npc.global.sikong_xianchan"
+        ]
+      },
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_sikong_xianchan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 3,
+        "cooldownTurns": 12,
+        "cooldownSeasons": 1
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-05T00:00:00Z",
+      "keys": [
+        {
+          "key": "司空衔蝉初逢奇遇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "司空衔蝉赤足追驿",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "风华榜毒舌女执笔小册",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "event.dongcang.m3v_xie_jinglan_adv",
+      "dst": "npc.dongcang.xie_jinglan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_xie_jinglan_adv",
+      "dst": "loc.dongcang.m3v_xie_jinglan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_xie_jinglan_adv",
+      "dst": "treasure.dongcang.m3v_xie_jinglan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_xie_jinglan_adv",
+      "dst": "event.dongcang.m3v_pei_qingke_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_pei_qingke_adv",
+      "dst": "npc.dongcang.pei_qingke",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_pei_qingke_adv",
+      "dst": "loc.dongcang.m3v_pei_qingke_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_pei_qingke_adv",
+      "dst": "treasure.dongcang.m3v_pei_qingke_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_pei_qingke_adv",
+      "dst": "event.dongcang.m3v_wei_qingci_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_wei_qingci_adv",
+      "dst": "npc.dongcang.wei_qingci",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_wei_qingci_adv",
+      "dst": "loc.dongcang.m3v_wei_qingci_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_wei_qingci_adv",
+      "dst": "treasure.dongcang.m3v_wei_qingci_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_wei_qingci_adv",
+      "dst": "event.dongcang.m3v_ji_mingyi_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_mingyi_adv",
+      "dst": "npc.dongcang.ji_mingyi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_mingyi_adv",
+      "dst": "loc.dongcang.m3v_ji_mingyi_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_mingyi_adv",
+      "dst": "treasure.dongcang.m3v_ji_mingyi_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_mingyi_adv",
+      "dst": "event.dongcang.m3v_nangong_tingji_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_nangong_tingji_adv",
+      "dst": "npc.dongcang.nangong_tingji",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_nangong_tingji_adv",
+      "dst": "loc.dongcang.m3v_nangong_tingji_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_nangong_tingji_adv",
+      "dst": "treasure.dongcang.m3v_nangong_tingji_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_nangong_tingji_adv",
+      "dst": "event.dongcang.m3v_mo_qingwan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_mo_qingwan_adv",
+      "dst": "npc.dongcang.mo_qingwan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_mo_qingwan_adv",
+      "dst": "loc.dongcang.m3v_mo_qingwan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_mo_qingwan_adv",
+      "dst": "treasure.dongcang.m3v_mo_qingwan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_mo_qingwan_adv",
+      "dst": "event.dongcang.m3v_ji_suozhou_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_suozhou_adv",
+      "dst": "npc.dongcang.ji_suozhou",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_suozhou_adv",
+      "dst": "loc.dongcang.m3v_ji_suozhou_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_suozhou_adv",
+      "dst": "treasure.dongcang.m3v_ji_suozhou_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.dongcang.m3v_ji_suozhou_adv",
+      "dst": "event.xihuang.m3v_helian_zhuo_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_helian_zhuo_adv",
+      "dst": "npc.xihuang.helian_zhuo",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_helian_zhuo_adv",
+      "dst": "loc.xihuang.m3v_helian_zhuo_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_helian_zhuo_adv",
+      "dst": "treasure.xihuang.m3v_helian_zhuo_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_helian_zhuo_adv",
+      "dst": "event.xihuang.m3v_qin_sheyue_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_qin_sheyue_adv",
+      "dst": "npc.xihuang.qin_sheyue",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_qin_sheyue_adv",
+      "dst": "loc.xihuang.m3v_qin_sheyue_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_qin_sheyue_adv",
+      "dst": "treasure.xihuang.m3v_qin_sheyue_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_qin_sheyue_adv",
+      "dst": "event.xihuang.m3v_li_zhaoye_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_li_zhaoye_adv",
+      "dst": "npc.xihuang.li_zhaoye",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_li_zhaoye_adv",
+      "dst": "loc.xihuang.m3v_li_zhaoye_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_li_zhaoye_adv",
+      "dst": "treasure.xihuang.m3v_li_zhaoye_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_li_zhaoye_adv",
+      "dst": "event.xihuang.m3v_lou_jianan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_lou_jianan_adv",
+      "dst": "npc.xihuang.lou_jianan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_lou_jianan_adv",
+      "dst": "loc.xihuang.m3v_lou_jianan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_lou_jianan_adv",
+      "dst": "treasure.xihuang.m3v_lou_jianan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_lou_jianan_adv",
+      "dst": "event.xihuang.m3v_wenren_ji_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_wenren_ji_adv",
+      "dst": "npc.xihuang.wenren_ji",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_wenren_ji_adv",
+      "dst": "loc.xihuang.m3v_wenren_ji_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_wenren_ji_adv",
+      "dst": "treasure.xihuang.m3v_wenren_ji_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_wenren_ji_adv",
+      "dst": "event.xihuang.m3v_zhongli_chijin_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_zhongli_chijin_adv",
+      "dst": "npc.xihuang.zhongli_chijin",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_zhongli_chijin_adv",
+      "dst": "loc.xihuang.m3v_zhongli_chijin_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_zhongli_chijin_adv",
+      "dst": "treasure.xihuang.m3v_zhongli_chijin_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_zhongli_chijin_adv",
+      "dst": "event.xihuang.m3v_jing_cuitang_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_jing_cuitang_adv",
+      "dst": "npc.xihuang.jing_cuitang",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_jing_cuitang_adv",
+      "dst": "loc.xihuang.m3v_jing_cuitang_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_jing_cuitang_adv",
+      "dst": "treasure.xihuang.m3v_jing_cuitang_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.xihuang.m3v_jing_cuitang_adv",
+      "dst": "event.nanman.m3v_hua_wujiu_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_hua_wujiu_adv",
+      "dst": "npc.nanman.hua_wujiu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_hua_wujiu_adv",
+      "dst": "loc.nanman.m3v_hua_wujiu_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_hua_wujiu_adv",
+      "dst": "treasure.nanman.m3v_hua_wujiu_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_hua_wujiu_adv",
+      "dst": "event.nanman.m3v_rong_jianci_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_rong_jianci_adv",
+      "dst": "npc.nanman.rong_jianci",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_rong_jianci_adv",
+      "dst": "loc.nanman.m3v_rong_jianci_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_rong_jianci_adv",
+      "dst": "treasure.nanman.m3v_rong_jianci_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_rong_jianci_adv",
+      "dst": "event.nanman.m3v_ruan_qingmei_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_ruan_qingmei_adv",
+      "dst": "npc.nanman.ruan_qingmei",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_ruan_qingmei_adv",
+      "dst": "loc.nanman.m3v_ruan_qingmei_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_ruan_qingmei_adv",
+      "dst": "treasure.nanman.m3v_ruan_qingmei_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_ruan_qingmei_adv",
+      "dst": "event.nanman.m3v_miao_yinluo_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_miao_yinluo_adv",
+      "dst": "npc.nanman.miao_yinluo",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_miao_yinluo_adv",
+      "dst": "loc.nanman.m3v_miao_yinluo_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_miao_yinluo_adv",
+      "dst": "treasure.nanman.m3v_miao_yinluo_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_miao_yinluo_adv",
+      "dst": "event.nanman.m3v_yu_chaolu_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_yu_chaolu_adv",
+      "dst": "npc.nanman.yu_chaolu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_yu_chaolu_adv",
+      "dst": "loc.nanman.m3v_yu_chaolu_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_yu_chaolu_adv",
+      "dst": "treasure.nanman.m3v_yu_chaolu_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_yu_chaolu_adv",
+      "dst": "event.nanman.m3v_zhen_jinlv_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_zhen_jinlv_adv",
+      "dst": "npc.nanman.zhen_jinlv",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_zhen_jinlv_adv",
+      "dst": "loc.nanman.m3v_zhen_jinlv_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_zhen_jinlv_adv",
+      "dst": "treasure.nanman.m3v_zhen_jinlv_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.nanman.m3v_zhen_jinlv_adv",
+      "dst": "event.beihai.m3v_yan_chenbi_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_yan_chenbi_adv",
+      "dst": "npc.beihai.yan_chenbi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_yan_chenbi_adv",
+      "dst": "loc.beihai.m3v_yan_chenbi_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_yan_chenbi_adv",
+      "dst": "treasure.beihai.m3v_yan_chenbi_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_yan_chenbi_adv",
+      "dst": "event.beihai.m3v_jiang_wusheng_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_jiang_wusheng_adv",
+      "dst": "npc.beihai.jiang_wusheng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_jiang_wusheng_adv",
+      "dst": "loc.beihai.m3v_jiang_wusheng_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_jiang_wusheng_adv",
+      "dst": "treasure.beihai.m3v_jiang_wusheng_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_jiang_wusheng_adv",
+      "dst": "event.beihai.m3v_ling_shuangjiang_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_ling_shuangjiang_adv",
+      "dst": "npc.beihai.ling_shuangjiang",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_ling_shuangjiang_adv",
+      "dst": "loc.beihai.m3v_ling_shuangjiang_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_ling_shuangjiang_adv",
+      "dst": "treasure.beihai.m3v_ling_shuangjiang_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_ling_shuangjiang_adv",
+      "dst": "event.beihai.m3v_xi_zhezhi_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xi_zhezhi_adv",
+      "dst": "npc.beihai.xi_zhezhi",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xi_zhezhi_adv",
+      "dst": "loc.beihai.m3v_xi_zhezhi_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xi_zhezhi_adv",
+      "dst": "treasure.beihai.m3v_xi_zhezhi_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xi_zhezhi_adv",
+      "dst": "event.beihai.m3v_xuan_xuepo_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xuan_xuepo_adv",
+      "dst": "npc.beihai.xuan_xuepo",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xuan_xuepo_adv",
+      "dst": "loc.beihai.m3v_xuan_xuepo_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xuan_xuepo_adv",
+      "dst": "treasure.beihai.m3v_xuan_xuepo_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_xuan_xuepo_adv",
+      "dst": "event.beihai.m3v_baili_fuhuan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_baili_fuhuan_adv",
+      "dst": "npc.beihai.baili_fuhuan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_baili_fuhuan_adv",
+      "dst": "loc.beihai.m3v_baili_fuhuan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_baili_fuhuan_adv",
+      "dst": "treasure.beihai.m3v_baili_fuhuan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.beihai.m3v_baili_fuhuan_adv",
+      "dst": "event.zhongtian.m3v_shang_lingwei_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_shang_lingwei_adv",
+      "dst": "npc.zhongtian.shang_lingwei",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_shang_lingwei_adv",
+      "dst": "loc.zhongtian.m3v_shang_lingwei_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_shang_lingwei_adv",
+      "dst": "treasure.zhongtian.m3v_shang_lingwei_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_shang_lingwei_adv",
+      "dst": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "dst": "npc.zhongtian.xun_caiqiong",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "dst": "loc.zhongtian.m3v_xun_caiqiong_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "dst": "treasure.zhongtian.m3v_xun_caiqiong_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xun_caiqiong_adv",
+      "dst": "event.zhongtian.m3v_xin_weiyang_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xin_weiyang_adv",
+      "dst": "npc.zhongtian.xin_weiyang",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xin_weiyang_adv",
+      "dst": "loc.zhongtian.m3v_xin_weiyang_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xin_weiyang_adv",
+      "dst": "treasure.zhongtian.m3v_xin_weiyang_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_xin_weiyang_adv",
+      "dst": "event.global.m3v_chu_wenchao_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_chu_wenchao_adv",
+      "dst": "npc.global.chu_wenchao",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_chu_wenchao_adv",
+      "dst": "loc.global.m3v_chu_wenchao_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_chu_wenchao_adv",
+      "dst": "treasure.global.m3v_chu_wenchao_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_chu_wenchao_adv",
+      "dst": "event.global.m3v_luo_qianyan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_luo_qianyan_adv",
+      "dst": "npc.global.luo_qianyan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_luo_qianyan_adv",
+      "dst": "loc.global.m3v_luo_qianyan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_luo_qianyan_adv",
+      "dst": "treasure.global.m3v_luo_qianyan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_luo_qianyan_adv",
+      "dst": "event.zhongtian.m3v_liu_jiheng_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_liu_jiheng_adv",
+      "dst": "npc.zhongtian.liu_jiheng",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_liu_jiheng_adv",
+      "dst": "loc.zhongtian.m3v_liu_jiheng_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_liu_jiheng_adv",
+      "dst": "treasure.zhongtian.m3v_liu_jiheng_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.zhongtian.m3v_liu_jiheng_adv",
+      "dst": "event.global.m3v_sikong_xianchan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_sikong_xianchan_adv",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_sikong_xianchan_adv",
+      "dst": "loc.global.m3v_sikong_xianchan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_sikong_xianchan_adv",
+      "dst": "treasure.global.m3v_sikong_xianchan_item",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": null
+    },
+    {
+      "src": "event.global.m3v_sikong_xianchan_adv",
+      "dst": "event.dongcang.m3v_xie_jinglan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": null
+    }
+  ],
+  "canon_facts": []
+}

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ContextConfigSchema, LORE_PACK_BATCHES, NpcIntentSchema, PackMetaSchema, roleWindowSettings } from '../packages/shared/src/index.ts';
+import { ContextConfigSchema, LORE_PACK_BATCHES, MilestoneSchema, NpcIntentSchema, PackMetaSchema, roleWindowSettings } from '../packages/shared/src/index.ts';
 import type { CategoryCode, DeltaOp, LorePick, NarratorBrief, NpcIntent, ReadSnapshot, RelationStage, SeedBundleInput } from '../packages/shared/src/index.ts';
 import { chars } from '../apps/server/src/context/budget/index.ts';
 import { assembleFrontLayout, frontScenePrefix, sceneActors } from '../apps/server/src/context/layout/index.ts';
@@ -26,7 +26,23 @@ function pack<C extends CategoryCode>(code: string, category: C): Extract<Lore, 
 function expectedPackEntries(code: string, category: CategoryCode): number {
   const meta = PackMetaSchema.parse(readContent('lore-packs/' + code + '_' + category + '/pack-meta.json'));
   const spec = LORE_PACK_BATCHES.find((batch) => batch.code === code)!;
-  return meta.milestones_completed.reduce((total, m) => total + spec.milestones[m].entries, 0);
+  const completed = new Set(meta.milestones_completed);
+  for (const m of MilestoneSchema.options) {
+    const shards = meta.shards.filter((shard) => shard.milestone === m);
+    const entries = shards.reduce((total, shard) => total + shard.entries, 0);
+    if (completed.has(m)) {
+      expect(entries, `${code} ${m} entries`).toBe(spec.milestones[m].entries);
+      expect(shards, `${code} ${m} shards`).toHaveLength(spec.milestones[m].shards);
+    } else {
+      expect(entries, `${code} ${m} partial entries`).toBeLessThanOrEqual(spec.milestones[m].entries);
+    }
+  }
+  const registered = meta.shards.reduce((total, shard) => total + shard.entries, 0);
+  const completedFloor = meta.milestones_completed.reduce((total, m) => total + spec.milestones[m].entries, 0);
+  const maxCeiling = MilestoneSchema.options.reduce((total, m) => total + spec.milestones[m].entries, 0);
+  expect(registered, `${code} >= completed milestones`).toBeGreaterThanOrEqual(completedFloor);
+  expect(registered, `${code} <= all milestones ceiling`).toBeLessThanOrEqual(maxCeiling);
+  return registered;
 }
 const core = pack('B20', 'npc_core');
 const archetypes = pack('B21', 'npc_archetype');
@@ -113,7 +129,7 @@ function withWriter<T>(fn: (writer: ReturnType<typeof openSaveWriter>, actorEnti
 }
 
 describe('V2-S2 · real persona projections', () => {
-  it('parses all completed-milestone core and archetype cards, including every voice bank and bridge', () => {
+  it('parses all registered core and archetype cards across completed milestones and vanguard shards, including every voice bank and bridge', () => {
     const expectedCore = expectedPackEntries('B20', 'npc_core');
     const expectedArchetypes = expectedPackEntries('B21', 'npc_archetype');
     expect(expectedCore).toBeGreaterThanOrEqual(84);
