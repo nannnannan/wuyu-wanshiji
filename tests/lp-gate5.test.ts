@@ -164,6 +164,22 @@ describe('P2 gate 5: collisions and production counts', () => {
     f.single('B07', makeEntry('B07', 1), { milestones_completed: ['M1'] });
     expect(f.check('B07', [5])).toMatchObject({ ok: true, issues: [{ code: 'G5.distribution_info', severity: 'info' }] });
   });
+
+  it('prefers explicit regionQuotaMilestones for frozen stages under non-uniform M4 expansion', () => {
+    f.tune('B11', {
+      milestones: f.staged(4, 10),
+      regionQuotaM4: [{ buckets: ['dongcang'], count: 5 }, { buckets: ['zhongtian'], count: 9 }],
+      regionQuotaMilestones: { M1: [{ buckets: ['dongcang'], count: 3 }, { buckets: ['zhongtian'], count: 1 }] },
+      alignmentQuota: { field: 'alignment', buckets: ['zheng', 'zhongli', 'mo'], ratio: [4, 1, 2], targetM4: [0, 0, 0] },
+    });
+    const m1 = regionRows(['dongcang', 'dongcang', 'dongcang', 'zhongtian']);
+    f.build('B11', [shard(1, 'M1', bundle(m1))], { meta: { milestones_completed: ['M1'] } });
+    expect(f.check('B11', [5]).ok).toBe(true);
+    const m4 = regionRows(['dongcang', 'dongcang', ...Array<string>(8).fill('zhongtian')], 10);
+    f.build('B11', [shard(1, 'M1', bundle(m1)), shard(2, 'M4', bundle(m4))],
+      { meta: { milestones_completed: [...MilestoneSchema.options] } });
+    expect(f.check('B11', [5]).ok).toBe(true);
+  });
 });
 
 describe('P2 validate CLI flags and outcomes', () => {

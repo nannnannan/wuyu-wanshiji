@@ -90,6 +90,10 @@ export type TitleRegistry = z.infer<typeof TitleRegistrySchema>;
 export type SlotProgress = z.infer<typeof SlotProgressSchema>;
 export type SeedCategoryCode = typeof SEED_CATEGORY_CODES[number];
 export type QuotaBucket = Region | 'waihai';
+export interface RegionQuota {
+  readonly buckets: readonly QuotaBucket[];
+  readonly count: number;
+}
 
 export interface BatchSpec {
   code: BatchCode;
@@ -108,7 +112,8 @@ export interface BatchSpec {
     ratio: readonly [4, 1, 2];
     targetM4: readonly [number, number, number];
   };
-  regionQuotaM4?: readonly { buckets: readonly QuotaBucket[]; count: number }[];
+  regionQuotaM4?: readonly RegionQuota[];
+  regionQuotaMilestones?: Partial<Record<Milestone, readonly RegionQuota[]>>;
   regionQuotaEnforced: boolean;
   flavorProb: boolean;
   forbidTreasureGrades?: readonly TreasureGrade[];
@@ -143,7 +148,7 @@ function alignment(targetM4: readonly [number, number, number], field: 'alignmen
 }
 
 // A combined denominator in Neon is one quota, not a quota for each constituent bucket.
-const rq = (count: number, ...buckets: QuotaBucket[]) => ({ buckets, count });
+const rq = (count: number, ...buckets: QuotaBucket[]): RegionQuota => ({ buckets, count });
 
 // Opus §3.5 / Neon §4.2 and §5–6. Stage pairs are increments [entries, shards].
 export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
@@ -153,8 +158,8 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
   batch('B02', 'realm_tribulation', 'law', 'W1', 'realm', [[30, 1], [50, 1], [60, 2], [70, 2]], {
     regionQuotaM4: [rq(154, 'global'), rq(56, 'zhongtian')],
   }),
-  batch('B03', 'obsession_heart', 'law', 'W1', 'heart', [[35, 1], [65, 2], [80, 2], [100, 2]], {
-    regionQuotaM4: [rq(180, 'global'), rq(25, 'dongcang'), rq(25, 'xihuang'), rq(25, 'nanman'), rq(25, 'beihai')],
+  batch('B03', 'obsession_heart', 'law', 'W1', 'heart', [[35, 1], [65, 2], [80, 2], [160, 4]], {
+    regionQuotaM4: [rq(180, 'global'), rq(40, 'dongcang'), rq(40, 'xihuang'), rq(40, 'nanman'), rq(40, 'beihai')],
   }),
   batch('B04', 'calendar_custom', 'law', 'W1', 'custom', [[48, 2], [96, 2], [126, 3], [150, 3]], {
     regionQuotaM4: [rq(84, 'global'), rq(84, 'dongcang'), rq(84, 'xihuang'), rq(84, 'nanman'), rq(84, 'beihai')],
@@ -221,11 +226,17 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
   }),
   // Informational: talisman, puppet, gu and music_incense each target 250.
   batch('B19', 'talisman_puppet_gu', 'arts_items', 'W4', 'craft', [[92, 3], [200, 5], [300, 7], [408, 9]]),
-  batch('B20', 'npc_core', 'beings', 'W5-A', 'npc', [[84, 4], [126, 5], [140, 5], [210, 7]], {
+  batch('B20', 'npc_core', 'beings', 'W5-A', 'npc', [[84, 4], [126, 5], [140, 5], [290, 10]], {
     shardSize: { min: 19, max: 30 },
-    alignmentQuota: alignment([280, 70, 140]), regionQuotaEnforced: true,
-    regionQuotaM4: [rq(135, 'dongcang'), rq(130, 'xihuang'), rq(130, 'nanman'), rq(110, 'beihai'),
-      rq(30, 'zhongtian'), rq(25, 'waihai', 'global')],
+    alignmentQuota: alignment([308, 77, 154]), regionQuotaEnforced: true,
+    regionQuotaM4: [rq(140, 'dongcang'), rq(140, 'xihuang'), rq(132, 'nanman'), rq(124, 'beihai'),
+      rq(71, 'zhongtian'), rq(33, 'waihai', 'global')],
+    regionQuotaMilestones: {
+      M1: [rq(19, 'dongcang'), rq(19, 'xihuang'), rq(19, 'nanman'), rq(17, 'beihai'),
+        rq(5, 'zhongtian'), rq(5, 'waihai', 'global')],
+      M2: [rq(51, 'dongcang'), rq(49, 'xihuang'), rq(49, 'nanman'), rq(41, 'beihai'),
+        rq(11, 'zhongtian'), rq(9, 'waihai', 'global')],
+    },
   }),
   batch('B21', 'npc_archetype', 'beings', 'W5-B', 'archetype', [[245, 7], [490, 12], [735, 16], [980, 21]], {
     shardSize: { min: 35, max: 47 },

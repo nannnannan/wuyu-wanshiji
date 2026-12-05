@@ -1,5 +1,5 @@
 import { MilestoneSchema, normTitle, RegionSchema } from '@wuyu/shared';
-import type { CategoryCode, LoreKey, Milestone, QuotaBucket } from '@wuyu/shared';
+import type { CategoryCode, LoreKey, Milestone, QuotaBucket, RegionQuota } from '@wuyu/shared';
 import { atMilestone, issue, place, quotaBucket } from '../validation-types.ts';
 import type { AuditQuota, EntryRow, GateContext, Issue, PackView } from '../validation-types.ts';
 import { counterpartFits } from './g2-refs.ts';
@@ -70,11 +70,33 @@ export function auditQuota(ctx: GateContext, pack: PackView): AuditQuota[] {
       target: q ? milestone === 'M4' ? q.targetM4[i]! : n * q.ratio[i]! / 7 : null,
     }));
     const groups = pack.batch.regionQuotaM4;
+    let baseEntries = 0;
+    let baseGroups: readonly RegionQuota[] | undefined;
+    let cum = 0;
+    for (const m of MilestoneSchema.options) {
+      if (m > milestone) break;
+      cum += pack.batch.milestones[m].entries;
+      const stageGroups = pack.batch.regionQuotaMilestones?.[m];
+      if (stageGroups) {
+        baseEntries = cum;
+        baseGroups = stageGroups;
+      }
+    }
+    const baseByBucket = new Map(baseGroups?.map(({ buckets, count }) => [buckets.join(' + '), count]));
+    const total = entriesTotal(pack);
     const grouped = new Set(groups?.flatMap(({ buckets }) => [...buckets]));
-    for (const { buckets, count } of groups ?? []) distributions.push({
-      kind: '地域', bucket: buckets.join(' + '), actual: buckets.reduce((sum, key) => sum + (region.get(key) ?? 0), 0),
-      target: milestone === 'M4' ? count : Math.round(count * entries.length / entriesTotal(pack)),
-    });
+    for (const { buckets, count } of groups ?? []) {
+      const bucket = buckets.join(' + ');
+      const hasBase = baseByBucket.has(bucket);
+      const base = baseByBucket.get(bucket) ?? 0;
+      const anchor = hasBase ? baseEntries : 0;
+      const span = total - anchor;
+      const target = milestone === 'M4' ? count : hasBase && anchor === cum ? base
+        : base + (span > 0 ? Math.round((count - base) * (entries.length - anchor) / span) : 0);
+      distributions.push({
+        kind: '地域', bucket, actual: buckets.reduce((sum, key) => sum + (region.get(key) ?? 0), 0), target,
+      });
+    }
     for (const key of regions) if (!grouped.has(key) && region.has(key)) distributions.push({
       kind: '地域', bucket: key, actual: region.get(key)!, target: groups ? 0 : null,
     });

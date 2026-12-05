@@ -10,7 +10,7 @@ import {
 // Neon §4.2, with prefixes checked against Opus §3.5. Pairs are entries,shards.
 const expected = `B01 law_cosmology law W1 law 24,1 36,1 40,1 40,1 140,4 10
 B02 realm_tribulation law W1 realm 30,1 50,1 60,2 70,2 210,6 16
-B03 obsession_heart law W1 heart 35,1 65,2 80,2 100,2 280,7 5
+B03 obsession_heart law W1 heart 35,1 65,2 80,2 160,4 340,9 5
 B04 calendar_custom law W1 custom 48,2 96,2 126,3 150,3 420,10 4
 B05 currency_trade arts_items W1 economy 25,1 45,1 50,1 50,1 170,4 2
 B06 natal_talent arts_items W1 talent 42,2 68,2 80,2 90,2 280,8 3
@@ -27,7 +27,7 @@ B16 treasure_artifact arts_items W4 treasure 126,4 252,6 378,9 504,11 1260,30 14
 B17 pill_medicine arts_items W4 pill 95,3 205,5 312,7 408,9 1020,24 2
 B18 formation_array arts_items W4 formation 75,2 165,4 255,6 345,8 840,20 2
 B19 talisman_puppet_gu arts_items W4 craft 92,3 200,5 300,7 408,9 1000,24 3
-B20 npc_core beings W5-A npc 84,4 126,5 140,5 210,7 560,21 26
+B20 npc_core beings W5-A npc 84,4 126,5 140,5 290,10 640,24 26
 B21 npc_archetype beings W5-B archetype 245,7 490,12 735,16 980,21 2450,56 3
 B22 event_adventure events W6 event 180,6 360,9 600,14 750,17 1890,46 7
 B23 event_tianmo events W6 macro 45,2 85,2 120,3 150,4 400,11 7
@@ -85,9 +85,9 @@ describe('P1 pack registry', () => {
     }
     expect(totalsByMilestone).toEqual([
       { entries: 2100, shards: 71 }, { entries: 4200, shards: 107 },
-      { entries: 6300, shards: 148 }, { entries: 8400, shards: 189 },
+      { entries: 6300, shards: 148 }, { entries: 8540, shards: 194 },
     ]);
-    expect(totalsByMilestone.reduce(([e, s], t) => [e! + t.entries, s! + t.shards], [0, 0])).toEqual([21000, 515]);
+    expect(totalsByMilestone.reduce(([e, s], t) => [e! + t.entries, s! + t.shards], [0, 0])).toEqual([21140, 520]);
   });
 
   it('uses a complete acyclic upstream closure with only the planned same-wave precedences', () => {
@@ -126,7 +126,7 @@ describe('P1 pack registry', () => {
   });
 
   it('locks exact alignment quotas and the 4:1:2 ratio', () => {
-    const targets = [[512, 128, 256], [960, 240, 480], [560, 140, 280], [280, 70, 140], [1000, 250, 500]];
+    const targets = [[512, 128, 256], [960, 240, 480], [560, 140, 280], [308, 77, 154], [1000, 250, 500]];
     expect(LORE_PACK_BATCHES.filter(({ alignmentQuota }) => alignmentQuota).map(({ code }) => code)).toEqual(alignmentBatches);
     alignmentBatches.forEach((code, index) => {
       const quota = batchByCode.get(code)!.alignmentQuota!;
@@ -145,20 +145,31 @@ describe('P1 pack registry', () => {
     const quotas = (code: string) => batchByCode.get(code)?.regionQuotaM4?.map(({ buckets, count }) => [buckets.join('+'), count]);
     expect(quotas('B11')).toEqual([['dongcang', 260], ['xihuang', 255], ['nanman', 260], ['beihai', 235], ['global+waihai', 110]]);
     expect(quotas('B16')).toEqual([['dongcang', 240], ['xihuang', 240], ['nanman', 240], ['beihai', 240], ['waihai', 140], ['zhongtian+global', 160]]);
-    expect(quotas('B20')).toEqual([['dongcang', 135], ['xihuang', 130], ['nanman', 130], ['beihai', 110], ['zhongtian', 30], ['waihai+global', 25]]);
+    expect(quotas('B20')).toEqual([['dongcang', 140], ['xihuang', 140], ['nanman', 132], ['beihai', 124], ['zhongtian', 71], ['waihai+global', 33]]);
+    expect(batchByCode.get('B20')?.regionQuotaMilestones?.M1?.map(({ count }) => count)).toEqual([19, 19, 19, 17, 5, 5]);
+    expect(batchByCode.get('B20')?.regionQuotaMilestones?.M2?.map(({ count }) => count)).toEqual([51, 49, 49, 41, 11, 9]);
     expect(quotas('B21')).toEqual([['dongcang', 540], ['xihuang', 540], ['nanman', 540], ['beihai', 480], ['zhongtian', 170], ['waihai+global', 180]]);
     expect(quotas('B15')).toBeUndefined();
   });
 
   it('sums each transcribed disjoint bucket group to its batch total', () => {
-    for (const { code, milestones, regionQuotaM4 } of LORE_PACK_BATCHES) {
+    for (const { code, milestones, regionQuotaM4, regionQuotaMilestones } of LORE_PACK_BATCHES) {
       if (!regionQuotaM4) continue;
       const counts = regionQuotaM4.map(({ count }) => count);
       const buckets = regionQuotaM4.flatMap((group) => group.buckets);
+      const bucketKeys = regionQuotaM4.map((group) => group.buckets.join('+'));
       expect(regionQuotaM4.every((group) => group.buckets.length > 0), code).toBe(true);
       expect(new Set(buckets).size, code).toBe(buckets.length);
       expect(counts.every((n) => Number.isInteger(n) && n >= 0), code).toBe(true);
       expect(counts.reduce((a, b) => a + b, 0), code).toBe(Object.values(milestones).reduce((sum, stage) => sum + stage.entries, 0));
+      let cumulative = 0;
+      for (const m of MilestoneSchema.options) {
+        cumulative += milestones[m].entries;
+        const stageQuota = regionQuotaMilestones?.[m];
+        if (!stageQuota) continue;
+        expect(stageQuota.map((group) => group.buckets.join('+')), `${code} ${m}`).toEqual(bucketKeys);
+        expect(stageQuota.reduce((sum, group) => sum + group.count, 0), `${code} ${m}`).toBe(cumulative);
+      }
     }
   });
 

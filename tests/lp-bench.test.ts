@@ -6,11 +6,11 @@ import { openWorldMasterReadonly } from '../apps/server/src/infra/db/read/index.
 import { LORE_PACK_BATCHES, MilestoneSchema } from '../packages/shared/src/index.ts';
 import { bundle, lab, makeEntry, privateFront, shard } from './fixtures/lore-packs/validation.ts';
 
-it('measures merge, index, gates and assembly at 21,000 synthetic entries plus the actual 262 canon rows', { timeout: 180_000 }, async () => {
+it('measures merge, index, gates and assembly at 21,140 synthetic entries plus the actual 262 canon rows', { timeout: 180_000 }, async () => {
   const f = lab();
   try {
     const scale = process.env.CI ? 2 : 1;
-    const count = 21_000;
+    const count = 21_140;
     let total = 0;
     let b21 = 0;
     let maxMerge = 0;
