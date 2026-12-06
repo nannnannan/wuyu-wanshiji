@@ -2515,6 +2515,820 @@
           "weight": 0.8
         }
       ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_03_06",
+      "title": "听竹运河渡白露扇火评剑拓",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_09",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "白露时节候风听竹运河渡办斗茶雅集，许知茗摇东浪无拘铁骨扇烹竹露茶，席间年轻剑客携剑拓引出碑亭街拓剑平手拾润苔趣闻。",
+      "content_core": "白露清晨竹叶挂满清露，候风听竹运河渡的翠竹坡下摆开雅致斗茶小集。许知茗一身素青茶衫，悠然摇动一柄东浪无拘铁骨扇轻扇炭火，铁骨带风却不扬炭灰，把一壶头道竹露茶烹得清香四溢。茶席正酣，一位从碑亭街远道赶来的年轻剑客展开一幅手拓残剑图请满座品评，兴致勃勃讲起碑亭街拓剑平手拾润苔的江湖佳话，却为一处转折剑势的起落韵律拿不准分寸。许知茗听得入神，很想起身比划两招帮年轻剑客解惑，可手边白瓷茶壶正到三沸候汤的紧要关头，少扇一口火候便要差之毫厘。竹林风声沙沙作响，许知茗见竹径上有气质清朗的旅人缓步而来，便笑着扬声邀你入席接扇看火，或者直接品茶论剑共赏残拓。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "白露晨间行经候风听竹运河渡翠竹坡，闻见竹露新茶幽香，见许知茗摇铁骨扇烹茶、席间年轻剑客正摊开残剑拓图请教时触发。",
+        "beats": [
+          "许知茗以东浪无拘铁骨扇轻扇炭火，在白露斗茶小集上烹煮今秋头道竹露新茶。",
+          "年轻剑客携残剑拓图来访并讲起碑亭街拓剑平手拾润苔趣闻，向众人讨教一处剑势转折。",
+          "茶壶恰逢三沸候汤关头，许知茗分身乏术，笑邀过路旅人入席或替看茶火、或共评剑拓。"
+        ],
+        "choices": [
+          "接过轻重趁手的东浪无拘铁骨扇稳稳控火候汤，让许知茗安心起身替年轻剑客比划剑势韵律。",
+          "品一口鲜爽竹露茶后细看残剑拓图，点出剑势起落中的留白节奏，顺道打听碑亭街拾润苔的趣事。",
+          "替席间众茶客收理沾露竹盏并分茶递果，趁着满座欢谈将碑亭街拓剑旧约记入行囊札记。"
+        ],
+        "consequence": "控火或评拓均可赢得碑亭街拓剑平手拾润苔的引见口信，并获许知茗相赠一小罐白露头采竹露茶。",
+        "drift": "若旅人只在竹林外听茶风便行，许知茗会先离火注茶，待茶过两巡再慢条斯理与年轻剑客细论剑拓。",
+        "portals": [
+          "候风听竹运河渡白露斗茶，许知茗轻摇铁骨扇烹出满坡竹露茶香。",
+          "年轻剑客摊开残剑拓图求指点，话里屡屡提起碑亭街拓剑拾润苔。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_09",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "听竹运河渡白露扇火评剑拓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "运河渡白露斗茶雅集",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "许知茗铁骨扇烹茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_03_07",
+      "title": "碎玉修舟镇惊蛰残棋听松",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_10",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "惊蛰春茶小聚在桐油修舟碎玉镇开席，萧云川备雪藕清尘护肺散为船匠润喉，并于木台摆出牵引东竹云端听松棋境的碎玉残局。",
+      "content_core": "惊蛰春雷初歇，桐油修舟碎玉镇临溪木台上春阳正好。船匠们刚给几艘春舟刷完最后一遍熟桐油，满镇飘着微辛桐油味。萧云川早已细心备好几包雪藕清尘护肺散，用温溪水冲得清甜润喉，挨个递给辛苦半日的老师傅解乏清肺。茶过三巡，萧云川从木匣取出黑白碎玉棋子，在木台上摆出一盘看似平淡、实则暗藏云气走势的古怪残局。他轻点棋谱边角，说这盘残局原是东竹云端听松棋境的借云登阶引路谱，只要能走活角上那块孤棋，便能悟出穿云入松林的步法节奏。几位爱棋的老船匠围着棋盘挠头琢磨了半天，谁也没敢轻落第一子。萧云川眼含笑意，望向路过木台的旅人，斟上一盏雪藕清茶，邀你落子试手共品惊蛰春意。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "惊蛰午后经过桐油修舟碎玉镇临溪木台，闻见桐油清味与雪藕甜茶香，见萧云川与老船匠围着一盘碎玉残棋思索时触发。",
+        "beats": [
+          "萧云川冲泡雪藕清尘护肺散犒劳刷完春舟桐油的船匠，木台春茶小聚暖意融融。",
+          "萧云川摆出碎玉残局，点破其暗含东竹云端听松棋境的借云登阶步法玄机。",
+          "老船匠们面面相觑无人敢先落子，萧云川笑着推过茶盏，邀过路旅人执子试解。"
+        ],
+        "choices": [
+          "细观棋形气脉，于星位外沿轻落一记缓手联络孤棋，顺着萧云川点拨悟出云端听松棋境的登阶步韵。",
+          "先替满手桐油的老船匠们续满雪藕清尘护肺茶，再与众人热热闹闹群策群力同拆这盘惊蛰残局。",
+          "不急落子，借来纸笔将残局与边角听松注解完整临摹下来，约萧云川他日同赴东竹云端再续对弈。"
+        ],
+        "consequence": "拆解或临摹残局可得东竹云端听松棋境的登阶步法线索，并获萧云川相赠两包雪藕清尘护肺散与一枚温润碎玉棋子。",
+        "drift": "若旅人摆手辞谢继续赶路，萧云川会拆解两步妙着教与老船匠们当春日下午的趣谈，残局则收匣留待有缘棋客。",
+        "portals": [
+          "桐油修舟碎玉镇木台摆开惊蛰春茶残局，老船匠们挠头琢磨不敢落子。",
+          "萧云川备好雪藕清尘护肺茶，笑说解开残局能寻得云端听松棋境步韵。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_10",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "碎玉修舟镇惊蛰残棋听松",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "碎玉镇惊蛰碎玉残局",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "萧云川雪藕茶待棋客",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_03_08",
+      "title": "翠竹老渡芒种护墨话残玉",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_11",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "芒种梅雨前夕翠竹避水牌老渡办竹廊茶会，程砚秋贴梅雨银毫护墨符护诗，取出微裂护心玉牵出墨坊书院巧补与验玉坪铃音旧路。",
+      "content_core": "芒种云低，梅雨气息渐浓，翠竹避水牌老渡临河竹廊里依旧办起温馨雅集。程砚秋心细如发，先替席上每册手抄诗笺贴好梅雨银毫护墨符，防着湿气晕墨，随后才从锦囊里取出一枚裂了细纹的旧护心玉给茶友们赏看。他说这玉佩跟了自己多年，近来不慎磕出隐裂，正愁不知寻哪位巧匠能修旧如旧。邻席一位常走书院路的儒雅茶友接过细瞧，立刻笑道这等温玉须得往墨坊书院找修玉老师傅巧补，补完再去验玉坪听铃音定成色方算圆满。话音刚落，一阵急雨夹着风丝斜扫进竹廊，吹得未贴完符的几页新诗纷纷起翘，茶碗也晃荡起来。程砚秋忙着把裂玉收回锦囊，急盼近旁旅人搭手压诗收盏。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "芒种骤雨初降时在翠竹避水牌老渡竹廊避雨，见程砚秋忙着给诗笺贴护墨符并护住一枚微裂旧护心玉时触发。",
+        "beats": [
+          "程砚秋在芒种竹廊茶会上用梅雨银毫护墨符护诗，取出裂纹护心玉向茶友求问修补良方。",
+          "熟路茶友指点须赴墨坊书院巧补护心玉，并往验玉坪借铃音验明成色。",
+          "骤雨忽然斜飘入竹廊，未贴符的诗页随风翻卷，程砚秋护玉收册难以兼顾。"
+        ],
+        "choices": [
+          "迅速按住被风掀起的诗笺并替程砚秋逐一贴妥梅雨银毫护墨符，护住满席新诗不致晕墨。",
+          "帮茶友们把瓷壶茶盏移到竹廊干爽内侧，趁着雨声共饮热茶，细记墨坊书院巧补玉佩的门路。",
+          "细心帮程砚秋用软棉布裹稳微裂护心玉装入锦囊，约定雨停后结伴往墨坊书院与验玉坪走一趟。"
+        ],
+        "consequence": "护诗收茶可得墨坊书院巧补护心玉与验玉坪铃音的详细引路，并获程砚秋赠予两张梅雨银毫护墨符。",
+        "drift": "若旅人只在廊尾避雨未曾伸手，茶友们合力抢收诗页虽沾湿了两角也无大碍，程砚秋雨歇后便独自备礼前往墨坊书院。",
+        "portals": [
+          "翠竹避水牌老渡竹廊飘进急雨，程砚秋正忙着贴护墨符抢护诗笺。",
+          "茶客们围着一枚微裂护心玉议论，说非得墨坊书院巧匠与验玉坪铃音才能补妥。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_11",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠竹老渡芒种护墨话残玉",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "翠竹老渡芒种茶会",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "程砚秋护墨询补玉",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_03_09",
+      "title": "藕花墟大雪暖棚试古琴",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_12",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "大雪初晴枕溪竹篾藕花墟搭暖棚办冬茶雅集，朱明远煎藏锋暖雪草配白茶，调弦试奏时牵出断云听瀑古琴洞的古曲散音。",
+      "content_core": "大雪初晴，溪畔芦苇挂满晶莹雪淞，枕溪竹篾藕花墟沿水搭起厚实竹篾暖棚，办起暖烘烘的冬茶雅集。朱明远守在铜吊炭炉旁，细火慢煎藏锋暖雪草配陈年老白茶，满棚清冽草木香混着茶甜，驱散了行客一身寒气。雅集过半，众人请朱明远抚琴助兴，可那张老桐木古琴因冬日天干微微松了三根丝弦。朱明远一边蘸温水润指拧轸，一边随口哼起一段空灵古朴的散音，听起来竟合着山谷瀑布跌落的节拍。他笑道这是早年游历断云听瀑古琴洞听来的残韵，只差一缕清朗和声才能记全洞口应音的琴律。暖棚外雪光映竹，炉上暖雪草茶正滚出细泡，朱明远掀帘瞧见驻足听音的旅人，便热情邀你进棚烤火品茶，帮着听音定弦共寻古洞遗韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大雪初晴时走过枕溪竹篾藕花墟竹篾暖棚，闻见藏锋暖雪草与老白茶热香，听见棚内断续试弦的瀑声古韵时触发。",
+        "beats": [
+          "朱明远在藕花墟竹篾暖棚慢煎藏锋暖雪草老白茶，邀冬日过客围炉取暖小聚。",
+          "老桐木琴因冬燥松弦，朱明远调轸试音时哼出断云听瀑古琴洞的瀑声散音。",
+          "铜炉茶汤将沸，棚外雪光澄澈，朱明远邀驻足旅人入棚听音定弦、共补古曲残韵。"
+        ],
+        "choices": [
+          "入棚静听丝弦清浊，凭耳力替朱明远校定松弛琴轸，顺势记下断云听瀑古琴洞的应音散律。",
+          "先替朱明远看顾铜吊炭炉，将煎好的藏锋暖雪草老白茶分斟与满棚茶客暖身。",
+          "借来棚内竹笛或拍板轻敲节拍与朱明远合奏两句，在满棚笑语里讨教古琴洞的山路去处。"
+        ],
+        "consequence": "助调琴弦或合奏可得断云听瀑古琴洞的应音散律与山路指引，并获朱明远相赠一小束干制藏锋暖雪草与老白茶饼。",
+        "drift": "若旅人只在棚外听了半阙便顶雪赶路，朱明远会自行慢慢调准琴弦，伴着溪水融雪声为棚内街坊弹完一曲冬日清音。",
+        "portals": [
+          "枕溪竹篾藕花墟暖棚里炉火正旺，朱明远煎着藏锋暖雪草茶边调琴弦。",
+          "棚内传出清越如山瀑跌落的古琴散音，听客说那是断云听瀑古琴洞的遗韵。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_12",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "藕花墟大雪暖棚试古琴",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "藕花墟暖棚冬茶雅集",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "朱明远暖雪草试弦",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_01",
+      "title": "梧桐水镇护兰拼船同行约",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_13",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "梧桐晨露旧水镇薄雾未散，许晚晴携盆栽剑冢夜昙兰待渡，邀顺路散修搭伙护花同行，并留渔火锦卷水镜书亭渡口暗记。",
+      "content_core": "晨雾还缠在梧桐晨露旧水镇的青石驳岸上，渡口早市刚支起两排热豆浆摊，水气里飘着湿润的梧桐叶香。许晚晴立在乌篷船头，怀里抱着一只覆了双层油纱的竹篾花笼，笼中那株剑冢夜昙兰花苞微颤，沾不得半点咸腥风浪。原定同行的押货脚夫昨夜在镇西闪了腰，船老大嫌单船走浅滩费撑篙，正打算把船期推到午后。许晚晴怕日头升高晒蔫花瓣，便在码头石柱旁挂起半截青布帕，寻两三位往东路去的散修拼船分摊船资，顺道帮忙照看船舱通风。她性子温软却极有条理，已备好一篮刚出笼的枣泥炊饼和两壶温姜茶，说是路上不赶急程，只要稳稳撑过三道芦苇弯即可。船尾还搁着一卷半湿的水道图，图角用淡蓝颜料点着渔火锦卷水镜书亭的夜泊方位，若是同船人肯替她护住花笼，抵达下游分汊口时她愿把这份水路笔记誊抄一份相赠。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨行经梧桐晨露旧水镇渡口，见石柱悬着青布拼船帕，闻见淡淡夜昙冷香与热豆浆味交错时自然遇见此局。",
+        "beats": [
+          "船老大掂量着撑篙水路不愿空舱早开，许晚晴正温声商量加钱添茶，怀里竹笼里的剑冢夜昙兰被晨风吹得轻晃。",
+          "两三名挑着干货的散修围在岸边犹豫船资与水程，许晚晴大方分出温热枣泥炊饼，提议大伙拼船轮流掌舵。",
+          "临解缆前，她悄悄摊开水道图一角，指出下游暗礁与渔火锦卷水镜书亭的避风泊位，约好平安靠岸便共饮一盏早茶。"
+        ],
+        "choices": [
+          "出面凑足船资并替她稳住船舱防风油帘，一路帮着照看剑冢夜昙兰避开浪花。",
+          "接过船老大的竹篙帮忙撑过三道芦苇浅滩，腾出空让许晚晴安心修剪花笼透气缝。",
+          "在岸边替她寻来镇上相熟的挑夫接应下游搬运，自己顺路同行一段听她讲水镜书亭旧事。"
+        ],
+        "consequence": "护花稳渡者可得许晚晴手抄的渔火锦卷水镜书亭夜泊水道图与一包干桂花茶，日后在东苍水镇雇船常得船帮照顾。",
+        "drift": "若游历者未搭船，许晚晴会雇镇上两艘采菱小划子慢行护兰，虽晚了半个时辰靠岸，花苞仍稳妥绽放，水镜书亭外多了一盏借渡青灯。",
+        "portals": [
+          "梧桐水镇码头有人挂青布帕找顺路散修拼早船，还备了热炊饼。",
+          "渡口豆浆摊大娘念叨许晚晴抱着珍贵夜昙兰等船，怕午后日头晒坏花苞。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_13",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "梧桐水镇护兰拼船同行约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "梧桐水镇拼船护兰",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "许晚晴护夜昙兰渡口约",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_02",
+      "title": "古樟纤道护剑换车结伴局",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_14",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "古樟纤道运河镇纤绳骤断，袁菊霜押送折叶墨骨痴情剑受阻，邀散修搭手换轮结伴赶路，暗牵立夏松烟暖炉暗笺局线索。",
+      "content_core": "午后运河风带着湿润的水草味吹过古樟纤道运河镇，三棵老樟树下挤满歇脚的货车与拉纤汉子。袁菊霜押着一辆盖了厚油布的独轮轻车停在树荫里，车轴刚才轧过碎青石裂了木榫，偏偏车厢暗格里收着一柄待送往城南书坊鉴定的折叶墨骨痴情剑，绝不能耽搁在半道。她不急不躁，先从包袱里取出干粮分给帮忙挪车的纤夫，又掏出随身木楔试图临时卡紧车轴。镇上修车铺的老匠人正忙着赶修盐帮大车，一时腾不开手，袁菊霜便琢磨着寻个同往城南方向的散修搭伴，或是借一段顺风驴车，或是两人轮流推车走过三里纤道。她袖口夹着半张带着松烟味的折叠笺纸，上面记着立夏松烟暖炉暗笺局的接头茶号，若遇上信得过的同行人，她很愿意边走边聊沿途商道近况，顺便请对方在城口老茶棚喝一碗冰镇酸梅汤。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "午后经过古樟纤道运河镇老樟树下，见独轮货车歪在青石道边、袁菊霜正拿木楔敲打车轴并向过客借力时触发。",
+        "beats": [
+          "独轮车木榫开裂后无法承重，袁菊霜把盖着油布的剑匣抱在怀里护紧，细声向修车铺伙计问清借用备用车轮的押金。",
+          "运河闸口即将放水，纤道上拉船号子渐密，若不趁空档过桥便要堵上半个时辰。",
+          "袁菊霜认出剑匣封条与松烟暗笺同源，愿以沿途商道口信与半两润茶钱酬谢肯搭伴护送一程的散修。"
+        ],
+        "choices": [
+          "帮她卸下备用木轮换好车轴，顺路陪推独轮车过闸桥，护着折叶墨骨痴情剑稳妥进镇。",
+          "牵出相熟脚行的闲置青驴暂代拉货，与袁菊霜并肩沿着古樟树荫慢行闲谈。",
+          "替她守在车旁看管货物，让她安心去铺子里取齐铁箍与桐油，再结伴同赴城南茶棚。"
+        ],
+        "consequence": "搭手换轮同行者会得到袁菊霜赠予的立夏松烟暖炉暗笺局茶棚口信，以及一匣防潮松烟锭，运河沿线商队见此信物多会行个方便。",
+        "drift": "若无人搭手，袁菊霜会雇两名刚收工的纤夫抬着剑匣步行入城，虽然多花了几百文脚钱，剑匣安然无恙，松烟暗笺也照旧按时递出。",
+        "portals": [
+          "古樟树下修车铺前有位女修独轮车断了轴，正找顺路往城南的同伴搭把手。",
+          "运河纤夫歇脚时聊起那车上油布包着的长匣隐约透着墨竹清气。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_14",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "古樟纤道护剑换车结伴局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古樟纤道换轮护剑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "袁菊霜运河结伴押货",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_03",
+      "title": "荷塘早藕市夜灯互照同行",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_02_15",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "渔灯荷塘早藕市五更浓雾遮道，何青锦护送夜明石蕨清目液出市，邀同路散修借灯结伴，偶露倒影松脂阵修秘府旧路。",
+      "content_core": "五更天的渔灯荷塘早藕市最是热闹，泥藕刚从塘底起出来，竹筐里水珠滴答，一盏盏渔灯在水雾里晃出暖黄光晕。何青锦背着半旧青布药篓站在荷埂石桥头，篓底稳妥垫着三瓶刚收齐的夜明石蕨清目液。今晨湖面平地起了一层厚白雾，过了早市外围的石牌坊便是岔路纵横的桑基鱼塘，单身赶早路极易绕回原地。何青锦手里提着一盏刷过防潮松脂的竹骨风灯，见同样要去北岸药行的几位散修在桥边迟疑，便笑着招呼大家凑成一队，前头举灯探路，后头照应脚下青苔。她话不多，却认得每一段塘埂的高低泥坑，闲聊间还提到这盏松脂风灯的制法源自城外一处老阵修留下的残谱，顺着荷塘北尽头那排老柳往里寻，晴夜退水时能隐约望见倒影松脂阵修秘府的石门槛。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "五更浓雾笼罩渔灯荷塘早藕市，行至荷埂石桥头看见何青锦高举松脂风灯招呼北行散修结伴过塘时触发。",
+        "beats": [
+          "塘埂石阶沾满湿泥与残荷叶，何青锦把三瓶夜明石蕨清目液用稻草绳扎紧，逐一提醒同行人踩稳青石中缝。",
+          "走到三岔水闸处雾气最浓，一名背着草药包的年轻散修险些踏滑，大伙齐手拉住衣袖并顺势分喝了半壶热桂圆水。",
+          "临近北岸早市牌楼，薄雾散开一线，何青锦指着水面松脂灯影的折光，细讲起倒影松脂阵修秘府在晴夜显形的水位规律。"
+        ],
+        "choices": [
+          "接过备用竹竿走在前头探路敲石，替何青锦护着药篓稳稳走过湿滑桑基塘埂。",
+          "拿出自带干帕替大伙擦净鞋泥与灯罩水汽，趁歇脚向她请教夜明石蕨清目液的滴用门道。",
+          "在早藕市先买两节嫩甜脆藕分给同行众人垫肚子，一路伴着灯影聊到北岸药行门口。"
+        ],
+        "consequence": "结伴过雾者获赠一小瓶夜明石蕨清目液试用装，并记下倒影松脂阵修秘府的水位口诀，晨雾行路不再迷失。",
+        "drift": "若游历者另择旱路，何青锦仍会领着两位挑藕老农安稳穿过浓雾，事后在石桥栏杆留下两根削好的防滑竹杖供后人借用。",
+        "portals": [
+          "早藕市石桥头雾大得看不清三步外，有个背药篓的女修提着松脂灯吆喝结伴过塘。",
+          "卖热藕粉的阿婆说何青锦熟门熟路，跟着她的灯走准不会踩进烂泥洼。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_02_15",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "荷塘早藕市夜灯互照同行",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "早藕市松脂灯结伴",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "何青锦护清目液过雾",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_04",
+      "title": "青崖茶棚分熏护商过岭约",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_03_01",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "青崖拭剑歇脚茶棚细雨绵绵，姬怀素以碧渠澄泥粗茶解劳熏款待歇脚商旅，邀散修护送药车翻岭，并递出青灯栈试航夜校水深契消息。",
+      "content_core": "青崖拭剑歇脚茶棚背靠山崖，檐下挂着几块被山风吹得发白的粗布茶幡。连下两日细雨后，山道石阶滑腻难行，一支运送干草药的散商骡队正卡在茶棚外喘气。姬怀素坐在靠炉的竹凳上，慢悠悠往小泥炉里添了一块碧渠澄泥粗茶解劳熏，温厚微苦的茶香很快驱散了棚里的湿冷寒气，连骡夫紧绷的肩背都松快几分。商队领头担心前头落石坡独自过岭不稳，想请茶棚里的剑修和散修顺路照应一程，报酬不多，却管一顿热腾腾的腊肉焖饭外加两饼老砖茶。姬怀素擦净剑鞘上的水珠，笑着点头应下，又望向同棚避雨的游历者，邀对方一道结伴走这段青崖岭。她随口说起，翻过岭去便是水驿码头，过两日青灯栈试航夜校水深契正缺识水性的稳重人手，顺道去看看热闹也挺不错。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "细雨中行经青崖拭剑歇脚茶棚，闻见小泥炉飘出的粗茶解劳熏香，撞见商队领头向姬怀素抱拳求援结伴过岭时触发。",
+        "beats": [
+          "茶棚小炉温着碧渠澄泥粗茶解劳熏，姬怀素帮受寒的年轻脚夫调顺气息，商队领头趁机说明落石坡的湿滑路段。",
+          "一行人分担轻包袱、在骡蹄上绑紧防滑草绳，沿着青崖石阶一前一后互相照应着缓步上坡。",
+          "平安翻过青崖垭口后，众人在山亭分食热焖饭，姬怀素顺手递来一张写着青灯栈夜校水深时辰的折角便笺。"
+        ],
+        "choices": [
+          "与姬怀素一前一后护住骡队侧翼，遇上松动山石先一步拨清路面，稳稳护送药车下岭。",
+          "替商队重新捆扎受潮油布并帮脚夫分担两捆轻药材，沿途向姬怀素请教粗茶解劳熏的配料火候。",
+          "留在茶棚帮店家照看火炉添水，等雨势稍歇再领着后半截落单的散修一并赶上大队。"
+        ],
+        "consequence": "同行过岭者可分得两块碧渠澄泥粗茶解劳熏与商队谢礼老砖茶，并获得前往青灯栈试航夜校水深契的引荐口信。",
+        "drift": "若游历者未随队翻岭，姬怀素会独自护着骡队安然下山，次日茶棚石柱多了一块手刻的雨天防滑步距提示牌。",
+        "portals": [
+          "青崖茶棚里茶熏味暖烘烘的，姬怀素正准备帮一支药材骡队护送过湿滑山岭。",
+          "山脚挑夫说雨天过青崖最好搭伴走，茶棚那边刚凑起一队顺路人。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_03_01",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "青崖茶棚分熏护商过岭约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青崖茶棚护药车过岭",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "姬怀素粗茶熏结伴行",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_05",
+      "title": "晒笺街收菇护卷夜行伴",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_03_02",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "青竹晒笺山门街暮色将合，陆青韵收齐渔灯渡晚照萤菇准备护送书卷入驿，邀散修结伴夜行，引出景明沉水古书窟旧录。",
+      "content_core": "傍晚的青竹晒笺山门街飘着新纸浆与竹青味，两旁晾笺竹架正陆续收拢。陆青韵站在街尾旧书行门前，细心检查两只桐油书箱的铜扣，箱侧还挂着一小篓刚从渡口买来的渔灯渡晚照萤菇。这种萤菇入夜后能透出柔和微光，既不刺眼也不怕山风吹熄，最适合夜路照看纸卷防潮。书行掌柜原想留她住一晚再走，可城东驿馆明早便要封船，这批手抄农桑旧卷耽搁不得。陆青韵寻思夜路山道静谧，一个人挑着双箱难免顾头不顾尾，见街口还有几位同往东驿赶船的散修，便客气上前商量搭伴同行。她性情爽利，不仅把萤菇分出几朵挂在同行人腰间作引路微灯，还笑称箱底夹着半页抄自景明沉水古书窟的残目录，路上歇脚时正好拿出来一起辨认几处生僻水名。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "黄昏收摊时分走过青竹晒笺山门街，见陆青韵将发光的晚照萤菇系在桐油书箱提手上、正邀东行散修结伴夜行时触发。",
+        "beats": [
+          "夕照刚落，青竹街竹架收空，陆青韵与书行掌柜核对完封条，把几朵渔灯渡晚照萤菇分给准备同行的散修系作夜灯。",
+          "一行人借着淡暖萤光穿出竹林小径，遇上一段被溪水漫过的浅石板，互相递手撑伞护着书箱干爽度过。",
+          "抵达东驿凉亭歇茶时，陆青韵翻开抄本夹页，指着几行批注说起景明沉水古书窟退潮露檐的奇景。"
+        ],
+        "choices": [
+          "主动分担一只桐油书箱并走在队尾照应，帮陆青韵在湿气重的竹径上护紧封蜡。",
+          "借着晚照萤菇的柔光在凉亭帮她校对那半页古书窟残目录，补全两处水驿旧地名。",
+          "先去街口糕点铺买几包热芝麻酥带在路上，陪着大伙边走边聊走完这段静夜山路。"
+        ],
+        "consequence": "护卷同行者可得陆青韵回赠的两朵保鲜晚照萤菇与景明沉水古书窟潮期摘录，在晒笺街书行买纸裱卷亦可享熟客价。",
+        "drift": "若游历者未同行，陆青韵会与两位赶夜市的竹器匠结伴走完山路，书箱平安送达驿馆，次日晒笺街竹架上多挂了一串干萤菇灯笼。",
+        "portals": [
+          "晒笺街尾书行前有人用发光萤菇当夜灯，正找往东驿赶船的散修搭伴。",
+          "收竹架的老师傅念叨陆姑娘书箱沉得很，多两个人搭手夜路踏实不少。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_03_02",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "晒笺街收菇护卷夜行伴",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "晒笺街萤菇护书夜行",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "陆青韵东驿结伴送卷",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_06",
+      "title": "邮驿巷护瓶递糖同路行",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_03_03",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "竹牌听剑邮驿巷晨钟初响，焦青灯携澄泥千镜观澜瓶赴城西交件，邀顺路散修搭伙避拥堵，牵出乾元暗阁朱笔圈名与桂花糖旧事。",
+      "content_core": "竹牌听剑邮驿巷一早就挂满了新换的青竹寄件牌，风过时发出清脆磕碰声。焦青灯抱着一只垫了三层棉絮的红漆木匣站在驿门石狮旁，匣中正是待送去城西验水的澄泥千镜观澜瓶，最怕沿途车马磕碰。今日恰逢前街粮市开秤，大路挤得水泄不通，焦青灯打算绕走南墙根下的静巷小道，只是那条道拐弯多、偶有淘气野猴窜墙偷食包袱，一个人端着重匣实在腾不出手驱赶。他瞧见刚领完信牌的游历者也往城西去，便爽快抱拳相邀结伴，自己背着沉木匣走内侧，请同行人帮忙留意墙头动静。焦青灯腰间还挂着一油纸包刚炒好的桂花麦芽糖，笑着说交完观澜瓶后，还要顺路去打听乾元暗阁朱笔圈名与桂花糖的近闻，若同行人有兴趣，交完货正好一起去巷口点两碗桂花酒酿圆子。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨行经竹牌听剑邮驿巷口，见焦青灯怀抱红漆厚匣避开拥堵粮车、正寻找往城西同行的稳重伙伴时触发。",
+        "beats": [
+          "前街粮车排成长龙，焦青灯翻看竹牌交件时限，决定改走南墙静巷并邀顺路散修一道护着澄泥千镜观澜瓶。",
+          "行至老槐墙角，两只山猴果然探头盯上行囊里的桂花糖，众人敲响竹哨又抛去两颗炒花生，笑着把猴子引回树梢。",
+          "观澜瓶安稳交付验水司后，焦青灯分出油纸包桂花糖，低声提起乾元暗阁朱笔圈名与桂花糖背后的掌故。"
+        ],
+        "choices": [
+          "提着竹哨走在外侧帮他留意墙头山猴与青石窄弯，护送红漆木匣稳稳交到验水司。",
+          "替他接过随身公文袋与油纸糖包，腾出空来让他双手抱紧木匣，顺道一路闲聊邮驿规矩。",
+          "帮他在驿巷里借来一辆包了麻布减震的小推车，两人慢慢推过青石小巷直抵城西。"
+        ],
+        "consequence": "护瓶交件者可得焦青灯相赠的邮驿加急青竹牌一枚与一包桂花麦芽糖，并解锁乾元暗阁朱笔圈名与桂花糖的后续传闻。",
+        "drift": "若无人同路，焦青灯会等到午时前街车马散去再慢慢走大路送瓶，虽错过了早市热圆子，观澜瓶依旧完好交接。",
+        "portals": [
+          "邮驿巷石狮旁焦青灯抱着个贵重瓷瓶匣子，正发愁前街堵车想找人搭伴走小巷。",
+          "寄件老驿卒叮嘱过往散修，南墙小道近来有山猴贪甜，结伴走最稳当。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_03_03",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "邮驿巷护瓶递糖同路行",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "竹牌巷护观澜瓶同行",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "焦青灯城西结伴递件",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.dongcang.m4_b22_04_07",
+      "title": "松涛分茗坪修车共蜜约",
+      "category": "event_adventure",
+      "region": "dongcang",
+      "location_id": "loc.dongcang.m4_b07_03_04",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "松涛洗砚分茗坪货车木闸卡涩，班鲁工拆修机关并请过客同享桂影蒸露蜜糖膏，顺路结伴送件兼提梨枣星刻月映台旧工。",
+      "content_core": "松涛洗砚分茗坪松影摇曳，泉池边常有商队停下来洗去车轮泥尘、顺道讨碗粗茶。班鲁工此刻正半蹲在一辆机关货车旁，手里捏着黄铜小尺和木锉，替一对跑山货的兄妹修整卡死的坡道木刹车。车厢里装着十几罐易碎陶瓮，若刹车修不牢靠，待会儿下长坡极易溜车。班鲁工手艺麻利，只缺个力气稳当的人帮忙抬住车辕、顺便递几颗备用的硬枣木销钉。他见游历者路过分茗坪，干脆爽朗招呼搭把手，还指着石桌上一小罐刚开封的桂影蒸露蜜糖膏说，干完活大家用山泉冲碗甜水润润嗓子。等木闸修得严丝合缝，班鲁工自己也要往北麓送几块刻好的梨木星盘，便提议大伙儿合做一队慢行下坡，路上还能指点众人看看梨枣星刻月映台的古木榫卯遗迹。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "日头正暖时行经松涛洗砚分茗坪，听见清脆敲木声，见班鲁工正替山货兄妹修整货车木闸并招呼路人扶稳车辕时触发。",
+        "beats": [
+          "班鲁工量准木闸卡槽尺寸，请游历者稳稳抬住车辕，自己三两下削平毛刺、敲入涂了蜡油的硬枣木销钉。",
+          "试闸顺畅后，众人在松荫石桌旁用泉水冲开桂影蒸露蜜糖膏，甘甜桂香混着松风让人顿感神清气爽。",
+          "班鲁工收拾好工具箱，邀山货兄妹与游历者结伴护着陶瓮车缓步下坡，沿途细讲梨枣星刻月映台的机关巧思。"
+        ],
+        "choices": [
+          "稳稳抬住车辕递上枣木销钉，修好后顺路替山货兄妹扶着车尾缓步下完长坡。",
+          "帮班鲁工整理散落的黄铜量尺与梨木星盘，借歇茶空档细问梨枣星刻月映台的观星角度。",
+          "去泉边打来两桶清凉山泉替大伙洗净手泥，再帮忙把桂影蒸露蜜糖膏分盛进粗瓷茶碗。"
+        ],
+        "consequence": "搭手修车同行者获赠一小瓶桂影蒸露蜜糖膏与班鲁工手绘的梨枣星刻月映台榫卯简图，随身木器日后可请他免费校修一次。",
+        "drift": "若游历者径直走过，班鲁工会找茶坪打水的老翁合力抬辕修好木闸，山货兄妹照旧平安下坡，石桌上留下一小碗甜香蜜水。",
+        "portals": [
+          "分茗坪松树下班鲁工正帮人修货车刹车，缺个稳当人手扶一把车辕。",
+          "泉边歇脚的商贩夸班师傅手巧，修完车还请大伙喝桂花蜜糖水。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.dongcang.m4_b07_03_04",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "松涛分茗坪修车共蜜约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "分茗坪修闸共饮桂蜜",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "班鲁工护陶车下坡行",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
     }
   ],
   "lore_relations": [
@@ -3434,6 +4248,314 @@
       "rel": "branches_to",
       "weight": 0.85,
       "note": "并肩校晷可引出玄冥冰雕追光星晷辨认极光秘轨之法"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_06",
+      "dst": "loc.dongcang.m4_b07_02_09",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "白露竹露斗茶与评点残剑拓图发生于候风听竹运河渡翠竹坡。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_06",
+      "dst": "archetype.dongcang.m4_b21_019_03",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "许知茗设白露斗茶小集并邀过路旅人控火评拓。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_06",
+      "dst": "event.dongcang.m3_b22_06_05",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "年轻剑客携残剑拓图讲起的趣闻衔接碑亭街拓剑平手拾润苔。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_06",
+      "dst": "treasure.dongcang.eastwave_unfettered_folding_fan",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "东浪无拘铁骨扇扇风不扬炭灰，是控稳三沸茶火的雅器。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_07",
+      "dst": "loc.dongcang.m4_b07_02_10",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "惊蛰春茶小聚与木台对弈残局发生于桐油修舟碎玉镇。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_07",
+      "dst": "npc.dongcang.xiao_yunchuan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "萧云川备润肺茶犒劳船匠并摆出碎玉残局待客试手。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_07",
+      "dst": "secret.dongcang.m4_b08_02_08",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "碎玉残局暗含的借云登阶步韵直指东竹云端听松棋境。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_07",
+      "dst": "pill.dongcang.m3_b17_02_07",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "雪藕清尘护肺散冲茶清肺，抚慰刚刷完春舟桐油的船匠们。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_08",
+      "dst": "loc.dongcang.m4_b07_02_11",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "芒种竹廊避雨护诗与询补护心玉发生于翠竹避水牌老渡。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_08",
+      "dst": "archetype.dongcang.m4_b21_023_09",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "程砚秋在竹廊茶会上请教裂纹护心玉修法并抢护新诗。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_08",
+      "dst": "event.dongcang.m3_b22_11_02",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "茶友指点的修玉门路通往墨坊书院巧补护心玉与验玉坪铃音。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_08",
+      "dst": "craft.dongcang.m3_b19_01_01",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "梅雨银毫护墨符在芒种骤雨中保住满席手抄诗笺不致晕墨。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_09",
+      "dst": "loc.dongcang.m4_b07_02_12",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "大雪初晴冬茶雅集与暖棚试弦发生于枕溪竹篾藕花墟。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_09",
+      "dst": "archetype.dongcang.res_012",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "朱明远煎冬茶、调古琴并邀驻足旅人共补瀑声残韵。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_09",
+      "dst": "secret.dongcang.duanyun_qinyun_hollow",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "朱明远试弦哼出的瀑声散音牵出断云听瀑古琴洞应音古律。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_03_09",
+      "dst": "herb.dongcang.m3_b12_03_13",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "藏锋暖雪草配老白茶驱散大雪寒气，凝聚暖棚冬聚温情。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_01",
+      "dst": "loc.dongcang.m4_b07_02_13",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "晨雾拼船护兰同行约发生于梧桐晨露旧水镇渡口。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_01",
+      "dst": "npc.dongcang.xu_wanqing",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "许晚晴在渡口悬青布帕邀散修拼船，细心照看盆栽夜昙兰。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_01",
+      "dst": "secret.dongcang.m3_b08_01_08",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "许晚晴手抄的水道笔记标注了渔火锦卷水镜书亭的夜泊方位。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_01",
+      "dst": "herb.dongcang.m3_b12_05_04",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "整场拼船互助围绕护送娇嫩的剑冢夜昙兰平安过浅滩展开。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_02",
+      "dst": "loc.dongcang.m4_b07_02_14",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "换轮结伴护剑事件发生于古樟纤道运河镇老樟树下。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_02",
+      "dst": "archetype.dongcang.res_054",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "袁菊霜沉着处置裂轴独轮车，邀顺路散修搭伴过闸桥。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_02",
+      "dst": "event.dongcang.m2_adv_041",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "袁菊霜袖中松烟暗笺可顺藤引出立夏松烟暖炉暗笺局。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_02",
+      "dst": "treasure.dongcang.m4_b16_01_07",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "独轮车暗格内待鉴定的折叶墨骨痴情剑是此次赶路护送的核心。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_03",
+      "dst": "loc.dongcang.m4_b07_02_15",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "五更浓雾举灯结伴发生于渔灯荷塘早藕市荷埂石桥头。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_03",
+      "dst": "archetype.dongcang.m2_res_021",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "何青锦提松脂风灯领路，带领散修安全穿过桑基塘埂。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_03",
+      "dst": "secret.dongcang.m4_b08_02_05",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "何青锦借松脂灯影折光道出倒影松脂阵修秘府的水位规律。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_03",
+      "dst": "pill.dongcang.m4_b17_04_14",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "背篓中护送的三瓶夜明石蕨清目液促成了这场晨雾同行。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_04",
+      "dst": "loc.dongcang.m4_b07_03_01",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "雨天分熏护商过岭的约定始于青崖拭剑歇脚茶棚。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_04",
+      "dst": "npc.dongcang.ji_huaisu",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "姬怀素在茶棚燃熏暖客，并牵头陪药材骡队平安翻过湿滑青崖。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_04",
+      "dst": "event.dongcang.m2_adv_211",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "翻岭后姬怀素递出的便笺直接引向青灯栈试航夜校水深契。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_04",
+      "dst": "craft.dongcang.m4_b19_23_13",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "碧渠澄泥粗茶解劳熏为冒雨赶路的商旅驱散湿寒疲乏。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_05",
+      "dst": "loc.dongcang.m4_b07_03_02",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "傍晚收菇护卷夜行自青竹晒笺山门街旧书行启程。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_05",
+      "dst": "archetype.dongcang.m2_res_063",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "陆青韵分挂晚照萤菇并邀散修结伴护送手抄农桑书箱赴驿。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_05",
+      "dst": "secret.dongcang.jingshui_sunken_script_vault",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "书箱夹页里的残目录记录了景明沉水古书窟的退潮水名。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_05",
+      "dst": "herb.dongcang.m4_b12_06_03",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "渔灯渡晚照萤菇提供的柔光让一行人安稳走过夜色竹径。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_06",
+      "dst": "loc.dongcang.m4_b07_03_03",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "绕行小巷护瓶递糖的同行局始于竹牌听剑邮驿巷口。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_06",
+      "dst": "archetype.dongcang.m2_res_084",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "焦青灯怀抱红漆木匣邀散修结伴驱猴避堵、稳妥交件。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_06",
+      "dst": "event.dongcang.m0w1_shen_zhaotang_adv",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "交件后焦青灯分糖闲谈，牵出乾元暗阁朱笔圈名与桂花糖线索。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_06",
+      "dst": "treasure.dongcang.m4_b16_05_08",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "待送往城西验水的澄泥千镜观澜瓶决定了全程须轻拿稳护。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_07",
+      "dst": "loc.dongcang.m4_b07_03_04",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "修整货车木闸与共饮蜜水的暖心小局发生于松涛洗砚分茗坪。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_07",
+      "dst": "npc.dongcang.m0w2_ban_luban",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "班鲁工亲手削修枣木销钉，并领众人结伴护送陶瓮车下坡。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_07",
+      "dst": "secret.dongcang.m3_b08_02_11",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "班鲁工赠出的榫卯简图指向北麓梨枣星刻月映台的机关遗迹。"
+    },
+    {
+      "src": "event.dongcang.m4_b22_04_07",
+      "dst": "pill.dongcang.guiying_silver_osmanthus_honey",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "以山泉冲开的桂影蒸露蜜糖膏凝聚了修车歇脚时的融洽情谊。"
     }
   ],
   "canon_facts": []

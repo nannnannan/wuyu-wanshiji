@@ -1,0 +1,4495 @@
+{
+  "entries": [
+    {
+      "id": "event.waihai.m3_b22_55_08",
+      "title": "悬礁药台修号约渔港",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.m3_b07_25_14",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "悬礁海燕采药台风劲绳滑，林照汐在崖棚修补一只音色走调的渔灯避风港归航螺号，并邀旅人同行赴渔灯港校帆核股。",
+      "content_core": "悬礁海燕采药台凿在迎风峭壁的平石上，几群海燕贴着浪尖掠过，崖棚里晒满带着海盐味的岩缝草药。林照汐背着藤编药篓坐在避风石坎边，正低头拿小铜锉细细刮去一只渔灯避风港归航螺号口沿的盐垢。这只大螺号是崖下渔队共用的报雾信物，前日采岩药时不慎磕缺了半粒米大的吹口，吹出来的调子发飘，若不及时修匀，远海归船在雾里容易辨错方向。林照汐手稳心细，可一边调音一边还得翻晒刚采回来的湿岩草，眼看日头偏西，她又约好了去渔灯港核对帆扣防油账目与贝筹股数。见旅人拾级登上药台，林照汐眉眼舒展，笑着请人帮忙翻动石匾里的草药，并试吹两声校准螺号音高。海风穿过石棚，螺声沉厚悠远，直传出数里水波之外。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "登临悬礁海燕采药台，听见断断续续的试吹螺号声与铜锉轻刮声时自然触发。",
+        "beats": [
+          "渔队共用的渔灯避风港归航螺号吹口磕损积垢，林照汐趁晒药空档在石坎边细心修锉。",
+          "夕阳渐斜，石匾里的海岩药草急需翻面收潮，她又赶着赴渔灯港核对帆扣防油与贝筹账目。",
+          "林照汐请旅人帮忙翻晒草药并立于崖口听音校准，确认螺声圆润后相约同赴渔灯港。"
+        ],
+        "choices": [
+          "帮林照汐翻匀石匾里的海岩草药并装袋封口，替她腾出工夫专心修好螺号吹口。",
+          "站到悬礁迎风口替她听辨螺号传音的远近与回响，直到吹出浑厚稳定的归航长调。",
+          "细问渔灯港校帆扣防油与贝筹核股的门道，顺路结伴下崖去港口见识外海渔帮规矩。"
+        ],
+        "consequence": "搭手晒药听音可得林照汐赠予一包防风岩茶，并获邀同行参与渔灯港校帆扣防油与贝筹核股。",
+        "drift": "若旅人只作短暂停留，林照汐会在暮色前独自修妥螺号交给下崖渔船，次日清晨自行步行前往渔灯港核账。",
+        "portals": [
+          "悬礁采药台石棚里传出忽高忽低的螺号试音，有人正拿小铜锉修吹口。",
+          "药农收拾着晒干的岩草，提起林照汐傍晚要赶去渔灯港核对贝筹账。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.m3_b07_25_14",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "悬礁药台修号约渔港",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "悬礁药台修螺号",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "林照汐调归航螺号",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_55_09",
+      "title": "白露补网巷穗藻涂伞骨",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.m3_b07_25_15",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "白露分潮渔具修补巷晨露微凉，伞匠詹油伞用镜潮冷光穗藻榨汁浸润防潮伞骨，并向帮手理线的旅人说起归墟漏斗外环沉钟台的旧影。",
+      "content_core": "白露节气刚过，白露分潮渔具修补巷两侧挂满刚补好的尼龙与麻线大网，檐下滴着清凉晨露。巷尾修伞铺前，老手艺人詹油伞正把一束泛着淡银微光的镜潮冷光穗藻捣成清汁，细细刷在一批新削的竹制伞骨上。外海行船常遇咸雾暗潮，普通桐油伞骨用不了两季便会发脆，添入冷光穗藻汁液阴干后，不仅韧性倍增，夜航撑开时伞沿还能映出柔和微光，方便同船人辨清甲板边缘。詹油伞年纪大了，穿引细密渔线固定伞顶棉垫时眼神略有些吃力。见旅人驻足观摩，他乐呵呵递来一柄竹针，请人帮忙穿好最后几道顶线。手头活计稳当下来，老人一边给伞面刷油，一边慢悠悠说起年轻时曾跟着商船漂近归墟漏斗外环沉钟台，当时正是靠穗藻微光认出沉钟石栏的回水边界，才平平安安划出漩涡外缘。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "白露前后行经白露分潮渔具修补巷尾，闻见清苦藻汁混着桐油香、见詹油伞在檐下刷伞骨时触发。",
+        "beats": [
+          "詹油伞捣碎镜潮冷光穗藻榨汁涂抹竹伞骨，为外海船客赶制耐咸防雾的夜航油纸伞。",
+          "穿引伞顶细线时老人眼花手慢，笑着请路过旅人拿竹针帮忙收好最后几道锁边线。",
+          "收工晾伞之际，詹油伞娓娓道出归墟漏斗外环沉钟台借冷光辨回水边界的亲历旧事。"
+        ],
+        "choices": [
+          "接过竹针替詹油伞穿稳伞顶锁边线，顺便学一手外海防盐雾刷油纸伞的讲究。",
+          "细细记下归墟漏斗外环沉钟台的回水边界与沉钟特征，向老人讨一枝干穗藻作路标试物。",
+          "帮巷口补网阿婆搭把手理清缠结的麻线，再回到伞铺陪詹油伞喝碗热姜茶。"
+        ],
+        "consequence": "帮手穿线可得詹油伞赠予一柄涂过冷光穗藻汁的轻便防雾油伞，并获知归墟漏斗外环沉钟台的安全观察方位。",
+        "drift": "若旅人径直走过，邻铺修网小哥午后会来替老人穿完伞线，这批夜航油伞如期交到船客手里，沉钟台旧事则留在巷尾茶摊。",
+        "portals": [
+          "渔具修补巷尾飘着桐油与海藻清香，詹油伞正给竹伞骨刷淡银藻汁。",
+          "补网巷老人说起归墟外环有座沉钟台，夜里借冷光才能看清回水线。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.m3_b07_25_15",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "白露补网巷穗藻涂伞骨",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "白露巷穗藻涂伞",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "詹油伞刷冷光伞",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_01",
+      "title": "外礁残碑海扇拓水纹",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "沉没古神城邦珊瑚外礁大潮退尽，半截刻水古碑露出礁盘，沧海行借潮珀软骨海扇树枝叶轻扫盐壳拓碑，探得烟渚暖泉养珠巢入口。",
+      "content_core": "朔月大潮退到最低线时，沉没古神城邦珊瑚外礁外缘露出一截生满白螺壳的青灰断碑。沧海行挽起袖口蹲在湿滑珊瑚坪上，手里拿着一枝刚采的潮珀软骨海扇树枝条，正柔顺地扫去碑面厚积的细沙与海泥。这种软骨海扇枝柔韧不伤石刻，扫过之处，古碑上细密如鱼鳞的水纹刻线渐渐显出原本轮廓。沧海行从怀里摸出浸过海蜡的韧皮拓纸，轻覆在碑额上，却苦于海风不断掀起纸角，一个人既要按纸又得拿墨包扑拓，实在腾不出手。他抬头见旅人踏着礁石走来，便笑着招手请人帮忙压住拓纸下沿。几番轻扑后，拓纸上清楚现出一道顺着海底暖流蜿蜒的箭头刻记，落款处还画着三圈叠浪。沧海行端详片刻，指着东南方向冒起细微白雾的水面说，那正是通往烟渚暖泉养珠巢的退潮暗道。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "大潮退尽时踏上沉没古神城邦珊瑚外礁，看见沧海行正用海扇枝轻拂露水古碑时触发。",
+        "beats": [
+          "朔月低潮令外礁深处半截古水纹碑重见天日，沧海行以潮珀软骨海扇树枝细心清扫碑面泥沙。",
+          "海风吹卷韧皮拓纸，沧海行邀旅人搭手按稳四角，合二人之力将整幅古水纹拓印清晰。",
+          "拓片显出指向海底暖流的叠浪记号，沧海行由此辨明烟渚暖泉养珠巢的退潮暗道位置。"
+        ],
+        "choices": [
+          "蹲身按稳韧皮拓纸下沿并帮沧海行递墨包，合力拓下完整的古礁水纹碑片。",
+          "用潮珀软骨海扇树枝细细清理碑底凹槽，查看是否还藏着古城邦留下的潮汐刻字。",
+          "顺着沧海行所指暖雾水纹仔细辨认方位，抄录烟渚暖泉养珠巢的退潮入巢时辰。"
+        ],
+        "consequence": "合力拓碑可获一份古礁水纹副拓与两截潮珀软骨海扇枝，并解锁烟渚暖泉养珠巢的安全入口。",
+        "drift": "若旅人只在礁边观望，沧海行会捡几块圆润珊瑚石压住纸角独自拓完，涨潮前收起拓纸悄然离去。",
+        "portals": [
+          "珊瑚外礁退大潮时露出一截青灰断碑，沧海行正蹲在礁坪上铺纸拓印。",
+          "礁石缝里飘着海扇树淡香，有人说碑上的叠浪刻纹通往烟渚暖泉养珠巢。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.starroad_exile_stargazing_isle",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "外礁残碑海扇拓水纹",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "珊瑚外礁拓水纹碑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "海扇枝扫礁碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_02",
+      "title": "望星孤岛星匕校残柱",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.starroad_exile_stargazing_isle",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "星路遗族望星孤岛夜清无云，鲍大川以潮珀海扇分水星匕轻映古观星残柱刻槽，解出沉没古神城邦三钟避风的古旧钟序。",
+      "content_core": "入夜后海云散尽，星路遗族望星孤岛北坡那排风化已久的古观星残柱沐在银白星辉里。老船手鲍大川提着一盏防风小灯蹲在三号残柱旁，手里握着一柄泛着海珀微光的潮珀海扇分水星匕，正把匕脊贴在石柱凹槽里借星光比对刻度。原来这排残柱原是先人记星测飓风的旧器，历经海风剥蚀，字迹早已模糊，唯有将星匕刃口斜斜卡进柱身浅沟，星光折射出的影线才会落在下方石盘的钟形刻纹上。鲍大川一个人既要稳住匕首倾角，又得弯腰看石盘影落何处，折腾半晌难免手抖错位。见旅人沿着石径走上北坡，他爽快地请人帮忙蹲在石盘边报数。两人一上一下配合三回，影线终于稳稳指向三座并列古钟图样，旁注的小字正记载着沉没古神城邦三钟避风的鸣钟避浪之法。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "星夜登上星路遗族望星孤岛北坡，见鲍大川提灯举匕贴着观星残柱反复试光时触发。",
+        "beats": [
+          "鲍大川借潮珀海扇分水星匕折射星辉，试图读出望星残柱石盘上隐去的古航避风刻纹。",
+          "独自操作难以兼顾匕身倾角与石盘影线，他邀旅人蹲守盘边细报影线落点。",
+          "星影落定三钟刻图，二人共同解开沉没古神城邦三钟避风的旧年鸣钟节拍。"
+        ],
+        "choices": [
+          "蹲在石盘边紧盯星光折射影线，帮鲍大川逐一报出刻度直到三钟图样完整对齐。",
+          "接过潮珀海扇分水星匕亲手试探残柱凹槽，体会星路遗族以光测风的古巧心思。",
+          "用随身碳笔将石盘上的三钟刻图与避风方位临摹下来，与鲍大川分坐石阶喝口热茶。"
+        ],
+        "consequence": "协力定影可得鲍大川赠予一块风干星藻干粮与临摹石盘图，并顺畅衔接到沉没古神城邦三钟避风见闻。",
+        "drift": "若旅人未驻足，鲍大川会用小木楔卡住星匕反复试测，熬到后半夜也能读出大半刻纹，只是少了个同赏星夜的伴。",
+        "portals": [
+          "望星孤岛北坡残柱下亮着防风小灯，鲍大川举着星匕在试星光影线。",
+          "星夜风轻，石盘上照出三座古钟刻纹，隐约关乎沉没城邦的避风古规。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.starroad_exile_stargazing_isle",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "望星孤岛星匕校残柱",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望星残柱星匕定影",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "鲍大川测观星残柱",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_03",
+      "title": "潮信海市暖羹兑残拓",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "东溟龙宫外海潮信海市夜雨微寒，景罗帕在石碑摊边捧着望星丁香海带暖羹取暖，以半张银贝回音残拓结交懂行的旅人。",
+      "content_core": "东溟龙宫外海潮信海市每逢中潮开启，石礁搭起的临时棚市里灯火连片。子夜前起了阵细雨，海风夹着凉气钻进棚缝，不少收摊的散货客都缩着脖子哈白气。景罗帕守着一方铺着蓝布的小石案，案上没有寻常珍珠珊瑚，只压着几卷边角发毛的石碑旧拓，手边一碗刚买的望星丁香海带暖羹正冒着细软热气。她见旅人驻足细看案角那张画着螺旋海沟的残拓，眼里立刻亮起来，笑着说这半张拓片是她三年前在礁洞里拓下的，纸上刻的回音浪纹一直缺了下半截口诀，寻常商客嫌它卖不上价，唯独真正走海路的人才会多看两眼。景罗帕顺手推过半碗刚分出来的暖羹请人驱寒，提议若旅人能帮她辨清拓纸边缘那行倒刻潮字，便把整张拓片连同自己打听来的回音海沟银贝母巢落潮线索一并抄赠。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夜雨时分逛至东溟龙宫外海潮信海市僻静石案，闻见丁香海带暖羹香气、见景罗帕整理旧碑拓片时触发。",
+        "beats": [
+          "潮信海市夜雨转凉，景罗帕守着冷清拓片摊，靠一碗望星丁香海带暖羹抵御海风寒气。",
+          "旅人目光落在画有螺旋海沟的残拓上，景罗帕欢喜地分赠暖羹，请人帮忙辨认倒刻古潮字。",
+          "倒刻字迹辨明后，残拓与回音海沟银贝母巢的落潮声道相互印证，显出一条稳妥探路。"
+        ],
+        "choices": [
+          "接过暖羹暖暖手，借棚灯斜光细辨残拓边角的倒刻古潮字，替景罗帕补全下半截读音。",
+          "用几枚海市通行的贝筹买下拓片副卷，与景罗帕仔细核对回音海沟银贝母巢的潮汐时刻。",
+          "替景罗帕拉紧被雨打湿的蓝布棚檐，坐下来听她讲述在潮信海市淘换残碑拓片的趣事。"
+        ],
+        "consequence": "辨明倒刻潮字可获赠螺旋海沟完整副拓，并掌握探访回音海沟银贝母巢的落潮声道规律。",
+        "drift": "若旅人未停步，景罗帕会在中潮将退时卷好蓝布收摊，这张银贝母巢残拓便随她带往下一处外海集市。",
+        "portals": [
+          "潮信海市角落有个蓝布小摊专摆旧石碑拓片，摊主景罗帕正喝暖羹避雨。",
+          "海市摊主念叨手头有张螺旋海沟古拓，认出倒刻字就能找到银贝母巢。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.far_sea_lantern_haven",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "潮信海市暖羹兑残拓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "潮信海市残拓摊",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "景罗帕辨螺旋海沟拓",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_04",
+      "title": "迷雾界碑螺调醒残字",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.m3_b07_24_01",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "外海迷雾界碑礁浓雾锁碑，沧海行按望星潮汐礼客螺号调轻吹古螺震落盐霜，显出界碑暗刻，引出雄关清羽标辨盐拱拓碑契。",
+      "content_core": "外海迷雾界碑礁常年笼在乳白海雾里，碑身覆着厚厚一层咸白盐霜，硬刮容易伤及浅刻古字。沧海行乘小艇泊在背风石湾，取出随身海螺按望星潮汐礼客螺号调不急不缓地吹了三段清越长音。螺声贴着石碑表面微微共振，竟把附在碑沟里的细碎盐晶震得簌簌滑落，露出石面原本隐没的清羽纹与盐拱标记。沧海行收起海螺，笑着向刚登礁的旅人解释，古人立碑时特意在碑心留了中空音腔，只有合着礼客螺号调的温和频律，才能无损震落盐壳，若是蛮力敲打反而会震裂碑额。他展开油布铺开拓纸，说起这组清羽与盐拱刻纹正好与通天雄关那边的旧碑契互为表里，若能趁雾气未重前把碑额拓齐，带去雄关合验，便能补全一段中断多年的外海通航纪事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雾中登临外海迷雾界碑礁，听见清越螺号调贴碑回响、盐霜簌簌剥落时触发。",
+        "beats": [
+          "界碑覆满咸白盐霜难以直读，沧海行吹奏望星潮汐礼客螺号调，借音腔共振无损震落盐晶。",
+          "盐壳落尽后碑身显出清羽与盐拱暗纹，沧海行摊开拓具邀旅人合力抢在回雾前拓印。",
+          "拓片成卷后，沧海行点明此碑与雄关清羽标辨盐拱拓碑契相合，可往雄关并卷核验。"
+        ],
+        "choices": [
+          "跟着沧海行学吹半段望星潮汐礼客螺号调，帮他将碑身下半截盐霜也平稳震落。",
+          "接过干爽拓纸与软扑，细心拓下清羽盐拱碑额，装入防潮竹筒准备携往雄关。",
+          "轻抚无损显露的碑心音腔石纹，请沧海行细讲先人立界碑护航船的旧年规矩。"
+        ],
+        "consequence": "学会礼客螺号震盐法并获界碑清羽副拓，可直接衔接雄关清羽标辨盐拱拓碑契的合验剧情。",
+        "drift": "若旅人只在船头聆听，沧海行会独自拓完碑额封入蜡筒，乘涨潮稳稳离礁，雾中石碑又缓缓积起薄盐。",
+        "portals": [
+          "迷雾界碑礁雾气里传出悠扬螺号调，每吹一段便听见盐霜簌簌掉进海里。",
+          "沧海行正在界碑下收拾拓纸，提起这碑纹要拿去雄关跟盐拱旧契合验。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.m3_b07_24_01",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "迷雾界碑螺调醒残字",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "界碑礁螺调震盐霜",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "外海界碑拓清羽纹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_05",
+      "title": "渔灯港湾银草映沉碑",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.far_sea_lantern_haven",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "极海渔灯避风港拂晓潮平，许听澜以映月银脉扇贝草叶汁轻拭防波堤底沉碑，照出拂晓霞贝沉渊母庭的朝霞入渊标线。",
+      "content_core": "黎明前海面静得像一块深蓝琉璃，极海渔灯避风港最外侧的防波堤石阶刚露出水线。许听澜拎着竹篮蹲在湿漉漉的石级上，把几片脉络泛银的映月银脉扇贝草揉出清亮草汁，细细抹在堤脚一块斜嵌的古沉碑碑面。寻常眼光看去，那碑石只像块被海浪磨光的普通青岩，可沾上银脉扇贝草汁后，借着天边刚透出的第一缕晨光，碑上竟缓缓浮起几道淡红霞色细线，勾勒出一座藏在浅渊下的贝壳回廊。许听澜轻声笑着招呼凑近观看的旅人，说这草汁显影只撑得住一炷香工夫，等日头完全跃出海面就会消散。她手里只带了半张草稿纸，正发愁来不及把霞线标出的深浅刻度全抄下来，若旅人愿意搭手帮着默记或速写，便能把通往拂晓霞贝沉渊母庭的晨光标线完整留存。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "拂晓前漫步极海渔灯避风港防波堤，看见许听澜蹲在石阶底用银脉草汁擦拭青岩沉碑时触发。",
+        "beats": [
+          "许听澜趁黎明低潮，将映月银脉扇贝草汁涂在堤脚沉碑上，令隐没的霞色细线渐次显现。",
+          "晨光渐强，显影仅能维持一炷香时间，许听澜一人速写不及，急需旁人分头抄录刻度。",
+          "二人赶在日出前绘全标线，拼出拂晓霞贝沉渊母庭的朝霞照渊方位与避暗礁路线。"
+        ],
+        "choices": [
+          "接过许听澜递来的炭笔与油纸，分头抄录沉碑下半截水深刻度与霞贝回廊图样。",
+          "帮她多揉几片映月银脉扇贝草补刷模糊处，让碑额落款处的朝霞时辰完整显形。",
+          "静候日出霞光铺满避风港，与许听澜坐在堤石上喝碗热海米粥细聊母庭传说。"
+        ],
+        "consequence": "协力抄图可获得完整朝霞标线手绘本与两片映月银脉扇贝草，解锁拂晓霞贝沉渊母庭探访线索。",
+        "drift": "若旅人未出手，许听澜只能先记下前半截标线，待下个月朔望拂晓再来补全余下刻度。",
+        "portals": [
+          "渔灯避风港外堤拂晓时有位姑娘拿银脉海草擦石头，石面竟浮出淡红霞纹。",
+          "港边早起渔民说堤脚青石是块古沉碑，沾了扇贝草汁能照出霞贝母庭的路。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.far_sea_lantern_haven",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "渔灯港湾银草映沉碑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "防波堤银草显沉碑",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "许听澜抄霞贝标线",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.waihai.m3_b22_56_06",
+      "title": "赤珊环礁星匕探暗流",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.waihai.m3_b07_24_01",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "赤珊环礁避风港入夜潮涨，刘明德以潮珀海扇分水星匕轻测礁口暗流走向，结合旧礁碑记预判提灯水母夜潮映暗流的奇景时点。",
+      "content_core": "暮色漫过赤珊环礁避风港，浅水里的红珊瑚枝被晚潮浸得温润发亮。掌管港口水文薄的刘明德提着竹灯站在礁口石栈端头，把一柄潮珀海扇分水星匕系在细麻绳上垂入水面。匕尖刚触到水下三尺，细绳便微微向西北拉斜，同时匕身海珀泛起柔和微光。刘明德收绳擦干水珠，翻开怀里那本边角卷起的旧礁碑抄录本对照起来。原来环礁外侧每逢秋夜大潮都会改换暗流走向，过去船户常凭提灯水母游过的光带辨认安全航道，可这几日海水偏暖，水母群迟迟未现，港口几条准备夜航的商船都悬着心。刘明德见旅人站在栈道边饶有兴致，便把抄录本递过来分享，请人帮忙拿着竹灯照亮石礁上的古水尺，再测两回水温与流速，好替港里船户算准今夜提灯水母随潮进湾的准确时刻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "入夜潮涨时走上赤珊环礁避风港礁口木栈，见刘明德系绳垂匕测水、翻看旧碑抄本时触发。",
+        "beats": [
+          "秋夜海水偏暖，提灯水母群迟迟未入湾，刘明德用潮珀海扇分水星匕探查礁口暗流偏角。",
+          "他邀旅人帮忙掌灯照看礁壁古水尺，核对旧礁碑记里记载的水温与潮速对应规律。",
+          "测算明朗后，刘明德敲响港口报信木梆，通知船户今夜亥时提灯水母夜潮将如约映亮暗流。"
+        ],
+        "choices": [
+          "稳稳举起竹灯照亮礁壁古水尺，帮刘明德记下三次垂匕测得的暗流偏移刻度。",
+          "对照旧礁碑抄录本，帮他推算提灯水母群借冷暖交界潮涌入环礁的具体时辰。",
+          "随刘明德沿码头通知夜航船户备好缆绳，再一起留在栈道静候提灯水母照亮海面。"
+        ],
+        "consequence": "协助测潮可赢得港户感念并获赠一份赤珊水文小记，顺势步入提灯水母夜潮映暗流的绝美夜景。",
+        "drift": "若旅人先行回舱歇息，刘明德会让港里值夜少年帮着掌灯测完水尺，亥时一到，水母光带照常映亮暗流。",
+        "portals": [
+          "赤珊环礁石栈尽头有人拿绳拴着海珀星匕往海里探流速。",
+          "港口掌簿刘明德对照旧碑抄本，算着提灯水母夜潮什么时候进湾。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.waihai.m3_b07_24_01",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤珊环礁星匕探暗流",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "赤珊港垂匕测潮",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "刘明德算水母夜潮",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_56_07",
+      "title": "总驿石廊残拓问双灯",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_01",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "四界通衢换乘总驿偏廊静谧，司空衔蝉正以百艺护脉凝金丹药香稳息校对一份双灯残碑拓片，为有心旅人指点九绝境中层双灯同试心场。",
+      "content_core": "四界通衢换乘总驿前厅车马熙攘，转过青砖照壁后的西偏廊却清静得能听见檐铃轻响。司空衔蝉坐在长条楠木案前，案角置一只素白瓷碟，里头盛着一枚温润清苦的百艺护脉凝金丹，淡雅药香飘散在廊间，让往来奔波的修士一走近便觉心气平缓。司空衔蝉指尖轻按着一卷刚从驿站旧档里理出的双灯残碑拓片，拓纸上画着一明一暗两盏古灯，旁题数行行楷旧诀，偏偏中段因纸虫蛀蚀缺了七八个字。见旅人驻足看碑，司空衔蝉含笑相邀落座，先斟一杯温热清茶，又把拓片推至案中。原来此碑原刻于九绝境中层双灯同试心场外沿，记载着入场前稳守本心、不急不躁的调息门道；若旅人能结合自身历练悟出缺字意趣，司空衔蝉便乐意把双灯心场的准入礼节与避误诀窍倾囊相告。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "行经四界通衢换乘总驿西偏廊，闻见清苦药香、见司空衔蝉伏案细读双灯古碑拓片时触发。",
+        "beats": [
+          "司空衔蝉在总驿西偏廊整理旧档，以百艺护脉凝金丹清香静气，校勘一卷虫蛀的双灯残碑拓片。",
+          "旅人走近观赏，司空衔蝉奉茶相邀，共同推敲碑文缺损处关于一明一暗两盏试心灯的旧意。",
+          "言谈契合之际，司空衔蝉详述九绝境中层双灯同试心场的入场分寸与护脉要领。"
+        ],
+        "choices": [
+          "接过清茶沉心细读残拓前后文脉，说出自己对明暗双灯互照本心的理解与补字之见。",
+          "向司空衔蝉请教百艺护脉凝金丹在秘境试心前稳固经脉的服食时机与分寸。",
+          "帮她取来驿馆浆糊与素宣修补拓片虫蛀边缘，顺道记下九绝境中层双灯心场的路引。"
+        ],
+        "consequence": "对答契合或修补拓卷皆可得司空衔蝉手书护心短笺，并明晰九绝境中层双灯同试心场的试炼规矩。",
+        "drift": "若旅人只在廊外短暂停留，司空衔蝉会自行补缀完拓片归入总驿藏书匣，供日后有缘过客借阅。",
+        "portals": [
+          "换乘总驿西偏廊飘着淡雅丹香，司空衔蝉正对着一卷双灯古拓沉吟。",
+          "驿廊旧档理出一份九绝境中层残碑拓片，画着一明一暗两盏试心灯。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_01",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "总驿石廊残拓问双灯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "总驿西廊双灯残拓",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "司空衔蝉校双灯碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_56_08",
+      "title": "千帆泊岸驿儡护纪碑",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_02",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "跨海云舟千帆泊岸雪霰初落，贺明远驱动葛袖计程清雪驿儡护住码头百艺纪碑拓卷，牵出百艺圣手晋阶花雨朝宗与公证纪碑盛事。",
+      "content_core": "初冬细霰飘落跨海云舟千帆泊岸，青石码头上船帆如林。负责押运百艺大典文卷的贺明远站在候船亭檐下，正忙着给一具披着细麻葛袖的木傀儡重新上紧背脊发条。这具葛袖计程清雪驿儡平时专替驿路扫雪记里程，此刻却被他临时派去撑起两面油布挡风屏，护住石案上一箱刚从各域征集来的百艺圣手纪碑拓片。码头江风忽紧，木傀儡左臂竹轴卡进几粒冰霰，挡风屏眼看就要歪斜，一旦雪水打湿墨拓，里头各域公证名录便会晕花。贺明远腾不开手去扶箱子，见旅人正巧走过候船亭，忙不迭拱手求助。两人齐手替驿儡清出冰粒、换上干爽蜡轴，挡风屏稳稳立住。贺明远长舒一口气，打开木匣让旅人一睹拓片风采，并说起再过不久便有百艺圣手晋阶花雨朝宗与公证纪碑大典，邀旅人届时务必前去观礼。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雪霰飘落跨海云舟千帆泊岸时行经候船亭，见木傀儡臂轴卡雪、贺明远急护拓片木箱时触发。",
+        "beats": [
+          "码头突降细霰，葛袖计程清雪驿儡臂轴卡冰，所撑挡风屏倾斜危及案上百艺纪碑拓卷。",
+          "贺明远请路过旅人帮忙托稳木箱并清理竹轴冰粒，顺利让清雪驿儡恢复稳步清扫。",
+          "脱困后贺明远展示各域圣手拓片，细讲百艺圣手晋阶花雨朝宗与公证纪碑的观礼规矩。"
+        ],
+        "choices": [
+          "迅速替贺明远护住纪碑拓片木箱并盖紧防潮油布，再一同替驿儡清冰上油。",
+          "细心拆检葛袖计程清雪驿儡的葛袖木轴，顺道向贺明远讨教计程机关的日常保养法。",
+          "欣赏匣中各域百艺拓片笔意，向贺明远打听百艺圣手晋阶花雨朝宗的吉期与观礼位。"
+        ],
+        "consequence": "帮手护卷修儡可得贺明远赠予一张百艺公证观礼木筹，并顺势开启百艺圣手晋阶花雨朝宗与公证纪碑见闻。",
+        "drift": "若旅人匆忙登舟，贺明远会脱下自己外袍先盖住木箱，再叫来码头船工帮忙修好驿儡，拓卷仍能平安送抵。",
+        "portals": [
+          "千帆泊岸候船亭里一具葛袖清雪驿儡卡了竹轴，贺明远正急着护住一箱拓片。",
+          "码头茶摊议论这批拓卷关乎百艺圣手晋阶花雨朝宗与公证纪碑大典。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_02",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "千帆泊岸驿儡护纪碑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "千帆泊岸修清雪驿儡",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "贺明远护百艺拓卷",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_56_09",
+      "title": "商帮行馆椒香裱尘碑",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_03",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "五域商帮联席行馆后院晒卷，荀映画以五域青红椒实熬水调浆防蠹，抢裱一幅九绝境中层听尘问我坪的旧碑拓片。",
+      "content_core": "五域商帮联席行馆前院算盘声噼啪作响，后院小轩里却飘着辛香清爽的椒实气息。书画裱师荀映画卷起素色袖管，正往一碗温热白面浆糊里滴入几滴五域青红椒实煎出的淡红澄汁。这方老法子调出的防蠹浆既不染纸色，又能让装裱好的古拓历经数十年不受书虫啃咬。案上平铺着一幅边角起毛的旧碑拓片，碑首刻着听尘问我四字，原是商帮先辈从九绝境中层听尘问我坪带回来的珍藏。可惜刚刷完第一层背纸，小轩外忽然吹来一阵穿堂燥风，单靠镇纸险些压不住轻薄如蝉翼的托纸。荀映画见旅人行经回廊驻足闻香，便大方笑着请人帮忙轻拉托纸上角，配合着棕刷由中向外缓缓排净气泡。拓卷平整贴案后，荀映画泡上一壶陈皮茶致谢，顺便道出听尘问我坪上那块石碑教人于红尘烟火里辨清本心的动人旧事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "走近五域商帮联席行馆后院小轩，闻见清辛椒实浆香、见荀映画执棕刷装裱古拓时触发。",
+        "beats": [
+          "荀映画用五域青红椒实煎汁调配防蠹浆糊，装裱商帮珍藏的听尘问我坪旧碑拓片。",
+          "穿堂风起令蝉翼托纸险些折皱，她请旅人轻提纸角，合力用棕刷将拓卷排平贴实。",
+          "装裱妥当后，荀映画以陈皮茶相待，细说九绝境中层听尘问我坪的碑文意趣与问心规矩。"
+        ],
+        "choices": [
+          "屏息稳手替荀映画轻拉托纸上角，配合棕刷节奏将整幅听尘问我拓片平整裱好。",
+          "讨教五域青红椒实煎汁调防蠹浆糊的配比火候，记下古籍拓片防潮防虫的实用手艺。",
+          "细读案上听尘问我坪碑文，向荀映画打听商帮先辈当年入九绝境中层寻碑的见闻。"
+        ],
+        "consequence": "帮手裱拓可得荀映画赠予一小包晒干五域青红椒实与听尘碑抄本，并获知九绝境中层听尘问我坪的问心线索。",
+        "drift": "若旅人未入小轩，荀映画会关紧北窗避风，慢工细活独力将拓片裱妥，三日后悬于行馆议事厅侧壁。",
+        "portals": [
+          "商帮联席行馆后院飘着清辛椒实香，裱师荀映画正抢裱一幅听尘古拓。",
+          "行馆账房提起后院藏着九绝境中层听尘问我坪的老拓片，今日正巧重裱。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_03",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "商帮行馆椒香裱尘碑",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "行馆椒浆裱听尘拓",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "荀映画裱听尘问我碑",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_01",
+      "title": "散修大墟霜菁煮茶会",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_04",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "霜降傍晚散修万象交流大墟围炉煮茶，司空衔蝉切起四域霜甜青蔓菁配清茶款客，闲谈间引出九绝境中层火折留信碑的温暖旧约。",
+      "content_core": "霜降日落前，散修万象交流大墟西侧的青石茶棚早早支起了泥炉红炭。刚卸下行囊的各路行脚散修三五成群，正搓着手等着开炉喝热茶。司空衔蝉系着素布围裙坐在炭炉边，慢条斯理地把几颗带着清甜脆气的四域霜甜青蔓菁切成薄片，一半投入紫砂壶随老白茶同煮，一半码在青瓷盘里撒了少许盐梅当茶点。茶汤滚起时清甜混着暖香漫出棚外，让一路奔波的旅人卸下满身风尘。围炉闲叙中，一名刚从外域归来的年轻散修叹息自己与旧友错过了换帖时辰，司空衔蝉便笑着从袖中摸出一支缠着红线的旧火折子，讲起九绝境中层火折留信碑的规矩：凡是错开脚步的同路人，只要在碑槽里点亮火折留下一行炭灰字，后来者顺着暖灰就能辨明前人去向。若旅人此刻顺手帮着添炭分茶，便能听全这块留信碑背后的重诺故事。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "霜降傍晚行经散修万象交流大墟西侧茶棚，闻见青蔓菁煮白茶的清甜暖香时触发。",
+        "beats": [
+          "司空衔蝉在茶棚支炉煮茶，切四域霜甜青蔓菁入壶兼作茶点，招待远道而来的行脚散修。",
+          "席间有年轻散修遗憾与故友失约，司空衔蝉取出红线火折宽慰众人，谈起留信碑旧习。",
+          "众人围炉分食清甜蔓菁，司空衔蝉细讲九绝境中层火折留信碑的留字暗号与寻友门道。"
+        ],
+        "choices": [
+          "帮司空衔蝉添炭拨火、替满棚散修斟满热茶，顺道讨教四域霜甜青蔓菁配老白茶的火候。",
+          "细问九绝境中层火折留信碑的方位与留灰辨字之法，记下将来与同伴互通消息的新路径。",
+          "接过两片盐梅青蔓菁慢嚼细品，与身旁年轻散修闲聊各地风土，帮他宽解错失故友的惆怅。"
+        ],
+        "consequence": "帮手烹茶可获司空衔蝉赠予一小袋晒干青蔓菁片与防潮火折，并解锁九绝境中层火折留信碑线索。",
+        "drift": "若旅人只在棚外闻香走过，茶会照常热闹散场，年轻散修记下留信碑旧习后满怀盼头踏上北行路。",
+        "portals": [
+          "散修交流大墟西茶棚飘出清甜茶香，司空衔蝉正切青蔓菁煮霜降暖茶。",
+          "围炉茶客说起九绝境中层有块火折留信碑，错过脚步的故人常在那里留炭字。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_04",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "散修大墟霜菁煮茶会",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "大墟霜降蔓菁茶会",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "司空衔蝉煮霜菁茶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_02",
+      "title": "百艺营盘敲盏约首单",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_05",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "春分雅集设于百艺大比巡回营盘，荣映岸佩戴重诺敲盏玄铜护腕主持匠人小聚，以茶代酒敲盏定约，引出四海云驿红木首单帖。",
+      "content_core": "春分日暖风和，百艺大比巡回营盘的彩篷下摆开十几张长案，各路丹师、木匠与织工趁比试间隙办起了不谈名次的雅集小聚。主事人荣映岸袖口束着一对古朴厚实的重诺敲盏玄铜护腕，正端着青瓷茶杯挨桌敬茶。按百艺行里的老礼，手艺人们彼此谈妥托付或合造新器时，不必签繁琐血契，只需以腕间玄铜轻碰茶盏，听见清脆一声铜鸣，便算立下山海不移的重诺。这日雅集上，几位远道而来的年轻工匠想把新试制的精巧竹匣寄往外海，却不知跨界云驿头一回接单的流程。荣映岸听罢朗声一笑，抬腕轻敲茶盏发出清越余韵，当场写下一张盖了巡回营盘荐印的引荐笺，说起四海云驿红木首单帖专给诚恳实干的新手艺人留着优待通道，并邀在座旅人同饮春分雀舌茶，顺便见证这桩暖心托付。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "春分午后步入百艺大比巡回营盘彩篷，听见清脆铜腕敲盏声与工匠欢笑声时触发。",
+        "beats": [
+          "百艺营盘举办春分匠人雅集，荣映岸佩重诺敲盏玄铜护腕逐桌奉茶，气氛热络自在。",
+          "年轻工匠苦于不知如何跨界寄送试制竹匣，荣映岸轻敲茶盏立诺，亲手写下云驿荐笺。",
+          "众人品茶祝贺之际，荣映岸细讲四海云驿红木首单帖的开单礼数与重诺规矩。"
+        ],
+        "choices": [
+          "举起青瓷茶盏与荣映岸轻碰见礼，替年轻工匠做个见证，顺道记下云驿首单帖门道。",
+          "近前细观重诺敲盏玄铜护腕的铭文工艺，向营盘老匠人讨教百艺行里敲盏立诺的由来。",
+          "帮荣映岸分发春分雀舌新茶与梅花糕，听各域手艺人闲聊彼此家乡的节气风俗。"
+        ],
+        "consequence": "参与敲盏见证可获荣映岸赠予一包春分雀舌茶，并顺势衔接四海云驿红木首单帖的跨界托付。",
+        "drift": "若旅人未入彩篷，几位年轻工匠照旧领到荐笺欢喜离去，春分雅集在夕阳下伴着茶香圆满散场。",
+        "portals": [
+          "百艺巡回营盘彩篷里传出清脆敲盏声，荣映岸正戴着玄铜护腕主持春分茶聚。",
+          "几名年轻匠人捧着荐笺笑逐颜开，说起要去办四海云驿红木首单帖。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_05",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺营盘敲盏约首单",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "营盘春分敲盏茶聚",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "荣映岸荐红木首单",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_03",
+      "title": "悬锚云台稳息秋分茶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_06",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "秋分云海翻涌，云舟高空悬锚补给台设起避风茶席，韩牧之分赠悬锚稳息护丹丸替晕云乘客定气，并谈及九绝境中层寄囊归信木龛。",
+      "content_core": "秋分时节高空云气翻滚，云舟高空悬锚补给台迎风悬在苍茫云海之上，木栏外满眼都是金红晚霞。由于高空风压骤变，几名头一回乘远航云舟的凡俗商旅与年轻修士刚下跳板便面色微白、气机浮动。值守补给台的韩牧之早有准备，在避风木亭里烧好一壶温热的桂花陈皮茶，又从瓷瓶里倒出几粒圆润清香的悬锚稳息护丹丸，一人分了一粒配茶温服。药丸入口化作温和暖流沉入丹田，不过片刻，众人耳鸣晕眩便消散无踪，纷纷围着木栏赞叹云海秋色。韩牧之靠着栏杆笑盈盈地给大伙续茶，顺手从补给台暗格里捧出一只沉甸甸的香柏旧囊，说是早年同窗托他转寄的家书，并聊起九绝境中层寄囊归信木龛的暖心旧规：远行之人把一时带不走的心爱之物或家信寄在柏木龛中，自有热心同道顺路代为捎回家门。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋分傍晚登临云舟高空悬锚补给台，闻见桂花陈皮茶香、见韩牧之在避风亭分药安抚乘客时触发。",
+        "beats": [
+          "秋分高空风压起伏，初乘云舟的旅人略感气浮晕眩，韩牧之及时奉上桂花茶与悬锚稳息护丹丸。",
+          "众人服丹定息后围坐亭中赏云海晚霞，气氛由局促转为融洽温暖。",
+          "韩牧之取出珍藏的香柏寄囊，细说九绝境中层寄囊归信木龛代传家书的同道佳话。"
+        ],
+        "choices": [
+          "帮韩牧之给亭中晕云乘客逐一端茶送水，再同尝一粒悬锚稳息护丹丸体会高空稳息之妙。",
+          "细问九绝境中层寄囊归信木龛的存取规矩与柏木防潮法门，记下顺路捎信的善缘去处。",
+          "倚在云台木栏边共赏秋分金红云海，听韩牧之讲述多年值守高空悬锚台的静夜见闻。"
+        ],
+        "consequence": "帮手照料乘客可得韩牧之赠予两粒悬锚稳息护丹丸，并解锁九绝境中层寄囊归信木龛的寄信线索。",
+        "drift": "若旅人只在甲板远眺未进避风亭，乘客们服过丹丸后安然登舟续行，秋分茶席在暮色里平静收拢。",
+        "portals": [
+          "高空悬锚补给台避风亭飘出桂花陈皮香，韩牧之正分赠稳息护丹丸。",
+          "云台乘客喝暖茶聊起九绝境中层有座寄囊归信木龛，专替远行人传家书。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_06",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "悬锚云台稳息秋分茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "悬锚补给台秋分茶聚",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "韩牧之赠稳息丹",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_04",
+      "title": "关市货栈艾符夜茶话",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_07",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "小雪夜五域关市货栈验税坊收秤休市，司空衔蝉煮起红枣生姜茶并分赠枕角艾霜安眠符，为新入世旅人细讲百态入世行囊与风华新席引路。",
+      "content_core": "小雪之夜，五域关市货栈验税坊卸下白日里繁忙的木牌与大秤，院中炭盆烧得通红。几名头回出远门的年轻旅人与脚夫刚办完通关文牒，窝在廊下棉帘后头，又兴奋又因陌生旅途而睡不踏实。司空衔蝉正好在坊内小憩，见众人眼底带着倦意却睁着眼数椽子，便亲自提来一壶滚烫的红枣生姜茶，又从绣囊里取出几张叠得方方正正的枕角艾霜安眠符，一人枕边放了一张。淡雅艾草清香混着姜枣暖甜在廊间散开，紧绷的心弦顿时松快下来。司空衔蝉盘膝坐在毡垫上，与大伙话起家常，问起每人离家时行囊里最舍不得放下的旧物。聊到兴头上，她笑着翻开一本手抄小册，说起五域之间历来有百态入世行囊与风华新席引路的雅集传统，无论出身农桑、商贾还是小门派，只要守着一份热忱入世，总能在新席上找到志趣相投的知己。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "小雪夜宿五域关市货栈验税坊，闻见艾草清香与红枣姜茶甜气从棉帘暖廊飘出时触发。",
+        "beats": [
+          "验税坊收市后寒意渐重，初出远门的年轻旅人难眠，司空衔蝉奉上热姜枣茶暖身。",
+          "她逐一分赠枕角艾霜安眠符，艾香袅袅间众人敞开心扉，谈起各自离乡行囊里的心爱旧物。",
+          "司空衔蝉顺势讲述百态入世行囊与风华新席引路的暖心佳话，为初入五域的旅人点亮前路兴致。"
+        ],
+        "choices": [
+          "捧着热姜枣茶讲出自己行囊里珍藏的故乡小物，与廊下众人共度一场暖融融的小雪夜话。",
+          "收好枕角艾霜安眠符并请教画制艾霜符的宁神诀窍，留待日后露宿荒野时护住好眠。",
+          "细翻司空衔蝉的手抄引路小册，向她打听百态入世行囊与风华新席引路的下一场雅集去处。"
+        ],
+        "consequence": "参与小雪夜话可得两张枕角艾霜安眠符，并自然引出百态入世行囊与风华新席引路的开篇契机。",
+        "drift": "若旅人径自回房歇息，廊下年轻人们喝完姜茶枕着艾符一夜安睡到天明，次日踏雪出发精神饱满。",
+        "portals": [
+          "关市验税坊夜里收了大秤，棉帘廊下飘着红枣姜茶与艾草安眠符的暖香。",
+          "司空衔蝉在炭盆边与远行新人夜话，说起百态入世行囊与风华新席引路。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_07",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "关市货栈艾符夜茶话",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "验税坊小雪艾符夜话",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "司空衔蝉赠安眠符",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_05",
+      "title": "雄关夜泊霜菁论总规",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_08",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "冬至夜通天雄关夜泊茶酒市灯火暖融，程远山煨起四域霜甜青蔓菁暖锅款待过关同道，席间详述九大秘境三层准入与护行总规。",
+      "content_core": "冬至夜寒风掠过雄关城垛，城下通天雄关夜泊茶酒市却灯笼成串、热气腾腾。老镖头出身的程远山包下茶肆临窗的八仙桌，桌上泥炉咕嘟炖着一锅清亮鲜甜的四域霜甜青蔓菁排骨汤，旁边温着两壶低度黄酒与一壶焙火乌龙。这夜不少准备开春探访秘境的年轻修士都在酒市歇脚，程远山见大家对秘境深浅心里没底，索性敲敲桌沿邀周遭有缘人同吃冬至暖锅。几碗热汤下肚，众人寒意尽消。程远山一边给每人夹块炖得绵软透甜的青蔓菁，一边不紧不慢讲起九大秘境三层准入与护行总规：外层重在观风认路，中层讲究量力而行、照看同行同伴，至于深层更不可孤身逞强。话虽平实，字字都是他走南闯北攒下的保命经验，听得满桌旅人频频点头。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "冬至夜走进通天雄关夜泊茶酒市，闻见青蔓菁暖锅鲜香、听见程远山邀客共叙秘境规矩时触发。",
+        "beats": [
+          "冬至夜寒，程远山在雄关茶酒市煨起四域霜甜青蔓菁暖锅，热情招呼过关旅人同桌驱寒。",
+          "席间年轻修士打听秘境深浅忌讳，程远山以茶代酒，条分缕析讲明九大秘境三层准入与护行总规。",
+          "酒市更鼓轻响，众人记下护行要点，约定来春结伴入境彼此照应。"
+        ],
+        "choices": [
+          "入座添碗热腾腾的青蔓菁暖汤，认真记下程远山讲解的九大秘境三层准入与护行总规。",
+          "替程远山给满桌过关同道斟满焙火乌龙，顺便请教他在雄关夜泊押货护行的老道心得。",
+          "掏出随身干果蜜饯添作冬至下茶小菜，与邻座旅人互通姓名，约定开春同游秘境。"
+        ],
+        "consequence": "共饮冬至暖锅可得一份手抄秘境护行简目，并透彻掌握九大秘境三层准入与护行总规。",
+        "drift": "若旅人只在市口买碗面条便走，程远山照旧把护行规矩讲给同桌后生听，茶酒市灯火暖到子夜方歇。",
+        "portals": [
+          "通天雄关夜泊茶酒市灯笼高挂，程远山正摆着青蔓菁暖锅请过路人喝冬至汤。",
+          "茶酒市窗边围满年轻旅人，都在听程远山细讲九大秘境三层护行总规。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_08",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "雄关夜泊霜菁论总规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雄关冬至暖锅论秘境",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "程远山讲护行总规",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_06",
+      "title": "界碑古祠银铃寄花茶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_09",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "谷雨晴日界碑古祠行脚寄信驿花香四溢，叶花篮挎竹篮分送新窨茉莉花茶并轻摇渡口映影玄银分铃，牵出骆千颜初逢奇遇的雅集讯息。",
+      "content_core": "谷雨刚过，界碑古祠行脚寄信驿檐下的老槐树冒出嫩绿新芽，往来寄信的行脚客常在此歇脚喝口免费大碗茶。叶花篮挽着一只编得细密精致的双层竹篮踏进驿院，篮里装着刚窨好的谷雨茉莉花茶，篮柄上系着一枚亮润小巧的渡口映影玄银分铃。她每走到石桌边给行脚客续上一撮香茶，竹篮晃动间银铃便发出清清亮亮的一声轻响，连带着水面茶影都微微荡漾。院中驿丞笑着打趣，说她今日怎么多带了一盏素瓷新杯，叶花篮眨眨眼压低声音道，方才在渡口听见另一半玄银分铃遥遥应声，算日子正是那位爱赏百花、擅易千面的骆千颜途经界碑古祠的时节。她邀路过歇脚的旅人同饮谷雨花茶，若是也带了新鲜野花或趣闻旧信，不妨一道在古祠石阶边候着这场难得的谷雨初逢。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "谷雨晴日步入界碑古祠行脚寄信驿，听见清越玄银铃响、闻见新窨茉莉花茶香气时触发。",
+        "beats": [
+          "叶花篮提竹篮到寄信驿分赠谷雨茉莉花茶，篮柄所系渡口映影玄银分铃随步清鸣。",
+          "分铃忽然无风轻颤，叶花篮笑言另一枚子铃已近古祠渡口，预示骆千颜将至。",
+          "她斟满素瓷花茶邀旅人同坐古槐石阶，静候即将展开的骆千颜初逢奇遇。"
+        ],
+        "choices": [
+          "接过谷雨茉莉花茶细品花香，陪叶花篮坐在老槐树下静候玄银分铃映影而来的故人。",
+          "帮叶花篮整理寄信驿案头零散的家书信封，并听她细说渡口映影玄银分铃双铃互应的趣闻。",
+          "在驿院石阶旁折一枝沾露槐花插进素瓷瓶，以节气小礼迎接即将登阶的骆千颜。"
+        ],
+        "consequence": "品茶折花可获叶花篮赠予一包谷雨茉莉香茶，并顺理成章触发骆千颜初逢奇遇。",
+        "drift": "若旅人寄完信便匆匆赶路，叶花篮会独自在槐树下泡好新茶，午后与如约而至的骆千颜笑谈半日。",
+        "portals": [
+          "界碑古祠寄信驿飘满谷雨茉莉花茶香，叶花篮竹篮上的玄银分铃叮当作响。",
+          "驿院老槐树下多摆了一只素瓷茶杯，叶花篮说今日有位难得的妙人要路过古祠。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_09",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "界碑古祠银铃寄花茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古祠寄信驿谷雨花茶",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "叶花篮摇玄银分铃",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_07",
+      "title": "天河换津青橘清明茶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_10",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 78,
+      "realm_visibility": 0,
+      "summary_compact": "清明微雨洒过天河水陆换舟转运津，司空衔蝉在渡口茶棚以千帆定晕青橘丹配明前茶款待换船客，谈及九绝境中层照心界碑与托返灵潮。",
+      "content_core": "清明细雨如丝，天河水陆换舟转运津上千帆往来，水汽里混着湿润杨柳清气。许多刚走完陆路又要换乘江船的旅人在渡口茶棚躲雨歇脚，有几位不惯水波摇晃的少年捧着茶碗直皱眉。司空衔蝉撑着素面油纸伞走进茶棚，解开随身青瓷小盒，取出几枚散发清爽柑橘芳气的千帆定晕青橘丹分给众人含服，又请茶博士添上刚采的明前龙井。青橘清凉甘润，伴着温热新茶滑入喉间，江面微潮带来的闷倦顿时烟消云散。雨声淅沥里，众人围着茶棚竹桌闲话清明踏青与远游心愿。司空衔蝉望着江面缓缓回涌的春潮，轻声提起九绝境中层照心界碑与托返灵潮的温柔设计：照心碑从不苛责旅人疲惫退步，只要心神动摇，灵潮便会稳稳托着人平安返程，就像这渡口总为倦客备好一盏定神热茶。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清明微雨时在天河水陆换舟转运津茶棚避雨，闻见清爽青橘丹香与明前茶气时触发。",
+        "beats": [
+          "清明细雨绵绵，换舟茶棚里不少初乘江船的旅人微感晕浪，司空衔蝉分赠千帆定晕青橘丹。",
+          "青橘丹清香配明前热茶令满棚人神清气爽，众人临江听雨，闲聊各自远行初衷。",
+          "司空衔蝉借春江回潮之景，细讲九绝境中层照心界碑与托返灵潮宽厚护人的真意。"
+        ],
+        "choices": [
+          "含服一枚千帆定晕青橘丹并细品明前茶，向司空衔蝉请教清明时节照心界碑灵潮的起伏规律。",
+          "帮茶博士给躲雨的船客续水添茶，听江湖同道分享五域渡口各不相同的清明习俗。",
+          "替身旁初次坐船的少年递上一把干帕子，约定待雨歇后同乘顺风渡船过天河。"
+        ],
+        "consequence": "参与清明茶聚可得两枚千帆定晕青橘丹，并深入理解九绝境中层照心界碑与托返灵潮的保底托返机制。",
+        "drift": "若旅人冒雨直接登船，茶棚众人喝罢明前茶在雨歇时各自启程，春江渡口留下一段温润茶缘。",
+        "portals": [
+          "天河换舟转运津茶棚飘出青橘与明前茶香，司空衔蝉正替换船客定晕解乏。",
+          "躲雨茶客临江闲谈，听说九绝境中层照心界碑的托返灵潮最懂得护惜倦客。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_10",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "天河换津青橘清明茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天河转运津清明茶棚",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青橘丹定晕话照心",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_08",
+      "title": "灯津船坞沉香息锋茶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_11",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "立夏夜雨将至，灯津跨界云帆修船坞内正魔两派船客因争借修帆位起口角，束斗笠燃起息锋对茶青沉线香邀众人对茶消气，并讲起山洪夜正魔共修古石桥旧事。",
+      "content_core": "立夏傍晚乌云压低，灯津跨界云帆修船坞里灯火通明。两支分属正道商盟与魔道散船的云帆同时赶在暴雨前抢修主帆，双方船头伙计因谁先占用南坞龙门架吵得面红耳赤，气氛眼看就要僵住。一直在坞角编草席的束斗笠摘下宽檐竹笠，慢悠悠端出两壶滚烫的立夏七家茶，又在木案正中插上一支息锋对茶青沉线香。青沉香烟细直清冷，轻轻散开在喧闹船坞里，把双方心头那股焦躁火气压下去大半。束斗笠笑呵呵招呼两边管事坐下各喝三杯凉茶，顺口聊起早年山洪夜正魔共修古石桥的旧闻：那天暴雨比今夜急十倍，正魔两道修士照样并肩扛石护桥，没分过半点彼此。两方管事听完相视失笑，当下爽快商定合用龙门架、两船伙计互相搭手，赶在暴雨倾盆前把两张云帆一齐修妥。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "立夏雨前步入灯津跨界云帆修船坞，见两船船客争执不休、束斗笠点香奉茶劝和时触发。",
+        "beats": [
+          "暴雨将至，正魔两船抢占南坞龙门架起争执，束斗笠点燃息锋对茶青沉线香邀众人落座喝茶。",
+          "清冷沉香平息火气，束斗笠娓娓讲出山洪夜正魔共修古石桥的同舟往事。",
+          "两船管事听罢释然握手，商定合用机架互帮互助，邀在场旅人共饮立夏七家茶。"
+        ],
+        "choices": [
+          "端起茶壶替两船管事各斟满一杯立夏七家茶，顺势附和合用龙门架的折中妙法。",
+          "细细品味息锋对茶青沉线香的静心之效，向束斗笠打听山洪夜正魔共修古石桥的经过。",
+          "挽袖加入两船伙计一起拉紧帆索修补破帆，体验正魔散船难得的同心烟火气。"
+        ],
+        "consequence": "帮手劝和或补帆可得束斗笠赠予两支息锋对茶青沉线香，并解锁山洪夜正魔共修古石桥见闻。",
+        "drift": "若旅人只在坞外避雨观望，束斗笠凭一壶茶与一炷香照样化解争端，两船合力在雨前安稳收工。",
+        "portals": [
+          "灯津修船坞里飘起清冷青沉线香，束斗笠正邀争船位的两家管事坐下喝立夏茶。",
+          "船坞伙计合修云帆时聊起，当年山洪夜正魔修士曾并肩修过一座古石桥。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_11",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "灯津船坞沉香息锋茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灯津坞立夏对茶劝和",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "束斗笠燃青沉息锋香",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_57_09",
+      "title": "勘校司坊霜茶听莲音",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_12",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "寒露夜迷雾海航图勘校司坊小聚校图，井康斋以四域霜甜青蔓菁清炖素羹待客，闲弹玉磬间引出昆仑青莲台中层听音问志廊的雅致试音。",
+      "content_core": "寒露微凉，迷雾海航图勘校司坊的灯火却亮得格外温润。长案上铺满刚勘校完毕的各域海路草图，几位连日伏案的画师与航手总算得空办一场寒露小聚。司坊主簿井康斋笑着端出一只白瓷炖盅，里头是用四域霜甜青蔓菁配干香菇慢火煨出的清甜素羹，每人盛上一小碗，喝得眉眼舒展。饭后净手焚香，井康斋从书架顶层请出一枚巴掌大的青玉小磬，轻敲三下，清越余音在满室墨香里缓缓回荡。他见旅人听得出神，便含笑问道能否辨出刚才三声磬音里哪一声最静、哪一声最远。原来这是他年轻时游历昆仑青莲台中层听音问志廊学来的雅戏：廊中悬着百枚玉磬，不考修为高低，只借钟磬清音照见游人心底最想守住的那份志趣。若旅人答得坦诚有趣，井康斋便欣然赠出一份青莲台听音手记。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "寒露夜晚行经迷雾海航图勘校司坊，闻见清甜素羹香并听见室内清越玉磬轻鸣时触发。",
+        "beats": [
+          "航图勘校告一段落，井康斋在司坊以四域霜甜青蔓菁素羹款待同僚与过访旅人。",
+          "小聚余兴，井康斋轻敲青玉小磬考校众人听音辨静之趣，满室墨香与磬韵交融。",
+          "听罢旅人坦诚对答，井康斋道出昆仑青莲台中层听音问志廊以音照志的雅致旧闻。"
+        ],
+        "choices": [
+          "细听三声青玉磬韵，坦诚说出自己心里最中意的那一记余音与平生逍遥之志。",
+          "向井康斋讨教四域霜甜青蔓菁素羹解乏明目的炖法，并帮画师们收卷整理勘校海图。",
+          "细读井康斋珍藏的听音手记，记下昆仑青莲台中层听音问志廊的节气试音规矩。"
+        ],
+        "consequence": "坦诚论音可获井康斋赠予青莲台听音手记抄本，并解锁昆仑青莲台中层听音问志廊的雅致机缘。",
+        "drift": "若旅人只在窗外聆听片刻离去，司坊画师们在清脆磬声与暖羹香气中惬意散席，次日继续校绘新图。",
+        "portals": [
+          "迷雾海航图勘校司坊寒露夜亮着暖灯，室内飘出青蔓菁素羹香与清越玉磬声。",
+          "司坊主簿井康斋轻敲青玉磬，说起昆仑青莲台中层听音问志廊的百磬雅集。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_12",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "勘校司坊霜茶听莲音",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "勘校司坊寒露玉磬聚",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "井康斋敲磬话青莲台",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_01",
+      "title": "云道客栈街椒香拼车夜约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_13",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "雾锁云道客栈街，几队散修因马车超载难成行，司空衔蝉支起椒油小锅请人拼车分担盘缠，顺口说起听尘问我坪近来风向。",
+      "content_core": "深秋薄暮，云道散修借宿客栈街石板返潮，檐下灯笼被山风吹得摇晃。三名刚从南岭贩药出来的年轻散修蹲在长廊阶上犯愁，他们租下的木轮灵车折了半边车辕，余下盘缠只够单人搭便车，却又不肯丢下满筐晒干的五域青红椒实。廊尾茶摊旁，司空衔蝉正借店家的泥炉焙炒新收的青红椒，麻香混着陈醋热气顺风飘出半条街。他听见几人盘算着连夜徒步赶路，便端出一碟椒香烤饼递过去，笑言自己明晨也要雇一辆双轴云厢北上，正好缺几个识得夜路暗桩的同行搭手照看货箱。围炉歇脚的赶车老把式闻言也凑过来，答应只要大伙分摊草料钱并轮流守夜，便连夜把断辕换成备用的铁梨木轴。谈笑间，司空衔蝉用竹签在桌面划出几道山岭折线，顺嘴提醒众人途中须绕开风口碎石坡，若有人日后有缘踏足九绝境中层听尘问我坪，切记带上一小包热椒油驱寒定神，客栈小院一时暖意融融。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋暮雾气漫过云道散修借宿客栈街时，闻见泥炉炒椒的辛香并听见廊下散修商量拼车修辕的喧声。",
+        "beats": [
+          "三名贩药散修守着半折木轮车一筹莫展，满筐五域青红椒实受不得夜露回潮，几人正犹豫要不要低价脱手。",
+          "司空衔蝉端来温热的椒香烤饼破冰，提出合租双轴云厢分担车资，换取几人沿途帮着照应货箱与守夜。",
+          "老车把式拎来备用铁梨木轴与桐油麻绳，客栈院中几盏风灯陆续亮起，众人围炉核对明晨启程的歇脚驿站。"
+        ],
+        "choices": [
+          "凑份子加入司空衔蝉的拼车小队，帮忙用油布封好青红椒筐并认领后半夜的哨位。",
+          "替老车把式掌灯扶稳车辕，趁着修车空档向司空衔蝉请教云道暗桩与听尘问我坪的旧闻。",
+          "掏出随身干粮换两包刚焙好的青红椒实，只陪众人喝完这壶热茶便自行按原路出发。"
+        ],
+        "consequence": "同行搭手者可稳妥通过秋雾云道并获赠一小罐秘制青红椒油，还能从司空衔蝉口中得知九绝境中层听尘问我坪的避风捷径。",
+        "drift": "若旅人未曾停步，司空衔蝉仍会与三名散修合租云厢顺利启程，三日后客栈街口多出一块手写拼车告示牌，专供过路散修搭伴分账。",
+        "portals": [
+          "客栈街廊下飘来炒青红椒的香味，好像有人在招呼散修合租北上的双轴云厢。",
+          "老车把式正提着铁梨木车轴往茶摊走，说是司空衔蝉攒了个互助结伴的车队。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_13",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "云道客栈街椒香拼车夜约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "云道拼车夜约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "客栈街椒香拼车",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_02",
+      "title": "沐尘馆灵泉换防传薪托付",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_14",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "雄关灵泉沐尘歇脚馆雾气氤氲，糜映秋替受伤镖师暂管三脉护器传薪交接令，邀热心同路人一道护送箱笼过关并引荐考徒机缘。",
+      "content_core": "午后山风卷着细雪掠过雄关，灵泉沐尘歇脚馆的竹帘后却蒸腾着温热泉气。押送古器修补件的镖队刚入关口，领队老镖师在冰坡扭伤了脚踝，正泡在暖池里敷药发愁。坐在廊边擦拭铜壶的糜映秋看在眼里，主动接过对方怀里用青布层层裹紧的三脉护器传薪交接令，验过封蜡火漆后，提议由自己先带两箱轻便备件赶往下一处关驿报信。只是关外石阶湿滑，单凭她一人既要提灯照路又要护紧令符难免顾此失彼。歇脚馆掌柜热心煮了一大锅姜枣茶，招呼堂内正打算出关的散修们凑近商量。糜映秋性子爽利，直言不白用人手，只要有人愿陪她走完这三十里雪坡护送交接令入库，不仅管够沿途热食茶水，还能把一位爱在关外借灶考徒的百艺行脚师近况一并相告。池边热气缓缓散开，几双烤暖的手先后伸向了案上的油布行囊。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雪天步入雄关灵泉沐尘歇脚馆暖身时，听见老镖师叹气托付箱笼，见糜映秋正核验一枚青布裹着的铜令。",
+        "beats": [
+          "老镖师在关前冰坡扭伤脚踝无法连夜赶路，怀中三脉护器传薪交接令却须在明午之前交到关外器坊。",
+          "糜映秋验明封蜡无损，主动揽下代送轻箱与令符的活计，并在堂内张罗寻觅熟路的散修结伴护航。",
+          "掌柜端出滚烫姜枣茶招待愿意搭手的人，糜映秋细数沿途冰阶险处，约定天亮前分班提灯开路。"
+        ],
+        "choices": [
+          "接过轻箱与防滑草鞋，陪糜映秋一道踩雪出关，稳妥送交三脉护器传薪交接令。",
+          "先帮老镖师重缠夹板并留在歇脚馆看守余下重货，换取镖队留下的关道避风手绘图。",
+          "帮着核对箱笼封蜡清单并指明近道，婉拒同行只收一碗热姜枣茶暖身。"
+        ],
+        "consequence": "护送成行者可得器坊记账人情与一盒防滑松脂膏，糜映秋还会顺道点明百艺行脚师借灶考徒的落脚客栈。",
+        "drift": "若无人应声同行，糜映秋会雇来馆中两名挑夫顶风送令，虽延误半个时辰仍保箱笼无虞，老镖师养好伤后特地在馆柱刻下谢词。",
+        "portals": [
+          "沐尘歇脚馆里弥漫着姜枣茶香，糜映秋正找同路散修帮忙护送一枚交接令出关。",
+          "泡在灵泉池边的老镖师直夸糜映秋仗义，说这趟短差还能换来行脚匠师的引荐。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_14",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "沐尘馆灵泉换防传薪托付",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沐尘馆传薪托付",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "灵泉换防护令",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_03",
+      "title": "归帆茶酒棚夜渡分丹合船",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_15",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "极海归帆散修茶酒棚外潮雾渐起，虞清商拿出木鸢醒目明神片分赠守夜船客，撮合两拨赶路散修合租一艘快艇共渡暗礁海域。",
+      "content_core": "暮色压低极海潮线，归帆散修茶酒棚的苇席帘被咸湿海风拍得啪啪作响。棚内炭炉上煨着海带老鸭汤，两拨急着在涨潮前离岸的散修却各占一桌僵持着。东桌是赶去收珊瑚的采珠客，西桌是背着书箱的游方画师，两拨人都嫌包船太贵，偏又各自顾忌夜雾里掌舵犯困。虞清商坐在靠窗高凳上慢条斯理地剥着盐水花生，见状轻叩桌面，从袖中取出一只青漆小匣，里头码着十几枚散发清凉草木气的木鸢醒目明神片。她笑着把匣子推到两桌中间，说自己也要搭船过外滩，只要大家合租棚主那艘吃水浅的快艇，这匣提神丹片全数均分，轮班看风向绝不会打盹。棚主听罢乐得拢袖添柴，当场免去一成船租，还送了一坛驱寒姜酒。酒温渐起，两桌人顺势并作一桌核对潮表，虞清商则低声提起极海远潮与九绝境深界折返铜磬柱的钟鸣呼应，听得满棚旅人频频点头。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "涨潮前走进极海归帆散修茶酒棚躲雾，闻见老鸭汤热气与草木清香，见虞清商正调停两拨想合船的散修。",
+        "beats": [
+          "采珠客与游方画师各自盘算船资，因怕夜航大雾里乏力误触暗礁而迟迟不敢拼船启航。",
+          "虞清商亮出青漆匣里的木鸢醒目明神片，主动提议三方合租浅水快艇并按时辰轮值瞭望。",
+          "茶酒棚主顺势让利一成船租并添上一坛热姜酒，众人并桌画下礁石水文图，气氛顿见熟络。"
+        ],
+        "choices": [
+          "入伙分摊船资并领两枚木鸢醒目明神片，负责在船头执灯辨认潮雾中的浮标。",
+          "替画师稳固防水油布书箱，顺道听虞清商细讲极海暗潮与折返铜磬柱的听音诀窍。",
+          "只向棚主要一碗海带老鸭汤暖胃，将自己熟知的近岸礁位写在草纸上赠予船队后告辞。"
+        ],
+        "consequence": "随船夜渡者可平顺抵达对岸码头并得余下两枚木鸢醒目明神片，同时记下九绝境深界折返铜磬柱的辨位口诀。",
+        "drift": "若旅人未曾入伙，虞清商仍会带着两拨散修在子时前稳妥抵岸，次日茶酒棚挂出合船轮值木牌，成为过海散修的惯例。",
+        "portals": [
+          "归帆茶酒棚里有人拿明神片招揽拼船夜渡，棚主还大方免了一成船钱。",
+          "虞清商正摊开海图找懂潮水的散修搭伙，说是赶在满潮前就能过礁。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_15",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "归帆茶酒棚夜渡分丹合船",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "茶酒棚夜渡合船",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "归帆棚分丹拼船",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_04",
+      "title": "药带古祠云道嗅潮护药队",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "四圣神山药带古祠云道突发山岚返潮，司空衔蝉借出素玉嗅潮护货蛊帮药农排查受潮药包，顺势引出四海云驿红木首单帖的商路。",
+      "content_core": "清晨山岚沿四圣神山药带古祠云道漫卷，青石阶渗出细密水珠。几名背着竹篓的山民药农刚歇在古祠廊下，便察觉最底层的灵草包散发微弱闷气，担心半月辛劳全要毁在湿气里。恰巧巡路至此的司空衔蝉停下脚步，从腰间解下一只温润小玉瓶，轻轻放出几只莹白细小的素玉嗅潮护货蛊。小蛊伏在竹篓边沿轻颤触须，很快便准确停在三处封口松动的油纸包上。药农们喜出望外，连忙拆包摊在古祠暖风口翻晒，司空衔蝉也挽起袖口帮忙递换干爽桑皮纸。趁着日头渐高、药香四散，他一面教药农怎么用防潮草木灰垫底，一面掏出一张朱漆边纹的契单样本，说起四海云驿近来正收山中鲜药并开出红木首单帖，若大伙肯结伴护送这批干药下山交驿，既能免去层层牙行抽成，也能给山道往来的散修留一份稳妥脚力钱。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "晨雾笼罩四圣神山药带古祠云道时，见药农围着竹篓焦急翻找，司空衔蝉正捧着小玉瓶放蛊查潮。",
+        "beats": [
+          "突如其来的山岚湿气渗进药农竹篓，若不及时挑出受潮药包，整批山货下山前便会捂坏变质。",
+          "司空衔蝉放出素玉嗅潮护货蛊逐篓查验，很快标出三包松口药材，带头借古祠穿堂暖风抢晒换纸。",
+          "药农们见药材保住欢喜道谢，司空衔蝉顺势说起四海云驿收药规矩，邀在场散修帮着护药下山。"
+        ],
+        "choices": [
+          "帮药农一起翻晒药材并换上干爽桑皮纸，随后结伴护送药篓直赴山脚四海云驿。",
+          "留心观察素玉嗅潮护货蛊的辨潮习性，向司空衔蝉请教商道防潮封箱的实用诀窍。",
+          "赠予药农几张自备的防湿油纸，听完云驿红木首单帖的门道后继续独行入山。"
+        ],
+        "consequence": "护药入驿者可得山民赠予的鲜晒安神草包与一份云驿脚力酬金，并顺理成章接上四海云驿红木首单帖的委托线索。",
+        "drift": "若旅人匆匆走过，司空衔蝉会亲手帮药农重封药篓并引路下山，自那以后古祠石柱下常备一筐干爽草木灰供过路商队取用。",
+        "portals": [
+          "药带古祠廊下摊满了翻晒的灵草，司空衔蝉正用白玉小蛊替山民查验受潮货包。",
+          "山道上有药农逢人便夸四海云驿公道，听说凑齐护药同行的人手就能领首单帖。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.four_realm_passes_markets",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "药带古祠云道嗅潮护药队",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古祠云道嗅潮护药",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "药带云道护货蛊",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_05",
+      "title": "天河主渡灵舟共炊椒汤局",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.four_seas_postroad_stele_pavilions",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "四大天河主渡突遇横风停航，姜明月在候渡棚架起铜锅以五域青红椒实煮暖身汤，邀素不相识的散修拼桌守航并分享昆仑云线避风旧识。",
+      "content_core": "横江大风骤起，四大天河主渡的红灯旗高高挂起，原定午时开闸的灵舟只好泊在防波堤内暂候风息。候渡木棚下挤满天南海北的旅人，有人抱着包袱瑟缩，有人急着赶集频频张望水面。姜明月背着半旧藤箱靠在木柱旁，见棚角有船家留下的闲置石灶，便掏出几把晒得油亮的五域青红椒实，又向渡口老翁换来两条活鲫鱼与半块老姜，利落地架锅烧水。不多时，辛香浓郁的椒姜鱼汤咕嘟作响，满棚寒意顿时散去大半。姜明月大方招呼左右散修自带碗筷来分汤，换大伙轮流去堤口看风旗、互相照看行李。喝暖了身子的商旅与剑客渐渐打开话匣，有人讲起河上游水寨的市集趣事，姜明月则拨着炭火，细细说起自己早年行经昆仑青莲台云线避风石寮时借火烤饼的往事，连船老大都端着粗瓷碗蹲在灶边听得入神。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "天河主渡因横风挂起红灯旗停航时，在候渡木棚闻见浓烈椒姜鱼汤香，见姜明月正招呼旅人围灶取暖。",
+        "beats": [
+          "横江大风令灵舟暂缓开航，候渡棚里各路散修被江风吹得手脚冰凉，神色焦躁。",
+          "姜明月借船家石灶烹起五域青红椒实鲫鱼汤，邀众人以照看行李和轮看风旗换一碗热汤。",
+          "一锅热汤融化了陌路隔阂，众人围灶交换水陆见闻，姜明月顺势谈起昆仑云线避风石寮的留火规矩。"
+        ],
+        "choices": [
+          "主动替大伙去防波堤口盯守风旗变化，回来分喝一碗滚烫椒姜鱼汤并结识姜明月。",
+          "掏出随身干饼切块下锅同煮，顺道向姜明月细问昆仑青莲台云线避风石寮的落脚方位。",
+          "帮船老大紧固渡口缆绳防风，谢过姜明月的好意，只讨一小包青红椒实留作路上驱寒。"
+        ],
+        "consequence": "围灶互助者开航时可获船老大优先安排避风舱位，并记下昆仑青莲台云线避风石寮的辨路记号。",
+        "drift": "若旅人径自回舱歇息，姜明月仍会请满棚散修喝完这锅热汤，风息开航后渡口棚角多了一块木牌，写着停航共灶柴火自取。",
+        "portals": [
+          "天河主渡挂了停航红旗，候渡棚里有位叫姜明月的姑娘正煮椒姜鱼汤请大伙暖身。",
+          "江风刮得紧，渡口船老大说棚里拼桌喝汤的散修聊得火热，开船时还互相帮衬搬货。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.four_seas_postroad_stele_pavilions",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "天河主渡灵舟共炊椒汤局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "天河主渡共炊椒汤",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "候渡棚椒姜鱼汤",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_06",
+      "title": "通天雄关关市互换行囊约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.four_realm_passes_markets",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "四界通天雄关关市人声鼎沸，储映扇在旧货长街主持散修互换行囊小会，借司空衔蝉随身秘器核验成色，顺手为初入世者指点风华新席门路。",
+      "content_core": "晨光照亮四界通天雄关关城关市的青石长街，茶摊幌子迎风翻飞。长街拐角的白杨树下铺着两块素色粗布，储映扇正摇着一柄细竹骨纸扇，笑吟吟替几位初次远行的散修主持以物易物。有人背着重得压肩的旧铁锅想换轻便干粮袋，有人揣着南方竹编斗笠想换北地厚绒护膝，偏偏彼此摸不准市价，生怕吃亏又不好意思还价。储映扇见状，从袖袋请出暂借来压场的司空衔蝉随身秘器，轻轻一照便验出几件旧器的灵纹完好度与实诚价码，公允得让围观商贩连声称赞。交易落定后，几名原本拘谨的散修索性蹲在树荫下凑起路费，商量结伴同过关外荒原。储映扇合上折扇，顺手送给每位新人一张写满沿途平价客栈的小笺，还笑着点拨众人，若想把手里手艺或见闻换成安身立命的门路，不妨多留意百态入世行囊与风华新席引路的榜文。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "赶早逛四界通天雄关关市时，见白杨树下围着一圈散修以物易物，储映扇正借秘器替众人公平估价。",
+        "beats": [
+          "几名初出远门的散修行囊繁杂且水土不服，想在关市互通有无，却因不熟行情迟迟不敢成交。",
+          "储映扇借来司空衔蝉随身秘器当场验明物件成色，帮大伙公平配平差价，不收半文牙钱。",
+          "换妥行装的散修们相谈甚欢，当场约定结伴出关，储映扇则递上沿途平价客栈清单与风华新席消息。"
+        ],
+        "choices": [
+          "摆出自己多余的随身物件参与互换，换取更趁手的关外护具并认识几位结伴同行的散修。",
+          "帮储映扇整理交换账册并奉上一盏热茶，细听她讲解百态入世行囊与风华新席引路的门道。",
+          "站在树荫下看热闹并顺手修好一名散修崩线的包袱带，收下对方回赠的两枚干果后离去。"
+        ],
+        "consequence": "参与互换者可用闲置旧物换得实惠远行补给，并从储映扇处获得一份详尽的百态入世行囊与风华新席引路讯息。",
+        "drift": "若旅人未曾驻足，储映扇仍会圆满收场并将借来的秘器妥善奉还，每逢初一十五白杨树下便自发聚起散修行囊互换小市。",
+        "portals": [
+          "雄关关市白杨树下正摆散修行囊互换摊，储映扇借了验真秘器帮大伙公允估价。",
+          "听闻在关市换齐行装还能打听到百态入世行囊与风华新席引路的新榜文。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.four_realm_passes_markets",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "通天雄关关市互换行囊约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雄关关市行囊互换",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "白杨树下行囊小会",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_07",
+      "title": "古水府灯津潮信护航约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_chu_wenchao_site",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "沧澜玄冥古水府灯津夜潮急涨，商船舵手旧伤复发难稳舟身，司空衔蝉备出平潮守轮金丹稳境丹应急，并按巡守救援规约组队护船入港。",
+      "content_core": "子夜将近，沧澜玄冥古水府灯津的青石灯柱依次亮起幽蓝浮火，江底暗涌拍击码头发出低沉闷响。一艘满载药材与丝帛的商船刚驶入灯道，老舵手却因连日顶风操舵引动旧疾，气息浮躁险些偏离灯标。守在栈桥亭里的司空衔蝉一眼看出船身摆幅不对，立刻吹响竹哨招呼岸边候渡的几名散修搭把手。小船靠岸后，他先取出一枚温润清香的平潮守轮金丹稳境丹递给老舵手含服稳住内息，又请熟识水性的船工与散修分站船头船尾，依着灯柱节拍合力拉稳牵引麻缆。半炷香功夫，商船稳稳泊入避潮石坞，船主感激不尽，当场搬出两箱热腾腾的糖蒸栗子分给众人压惊。司空衔蝉拍了拍衣袖上的水花，借着灯火把九大秘境潮汐巡守与救援规约里几条实用互助号令念给大伙听，叮嘱夜行水路宁可慢半拍也莫抢暗潮。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夜潮涌入沧澜玄冥古水府灯津时，听见栈桥竹哨急鸣，见商船在灯道里剧烈摇晃，司空衔蝉正招呼岸边散修拉缆相助。",
+        "beats": [
+          "商船入港前老舵手气息不稳，夜潮暗涌推着船身擦向灯柱石基，船上伙计手忙脚乱。",
+          "司空衔蝉迅速递出平潮守轮金丹稳境丹助舵手定神，同时组织岸边散修分段扯住麻缆稳舟。",
+          "商船安稳靠岸后船主奉上热栗子致谢，司空衔蝉顺势讲解夜间水路互救与巡守灯号规约。"
+        ],
+        "choices": [
+          "快步冲上栈桥拽紧牵引麻缆，按灯柱节拍协力把商船稳稳拉入避潮石坞。",
+          "登船扶住老舵手喂服平潮守轮金丹稳境丹，并接手掌舵半刻钟直至靠岸。",
+          "在石阶高处提亮风灯替船头照清暗礁水线，待船停稳后抄录一份救援灯号口诀。"
+        ],
+        "consequence": "参与护航者可得船主赠予的一袋桂花糖栗与渡津免资手牌，还能详细掌握九大秘境潮汐巡守与救援规约的夜航灯语。",
+        "drift": "若旅人未在场，司空衔蝉会与渡口守灯老卒合力稳住商船，此后灯津石亭檐下多悬了一排备用麻缆与铜哨供过客应急。",
+        "portals": [
+          "古水府灯津夜潮正急，司空衔蝉吹响竹哨在栈桥招呼人手帮商船拉缆。",
+          "刚靠岸的商船主正逢人分热栗子，直夸灯津这边守望相助的救援规矩救了大急。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_chu_wenchao_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "古水府灯津潮信护航约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灯津夜潮护航",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "水府灯津拉缆稳舟",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_58_08",
+      "title": "界碑亭骨哨校图结伴行",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.four_seas_postroad_stele_pavilions",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "四海驿道海图界碑亭内海风习习，封映铃对照天河古鲟骨哨引舟谱帮迷路商队重校航线，顺口提起骆千颜近来常在沿海一带走动。",
+      "content_core": "日头偏西，四海驿道海图界碑亭的石桌上摊着三张被海风吹得卷边的旧海图。一支从内陆初次赶往海埠换盐的商队在亭中团团转，他们手里的海图还是十年前的旧刻本，早已对不上近海新起的沙洲。亭角擦拭银铃的封映铃听见领队唉声叹气，便笑着走过来，从革囊里抽出一卷泛黄却字迹清秀的天河古鲟骨哨引舟谱。她先用镇纸压平商队旧图，再拿出炭笔按引舟谱上的声波折线与潮信标注，一笔一划替他们补齐了三处浅滩绕行口，还现场轻吹两声骨哨，示范雾天里怎么靠回音辨别礁岸远近。领队如获至宝，连忙奉上自酿青梅酒，并诚邀封映铃与亭中几位顺路散修搭伙同行，一路管饭管马车。封映铃抿了一口梅酒，眼波流转间顺嘴笑道，前日送货的脚夫还说在海埠那边撞见过骆千颜，若大家脚程快些，说不定还能赶上一场难得的沿海雅集。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "黄昏歇脚于四海驿道海图界碑亭时，听见清越骨哨声，见封映铃正拿炭笔替一支内陆商队修订旧海图。",
+        "beats": [
+          "内陆商队拿着过时十年的旧海图难辨近海沙洲，担心贸然雇船出海误入浅滩。",
+          "封映铃取出天河古鲟骨哨引舟谱逐处校对航线，并吹响骨哨演示听回音辨礁的法门。",
+          "商队领队感激之余备下青梅酒邀众人结伴赶海埠，封映铃则顺口提起骆千颜近来在海埠留踪的消息。"
+        ],
+        "choices": [
+          "帮着按住卷边海图并誊抄一份新校航线，接受商队邀请一路搭伙同赴海埠。",
+          "向封映铃请教天河古鲟骨哨引舟谱的吹奏节拍，顺道打听骆千颜在沿海一带的落脚处。",
+          "替商队检视车轴绑绳并分享一包盐渍话梅，记下新沙洲方位后独自沿驿道前行。"
+        ],
+        "consequence": "搭伙同行者可得一份精准修订的近海手绘图与商队沿途茶饭照应，并借此牵出骆千颜初逢奇遇的行踪线索。",
+        "drift": "若旅人径直离开，封映铃仍会替商队改完海图并送他们一程，次日界碑亭石桌上多了几块压图用的青灰鹅卵石。",
+        "portals": [
+          "海图界碑亭里传来清亮骨哨声，封映铃正帮迷路商队重新标画近海航线。",
+          "听亭里歇脚的脚夫说，跟着那支新校完海图的商队走，或许还能在海埠碰见骆千颜。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.four_seas_postroad_stele_pavilions",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "界碑亭骨哨校图结伴行",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "界碑亭骨哨校图",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "海图亭引舟结伴",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_01",
+      "title": "总航标灯棚灵雀衔椒趣事",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_luo_qianyan_site",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "四圣山河云舟总航标灯棚里，一只贪暖灰羽灵雀叼走检修铜丝换下五域青红椒实，司空衔蝉笑以果干诱回铜丝并提及双灯同试心场。",
+      "content_core": "晨风掠过四圣山河云舟总航标高台，守台灯匠正拧眉翻找一只铜丝小盒，准备修补微微闪暗的偏航浮灯。司空衔蝉端着两碗热豆浆登台探望，忽见灯棚横梁上蹲着一只圆滚滚的灰羽云雀，喙里正叼着那截闪亮的紫铜引丝，爪下却整齐码着五六粒饱满透亮的五域青红椒实。原来这小雀爱在暖灯罩旁筑窝，误把亮晶晶的铜丝当成稀罕筑巢料，还按山禽换物的旧习，叼来自己藏在岩缝里的青红椒实作赔礼。灯匠又急又笑，不敢贸然挥帚惊跑小雀。司空衔蝉从袖中摸出两枚蜜渍杏干放在栏杆上，轻轻学了两声清脆鸟鸣，灰羽云雀歪头端详片刻，果然扑棱棱落下来放下紫铜引丝，叼起杏干欢快飞上云梁。修好浮灯后，司空衔蝉把那几粒品相极佳的青红椒实分了一半给旁观旅人，还笑着聊起九绝境中层双灯同试心场里，同样藏着这般以诚换诚的灵巧机缘。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨登临四圣山河云舟总航标观云时，听见灯匠急寻紫铜引丝，抬头正见灰羽云雀衔着铜丝蹲在横梁上。",
+        "beats": [
+          "偏航浮灯亟待接丝检修，灯匠的紫铜引丝却被爱收集亮物的灰羽云雀叼走，原地只留几粒五域青红椒实。",
+          "司空衔蝉拿出蜜渍杏干并轻吹鸟哨耐心哄诱，小雀果然放下铜丝换走甜果，毫无惊扰。",
+          "浮灯很快修妥重明，司空衔蝉细看小雀留下的野生青红椒实，笑着向同台旅人聊起双灯同试心场。"
+        ],
+        "choices": [
+          "帮灯匠扶稳梯子递上紫铜引丝修好浮灯，顺手收下司空衔蝉分赠的野生青红椒实。",
+          "多放几颗随身坚果在栏杆上结个善缘，听司空衔蝉细说九绝境中层双灯同试心场的趣闻。",
+          "替灰羽云雀在背风檐角垫一小撮软干草，婉拒酬谢只记下航标检修口诀便下台。"
+        ],
+        "consequence": "搭手修灯者可得两粒灵气饱满的野生五域青红椒实与航标顺风签，同时获知九绝境中层双灯同试心场的试心门道。",
+        "drift": "若旅人未曾逗留，司空衔蝉仍会用杏干换回铜丝并帮灯匠接好灯线，此后灰羽云雀隔三岔五便叼来山果放在灯棚窗台。",
+        "portals": [
+          "云舟总航标灯棚里有只灵雀叼走了修灯铜丝，居然还拿青红椒实摆在窗台抵账。",
+          "司空衔蝉正拿蜜渍杏干哄横梁上的灰羽云雀，说是修完浮灯还要请大伙喝热豆浆。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_luo_qianyan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "总航标灯棚灵雀衔椒趣事",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "总航标灵雀衔椒",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "灯棚灵雀换铜丝",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_02",
+      "title": "闻潮别院照纹修牌偶拾灵芽",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_chu_wenchao_site",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "褚闻潮别院花圃阴雨初歇，甄映麦修补裂角的双瓣飞钱照纹验真牌时，竟在旧石槽缝里寻出半株避水灵芽，顺话提起山洪夜共修古石桥旧事。",
+      "content_core": "骤雨初歇，褚闻潮专属别院的青石花圃散着泥土清气。借院中石案修补杂物的甄映麦正对着一枚崩了细角的双瓣飞钱照纹验真牌犯难，这块老牌子缺了半毫暗纹便照不出真假飞钱，可手头偏巧少了一滴能柔润玉缝的草木清露。正低头寻觅间，她忽见石槽排水缝里钻出两片银边翠叶，叶心稳稳托着三粒滚圆水珠，竟是极难遇见的避水润玉芽。甄映麦欢喜不已，小心用竹签挑下两滴叶心露调入细玉粉，借日光一点点把验真牌的细角填平抛光，重新举起照验时，双瓣暗纹果然清亮如初。她顺手把余下半株避水灵芽移进素陶浅盆留给别院花匠照料，又一边擦手一边同来客闲聊，说这手稳当补缝的功夫，还是当年山洪夜正魔共修古石桥时跟着一位老石匠偷师学来的，至今记着那夜桥头滚烫的姜汤味。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雨后拜访褚闻潮专属别院时，见甄映麦蹲在花圃石槽边仔细端详一株银边嫩芽，石案上摆着待修的验真玉牌。",
+        "beats": [
+          "双瓣飞钱照纹验真牌边角崩裂，缺少柔润玉粉的草木清露便难以恢复原本暗纹。",
+          "甄映麦在花圃排水石缝里偶遇避水润玉芽，巧借叶心清露调粉填缝，令古牌重焕清晰光纹。",
+          "移栽灵芽之余，甄映麦回忆起山洪夜正魔共修古石桥时跟老石匠学修石缝的温情旧事。"
+        ],
+        "choices": [
+          "帮甄映麦稳住细铜镜聚光，一同把双瓣飞钱照纹验真牌的裂角抛光复原。",
+          "取来素陶盆与细沙协助移栽避水润玉芽，听她细讲山洪夜正魔共修古石桥的经过。",
+          "借修好的验真牌试照自己随身旧符片，向甄映麦讨教两手日常养玉护器的小窍门。"
+        ],
+        "consequence": "协力修牌者可得甄映麦赠予的一小瓶调剩润玉露，并顺势解锁山洪夜正魔共修古石桥的江湖佳话线索。",
+        "drift": "若旅人未曾介入，甄映麦会独自用叶心露补好验真牌，那盆移栽好的避水润玉芽此后便成了别院雨后赏景的小巧雅物。",
+        "portals": [
+          "褚闻潮别院花圃雨后冒出一株银边灵芽，甄映麦正拿它的叶心露修补验真玉牌。",
+          "听闻甄映麦补玉的手艺源自山洪夜共修古石桥，别院里常有旅人讨教修器法门。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_chu_wenchao_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "闻潮别院照纹修牌偶拾灵芽",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "别院照纹修牌",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "石槽偶拾避水灵芽",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_03",
+      "title": "千颜别院竹廊救狐赠药散",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_luo_qianyan_site",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "骆千颜别院竹廊深处钻进一只前爪刮伤的赤尾灵狐，陶青竹取百脉凝血续骨散轻敷包扎，灵狐衔来旧木牌指向听尘问我坪。",
+      "content_core": "午后竹影筛落骆千颜专属别院的回廊，一阵细微呜咽忽从花窗下的青竹丛里传出。陶青竹放下手里修剪花枝的铜剪，拨开竹叶一看，竟是一只巴掌大的赤尾灵狐蜷在石阶阴凉处，左前爪被荆棘划开一道深口，正警惕地竖着耳朵。陶青竹轻声安抚，并未急着伸手，先回屋端来一碟温羊乳放在台阶边，等小狐小心舔了几口松懈下来，才取出随身常备的百脉凝血续骨散，配着细软棉布替它清创包扎。药粉清凉止痛，赤尾灵狐起初身子紧绷，很快便温顺地把下巴搁在陶青竹袖口打起呼噜。约莫半盏茶后，小狐精神渐复，竟从颈后蓬松绒毛里抖落一枚刻着模糊云纹的旧梨木牌，轻轻推到陶青竹脚边，随即三两步跃上院墙回头望了一眼才钻入竹林。陶青竹拾起木牌拂去草屑，辨出背面小字记着九绝境中层听尘问我坪的旧石亭，不由会心一笑。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "午后经过骆千颜专属别院竹廊时，听见竹丛里传来幼兽呜咽，见陶青竹正端着温羊乳与药包轻步靠近。",
+        "beats": [
+          "一只左前爪被山棘划伤的赤尾灵狐躲进别院竹廊避风，对陌生人满怀戒备。",
+          "陶青竹先以温羊乳缓和戒心，再用百脉凝血续骨散轻手替小狐敷药缠布。",
+          "伤痛缓解的赤尾灵狐留下一枚刻有云纹的旧梨木牌作谢礼，木牌背面暗指听尘问我坪旧亭。"
+        ],
+        "choices": [
+          "轻手帮陶青竹扶住赤尾灵狐的肩背完成包扎，顺便一同辨认旧梨木牌背面的云纹小字。",
+          "去厨房多温一小盏羊乳与软米糕留在竹廊石阶，换取陶青竹赠予的一包百脉凝血续骨散。",
+          "替小狐检查院墙外有无捕兽夹隐患，确认山径平安后向陶青竹道别。"
+        ],
+        "consequence": "援手照料灵狐者可得陶青竹赠予的一小瓶百脉凝血续骨散，并拓下旧梨木牌上指向九绝境中层听尘问我坪的路线刻痕。",
+        "drift": "若旅人未曾停留，陶青竹仍会妥善治好小狐并将旧木牌收入书匣，此后每逢晴日总见那只赤尾灵狐在竹廊墙头晒太阳。",
+        "portals": [
+          "骆千颜别院竹廊里躲进一只受伤的小灵狐，陶青竹正拿百脉凝血续骨散替它裹爪子。",
+          "听别院花匠说那只赤尾灵狐极通人性，临走还留下一枚写着秘境地名的旧梨木牌。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_luo_qianyan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "千颜别院竹廊救狐赠药散",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "竹廊救狐赠药散",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "别院灵狐赠木牌",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_04",
+      "title": "衔蝉别院调弦修琴雅集茶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3v_sikong_xianchan_site",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "司空衔蝉别院桂花树下，司空衔蝉依五域雅集品香听弦通礼修补一张走音古桐琴，调弦落定引来清风落桂，顺带谈及百艺圣手晋阶纪碑。",
+      "content_core": "秋日晴暖，司空衔蝉专属别院的桂花树下摆着一张素木长案。案上横着一把受潮脱胶的古桐琴，漆面细纹里还沾着旅途风沙，是位远道而来的游方琴师托人送修的旧物。司空衔蝉净手焚起一炉清淡鹅梨账中香，严格依循五域雅集品香听弦通礼的雅序，先温茶润喉，再用鱼鳔胶与细竹片仔细归正松动的岳山与琴轸。调至第七弦时，微风恰好拂过院中金桂，细碎花瓣轻轻落在琴尾，司空衔蝉指尖轻拨试音，清越琴声与满院桂香相融，原本发闷的尾音顿时通透圆润。在旁奉茶的琴师连声称奇，感叹这般举重若轻的修琴手艺已近圣手气象。司空衔蝉摆手浅笑，斟满两盏桂花乌龙递给客人，徐徐说起五域百艺圣手晋阶花雨朝宗与公证纪碑的典故，言道修器如修心，只要肯花心思听懂器物脾气，凡手也能养出灵韵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋日踏入司空衔蝉专属别院时，闻见鹅梨清香混着桂花甜气，见司空衔蝉正坐在树下修补一张古桐琴。",
+        "beats": [
+          "游方琴师的古桐琴因长途受潮脱胶走音，忧心赶不上月底雅集，特来向司空衔蝉求援。",
+          "司空衔蝉依五域雅集品香听弦通礼焚香静手，巧用鱼鳔胶与细竹片稳妥归正岳山琴轸。",
+          "试弦之际清风拂落金桂，琴音通透复原，众人品茶畅谈百艺圣手晋阶花雨朝宗与公证纪碑。"
+        ],
+        "choices": [
+          "替司空衔蝉递换细竹片与温水拭布，顺势旁听整套调弦定音与品香通礼。",
+          "帮琴师重编一条结实的素色琴穗，向司空衔蝉请教百艺圣手晋阶公证纪碑的考核旧例。",
+          "静坐桂树下听完一曲试音清调，饮尽这盏桂花乌龙茶后留字告辞。"
+        ],
+        "consequence": "协助修琴者可得司空衔蝉赠予的一小罐桂花鹅梨香丸，并熟知百艺圣手晋阶花雨朝宗与公证纪碑的规仪。",
+        "drift": "若旅人未曾久留，司空衔蝉仍会赶在日落前修妥古琴交还琴师，此后别院桂树下常留一炉余香供过访艺客歇脚。",
+        "portals": [
+          "司空衔蝉别院桂花树下飘出清越琴音，听说他正按雅集通礼替游方琴师修一张古桐琴。",
+          "别院里正聊起百艺圣手晋阶花雨朝宗的纪碑旧事，路过讨碗桂花茶听听挺自在。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3v_sikong_xianchan_site",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "衔蝉别院调弦修琴雅集茶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "别院调弦修琴",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "桂树下古桐琴修补",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_05",
+      "title": "通衢总驿修伞偶得青红椒",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_01",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "四界通衢换乘总驿细雨绵绵，沈知荷帮老药商修好断骨油纸灵伞，老商回赠一小束鲜采五域青红椒实并道出折返铜磬柱旧闻。",
+      "content_core": "午后细雨斜织，四界通衢换乘总驿的屋檐连成水帘。一位背着大竹篓的老药商刚下云车，手里撑着的油纸灵伞便被穿堂风吹折两根伞骨，眼看就要淋湿肩上药囊。站在柱旁候车的沈知荷见状，连忙招手请老药商进廊躲雨，随即从随身针线荷包里摸出几截削好的细竹篾与上蜡麻线，借着廊下灯火帮他麻利地接骨缠线、刷上一层随身带的清桐油。不过一炷香功夫，油纸伞不仅撑开稳当，连原本松垮的伞托都收紧如新。老药商喜笑颜开，执意解开竹篓封口，抓出一大把刚从云岭摘下的鲜红青椒串塞给沈知荷，说是品相难得的五域青红椒实，泡茶炖汤最能祛除旅途湿寒。两人并肩听雨闲聊，老药商还顺嘴提起自己年轻时误入深界、全靠听见九绝境深界折返铜磬柱的清音才平安寻回原路的经历，听得廊下候车旅人津津有味。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "细雨天在四界通衢换乘总驿候车时，见老药商的油纸灵伞被风吹折，沈知荷正取出竹篾麻线替他修伞。",
+        "beats": [
+          "穿堂雨风折断老药商的油纸灵伞，肩头刚收的药材眼看要被斜雨打湿。",
+          "沈知荷热心请人入廊，巧用备好的竹篾、麻线与桐油将断骨灵伞修补结实。",
+          "老药商欢喜回赠鲜采五域青红椒实，并在听雨候车时聊起折返铜磬柱引路脱险的往事。"
+        ],
+        "choices": [
+          "帮沈知荷拉紧麻线并吹干桐油漆面，同享老药商分赠的鲜采五域青红椒实。",
+          "趁着听雨候车，向老药商细细打听九绝境深界折返铜磬柱的辨音诀窍。",
+          "把自己的备用雨蓑借给老药商罩住药篓，婉拒厚礼只讨两粒青红椒实尝鲜。"
+        ],
+        "consequence": "搭手修伞者可分得一小束鲜采五域青红椒实与修器缠线巧技，并记下九绝境深界折返铜磬柱的听音要领。",
+        "drift": "若旅人未曾驻足，沈知荷仍会替老药商修妥油纸伞，次日总驿廊柱旁多了个竹筒，里头放着几截削好的备用修伞竹篾。",
+        "portals": [
+          "换乘总驿廊下有位叫沈知荷的姑娘正帮老药商接伞骨，手艺利落得很。",
+          "老药商逢人便分鲜青红椒，还讲起早年靠折返铜磬柱走出深界的奇闻。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_01",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "通衢总驿修伞偶得青红椒",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "总驿修伞得青红椒",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "廊下接骨修灵伞",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_06",
+      "title": "千帆泊岸玉衡校秤拾贝记",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_02",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "跨海云舟千帆泊岸货场旁，翁康朗借万宝鉴真分毫玉衡校准受潮偏星的鱼市木秤，渔童感恩献上一枚暖光灵贝并引出布衣结灶佳话。",
+      "content_core": "朝霞铺满跨海云舟千帆泊岸的石堤，刚卸货的海鱼摊与干货铺热闹非凡。摊尾一名渔家少年正对着手里偏了星数的旧木杆秤急得满头汗，因海风盐气侵蚀秤纽，称出来的干贝总轻半两，连着被两位急躁客商质疑短斤缺两。路过买海带丝的翁康朗停住脚步，温和安抚好客商，随即请出随身带在木匣里的万宝鉴真分毫玉衡，先替那两包干贝复称还了少年清白，又掏出细铜锉与桐油，耐心替少年把生锈发涩的秤纽打磨顺滑，对照玉衡重新刻准准星。客商见状连忙赔礼多买了两斤，渔家少年高兴得直挠头，从怀里掏出一枚退潮时捡到的暖光海心贝硬塞进翁康朗手里。翁康朗拗不过少年诚意，便回赠一包酥糖，笑着对围观旅人说，出门在外讲究个实诚体面，就像城东那场诗礼世家子弟布衣结灶的聚会，脱下虚架子反倒最见真情。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "清晨漫步跨海云舟千帆泊岸鱼市时，听见摊位争执秤星不准，见翁康朗正取出玉衡替渔家少年公允校秤。",
+        "beats": [
+          "渔家少年的旧木杆秤因海盐锈蚀偏了准星，遭急躁客商误会缺斤短两，急得说不出话。",
+          "翁康朗以万宝鉴真分毫玉衡复称解围，并用细铜锉帮少年把秤纽打磨顺滑重定准星。",
+          "少年欢喜献上退潮捡得的暖光海心贝致谢，翁康朗回赠酥糖并聊起诗礼世家子弟布衣结灶的趣事。"
+        ],
+        "choices": [
+          "帮翁康朗扶稳木秤杆并擦拭铜锉，分看那枚温润发光的海心贝并习得校秤细活。",
+          "顺手多买两包渔家少年的晒干贝，向翁康朗打听诗礼世家子弟布衣结灶的聚会近况。",
+          "替渔童用桐油布擦亮余下秤砣，听完这桩暖心小事便带着海风闲步离去。"
+        ],
+        "consequence": "热心相助者可得渔家少年赠予的一包鲜晒甜干贝与翁康朗的器物校衡心得，并获知诗礼世家子弟布衣结灶的雅聚去处。",
+        "drift": "若旅人未曾停步，翁康朗仍会替少年修准木秤并收下海心贝，此后千帆泊岸鱼市多了一杆公用校秤石墩，买卖愈发和气。",
+        "portals": [
+          "千帆泊岸鱼市里，翁康朗拿分毫玉衡帮渔家少年校好了受潮生锈的木杆秤。",
+          "听说那渔童送了枚会发暖光的稀奇海贝，翁康朗还顺口夸起城东布衣结灶的雅事。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_02",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "千帆泊岸玉衡校秤拾贝记",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "千帆泊岸玉衡校秤",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "鱼市校秤赠海贝",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_07",
+      "title": "商帮行馆养络丹救雪貂",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_03",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 75,
+      "realm_visibility": 0,
+      "summary_compact": "五域商帮联席行馆货栈里误闯进一只冻僵的白毛雪貂，司空衔蝉磨碎青玉听脉养络丹温水喂服救醒小兽，顺道聊起昆仑避风石寮旧识。",
+      "content_core": "冬末风雪未消，五域商帮联席行馆后院货栈刚卸下一批来自北岭的毛皮箱，伙计掀开苫布时，却惊见箱角缩着一只巴掌长的白毛雪貂，冻得四肢僵硬、呼吸微弱。原是这小家伙贪图箱里干燥暖和，一路跟着商车颠簸出了深山。行馆掌事手足无措，恰好过来核对货单的司空衔蝉快步上前，先将雪貂轻轻裹进烘暖的厚棉巾里，又从怀中瓷瓶倒出一粒青玉听脉养络丹，取小半粒研成细末化进温蜜水中，用竹管一点点喂入小兽口中。不过半刻钟，雪貂鼻尖渐渐回暖，抖了抖绒毛睁开乌亮圆眼，竟还熟稔地顺着司空衔蝉袖口爬上肩头蹭了蹭。伙计们笑声一片，连忙端来煮熟的嫩肉丁款待这名意外来客。司空衔蝉抚着雪貂柔顺脊背，笑道这小兽多半是从昆仑雪线一带跑出来的，过几日正好托北行商队送回昆仑青莲台云线避风石寮附近放归山林。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "寒日造访五域商帮联席行馆后院时，见伙计围着毛皮货箱轻声惊呼，司空衔蝉正拿棉巾裹着一只冻僵的白毛雪貂。",
+        "beats": [
+          "北岭商车卸货时意外发现一只贪暖随车出山的白毛雪貂，因一路受寒经络滞涩而昏睡不醒。",
+          "司空衔蝉取小半粒青玉听脉养络丹化入温蜜水缓缓喂服，小兽很快回暖苏醒并亲近地爬上他肩头。",
+          "行馆众人端来温热肉丁喂食，司空衔蝉商议托北行商队将雪貂送回昆仑避风石寮一带放归。"
+        ],
+        "choices": [
+          "帮司空衔蝉研细丹粉调匀温蜜水，亲手照看苏醒的白毛雪貂进食并听其讲北岭雪线趣事。",
+          "主动请缨护送这只精神复原的小雪貂一程，顺道记下昆仑青莲台云线避风石寮的避风标记。",
+          "替货栈伙计把余下毛皮箱移入暖库防潮，收下司空衔蝉赠予的一小包驱寒陈皮糖后告辞。"
+        ],
+        "consequence": "协力救治雪貂者可得司空衔蝉赠予的一粒青玉听脉养络丹，并获知昆仑青莲台云线避风石寮的藏炭方位。",
+        "drift": "若旅人未曾搭手，司空衔蝉仍会救活白毛雪貂并托熟识镖师带回北岭放归，行馆伙计则养成卸货先查箱角防小兽藏身的习惯。",
+        "portals": [
+          "商帮联席行馆货栈卸货卸出一只冻僵的白毛雪貂，司空衔蝉正拿养络丹化蜜水救它。",
+          "听说那只小雪貂醒来后粘人得很，过几天要搭顺风车回昆仑青莲台云线避风石寮。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_03",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "商帮行馆养络丹救雪貂",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "行馆养络丹救雪貂",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "货栈暖救白毛雪貂",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_59_08",
+      "title": "万象大墟续灵傀符修旧偶",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_04",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "散修万象交流大墟旧器摊前，韶扶危巧贴稳枢缓释续灵傀符救活一只卡壳的报时木鹊，摊主惊叹之余聊起市井补铜匠误修古灯趣闻。",
+      "content_core": "午市正旺，散修万象交流大墟的布棚下摆满各色旧器杂件。角落摊位上蹲着一只巴掌大的老榆木报时鹊，原本每逢整点便会振翅轻鸣，如今却卡在半空一动不动，摊主敲了半天底座也找不出毛病，正打算当废木头贱卖。路过淘旧书的韶扶危蹲下身，凑近听了听木鹊腹内细微的灵枢顿挫声，笑道并非机括坏死，只是旧阵灵力忽急忽断，把木齿顶卡住了。她征得摊主同意，从袖袋取出一张淡黄色的稳枢缓释续灵傀符，剪成指宽细条轻轻贴进木鹊腹腔暗槽，又滴上两滴清润山茶油润滑转轴。下一瞬，木鹊翅膀轻颤，清脆地连鸣三声整点，尾羽还俏皮地晃了两下，惹得周围摊主齐声喝彩。老摊主乐得合不拢嘴，连说不卖了要留着当镇摊宝，还顺手抓了一把炒瓜子塞给韶扶危，眉飞色舞讲起前街市井补铜匠误修古灯的奇事，引得一众散修围拢听趣。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "午市逛散修万象交流大墟旧器摊时，见摊主正对一只卡壳不鸣的报时木鹊叹气，韶扶危蹲在摊前仔细听诊。",
+        "beats": [
+          "老榆木报时鹊因灵枢供能忽急忽断导致木齿卡死，摊主久修无果打算贱卖。",
+          "韶扶危辨明病灶，巧用稳枢缓释续灵傀符配山茶油润轴，木鹊顿时振翅清鸣复原。",
+          "摊主喜留旧偶作镇摊宝，捧出炒瓜子请众人闲坐，聊起市井补铜匠误修古灯的趣闻。"
+        ],
+        "choices": [
+          "帮韶扶危托稳木鹊底座并滴注山茶油，顺便向她讨教稳枢缓释续灵傀符的裁贴门道。",
+          "抓一把热炒瓜子坐下听摊主细讲市井补铜匠误修古灯的来龙去脉，记下那家老铜铺方位。",
+          "趁机在摊上淘换几枚完好旧铜齿留作备用，谢过韶扶危指点后继续逛墟。"
+        ],
+        "consequence": "旁观搭手者可得韶扶危赠予的一张备用稳枢缓释续灵傀符，并收获市井补铜匠误修古灯的寻访线索。",
+        "drift": "若旅人径直走过，韶扶危仍会顺手修活报时木鹊，此后大墟每到午时整点便响起清脆木鹊鸣声，成了摊贩们歇脚吃饭的准点信号。",
+        "portals": [
+          "万象大墟旧器摊上有只卡壳多年的报时木鹊被韶扶危一张符纸修活了，正准点叫唤呢。",
+          "摊主正逢人分炒瓜子，顺嘴讲着市井补铜匠误修古灯的稀奇事。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_04",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "万象大墟续灵傀符修旧偶",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "万象大墟修报时木鹊",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "续灵傀符救活木偶",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_01",
+      "title": "百艺营盘灶火平手椒盐约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_05",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "百艺大比巡回营盘外，两位正魔年轻丹师比拼火候打成平手，司空衔蝉端来五域青红椒实炙烤小串劝和，两人释然共话秘境巡守规约。",
+      "content_core": "夕阳将百艺大比巡回营盘的青布帐染成暖金。营盘西角的试炉坪上，一名正道炼丹弟子与一名魔门火修因白日复试同列甲等，心头各揣着一口不服气，索性私下约在傍晚比拼文火温炉的稳劲。两人屏息控火整整一炷香，揭盖一看，两枚清心丸竟同样圆润无瑕，连药香都分毫不差，一时僵在炉边不知如何收场。在一旁看完全程的司空衔蝉笑着端过一盘刚撒了五域青红椒实的炭烤菌菇串，顺手递到两人手边，打趣说炉火既已分不出高下，不如比比谁吃得下这口麻香劲。热腾腾的菌菇串入口，紧绷的肩头顿时松弛下来，两人对视一眼竟先后笑出声，各自承认对方控火里藏着自己欠缺的巧思。炭火渐柔，司空衔蝉又斟上凉茶，引着两位刚化干戈的年轻修士聊起九大秘境潮汐巡守与救援规约，言道真进了风浪里，能托付后背的同道远比名次金贵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "黄昏走过百艺大比巡回营盘西角试炉坪，见两名年轻修士守着丹炉较劲打成平手，司空衔蝉正端着烤菌串走上前劝和。",
+        "beats": [
+          "正魔两名年轻丹师因白日并列甲等心生较劲，私下比试文火温炉却炼出成色完全相同的丹丸。",
+          "司空衔蝉笑递撒满五域青红椒实的炭烤菌菇串化解僵局，两人尝过烟火滋味后相视一笑认下平手。",
+          "围炉分食间，两人互换控火心得，司空衔蝉顺势聊起九大秘境潮汐巡守与救援规约的同舟之义。"
+        ],
+        "choices": [
+          "接过烤串帮腔称赞两炉丹丸各有千秋，促成两人互留联络信物并讨教几句控火诀窍。",
+          "替司空衔蝉再添两把细木炭续烤菌菇，顺道细听九大秘境潮汐巡守与救援规约里的互助事例。",
+          "帮两人收拾冷却丹炉与药碾，收下他们合赠的一枚平手清心丸后悠然离营。"
+        ],
+        "consequence": "参与劝和者可得一枚温润清心丸与一撮秘制椒盐料，并记下九大秘境潮汐巡守与救援规约的实用联防条款。",
+        "drift": "若旅人未曾驻足，两位丹师仍会在司空衔蝉的烤串香气里握手言和，次日营盘还多了一张合署签名的控火心得纸贴在布告栏上。",
+        "portals": [
+          "百艺营盘西角飘来好香的青红椒烤菌味，听说司空衔蝉正拿夜宵劝和两位打成平手的丹师。",
+          "试炉坪那边笑声阵阵，两位刚较完劲的年轻修士如今正凑在一块聊秘境救援规矩呢。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_05",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺营盘灶火平手椒盐约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "营盘平手椒盐约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "试炉坪烤串劝和",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_02",
+      "title": "高空补给台修帆平手茶约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_06",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "云舟高空悬锚补给台上，两艘云舟的修帆匠为谁家补纹更快争执不下，幸重诺亮出修帆热胶补纹青铜熨作公证，平手收场并聊起司空衔蝉趣闻。",
+      "content_core": "云海翻涌在云舟高空悬锚补给台栏杆外，两艘同靠补给的云舟刚巧都要修补一道三尺长的云帆裂口。两船的修帆老师傅素来互相不服，一个夸自家针脚密实，一个赞自家热胶贴合快，在甲板上拌起嘴来。驻台值守的幸重诺哈哈一笑，干脆提来一柄温热的修帆热胶补纹青铜熨放在木案中央，提议各补半幅风帆，以风吹不鼓、灵纹不断为尺，谁先稳妥完工便请客喝云顶雪茶。两位老师傅卷起袖子各施绝活，针线穿梭与热胶压纹同步推进，待最后一寸帆面熨平，竟恰好在同一声报时风铃响起时收手。彼此验过对方针脚与胶缝，皆是挑不出半点瑕疵的实诚手艺，两位老匠顿时哈哈大笑，各自揽下茶钱。幸重诺顺手泡起一壶滚烫云顶茶，笑着跟围观旅人聊起司空衔蝉早年在云舟上初逢奇遇、替人补帆换酒的旧事，台上一片云淡风轻。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "登临云舟高空悬锚补给台歇脚时，见两位老帆匠正争辩修帆高下，幸重诺提着青铜熨笑呵呵摆开比试案。",
+        "beats": [
+          "两艘靠台云舟的老师傅因针缝与热胶之争互相不服，在补给台上争得面红耳赤。",
+          "幸重诺请出修帆热胶补纹青铜熨立下公证，两位老匠各修半幅云帆，竟在风铃同响时齐齐完工。",
+          "互验手艺皆称服气后，两位师傅合请云顶雪茶，幸重诺顺势聊起司空衔蝉早年云舟趣事。"
+        ],
+        "choices": [
+          "帮着扯平风帆边角稳住布面，完工后同饮一盏云顶雪茶并向老师傅讨教修帆巧劲。",
+          "替幸重诺收整温热的修帆热胶补纹青铜熨，细听他讲述司空衔蝉初逢奇遇的旧闻。",
+          "在栏杆边赏完云海日色，向两位平手老匠拱手道贺后搭下一班云舟离台。"
+        ],
+        "consequence": "搭手拉帆者可得两船匠师合赠的一块防风补帆胶膏，并听闻司空衔蝉初逢奇遇的江湖旧踪。",
+        "drift": "若旅人未曾停步，两位老师傅仍会平手收场并结成酒友，此后凡有云舟靠台，总能看见他们互借针线与热胶。",
+        "portals": [
+          "高空悬锚补给台上正有两位老师傅比试修云帆，幸重诺拿青铜熨给他们当公证呢。",
+          "听云舟伙计说两位帆匠打成平手后请大伙喝雪茶，还聊起了司空衔蝉的旧奇遇。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_06",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "高空补给台修帆平手茶约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "补给台修帆平手约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "云帆青铜熨比试",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_03",
+      "title": "验税坊含糖化气平手棋局",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_07",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "五域关市货栈验税坊候检廊内，两名宗门弟子因排队磕碰剑鞘起了心气，苏静姝分赠乌梅冰荷稳波行舟糖邀其手谈一局，和棋释然。",
+      "content_core": "午后暑气渐重，五域关市货栈验税坊的候检长廊挤了不少等待过关的商旅与修士。两名来自不同剑宗的年轻弟子在廊口错身时不小心磕碰了剑鞘，彼此本就赶路燥热，几句争执便让周遭空气紧绷起来。坐在廊桌边整理税册的苏静姝不疾不徐抬起头，先从荷包里摸出几颗油纸包着的乌梅冰荷稳波行舟糖递给二人，笑道日头正毒，与其在这儿干耗火气，不如借她案上这副竹子棋盘手谈半柱香，谁先心浮气躁算谁输。酸甜清凉的乌梅冰荷味在舌尖化开，两名弟子心头燥意顿时褪去大半，各自落座拈子。半柱香后，盘面黑子白子犬牙交错却恰好成了一盘难得的和棋。两人抬头互看，皆觉方才为一点小磕碰置气实在好笑，齐齐收剑拱手致歉。苏静姝抿唇浅笑，收棋之际顺口提起九绝境中层双灯同试心场，道是真正考校心境的地方，从来不在争一时之长短。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "暑热午后行经五域关市货栈验税坊候检廊，见两名剑修弟子因磕碰剑鞘起争执，苏静姝正笑吟吟递出油纸糖块。",
+        "beats": [
+          "候检长廊闷热拥挤，两名不同宗门的年轻剑修因错身磕碰剑鞘心生燥气，互不相让。",
+          "苏静姝赠上酸甜清凉的乌梅冰荷稳波行舟糖降火，邀二人在验税案旁下棋赌心静。",
+          "半柱香后棋成和局，二人彻底释怀拱手言和，苏静姝借机谈起双灯同试心场的静心之理。"
+        ],
+        "choices": [
+          "替二人斟上两杯凉白开并当一局记时裁判，和棋后收下苏静姝分赠的乌梅冰荷稳波行舟糖。",
+          "趁棋局复盘时与苏静姝闲聊，细听她讲解九绝境中层双灯同试心场的试心典故。",
+          "笑着帮两位剑修把剑穗理顺，见坊内叫号轮到自己便拱手告辞过关。"
+        ],
+        "consequence": "旁观解围者可得两颗解暑定神的乌梅冰荷稳波行舟糖，并领悟九绝境中层双灯同试心场的静气要诀。",
+        "drift": "若旅人未曾驻足，两名剑修仍会在苏静姝的糖香与和棋里化干戈为玉帛，出关时还顺路结伴去茶铺喝了碗酸梅汤。",
+        "portals": [
+          "验税坊候检廊里刚散了一场火气，苏静姝拿几颗乌梅冰荷糖就把两位剑修劝成了棋友。",
+          "廊桌旁还留着一盘和棋呢，听说苏静姝借着这盘棋聊起了双灯同试心场。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_07",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "验税坊含糖化气平手棋局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "验税坊平手棋局",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "含糖劝和手谈局",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_04",
+      "title": "夜泊茶酒市封朱平手酒约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_08",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 77,
+      "realm_visibility": 0,
+      "summary_compact": "通天雄关夜泊茶酒市灯火如昼，两位同门旧友为十年前半招胜负重约切磋却又成平手，司空衔蝉以赤土封朱公证信符封存旧约并提起褚闻潮行踪。",
+      "content_core": "华灯初上，通天雄关夜泊茶酒市的青石河岸摆满温酒小桌。靠柳树的一席上，两位霜鬓微染的中年剑客相对而坐，桌心摆着两只空酒盅。原来十年前两人在宗门大比里仅差半招难分高下，此后各奔东西，一直把这桩未竟之约挂在心头。今晚难得在雄关重逢，两人以箸代剑在桌面空中拆了三十余招，剑气轻盈连灯焰都未曾惊动，末了竟还是双双收箸成平手。两位老友先是一愣，继而同时抚掌大笑，十年郁结一朝尽散。邻桌独酌的司空衔蝉见这般光景雅致，笑着走过来，取出随身带的赤土封朱公证信符，替二人将这张写着十年平手之约的酒单郑重封朱留作纪念。酒过三巡，司空衔蝉举杯遥敬河面星影，顺嘴提起近来在关市那边遇见过褚闻潮，若两位前辈与在座旅人有兴致，明晨不妨顺道去听听那边的潮音雅聚。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "夜晚漫步通天雄关夜泊茶酒市柳岸时，见两位中年剑客以竹箸拆招却不惊灯火，司空衔蝉正含笑捧着信符走近。",
+        "beats": [
+          "两位十年未见的剑客重逢于夜泊茶酒市，以竹箸代剑再续当年半招未决之约，依然打成平手。",
+          "多年执念在相视大笑间彻底释然，司空衔蝉以赤土封朱公证信符替他们封存酒单作百年留念。",
+          "三方并桌共饮温酒，司空衔蝉顺势聊起褚闻潮近来现身关市的消息，夜风温柔惬意。"
+        ],
+        "choices": [
+          "向两位剑客敬上一杯温黄酒贺其心结尽解，顺道讨教两句以箸拆招的收力法门。",
+          "帮司空衔蝉研匀朱泥压稳封朱信符，细问褚闻潮初逢奇遇的近况与落脚处。",
+          "静静坐在邻桌听完这段十年平手旧事，买单送上一碟盐水毛豆聊表敬意后离去。"
+        ],
+        "consequence": "共饮贺约者可得两位剑客指点的敛息收力小诀与一张纪念酒笺，并获知褚闻潮初逢奇遇的寻访线索。",
+        "drift": "若旅人未曾凑近，两位老友仍会在司空衔蝉见证下封朱留约，约定十年后再来夜泊茶酒市喝同一坛陈酿。",
+        "portals": [
+          "夜泊茶酒市柳树下有两位剑客拿筷子拆招打成平手，把十年的心结都笑散了。",
+          "司空衔蝉正用赤土封朱信符替人封存平手酒单，席间还提起了褚闻潮的行踪。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_08",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "夜泊茶酒市封朱平手酒约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "茶酒市封朱平手约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "柳岸以箸拆招平手",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_05",
+      "title": "寄信驿椒茶解怀旧书约",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_09",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "界碑古祠行脚寄信驿里，年轻枪修收到师兄迟来三年的致歉信却一时难下笔回书，燕青鸾煮起一壶五域青红椒实暖茶宽慰其心并提及听尘问我坪。",
+      "content_core": "秋雨敲打界碑古祠行脚寄信驿的青瓦，驿案前坐着一名背枪的年轻修士，手里捏着一封边角磨毛的旧家书久久未曾落笔。原来三年前宗门切磋时，他与师兄误伤了彼此心气，负气下山后再未通音讯，如今意外在驿站收到师兄辗转托人寄来的平手认错信，心头又酸又暖，却碍于面子不知回信该怎么开头。正在驿角烤火焙茶的燕青鸾见他提笔又放，笑着端来两盏泡了五域青红椒实与陈皮的热茶，辛香清苦一入口，立刻暖得人眼眶发松。燕青鸾柔声道，世上最难得的不是从不红脸，而是绕了一大圈还有人肯寄一封信来，回信不必写大道理，写一句近来安好、改日再喝两杯便够了。年轻枪修听得心头豁然开朗，当即挥毫写就三行温厚短笺封入信筒，起身道谢之际，燕青鸾顺口说若他下回途经九绝境中层听尘问我坪，不妨也把这份轻快心境带去听听山风。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "秋雨时节步入界碑古祠行脚寄信驿避雨，见年轻枪修对着一封旧信迟迟难下笔，燕青鸾正端着椒皮热茶柔声宽慰。",
+        "beats": [
+          "年轻枪修收到师兄迟来三年的和解旧信，虽已放下怨怼，却碍于腼腆不知如何落笔回复。",
+          "燕青鸾递上一盏五域青红椒实陈皮热茶，几句温润贴心的话解开对方心头拘谨。",
+          "枪修释然写就短笺交驿寄出，燕青鸾顺势谈起九绝境中层听尘问我坪听风照心的妙处。"
+        ],
+        "choices": [
+          "帮忙研墨并递上干爽信封封蜡，同饮一盏暖心椒皮茶并听燕青鸾聊听尘问我坪。",
+          "顺手帮年轻枪修给回信加寄一小包本地炒干果，换得对方感激赠予的一枚护腕铜扣。",
+          "安静坐在炉火边烤干湿袖，等雨势稍歇便向燕青鸾与枪修微笑道别。"
+        ],
+        "consequence": "暖心相伴者可得燕青鸾赠予的一小包陈皮青红椒茶料，并获知九绝境中层听尘问我坪静心听风的石台位置。",
+        "drift": "若旅人未曾搭话，年轻枪修仍会在燕青鸾开解下寄出回信，半月后寄信驿便收到了他师兄寄回的一坛桂花酿谢礼。",
+        "portals": [
+          "界碑古祠寄信驿里飘着陈皮椒茶香，燕青鸾刚帮一位闹别扭三年的枪修解开心结寄了回信。",
+          "雨天在寄信驿烤火挺暖和，听说燕青鸾还聊起听尘问我坪那块能听山风释怀的石台。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_09",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "寄信驿椒茶解怀旧书约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寄信驿椒茶解怀",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "古祠驿站回书释怀",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_06",
+      "title": "转运津镇纸压签正魔同舟",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_10",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 76,
+      "realm_visibility": 0,
+      "summary_compact": "天河水陆换舟转运津末班船票仅余两席，正魔两派散修各退一步谦让不成反成平手，岑竹声以燕尾铆石照心镇纸压签邀二人同舟并聊百年旧盟。",
+      "content_core": "晚霞映红天河水陆换舟转运津的木栈，今日开往南岸的末班灵舟只剩两张舱票。偏巧赶来购票的正道医修与魔门阵师各有急事，两人起初还礼貌谦让，后来竟较起真来，非要猜拳决出谁先登舟，结果连猜七回全成平手，惹得旁边排队的脚夫们哄堂大笑。站在票窗旁候船的岑竹声见状，从袖里取出一块清润温厚的燕尾铆石照心镇纸，轻轻压在两张船票上，笑着把自己的靠窗雅座让出来拼成一席三人位，笑道既已七回平手，便说明水路有缘，何必留谁在岸边吹夜风。医修与阵师闻言皆觉暖心，爽快分摊船资一同登舟。船行江心，水波拍舷，岑竹声取出自备的清茶瓜果款待二人，三人从各自的门派趣事一路聊到正魔百年旧盟雅聚与同舟信物录，方才那点赶路疲惫早已随晚风散进江雾里。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "傍晚赶赴天河水陆换舟转运津购票时，见正魔两派修士连猜七回平手互相谦让，岑竹声正以石镇纸压票撮合同舟。",
+        "beats": [
+          "末班灵舟余票吃紧，正道医修与魔门阵师互让不成改用猜拳，竟一连七回打成平手。",
+          "岑竹声以燕尾铆石照心镇纸压住船票，大方腾出拼座空间邀二人同舟共渡天河。",
+          "舟行江心灯影摇曳，三人品茶闲谈正魔百年旧盟雅聚与同舟信物录，气氛和乐融融。"
+        ],
+        "choices": [
+          "凑到船舷茶席旁添上一碟自备点心，细听三人畅谈正魔百年旧盟雅聚与同舟信物录。",
+          "向岑竹声借观那块燕尾铆石照心镇纸，听他讲起石纹里蕴含的守约同舟寓意。",
+          "帮船家点亮船头防雾风灯，听着江面欢声笑语静享这段安稳水路。"
+        ],
+        "consequence": "同舟共茶者可得医修与阵师分别赠予的防晕香囊与避风小符，并收获正魔百年旧盟雅聚与同舟信物录的珍贵线索。",
+        "drift": "若旅人未登此舟，岑竹声仍会带着二位修士谈笑过江，下船时两人竟约定下月在南岸药市再聚一顿鱼头锅。",
+        "portals": [
+          "天河转运津刚才出了一桩乐事，一正一魔两位修士连猜七回平手抢着让票，最后被岑竹声拉去拼船喝茶了。",
+          "末班灵舟里笑声不断，听说岑竹声正拿着燕尾铆石镇纸讲正魔百年旧盟的旧故事。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_10",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "转运津镇纸压签正魔同舟",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "转运津正魔同舟",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "七回平手拼船茶约",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_07",
+      "title": "修船坞解秽平手息争局",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_11",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "灯津跨界云帆修船坞内，两队刚从雾海归来的探险小队因沾染残瘴心绪烦躁起争执，司空衔蝉分赠四海云驿解百秽丸清神化气，并提折返铜磬柱旧例。",
+      "content_core": "海雾未散，灯津跨界云帆修船坞里木屑纷飞。两队刚修完船底的探险散修站在干坞阶前拌起嘴来，原来双方前日在雾海边抢避同一阵暗礁潮，如今归港又都沾了些海雾残瘴，心头憋着无名燥火，几句话便吵到要画圈切磋。正来坞坊看船的司空衔蝉闻声走近，一眼瞧出两队人眉宇间皆蒙着淡淡雾晦，也不急着讲理，先从药匣里倒出几颗清苦甘润的四海云驿解百秽丸分递过去，笑着说要切磋也得先把海里的闷气吐干净再动手。众人依言服丸，不出半刻，胸口沉闷顿时化作清凉海风，再回头看方才争抢船位的鸡毛小事，两队领头人皆不由失笑，干脆各自退后一步握拳相碰算作平手。坞主顺势提来一桶冰镇绿豆汤招待大家，司空衔蝉则靠着船舷，温和聊起九绝境深界折返铜磬柱的知止之道，叮嘱大伙出海探险，懂得及时折返与及时息怒一样可贵。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "雾散时走进灯津跨界云帆修船坞，见两队归港散修满面燥气欲画圈切磋，司空衔蝉正笑着递药丸劝解。",
+        "beats": [
+          "两队刚从雾海返航的散修皆受海雾残瘴影响心浮气躁，为修船排期险些动起手来。",
+          "司空衔蝉看出症结，分赠四海云驿解百秽丸清神驱晦，待众人气平神朗后自发碰拳认作平手。",
+          "坞主端出绿豆汤解暑，司空衔蝉顺势说起九绝境深界折返铜磬柱里知止退步的道理。"
+        ],
+        "choices": [
+          "帮坞主分盛绿豆汤递给两队散修，听司空衔蝉细讲雾海清瘴与折返铜磬柱的知止旧例。",
+          "帮两队人重新核对修船干坞的先后工期，换取司空衔蝉赠予的两粒四海云驿解百秽丸。",
+          "替船坞木匠递过几根木楔子稳固船架，见争执平息便哼着小调离开灯津。"
+        ],
+        "consequence": "协力息争者可得两粒四海云驿解百秽丸与船坞修补优先签，同时深谙九绝境深界折返铜磬柱的知止戒律。",
+        "drift": "若旅人未曾驻足，两队散修服药神清后仍会笑泯前嫌，次日还合资请修船坞的木匠们吃了一顿丰盛海鲜面。",
+        "portals": [
+          "灯津修船坞刚才差点打起来，司空衔蝉分了几粒解百秽丸，两队散修清了雾瘴立刻握手言和。",
+          "坞主正请大伙喝绿豆汤呢，司空衔蝉靠着船舷聊起折返铜磬柱的知止道理。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_11",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "修船坞解秽平手息争局",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "修船坞解秽息争",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "灯津服丸化气平手",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    },
+    {
+      "id": "event.global.m3_b22_60_08",
+      "title": "勘校司坊修舟傀平手考艺",
+      "category": "event_adventure",
+      "region": "global",
+      "location_id": "loc.global.m3_b07_26_12",
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "迷雾海航图勘校司坊庭院中，两名年轻机关学徒同操悬锚理缆合缝修舟傀比试理缆打成平手，方砚池点破互补之妙并引荐百艺行脚师考徒。",
+      "content_core": "午后海风清朗，迷雾海航图勘校司坊的后院里架着一具半人高的悬锚理缆合缝修舟傀。两名年轻机关学徒为争夺下月随船出海勘图的名额，当众比试操控修舟傀收缆合缝。左侧学徒手法迅疾，眨眼便理顺主缆；右侧学徒则胜在细密，板缝咬合严丝合缝。一炷香功夫过去，两人各完一半却难分伯仲，各自垂着头以为又要落选。站在一旁摇扇观摩的方砚池微微一笑，走上前轻敲木傀肩轴，温言点拨道，出海修舟本就既要快手理缆又要细心合缝，单凭一人勉强硬撑反而容易出错，你们俩今日打成平手，正好说明搭档同行才是上选。两名原本紧绷的学徒闻言眼睛一亮，相视一笑，方才那点竞争芥蒂瞬间烟消云散。方砚池提笔批下双人随船签条，又笑着补了一句，若是两人真爱钻研百艺机关，等这趟海图勘校回来，倒可以去瞧瞧百艺行脚师借灶考徒的热闹。",
+      "content_secret": null,
+      "secret_gate": null,
+      "body_json": {
+        "trigger": "午后造访迷雾海航图勘校司坊后院时，见两名机关学徒正紧张操控木傀比试理缆，方砚池含笑立于阶前观评。",
+        "beats": [
+          "两名机关学徒为争出海勘图名额操控悬锚理缆合缝修舟傀比试，快慢与细密各擅胜场打成平手。",
+          "方砚池温言点破出海修舟须快细互补之理，破例批下双人搭档签条，令二徒释怀成友。",
+          "院中气氛顿见明快，方砚池顺势向众人提起百艺行脚师借灶考徒的切磋佳话。"
+        ],
+        "choices": [
+          "帮两名学徒给悬锚理缆合缝修舟傀上油拭尘，顺道向方砚池请教机关协作的巧思。",
+          "留心记下方砚池提及的百艺行脚师借灶考徒方位，向两位新搭档道贺启程顺风。",
+          "借看司坊廊下新绘的迷雾海航图样稿，喝完一盏清茶后悠闲走出院门。"
+        ],
+        "consequence": "在旁相助者可得方砚池赠予的一卷机关理缆简图，并顺势接上百艺行脚师借灶考徒的寻访线索。",
+        "drift": "若旅人未曾停留，两名学徒仍会欢天喜地搭档出海，归港后竟合力改良了修舟傀的理缆滑轮，赢得全坊交口称赞。",
+        "portals": [
+          "航图勘校司坊后院刚考完一场修舟傀比试，两名学徒打成平手反倒成了出海好搭档。",
+          "方砚池批完随船签条还笑提百艺行脚师借灶考徒，院里年轻人听得跃跃欲试。"
+        ]
+      },
+      "bind_json": {},
+      "match_json": {
+        "scanDepth": 4,
+        "speaker": "any"
+      },
+      "recursion": "normal",
+      "group_key": "adv_slot:loc.global.m3_b07_26_12",
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {
+        "stickyTurns": 2,
+        "cooldownTurns": 6
+      },
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B22_event_adventure",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "勘校司坊修舟傀平手考艺",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "司坊修舟傀平手考艺",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "学徒理缆合缝平手",
+          "kind": "alias",
+          "weight": 0.85
+        }
+      ]
+    }
+  ],
+  "lore_relations": [
+    {
+      "src": "event.waihai.m3_b22_55_08",
+      "dst": "loc.waihai.m3_b07_25_14",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "修锉螺号与翻晒海岩草药发生在悬礁海燕采药台。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_08",
+      "dst": "archetype.waihai.m3_b21_79_07",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "林照汐在药台修匀归航螺号吹口并邀旅人同行核账。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_08",
+      "dst": "event.waihai.m2_adv_240",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "修妥螺号后林照汐将赴渔灯港校帆扣防油与贝筹核股。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_08",
+      "dst": "craft.waihai.lantern_haven_storm_harbor_horn",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "修复渔灯避风港归航螺号吹口让远海归船得以辨音进港。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_09",
+      "dst": "loc.waihai.m3_b07_25_15",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "穗藻涂骨与穿线收伞发生在白露分潮渔具修补巷尾。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_09",
+      "dst": "archetype.waihai.res_239",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "老伞匠詹油伞用冷光穗藻汁润骨制伞并讲述外海沉钟旧闻。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_09",
+      "dst": "secret.waihai.m3_b08_10_01",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "老人亲历的辨水往事指引旅人探访归墟漏斗外环沉钟台。"
+    },
+    {
+      "src": "event.waihai.m3_b22_55_09",
+      "dst": "herb.waihai.m3_b12_21_04",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "镜潮冷光穗藻榨汁浸润竹骨，兼顾耐咸韧性与夜航柔光。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_01",
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "低潮扫碑与拓印叠浪刻纹发生在沉没古神城邦珊瑚外礁。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_01",
+      "dst": "npc.waihai.cang_haixing",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "沧海行主持外礁古碑拓印并解读海底暖流方向。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_01",
+      "dst": "secret.waihai.m3_b08_11_08",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "拓出的叠浪箭头记号指引通往烟渚暖泉养珠巢的退潮暗道。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_01",
+      "dst": "herb.waihai.tide_amber_seafan_tree",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "潮珀软骨海扇树枝柔韧不伤古石，是清理碑面海泥的趁手之物。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_02",
+      "dst": "loc.waihai.starroad_exile_stargazing_isle",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "星夜借匕测残柱影线发生在星路遗族望星孤岛北坡。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_02",
+      "dst": "archetype.waihai.m3_b21_79_06",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "老船手鲍大川在残柱下借光定影并邀旅人协助报数。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_02",
+      "dst": "event.waihai.sunken_city_three_bells_shelter",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "石盘照出的三钟图样对应沉没古神城邦三钟避风的鸣钟旧法。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_02",
+      "dst": "treasure.waihai.chaopo_haishan_xingbi",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "潮珀海扇分水星匕斜卡柱槽折射星光，方能显出石盘刻度。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_03",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夜雨分羹与辨认倒刻残拓发生在东溟龙宫外海潮信海市。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_03",
+      "dst": "archetype.waihai.res_238",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "景罗帕守着旧碑拓片摊并慷慨分享暖羹与落潮线索。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_03",
+      "dst": "secret.waihai.m3_b08_11_09",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "辨明残拓倒刻潮字后可顺线索探访回音海沟银贝母巢。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_03",
+      "dst": "pill.waihai.stargazer_clove_kelp_soup",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "望星丁香海带暖羹在海市夜雨中暖手结缘，促成残拓品鉴。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_04",
+      "dst": "loc.waihai.m3_b07_24_01",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "吹螺震盐与拓印清羽盐拱碑额发生在外海迷雾界碑礁。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_04",
+      "dst": "npc.waihai.cang_haixing",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "沧海行以古螺震落碑面盐霜并邀旅人合力拓碑。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_04",
+      "dst": "event.waihai.m2_adv_285",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "拓得的清羽盐拱碑额可带往雄关清羽标辨盐拱拓碑契合验。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_04",
+      "dst": "craft.waihai.exile_tide_star_conch_ballad",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "望星潮汐礼客螺号调的温和频律能无损震落厚积盐壳。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_05",
+      "dst": "loc.waihai.far_sea_lantern_haven",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "拂晓擦碑显影与合抄霞线发生在极海渔灯避风港外防波堤。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_05",
+      "dst": "archetype.waihai.m3_b21_79_05",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "许听澜趁低潮用银脉草汁显影沉碑并邀旅人分头速写。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_05",
+      "dst": "secret.waihai.m3_b08_11_10",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "沉碑显出的霞色标线清晰标明了拂晓霞贝沉渊母庭入口。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_05",
+      "dst": "herb.waihai.m3_b12_21_07",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "映月银脉扇贝草叶汁遇晨光方能令沉碑霞纹短暂浮现。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_06",
+      "dst": "loc.waihai.m3_b07_24_01",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "垂匕测流与核对旧礁碑记发生在赤珊环礁避风港礁口石栈。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_06",
+      "dst": "archetype.waihai.res_237",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "水文掌簿刘明德测算潮速并鸣梆告知船户夜潮时辰。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_06",
+      "dst": "event.waihai.jellyfish_lantern_night_current",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "精准推算潮速引出亥时提灯水母夜潮映暗流的奇景。"
+    },
+    {
+      "src": "event.waihai.m3_b22_56_06",
+      "dst": "treasure.waihai.chaopo_haishan_xingbi",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "潮珀海扇分水星匕悬绳入水可灵敏感应水下暗流偏角。"
+    },
+    {
+      "src": "event.global.m3_b22_56_07",
+      "dst": "loc.global.m3_b07_26_01",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "闻香校拓与问心对答发生在四界通衢换乘总驿西偏廊。"
+    },
+    {
+      "src": "event.global.m3_b22_56_07",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉在驿廊整理双灯残拓并指点试心分寸。"
+    },
+    {
+      "src": "event.global.m3_b22_56_07",
+      "dst": "secret.global.nine_realms_dual_lamp_court",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "残拓所载明暗双灯旧诀直指九绝境中层双灯同试心场。"
+    },
+    {
+      "src": "event.global.m3_b22_56_07",
+      "dst": "pill.global.m3_b17_21_05",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "百艺护脉凝金丹的清苦药香稳息静气，助人平心读碑。"
+    },
+    {
+      "src": "event.global.m3_b22_56_08",
+      "dst": "loc.global.m3_b07_26_02",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "风雪护拓卷与修检清雪驿儡发生在跨海云舟千帆泊岸候船亭。"
+    },
+    {
+      "src": "event.global.m3_b22_56_08",
+      "dst": "archetype.global.m3_b21_82_04",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "贺明远押运百艺纪碑拓卷并邀旅人前往观礼大典。"
+    },
+    {
+      "src": "event.global.m3_b22_56_08",
+      "dst": "event.global.hundred_arts_heavenly_salute_stele",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "所护拓卷与木筹直接指向百艺圣手晋阶花雨朝宗与公证纪碑盛事。"
+    },
+    {
+      "src": "event.global.m3_b22_56_08",
+      "dst": "craft.global.m3_b19_09_03",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "清理葛袖计程清雪驿儡臂轴冰粒方能稳住挡风屏护住墨拓。"
+    },
+    {
+      "src": "event.global.m3_b22_56_09",
+      "dst": "loc.global.m3_b07_26_03",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "调浆裱拓与品茶听旧事发生在五域商帮联席行馆后院小轩。"
+    },
+    {
+      "src": "event.global.m3_b22_56_09",
+      "dst": "archetype.global.m2_res_003",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "裱师荀映画亲手抢裱听尘古拓并讲述先辈问心故事。"
+    },
+    {
+      "src": "event.global.m3_b22_56_09",
+      "dst": "secret.global.nine_realms_mortal_dust_terrace",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "所裱听尘问我旧拓指引旅人探访九绝境中层听尘问我坪。"
+    },
+    {
+      "src": "event.global.m3_b22_56_09",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "五域青红椒实煎汁调入浆糊可令古拓长久防虫防蠹。"
+    },
+    {
+      "src": "event.global.m3_b22_57_01",
+      "dst": "loc.global.m3_b07_26_04",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "霜降煮茶与围炉夜话发生在散修万象交流大墟西侧青石茶棚。"
+    },
+    {
+      "src": "event.global.m3_b22_57_01",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉煮霜菁白茶款待行脚散修并讲述留信碑旧习。"
+    },
+    {
+      "src": "event.global.m3_b22_57_01",
+      "dst": "secret.global.nine_realms_tinder_stele",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "司空衔蝉所讲红线火折留灰暗号指向九绝境中层火折留信碑。"
+    },
+    {
+      "src": "event.global.m3_b22_57_01",
+      "dst": "herb.global.siji_shuangtian_turnip",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "四域霜甜青蔓菁入茶兼作盐梅茶点，是霜降茶会的主角风味。"
+    },
+    {
+      "src": "event.global.m3_b22_57_02",
+      "dst": "loc.global.m3_b07_26_05",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "春分匠人雅集与敲盏立诺发生在百艺大比巡回营盘彩篷下。"
+    },
+    {
+      "src": "event.global.m3_b22_57_02",
+      "dst": "archetype.global.m2_res_001",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "荣映岸主持百艺小聚并为年轻工匠亲书云驿引荐笺。"
+    },
+    {
+      "src": "event.global.m3_b22_57_02",
+      "dst": "event.global.cloud_post_first_commission",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "巡回营盘荐笺直接衔接四海云驿红木首单帖的开单流程。"
+    },
+    {
+      "src": "event.global.m3_b22_57_02",
+      "dst": "treasure.global.oath_wine_bronze_ring_bracers",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "重诺敲盏玄铜护腕轻碰茶盏发出铜鸣，象征百艺行重诺立约。"
+    },
+    {
+      "src": "event.global.m3_b22_57_03",
+      "dst": "loc.global.m3_b07_26_06",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "秋分避风茶席与赏云海发生在云舟高空悬锚补给台。"
+    },
+    {
+      "src": "event.global.m3_b22_57_03",
+      "dst": "archetype.global.m3_b21_81_06",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "韩牧之在悬锚台分茶赠丹并分享同窗寄囊佳话。"
+    },
+    {
+      "src": "event.global.m3_b22_57_03",
+      "dst": "secret.global.nine_realms_relic_cedar_hutch",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "香柏旧囊引出九绝境中层寄囊归信木龛代传家书的善缘。"
+    },
+    {
+      "src": "event.global.m3_b22_57_03",
+      "dst": "pill.global.m3_b17_21_10",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "悬锚稳息护丹丸迅速平复高空风压引起的气浮晕眩。"
+    },
+    {
+      "src": "event.global.m3_b22_57_04",
+      "dst": "loc.global.m3_b07_26_07",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "小雪姜茶夜话发生在五域关市货栈验税坊棉帘暖廊。"
+    },
+    {
+      "src": "event.global.m3_b22_57_04",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉分赠安眠符并与远行新人围炉话行囊。"
+    },
+    {
+      "src": "event.global.m3_b22_57_04",
+      "dst": "event.global.hundred_origins_open_road",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "手抄引路小册自然引出百态入世行囊与风华新席引路。"
+    },
+    {
+      "src": "event.global.m3_b22_57_04",
+      "dst": "craft.global.pillow_mugwort_sleep_seal",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "枕角艾霜安眠符散发艾香宁神，抚慰初离故乡的旅人。"
+    },
+    {
+      "src": "event.global.m3_b22_57_05",
+      "dst": "loc.global.m3_b07_26_08",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "冬至暖锅小聚与论规发生在通天雄关夜泊茶酒市。"
+    },
+    {
+      "src": "event.global.m3_b22_57_05",
+      "dst": "archetype.global.m3_b21_81_04",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "程远山在茶酒市设冬至暖锅并传授秘境护行经验。"
+    },
+    {
+      "src": "event.global.m3_b22_57_05",
+      "dst": "secret.global.nine_realms_gradient_charter",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "席间详述的三层准入分寸指向九大秘境三层准入与护行总规。"
+    },
+    {
+      "src": "event.global.m3_b22_57_05",
+      "dst": "herb.global.siji_shuangtian_turnip",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "四域霜甜青蔓菁清炖排骨暖锅驱散雄关冬至寒意。"
+    },
+    {
+      "src": "event.global.m3_b22_57_06",
+      "dst": "loc.global.m3_b07_26_09",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "谷雨分茶与候客发生在界碑古祠行脚寄信驿老槐树下。"
+    },
+    {
+      "src": "event.global.m3_b22_57_06",
+      "dst": "archetype.global.res_242",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "叶花篮提篮赠谷雨茉莉花茶并感应玄银分铃呼应。"
+    },
+    {
+      "src": "event.global.m3_b22_57_06",
+      "dst": "event.global.m3v_luo_qianyan_adv",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "子铃应声与多备的一只素瓷茶杯直接衔接骆千颜初逢奇遇。"
+    },
+    {
+      "src": "event.global.m3_b22_57_06",
+      "dst": "treasure.global.ferry_echo_silver_bell",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "渡口映影玄银分铃双铃互应，预告渡口佳客即将登阶。"
+    },
+    {
+      "src": "event.global.m3_b22_57_07",
+      "dst": "loc.global.m3_b07_26_10",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "清明避雨喝茶与话照心发生在天河水陆换舟转运津茶棚。"
+    },
+    {
+      "src": "event.global.m3_b22_57_07",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉在茶棚分赠青橘丹并借江潮讲解托返真意。"
+    },
+    {
+      "src": "event.global.m3_b22_57_07",
+      "dst": "secret.global.nine_realms_mid_heart_stele",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "临江春潮夜话引出九绝境中层照心界碑与托返灵潮的护人机制。"
+    },
+    {
+      "src": "event.global.m3_b22_57_07",
+      "dst": "pill.global.m3_b17_20_08",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "千帆定晕青橘丹清凉定晕，让换舟船客安享明前茶聚。"
+    },
+    {
+      "src": "event.global.m3_b22_57_08",
+      "dst": "loc.global.m3_b07_26_11",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "立夏对茶劝和与合修云帆发生在灯津跨界云帆修船坞。"
+    },
+    {
+      "src": "event.global.m3_b22_57_08",
+      "dst": "archetype.global.res_240",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "束斗笠奉上立夏七家茶并燃香化解正魔两船争执。"
+    },
+    {
+      "src": "event.global.m3_b22_57_08",
+      "dst": "event.global.zheng_mo_mend_old_bridge",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "束斗笠席间讲述的山洪夜正魔共修古石桥旧事感化双方同心补帆。"
+    },
+    {
+      "src": "event.global.m3_b22_57_08",
+      "dst": "craft.global.teahouse_truce_agarwood_stick",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "息锋对茶青沉线香清冷静气，迅速平息船坞口角火气。"
+    },
+    {
+      "src": "event.global.m3_b22_57_09",
+      "dst": "loc.global.m3_b07_26_12",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "寒露素羹小聚与敲磬论志发生在迷雾海航图勘校司坊。"
+    },
+    {
+      "src": "event.global.m3_b22_57_09",
+      "dst": "archetype.global.m2_res_016",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "井康斋设寒露素羹小聚并敲青玉小磬考校听音雅趣。"
+    },
+    {
+      "src": "event.global.m3_b22_57_09",
+      "dst": "secret.global.kunlun_lotus_mid_chime_gallery",
+      "rel": "branches_to",
+      "weight": 1,
+      "note": "井康斋赠出的听音手记直指昆仑青莲台中层听音问志廊。"
+    },
+    {
+      "src": "event.global.m3_b22_57_09",
+      "dst": "herb.global.siji_shuangtian_turnip",
+      "rel": "hinges_on",
+      "weight": 1,
+      "note": "四域霜甜青蔓菁清炖素羹解乏润喉，为寒露雅集添暖。"
+    },
+    {
+      "src": "event.global.m3_b22_58_01",
+      "dst": "loc.global.m3_b07_26_13",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "椒香拼车夜约发生于云道散修借宿客栈街廊下茶摊。"
+    },
+    {
+      "src": "event.global.m3_b22_58_01",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉焙椒赠饼并牵头散修合租云厢北上。"
+    },
+    {
+      "src": "event.global.m3_b22_58_01",
+      "dst": "secret.global.nine_realms_mortal_dust_terrace",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "拼车闲谈中司空衔蝉点出九绝境中层听尘问我坪的避风捷径。"
+    },
+    {
+      "src": "event.global.m3_b22_58_01",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "整场夜约因抢护五域青红椒实与焙椒待客而自然促成。"
+    },
+    {
+      "src": "event.global.m3_b22_58_02",
+      "dst": "loc.global.m3_b07_26_14",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "换防托付发生于雪日暖气蒸腾的雄关灵泉沐尘歇脚馆。"
+    },
+    {
+      "src": "event.global.m3_b22_58_02",
+      "dst": "archetype.global.m2_res_014",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "糜映秋主动代受伤镖师护送箱笼与交接令出关。"
+    },
+    {
+      "src": "event.global.m3_b22_58_02",
+      "dst": "event.global.wandering_craft_apprentice_test",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "护令同行后糜映秋引荐百艺行脚师借灶考徒的落脚客栈。"
+    },
+    {
+      "src": "event.global.m3_b22_58_02",
+      "dst": "treasure.global.three_paths_walker_tally",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "此番雪坡结伴护送的核心信物正是三脉护器传薪交接令。"
+    },
+    {
+      "src": "event.global.m3_b22_58_03",
+      "dst": "loc.global.m3_b07_26_15",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "分丹合船一幕发生于极海归帆散修茶酒棚。"
+    },
+    {
+      "src": "event.global.m3_b22_58_03",
+      "dst": "archetype.global.m3_b21_84_02",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "虞清商拿出提神丹片撮合两拨散修拼船夜渡。"
+    },
+    {
+      "src": "event.global.m3_b22_58_03",
+      "dst": "secret.global.nine_realms_turnback_bell",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "夜航闲谈中牵出九绝境深界折返铜磬柱的听潮辨位诀窍。"
+    },
+    {
+      "src": "event.global.m3_b22_58_03",
+      "dst": "pill.global.m3_b17_20_13",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "木鸢醒目明神片解决了散修夜雾航行犯困的后顾之忧。"
+    },
+    {
+      "src": "event.global.m3_b22_58_04",
+      "dst": "loc.global.four_realm_passes_markets",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "查潮抢晒与护药下山始于四圣神山药带古祠云道。"
+    },
+    {
+      "src": "event.global.m3_b22_58_04",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉放蛊验潮并带领山民与散修结伴送药入驿。"
+    },
+    {
+      "src": "event.global.m3_b22_58_04",
+      "dst": "event.global.cloud_post_first_commission",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "护药入驿后自然引出四海云驿红木首单帖的商道委托。"
+    },
+    {
+      "src": "event.global.m3_b22_58_04",
+      "dst": "craft.global.m3_b19_11_12",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "素玉嗅潮护货蛊精准找出受潮药包，保住了山民半月收成。"
+    },
+    {
+      "src": "event.global.m3_b22_58_05",
+      "dst": "loc.global.four_seas_postroad_stele_pavilions",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "停航共炊椒姜鱼汤发生于四大天河主渡灵舟水运候渡棚。"
+    },
+    {
+      "src": "event.global.m3_b22_58_05",
+      "dst": "archetype.global.m3_b21_83_05",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "姜明月架锅煮汤凝聚候渡散修，化解停航焦躁。"
+    },
+    {
+      "src": "event.global.m3_b22_58_05",
+      "dst": "secret.global.kunlun_cloudline_lamp_shelter",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "围灶闲话间姜明月道出昆仑青莲台云线避风石寮的方位记号。"
+    },
+    {
+      "src": "event.global.m3_b22_58_05",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "五域青红椒实熬出的热辣鱼汤暖透了江风里的候渡棚。"
+    },
+    {
+      "src": "event.global.m3_b22_58_06",
+      "dst": "loc.global.four_realm_passes_markets",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "散修互换行囊小会摆在四界通天雄关关城关市白杨树下。"
+    },
+    {
+      "src": "event.global.m3_b22_58_06",
+      "dst": "archetype.global.m2_res_010",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "储映扇热心主持行囊互换并为初入世散修公允估价。"
+    },
+    {
+      "src": "event.global.m3_b22_58_06",
+      "dst": "event.global.hundred_origins_open_road",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "散修换妥行装后得储映扇指点百态入世行囊与风华新席引路门路。"
+    },
+    {
+      "src": "event.global.m3_b22_58_06",
+      "dst": "treasure.global.m3v_sikong_xianchan_item",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "暂借来的司空衔蝉随身秘器替众人验明器物成色，免去还价尴尬。"
+    },
+    {
+      "src": "event.global.m3_b22_58_07",
+      "dst": "loc.global.m3v_chu_wenchao_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "夜潮拉缆稳舟事件发生于沧澜玄冥古水府灯津栈桥。"
+    },
+    {
+      "src": "event.global.m3_b22_58_07",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉吹哨召集散修并赠药救护失稳商船。"
+    },
+    {
+      "src": "event.global.m3_b22_58_07",
+      "dst": "secret.global.nine_realms_tide_patrol_code",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "靠岸后司空衔蝉传授九大秘境潮汐巡守与救援规约的夜航灯语。"
+    },
+    {
+      "src": "event.global.m3_b22_58_07",
+      "dst": "pill.global.calm_tide_jindan_guard_pill",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "平潮守轮金丹稳境丹及时稳住老舵手翻涌气息，化解撞柱之险。"
+    },
+    {
+      "src": "event.global.m3_b22_58_08",
+      "dst": "loc.global.four_seas_postroad_stele_pavilions",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "重校海图与商队结伴发生于四海驿道海图界碑亭。"
+    },
+    {
+      "src": "event.global.m3_b22_58_08",
+      "dst": "archetype.global.m2_res_008",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "封映铃执炭笔修图吹哨示音，助内陆商队辨明近海沙洲。"
+    },
+    {
+      "src": "event.global.m3_b22_58_08",
+      "dst": "event.global.m3v_luo_qianyan_adv",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "封映铃言及海埠近况，顺势引出骆千颜初逢奇遇的线索。"
+    },
+    {
+      "src": "event.global.m3_b22_58_08",
+      "dst": "craft.global.m3_b19_19_03",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "天河古鲟骨哨引舟谱提供了校订旧海图与听音辨礁的关键依据。"
+    },
+    {
+      "src": "event.global.m3_b22_59_01",
+      "dst": "loc.global.m3v_luo_qianyan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "灰羽灵雀换物与修灯趣事发生于四圣山河云舟总航标灯棚。"
+    },
+    {
+      "src": "event.global.m3_b22_59_01",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉以蜜渍杏干轻哄灵雀换回修灯铜丝。"
+    },
+    {
+      "src": "event.global.m3_b22_59_01",
+      "dst": "secret.global.nine_realms_dual_lamp_court",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "修好浮灯后司空衔蝉谈及九绝境中层双灯同试心场的诚心机缘。"
+    },
+    {
+      "src": "event.global.m3_b22_59_01",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "灵雀按山禽换物旧习留下的正是品相极佳的五域青红椒实。"
+    },
+    {
+      "src": "event.global.m3_b22_59_02",
+      "dst": "loc.global.m3v_chu_wenchao_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "偶拾避水灵芽并修补玉牌发生于褚闻潮专属别院花圃。"
+    },
+    {
+      "src": "event.global.m3_b22_59_02",
+      "dst": "archetype.global.m2_res_006",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "甄映麦巧借叶心露调玉粉填平验真牌裂角。"
+    },
+    {
+      "src": "event.global.m3_b22_59_02",
+      "dst": "event.global.zheng_mo_mend_old_bridge",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "甄映麦追忆手艺渊源，引出山洪夜正魔共修古石桥的佳话。"
+    },
+    {
+      "src": "event.global.m3_b22_59_02",
+      "dst": "treasure.global.wanbao_twin_petal_verifier",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "整场修器趣事围绕修复双瓣飞钱照纹验真牌的暗纹展开。"
+    },
+    {
+      "src": "event.global.m3_b22_59_03",
+      "dst": "loc.global.m3v_luo_qianyan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "救治受伤赤尾灵狐发生于骆千颜专属别院青竹回廊。"
+    },
+    {
+      "src": "event.global.m3_b22_59_03",
+      "dst": "archetype.global.m3_b21_82_05",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "陶青竹以温羊乳安抚并替赤尾灵狐敷药包扎。"
+    },
+    {
+      "src": "event.global.m3_b22_59_03",
+      "dst": "secret.global.nine_realms_mortal_dust_terrace",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "赤尾灵狐留下的旧梨木牌暗指九绝境中层听尘问我坪。"
+    },
+    {
+      "src": "event.global.m3_b22_59_03",
+      "dst": "pill.global.ningxue_xugu_salve",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "百脉凝血续骨散清凉止痛，令受惊灵狐迅速安稳康复。"
+    },
+    {
+      "src": "event.global.m3_b22_59_04",
+      "dst": "loc.global.m3v_sikong_xianchan_site",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "焚香修补古桐琴发生于司空衔蝉专属别院桂花树下。"
+    },
+    {
+      "src": "event.global.m3_b22_59_04",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉亲手归正岳山琴轸并调校通透尾音。"
+    },
+    {
+      "src": "event.global.m3_b22_59_04",
+      "dst": "event.global.hundred_arts_heavenly_salute_stele",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "品茶论艺间引出百艺圣手晋阶花雨朝宗与公证纪碑典故。"
+    },
+    {
+      "src": "event.global.m3_b22_59_04",
+      "dst": "craft.global.five_domains_tea_incense_etiquette",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "整场修琴试弦依循五域雅集品香听弦通礼的雅序展开。"
+    },
+    {
+      "src": "event.global.m3_b22_59_05",
+      "dst": "loc.global.m3_b07_26_01",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "雨廊接骨修伞发生于四界通衢换乘总驿屋檐下。"
+    },
+    {
+      "src": "event.global.m3_b22_59_05",
+      "dst": "archetype.global.m3_b21_82_03",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "沈知荷巧用随身竹篾与桐油帮老药商修好断骨灵伞。"
+    },
+    {
+      "src": "event.global.m3_b22_59_05",
+      "dst": "secret.global.nine_realms_turnback_bell",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "听雨闲谈时老药商道出九绝境深界折返铜磬柱的引路旧闻。"
+    },
+    {
+      "src": "event.global.m3_b22_59_05",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "老药商回赠的鲜采五域青红椒实成为雨中结缘的暖心谢礼。"
+    },
+    {
+      "src": "event.global.m3_b22_59_06",
+      "dst": "loc.global.m3_b07_26_02",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "校秤解围与赠贝一幕发生于跨海云舟千帆泊岸鱼市。"
+    },
+    {
+      "src": "event.global.m3_b22_59_06",
+      "dst": "archetype.global.m2_res_002",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "翁康朗替渔家少年复称打磨秤纽并回赠酥糖。"
+    },
+    {
+      "src": "event.global.m3_b22_59_06",
+      "dst": "event.global.noble_heir_plain_clothes_meal",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "翁康朗笑谈实诚体面，顺势提及诗礼世家子弟布衣结灶雅事。"
+    },
+    {
+      "src": "event.global.m3_b22_59_06",
+      "dst": "treasure.global.m3_b16_19_03",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "万宝鉴真分毫玉衡公允复称，还了渔家少年清白并校准秤星。"
+    },
+    {
+      "src": "event.global.m3_b22_59_07",
+      "dst": "loc.global.m3_b07_26_03",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "暖救受寒白毛雪貂发生于五域商帮联席行馆后院货栈。"
+    },
+    {
+      "src": "event.global.m3_b22_59_07",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉细心研丹化蜜水救醒雪貂并安排放归。"
+    },
+    {
+      "src": "event.global.m3_b22_59_07",
+      "dst": "secret.global.kunlun_cloudline_lamp_shelter",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "放归计划牵出昆仑青莲台云线避风石寮的雪线坐标。"
+    },
+    {
+      "src": "event.global.m3_b22_59_07",
+      "dst": "pill.global.m3_b17_21_01",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "青玉听脉养络丹温和通络，迅速驱散雪貂体内寒气。"
+    },
+    {
+      "src": "event.global.m3_b22_59_08",
+      "dst": "loc.global.m3_b07_26_04",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "修活报时木鹊一幕发生于散修万象交流大墟旧器摊。"
+    },
+    {
+      "src": "event.global.m3_b22_59_08",
+      "dst": "archetype.global.res_245",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "韶扶危听诊旧偶并巧贴符纸令木鹊重鸣。"
+    },
+    {
+      "src": "event.global.m3_b22_59_08",
+      "dst": "event.global.tinker_mends_ancient_lamp",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "老摊主畅谈修器奇闻，引出市井补铜匠误修古灯线索。"
+    },
+    {
+      "src": "event.global.m3_b22_59_08",
+      "dst": "craft.global.steady_core_puppet_refill_talisman",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "稳枢缓释续灵傀符平顺了木鹊腹腔供能，解开卡齿之困。"
+    },
+    {
+      "src": "event.global.m3_b22_60_01",
+      "dst": "loc.global.m3_b07_26_05",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "丹师平手与烤串劝和发生于百艺大比巡回营盘试炉坪。"
+    },
+    {
+      "src": "event.global.m3_b22_60_01",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉端出椒盐烤菌串化解两位丹师较劲心气。"
+    },
+    {
+      "src": "event.global.m3_b22_60_01",
+      "dst": "secret.global.nine_realms_tide_patrol_code",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "化干戈后司空衔蝉借九大秘境潮汐巡守与救援规约点明同道互助之义。"
+    },
+    {
+      "src": "event.global.m3_b22_60_01",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "撒满五域青红椒实的炭烤菌菇串瞬间融化了炉边僵持气氛。"
+    },
+    {
+      "src": "event.global.m3_b22_60_02",
+      "dst": "loc.global.m3_b07_26_06",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "修帆平手比试与茶约发生于云舟高空悬锚补给台。"
+    },
+    {
+      "src": "event.global.m3_b22_60_02",
+      "dst": "archetype.global.res_243",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "幸重诺出面公证并泡云顶雪茶款待两位平手老师傅。"
+    },
+    {
+      "src": "event.global.m3_b22_60_02",
+      "dst": "event.global.m3v_sikong_xianchan_adv",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "饮茶闲谈间幸重诺提起司空衔蝉初逢奇遇的云舟旧闻。"
+    },
+    {
+      "src": "event.global.m3_b22_60_02",
+      "dst": "treasure.global.sail_seam_resin_caulking_iron",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "修帆热胶补纹青铜熨是两位老师傅切磋补帆的核心器物。"
+    },
+    {
+      "src": "event.global.m3_b22_60_03",
+      "dst": "loc.global.m3_b07_26_07",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "含糖劝和与手谈和棋发生于五域关市货栈验税坊候检廊。"
+    },
+    {
+      "src": "event.global.m3_b22_60_03",
+      "dst": "archetype.global.m3_b21_81_03",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "苏静姝赠糖摆棋，巧解两名剑修弟子的暑热燥气。"
+    },
+    {
+      "src": "event.global.m3_b22_60_03",
+      "dst": "secret.global.nine_realms_dual_lamp_court",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "和棋收官后苏静姝谈及九绝境中层双灯同试心场的静心之理。"
+    },
+    {
+      "src": "event.global.m3_b22_60_03",
+      "dst": "pill.global.sourplum_mint_river_lozenge",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "乌梅冰荷稳波行舟糖酸甜清凉，先行稳住了二人浮躁心火。"
+    },
+    {
+      "src": "event.global.m3_b22_60_04",
+      "dst": "loc.global.m3_b07_26_08",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "十年平手酒约发生于通天雄关夜泊茶酒市柳岸。"
+    },
+    {
+      "src": "event.global.m3_b22_60_04",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉替两位释怀剑客封存酒单并共饮夜酒。"
+    },
+    {
+      "src": "event.global.m3_b22_60_04",
+      "dst": "event.global.m3v_chu_wenchao_adv",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "席间司空衔蝉言及关市见闻，引出褚闻潮初逢奇遇线索。"
+    },
+    {
+      "src": "event.global.m3_b22_60_04",
+      "dst": "craft.global.m3_b19_01_12",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "赤土封朱公证信符为两位剑客的十年平手之约留下郑重印记。"
+    },
+    {
+      "src": "event.global.m3_b22_60_05",
+      "dst": "loc.global.m3_b07_26_09",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "雨夜煮茶劝慰回书发生于界碑古祠行脚寄信驿。"
+    },
+    {
+      "src": "event.global.m3_b22_60_05",
+      "dst": "archetype.global.m3_b21_81_01",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "燕青鸾以暖茶温语解开年轻枪修的腼腆心结。"
+    },
+    {
+      "src": "event.global.m3_b22_60_05",
+      "dst": "secret.global.nine_realms_mortal_dust_terrace",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "回信寄出后燕青鸾提起九绝境中层听尘问我坪的听风石台。"
+    },
+    {
+      "src": "event.global.m3_b22_60_05",
+      "dst": "herb.global.wuyu_ember_peppercorn",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "五域青红椒实配陈皮煮出的热茶驱散了秋雨寒意与三年隔阂。"
+    },
+    {
+      "src": "event.global.m3_b22_60_06",
+      "dst": "loc.global.m3_b07_26_10",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "七回平手谦让与拼船同舟发生于天河水陆换舟转运津。"
+    },
+    {
+      "src": "event.global.m3_b22_60_06",
+      "dst": "archetype.global.m3_b21_84_05",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "岑竹声让出拼座雅席撮合正魔两位修士同舟喝茶。"
+    },
+    {
+      "src": "event.global.m3_b22_60_06",
+      "dst": "event.global.cross_faction_century_pacts",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "江心品茶闲话自然牵出正魔百年旧盟雅聚与同舟信物录。"
+    },
+    {
+      "src": "event.global.m3_b22_60_06",
+      "dst": "treasure.global.m3_b16_19_12",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "燕尾铆石照心镇纸压住船票，寓意正魔同舟守约。"
+    },
+    {
+      "src": "event.global.m3_b22_60_07",
+      "dst": "loc.global.m3_b07_26_11",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "服丸清瘴息争发生于灯津跨界云帆修船坞。"
+    },
+    {
+      "src": "event.global.m3_b22_60_07",
+      "dst": "npc.global.sikong_xianchan",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "司空衔蝉识破海雾残瘴并分药化解两队散修争执。"
+    },
+    {
+      "src": "event.global.m3_b22_60_07",
+      "dst": "secret.global.nine_realms_turnback_bell",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "息争喝汤之际司空衔蝉谈起九绝境深界折返铜磬柱的知止之道。"
+    },
+    {
+      "src": "event.global.m3_b22_60_07",
+      "dst": "pill.global.four_seas_post_antidote",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "四海云驿解百秽丸驱散海雾残瘴，让躁动散修迅速平心静气。"
+    },
+    {
+      "src": "event.global.m3_b22_60_08",
+      "dst": "loc.global.m3_b07_26_12",
+      "rel": "located_in",
+      "weight": 1,
+      "note": "机关学徒平手考艺发生于迷雾海航图勘校司坊后院。"
+    },
+    {
+      "src": "event.global.m3_b22_60_08",
+      "dst": "archetype.global.m3_b21_84_03",
+      "rel": "involves_actor",
+      "weight": 1,
+      "note": "方砚池温言点拨快细互补之理，促成两位学徒搭档出海。"
+    },
+    {
+      "src": "event.global.m3_b22_60_08",
+      "dst": "event.global.wandering_craft_apprentice_test",
+      "rel": "branches_to",
+      "weight": 0.9,
+      "note": "批签之后方砚池引荐百艺行脚师借灶考徒的切磋机缘。"
+    },
+    {
+      "src": "event.global.m3_b22_60_08",
+      "dst": "craft.global.m3_b19_06_12",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "悬锚理缆合缝修舟傀正是两位学徒比试协作的核心机关。"
+    }
+  ],
+  "canon_facts": []
+}

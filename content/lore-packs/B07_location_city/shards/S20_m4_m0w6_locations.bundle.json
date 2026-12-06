@@ -2789,6 +2789,69 @@
         ],
         "hospitality": "一楼揭榜需验身份木牌，二楼临窗雅座常年留予熟客，楼内饮茶议事严禁拔刃相向。"
       }
+    },
+    {
+      "id": "loc.dongcang.m4_b07_04_01",
+      "title": "海月望潮晒盐古镇",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "海月礁灯古渡北侧的珊瑚石筑盐镇，梯田盐池映日生银霜，晒盐匠人以粗雪盐换取曲水茶寮镇发来的春茶与鲜米。",
+      "content_core": "从海月礁灯古渡沿着海堤北行三里，咸涩海风里渐次浮出一片用青灰珊瑚石砌成低墙的晒盐古镇。镇外海滩层层筑起数十亩方正盐田，涨潮时引海水入池蓄卤，晴日烈阳一晒，浅池边便凝出雪白发亮的粗粒海盐，盐工赤脚推着长木耙来回翻晾，远远望去满滩银白闪烁。镇内石板街宽阔爽净，家家檐下吊着防潮干海带与盐卤豆腐，街心老井却出奇地涌着清甜淡水。每逢朔望平潮，内河盐船自曲水茶寮镇满载粗陶茶罐与新米而来，换走一篓篓细筛雪盐，码头边讨价还价的乡音伴着海鸥鸣叫，热闹又踏实。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B07_location_city",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "海月望潮晒盐古镇",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "望潮晒盐古镇",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "海月盐镇",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "location_city",
+      "body_json": {
+        "landscape": "海月古渡北侧珊瑚石砌墙的海滨盐镇，外环梯田盐池，晴日满滩白盐映光。",
+        "landmarks": [
+          "沿海岸铺开的数十亩青石蓄卤晒盐池",
+          "咸海之畔独涌甘泉的镇心石栏甜水井",
+          "专供内河船只卸茶装盐的平潮石码头"
+        ],
+        "livelihoods": [
+          "引潮蓄卤日晒粗细海盐与盐卤点豆腐",
+          "与内陆茶镇以雪盐换春茶、鲜米与陶罐",
+          "海味腌晒与过路船客淡水补给"
+        ],
+        "hospitality": "外客可在镇心甜水井免费灌满水囊，入盐田观景须沿石埂行走，切勿踩踏未干盐坯。"
+      }
     }
   ],
   "lore_relations": [
@@ -3421,6 +3484,20 @@
       "rel": "hinges_on",
       "weight": 0.88,
       "note": "俯瞰天机木榜并暗刻妖王坐标的临窗雅座系于慕容惊鸿宿敌护道心火"
+    },
+    {
+      "src": "loc.dongcang.m4_b07_04_01",
+      "dst": "loc.dongcang.m3_b07_04_15",
+      "rel": "located_in",
+      "weight": 0.9,
+      "note": "坐落于海月礁灯古渡北侧三里海堤之内"
+    },
+    {
+      "src": "loc.dongcang.m4_b07_04_01",
+      "dst": "loc.dongcang.m3_b07_02_09",
+      "rel": "ripples_to",
+      "weight": 0.84,
+      "note": "平潮时以海滨粗雪盐与曲水茶寮镇互换春茶新米"
     }
   ],
   "canon_facts": []
