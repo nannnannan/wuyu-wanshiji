@@ -5531,6 +5531,4031 @@
           }
         ]
       }
+    },
+    {
+      "id": "economy.global.m3_b05_1_01",
+      "title": "跨域飞钱暗印三叠验伪法",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "五域汇票柜台以温水显纹、灯火照朱砂暗印、母簿合齿三步验伪，官验每张收二下品灵石，旅人接大额飞钱前务必当场过盏核印免吞假票。",
+      "content_core": "青石钱庄柜台边常年搁着一盏温热清水与一尊青铜聚光灯，算盘珠噼啪作响，空气里飘着松烟墨与陈年桑皮纸的微涩气息。商客递过一张跨域飞钱汇票，账房先以指尖蘸温水轻抹票角，真票纸心立刻浮出淡青云纹；再举至灯焰半寸处斜照，夹层里藏着的朱砂暗印与签发年份便透光现形；最后抽出柜下母簿比对锯齿裁口，严丝合缝才敢落章兑石。初出远门的散修接人抵账的旧飞钱，花二枚下品灵石即可请柜台当场三叠验伪，顺带查清票面有无挂失记号。\n\n按五域通行规矩，水渍揉皱但暗印与裁齿完好的残票，可付五枚下品灵石换新重开；若暗印糊作一团或裁口被人齐刀修平，柜台有权当场打孔作废并留底备查。偏远小集市若无大票号分柜，熟客多约在茶寮请两位带商行木牌的保人同照油灯验印，切忌图快摸黑收票，否则跨城兑不出灵石，只能自认栽了跟头。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "跨域飞钱暗印三叠验伪法",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "飞钱三叠验伪",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "汇票朱砂暗印",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "母簿合齿验票",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "柜台当场三叠验伪查册费",
+            "min": 2,
+            "max": 4
+          },
+          {
+            "item": "残破湿票核印换新工本费",
+            "min": 5,
+            "max": 8
+          },
+          {
+            "item": "大额汇票加盖双暗印保真费",
+            "min": 10,
+            "max": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_02",
+      "title": "五域商行甲乙丙丁信用牌评级",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "坊市商行门楣悬甲乙丙丁四等铜木信用牌，每年由商盟长老核查履约与备付灵石重评，旅人托办大宗寄售或换汇可先抬头看牌避坑。",
+      "content_core": "走过五域繁华坊市的长街，各家丹阁、器坊与票号门楣正中都悬着一方巴掌厚的信用牌，晨光洒在铜漆字迹上熠熠生辉。甲字金铜牌须十载零违约且备付充盈，乙字青铜牌代表帐目清白、偶有微瑕能及时赔付，丙字枣木牌多是新开小铺，丁字灰木牌则是曾因短斤少两或拖欠货款被降等察看。旅人买贵重灵药或托大宗寄售前，先抬头看一眼牌色，再花一枚下品灵石去商盟栏抄份当年细目，便能摸清哪家最稳妥。\n\n每年霜降前后，商盟会抽调三名异地账房与本地宿老联手查核退换口碑、实库灵石与保人投诉记录，当众换挂新牌。若商行遭客商实名投诉货不对板且查实拒赔，不仅当月摘牌降等，还须补缴双倍履约押石；新铺连守三年规矩无差错，则可申请升牌，换取更低廉的云舟货舱运费与联号汇兑额度，长远算来比贪小利划算得多。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "五域商行甲乙丙丁信用牌评级",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "商行信用牌评级",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "甲乙丙丁信用牌",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "坊市商盟评牌",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "商盟公告栏抄录当年信用细目费",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "item": "甲字牌商行常年备付履约押石",
+            "min": 5000,
+            "max": 10000
+          },
+          {
+            "item": "丙字新铺年度核验与换牌工本",
+            "min": 30,
+            "max": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_03",
+      "title": "宗门灵脉债票认购与季息兑付",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "中小山门修阵护脉时公开发行青玉纸灵脉债票，五十下品灵石起购，按季兑付灵石或丹符抵用券，旅人长驻坊市可认购吃息或中途折让。",
+      "content_core": "中小宗门大修护山阵盘或加固灵矿暗巷时，常在坊市义仓门前摆起青布长案，案头整齐码着压有山门灵印的青玉纹债票，墨香混着灵纸特有的清竹气。凡手头略有余财的散修与商客，均可凭五十枚下品灵石起购一份，票背明刻还款期限、每季三厘至五厘的利息，以及对应的灵脉矿税抵押清单。不急着用石的游历者买下几份存进贴身玉匣，每逢换季路过该宗别院，便能顺脚凭票支取一笔稳当息石，或改换九折作价的疗伤丹与防寒符。\n\n为防山门借债胡乱挥霍，发债前须经周边三家互助义仓联名验看工程账目，并把矿洞两成净产封入共管石库专款还本。若持票人中途急需盘缠远行，可带债票赴坊市票摊折价转手给他人，原宗门见票认人、绝不刁难；唯独遇上灵脉枯竭或矿难停工时，宗门须先停发长老月俸，优先凑齐散户本金，违者将遭五域义仓联手断绝往来。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "宗门灵脉债票认购与季息兑付",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "宗门灵脉债票",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "修阵护脉债票",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "灵脉债票季息",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "单份中小宗门灵脉债票认购门槛",
+            "min": 50,
+            "max": 100
+          },
+          {
+            "item": "百石债票每季实兑息石",
+            "min": 3,
+            "max": 5
+          },
+          {
+            "item": "坊市票摊中途转让过户手续费",
+            "min": 1,
+            "max": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_04",
+      "title": "坊市寄售压库费与滞销降价规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "坊市寄售阁头十日免柜租，成交按标价抽半成佣石，逾月未售按日收压库费，满季滞销须由主顾定底价折卖或凭竹牌免费撤柜。",
+      "content_core": "坊市寄售阁里一排排楠木博古架隔着微凉玉罩，架上灵草干束、旧剑穗与各色玉瓶皆系着红线竹签，伙计提着鸡毛掸子轻扫微尘，满屋透着干药香与檀木清气。赶路的散修不想把探险得来的稀罕物贱卖给收货贩子，便可按市价标好底线寄放柜中，领半片刻号竹牌上路。头十日免收柜租，一旦卖出，阁中只抽半成佣石，余款封进铜匣等你回城随时支取，或加点邮资托云驿换成飞钱寄往他城。\n\n倘若物件标价偏高、满一月仍无人问津，寄售阁便自第三十一日开始按日加收压库费，鲜活灵药与需冰玉保鲜的妖材费率翻倍。临近九十日满季前，掌柜会传简知会物主：要么应允按七折挂进清仓木栏速卖，要么凭竹牌补齐压库费把货领走；若是逾期半年杳无音讯，寄售阁须邀街坊见证公开估卖，扣清欠费后仍将余石记入无主悬账，替物主留存三年。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "坊市寄售压库费与滞销降价规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "寄售压库费",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "坊市寄售阁规矩",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "滞销折价撤柜",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "普通干货逾月单日压库柜租",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "item": "冰玉保鲜专柜逾月单日压库费",
+            "min": 2,
+            "max": 5
+          },
+          {
+            "item": "百石成交寄售阁抽取标准佣石",
+            "min": 5,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_05",
+      "title": "散修十户小额互助义会章程",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "十至十二位熟识散修合组小额互助义会，每月各凑十石零钱救急破境或修炉，酒肆掌柜作见证登簿，只收茶水微息严禁高利盘剥。",
+      "content_core": "初一傍晚的市井茶肆二楼，十来位常年同跑山林的散修围坐一张磨得发亮的榆木圆桌，桌心滚着一壶粗叶热茶，每人依次往青瓷大碗里放进十枚下品灵石，脆响连成一片。这便是坊间最暖人心的十户小额互助义会：谁家本月正逢破境缺丹、丹炉炸裂急需补铁，或凡俗亲眷病重抓药，便在席上说明缘由，众人商定把这整碗百来枚灵石先借给最急的那一位，余下各月轮流支取，既免去向大钱庄押法器的窘迫，也不怕被黑市印子钱咬得倾家荡产。\n\n义会规矩全凭乡邻体面与一纸红手印账簿维系，茶肆掌柜充当公证人，每回聚会仅收两枚灵石茶水钱。先支取整款的会友往后每月多添半枚灵石算作谢礼，补给最后领钱的稳重老哥；新来的游历者若在镇上住满半年、肯帮邻里修阵看铺积下人缘，经两位老会友作保也能入会，手里从此多出一份救急底气。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "散修十户小额互助义会章程",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "散修互助义会",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "十户小额标会",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "坊间散修凑石会",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "单户每月凑入义会标准份子",
+            "min": 10,
+            "max": 20
+          },
+          {
+            "item": "整轮急用可支取互助本金",
+            "min": 100,
+            "max": 240
+          },
+          {
+            "item": "茶肆公证登簿单次茶水费",
+            "min": 2,
+            "max": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_06",
+      "title": "跨城异地通兑损耗率与贴水榜",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "钱庄门口每日辰时挂黑漆贴水木榜，标明各域异地兑现飞钱的损耗率，平季每百石扣二至四石，风雪断路或商道紧俏时随行就市浮动。",
+      "content_core": "每日辰时刚过，各大城坊票号门前都会挂出黑漆粉字木榜，小伙计踩木凳咔哒换牌，围观脚夫与行商顿时交头接耳。贴水榜明写着当日持外地飞钱在本城兑现的损耗率：同域邻城百石扣一两枚运脚贴水；跨域平季多在三至四枚；若逢北海封冻或西荒沙暴阻断云舟，本城现石吃紧，贴水便涨到五六枚。旅人出远门前先扫一眼木榜，挑顺差低扣的城池提前换好飞钱，一路下来能少花好几顿灵膳钱。\n\n偶尔也会出现罕见的倒贴水行情：当某座商埠急需将堆积成山的下品灵石运回总号，掌柜反倒愿给递来外地飞钱的客商每百石多添一两枚现石作奖赏。各票号挂榜后当日不得坐地起价，旅人若见两家贴水差出两成以上，大可多走半条街货比三家再落印，还能顺手向柜台问清沿途商道近几日的晴雨通畅与云舟班期，好早作绕行或改道打算。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "跨城异地通兑损耗率与贴水榜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "异地通兑损耗率",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "票号贴水木榜",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "飞钱跨城贴水",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "同域邻城百石飞钱通兑贴水",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "item": "跨域平季百石飞钱通兑损耗",
+            "min": 3,
+            "max": 4
+          },
+          {
+            "item": "寒冬封路期百石飞钱急兑贴水",
+            "min": 5,
+            "max": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_07",
+      "title": "岁末药材灵材期货定金契约",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "丹坊与茶商于春夏预付三成定金锁定秋收灵药灵茶，立双联青苗契约，遇霜冻旱涝依约减量平摊损耗，既保药农种资又稳买方货源。",
+      "content_core": "清明谷雨刚过，灵田畦埂上还沾着湿润泥香，茶寮里已坐满捧着热茶算账的药农与丹坊采办。桌案铺开一式两份的淡青棉纸期货契，买方当场清点三成下品灵石作定金，约好霜降后按谈妥的稳价收走整畦新采灵草或秋茶。药农拿到定金正好添买育苗灵肥、修补引水竹渠，不必春荒借高债；过路懂行的散修若想赚一笔稳健差价，也可凑份小额青苗契，待秋收提货后拉去紧俏城坊出手。\n\n五域行规对青苗期货定有慈悲兜底条：若遇反常晚霜、蝗灾或连月大旱导致减产三成以上，药农须在采收前一月请灵田管事查验田垄并开具灾凭，买方不得硬逼双倍赔定金，只按实收成色顺延至来年抵扣或退回余款。反过来，若秋市药价暴涨，药农亦不得毁契另卖他人，违约者会被记入坊市红册，往后三年再难拿到任何商行的春耕预付款。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "岁末药材灵材期货定金契约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "灵药期货定金契",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "春夏青苗契约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "灵田秋收预购契",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "单畦灵药百石货值春夏三成定金",
+            "min": 30,
+            "max": 35
+          },
+          {
+            "item": "灵田管事勘灾出凭公证费",
+            "min": 2,
+            "max": 4
+          },
+          {
+            "item": "小额散修拼单青苗契起购份",
+            "min": 20,
+            "max": 40
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_08",
+      "title": "行商联号互认见票即付公约",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "中小地域商号结成联号公约，柜台悬双环铜徽，五百石以内汇票可凭暗语见票即付，各号按季在枢纽茶楼轧差平账免去反复押运现石。",
+      "content_core": "中小商行财力远不及天海万宝楼，难以在五域处处自设分柜，便三五成群结下联号互认公约。凡入盟商号柜台一侧都挂着一枚双环相扣的青铜小徽，门帘掀动时铜环轻碰作响。旅人手握东苍老字号开出的轻便汇票，哪怕走到西荒边陲小镇，只要认准门前同款双环徽，报对票面暗语并核清印鉴，五百枚下品灵石以内当场点清现石，免去背着沉甸甸灵石箱翻山越岭的提心吊胆。\n\n各联号平日只记往来流水，每逢季末派大账房齐聚官道枢纽茶楼，摊开总簿对敲算盘，把彼此垫付的款项相互冲抵，最后只需押运一笔极小的轧差净额现石便能结清，大大减少官道劫镖之忧。按公约细则，单笔超五百石的巨款须提前两日放信鸽或托驿马知会备款；若有联号私下超额滥发空票，其余诸号可凭公约共押其货栈，先赔散客再议除名并榜示各坊。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "行商联号互认见票即付公约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "行商联号公约",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "双环徽见票即付",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "联号季末轧差",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "联号柜台见票即付单日免预约上限",
+            "min": 300,
+            "max": 500
+          },
+          {
+            "item": "联号间代付百石平账结算贴补",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "item": "新商号入会存缴联保公基金",
+            "min": 1000,
+            "max": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_09",
+      "title": "法器丹药分期赊购保人画押规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "老字号器坊与药铺准许常客首付四成赊购兵刃疗伤丹，余款分三季付清，须请本地保人画押，遇重伤误期可凭医馆药单展期一月。",
+      "content_core": "铁砧余温未散，新淬好的青钢灵剑横在油布案上寒光凛冽，囊中羞涩的年轻剑修却只摸出四成定钱。五域口碑端正的器坊与老药铺，大多备有一叠红格分期赊购契：只要买家肯先付四成现石，再请坊市里素有信誉的宿老、镖头或甲乙牌铺主当场画押作保，便能把称手兵刃或救命灵丹先行带走，余款拆作三季付清，每季仅加两厘微息贴补掌柜压货成本。旅人若在某城长住接活，攒下一份好名声，碰上急需换剑或抓药的关头便能靠此规渡过难关。\n\n规矩虽讲人情，底线却极分明：器物未付清尾款前不得私自典当转卖，契纸上写明剑鞘暗记与炉号以防抵赖；若猎妖人不幸负伤卧床一时凑不齐季款，只要递来医馆大夫签押的诊脉药单，掌柜多半爽快展期一月且免收罚息，既全了买卖信义，也留住一位回头老客，连作保的街坊也跟着有脸面。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "法器丹药分期赊购保人画押规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "法器分期赊购",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "保人画押赊购契",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "三季分期购器",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "百石法器赊购首付四成现石",
+            "min": 40,
+            "max": 45
+          },
+          {
+            "item": "六十石余款三季总计微息",
+            "min": 3,
+            "max": 5
+          },
+          {
+            "item": "赊购立契誊录与保人见证茶资",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_10",
+      "title": "商帮合股远运分红与折损分摊",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "跨河远运商帮行银股与身股双账分红，起航前封样称重并买足货契保价，归港开舱先扣折损再按股结红，散修可出资或押船入身股。",
+      "content_core": "四大天河码头晨雾未散，楼船甲板上绳索吱呀绞紧，几十口涂着桐油的货箱正一箱箱过秤入舱，空气里弥漫着湿麻绳、桐油与药材的浓烈气味。单家小商无力包下整艘楼船，便兴起合股远运契：出灵石采货者占银股，懂水路、会压舱或随船护卫的把式与散修占身股，通常银股分七成利、身股分三成。懂武艺或善辨货色的旅人若没本钱，大可签一份身股契随船押运，跑完一趟南北水路，既游历了风物又能分到实打实的红利。\n\n开船前众股主必当面封箱留样，并按货值合凑保价款，免得风浪打湿茶包或暗礁磕碎瓷器时扯皮。船抵终埠卖净货品后，掌柜在码头茶亭公开摊开总账，先补足航程杂费与非人为折损，余下净利逐股唱名发放；倘若因领航大意触礁或账房夹带私货导致亏空，则须先扣当事人的身股与押石填窟窿，绝不让老实出钱的散股替人背锅。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "商帮合股远运分红与折损分摊",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "商帮合股远运",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "银股身股分红",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "楼船货损分摊",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "散客认购远运商船单份小银股",
+            "min": 100,
+            "max": 300
+          },
+          {
+            "item": "单趟顺风远航百石银股常年分红",
+            "min": 18,
+            "max": 35
+          },
+          {
+            "item": "随船护卫单趟身股保底安家补贴",
+            "min": 25,
+            "max": 45
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_11",
+      "title": "飞钱挂失止付与公榜核销程",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "遗失飞钱玉牌或纸票后须速赴就近分柜报号止付，传讯费十至二十石，公榜贴满十五日无人异议即可补领新票，严防盗票冒兑。",
+      "content_core": "行路遇雨打湿包袱，或是在喧闹集市被摸走贴身票夹，失主往往急得额头冒汗。好在五域正规票号皆立有挂失止付程：失主只需赶紧奔向最近一处分柜，报出原开票城坊、日期、暗语与留存的半截副签，账房核对无误后立刻敲响柜内铜铃，当场拟就止付红笺，借驿站急羽或太古星门捎讯传往沿途分号，同时把失票编号贴上门口白漆公榜。旅人出门习惯把票号与暗语分记在贴身软布上，一旦丢票便能抢在贼人兑现前截住血汗钱。\n\n止付红笺发出后，票号须在公榜连贴十五日以防冒报或债主纠纷。其间若真有贼人持失票上门兑石，柜台见号立刻扣票留人报官；满十五日无人持正当借据提出异议，失主即可凭原保人签押与手印补领新票或现石。整套传讯与公榜工本虽需十至二十枚下品灵石，比起白白丢掉半生积蓄，仍是旅人最踏实的护身规矩。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "飞钱挂失止付与公榜核销程",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "飞钱挂失止付",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "失票公榜核销",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "汇票截兑补领",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "同域各分柜急羽传讯止付工本",
+            "min": 10,
+            "max": 15
+          },
+          {
+            "item": "跨域借星门急传止付红笺资费",
+            "min": 18,
+            "max": 28
+          },
+          {
+            "item": "十五日公榜期满补开新票登记费",
+            "min": 4,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_12",
+      "title": "百艺工坊学徒借贷与工抵本息",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "百艺行会向刚出师的寒门匠徒提供低息置具贷，准许以合格符纸、粗胚或清药工活折价抵还本息，满两年还清可获行会立招牌举荐。",
+      "content_core": "符墨坊后院飘着朱砂与松胶的温热香气，刚领到出师木牌的年轻画符匠正摩挲着一套簇新的狼毫笔与玉尺。寒门学徒学成出师时，往往凑不齐开炉置具的第一笔本钱，五域丹、器、符、阵四艺行会便合设了低息置具贷：凭师父签押的出师文书，学徒可借五十至一百五十枚下品灵石购置药炉器皿，年息仅收三厘，头半年还免催本金。懂一门手艺的散修若想在坊市落脚谋生，通过行会手艺考校后同样能申请这笔起步资金。\n\n这笔贷款最贴心处在于准许以工抵息：年轻匠人若一时卖不开名气、手头缺现石，大可每月向行会交纳一批验看合格的净水符、粗锻剑胚或炮制灵草，行会按公允市价八成半折账冲抵本息，绝不趁机压价盘剥。待两年内清清白白还完置具贷，行会还会赠一面木刻匠师牌，准其在主街支起自己的字号小摊。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "百艺工坊学徒借贷与工抵本息",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百艺学徒置具贷",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "匠徒以工抵息",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "行会起步匠贷",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "出师学徒单次置具贷额度区间",
+            "min": 50,
+            "max": 150
+          },
+          {
+            "item": "百石置具贷全年三厘实付息石",
+            "min": 3,
+            "max": 4
+          },
+          {
+            "item": "散修手艺考校申请贷资格验费",
+            "min": 5,
+            "max": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_1_13",
+      "title": "修界票号准备金查库与挤兑暂缓",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "大中型票号每季公开亮库，邀商盟与散修代表核验三成现石准备金；若流言引发挤兑，依规先行兑付百石以下小户，大额排期五日清结。",
+      "content_core": "每逢立春、立夏、立秋、立冬四日午时，五域大中型票号都会敞开铁木地库大门，举行公开亮库查备。地窖里寒玉砖铺地，一摞摞码成小山的下品与中品灵石泛着清冽莹光，受邀前来的商盟长老、邻近宗门执事以及三位现场抽签选出的散修代表，提着灯笼逐箱抽验称重，确认现石准备金不少于在外流通飞钱总额的三成，随后在门前红榜联名画押。爱看热闹又心思细的旅人正可趁四立日去凑个抽签，亲眼验过库底，心里便清楚哪家票号最经得起风浪。\n\n倘若市井偶起边关战乱或大船沉没的流言，引得存户挤满长街争相提石，票号绝不准闭门逃债，须当众挂出暂缓排兑牌：凡持票百石以下的小户与急需盘缠的散修优先当场兑清，百石以上大额存单则登记号牌，由联号商盟调拨现石在五日内分批清结。只要库底扎实、账目明晰，沸腾的人心往往两日便安稳下来。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "修界票号准备金查库与挤兑暂缓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "票号亮库查备",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "三成现石准备金",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "挤兑小户先兑规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "挤兑暂缓期优先当场兑付小户上限",
+            "min": 80,
+            "max": 100
+          },
+          {
+            "item": "大中型票号单城地库常备现石下限",
+            "min": 30000,
+            "max": 50000
+          },
+          {
+            "item": "四立日亮库抽签散修见证茶礼",
+            "min": 5,
+            "max": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_01",
+      "title": "青莲水当活押与古朝死契赎限",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "东苍临河青莲水当铺开高窗接船客急押，玉佩古琴可立活契换现晶，按季计薄息并留三月宽限，逾期转死当前须鸣锣榜示七日待原主凭半牌赎回。",
+      "content_core": "青莲古镇临河石阶旁，青莲水当铺一排乌木高柜直接朝水面敞开，潮润河风卷着旧纸与樟脑气飘进船篷。摇橹停靠的旅人若盘缠告急，不必上岸奔波，隔着雕花水窗递进随身玉佩、旧琴或铜炉，老朝奉戴起水晶镜在青灯下验过成色，便会递出竹签当票与一袋下品散晶解燃眉之急。旅人急用现钱时可将家传旧物作活当，也可托朝奉顺手寄放怕潮的字画匣子。\n\n水当行规承自东苍古朝，分活契与死契两类。活契估价约为市价六成，寻常青玉佩与桐木旧琴可押三十五至九十五散晶，每季收三分薄息，满一年仍准续票宽限三月；若逾期未赎，当铺绝不私下贱卖，须在河埠头鸣铜锣贴红榜公示七日，原主携半截核对竹牌补齐本息仍可领回原物。唯有满七日无人认领的物件才算转成死契，收入库房留待月末竞帖。柜台绝不收来路不明的兵刃与染血赃物，凡遇寒门游子急筹药钱，老朝奉常免去头季利钱，只嘱咐人平安归来赎回旧物。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "青莲水当活押与古朝死契赎限",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青莲水当铺",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "活契赎限",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "水窗典当行规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "寻常古琴或青玉佩活契现押估价",
+            "min": 35,
+            "max": 95
+          },
+          {
+            "item": "活契每百散晶单季薄息",
+            "min": 3,
+            "max": 4
+          },
+          {
+            "item": "船客防潮匣短期寄匣月租",
+            "min": 4,
+            "max": 8
+          },
+          {
+            "item": "死契鸣锣榜示公示工本费",
+            "min": 2,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_02",
+      "title": "洗墨估价坊残卷修裱与鉴真行市",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "东苍裱画巷洗墨坊专修潮霉虫蛀古朝残卷，按尺收揭裱接笔工费；另设青灯辨纸鉴真席，验桑皮帘纹与朱砂印泥签保真朱票，旅人可带旧卷估价。",
+      "content_core": "东苍老城裱画巷里，洗墨估价坊终年飘着麦粉浆糊与白芨草的清苦味，阳光斜斜切过满墙绷直的宣纸画心。长案上，老师傅拿排笔蘸温水轻刷一幅潮霉发脆的古朝山水残卷，指尖顺着旧绢纹路揭去碎背纸，动作轻得像怕惊醒画中孤舟。过路旅人若从荒宅旧摊淘到发黄卷轴，可拎进门请掌柜点起青灯辨纸，花几枚散晶看个真假，也能当场定下洗霉补洞的修裱工期。\n\n坊间价目分修裱与鉴真两账：寻常立轴揭裱按平方尺收八至十六散晶，若是虫蛀过半、须寻百年同色旧纸接笔补全的珍本，工费便升至三十二至七十五散晶且须先付三成定金。鉴真席凭桑皮纸帘纹、松烟墨晕与朱砂印泥老火气定断，经两位掌眼合签「保真朱票」的古画，日后若被证伪，坊里按票面估价全额赔付，绝不推诿。寒门书生携先人遗墨来修，只收三五散晶纸糊成本，遇上连绵梅雨还会多送两根防蠹干艾条。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "洗墨估价坊残卷修裱与鉴真行市",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "洗墨估价坊",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "青灯辨纸鉴真",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "保真朱票",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "寻常古画揭裱洗霉（每平方尺）",
+            "min": 8,
+            "max": 16
+          },
+          {
+            "item": "旧纸补洞与接笔精修（每幅）",
+            "min": 32,
+            "max": 75
+          },
+          {
+            "item": "青灯辨纸鉴真并签保真朱票",
+            "min": 6,
+            "max": 15
+          },
+          {
+            "item": "寒门先人遗墨修裱成本价",
+            "min": 3,
+            "max": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_03",
+      "title": "东苍雾岭明前灵茶抢称与焙炭定级市",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "清明谷雨前东苍雾岭茶坪清晨开市，山农背篓现称鲜叶，炒青后按毫色分雀舌云针老梗三等定价，旅人可拼斤买新焙散茶或帮拣茶梗换干茶。",
+      "content_core": "清明前后的辰时初，东苍雾岭石坪还浮着乳白山岚，山农已背着滴露竹篓排起长队。十几口厚铁锅在松柴炭火上烧得微烫，炒茶师赤手翻抖嫩芽，噼啪脆响里满坪炸开鲜甜栗香。茶行管事手提黄铜杆秤逐篓验芽，捏一撮青叶凑鼻轻嗅，喊出当日头盘开秤价。远道旅人尽可挤到试茶棚端一盏滚烫头汤，当场与旁人拼斤买走刚出锅的散茶，或是卷起袖子替茶庄拣两时辰茶梗，换二两新焙干茶带在路上喝。\n\n茶坪定级铁律分明：满披白毫、一芽未展的头春鲜叶叫「雀舌」，炒成干茶封进锡罐后每两卖二十二至三十八散晶；一芽一叶舒展清冽的称「云针」，每两十至十八散晶，最受茶舫与书生欢迎；带梗老叶则归「老梗」，每斤不过六至十一散晶，专供船工煮大壶解乏。凡掺隔夜萎叶或洒水压秤者，一经查出便撤去茶牌，整季不得入坪摆摊，买卖全凭公秤与茶汤说话。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍雾岭明前灵茶抢称与焙炭定级市",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "雾岭早青茶市",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "雀舌云针定级",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "明前茶抢称",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "明前头春雀舌灵茶（每两锡罐装）",
+            "min": 22,
+            "max": 38
+          },
+          {
+            "item": "谷雨前云针灵茶（每两）",
+            "min": 10,
+            "max": 18
+          },
+          {
+            "item": "船工大叶老梗茶（每斤竹纸包）",
+            "min": 6,
+            "max": 11
+          },
+          {
+            "item": "散客茶坪拣梗两时辰折换干茶估价",
+            "min": 5,
+            "max": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_04",
+      "title": "东苍死当遗珍月晦暗箱竞帖",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "每逢月晦东苍各大当铺摆出逾限死当古朝零碎，看货三日后投蜡封密帖入木箱竞标，高价者得且严禁串通压价，旅人可凭眼力低价淘到奇物。",
+      "content_core": "每逢农历月晦，东苍城内几家老字号当铺会把攒了一月的死当旧物尽数请出库房，在回廊红绸长案上一字排开。烛火照着缺角青铜镜、无款折扇、刻满模糊小楷的旧玉镇纸，满廊都是压低嗓音的啧啧赞叹与轻叩瓷胎的清脆叮当。旅人交两枚散晶押金便能领一根黄铜看货签，连看三日细细摩挲包浆与暗款，若有心仪物件，便在蜡纸条写明出价与暗号，亲手塞进贴着红封的楠木暗箱。\n\n戌时开箱唱价，当众拆帖，出价最高者现晶交割，同价则以投帖先后定归属；未中标者当场退还押金。无款旧扇与铜杂件底价多在八至二十四散晶，残缺古朝玉印则常落于二十八至八十五散晶之间。暗箱竞帖不保真伪、落锤不退，全赌一双毒眼，偶尔真有识货散修低价抱回暗藏古朝阵纹的旧印。行会严禁商贩私下串通压价，一旦查实围标，当场没收押金并拉入东苍当行黑榜三年，另供三至六散晶代包防震锦匣。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍死当遗珍月晦暗箱竞帖",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "月晦暗箱竞帖",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "死当遗珍竞标",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "楠木暗箱唱价",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "看货黄铜签入场可退押金",
+            "min": 2,
+            "max": 2
+          },
+          {
+            "item": "无款旧扇与古铜杂件起拍底价",
+            "min": 8,
+            "max": 24
+          },
+          {
+            "item": "残缺古朝玉镇纸与印章成交常价",
+            "min": 28,
+            "max": 85
+          },
+          {
+            "item": "中标物件当行代包锦匣费",
+            "min": 3,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_05",
+      "title": "东苍烟雨画舫代笔润格与双印约",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "东苍画舫集聚寒门画师接单绘寿屏、题斋匾与补游记插图，明标宣纸绢本金笺三档润格，严守代笔不盗名、真作必落双印铁规。",
+      "content_core": "细雨微斜的午后，东苍镜水支流泊着七八艘挂竹帘的青篷画舫，船窗里飘出淡淡松墨香与毛笔舔砚的沙沙声。舱内坐着清瘦书生与寒门画师，案头摆着红木润格牌，专接过客求画贺寿屏风、题写茶铺斋号、替游侠补绘山川游记插图的活计。旅人提一壶热米酒登舟，报上想画的景致或题词心意，谈妥工期并付半数定金，三五日后便能取走墨香犹温的新作，也能顺道托画师临摹一份沿途险滩水图。\n\n画舫润格按纸料与工时明码标价：宣纸写意小品每幅六至十四散晶，工笔绢本贺寿屏风与肖像费眼力而定在二十五至六十散晶，洒金笺斋匾则按每字四至九散晶结算。东苍书画行会立有「双印约」铁规：凡受雇代笔绘作，必须老实署清画师本名与委托缘由，画师真迹一律盖名章与画舫验印两方红泥，严禁冒签古朝名家假款坑蒙生客，违者由行会收回泊船竹牌，永不准再在镜水摆案。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍烟雨画舫代笔润格与双印约",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "烟雨画舫润格",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "书画双印约",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "画舫代笔行市",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "宣纸写意小品或游记插图（每幅）",
+            "min": 6,
+            "max": 14
+          },
+          {
+            "item": "工笔绢本贺寿屏风或人物肖像",
+            "min": 25,
+            "max": 60
+          },
+          {
+            "item": "洒金笺斋号匾额题字（每字）",
+            "min": 4,
+            "max": 9
+          },
+          {
+            "item": "山川水路草图临摹润笔",
+            "min": 5,
+            "max": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_06",
+      "title": "东苍息茶库陈饼寄养与茶质押票",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "东苍水乡青砖息茶库代客寄养陈化灵茶饼，按瓮收仓租与翻晒费；存满三年且试汤回甘者可开茶质押票，凭票直接抵借现晶周转免于贱卖好茶。",
+      "content_core": "东苍河港岸边一排通风高窗的青砖楼便是「息茶库」，推开厚杉木门，温润沉厚的陈茶与干燥炭灰气迎面扑来。架上码满贴着红签的粗陶大瓮，库丁每日辰戌两时察看干湿玉牌，梅雨季便生炭火慢焙防潮，伏天则开窗透风。商旅买下成筒灵茶饼却不便随身远行，可托息茶库按年寄养陈化；急缺现钱买货时，更能请库中茶老当面撬茶试汤，拿一纸盖过朱印的「茶质押票」去钱庄抵借现晶。\n\n按库规，每瓮可存十二饼灵茶，年收仓租含翻晒工费十二至十八散晶，茶老开瓮试汤评级只收三至五散晶。凡寄养满三年、汤色澄红回甘绵长的陈饼，整瓮可按市价七成开立八十五至一百八十散晶的质押票，每百散晶季息仅二至三晶，茶主既留住越陈越香的茶饼，又解了资金周转之困。若寄茶人遭遇风浪误期，库房许以续租半年，绝不趁火打劫私拆客茶。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "东苍息茶库陈饼寄养与茶质押票",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "息茶库寄养",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "茶质押票",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "陈年灵茶仓租",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "息茶库单瓮（十二饼）年仓租含翻晒",
+            "min": 12,
+            "max": 18
+          },
+          {
+            "item": "茶老开瓮撬茶试汤评级费",
+            "min": 3,
+            "max": 5
+          },
+          {
+            "item": "三年陈灵茶整瓮质押票可借额度",
+            "min": 85,
+            "max": 180
+          },
+          {
+            "item": "茶质押票每百散晶季息",
+            "min": 2,
+            "max": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.dongcang.m3_b05_2_07",
+      "title": "镜水听琴榭寄卖抽成与旧砚换茶规",
+      "region": "dongcang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "镜水坊沿河听琴榭代客寄卖闲置古琴与青溪老砚，成交仅抽半成薄佣，客可免费试弹三曲或蘸水研墨，还通行旧砚折抵灵茶的雅致易物规。",
+      "content_core": "镜水坊石桥西侧的听琴榭半悬河面，檐下风铃轻响，木架上斜倚着十余张桐木古琴，紫檀格里陈列着温润青溪老砚。爱乐游侠与落拓琴师常把换下来的趁手旧琴挂牌寄卖，进门挑货的旅人不必先交看费，净手后即可免费试弹三曲听共鸣，也能舀一勺清水润砚试墨锋。若囊中现晶不宽裕，拿出随身闲置的好砚台或竹雕笔筒，还能按坊间旧规直接折抵几两明前灵茶带走。\n\n榭主定下极清朗的寄卖账：物件挂牌三个月免收架租，桐木古琴常价四十二至一百二十散晶，卖掉只抽半成薄佣；青溪老砚折抵灵茶多估十四至三十六散晶。若是琴弦松断或砚池微崩，店里熟手琴匠代为换冰弦调音仅收四至八散晶，工钱从成交价里扣。唯独有两条规矩人人须守：试琴前必以温水洗净指腹油汗，严禁猛力拨弦伤木；旧砚换茶须当面点验裂纹，换定后两不相欠，不兴反悔。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "镜水听琴榭寄卖抽成与旧砚换茶规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "镜水听琴榭",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "古琴试音寄卖",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "旧砚换茶规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "闲置桐木古琴寄卖常价",
+            "min": 42,
+            "max": 120
+          },
+          {
+            "item": "青溪老砚折抵灵茶常见估值",
+            "min": 14,
+            "max": 36
+          },
+          {
+            "item": "听琴榭代换冰弦与调音工费",
+            "min": 4,
+            "max": 8
+          },
+          {
+            "item": "寄卖成交每百散晶抽佣",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_08",
+      "title": "西荒流沙暗涡驼货拼保与验赔单",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "西荒小商户拼单买联保筹共摊流沙暗涡险，出发前由老驼头封蜡清箱，途遇折损凭残箱火漆与领队手印在绿洲公账房按七成现晶即时赔付。",
+      "content_core": "西荒关外石驿黎明风沙未歇，十来位背着干果、皮毛与药材的小商贩围在篝火旁，把印着驼铃暗纹的红铜「联保筹」码进铁盒。独自雇镖太费本钱，小户便凑成一队走「拼保」：出发前由公证老驼头逐箱点货、滴红蜡压印，记清箱重与估价。孤身行商或接护送活计的旅人也能花五至十散晶搭车入保，既保行李不被流沙暗涡吞没，也能借同队驼铃壮胆过夜。\n\n拼保费率平季按每百散晶货值收四至五晶，黑风高发季升至六至八晶，封蜡清箱每箱另付一两散晶，筹钱统一锁进驿站石柜。若商队中途真撞上突发流沙暗涡或驼惊翻箱，领队须当众清点残货并按指印立单，抵达前方绿洲公账房后，凭残箱火漆与验赔单三日内即领七成现晶，绝不拖账。凡瞒报违禁烈火油或私拆火漆冒赔者，当场取消赔付并记入驼帮失信榜，三年不得再入联保。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "西荒流沙暗涡驼货拼保与验赔单",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "驼货联保筹",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "流沙暗涡拼保",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "残箱验赔单",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 103,
+          "upper": 10400
+        },
+        "anchors": [
+          {
+            "item": "平季每百散晶货值拼保筹费",
+            "min": 4,
+            "max": 5
+          },
+          {
+            "item": "黑风季每百散晶货值拼保筹费",
+            "min": 6,
+            "max": 8
+          },
+          {
+            "item": "公证老驼头封蜡清箱工费（每箱）",
+            "min": 1,
+            "max": 2
+          },
+          {
+            "item": "散客随队行李单人搭保价",
+            "min": 5,
+            "max": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_09",
+      "title": "赤岩矿镇火玉原石蒙皮暗标市",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 0,
+      "summary_compact": "赤岩矿镇石坪摆出裹沙壳火玉与星纹金髓原石，买家摸皮透照后写价投铁筒暗标，一锤定音当场水锯开窗，另明定代切工费与流标退押规。",
+      "content_core": "午后炽烈日头晒得赤岩矿镇大石坪发烫，空气里混着铁锈尘土与水锯飞溅的湿凉石粉味。几十块裹着厚重褐红沙壳的原石编号排开，有赤炎火玉毛料，也夹着带微弱金星的矿髓。行商与炼器学徒蹲在石旁，拿湿布拭去浮灰，举起聚光琉璃筒贴着石皮细看暖晕走向。旅人手头若有闲晶，交十散晶押金便能领一束空白竹签，挑中顺眼的毛料写价投入铁筒，等申时鸣锣开筒，看看自己能不能赌出一块透亮火玉。\n\n暗标铁规一锤定音：拳大毛料多落于二十四至九十散晶，铁筒开封后价高者得，若最高价未及矿主底价则算流标，押金全数退还。中标毛料可当场请坪边石匠水锯开窗，每刀收四至九散晶代切工费；切出上品火玉精髓现场便有炼器坊出一百四十至三百二十散晶现收，切垮了也只能自认眼拙，严禁赖账闹事，更不准私涂矿粉造假石皮，查实者砸牌逐出矿镇。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤岩矿镇火玉原石蒙皮暗标市",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "火玉原石暗标",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "蒙皮赌切石坪",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "铁筒封签竞玉",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 102,
+          "upper": 10300
+        },
+        "anchors": [
+          {
+            "item": "拳大蒙皮火玉原石暗标常见落价",
+            "min": 24,
+            "max": 90
+          },
+          {
+            "item": "暗标领签入场可退押金",
+            "min": 10,
+            "max": 10
+          },
+          {
+            "item": "石坪水锯开窗代切工费（每刀）",
+            "min": 4,
+            "max": 9
+          },
+          {
+            "item": "切出上品火玉精髓现场收购价",
+            "min": 140,
+            "max": 320
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_10",
+      "title": "西荒绿洲坎井水权按香租灌价目",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 0,
+      "summary_compact": "西荒绿洲地下坎井活水以燃一炷松木香为一水筹，拉闸放水浇圃或饮百峰星驼，丰旱水价刻石公示，唯过路旅人灌满随身救命水囊一律免筹。",
+      "content_core": "绿洲边缘的青石坎井闸口终年透着沁骨凉意，清冽雪水在暗渠里哗哗奔涌，润得渠岸一圈胡杨与甜瓜藤格外青翠。水老坐在闸房石凳上，手边陶炉正燃着一炷拇指粗的标准松木香，香灰每落尽一寸，便算过完半筹水时。远来驼队要给几十峰渴极的星驼痛饮，或果农想引水漫灌半亩瓜田，都得先在水老案前交晶换竹制「水筹」，待闸板轰隆拉起，活水顺着分水石槽精准流进自家渠口。\n\n绿洲水权绝非私产，丰水春汛一炷香（约两刻钟）水筹售三至四散晶，入夏酷旱期则涨至六至八散晶，十峰星驼包场饮水槽约需五至九散晶，价目早用凿子深刻在闸口石碑上，谁也改不得。水渠更有西荒千载暖规：单身旅人或迷途客商提着随身皮水囊来灌救命饮水，水老必先递上一瓢凉水，分文不取；唯有整队牲畜大饮或农田引灌才须按香购筹，严禁私撬闸板盗水或向暗渠倾倒污物。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "西荒绿洲坎井水权按香租灌价目",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "坎井按香租水",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "绿洲水权竹筹",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "松木香计水规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 102,
+          "upper": 10300
+        },
+        "anchors": [
+          {
+            "item": "丰水季坎井一炷香水筹（约两刻钟）",
+            "min": 3,
+            "max": 4
+          },
+          {
+            "item": "酷旱季坎井一炷香水筹",
+            "min": 6,
+            "max": 8
+          },
+          {
+            "item": "十峰星驼饮水槽包场水资",
+            "min": 5,
+            "max": 9
+          },
+          {
+            "item": "过路散客随身皮水囊补水",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_11",
+      "title": "沙驿盗警急报悬赏与半途退镖折算",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "西荒镖局与沙驿合设盗警急报赏格，旅人提前半日报知沙盗伏兵或流沙改道可凭铁牌领晶；货主半途改道退镖按里程草料明折退还保金。",
+      "content_core": "西荒沙驿土楼外，一根挂着红铜风铃的望杆昼夜不歇，风里飘着干骆驼刺与烧狼粪的呛烟味。过往快马或孤身游侠若在百里外撞见沙盗设伏、枯井塌陷或黑风改道，催马赶回沙驿敲响铜铃，把方位与人数说个明白，值守镖头核验属实后立刻发下一块「急报铁牌」与一袋热乎乎的赏晶。对缺盘缠的散修而言，顺路探明险情既救了一队人命，又能稳稳赚够半月干粮与修靴钱。\n\n按沙驿明榜，报知沙盗伏兵核实奖十八至四十散晶，流沙改道或枯井塌陷亦赏八至十六散晶。同院账房还管着「半途退镖折算」：商客雇镖后若因家变或市价骤跌须在半路折返，不必担全损，镖局按已行首段扣去十二至二十八散晶草料实耗，余下保金与脚价当场现晶退清。若因接到急报而全队绕道避险，每峰星驼日增二至四散晶草料由公账与货主对半摊担，绝不让任何一方吃暗亏。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "沙驿盗警急报悬赏与半途退镖折算",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沙驿盗警赏晶",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "半途退镖折算",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "急报铁牌悬赏",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 103,
+          "upper": 10400
+        },
+        "anchors": [
+          {
+            "item": "提前半日报知沙盗伏兵核实赏晶",
+            "min": 18,
+            "max": 40
+          },
+          {
+            "item": "报知流沙改道或枯井塌陷赏晶",
+            "min": 8,
+            "max": 16
+          },
+          {
+            "item": "半途退镖已行首段草料实耗扣费",
+            "min": 12,
+            "max": 28
+          },
+          {
+            "item": "避险绕道每峰星驼日增草料摊费",
+            "min": 2,
+            "max": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_12",
+      "title": "赤岩矿坡散采日牌与厚毡袖暗秤市",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "赤岩矿场外围向散修发日采铜牌，付十余散晶可入废渣坡淘火铜与赤曜砂；傍晚遮幕长桌行厚毡袖捏指暗秤收矿，护买卖底价防同行压价。",
+      "content_core": "日出时分，赤岩矿场外围栅栏口已排起拎着铁镐与竹筛的散修长队，红岩热风里叮当敲石声此起彼伏。矿场主坑虽归大坊开采，外围绵延三里的废渣碎石坡却常年向散客敞开：花十二至十五散晶在木亭领一块「日采铜牌」，再付两三散晶租副铁镐与细眼竹筛，日落前淘到的碎火铜、赤曜砂与星铁渣全归自己。手脚勤快的旅人弯腰筛上一整天，遇着好运气挑出几两纯净赤曜砂，傍晚就能把工钱赚回来还富余不少。\n\n暮色四合时，坡脚搭起蓝布遮幕长桌，矿商与散客不喊价，双双把手伸进桌中央厚骆驼毡袖里捏指议价，这便是西荒著名的「袖里暗秤」。碎火铜每斤约九至十六散晶，净赤曜砂每两可达十四至二十六散晶，成交过秤后现晶结清，旁人听不到真实底价，既防大商帮联手压价，也护买家不遭同行抬价。唯铁律不许私越红旗界碑偷挖主坑，违者收牌罚金。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "赤岩矿坡散采日牌与厚毡袖暗秤市",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "散采日牌",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "厚毡袖暗秤",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "废渣坡淘赤曜砂",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 103,
+          "upper": 10400
+        },
+        "anchors": [
+          {
+            "item": "废渣坡单日散采铜牌工本",
+            "min": 12,
+            "max": 15
+          },
+          {
+            "item": "散修租用铁镐与细眼竹筛日租",
+            "min": 2,
+            "max": 4
+          },
+          {
+            "item": "暗秤收购碎火铜料（每斤）",
+            "min": 9,
+            "max": 16
+          },
+          {
+            "item": "暗秤收购净赤曜砂（每两）",
+            "min": 14,
+            "max": 26
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.xihuang.m3_b05_2_13",
+      "title": "跨漠石窖寄水契与枯季调剂价",
+      "region": "xihuang",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 0,
+      "summary_compact": "西荒商路石窖通行寄水契，丰水季挑雪水入窖封泥换木契，枯季过漠凭契按八折支取凉水或平价转契予急客，严禁囤契居奇高价勒索。",
+      "content_core": "孤烟大漠深处每隔八十里便有一座半埋黄沙的青石穹顶水窖，掀开厚木盖，深井底下凉气裹着淡淡泥腥味直冲眉心。老练驼队每逢春融雪水丰沛时，都会顺路驮几十囊净水灌满沿途石窖，请守窖老卒验净封泥，换回一叠烙着火印的「寄水木契」。盛夏酷旱时节，轻装赶路的旅人若不想背沉重水囊，尽可花现晶从老驼客手里平价转买两张木契，走到前头石窖凭契直取清凉井水。\n\n石窖归西荒边关与商帮共管，丰水季寄水十囊只收二三散晶封泥工费，记九囊实额，余下一囊留作守窖老卒饮用与免费救济断水旅人的公水。枯季凭木契支取每大囊折价四至六散晶，比无契零买六至九散晶便宜两成；若遇大旱缺水，窖长可按公定调剂价优先拨水给老幼商旅与传讯急使。凡恶意扫光木契坐地起价、趁旱勒索救命水者，一旦被巡漠马队拿住，没收全数水契并罚挑雪水补窖百担。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "跨漠石窖寄水契与枯季调剂价",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "石窖寄水木契",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "枯季窖水调剂",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "西荒存水换契",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品散晶",
+        "rates": {
+          "middle": 104,
+          "upper": 10500
+        },
+        "anchors": [
+          {
+            "item": "丰水季寄水十囊核验封泥工费",
+            "min": 2,
+            "max": 3
+          },
+          {
+            "item": "枯季凭寄水木契支取每大囊折价",
+            "min": 4,
+            "max": 6
+          },
+          {
+            "item": "酷旱期无契现场零买窖水（每大囊）",
+            "min": 6,
+            "max": 9
+          },
+          {
+            "item": "石窖公水救济迷途断水旅人",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_01",
+      "title": "翠江青苗药契与雨季补差仓",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "清明后翠江药坊签剖竹青苗药契，预付四成定金锁秋收药价，遇汛期冲畦由百药城雨季补差仓拨陈药顶数，免赔违约金，散修可接验苗差事。",
+      "content_core": "清明刚过，翠江两岸阶梯药畦浮起湿暖白雾，新抽的七叶清瘴草嫩芽沾满晨露，药市竹棚里啪啪响起剖竹制契的清脆声。药商与畦户当众把一截烘透的青竹从节心剖成两半，烙上药名、畦号与秋收斤数，药商先付四成定金换走左半竹契，余款待秋分验货结清。游历者若在春末路过江畔棚市，既能花半日脚程帮相熟药铺跑一趟上游验苗赚取十块下品灵石，也能向药行买两份小额青苗契，等秋收领走新晒好的驱瘴干草。\n\n翠江盛夏常发急汛，浑浊泥水漫过低畦便会减产。早年偶有外乡商帮硬逼药农按原契赔银，后来青鸾百药城与各寨长老合立雨季补差仓：凡立春前按契留足三成母根、且经江驿核实遭汛冲毁的药畦，减产部分由补差仓先拨陈年存药顶数，畦户只需来年春收按原价补还鲜草，一概免收罚金。契规同时写明，补差仓每年立冬公开账目，严禁药行趁灾抬价压契或私扣留根补贴。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "翠江青苗药契与雨季补差仓",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "翠江青苗药契",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "雨季补差仓",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "剖竹药契",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "十斤七叶清瘴草青苗契定金",
+            "min": 8,
+            "max": 14
+          },
+          {
+            "item": "受雇赴上游药畦验苗报讯酬金",
+            "min": 6,
+            "max": 12
+          },
+          {
+            "item": "补差仓陈药顶契每十斤存仓工本",
+            "min": 2,
+            "max": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_02",
+      "title": "灵蚕蛊丝抽捻行市与验韧竹尺",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮竹桥早市以带铜钩刻槽的验韧竹尺拉丝定蛊丝等次，兼熏艾烟测防瘴力，散修可按绞议价或请绣娘当场代捻耐磨护袖丝线。",
+      "content_core": "晨雾未散，南蛮吊脚竹桥上已支起一排青麻遮阳棚，竹匾里码满泛着月白与浅碧微光的灵蚕蛊丝，空气中浮动着桑叶清苦与微微甜腥。行家验丝不靠眼看，先取一尺带铜钩的验韧竹尺，钩住单缕蛊丝往后平拉，拉过七寸刻槽不断且回弹嗡鸣清亮者算头等露纺丝，若在艾草微烟里熏过十息仍不发黏，价钱立涨三成。游历者手头宽裕时，可直接在桥头买两绞中等青蛊丝，再付二十散晶请旁摊老绣娘当场加捻成耐磨护袖线，穿林过荆极难勾破。\n\n桥市行规只认当面拉尺定级，丝农不得往丝心掺水压重，买客也不准借指尖灵力暗扯丝缕压价。凡整筐收丝的商帮须先向桥头公棚领一块木牌登记绞数与成色，零买两三绞自用的散修与山民则免收牙佣。交易完毕，摊主会各给一截干香茅系在丝绞上作保真记号，三日内若发现断丝霉心，凭香茅结与木牌可当场换货。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "灵蚕蛊丝抽捻行市与验韧竹尺",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "验韧竹尺",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "露纺蛊丝行价",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "蛊丝抽捻市",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "头等露纺灵蚕蛊丝单绞行价",
+            "min": 42,
+            "max": 60
+          },
+          {
+            "item": "中等防瘴青蛊丝单绞行价",
+            "min": 24,
+            "max": 35
+          },
+          {
+            "item": "桥头绣娘代捻护袖丝线工费",
+            "min": 16,
+            "max": 22
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_03",
+      "title": "南港海盐茶砖对易与防潮油纸包规",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "归墟南港盐仓与山寨火焙茶帮直接按牌价以盐易茶，双层桐油纸夹竹炭封包验潮，旅人帮扛包检封可换火焙茶砖作深山硬通货。",
+      "content_core": "归墟南港东码头的红泥盐仓外，海风咸湿，晒盐木耙刚堆起雪白粗盐垛，山里下来的驮队便卸下一捆捆焦香扑鼻的火焙茶砖。两帮人很少动用现银，直接在敞棚下按当日牌价以盐易茶：三斤净白海盐换一块半斤重的古树焙茶砖，遇上梅雨季盐包易结块，码头的验封师便要当众拆开抽检。每件入库的盐包与茶砖都须用双层桐油桑纸严实裹紧，四角垫上拇指粗的烤干竹炭条吸湿，再套一层细篾篓才准盖红泥印出仓。过路游历者缺盘缠时，可报名给盐茶棚做半日封包检潮短工，不仅稳拿五块下品灵石，还能按成本价换两块耐存的火焙茶砖揣进背囊，往南蛮深山换宿换粮比碎石更受山寨欢迎。\n\n仓规明令严禁往海盐里掺白沙或把受潮发霉的旧茶压回新砖，一经抽检查出，涉事货主须当场赔付双倍净货并停市三月；每逢大潮汛前，盐仓还会按平价先拨一成净盐给无船的赶山孤户。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "南港海盐茶砖对易与防潮油纸包规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "南港盐茶对易",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "防潮油纸包规",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "火焙茶砖换盐",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "三十斤装防潮净白海盐一篓",
+            "min": 9,
+            "max": 13
+          },
+          {
+            "item": "南蛮古树火焙茶砖十块成捆",
+            "min": 10,
+            "max": 15
+          },
+          {
+            "item": "盐茶棚半日油纸封包检潮短工",
+            "min": 4,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_04",
+      "title": "百族公秤铜砣与湿重折干算例",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮百族易市卯时由三寨轮值长老校核铁木公秤与实心铜砣，并挂木牌明示鲜草湿藤折干斤两比例，外客借秤过磅仅付二散晶。",
+      "content_core": "万妖圣庭外坊与南蛮各寨交界的青石坪上，立着三架高及人胸的铁木大公秤，乌亮秤杆镶满白骨星花，底下拴着磨得发亮的实心铜砣。每日卯时开市前，由当日轮值的三族长老当众把一尊青石母砝挂上秤钩，秤尾齐平无偏才敲响铜锣放行买卖。南蛮山货多带晨露水汽，最易在斤两上起口角，公秤棚旁因此常年挂着一块桐油木牌，刻明常见山货的湿重折干算例：鲜采苦根十斤折干三斤半，湿水青藤十斤折干六斤，带泥灵芝须当众用硬竹刷扫净浮土再上钩。外乡旅人带山货来易物，只需付二散晶公秤费，便能请值守阿婆出具一枚盖朱泥手印的斤两木片，拿去任一摊位都能直接作价，绝不怕遭人扣秤。\n\n若查出商贩私藏灌铅空心砣或暗调秤星，公棚当场砸毁私秤并罚其为早市挑水扫坪十日，所得罚晶全数贴补坪口凉茶桶；遇买卖双方对湿重折算有疑，可请轮值长老当场抽样烘干复称。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "百族公秤铜砣与湿重折干算例",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "百族公秤铜砣",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "湿重折干算例",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "铁木公秤规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "外客借用百族公秤过磅出单费",
+            "min": 2,
+            "max": 2
+          },
+          {
+            "item": "大宗货帮复秤并盖三族验印费",
+            "min": 8,
+            "max": 12
+          },
+          {
+            "item": "早市租借竹刷与晾草席半日价",
+            "min": 3,
+            "max": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_05",
+      "title": "瘴林背篓脚帮与急药接力竹签价",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "水路竹筏不到的瘴林险径全靠油竹背篓脚帮分段接力，明码标定里数脚价与骤雨津贴，游历者顺路带一程急药签可抵一宿茶膳。",
+      "content_core": "离了翠江水路与建木吊篮，深入湿滑多雾的瘴林石径，货物与救命急药全靠脚帮背夫一双草鞋趟出来。背夫身后那只涂满黑桐油的宽口竹篓轻便防雨，篓耳系着一串红漆接力竹签，脚底踩过湿苔石阶沙沙作响，腰间竹筒灌满微苦的木犀驱瘴凉茶。每过二十里吊脚竹栈便设一处换篓台，寻常山货按十斤每二十里计十二散晶，若是插着红羽的救命急药则走分段接力：前一站脚夫跑抵竹栈拍签交篓，下一站背夫拎起便奔，绝不耽搁半刻。脚程轻快的游历者若正好顺路翻山，可在竹栈柜台领一枚红羽接力签代送一程急药，抵达下站核对无误，不仅实得二十散晶脚费，竹栈还免费管一顿热腾腾的竹筒药膳与驱瘴茶。\n\n行内铁律规定：遇山间骤雨滑坡，雇主须按原价加发三成雨脚钱，严禁以货湿克扣脚夫工钱，更不准让未满十六岁的山里半大少年背重篓进深瘴。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "瘴林背篓脚帮与急药接力竹签价",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "瘴林背篓脚帮",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "急药接力竹签",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "油竹背篓脚价",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "寻常山货每十斤二十里背篓脚价",
+            "min": 10,
+            "max": 14
+          },
+          {
+            "item": "红羽急药单段二十里接力跑签酬金",
+            "min": 18,
+            "max": 24
+          },
+          {
+            "item": "山径骤雨湿滑时段加发雨脚津贴",
+            "min": 4,
+            "max": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.nanman.m3_b05_3_06",
+      "title": "妖庭外坊以物抵诊账与草药抵息规",
+      "region": "nanman",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "南蛮药堂与船行准许无现石的山民旅人以野蜂蜡、松脂或晒干苦草按九成公价抵付诊费赊账，杉木刻账牌免收复利且满载即销。",
+      "content_core": "青鸾百药城外坊的廊檐下，常能看见进山采蜜的猎户或囊中羞涩的散修，捧着一罐金黄野蜂蜡、两捆晾干的驱虫苦根走进药堂柜台。药房账先生并不催讨下品灵石，只把山货放上小铜秤过称，对照当日公秤价目在杉木账牌上刻下几道浅痕，便算抵清了半月前的诊金与汤药费。这便是南蛮百族与医修共同守了几百年的以物抵诊旧规：凡急病伤患身无长物，药堂先治后记账，准许病愈后半年内用合格野药、蜂蜡、松脂或帮药圃除草折抵本钱。游历者若在林间误触毒藤却盘缠见底，大可坦然立一张杉木抵诊牌，病好后上山采三斤无损的青叶苦草送回药堂，既清了欠账，还能顺手讨教两句辨毒诀窍。\n\n账规死守两条底线：抵账山货一律按市面九成实价收，严禁借机拦腰压价；杉木账牌只记本数不滚复利，到期实在凑不齐药草，也可经寨老作保转成来年春耕帮工。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "妖庭外坊以物抵诊账与草药抵息规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "以物抵诊账",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "草药抵息规",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "杉木抵诊牌",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "三斤晒干青叶苦草折抵诊费",
+            "min": 4,
+            "max": 6
+          },
+          {
+            "item": "五斤净滤野蜂蜡抵充汤药账",
+            "min": 7,
+            "max": 10
+          },
+          {
+            "item": "药圃春耕帮工一日折抵欠账",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_07",
+      "title": "极夜鲸脂灯油官配票与添灯铜杓规",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 0,
+      "summary_compact": "北海入极夜前各坊按户发骨刻鲸脂油票，油坊以带刻度铜杓平价定量舀油，外乡旅人凭投宿木牌亦可每日申领半杓守夜灯油。",
+      "content_core": "霜降过后，北海天色日渐沉暗，霜华不夜城与各处冰岸油坊外很快排起提着铁皮油壶的长队。石窖掀开厚重兽皮帘，一股温厚微腥的炼化鲸脂暖香漫进冷冽雪风，伙计手握长柄带刻度的黄铜油杓，从温槽里稳稳舀起澄黄透亮的精炼鲸油，一杓恰好一斤，滴水不漏地灌进居民油壶。北海极夜漫长，鲸脂灯油既能照明又能烤手驱寒，坊市历年实行骨刻官配油票：本地每户每月凭骨牌领四斤限价平价油，足够两盏风灯昼夜长明；过路游历者只要亮出客栈或地热石窟的投宿木牌，同样能以八散晶领半斤客行守夜油，不必挨黑市高价。\n\n油坊门口悬着一口标准铜杓供众人随手核对容量，严禁往鲸油里兑冷鱼油冒充，否则点灯黑烟呛喉。凡被查出囤票倒卖的油贩，当场没收油票转拨给独居老匠与冰原夜巡队；坊中每年立冬还会多拨两桶公油，专门免费填满巷口引路风灯。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "极夜鲸脂灯油官配票与添灯铜杓规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "鲸脂灯油配票",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "添灯铜杓规",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "极夜平价鲸油",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "凭骨票限价鲸脂灯油每斤配价",
+            "min": 14,
+            "max": 18
+          },
+          {
+            "item": "过路旅人凭宿牌半斤守夜油价",
+            "min": 7,
+            "max": 9
+          },
+          {
+            "item": "防风黄铜油壶与棉芯全套工本",
+            "min": 12,
+            "max": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_08",
+      "title": "苍雪驿道拼橇客脚与热石暖足租价",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 68,
+      "realm_visibility": 0,
+      "summary_compact": "北海苍雪冰橇驿道开放四人拼橇防风客位与沿途热石暖足包换租，每五十里雪驿凭牌免费换烫石一次，单身旅人拼车极划得来。",
+      "content_core": "寒梅崖下的苍雪驿站天没亮就热闹起来，驯鹿喷着白气刨响冻雪，雪橇夫往骨刃橇板抹完最后一层鱼胶蜡，扯开嗓子吆喝南下拼橇还差两位客脚。整租一架驯鹿双辕橇动辄耗费上百散晶，寻常散修与行商大多选四人拼橇：每人分摊二十八散晶就能稳坐铺了厚羊皮的防风蓬座，随身只限带一口二十斤以内行囊。上橇前，驿亭火炉旁还摆着一排用粗毡布包紧的烫手皂石，花五散晶租一对塞进脚窝，能暖足足两个时辰，每逢五十里雪驿歇脚，凭租石铜牌还能免费换一对刚从灶灰里扒出来的新热石。若旅人肯帮橇夫沿途照看尾绳货捆、刮除橇刃挂冰，抵达终点往往还能退回五散晶辛苦钱，外加一碗热藻汤。\n\n驿路明规禁止橇夫半途加收风雪赏钱，遇白毛风封路须就近拐进圆顶石屋避雪，滞留期间不另算包橇日租；若拼橇客中途临时下车，须提前半站告知，好让驿站补进候车散客。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "苍雪驿道拼橇客脚与热石暖足租价",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "苍雪拼橇客脚",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "热石暖足租价",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "冰橇驿道拼车",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "四人拼橇单程百里防风客位价",
+            "min": 24,
+            "max": 32
+          },
+          {
+            "item": "毡包地热皂石暖足包全程换租",
+            "min": 4,
+            "max": 6
+          },
+          {
+            "item": "超重行囊每十斤加收尾架托运费",
+            "min": 6,
+            "max": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_09",
+      "title": "鲲鹏渡破冰拖航费与浮冰护舱押金",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 67,
+      "realm_visibility": 0,
+      "summary_compact": "鲲鹏渡冰封期由玄铁撞角破冰舟带队切航，中小商船按吃水尺数缴拖航费并交护舱押金，安抵无冰海且未乱抛压舱石即全额退押。",
+      "content_core": "冬潮锁港，鲲鹏渡外十里海面结起灰白起伏的连片浮冰，寻常木壳商船贸然硬闯极易被冰棱挤裂船帮。每天辰时，舟坞敲响低沉铜钟，两艘船首包着玄铁撞角的破冰母舟轰隆碾开丈宽水道，冰碴飞溅如碎玉，后头紧跟着五六艘用粗麻缆串起来的货船。船主须按吃水尺数预缴破冰拖航费，再另交一笔浮冰护舱押金；等船队安稳驶出浮冰带、且水手沿途未往航道私抛压舱碎石或煤渣，舟坞引航官当场剪牌全额退押。手头紧的游历者若想搭顺风船出海，可在渡口帮破冰舟铲除甲板暗冰或轮班摇雾铃，抵掉全部船票外还能领两块下品灵石茶钱。\n\n渡口铁规写明：若遇骤寒回冻导致拖航折返，舟坞全额退还当日拖航费并免费留泊暖水坞三日；凡擅自解缆抢道挤撞前船者，没收护舱押金并罚修冰缆，载运急药与救荒粮的船只则享有免排队领航优待。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "鲲鹏渡破冰拖航费与浮冰护舱押金",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "鲲鹏渡拖航费",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "浮冰护舱押金",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "破冰舟引航价",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "中型商船单次十里破冰拖航费",
+            "min": 18,
+            "max": 28
+          },
+          {
+            "item": "跟航船只可退浮冰护舱押金",
+            "min": 10,
+            "max": 15
+          },
+          {
+            "item": "散修登船轮班铲冰摇铃抵票补贴",
+            "min": 2,
+            "max": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_10",
+      "title": "极夜地热炭火平准库与封冻限价榜",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 0,
+      "summary_compact": "北海各镇夏囤海藻压炭与红泥暖砖入平准库，暴雪封路时按石榜限价开仓散售，严禁商帮囤炭抬价，旅人可凭雪铲工换炭饼。",
+      "content_core": "暴雪连下三昼夜、雪堆封住半扇门窗时，北海各镇街心的石砌平准库就会亮起两盏大红冰灯，门前青石限价榜被刷得一尘不染。库房里码着齐屋檐高的海藻压炭与烘干红泥暖砖，一开仓门，干爽的焦木与海藻暖味便驱散了扑面寒雾。这些燃料全是盛夏短昼时由镇坊统一平价收储，专等极夜封路、私炭见涨时开仓稳价：十斤耐烧无烟的海藻炭饼锁死在十二散晶，一块能煨热整晚石炕的红泥暖砖只卖六散晶，绝不许外商整车扫空。滞留雪镇的游历者若盘缠紧张，拎起木铲帮平准库清扫半个时辰门前积雪、顺道替孤寡老户挑两筐炭送上门，当场就能领走五斤炭饼和一壶姜茶。\n\n限价榜下立着铁令：凡在极夜封冻期囤积居奇、加价逾三成倒卖炉炭者，查实后按平准库官价强行收储并停歇摊位整冬；每户领炭须带旧炉灰换新砖的习惯，也能替窑匠腾出不少新黏土。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "极夜地热炭火平准库与封冻限价榜",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "炭火平准库",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "封冻限价榜",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "海藻炭饼官价",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "十斤无烟海藻压炭饼平准限价",
+            "min": 10,
+            "max": 14
+          },
+          {
+            "item": "蓄热红泥暖砖单块开仓官价",
+            "min": 5,
+            "max": 7
+          },
+          {
+            "item": "寒夜替平准库清雪送炭折换炭价",
+            "min": 6,
+            "max": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_11",
+      "title": "冰原驯鹿驿站换蹄钉铁与兽粮赊账规",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 65,
+      "realm_visibility": 0,
+      "summary_compact": "冰原中途驿棚明码修补驯鹿防滑蹄铁、撬底打骨蜡及售苔藓干粮，遇暴雪误期的驿夫与行客可立霜牌赊账至终点驿站统一结清。",
+      "content_core": "荒茫雪原每百里才有一座半埋在雪坡里的木石驿棚，棚内铁炉映红半张脸，叮叮当当的打铁声混着驯鹿啃嚼苔藓干草的沙沙声，是冰原赶路人最安心的声响。长途拉橇最费鹿蹄与橇刃，驿棚墙上挂着明码铁牌：四蹄修整加钉防滑铁掌收十五散晶，全橇骨刃刮旧冰、重新熨一层海兽骨蜡收十散晶，一袋够两头驯鹿吃两日的干地衣拌燕麦兽粮卖十二散晶。若行商或游历者在暴雪里丢了钱袋，只要押下随身驿牌或由同路老橇夫画押作保，就能签一张霜纹木片赊走修橇费与兽粮，等平安抵了霜华不夜城或鲲鹏渡总驿再原数还清，驿棚分文不加赊息。\n\n驿棚老匠极护牲口，若瞧见客商抽打瘸蹄驯鹿强行赶夜路，有权当场拒修橇板并通知前站扣留其换鹿资格，先让牲口歇够两时辰、吃饱温草料再放行；过路散修帮铁匠拉半个时辰风箱，还能免费领一小罐备用的橇底骨蜡。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "冰原驯鹿驿站换蹄钉铁与兽粮赊账规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "驿站换蹄钉铁",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "橇底打骨蜡",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "霜牌兽粮赊账",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "散晶",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "驯鹿四蹄修剪与防滑铁掌钉换",
+            "min": 13,
+            "max": 17
+          },
+          {
+            "item": "冰橇骨刃刮冰熨涂海兽骨蜡",
+            "min": 8,
+            "max": 12
+          },
+          {
+            "item": "干地衣拌燕麦双日份驯鹿兽粮",
+            "min": 10,
+            "max": 14
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.beihai.m3_b05_3_12",
+      "title": "冻海盐渍干鱼与寒髓南运空橇回货价",
+      "region": "beihai",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 66,
+      "realm_visibility": 0,
+      "summary_compact": "南运玄冰髓的商队返北时放出半价空橇回货位，专捎南地老姜、粗粮与厚棉布，冻海渔户亦常以橡木桶盐渍干鱼直换过冬米面。",
+      "content_core": "每批封寒玄冰髓顺利运抵南岸交割完毕，北返的冰橇车队与破冰货船便空出大半舱位。空车顶风回北海最费鹿力又赚不到银钱，大车把头干脆在南岸驿栈贴出红纸告示，放出只有去程半价的空橇回货位，专揽运往北海的粗粮袋、干老姜、厚棉布与驱寒酒坛。懂门道的游历者若打算北上游历，提前在南岸凑十块下品灵石包下一角回货架，就能把过冬厚裘与干粮一路捎到霜华不夜城，比北地现买便宜近半。等车队回到冻海渔村，渔民很少掏灵石，直接滚出塞满盐渍寒鳕鱼干的橡木桶上秤对易：一桶二十斤紧实干鱼稳换两袋糙米加两斤干老姜，桶盖启开咸鲜扑鼻，拿回雪屋炖热汤最顶饥。\n\n回货行规约定，南来货品须先套防潮油布再捆上橇，易碎酒坛与药瓶须自备稻草筐，若无筐强装而在冰坡颠裂，车队概不包赔；凡顺路替北地医馆捎带驱寒姜片的回货橇，驿站免收当夜停橇场费。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "冻海盐渍干鱼与寒髓南运空橇回货价",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "空橇回货价",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "冻海盐渍干鱼",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "干鱼换冬粮",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "下品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "南岸返北空橇百斤回货折价托运",
+            "min": 8,
+            "max": 12
+          },
+          {
+            "item": "二十斤装橡木桶冻海盐渍干鱼",
+            "min": 5,
+            "max": 8
+          },
+          {
+            "item": "南地干老姜十斤随回货橇北运价",
+            "min": 4,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_01",
+      "title": "万宝楼玄玉暗标投筹与开匣规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 2,
+      "summary_compact": "高阶珍品暗标场不喊明价，客人在竹帘雅阁刻玄玉标筹投入铜匣，须先缴两成押筹；同价按火漆落印先后或加投一轮定归属，落标即退押筹奉热茶。",
+      "content_core": "万宝楼三层暗标雅厅垂着素青湘帘，廊下铜炉燃起淡沉香，案头摆着温润玄玉标筹与红泥火漆印。高阶拍品常涉及孤本古方或奇异灵材，买家多不愿在众目睽睽下露底，便改走暗标：客人在帘后将出价刻入玄玉筹，封腊投入堂中双锁铜匣，静候一炷香后当众开匣唱数。初来的游历者若想捡漏，可先在廊下赏宝台细看灵材成色，凭两成押筹领一枚玄玉筹试投。\n\n暗标铁规首重一筹定音，投匣前须按所报高价的二成实缴押筹，若开匣中标却无力补齐余款，押筹归拍场与寄拍主平分。遇两人暗价恰好相同，先核火漆印上的时辰铜记，早半刻投匣者优先；若同刻落印，则由这两位贵客当场补投一轮玄玉筹决胜负，外人不得插手。开匣定案后，凡未中标者持领筹木牌至偏廊柜台，掌柜核对印纹当场全额退还押筹，再奉一盏热茶压惊，绝不扣留分毫茶水杂费。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "万宝楼玄玉暗标投筹与开匣规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "玄玉暗标",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "暗标投筹规",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "万宝楼暗标",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "暗标玄玉筹工本与封腊验印费",
+            "min": 2,
+            "max": 5
+          },
+          {
+            "item": "普通暗标拍品最低两成押筹门槛",
+            "min": 60,
+            "max": 200
+          },
+          {
+            "item": "高阶孤本暗标同价加投补押额",
+            "min": 100,
+            "max": 500
+          },
+          {
+            "item": "落标客当场退还押筹手续费",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_02",
+      "title": "高阶拍场代拍牙人佣金与闭口契",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 2,
+      "summary_compact": "不便露面的修士可雇拍场青袖牙人代拍，先立蜡封顶价签与闭口契；明场代举收三分佣，跨厅暗标连护送收五分佣，违约泄密须赔三倍押金并除名。",
+      "content_core": "各大仙坊高阶拍场偏门常坐着一排着青灰窄袖长衫的持牌牙人，手指翻飞拨着乌木小算盘，案上摆着一沓涂了青蜡的顶价竹签。许多宗门宿老或独行散修不愿在拍场露脸惹人惦记，便会提前半日约见牙人谈妥代拍：委托人只需把心理最高价写在竹签内侧封蜡，再与牙人各按一道闭口灵印，拍场上便由牙人替你举牌喊价。远道旅人若分身乏术，也能凭飞钱玉牌遥托牙人代为盯拍心仪灵药。\n\n代拍佣金按繁简分两档明码标价：单场明拍代举牌收成交价三分，跨厅代投暗标并连带雇人护送至驿栈则收五分；若拍品价格冲破顶价签而未拍得，委托人仅付二至五块中品灵石的跑腿茶资，牙人不得加收佣金。行内最严的是闭口契，牙人终生不得向任何第三方泄露委托人名姓、来路与底价，凡查实走漏风声者，不仅要由拍场公库先行赔付三倍押金，还会被当众折断青玉执牌，五域拍场永不录用。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "高阶拍场代拍牙人佣金与闭口契",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青袖牙人代拍",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "代拍闭口契",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "顶价封蜡签",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "未拍成时牙人单场跑腿茶资",
+            "min": 2,
+            "max": 5
+          },
+          {
+            "item": "明场代拍成交额百石折收三分佣",
+            "min": 3,
+            "max": 3
+          },
+          {
+            "item": "暗标代投连护送百石折收五分佣",
+            "min": 5,
+            "max": 5
+          },
+          {
+            "item": "闭口灵印契纸公证备案费",
+            "min": 1,
+            "max": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_03",
+      "title": "珍品寄拍底价封签与流拍退匣费",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 2,
+      "summary_compact": "散修或商行寄拍珍品须经三老共估并封底价签，成交后按价阶抽四至六分佣；流拍收轻额护匣费，若愿留场三日私下撮合则免收退匣保管费。",
+      "content_core": "拍场后院鉴宝阁里，三张紫檀木案一字排开，三位须发斑白的鉴宝老匠正凑在明珠灯下，细看一只刚送来的百年灵玉匣。凡想把手里奇珍送上高阶拍会的散修，都得先过三老共估这一关：老匠核验灵气纯度与暗伤后，给出公允估价区间，由寄拍主亲笔写下底价封签压在匣底。手头宽裕或刚得奇遇的旅人，不妨把用不上的高阶灵材送来寄拍，既能借拍场名气卖出好价，还能拿一张临时回执去前厅饮茶听行情。\n\n寄拍成交后按落槌价分档抽佣：五百中品灵石以内收六分，五百至三千石收五分，逾三千石的压轴重宝只收四分，税契与照真验货费均含在佣金内。若场上无人举到封签底价导致流拍，寄拍主取回原匣时只需付十至二十中品灵石的护匣阵耗费；若愿把珍品留在拍场侧室挂牌三日，由掌柜替你私下撮合有意向的熟客，这笔退匣保管费便全数免除，且私下议成只按三分收佣。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "珍品寄拍底价封签与流拍退匣费",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "珍品寄拍规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "底价封签",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "流拍退匣费",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "三老共估与入册挂牌初验费",
+            "min": 3,
+            "max": 8
+          },
+          {
+            "item": "流拍当场取回原匣护阵保管费",
+            "min": 10,
+            "max": 20
+          },
+          {
+            "item": "留场三日私下撮合免收退匣费",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "item": "高阶孤品寄拍成交阶梯抽佣率百石折算",
+            "min": 4,
+            "max": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_04",
+      "title": "拍场验资玉牒与典物抵筹行规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 1,
+      "summary_compact": "入高阶拍场雅间须先验资领玉牒，除灵石外可用万宝楼活当玉券或随身灵器估价七成临时抵筹；中标后三日内赎回抵物免收加息，防空口哄抬。",
+      "content_core": "每逢大拍开场前两个时辰，拍场东侧验资亭里总是茶香袅袅，账房先生端坐红漆高柜后，手边放着一只验灵青铜秤与半匣刻号铜牒。为了拦住没带足盘缠却爱胡乱叫价的闲客，三层以上雅间一律凭验资玉牒入座：客人只需亮出足额灵石袋、万宝楼活当玉券或飞钱玉牌，账房核清数额便发一枚刻着授信额度的青铜玉牒。囊中现石偏紧的游历者也不必发愁，可将随身暂不急用的法器或丹匣交予柜台临时估价抵筹。\n\n按行规，随身典物抵筹一律按三老估价的七成折算入牒，现场不收押金利息，只收两块中品灵石的封匣看管费。若客人凭此牒拍得心头好，只要在三日交割期内凑齐现石赎回抵物，拍场原封退还，绝不趁机压价强买；若是满三日仍未赎回，才转按万宝楼活当规矩续期计息，或折价抵充拍款，既保住了拍场信誉，也让手头周转不开的散修留足体面。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "拍场验资玉牒与典物抵筹行规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "拍场验资玉牒",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "典物抵筹规",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "雅间验资门槛",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "二层散座验资玉牒最低亮资额",
+            "min": 50,
+            "max": 100
+          },
+          {
+            "item": "三层雅间验资玉牒最低亮资额",
+            "min": 300,
+            "max": 800
+          },
+          {
+            "item": "随身灵器临时抵筹封匣看管费",
+            "min": 2,
+            "max": 4
+          },
+          {
+            "item": "三日内现石赎回抵物加息费用",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_05",
+      "title": "高阶拍品异地合拍拼筹与分账契",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 2,
+      "summary_compact": "中小山门或散修常拼筹合拍整批星铁或成套古卷，须在拍前立分物公契并推主筹人；主筹人得二分辛劳贴，未拍成则凭飞钱玉牌三日原路退清。",
+      "content_core": "每逢大拍流出整矿星铁、百株灵药苗或成套古阵图残卷，单家中小山门往往吃不下整宗高价，坊市茶楼里便热闹起来：几拨熟识的掌柜与散修围坐木桌，一边剥着炒松子，一边在桑皮纸上画押拼筹合拍。行客若有心仪之物却资金短缺，不妨在开拍前两日去拍场外廊的拼筹榜贴张求合木签，写明自己愿出的份额与想要的拆件，常能凑齐志同道合的同路人。\n\n合拍铁规首重事前立死分物公契，须将每家出资额、拍成后实物怎么拆分或轮流拓印写得明明白白，再共推一位信誉最稳的熟客做主筹人进场举牌。公契由万宝楼账房见证备案，拍成后大伙按实出份额拨给主筹人成交价二分的辛劳茶贴，严禁主筹人私加暗扣。若场上叫价超了大伙约定的合拍顶额，主筹人须立刻停牌，所有拼筹款项经飞钱玉牌在三日内按原份额退回各家，一厘不差。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "高阶拍品异地合拍拼筹与分账契",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "合拍拼筹契",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "拍场拼筹榜",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "主筹人辛劳贴",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "外廊拼筹榜张贴求合木签工本",
+            "min": 1,
+            "max": 1
+          },
+          {
+            "item": "分物公契账房见证备案费",
+            "min": 3,
+            "max": 6
+          },
+          {
+            "item": "拍成后主筹人辛劳贴百石折算",
+            "min": 2,
+            "max": 2
+          },
+          {
+            "item": "合拍起拼单份常见最低出资额",
+            "min": 30,
+            "max": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.global.m3_b05_4_06",
+      "title": "拍后三日交割验真与以物折价规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 2,
+      "summary_compact": "落槌后三日内于照真灯下当面验货交割，经卖家点头可用稀材或圣手人情契折抵至多三成拍款；严禁托儿抬轿，查实退单并罚双倍押筹归正经买家。",
+      "content_core": "拍会散场后的三日里，后厅交割阁反倒比前堂更静谧。案头悬着一盏青玉照真灯，柔白灯辉落在新启封的灵材或古器上，细微裂纹与灵气暗耗都无所遁形。中标买家须在三日内亲赴交割阁，在鉴宝老匠见证下核对拍品与图录描述无误，再解封铜匣押款；若买家手头恰好有寄拍主急需的稀罕矿石或圣手人情契，还可当场请账房作保，协商以物折价抵充尾款。\n\n按通行交割铁律，以物折价须经寄拍主亲口应允，且折抵上限不得超过落槌总价的三成，余下七成须以灵石或飞钱玉牌结清，以免坏了行情准星。若在照真灯下验出拍品藏有图录未注的暗伤，买家可当场退单，由拍场原额退还押筹并赔付三日旅费。拍场最忌暗雇托儿虚抬价格，一旦被账房查实串通抬轿，该单立刻作废，押筹双倍罚没赔予受损的正经竞拍客，涉事寄拍主三年内不得再入拍场。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "拍后三日交割验真与以物折价规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "照真灯交割规",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "拍款以物折价",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "禁托儿抬轿律",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "交割阁启照真灯复验费",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "item": "以物折价经账房公证估值费",
+            "min": 2,
+            "max": 5
+          },
+          {
+            "item": "拍品隐瞒暗伤退单赔付旅费",
+            "min": 15,
+            "max": 40
+          },
+          {
+            "item": "超期未交割每日滞纳护匣费",
+            "min": 5,
+            "max": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.zhongtian.m3_b05_4_07",
+      "title": "青霄功德簿三类善绩折筹细则",
+      "region": "zhongtian",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 74,
+      "realm_visibility": 9,
+      "summary_compact": "青霄功德簿将护脉安澜、引渡新仙与补录旧典三类自愿善绩记入檀香玉册，按劳绩折为青玉星筹；明禁以私礼买分，仅凭实绩朱印核兑。",
+      "content_core": "青霄三司廊下悬着一排素木功德牌，晨风吹过檀香玉册沙沙作响，案头朱砂泥映着微凉星辉。中天仙吏本无强制差役，凡愿抽空为五域出力的仙人，均可凭实绩在功德簿记上一笔，季末折算成青玉星筹。初登中天、手头紧巴的新仙，常会在廊下揭一张力所能及的清差竹牌，既能结识同道前辈，也能靠自己的双手挣出头一匣星筹茶资。\n\n簿中善绩细分为三类明码记分：其一为护脉安澜，巡察四域地脉裂隙或疏导暴涨星潮，按险易每趟折十五至四十星筹；其二为引渡新仙，在云渡仙坊迎候初飞升者、替其安顿茶棚并讲解中天规矩，每引渡一位折六至十二星筹；其三为补录旧典，替万象录阁校勘残缺古星图或民间风物卷，每校完一册折八至十八星筹。所有善绩皆须两司执事共盖朱印方能入账，严禁私下转卖功德分或托人代签虚录。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "青霄功德簿三类善绩折筹细则",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "青霄功德簿",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "善绩折星筹",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "三类功德分",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "青玉星筹",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "护脉安澜巡修地脉单次折筹",
+            "min": 15,
+            "max": 40
+          },
+          {
+            "item": "云渡引渡安顿新仙单次折筹",
+            "min": 6,
+            "max": 12
+          },
+          {
+            "item": "万象录阁补录校勘古卷单册折筹",
+            "min": 8,
+            "max": 18
+          },
+          {
+            "item": "双司执事朱印核册入账公费",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.zhongtian.m3_b05_4_08",
+      "title": "中天仙俸星筹兑珍材与借阅阶梯",
+      "region": "zhongtian",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 73,
+      "realm_visibility": 9,
+      "summary_compact": "仙人攒齐清俸与功德星筹，可在青霄兑换星泉灵露、天蚕云丝或借阅古星图与灵泉静室；各品皆设季兑上限，防独囤公物并照拂寒门新仙。",
+      "content_core": "青霄百艺兑物阁窗外云海缓流，杉木货架上摆着细颈星露瓶、素白卷轴与温润灵泉玉牌，执事仙吏正用竹尺细量一匹刚织好的天蚕云丝。仙人平时领得的星露清俸与功德簿折出的青玉星筹，皆可在此按明阶换取修行与制器所需的清雅之物。凡携星筹来访的仙客，只要在木案前报出筹数与所需品目，执事便会先递上一盏温茶，再按册查明当季公库余量。\n\n兑换阶梯分三档有序施行：十至二十星筹可借阅万象录阁外阁古星图七日，或租用青霄灵泉静室三日用于炼器悟道；三十至六十星筹可兑一瓶高纯星泉灵露或半匹天蚕云丝；八十至百五十星筹则可换得一小匣星陨玄铁或请百艺宿老指点一次炼器瓶颈。为免有人仗着积筹丰厚搬空公库，每类稀材皆设每季每人限兑两份的铁规，且云渡新仙首年借阅古星图一律享半筹优待。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "中天仙俸星筹兑珍材与借阅阶梯",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "星筹兑珍材",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "仙俸借阅阶梯",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "青霄兑物阁",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "青玉星筹",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "借阅万象录阁古星图七日筹资",
+            "min": 10,
+            "max": 20
+          },
+          {
+            "item": "租用青霄灵泉静室三日筹资",
+            "min": 12,
+            "max": 24
+          },
+          {
+            "item": "兑领星泉灵露或半匹云丝筹资",
+            "min": 30,
+            "max": 60
+          },
+          {
+            "item": "换领星陨玄铁小匣或宿老点拨",
+            "min": 80,
+            "max": 150
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.zhongtian.m3_b05_4_09",
+      "title": "仙吏岁末余俸转赠与故土回拨规",
+      "region": "zhongtian",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 72,
+      "realm_visibility": 9,
+      "summary_compact": "岁末核账时，仙人可将用不完的余俸与功德星筹转入迎新茶棚公坛，或折成故土安民贴委托云渡仙坊换作干茶暖符寄回下界旧村旧宗。",
+      "content_core": "每逢冬至前十日，云渡仙坊南廊便支起一张长条红木核账案，案边铜炉温着桂花蜜茶，满廊都是干艾草与新制桑纸的清香。许多清修惯了的老仙一年到头花不完星露清俸与功德星筹，便会在岁末把结余带到案前办理转赠或回拨。过路的归乡仙友若正巧要下界探亲，常会在这里顺手领一包标明山村名号的回拨干茶与平安暖符，捎回凡尘换一声暖心道谢。\n\n岁末处置余俸共有两条通途：其一为公坛转赠，仙人将多余星筹划入云渡迎新茶棚或三司公坛，专供寒门新仙免费饮茶与借用仪具，核账司只记一笔素名不张扬；其二为故土回拨，仙人可按十星筹折一份故土安民贴，交由云渡风物集换成耐放的驱寒灵茶、止血药散或护屋暖符，顺着四海云驿送回自己昔日出身的山村或旧日小宗，唯独严禁夹带高阶攻伐法器，免得惊扰凡间烟火安宁。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "仙吏岁末余俸转赠与故土回拨规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "岁末余俸转赠",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "故土安民贴",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "迎新茶棚公坛",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "青玉星筹",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "单份故土安民贴折换驱寒茶药包",
+            "min": 10,
+            "max": 10
+          },
+          {
+            "item": "护屋平安暖符整匣下界回拨折筹",
+            "min": 15,
+            "max": 30
+          },
+          {
+            "item": "迎新茶棚公坛单季认捐星筹起额",
+            "min": 5,
+            "max": 20
+          },
+          {
+            "item": "故土回拨云驿顺路托寄附加费",
+            "min": 0,
+            "max": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.waihai.m3_b05_4_10",
+      "title": "外海远航船股人股与银股分红规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 71,
+      "realm_visibility": 3,
+      "summary_compact": "外海远航大船分出资银股与出海人股，净获先提一成修船公积与半成恤海箱，余利多按银四六分予水手；行客可买小股跟船，凭海契公账分红。",
+      "content_core": "外海避风港的咸风裹着松脂与桐油味，长条船坞边挂满晒干的鲸筋缆，船主正敲着铜锣招收秋航股客。一艘能闯入无尽外海深处的破浪大船造价极高，单靠一家商帮很难独担风险，便生出银股与人股合契的老规矩：出灵石置办龙骨、阵盘与淡水干粮的叫银股，亲自登船掌舵、观星、护航与潜水的叫人股。初到海港的游历者手里若有些闲钱，可认购一两份小银股；若有好水性或懂水阵，更能不出一文押金直接入人股跟船远航。\n\n远航归港清账时，须先从总收益里扣出两笔雷打不动的公款：一成留作修船补阵公积，半成投入恤海箱，专备伤病水手休养或照拂遇险船员家眷。扣清公账后，余下净利按航线险易分配：常走熟海的货船银股与人股五五平分，敢探未知星礁的险航则银股四成、人股六成，船主严禁克扣水手口粮与红利，违者港中老船长们会联名撤其泊位。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "外海远航船股人股与银股分红规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "外海船股分红",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "人股与银股",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "恤海箱公积",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "外海远航单份散客小银股认购额",
+            "min": 80,
+            "max": 200
+          },
+          {
+            "item": "懂水阵护航修士入人股押金",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "item": "每百石净获先行提取修船公积",
+            "min": 10,
+            "max": 10
+          },
+          {
+            "item": "每百石净获先行提取恤海箱款",
+            "min": 5,
+            "max": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.waihai.m3_b05_4_11",
+      "title": "外海沉船水鬼探舱与按件抽成规",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 70,
+      "realm_visibility": 3,
+      "summary_compact": "发现外海古沉船后，首潜探舱水鬼先得头缆红花赏，捞出奇珍按浅礁一成、深沟两成抽成；出水即在甲板当众封账点验，严禁私藏海珠古简。",
+      "content_core": "黑蓝深海上雾气未散，打捞船放下涂了避水鲸油的牛皮吊篮，腰系避水珠与细铜铃的探舱水鬼纵身跃入浪涡。外海珊瑚暗礁与深沟间散落着不少上古商船残骸，水下暗流湍急，常伏着护巢灵鳗，寻常修士不敢贸然下潜。随船游历者若水性出众或身怀避水法诀，可向大副报名充当探舱手，上船前喝一碗滚烫姜椒鱼汤暖胃，便能按件拿高额抽成。\n\n打捞行规最讲明账定心：头一位潜入沉舱系稳主缆的探舱手，无论舱内货色厚薄，先领二十至五十中品灵石的头缆红花赏；随后每捞出一件完好古器、深海明珠或玉简，浅礁水深百丈内按估价抽一成归下潜者，深海冷沟逾百丈则抽两成。所有出水物件一上甲板，立刻在船主、大副与水手代表三方眼皮底下过秤封蜡入账，谁若起贪念把海珠私塞怀里，查出即刻没收当次全部分红并留港示众。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "外海沉船水鬼探舱与按件抽成规",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "头缆红花赏",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "沉船探舱抽成",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "甲板封账规",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "首潜探舱系稳主缆头缆红花赏",
+            "min": 20,
+            "max": 50
+          },
+          {
+            "item": "浅礁沉珍每百石探舱手抽成",
+            "min": 10,
+            "max": 10
+          },
+          {
+            "item": "深海冷沟沉珍每百石探舱手抽成",
+            "min": 20,
+            "max": 20
+          },
+          {
+            "item": "租用船上避水珠与吊篮单日耗费",
+            "min": 2,
+            "max": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "economy.waihai.m3_b05_4_12",
+      "title": "沉珍回港三方估价与坏舱折赔契",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "none",
+      "importance": "B",
+      "activation": "keyword",
+      "priority": 69,
+      "realm_visibility": 3,
+      "summary_compact": "打捞船满载回港后须经港监、行会与船员代表三方共估再开市易货；若途中遇飓风抛货保船，损额按全船留存船股比例公摊，护住单家商客不倾家。",
+      "content_core": "满载沉珍的远航船刚靠上外海石砌泊岸，码头茶棚里便围满了提着琉璃鉴宝灯的各地行商，木箱启封时海盐咸气混着古檀沉香扑面而来。为了防船主与外商私下勾结压低货价坑害水手，所有回港沉珍一律不得在船上私卖，须抬入码头公估棚，由港监执事、行会估师与水手推选的两位老把式三方共估底价。赶海淘货的旅人可在公估牌挂出后进棚竞买，常能用实惠价挑到几枚带古纹的海贝或残缺星盘。\n\n外海风浪莫测，行内还立着一条极重义气的坏舱折赔契：航行途中若遇百年黑飓风或巨兽撞舱，船主为保整船性命下令将某几家商客的重货抛入大海，回港后绝不让被抛货的苦主独自咽苦果。港监核实航海日志无误后，被抛货物的实损由全船安然带回的银股、货主与船东按留存货值比例共同分摊折赔，同舟共济的规矩让各路客商敢放心把身家托付给外海航船。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B05_currency_trade",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "沉珍回港三方估价与坏舱折赔契",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "沉珍三方估价",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "抛货保船公摊",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "坏舱折赔契",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "currency_trade",
+      "body_json": {
+        "unit": "中品灵石",
+        "rates": {
+          "middle": 100,
+          "upper": 10000
+        },
+        "anchors": [
+          {
+            "item": "码头公估棚三方验珍茶水公费",
+            "min": 5,
+            "max": 12
+          },
+          {
+            "item": "公估棚成交后港务清关抽成百石折算",
+            "min": 2,
+            "max": 3
+          },
+          {
+            "item": "航海日志海损公证核验费",
+            "min": 4,
+            "max": 10
+          },
+          {
+            "item": "散客进棚竞买古贝残盘常见起步价",
+            "min": 15,
+            "max": 45
+          }
+        ]
+      }
     }
   ],
   "lore_relations": [
@@ -5703,6 +9728,111 @@
       "note": "鲲鹏渡栈桥易市所出寒海明珠与星鲸骨玉亦常作为四域故土风物现身云渡仙坊"
     },
     {
+      "src": "economy.beihai.m3_b05_3_07",
+      "dst": "economy.beihai.geothermal_cave_and_fur_lining_rates",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "过路旅人凭地热石窟投宿木牌即可按限价申领半斤守夜鲸油"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_07",
+      "dst": "economy.beihai.m3_b05_3_10",
+      "rel": "seasonal_echo",
+      "weight": 0.86,
+      "note": "极夜鲸脂灯油配给与地热炭火平准库共同兜底北海严冬照明取暖"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_07",
+      "dst": "economy.beihai.xuanming_ice_city_market",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "补充霜华不夜城入极夜前的骨刻鲸脂油票配给与铜杓量油规"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_08",
+      "dst": "economy.beihai.hanmei_snowtea_and_kelp_stew_prices",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "寒梅崖茶寮与沿途雪驿承接拼橇歇脚换热石并供应热藻汤"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_08",
+      "dst": "economy.beihai.m3_b05_3_11",
+      "rel": "verifies",
+      "weight": 0.81,
+      "note": "拼橇长途准点安行依赖中途驯鹿驿站换蹄钉铁与橇底打骨蜡"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_08",
+      "dst": "economy.beihai.xuanming_ice_city_market",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "四人拼橇客位与热石暖足换租便利散修往返霜华不夜城赶集"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_09",
+      "dst": "economy.beihai.ice_sled_escort_tariff",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "破冰舟卸货登岸后无缝衔接陆上驯鹿冰橇驿路护镖发运"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_09",
+      "dst": "economy.beihai.kunpeng_icebreaker_trade",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "细化鲲鹏渡破冰舟坞冬封期的吃水拖航费率与浮冰护舱退押规"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_10",
+      "dst": "economy.beihai.geothermal_cave_and_fur_lining_rates",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "在石窟地热月租之外以夏囤冬放炭火平准库稳住极夜燃炭价格"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_10",
+      "dst": "economy.beihai.hanmei_snowtea_and_kelp_stew_prices",
+      "rel": "seasonal_echo",
+      "weight": 0.83,
+      "note": "暴雪封冻期平准库限价开仓保障雪镇民户与茶寮炭茗炉火不断"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_11",
+      "dst": "economy.beihai.hansea_stele_rubbing_fees",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "赴冻岸拓碑与诊冻的冰橇队常在中途驿棚补给兽粮与防滑蹄铁"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_11",
+      "dst": "economy.beihai.ice_sled_escort_tariff",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "补足苍雪驯鹿冰橇驿路沿途修蹄打蜡与暴雪霜牌赊粮细则"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_12",
+      "dst": "economy.beihai.ice_marrow_south_route",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "延伸万年玄冰髓南运航线的北返空橇半价回货与干鱼易冬粮市规"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_12",
+      "dst": "economy.beihai.m3_b05_3_09",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "南岸回货船冬日返抵北海时多借鲲鹏渡破冰母舟拖航入港"
+    },
+    {
+      "src": "economy.beihai.m3_b05_3_12",
+      "dst": "economy.beihai.xuanming_ice_city_market",
+      "rel": "seasonal_echo",
+      "weight": 0.82,
+      "note": "空橇回货捎回的南地老姜粗粮在极夜前补充霜华不夜城冬市供给"
+    },
+    {
       "src": "economy.beihai.xuanming_ice_city_market",
       "dst": "economy.beihai.ice_marrow_south_route",
       "rel": "belongs_to",
@@ -5855,6 +9985,153 @@
       "rel": "hinges_on",
       "weight": 0.84,
       "note": "码头早棚热膳以荷露青莲养气膳为日常基准"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_01",
+      "dst": "economy.dongcang.canal_barge_grain_tea",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "水当高窗专接沧澜大江水运船客急押周转"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_01",
+      "dst": "economy.dongcang.jingshui_teaboat_hearth_prices",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "青莲水镇行客凭水当现晶补足茶舫早膳盘缠"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_01",
+      "dst": "economy.dongcang.m3_b05_2_04",
+      "rel": "verifies",
+      "weight": 0.9,
+      "note": "活契逾限鸣锣满七日转死契后即入月晦暗箱竞帖"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_02",
+      "dst": "economy.dongcang.academy_rubbing_stipend",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "由太虚书院拓碑校勘延伸至古朝残卷洗霉修裱与鉴真"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_02",
+      "dst": "economy.dongcang.m3_b05_2_05",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "洗墨坊青灯辨纸与画舫双印约共护东苍书画真伪信誉"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_02",
+      "dst": "economy.dongcang.qingxiao_taixu_stipend_scrolls",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "寒门书生常凭研学禄米结余送先人遗墨入坊修裱"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_03",
+      "dst": "economy.dongcang.canglan_water_bill_clearing",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "雾岭明前茶坪大宗收茶多以沧澜水坊茶银水票贴现"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_03",
+      "dst": "economy.dongcang.m3_b05_2_06",
+      "rel": "seasonal_echo",
+      "weight": 0.88,
+      "note": "清明谷雨新焙灵茶压饼后即送息茶库寄养陈化"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_03",
+      "dst": "economy.dongcang.qinglian_polder_hut_tenancy",
+      "rel": "expands",
+      "weight": 0.78,
+      "note": "圩田散工春汛上雾岭茶坪拣梗换茶贴补草庐租金"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_04",
+      "dst": "economy.dongcang.bailu_ferry_escort_rates",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "月晦暗箱中标古朝奇物多雇苇荡古渡护舱舟运回"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_04",
+      "dst": "economy.dongcang.canal_barge_grain_tea",
+      "rel": "expands",
+      "weight": 0.76,
+      "note": "大江往来商旅常趁月晦泊岸参与当行死契遗珍竞帖"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_04",
+      "dst": "economy.dongcang.m3_b05_2_01",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "月晦暗箱所出死当遗珍皆须经青莲水当鸣锣七日无主"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_05",
+      "dst": "economy.dongcang.academy_rubbing_stipend",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "书院寒门学子课余赴烟雨画舫接单绘屏题匾赚取润格"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_05",
+      "dst": "economy.dongcang.m3_b05_2_02",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "画舫真迹落双印规矩与洗墨坊保真朱票互为印证"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_05",
+      "dst": "economy.dongcang.tingtao_port_maritime_market",
+      "rel": "hinges_on",
+      "weight": 0.75,
+      "note": "海港远航船主常在画舫定绘水路草图与贺寿屏风"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_06",
+      "dst": "economy.dongcang.canglan_water_bill_clearing",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "息茶库陈饼茶质押票与沧澜水票同属东苍茶银信用融通"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_06",
+      "dst": "economy.dongcang.m3_b05_2_03",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "息茶库所存陈饼原料源自雾岭明前定级春茶"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_06",
+      "dst": "economy.dongcang.sword_jade_ink_craft_trade",
+      "rel": "hinges_on",
+      "weight": 0.76,
+      "note": "坊市匠师与茶商常以茶质押票周转备料现晶"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_07",
+      "dst": "economy.dongcang.bailu_ferry_escort_rates",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "远客在听琴榭购得古琴多托苇荡护舱渡舟防水运离"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_07",
+      "dst": "economy.dongcang.jingshui_teaboat_hearth_prices",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "听琴榭紧邻镜水茶舫，旧砚折抵灵茶与烹茶茶资相连"
+    },
+    {
+      "src": "economy.dongcang.m3_b05_2_07",
+      "dst": "economy.dongcang.m3_b05_2_05",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "镜水文玩试音易物与烟雨画舫润格共构东苍清雅坊市"
     },
     {
       "src": "economy.dongcang.qinglian_polder_hut_tenancy",
@@ -6324,6 +10601,405 @@
       "rel": "hinges_on",
       "weight": 0.78,
       "note": "散茶碎银与散晶折算沿用仙凡换兑行规"
+    },
+    {
+      "src": "economy.global.m3_b05_1_01",
+      "dst": "economy.global.cloud_post_escrow_bounty_clearing",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "细化跨城押款结算时飞钱汇票的三叠验伪手续"
+    },
+    {
+      "src": "economy.global.m3_b05_1_01",
+      "dst": "economy.global.m3_b05_1_06",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "经三叠验伪确认真票后按当日贴水榜扣除通兑损耗"
+    },
+    {
+      "src": "economy.global.m3_b05_1_01",
+      "dst": "economy.global.mortal_immortal_exchange",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "验伪无误的飞钱方可按行规折算金银或现石"
+    },
+    {
+      "src": "economy.global.m3_b05_1_02",
+      "dst": "economy.global.m3_b05_1_08",
+      "rel": "verifies",
+      "weight": 0.86,
+      "note": "甲乙信用牌评级是商号加入联号互认公约的核心准绳"
+    },
+    {
+      "src": "economy.global.m3_b05_1_02",
+      "dst": "economy.global.spirit_stone_four_grades",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "以各品灵石实库备付足额作为评定甲乙信用牌基石"
+    },
+    {
+      "src": "economy.global.m3_b05_1_02",
+      "dst": "economy.global.wanbao_appraisal_charter",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "商行信用牌核评参照万宝楼等老字号验货口碑规程"
+    },
+    {
+      "src": "economy.global.m3_b05_1_03",
+      "dst": "economy.global.cloud_post_tariff_bounty",
+      "rel": "hinges_on",
+      "weight": 0.78,
+      "note": "异地散户可借云驿通传支取债票季息或核验账目"
+    },
+    {
+      "src": "economy.global.m3_b05_1_03",
+      "dst": "economy.global.m3_b05_1_13",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "矿税石库专款共管与票号亮库查备同守公开核资底线"
+    },
+    {
+      "src": "economy.global.m3_b05_1_03",
+      "dst": "economy.global.minor_sect_mutual_aid_fund",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "中小山门护脉义仓联名验账为宗门灵脉债票作信誉背书"
+    },
+    {
+      "src": "economy.global.m3_b05_1_04",
+      "dst": "economy.global.cultivator_daily_cost_anchors",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "补全散修游历期间寄售战利品变现的佣石与压库花销"
+    },
+    {
+      "src": "economy.global.m3_b05_1_04",
+      "dst": "economy.global.m3_b05_1_02",
+      "rel": "verifies",
+      "weight": 0.81,
+      "note": "旅人寄放贵重灵物前常先看寄售阁门楣信用牌等次"
+    },
+    {
+      "src": "economy.global.m3_b05_1_04",
+      "dst": "economy.global.mortal_immortal_exchange",
+      "rel": "hinges_on",
+      "weight": 0.79,
+      "note": "寄售成交余款可依折算行规换作金银或飞钱支取"
+    },
+    {
+      "src": "economy.global.m3_b05_1_05",
+      "dst": "economy.global.everyday_spirit_meal_taverns",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "十户散修互助义会常借市井茶肆酒楼聚会并请掌柜登簿公证"
+    },
+    {
+      "src": "economy.global.m3_b05_1_05",
+      "dst": "economy.global.m3_b05_1_09",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "义会熟识会友常互相画押作保以办理器坊丹铺分期赊购"
+    },
+    {
+      "src": "economy.global.m3_b05_1_05",
+      "dst": "economy.global.wanbao_appraisal_charter",
+      "rel": "verifies",
+      "weight": 0.78,
+      "note": "会友急需变卖旧物还份子时可参照坊市公允估价避免吃亏"
+    },
+    {
+      "src": "economy.global.m3_b05_1_06",
+      "dst": "economy.global.cloud_post_tariff_bounty",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "跨城现石运脚与云驿护商资费直接决定每日贴水榜高低"
+    },
+    {
+      "src": "economy.global.m3_b05_1_06",
+      "dst": "economy.global.m3_b05_1_01",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "异地通兑必先过三叠验伪确认真票再依贴水率折扣"
+    },
+    {
+      "src": "economy.global.m3_b05_1_06",
+      "dst": "economy.global.town_inn_lodging_tiers",
+      "rel": "expands",
+      "weight": 0.79,
+      "note": "行商投宿市镇客栈时多先打听次日贴水行情再决定换石地点"
+    },
+    {
+      "src": "economy.global.m3_b05_1_07",
+      "dst": "economy.global.four_domains_tea_tariffs",
+      "rel": "seasonal_echo",
+      "weight": 0.85,
+      "note": "茶寮春茶秋收时节茶资波动与青苗期货定金契约息息相通"
+    },
+    {
+      "src": "economy.global.m3_b05_1_07",
+      "dst": "economy.global.m3_b05_1_04",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "秋收提货后散修可将灵草转入坊市寄售阁分批出手"
+    },
+    {
+      "src": "economy.global.m3_b05_1_07",
+      "dst": "economy.global.shared_spirit_field_tenancy",
+      "rel": "expands",
+      "weight": 0.89,
+      "note": "拼租灵田药农借春夏青苗期货定金筹措育苗灵肥与修渠本钱"
+    },
+    {
+      "src": "economy.global.m3_b05_1_08",
+      "dst": "economy.global.cave_abode_lease_rules",
+      "rel": "expands",
+      "weight": 0.78,
+      "note": "异地散修长租洞府静室时可凭联号双环徽汇票见票付押"
+    },
+    {
+      "src": "economy.global.m3_b05_1_08",
+      "dst": "economy.global.m3_b05_1_02",
+      "rel": "verifies",
+      "weight": 0.87,
+      "note": "联号互认公约以商行信用牌评级为入会与违约除名凭证"
+    },
+    {
+      "src": "economy.global.m3_b05_1_08",
+      "dst": "economy.global.post_horse_relay_fares",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "超额汇兑提前知会与联号账房季末聚会依赖官道驿马传讯"
+    },
+    {
+      "src": "economy.global.m3_b05_1_09",
+      "dst": "economy.global.blade_whetting_scabbard_care",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "器坊除修鞘磨刃外亦为常客提供首付四成分期赊购兵刃便利"
+    },
+    {
+      "src": "economy.global.m3_b05_1_09",
+      "dst": "economy.global.m3_b05_1_05",
+      "rel": "verifies",
+      "weight": 0.81,
+      "note": "互助义会里的好口碑常助散修顺利请动保人画押赊购"
+    },
+    {
+      "src": "economy.global.m3_b05_1_09",
+      "dst": "economy.global.mortal_clinic_herb_fees",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "赊购人负伤误期可凭医馆诊脉药单申请免息展期一月"
+    },
+    {
+      "src": "economy.global.m3_b05_1_10",
+      "dst": "economy.global.escort_insurance_tariff",
+      "rel": "expands",
+      "weight": 0.87,
+      "note": "合股远运起航前须依货契保价阶梯合凑保费以分摊风浪折损"
+    },
+    {
+      "src": "economy.global.m3_b05_1_10",
+      "dst": "economy.global.m3_b05_1_06",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "商船归港结红时常按当日贴水榜将异地货款折汇回乡"
+    },
+    {
+      "src": "economy.global.m3_b05_1_10",
+      "dst": "economy.global.river_barge_cabin_tiers",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "商帮合股远运按四大天河楼船货舱计重核定运脚与银股出资"
+    },
+    {
+      "src": "economy.global.m3_b05_1_11",
+      "dst": "economy.global.ancient_stargate_passage_levy",
+      "rel": "hinges_on",
+      "weight": 0.83,
+      "note": "跨域紧急止付红笺需按星门通传资费加急发往异域分柜"
+    },
+    {
+      "src": "economy.global.m3_b05_1_11",
+      "dst": "economy.global.m3_b05_1_01",
+      "rel": "verifies",
+      "weight": 0.88,
+      "note": "柜台三叠验伪查册环节会同步比对公榜挂失止付编号"
+    },
+    {
+      "src": "economy.global.m3_b05_1_11",
+      "dst": "economy.global.wanbao_flying_jade_remittance",
+      "rel": "expands",
+      "weight": 0.91,
+      "note": "补全万宝楼及五域票号飞钱玉牌遗失后的止付与公榜核销流程"
+    },
+    {
+      "src": "economy.global.m3_b05_1_12",
+      "dst": "economy.global.artisan_apprenticeship_tuition",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "衔接百艺拜师束脩，为寒门匠徒出师自立提供低息置具贷"
+    },
+    {
+      "src": "economy.global.m3_b05_1_12",
+      "dst": "economy.global.favor_contract_redemption_tiers",
+      "rel": "hinges_on",
+      "weight": 0.79,
+      "note": "学徒以合格符器工活折账抵息暗合修界劳务拆抵公允规矩"
+    },
+    {
+      "src": "economy.global.m3_b05_1_12",
+      "dst": "economy.global.m3_b05_1_09",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "清偿置具贷并获行会匠师牌后，匠徒更易在坊市获准分期赊购"
+    },
+    {
+      "src": "economy.global.m3_b05_1_13",
+      "dst": "economy.global.escort_insurance_tariff",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "挤兑暂缓期间由联号紧急调拨现石须依跨商道押运保价驰援"
+    },
+    {
+      "src": "economy.global.m3_b05_1_13",
+      "dst": "economy.global.m3_b05_1_03",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "公开亮库与宗门债票矿税共管共同托起五域修界金融信用"
+    },
+    {
+      "src": "economy.global.m3_b05_1_13",
+      "dst": "economy.global.wanbao_pledge_vault_custody",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "将典质封匣存库规矩延伸至票号准备金四立日公开亮库核验"
+    },
+    {
+      "src": "economy.global.m3_b05_4_01",
+      "dst": "economy.global.escort_insurance_tariff",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "暗标中标高阶珍品常配保价护送契保障离场安全"
+    },
+    {
+      "src": "economy.global.m3_b05_4_01",
+      "dst": "economy.global.m3_b05_4_02",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "不便亲临暗标雅厅者可循规委托青袖牙人代投玄玉筹"
+    },
+    {
+      "src": "economy.global.m3_b05_4_01",
+      "dst": "economy.global.wanbao_pledge_vault_custody",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "万宝楼暗标押筹存退与封匣保管依托典质存兑库房施行"
+    },
+    {
+      "src": "economy.global.m3_b05_4_02",
+      "dst": "economy.global.m3_b05_4_01",
+      "rel": "expands",
+      "weight": 0.85,
+      "note": "明定代拍牙人跨厅代投暗标筹的五分佣与闭口禁律"
+    },
+    {
+      "src": "economy.global.m3_b05_4_02",
+      "dst": "economy.global.m3_b05_4_04",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "牙人代举高阶拍品须先替委托人核领足额验资玉牒"
+    },
+    {
+      "src": "economy.global.m3_b05_4_02",
+      "dst": "economy.global.wanbao_flying_jade_remittance",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "异地委托青袖牙人代拍多凭飞钱玉牌预拨顶价与佣金"
+    },
+    {
+      "src": "economy.global.m3_b05_4_03",
+      "dst": "economy.global.cloud_post_escrow_bounty_clearing",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "跨城寄拍珍品常借四海云驿铜匣押款保障货款交割"
+    },
+    {
+      "src": "economy.global.m3_b05_4_03",
+      "dst": "economy.global.favor_contract_redemption_tiers",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "三老共估除稀世灵材外亦受理高档圣手人情契寄拍估值"
+    },
+    {
+      "src": "economy.global.m3_b05_4_03",
+      "dst": "economy.global.m3_b05_4_06",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "寄拍底价封签与图录定稿为拍后照真灯验真交割之准绳"
+    },
+    {
+      "src": "economy.global.m3_b05_4_04",
+      "dst": "economy.global.m3_b05_4_01",
+      "rel": "expands",
+      "weight": 0.83,
+      "note": "典物临时抵筹让现石偏紧的散修亦能入暗标雅厅竞拍"
+    },
+    {
+      "src": "economy.global.m3_b05_4_04",
+      "dst": "economy.global.spirit_stone_four_grades",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "验资玉牒按四品灵石通用兑率核定二三层雅间授信门槛"
+    },
+    {
+      "src": "economy.global.m3_b05_4_04",
+      "dst": "economy.global.wanbao_pledge_vault_custody",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "拍场验资认可万宝楼活当玉券并依典质库规封存抵筹灵器"
+    },
+    {
+      "src": "economy.global.m3_b05_4_05",
+      "dst": "economy.global.m3_b05_4_02",
+      "rel": "verifies",
+      "weight": 0.8,
+      "note": "合拍主筹人辛劳贴低于代拍牙人佣金且须严格守顶价停牌"
+    },
+    {
+      "src": "economy.global.m3_b05_4_05",
+      "dst": "economy.global.minor_sect_mutual_aid_fund",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "中小山门常以联保互助契为底盘共立分物公契合拍整批星铁"
+    },
+    {
+      "src": "economy.global.m3_b05_4_05",
+      "dst": "economy.global.wanbao_flying_jade_remittance",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "异地拼筹合拍的出资归集与落拍三日退清皆走飞钱玉牌"
+    },
+    {
+      "src": "economy.global.m3_b05_4_06",
+      "dst": "economy.global.cloud_post_escrow_bounty_clearing",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "照真灯复验无暗伤方解封铜匣押款完成三日拍后交割"
+    },
+    {
+      "src": "economy.global.m3_b05_4_06",
+      "dst": "economy.global.favor_contract_notary",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "拍后以圣手人情契折抵至多三成拍款须经核销公证作保"
+    },
+    {
+      "src": "economy.global.m3_b05_4_06",
+      "dst": "economy.global.m3_b05_4_03",
+      "rel": "expands",
+      "weight": 0.85,
+      "note": "承接珍品寄拍流程明定验真退单赔旅费与禁托儿抬轿罚则"
     },
     {
       "src": "economy.global.mine_rotation_levy",
@@ -6872,6 +11548,118 @@
       "note": "归墟南港终年温暖不冻，常作无尽外海远航股契商船备货启航与归港分红的重要据点"
     },
     {
+      "src": "economy.nanman.m3_b05_3_01",
+      "dst": "economy.nanman.baiyao_herb_futures_tally",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "细化青鸾百药城留根药契在翠江青苗期与汛期补差仓的执行细则"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_01",
+      "dst": "economy.nanman.m3_b05_3_04",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "秋收交割鲜草与干药斤两须凭百族公秤湿重折干算例核验"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_01",
+      "dst": "economy.nanman.miasma_brocade_and_herb_terrace_rent",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "翠江药畦拼租农户依青苗药契预支春耕定金并守留根之约"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_02",
+      "dst": "economy.nanman.baicao_herb_market_ethics",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "蛊丝早市明码拉尺定级与禁掺水压重承袭南蛮公允市风"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_02",
+      "dst": "economy.nanman.cuijiang_raft_canopy_fares",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "灵蚕蛊丝经竹桥早市定级后多由急药竹筏与吊篮林道分运出山"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_02",
+      "dst": "economy.nanman.m3_b05_3_04",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "整筐蛊丝大宗交割同需在百族公秤棚复称登记绞数"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_03",
+      "dst": "economy.nanman.guixu_south_port_shipping",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "细化归墟南港海贸中海盐与山寨茶砖的岸边对易及防潮封包规"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_03",
+      "dst": "economy.nanman.m3_b05_3_06",
+      "rel": "verifies",
+      "weight": 0.78,
+      "note": "南港换得的火焙茶砖亦常在山寨外坊充作硬通货折抵赊账"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_03",
+      "dst": "economy.nanman.nangang_redmud_freight_credit",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "双层桐油纸验潮封包盖红泥印后方准接入南港红泥船契记账"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_04",
+      "dst": "economy.nanman.baiyao_herb_futures_tally",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "三族轮值校核铁木公秤确保留根药契秋收过磅公平无争"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_04",
+      "dst": "economy.nanman.silk_tea_yaoting_market",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "补足万妖圣庭外庭互市与竹桥早市的公秤校砣及湿重折干标准"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_05",
+      "dst": "economy.nanman.bamboo_stilt_inn_tea_meals",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "瘴林急药接力以沿途吊脚竹栈为换篓台并以驱瘴茶膳犒劳跑签客"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_05",
+      "dst": "economy.nanman.cuijiang_raft_canopy_fares",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "承接翠江竹筏与建木吊篮未达之深林险径，补齐末端背篓接力脚价"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_06",
+      "dst": "economy.nanman.baicao_clinic_tier_fees",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "明定青鸾百药城医修问诊遇无现石山民时的以物抵诊与草药抵息细则"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_06",
+      "dst": "economy.nanman.m3_b05_3_04",
+      "rel": "verifies",
+      "weight": 0.83,
+      "note": "抵诊蜂蜡与晒干苦草一律对照百族公秤当日实价九成核抵"
+    },
+    {
+      "src": "economy.nanman.m3_b05_3_06",
+      "dst": "economy.nanman.nangang_redmud_freight_credit",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "杉木抵诊牌免复利刻痕记账与南港万妖竹牌互记同守诚信赊账规"
+    },
+    {
       "src": "economy.nanman.miasma_brocade_and_herb_terrace_rent",
       "dst": "craft.nanman.cuijiang_bamboo_terraced_lifter",
       "rel": "hinges_on",
@@ -6977,6 +11765,69 @@
       "note": "外海孤岛换茶铁规与远航股契拓碑行规同为东溟龙宫与四海船帮共守的外海商贸准则"
     },
     {
+      "src": "economy.waihai.m3_b05_4_10",
+      "dst": "economy.beihai.xuanming_ice_city_market",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "外海船股远航带回的深海珍货常北上霜华不夜城易换裘衣灵露"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_10",
+      "dst": "economy.waihai.deep_sea_salvage_charter",
+      "rel": "expands",
+      "weight": 0.92,
+      "note": "将无尽外海远航股契细化为银股人股分红与修船恤海两项公提"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_10",
+      "dst": "economy.waihai.m3_b05_4_11",
+      "rel": "verifies",
+      "weight": 0.86,
+      "note": "人股水手若兼任沉船探舱水鬼，另依按件抽成规实领红花与提成"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_11",
+      "dst": "economy.beihai.kunpeng_icebreaker_trade",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "深海探舱捞获的明珠骨玉多经鲲鹏渡易市分销四域"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_11",
+      "dst": "economy.waihai.exile_isle_tea_barter",
+      "rel": "expands",
+      "weight": 0.8,
+      "note": "沉船捞出的上古玉简与星珍常被远航船用于孤岛换茶易物"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_11",
+      "dst": "economy.waihai.m3_b05_4_12",
+      "rel": "verifies",
+      "weight": 0.88,
+      "note": "出水甲板封账清册须送码头公估棚经三方估价方定最终抽成"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_12",
+      "dst": "economy.global.four_domains_tea_tariffs",
+      "rel": "hinges_on",
+      "weight": 0.76,
+      "note": "外海码头茶棚沿用四域茶寮清茶续水规迎候三方估价客商"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_12",
+      "dst": "economy.global.shared_spirit_field_tenancy",
+      "rel": "verifies",
+      "weight": 0.78,
+      "note": "坏舱抛货公摊与拼租灵田灾年共担同循五域商契守望相助之理"
+    },
+    {
+      "src": "economy.waihai.m3_b05_4_12",
+      "dst": "economy.waihai.m3_b05_4_10",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "补全外海船股回港清账环节的三方估价与海损公摊折赔细则"
+    },
+    {
       "src": "economy.xihuang.camel_escort_bond_rates",
       "dst": "beast.xihuang.xihuang_star_camel",
       "rel": "involves_actor",
@@ -7052,6 +11903,132 @@
       "rel": "hinges_on",
       "weight": 0.84,
       "note": "大漠通铺附赠解燥热饮取自星驼沙坡甘草茶"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_08",
+      "dst": "economy.xihuang.camel_escort_bond_rates",
+      "rel": "expands",
+      "weight": 0.92,
+      "note": "将星驼护镖保价细化为小商户拼单联保与残箱即时验赔"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_08",
+      "dst": "economy.xihuang.m3_b05_2_11",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "拼保验赔与沙驿盗警急报悬赏共降跨漠商旅折损"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_08",
+      "dst": "economy.xihuang.star_camel_caravan_code",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "联保筹清箱封蜡与验赔手印全依星驼商队跨漠行规施行"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_09",
+      "dst": "economy.xihuang.m3_b05_2_12",
+      "rel": "verifies",
+      "weight": 0.85,
+      "note": "石坪大块蒙皮暗标与废渣坡散采暗秤共构矿玉双层行市"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_09",
+      "dst": "economy.xihuang.shenhuo_forge_pricing",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "水锯切出的火玉精髓直供神火百炼坊按金火料价现收"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_09",
+      "dst": "economy.xihuang.star_desert_night_market",
+      "rel": "expands",
+      "weight": 0.84,
+      "note": "赤岩矿镇原石暗标为望星镇夜市提供火玉奇货源头"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_10",
+      "dst": "economy.xihuang.desert_oasis_pass_barter",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "明定绿洲驼市赖以存续的地下坎井按香租水价目"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_10",
+      "dst": "economy.xihuang.guyan_desert_inn_hearth_tariffs",
+      "rel": "hinges_on",
+      "weight": 0.8,
+      "note": "大漠客栈引水煮汤与牲畜饮槽皆依绿洲坎井水筹结算"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_10",
+      "dst": "economy.xihuang.m3_b05_2_13",
+      "rel": "seasonal_echo",
+      "weight": 0.88,
+      "note": "绿洲坎井丰旱水筹差价与跨漠石窖寄水契随冬夏水情联动"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_11",
+      "dst": "economy.xihuang.camel_escort_bond_rates",
+      "rel": "hinges_on",
+      "weight": 0.88,
+      "note": "半途退镖折算与避险绕道草料摊费紧扣星驼护镖保价账"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_11",
+      "dst": "economy.xihuang.m3_b05_2_08",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "提前报险避盗减少流沙暗涡与劫道联保公账出险赔付"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_11",
+      "dst": "economy.xihuang.zhenyue_chixiao_frontier_tally",
+      "rel": "expands",
+      "weight": 0.82,
+      "note": "沙驿盗警急报铁牌与西荒边关护渠公账互通险情"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_12",
+      "dst": "economy.xihuang.m3_b05_2_09",
+      "rel": "hinges_on",
+      "weight": 0.85,
+      "note": "废渣坡散采日牌位于赤岩矿镇主坑石坪暗标场外围"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_12",
+      "dst": "economy.xihuang.shenhuo_forge_pricing",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "补全神火锻器上游废渣坡散采日牌与厚毡袖暗秤收矿价"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_12",
+      "dst": "economy.xihuang.shenhuo_furnace_deposit_charter",
+      "rel": "hinges_on",
+      "weight": 0.82,
+      "note": "散修淘得的赤曜砂与碎火铜可折充神火百炼坊料晶分期"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_13",
+      "dst": "economy.xihuang.desert_oasis_pass_barter",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "跨漠驼队在绿洲驼市互易余粮时亦常平价流转寄水木契"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_13",
+      "dst": "economy.xihuang.m3_b05_2_10",
+      "rel": "verifies",
+      "weight": 0.88,
+      "note": "石窖丰寄枯取与坎井按香租水共保西荒商路不断清泉"
+    },
+    {
+      "src": "economy.xihuang.m3_b05_2_13",
+      "dst": "economy.xihuang.zhenyue_chixiao_frontier_tally",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "石窖公水救济与守窖老卒薪给由西荒边关与商帮共管"
     },
     {
       "src": "economy.xihuang.redsand_ferry_dock_fees",
@@ -7227,6 +12204,69 @@
       "rel": "verifies",
       "weight": 0.8,
       "note": "镇岳守碑营与赤霄火种堂双印共核赤筹收支"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_07",
+      "dst": "economy.zhongtian.m3_b05_4_08",
+      "rel": "verifies",
+      "weight": 0.84,
+      "note": "功德簿所积青玉星筹可直接依兑物阁阶梯换珍材或借星图"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_07",
+      "dst": "economy.zhongtian.qingxiao_bureau_rotation_stipend",
+      "rel": "expands",
+      "weight": 0.9,
+      "note": "在三司自愿轮值清俸之外细化三类日常善绩折算青玉星筹标准"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_07",
+      "dst": "economy.zhongtian.yundu_star_tally_exchange",
+      "rel": "hinges_on",
+      "weight": 0.86,
+      "note": "功德簿双司朱印核兑出的青玉星筹通用云渡仙坊行情"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_08",
+      "dst": "economy.zhongtian.m3_b05_4_09",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "每季限兑两份防囤积之余，结余星筹可循岁末规转赠或回拨"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_08",
+      "dst": "economy.zhongtian.qingxiao_craft_barter",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "将百艺讲坛以道易物延伸为星筹明阶兑领云丝星露与静室"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_08",
+      "dst": "economy.zhongtian.yundu_star_tally_exchange",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "青霄兑物阁三档筹资基准对齐云渡仙坊青玉星筹币值"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_09",
+      "dst": "economy.zhongtian.m3_b05_4_07",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "功德簿所积余筹与三司清俸同等适用岁末转赠与故土回拨"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_09",
+      "dst": "economy.zhongtian.qingxiao_bureau_rotation_stipend",
+      "rel": "hinges_on",
+      "weight": 0.9,
+      "note": "承接卸任留露公坛旧习，明定岁末余俸转赠迎新茶棚细则"
+    },
+    {
+      "src": "economy.zhongtian.m3_b05_4_09",
+      "dst": "economy.zhongtian.yundu_fair_exchange",
+      "rel": "expands",
+      "weight": 0.86,
+      "note": "故土安民贴在云渡百味风物集折换驱寒灵茶与暖符寄回下界"
     },
     {
       "src": "economy.zhongtian.qingxiao_bureau_rotation_stipend",

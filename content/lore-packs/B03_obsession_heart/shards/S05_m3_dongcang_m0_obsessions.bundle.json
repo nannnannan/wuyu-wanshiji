@@ -2807,6 +2807,70 @@
         ],
         "release": "不再执着于追回早已流逝的旧日少年期，明白往后漫长岁月的朝夕同行，才是世间最好重逢"
       }
+    },
+    {
+      "id": "heart.global.m3_b03_1_01",
+      "title": "百年古朝守灯与人间暖火执念",
+      "region": "global",
+      "location_id": null,
+      "faction_id": null,
+      "alignment": "zhongli",
+      "importance": "A",
+      "activation": "keyword",
+      "priority": 80,
+      "realm_visibility": 0,
+      "summary_compact": "旧朝石碑换过三茬年号，巷口青瓦灯龛里豆油味与新麦粥香犹暖；修士不肯太上忘情，每逢改朝荒年便投一钱铜灯油、替凡民与挚爱留盏不断火的夜灯，旅人可添油借火。",
+      "content_core": "城西旧渡口斑驳的青石灯柱下，粗瓷油盏里浮着清亮豆油，灯芯挑得极稳，晚风卷着烤饼与湿河泥的气息拂过街檐，暖黄光晕照亮晚归挑夫脚下的石阶。凡人古朝两三百年便换一茬年号，碑上旧名早已磨平，唯独渡口与深巷拐角这几排青瓦灯龛从未熄过。旅人赶上寒雨夜行，只需往铜碗投一枚铜板或半勺清油，就能烘暖湿袖，还可从木签抄下几代街坊传下的避涝近路与平价宿店。\n旁人修至高境多求斩断尘缘、高坐云端俯瞰沧海桑田，可怀此执念的修士偏不肯割舍人间烟火。无论身出正道名门还是魔门散脉，他们见惯了凡朝兴衰与挚爱白发迟暮，心头那股近乎固执的护短与长情反倒烧得更旺：正道一面守着不夺凡命、不涉朝堂的规矩，魔道一面却偏要逆着岁月无情，硬替每一代手无寸铁的凡民与心上人留住一盏归家暖灯。哪怕当年并肩赏灯的故人早已化作山坡新土，他们依旧在每逢新朝初立或灾荒寒冬时悄然入世，挑亮旧灯芯、补齐缺角的青瓦，让这一代赶夜路的人还能借着前人余温平安到家。",
+      "bind_json": {},
+      "match_json": {},
+      "recursion": "normal",
+      "group_key": null,
+      "group_priority": 0,
+      "group_override": 0,
+      "group_weight": 100,
+      "timed_json": {},
+      "flavor_prob": null,
+      "profiles": "*",
+      "status": "canon",
+      "version": 1,
+      "schema_version": 1,
+      "batch_id": "B03_obsession_heart",
+      "updated_at": "2026-12-06T00:00:00Z",
+      "keys": [
+        {
+          "key": "百年古朝守灯与人间暖火执念",
+          "kind": "primary",
+          "weight": 1
+        },
+        {
+          "key": "古朝守灯执念",
+          "kind": "alias",
+          "weight": 0.9
+        },
+        {
+          "key": "换朝留盏暖灯",
+          "kind": "alias",
+          "weight": 0.85
+        },
+        {
+          "key": "烟火不断心火",
+          "kind": "alias",
+          "weight": 0.8
+        }
+      ],
+      "content_secret": null,
+      "secret_gate": null,
+      "category": "obsession_heart",
+      "body_json": {
+        "motif": "历经凡人古朝百年兴衰仍拒斩尘缘，以正道守界、魔道逆时之执，为每一代凡民与挚爱留盏不断火的人间暖灯",
+        "trigger": "旧朝石碑磨平更易年号、寒雨夜行街巷熄灯，或见挚爱与故交子孙在风雪中摸黑归家时",
+        "states": [
+          "旧朝倾覆后仍默默沿旧渡口与深巷逐盏添油挑芯，分文不取却从不插手朝堂更迭的沉静守候",
+          "见挚爱白发迟暮却偏不肯太上忘情，借一盏长明瓦灯把两人的烟火约定传给后世街坊的炽热偏执",
+          "新朝初立灯火重燃时隐身茶棚屋檐下，看着陌生旅人借灯烘袖、平安过街便心安笑叹的自在从容"
+        ],
+        "release": "不必强求王朝永固或故人长生，只要每代人间归途总有人接手添油挑灯，这缕长情暖火便与山河同寿"
+      }
     }
   ],
   "lore_relations": [
@@ -3432,6 +3496,27 @@
       "rel": "expands",
       "weight": 0.75,
       "note": "五域执念共鸣"
+    },
+    {
+      "src": "heart.global.m3_b03_1_01",
+      "dst": "heart.global.hearth_kinship_motif",
+      "rel": "expands",
+      "weight": 0.88,
+      "note": "将一家归乡留碗的烟火温情延展至跨越百年古朝兴替的守灯长情"
+    },
+    {
+      "src": "heart.global.m3_b03_1_01",
+      "dst": "heart.global.spring_blossom_lifespan_vow",
+      "rel": "hinges_on",
+      "weight": 0.84,
+      "note": "长生修士不肯斩断尘缘，明知凡寿短促仍愿代代共守灯火与春花"
+    },
+    {
+      "src": "heart.global.m3_b03_1_01",
+      "dst": "heart.global.mountain_river_name_register",
+      "rel": "verifies",
+      "weight": 0.82,
+      "note": "以旧渡口瓦灯与里巷暖灶印证古朝更迭后山河故名犹有人烟相续"
     }
   ],
   "canon_facts": []
