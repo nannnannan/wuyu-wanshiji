@@ -25,7 +25,8 @@ export const ChannelRatePolicySchema = z.strictObject({
 });
 export type ChannelRatePolicy = z.infer<typeof ChannelRatePolicySchema>;
 
-const modelTarget = z.strictObject({ channel: text, model: text });
+const cleanIdentifier = text.refine((value) => !/[\0\r\n]/u.test(value), 'invalid control character');
+const modelTarget = z.strictObject({ channel: cleanIdentifier, model: cleanIdentifier });
 export const ProfileBindingSchema = modelTarget.extend({ fallback: z.array(modelTarget).default([]) });
 export type ProfileBinding = z.infer<typeof ProfileBindingSchema>;
 export type BindingTarget = z.infer<typeof modelTarget>;
@@ -37,7 +38,7 @@ export const RoleBindingsSchema = z.strictObject({
   roles: roles.default({}),
 });
 export type RoleBindings = z.infer<typeof RoleBindingsSchema>;
-const BindingSourceSchema = z.enum(['role', 'family', 'default']);
+export const BindingSourceSchema = z.enum(['role', 'family', 'default']);
 export type BindingSource = z.infer<typeof BindingSourceSchema>;
 
 export function resolveRoleBinding(role: AgentRole, settings: RoleBindings): { binding: ProfileBinding; source: BindingSource } | undefined {
@@ -142,12 +143,168 @@ export const FrontPipelineConfigSchema = frontPipelinePatch.extend({
 export const RoleTuningSchema = z.strictObject({
   enabled: z.boolean().optional(),
   temperature: z.number().min(0).max(2).optional(),
+  topP: z.number().min(0).max(1).optional(),
+  topK: z.int().min(1).max(500).optional(),
   thinking: z.enum(['off', 'low', 'medium', 'high']).optional(),
 });
+export type RoleTuning = z.infer<typeof RoleTuningSchema>;
+export const CAN_DISABLE_ROLES = ['npc_life', 'macro.location', 'memory_compactor'] as const satisfies readonly AgentRole[];
+export function canDisableRole(role: AgentRole): boolean {
+  return (CAN_DISABLE_ROLES as readonly string[]).includes(role);
+}
 export const RoleTuningsSchema = z.partialRecord(AgentRoleSchema, RoleTuningSchema).refine((settings) =>
-  Object.entries(settings).every(([role, tuning]) => tuning?.enabled !== false
-    || role === 'npc_life' || role === 'macro.location' || role === 'memory_compactor'));
+  Object.entries(settings).every(([role, tuning]) => tuning?.enabled !== false || canDisableRole(role as AgentRole)));
 export type RoleTunings = z.infer<typeof RoleTuningsSchema>;
+
+export const ServiceRoleSchema = z.enum(['embedding', 'reranker']);
+export type ServiceRole = z.infer<typeof ServiceRoleSchema>;
+export const SERVICE_ROLE_NAME_ZH = {
+  embedding: '向量嵌入',
+  reranker: '精排重排',
+} as const satisfies Record<ServiceRole, string>;
+
+export const ServiceTargetSchema = modelTarget;
+export type ServiceTarget = z.infer<typeof ServiceTargetSchema>;
+
+export const EmbeddingRoleConfigSchema = z.strictObject({
+  binding: ServiceTargetSchema.nullable().optional(),
+  dimensions: z.int().min(1).max(8_192).optional(),
+  sendDimensions: z.boolean().optional(),
+  timeoutMs: z.int().min(100).max(10_000).optional(),
+  queryInstruction: z.string().trim().min(1).max(600).optional(),
+});
+export type EmbeddingRoleConfig = z.infer<typeof EmbeddingRoleConfigSchema>;
+
+export const RerankerRoleConfigSchema = z.strictObject({
+  binding: ServiceTargetSchema.nullable().optional(),
+  topK: z.int().min(2).max(64).optional(),
+  timeoutMs: z.int().min(100).max(10_000).optional(),
+  instruction: z.string().trim().min(1).max(600).optional(),
+});
+export type RerankerRoleConfig = z.infer<typeof RerankerRoleConfigSchema>;
+
+export const ServiceRoleConfigsSchema = z.strictObject({
+  embedding: EmbeddingRoleConfigSchema.optional(),
+  reranker: RerankerRoleConfigSchema.optional(),
+});
+export type ServiceRoleConfigs = z.infer<typeof ServiceRoleConfigsSchema>;
+
+export const ROLE_ROUTING_ALIASES = {
+  main_writer: 'narrator',
+  judge: 'tiandao_judge',
+  steward: 'steward.scene',
+  season_sim: 'family:world',
+} as const satisfies Record<string, AgentRole | `family:${AgentFamily}`>;
+export type RoleRoutingAlias = keyof typeof ROLE_ROUTING_ALIASES;
+export const RoleRoutingAliasSchema = z.enum(['main_writer', 'judge', 'steward', 'season_sim']);
+
+const familyTargets = ['family:front', 'family:memory', 'family:companion', 'family:world'] as const;
+export const RoleRoutingTargetSchema = z.union([
+  z.literal(['default', 'defaults']),
+  AgentRoleSchema,
+  ServiceRoleSchema,
+  RoleRoutingAliasSchema,
+  z.enum(familyTargets),
+]);
+export type RoleRoutingTarget = z.infer<typeof RoleRoutingTargetSchema>;
+
+export type ResolvedRoleRoutingTarget =
+  | { readonly kind: 'default' }
+  | { readonly kind: 'family'; readonly family: AgentFamily }
+  | { readonly kind: 'role'; readonly role: AgentRole }
+  | { readonly kind: 'service'; readonly service: ServiceRole };
+
+export function resolveRoleRoutingTarget(target: string): ResolvedRoleRoutingTarget | undefined {
+  if (target === 'default' || target === 'defaults') return { kind: 'default' };
+  if (ServiceRoleSchema.safeParse(target).success) return { kind: 'service', service: target as ServiceRole };
+  const aliased = Object.hasOwn(ROLE_ROUTING_ALIASES, target)
+    ? ROLE_ROUTING_ALIASES[target as RoleRoutingAlias]
+    : target;
+  if (aliased.startsWith('family:')) {
+    const family = aliased.slice('family:'.length);
+    if (AgentFamilySchema.safeParse(family).success) return { kind: 'family', family: family as AgentFamily };
+    return undefined;
+  }
+  if (AgentRoleSchema.safeParse(aliased).success) return { kind: 'role', role: aliased as AgentRole };
+  return undefined;
+}
+
+export function aliasesForRole(role: AgentRole): RoleRoutingAlias[] {
+  return (Object.entries(ROLE_ROUTING_ALIASES) as Array<[RoleRoutingAlias, string]>)
+    .filter(([, target]) => target === role)
+    .map(([alias]) => alias);
+}
+
+export const RoleTuningPatchSchema = z.strictObject({
+  enabled: z.boolean().nullable().optional(),
+  temperature: z.number().min(0).max(2).nullable().optional(),
+  topP: z.number().min(0).max(1).nullable().optional(),
+  topK: z.int().min(1).max(500).nullable().optional(),
+  thinking: z.enum(['off', 'low', 'medium', 'high']).nullable().optional(),
+});
+export type RoleTuningPatch = z.infer<typeof RoleTuningPatchSchema>;
+
+export const RoleContextPatchSchema = z.strictObject({
+  windowTokens: tokens(8_000, MAX_ROLE_WINDOW_TOKENS).nullable().optional(),
+  focusTokens: tokens(0, MAX_ROLE_WINDOW_TOKENS).nullable().optional(),
+  maxOutputTokens: tokens(64, 128_000).nullable().optional(),
+});
+export type RoleContextPatch = z.infer<typeof RoleContextPatchSchema>;
+
+export const RoleOverridePatchSchema = z.strictObject({
+  binding: ProfileBindingSchema.nullable().optional(),
+  tuning: RoleTuningPatchSchema.nullable().optional(),
+  context: RoleContextPatchSchema.nullable().optional(),
+});
+export type RoleOverridePatch = z.infer<typeof RoleOverridePatchSchema>;
+
+export const EmbeddingRolePatchSchema = z.strictObject({
+  binding: ServiceTargetSchema.nullable().optional(),
+  dimensions: z.int().min(1).max(8_192).nullable().optional(),
+  sendDimensions: z.boolean().nullable().optional(),
+  timeoutMs: z.int().min(100).max(10_000).nullable().optional(),
+  queryInstruction: z.string().trim().min(1).max(600).nullable().optional(),
+});
+export type EmbeddingRolePatch = z.infer<typeof EmbeddingRolePatchSchema>;
+
+export const RerankerRolePatchSchema = z.strictObject({
+  binding: ServiceTargetSchema.nullable().optional(),
+  topK: z.int().min(2).max(64).nullable().optional(),
+  timeoutMs: z.int().min(100).max(10_000).nullable().optional(),
+  instruction: z.string().trim().min(1).max(600).nullable().optional(),
+});
+export type RerankerRolePatch = z.infer<typeof RerankerRolePatchSchema>;
+
+const RoleKeyOrAliasSchema = z.union([AgentRoleSchema, z.enum(['main_writer', 'judge', 'steward'])]);
+const FamilyKeyOrAliasSchema = z.union([AgentFamilySchema, z.literal('season_sim')]);
+
+export const RoleRoutingPatchRequestSchema = z.strictObject({
+  defaults: ProfileBindingSchema.nullable().optional(),
+  families: z.partialRecord(FamilyKeyOrAliasSchema, ProfileBindingSchema.nullable()).optional(),
+  roles: z.partialRecord(RoleKeyOrAliasSchema, RoleOverridePatchSchema.nullable()).optional(),
+  services: z.strictObject({
+    embedding: EmbeddingRolePatchSchema.nullable().optional(),
+    reranker: RerankerRolePatchSchema.nullable().optional(),
+  }).optional(),
+});
+export type RoleRoutingPatchRequest = z.infer<typeof RoleRoutingPatchRequestSchema>;
+
+export const RoleRoutingTargetPatchRequestSchema = z.union([
+  RoleOverridePatchSchema,
+  EmbeddingRolePatchSchema,
+  RerankerRolePatchSchema,
+  z.strictObject({ binding: ProfileBindingSchema.nullable() }),
+  z.null(),
+]);
+export type RoleRoutingTargetPatchRequest = z.infer<typeof RoleRoutingTargetPatchRequestSchema>;
+
+export const RoleRoutingResetRequestSchema = z.strictObject({
+  targets: z.array(RoleRoutingTargetSchema).optional(),
+});
+export type RoleRoutingResetRequest = z.infer<typeof RoleRoutingResetRequestSchema>;
+
+export const ServiceBindingSourceSchema = z.enum(['service', 'context', 'default', 'auto']);
+export type ServiceBindingSource = z.infer<typeof ServiceBindingSourceSchema>;
 
 const concurrencyPatch = z.strictObject({
   perChannelDefault: ParallelLimitSchema.optional(),

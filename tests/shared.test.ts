@@ -250,8 +250,12 @@ describe('Transport contracts only', () => {
     expect(Object.keys(API_CONTRACTS)).toEqual([
       'GET /api/health', 'GET /api/settings/channels', 'PUT /api/settings/channels', 'GET /api/settings/roles',
       'PUT /api/settings/defaults', 'PUT /api/settings/families/:family', 'PUT /api/settings/roles/:role',
+      'GET /api/settings/role-routing', 'PUT /api/settings/role-routing', 'PATCH /api/settings/role-routing',
+      'PATCH /api/settings/role-routing/:target', 'POST /api/settings/role-routing/validate',
+      'POST /api/settings/role-routing/reset',
       'PUT /api/settings/context', 'PUT /api/settings/concurrency', 'POST /api/channels/:id/probe',
-      'GET /api/profiles/:id/binding', 'PUT /api/profiles/:id/binding', 'POST /api/saves', 'GET /api/saves',
+      'GET /api/profiles/:id/binding', 'PUT /api/profiles/:id/binding',
+      'GET /api/opening/options', 'POST /api/saves', 'POST /api/saves/:id/opening', 'GET /api/saves',
       'GET /api/saves/:id', 'GET /api/saves/:id/state', 'GET /api/saves/:id/tree', 'POST /api/saves/:id/turns',
       'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/turns/:id/retry', 'POST /api/nodes/:nodeId/swipe',
       'POST /api/nodes/:nodeId/select', 'POST /api/nodes/:nodeId/continue', 'POST /api/nodes/:nodeId/edit',

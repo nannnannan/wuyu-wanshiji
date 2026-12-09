@@ -1,13 +1,13 @@
 import {
   createLoreReranker, createVectorRecall, DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_VECTOR_TIMEOUT_MS,
-  formatVectorQueryInput, readVectorIndex,
+  formatVectorQueryInput, readVectorIndex, shouldRequestEmbeddingDimensions,
 } from '../../domain/lore/read/index.ts';
-import type { LoreReranker, RerankOutcome, StoredVectorIndex, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
+import type { LoreReranker, RerankOutcome, StoredVectorIndex, VectorMatrix, VectorOutcome, VectorRecall } from '../../domain/lore/read/index.ts';
 import { readLoreRevision } from '../../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import type { ModelRouter, ModelSpec } from '../../infra/router/index.ts';
 
-type EmbeddingRouter = Pick<ModelRouter, 'embed' | 'embeddingTarget'>;
+type EmbeddingRouter = Pick<ModelRouter, 'embed' | 'embeddingTarget'> & Partial<Pick<ModelRouter, 'serviceSettings'>>;
 export interface WorldVectorRecallOptions {
   timeoutMs?: number | (() => number);
   queryInstruction?: string | (() => string | undefined);
@@ -25,8 +25,8 @@ type CachedVectorState = { revision: number; dataVersion: number; index?: Stored
 export function createWorldVectorRecall(db: ReadonlyDb, router: EmbeddingRouter, signal?: AbortSignal,
   options: WorldVectorRecallOptions = {}): VectorRecall {
   let cached: CachedVectorState | undefined;
-  let active: { target: ModelSpec; timeoutMs: number; requestDimensions: number | undefined;
-    queryInstruction: string | undefined; recall: VectorRecall } | undefined;
+  let active: { target: ModelSpec; dimension: number; hasWorldMatrix: boolean; timeoutMs: number;
+    requestDimensions: number | undefined; queryInstruction: string | undefined; recall: VectorRecall } | undefined;
 
   function ensureIndex(revision: number, dataVersion: number): CachedVectorState {
     if (!cached || cached.revision !== revision || cached.dataVersion !== dataVersion) {
@@ -59,25 +59,55 @@ export function createWorldVectorRecall(db: ReadonlyDb, router: EmbeddingRouter,
       if (typeof dataVersion !== 'number') return skip('unavailable');
       const state = ensureIndex(view.revision, dataVersion);
       if (state.failed) return skip('unavailable');
-      if (!state.index) return skip('disabled');
-      const target = router.embeddingTarget(state.index.model);
-      if (!target || target.model !== state.index.model) {
-        active = undefined;
-        return skip('disabled');
+
+      const svc = router.serviceSettings?.().embedding;
+      let matrix: VectorMatrix | undefined;
+      let target: ModelSpec | undefined;
+      let dimension: number;
+      let requestDimensions: number | undefined;
+
+      if (state.index) {
+        matrix = state.index.matrix;
+        dimension = matrix.dimension;
+        target = router.embeddingTarget(state.index.model);
+        if (!target || target.model !== state.index.model) {
+          active = undefined;
+          return skip('disabled');
+        }
+        requestDimensions = svc?.sendDimensions === false
+          ? undefined
+          : svc?.sendDimensions === true
+            ? dimension
+            : state.index.requestDimensions;
+      } else {
+        target = router.embeddingTarget();
+        if (!target || !view.dynamicVectors) {
+          active = undefined;
+          return skip('disabled');
+        }
+        dimension = svc?.dimensions ?? target.embeddingDimensions ?? 4096;
+        if (!view.dynamicVectors(target.model, dimension)) {
+          return skip('disabled');
+        }
+        const send = svc?.sendDimensions ?? shouldRequestEmbeddingDimensions(target.model, undefined, dimension);
+        requestDimensions = send ? dimension : undefined;
       }
+
       const timeoutMs = (typeof options.timeoutMs === 'function' ? options.timeoutMs() : options.timeoutMs) ?? DEFAULT_VECTOR_TIMEOUT_MS;
       const queryInstruction = (typeof options.queryInstruction === 'function'
         ? options.queryInstruction() : options.queryInstruction)?.trim() || undefined;
-      const requestDimensions = target.embeddingDimensions ?? state.index.requestDimensions;
-      if (!active || !sameTarget(active.target, target) || active.timeoutMs !== timeoutMs
+      const hasWorldMatrix = Boolean(matrix);
+      if (!active || !sameTarget(active.target, target) || active.dimension !== dimension
+        || active.hasWorldMatrix !== hasWorldMatrix || active.timeoutMs !== timeoutMs
         || active.requestDimensions !== requestDimensions || active.queryInstruction !== queryInstruction) {
-        const recall = createVectorRecall(state.index.matrix, (text, timeout) => router.embed(
-          formatVectorQueryInput(target.model, text, queryInstruction), target, {
+        const currentTarget = target;
+        const recall = createVectorRecall(matrix, (text, timeout) => router.embed(
+          formatVectorQueryInput(currentTarget.model, text, queryInstruction), currentTarget, {
             signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
             ...(requestDimensions === undefined ? {} : { dimensions: requestDimensions }),
           },
-        ), timeoutMs);
-        active = { target, timeoutMs, requestDimensions, queryInstruction, recall };
+        ), timeoutMs, { model: currentTarget.model, dimension });
+        active = { target: currentTarget, dimension, hasWorldMatrix, timeoutMs, requestDimensions, queryInstruction, recall };
       }
       return await active.recall(query, view);
     } catch { return skip('unavailable'); }

@@ -6,7 +6,7 @@ import type { ErrorCode } from '../http/index.ts';
 import { createLocalRoutes } from '../local/index.ts';
 
 /** The HTTP layer delegates story operations to the engine's public interface. */
-export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'listSaves' | 'save' | 'state' | 'tree' | 'turn' | 'abort' | 'retryTurn'
+export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'createOpening' | 'listSaves' | 'save' | 'state' | 'tree' | 'turn' | 'abort' | 'retryTurn'
   | 'swipe' | 'select' | 'continue' | 'edit' | 'hide' | 'switchBranch' | 'checkpoint' | 'inspector' | 'inspectorDiff' | 'advance' | 'dial'>;
 
 type AppOptions = Parameters<typeof createLocalRoutes>[0] & {
@@ -44,7 +44,18 @@ export function createApp(options: AppOptions) {
         'Referrer-Policy': 'no-referrer',
       });
     })
-    .post('/api/saves', jsonRoute('POST /api/saves', ({ body }) => story.createSave(body)))
+    .post('/api/saves', jsonRoute('POST /api/saves', async ({ body }, c) => {
+      if (!body.generateOpening) return story.createSave(body);
+      const created = story.createSave({ name: body.name, mode: body.mode, character: body.character });
+      const opening = await story.createOpening(
+        created.saveId,
+        { mode: body.openingMode ?? 'curated' },
+        AbortSignal.any([options.signal, c.req.raw.signal]),
+      );
+      return { saveId: created.saveId, opening };
+    }))
+    .post('/api/saves/:id/opening', jsonRoute('POST /api/saves/:id/opening', ({ params, body }, c) =>
+      story.createOpening(params.id, body, AbortSignal.any([options.signal, c.req.raw.signal]))))
     .get('/api/saves', jsonRoute('GET /api/saves', () => story.listSaves()))
     .get('/api/saves/:id', jsonRoute('GET /api/saves/:id', ({ params }) => story.save(params.id)))
     .get('/api/saves/:id/state', jsonRoute('GET /api/saves/:id/state', ({ params, query }) => story.state(params.id, query.head)))

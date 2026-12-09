@@ -4,12 +4,15 @@ import { join } from 'node:path';
 import {
   AmbientConfigSchema, BudgetCharsSchema, ChannelSettingsRequestSchema, ConcurrencyConfigSchema, ContextConfigSchema,
   DEFAULT_BUDGET_CHARS, FrontPipelineConfigSchema, legacyBindingDestination, LEGACY_ROLE_ALIAS, MAX_ROLE_WINDOW_TOKENS,
-  NpcLifeConfigSchema, ProfileBindingSchema, ProfileIdSchema, PublicConfigSchema, RoleBindingsSchema, RoleTuningsSchema,
-  upgradeLegacyBindings, WorldConfigSchema,
+  NpcLifeConfigSchema, ProfileBindingSchema, ProfileIdSchema, PublicConfigSchema, resolveRoleRoutingTarget,
+  RoleBindingsSchema, RoleOverridePatchSchema, RoleTuningsSchema, ServiceRoleConfigsSchema, upgradeLegacyBindings,
+  WorldConfigSchema,
 } from '@wuyu/shared';
 import type {
   AgentFamily, AgentRole, ChannelSettingsRequest, ConcurrencySettingsRequest, ContextSettingsRequest,
-  ProfileBinding, ProfileId, PublicConfig,
+  EmbeddingRoleConfig, EmbeddingRolePatch, ProfileBinding, ProfileId, PublicConfig, RerankerRoleConfig,
+  RerankerRolePatch, RoleContextPatch, RoleOverridePatch, RoleRoutingPatchRequest, RoleRoutingTargetPatchRequest,
+  RoleTuning, RoleTuningPatch,
 } from '@wuyu/shared';
 import { z } from 'zod';
 import { resolveDataDirectory } from './paths/index.ts';
@@ -23,10 +26,14 @@ const localConfigV1 = z.strictObject({
   bindings: z.partialRecord(ProfileIdSchema, ProfileBindingSchema).default({}),
   budgetChars: BudgetCharsSchema.default(DEFAULT_BUDGET_CHARS),
 });
+const validModelName = (value: string): boolean =>
+  value.trim() === value && value.length > 0 && value.length <= 200 && !/[\u0000-\u001F\u007F]/u.test(value);
+
 export const LocalConfigV2 = z.strictObject({
   configVersion: z.literal(2),
   channels: channelsSchema,
   ...RoleBindingsSchema.shape,
+  services: ServiceRoleConfigsSchema.default({}),
   roleTuning: RoleTuningsSchema.default({}),
   context: ContextConfigSchema.prefault({}),
   frontPipeline: FrontPipelineConfigSchema.prefault({}),
@@ -35,17 +42,48 @@ export const LocalConfigV2 = z.strictObject({
   ambient: AmbientConfigSchema.prefault({}),
   world: WorldConfigSchema.prefault({}),
   budgetChars: BudgetCharsSchema.default(DEFAULT_BUDGET_CHARS),
-}).superRefine(({ channels, defaults, families, roles }, ctx) => {
-  const ids = new Set(channels.map(({ id }) => id));
-  if (ids.size !== channels.length) ctx.addIssue({ code: 'custom', message: 'duplicate channel' });
+}).superRefine(({ channels, defaults, families, roles, services }, ctx) => {
+  const byId = new Map(channels.map((channel) => [channel.id, channel]));
+  if (byId.size !== channels.length) ctx.addIssue({ code: 'custom', message: 'duplicate channel' });
   for (const binding of [defaults, ...Object.values(families), ...Object.values(roles)]) {
-    if (binding && [binding, ...binding.fallback].some(({ channel }) => !ids.has(channel))) {
-      ctx.addIssue({ code: 'custom', message: 'binding references an unknown channel' });
+    if (!binding) continue;
+    for (const target of [binding, ...binding.fallback]) {
+      if (!byId.has(target.channel)) {
+        ctx.addIssue({ code: 'custom', message: 'binding references an unknown channel' });
+      }
+      if (!validModelName(target.model)) {
+        ctx.addIssue({ code: 'custom', message: 'binding references an invalid model identifier' });
+      }
+    }
+  }
+  const embedTarget = services.embedding?.binding;
+  if (embedTarget) {
+    const channel = byId.get(embedTarget.channel);
+    if (!channel) ctx.addIssue({ code: 'custom', message: 'embedding binding references an unknown channel' });
+    else if (channel.kind === 'anthropic') {
+      ctx.addIssue({ code: 'custom', message: 'embedding binding requires an embedding-capable channel' });
+    }
+    if (!validModelName(embedTarget.model)) {
+      ctx.addIssue({ code: 'custom', message: 'embedding binding references an invalid model identifier' });
+    }
+  }
+  const rerankTarget = services.reranker?.binding;
+  if (rerankTarget) {
+    const channel = byId.get(rerankTarget.channel);
+    if (!channel) ctx.addIssue({ code: 'custom', message: 'reranker binding references an unknown channel' });
+    else if (channel.kind !== 'openai_compat') {
+      ctx.addIssue({ code: 'custom', message: 'reranker binding requires an openai_compat channel' });
+    }
+    if (!validModelName(rerankTarget.model)) {
+      ctx.addIssue({ code: 'custom', message: 'reranker binding references an invalid model identifier' });
     }
   }
 });
 export type LocalConfigV2 = z.infer<typeof LocalConfigV2>;
-export type RouterSettings = Pick<LocalConfigV2, 'channels' | 'defaults' | 'families' | 'roles' | 'context' | 'roleTuning' | 'concurrency'>;
+export type RouterSettings = Pick<
+  LocalConfigV2,
+  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'context' | 'roleTuning' | 'concurrency'
+>;
 
 export class InvalidLocalConfig extends Error {}
 
@@ -196,8 +234,200 @@ export function writeConcurrencySettings(input: ConcurrencySettingsRequest, data
     world: { ...config.world, ...input.world } }, dataDirectory);
 }
 
-function routerSettings({ channels, defaults, families, roles, context, roleTuning, concurrency }: LocalConfigV2): RouterSettings {
-  return { channels, defaults, families, roles, context, roleTuning, concurrency };
+function mergeNullableFields<T extends Record<string, unknown>>(
+  base: T | undefined,
+  patch: Record<string, unknown> | null | undefined,
+): T | undefined {
+  if (patch === null) return undefined;
+  if (patch === undefined) return base ? { ...base } : undefined;
+  const next: Record<string, unknown> = base ? { ...base } : {};
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === undefined) continue;
+    if (value === null) delete next[key];
+    else next[key] = value;
+  }
+  return Object.keys(next).length ? (next as T) : undefined;
+}
+
+function mergeServicePatch<T extends EmbeddingRoleConfig | RerankerRoleConfig>(
+  base: T | undefined,
+  patch: EmbeddingRolePatch | RerankerRolePatch | null | undefined,
+): T | undefined {
+  if (patch === null) return undefined;
+  if (patch === undefined) return base ? structuredClone(base) : undefined;
+  const next: Record<string, unknown> = base ? { ...structuredClone(base) } : {};
+  for (const [key, value] of Object.entries(patch)) {
+    if (value === undefined) continue;
+    if (value === null) delete next[key];
+    else next[key] = value;
+  }
+  return Object.keys(next).length ? (next as T) : undefined;
+}
+
+export function applyRoleRoutingPatch(
+  previous: LocalConfigV2,
+  input: RoleRoutingPatchRequest,
+  mode: 'patch' | 'put' = 'patch',
+): LocalConfigV2 {
+  const next: LocalConfigV2 = mode === 'put'
+    ? {
+        ...structuredClone(previous),
+        defaults: input.defaults !== undefined ? structuredClone(input.defaults) : previous.defaults,
+        families: {},
+        roles: {},
+        roleTuning: {},
+        services: {},
+        context: { ...structuredClone(previous.context), roles: {} },
+      }
+    : structuredClone(previous);
+
+  if (input.defaults !== undefined) next.defaults = structuredClone(input.defaults);
+
+  for (const [rawFamily, binding] of Object.entries(input.families ?? {})) {
+    const resolved = resolveRoleRoutingTarget(rawFamily === 'season_sim' ? 'season_sim' : `family:${rawFamily}`);
+    if (!resolved || resolved.kind !== 'family') throw new InvalidLocalConfig('Unknown role family');
+    if (binding === null || binding === undefined) delete next.families[resolved.family];
+    else next.families[resolved.family] = structuredClone(binding);
+  }
+
+  for (const [rawRole, patch] of Object.entries(input.roles ?? {})) {
+    const resolved = resolveRoleRoutingTarget(rawRole);
+    if (!resolved || resolved.kind !== 'role') throw new InvalidLocalConfig('Unknown agent role');
+    const role = resolved.role;
+    if (patch === null) {
+      delete next.roles[role];
+      delete next.roleTuning[role];
+      delete next.context.roles[role];
+      continue;
+    }
+    if (!patch) continue;
+    if (patch.binding !== undefined) {
+      if (patch.binding === null) delete next.roles[role];
+      else next.roles[role] = structuredClone(patch.binding);
+    }
+    if (patch.tuning !== undefined) {
+      const merged = mergeNullableFields<RoleTuning>(next.roleTuning[role], patch.tuning as RoleTuningPatch | null);
+      if (merged) next.roleTuning[role] = merged;
+      else delete next.roleTuning[role];
+    }
+    if (patch.context !== undefined) {
+      const merged = mergeNullableFields(next.context.roles[role], patch.context as RoleContextPatch | null);
+      if (merged) next.context.roles[role] = merged;
+      else delete next.context.roles[role];
+    }
+  }
+
+  if (input.services) {
+    if (input.services.embedding !== undefined) {
+      const merged = mergeServicePatch<EmbeddingRoleConfig>(next.services.embedding, input.services.embedding);
+      if (merged) next.services.embedding = merged;
+      else delete next.services.embedding;
+    }
+    if (input.services.reranker !== undefined) {
+      const merged = mergeServicePatch<RerankerRoleConfig>(next.services.reranker, input.services.reranker);
+      if (merged) next.services.reranker = merged;
+      else delete next.services.reranker;
+    }
+  }
+
+  return validate(next);
+}
+
+function patchFromSingleTarget(target: string, body: RoleRoutingTargetPatchRequest): RoleRoutingPatchRequest {
+  const resolved = resolveRoleRoutingTarget(target);
+  if (!resolved) throw new InvalidLocalConfig('Unknown role routing target');
+  switch (resolved.kind) {
+    case 'default': {
+      if (body === null) return { defaults: null };
+      const keys = Object.keys(body);
+      if (!keys.every((k) => k === 'binding') || !('binding' in body)) {
+        throw new InvalidLocalConfig('Default target accepts only binding or null');
+      }
+      const parsed = ProfileBindingSchema.nullable().safeParse(body.binding);
+      if (!parsed.success) throw new InvalidLocalConfig('Invalid default binding');
+      return { defaults: parsed.data };
+    }
+    case 'family': {
+      if (body === null) return { families: { [resolved.family]: null } };
+      const keys = Object.keys(body);
+      if (!keys.every((k) => k === 'binding') || !('binding' in body)) {
+        throw new InvalidLocalConfig('Family target accepts only binding or null');
+      }
+      const parsed = ProfileBindingSchema.nullable().safeParse(body.binding);
+      if (!parsed.success) throw new InvalidLocalConfig('Invalid family binding');
+      return { families: { [resolved.family]: parsed.data } };
+    }
+    case 'role': {
+      if (body === null) return { roles: { [resolved.role]: null } };
+      const parsed = RoleOverridePatchSchema.safeParse(body);
+      if (!parsed.success) throw new InvalidLocalConfig('Invalid role override patch');
+      return { roles: { [resolved.role]: parsed.data as RoleOverridePatch } };
+    }
+    case 'service': {
+      if (resolved.service === 'embedding') {
+        if (body !== null && Object.keys(body).some((k) => !['binding', 'dimensions', 'sendDimensions', 'timeoutMs', 'queryInstruction'].includes(k))) {
+          throw new InvalidLocalConfig('Invalid embedding service patch');
+        }
+        return { services: { embedding: body as EmbeddingRolePatch | null } };
+      }
+      if (body !== null && Object.keys(body).some((k) => !['binding', 'topK', 'timeoutMs', 'instruction'].includes(k))) {
+        throw new InvalidLocalConfig('Invalid reranker service patch');
+      }
+      return { services: { reranker: body as RerankerRolePatch | null } };
+    }
+  }
+}
+
+export function validateRoleRoutingPatch(
+  input: RoleRoutingPatchRequest,
+  dataDirectory = resolveDataDirectory(),
+  mode: 'patch' | 'put' = 'patch',
+): LocalConfigV2 {
+  return applyRoleRoutingPatch(readLocalConfig(dataDirectory), input, mode);
+}
+
+export function writeRoleRouting(
+  input: RoleRoutingPatchRequest,
+  dataDirectory = resolveDataDirectory(),
+  mode: 'patch' | 'put' = 'patch',
+): ConfigUpdate {
+  const next = applyRoleRoutingPatch(readLocalConfig(dataDirectory), input, mode);
+  return updateConfig(next, dataDirectory);
+}
+
+export function writeRoleRoutingTarget(
+  target: string,
+  body: RoleRoutingTargetPatchRequest,
+  dataDirectory = resolveDataDirectory(),
+): ConfigUpdate {
+  const patch = patchFromSingleTarget(target, body);
+  return writeRoleRouting(patch, dataDirectory, 'patch');
+}
+
+export function resetRoleRouting(
+  targets: readonly string[] | undefined,
+  dataDirectory = resolveDataDirectory(),
+): ConfigUpdate {
+  const previous = readLocalConfig(dataDirectory);
+  if (!targets || targets.length === 0) {
+    return updateConfig({
+      ...previous,
+      families: {},
+      roles: {},
+      roleTuning: {},
+      services: {},
+      context: { ...previous.context, roles: {} },
+    }, dataDirectory);
+  }
+  let current = previous;
+  for (const target of targets) {
+    current = applyRoleRoutingPatch(current, patchFromSingleTarget(target, null), 'patch');
+  }
+  return updateConfig(current, dataDirectory);
+}
+
+function routerSettings({ channels, defaults, families, roles, services, context, roleTuning, concurrency }: LocalConfigV2): RouterSettings {
+  return { channels, defaults, families, roles, services, context, roleTuning, concurrency };
 }
 
 function updateConfig(input: unknown, dataDirectory: string): ConfigUpdate {

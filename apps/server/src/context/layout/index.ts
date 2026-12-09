@@ -1,3 +1,4 @@
+import { formatPlayerPositioning } from '@wuyu/shared';
 import type { CanonicalMessage, ContextRequest, InspectorSnapshot, PathNode, ReadSnapshot } from '@wuyu/shared';
 import { compareText } from '../../domain/lore/read/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
@@ -86,6 +87,7 @@ export function prepareLayout(
   let sceneText = '【场景与人物】\n';
   if (sceneOn) {
     sceneText += '玩家道果：' + tidy(values.player, 60) + '／' + tidy(values['player.realm'], 20)
+      + tidy(formatPlayerPositioning(player), 80)
       + '／道心' + player.mood + '／执念「' + tidy(player.obsession, 120) + '」。\n';
   }
   if (profile.id === 'tiandao_judge') {

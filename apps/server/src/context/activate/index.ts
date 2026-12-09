@@ -604,7 +604,9 @@ export async function activate(
         || (entry.region !== region && entry.region !== 'global') || entry.realm_visibility > limit || !profileAllows(entry, req, profile)) continue;
       distinct.set(hit.id, Math.max(hit.raw, distinct.get(hit.id) ?? 0));
     }
-    for (const [id, raw] of [...distinct].sort(([a, x], [b, y]) => y - x || compareText(a, b)).slice(0, 8)) {
+    for (const [id, raw] of [...distinct].sort(([a, x], [b, y]) => y - x
+      || Number(view.get(b)?.source === 'dynamic') - Number(view.get(a)?.source === 'dynamic')
+      || compareText(a, b)).slice(0, 8)) {
       const row = add(id, 'vector', raw, 'cosine');
       if (row && raw >= (options.vectorSeedMinCosine ?? 0.45)) vectorSeeds.push({ row, raw });
     }

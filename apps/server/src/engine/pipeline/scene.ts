@@ -1,4 +1,4 @@
-import { SceneAmbienceSchema } from '@wuyu/shared';
+import { formatPlayerPositioning, SceneAmbienceSchema } from '@wuyu/shared';
 import type { SceneAmbience } from '@wuyu/shared';
 import { publicReferenceAllowed } from '../../context/activate/index.ts';
 import type { ActivationResult } from '../../context/activate/index.ts';
@@ -36,10 +36,11 @@ export async function stewardScene(ctx: FrontContext, lane: LaneCall, rumors: re
   const scope = 'location:' + (id ?? region);
   const own = new Set(id === null ? [] : [id]);
   const projection = { kind: 'scope', id: scope } as const;
+  const positioning = formatPlayerPositioning(snap.state.player);
   const draft = await scopedJson(ctx, lane, 'steward.scene', id ?? region, { lore: own, unlocked: visible ? own : new Set(), scope: new Set([scope]) }, [
     ...(entry?.status === 'canon' && id !== null ? [part('location_public_and_unlocked', '【当前地点】' + entry.title + '\n'
       + (lore.publicBody(id) ?? '') + (secret ? '\n已解锁里层：' + secret : ''), secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)], true)] : []),
-    part('calendar_and_sky', calendarStamp(snap)),
+    part('calendar_and_sky', calendarStamp(snap) + (positioning ? '；在场旅人' + positioning.slice(1) : '')),
     ...(ctx.evidence.report ? [
       part('location_latest_reports', '本地最近报告：' + ctx.evidence.report.text, [projection]),
       ...ctx.evidence.report.offstage.map((text) => part('offstage_events', text, [projection])),

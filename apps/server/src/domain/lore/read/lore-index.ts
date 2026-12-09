@@ -5,11 +5,15 @@ import {
 } from '@wuyu/shared';
 import type { CanonRefSection, ContextFact, LoreRelation, ProfileId, ReadSnapshot, Region, Scope, ScopeId, ScopeMember,
   ScopeMemberRole, SecretGate } from '@wuyu/shared';
-import { literalFtsQuery, literalTrigramTerms, readLoreRevision, searchDynamicLore } from '../../../infra/db/read/index.ts';
-import type { DbReader, DbRow, DbValue, DynamicLoreSearch, ReadonlyDb } from '../../../infra/db/read/index.ts';
+import {
+  literalFtsQuery, literalTrigramTerms, readDynamicLoreVectors, readLoreRevision, searchDynamicLore,
+} from '../../../infra/db/read/index.ts';
+import type { DbReader, DbRow, DbValue, DynamicLoreSearch, DynamicLoreVectorReader, ReadonlyDb } from '../../../infra/db/read/index.ts';
 import { commonTermWeights, compareText, KeywordAutomaton, MIN_FREQUENCY_CORPUS, normalizeKey, trigrams } from './automaton.ts';
 import type { IndexedKey, KeyMatch, KeywordScanScope } from './automaton.ts';
+import { buildDynamicEmbeddingText } from './embedding-text.ts';
 import { secretGateOpens } from './secret-gate.ts';
+import { VectorMatrix } from './vector.ts';
 import { DEFAULT_VECTOR_BRIDGE_FACTOR } from './vector-bridge.ts';
 
 const liteSchema = z.strictObject({
@@ -39,6 +43,7 @@ export interface SaveLore {
   readonly overlays?: readonly LoreOverlay[];
   /** Narrow save capability, optionally pinned to the projection this view was made from. */
   readonly search?: DynamicLoreSearch;
+  readonly vectors?: DynamicLoreVectorReader;
 }
 export interface BoundHit { id: string; detail: string; scene: boolean }
 export interface FtsHit { id: string; raw: number }
@@ -163,7 +168,9 @@ function json(value: DbValue | undefined): unknown {
 
 // These are materialized, current-head tables. A historical head needs an already replayed SaveLore.
 export function readSaveLore(db: DbReader): SaveLore {
-  const indexed = Number(db.get('PRAGMA user_version')?.user_version) >= 5;
+  const version = Number(db.get('PRAGMA user_version')?.user_version ?? 0);
+  const indexed = version >= 5;
+  const vectorized = version >= 6;
   const metadata = indexed ? ', location_id, faction_id, importance, activation, bind_json, body_json' : '';
   return {
     dynamic: db.all('SELECT id, category, title, region, summary_compact, content_core, keys_json' + metadata + ' FROM dynamic_lore ORDER BY id')
@@ -172,6 +179,7 @@ export function readSaveLore(db: DbReader): SaveLore {
     overlays: db.all('SELECT lore_id AS loreId, field, value, since_season_index AS sinceSeasonIndex FROM world_overlay ORDER BY lore_id, field')
       .map((row) => overlaySchema.parse(row)),
     ...(indexed ? { search: (query, limit) => searchDynamicLore(db, query, limit) } : {}),
+    ...(vectorized ? { vectors: (model, dim) => readDynamicLoreVectors(db, model, dim) } : {}),
   };
 }
 
@@ -279,6 +287,7 @@ export interface LoreView {
   scopeMembers(id: ScopeId, roles?: readonly ScopeMemberRole[]): readonly Readonly<ScopeMember>[];
   overlays(id: string): readonly LoreOverlay[];
   canonFacts(ids: readonly string[]): ContextFact[];
+  dynamicVectors?(model: string, dim: number): VectorMatrix | undefined;
 }
 
 export class LoreIndex {
@@ -434,6 +443,8 @@ export class LoreIndex {
 
   view(save: SaveLore = {}, saveDbReader?: DbReader): LoreView {
     const dynamic = new Map<string, EntryLite>();
+    const rawDynamic = new Map<string, DynamicLore>();
+    const dynamicHashes = new Map<string, string>();
     const bodies = new Map<string, PublicBody>();
     const dynamicKeys = new Map<string, IndexedKey[]>();
     const extraKeys = new Map<string, IndexedKey[]>();
@@ -443,6 +454,7 @@ export class LoreIndex {
     for (const input of save.dynamic ?? []) {
       const row = dynamicSchema.parse(input);
       if (dynamic.has(row.id)) throw new Error('Duplicate dynamic lore ID');
+      rawDynamic.set(row.id, row);
       const previous = this.#entries.get(row.id);
       const { keys, content_core, body_json, ...fields } = row;
       bodies.set(row.id, { core: content_core, fields: body_json && Object.keys(body_json).length ? Object.freeze(body_json) : undefined });
@@ -644,6 +656,28 @@ export class LoreIndex {
       overlays: (id) => overlayRows.get(id) ?? [],
       canonFacts: (ids) => ids.length === 0 ? [] : this.#facts.all(JSON.stringify([...new Set(ids)]))
         .filter((row) => typeof row.entryId === 'string' && !dynamic.has(row.entryId)).map((row) => ContextFactSchema.parse(row)),
+      dynamicVectors: (model, dim) => {
+        if (dynamic.size === 0 || !model.trim() || !Number.isSafeInteger(dim) || dim < 1) return undefined;
+        const rows = saveDbReader ? readDynamicLoreVectors(saveDbReader, model, dim) : save.vectors?.(model, dim);
+        if (!rows?.length) return undefined;
+        const expectedHash = (id: string): string | undefined => {
+          const cached = dynamicHashes.get(id);
+          if (cached !== undefined) return cached;
+          const row = rawDynamic.get(id);
+          if (!row) return undefined;
+          const { textHash } = buildDynamicEmbeddingText(row);
+          dynamicHashes.set(id, textHash);
+          return textHash;
+        };
+        const matched = rows.filter(({ id, textHash }) =>
+          rawDynamic.has(id) && get(id)?.status === 'canon' && expectedHash(id) === textHash);
+        if (!matched.length) return undefined;
+        try {
+          return VectorMatrix.fromLittleEndianRecords(matched.map(({ id, vec }) => ({ entry_id: id, vec })), dim);
+        } catch {
+          return undefined;
+        }
+      },
     });
   }
 }

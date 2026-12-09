@@ -1,4 +1,4 @@
-import { narratorSoftExcerptTokens, normalizeLegacyRealmWithPhase, RealmPhaseSchema, roleWindowSettings } from '@wuyu/shared';
+import { formatPlayerPositioning, narratorSoftExcerptTokens, normalizeLegacyRealmWithPhase, RealmPhaseSchema, roleWindowSettings } from '@wuyu/shared';
 import type { AssembledContext, CanonicalMessage, CategoryCode, ContextRequest, InspectorSnapshot, NarratorBrief, NpcIntent,
   OverlayField, PathNode, ReadSnapshot, RelationStage, SlotId, Uncertainty } from '@wuyu/shared';
 import { compareText, expandPersona, parsePersona, personaNamecard, relationStageForActor, slicePersonaDynamic,
@@ -349,6 +349,7 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const arts = (player.arts ?? []).slice(0, 12).map(({ id, mastery }) => (view.get(id)?.title ?? id) + '（熟练度 ' + mastery + '）');
   const stateText = '【当前状态，以此为准】' + calendarStamp(snap) + '；地点' + (location ?? '未定地点')
     + '；玩家道果：' + (snap.playerName ?? '玩家') + '／' + realmName(player.realm, player.realmPhase)
+    + formatPlayerPositioning(player)
     + '／道心' + player.mood + '／执念「' + player.obsession + '」。\n'
     + (arts.length ? '已学功法：' + arts.join('、') + '\n' : '')
     + (newLocationOverlay ? newLocationOverlay + '\n' : '')

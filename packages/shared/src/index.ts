@@ -6,6 +6,7 @@ export * from './front.ts';
 export * from './lore-packs.ts';
 export * from './lore.ts';
 export * from './messages.ts';
+export * from './opening.ts';
 export * from './realm.ts';
 export * from './scope.ts';
 export * from './season.ts';

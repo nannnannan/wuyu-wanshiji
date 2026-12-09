@@ -43,8 +43,10 @@ function openLocalRuntime(options: RuntimeOptions) {
   });
   const world = openOrSeedWorldMaster(dataDirectory);
   const lifetime = new AbortController();
-  const vectorTimeoutMs = () => router.contextSettings()?.vectorTimeoutMs ?? PRODUCTION_VECTOR_TIMEOUT_MS;
-  const rerankTimeoutMs = () => router.contextSettings()?.rerankTimeoutMs ?? DEFAULT_RERANK_TIMEOUT_MS;
+  const vectorTimeoutMs = () =>
+    router.serviceSettings().embedding?.timeoutMs ?? router.contextSettings()?.vectorTimeoutMs ?? PRODUCTION_VECTOR_TIMEOUT_MS;
+  const rerankTimeoutMs = () =>
+    router.serviceSettings().reranker?.timeoutMs ?? router.contextSettings()?.rerankTimeoutMs ?? DEFAULT_RERANK_TIMEOUT_MS;
   try {
     return {
       world, dataDirectory, router, heartbeatMs, lifetime,
@@ -52,11 +54,14 @@ function openLocalRuntime(options: RuntimeOptions) {
       vector: createWorldVectorRecall(world, router, lifetime.signal, {
         warmup: true,
         timeoutMs: vectorTimeoutMs,
-        queryInstruction: () => router.contextSettings()?.vectorQueryInstruction,
+        queryInstruction: () =>
+          router.serviceSettings().embedding?.queryInstruction ?? router.contextSettings()?.vectorQueryInstruction,
       }),
       reranker: createWorldReranker(router, lifetime.signal, {
-        timeoutMs: rerankTimeoutMs, model: () => router.contextSettings()?.rerankModel,
-        instruction: () => router.contextSettings()?.rerankInstruction,
+        timeoutMs: rerankTimeoutMs,
+        model: () => router.serviceSettings().reranker?.binding?.model ?? router.contextSettings()?.rerankModel,
+        instruction: () =>
+          router.serviceSettings().reranker?.instruction ?? router.contextSettings()?.rerankInstruction,
       }),
       vectorTimeoutMs, rerankTimeoutMs,
       events: createGlobalEvents(world, lifetime.signal, heartbeatMs, pollMs),

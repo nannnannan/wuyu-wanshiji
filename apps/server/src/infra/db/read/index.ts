@@ -23,6 +23,30 @@ export function searchDynamicLore(db: DbReader, query: string, limit: number) {
     .map(({ id, raw }) => ({ id: String(id), raw: Number(raw) }));
 }
 
+export interface DynamicLoreVectorRow {
+  readonly id: string;
+  readonly textHash: string;
+  readonly vec: Uint8Array;
+}
+export type DynamicLoreVectorReader = (model: string, dim: number) => readonly DynamicLoreVectorRow[] | undefined;
+
+export function readDynamicLoreVectors(db: DbReader, model: string, dim: number): DynamicLoreVectorRow[] {
+  if (!model.trim() || !Number.isSafeInteger(dim) || dim < 1 || !Number.isSafeInteger(dim * 4)) return [];
+  const version = Number(db.get('PRAGMA user_version')?.user_version ?? 0);
+  if (version < 6) return [];
+  const rowBytes = dim * 4;
+  return db.all(
+    `SELECT lore_id AS id, text_hash AS textHash, vec
+     FROM dynamic_lore_vectors
+     WHERE model = ? AND dim = ? AND length(vec) = ?
+     ORDER BY lore_id`,
+    model, dim, rowBytes,
+  ).flatMap((row) => (typeof row.id === 'string' && typeof row.textHash === 'string' && row.vec instanceof Uint8Array
+    && row.vec.byteLength === rowBytes
+    ? [{ id: row.id, textHash: row.textHash, vec: row.vec }]
+    : []));
+}
+
 export function openWorldMasterReadonly(file: string): ReadonlyDb {
   const db = openReadonlyDb(file);
   try {

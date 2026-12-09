@@ -17,14 +17,14 @@ export {
   createVectorRecall, DEFAULT_VECTOR_TIMEOUT_MS, HOST_IS_LITTLE_ENDIAN, MAX_VECTOR_TIMEOUT_MS, PRODUCTION_VECTOR_TIMEOUT_MS,
   requestVector, VectorMatrix,
 } from './vector.ts';
-export type { EmbeddingProvider, StoredVectorBlobRecord, VectorOutcome, VectorQuery, VectorRecall } from './vector.ts';
+export type { EmbeddingProvider, StoredVectorBlobRecord, VectorOutcome, VectorQuery, VectorRecall, VectorRecallOptions } from './vector.ts';
 export {
   DEFAULT_VECTOR_QUERY_INSTRUCTION, formatVectorQueryInput, isNativeFullDimensionModel, QWEN3_EMBEDDING_MODEL_PATTERN,
   readVectorIndex, shouldRequestEmbeddingDimensions,
 } from './vector-storage.ts';
 export type { ReadVectorIndexOptions, StoredVectorIndex } from './vector-storage.ts';
-export { buildPublicEmbeddingText, computeEmbeddingTextHash } from './embedding-text.ts';
-export type { PublicEmbeddingSource, PublicTextLimits } from './embedding-text.ts';
+export { buildDynamicEmbeddingText, buildPublicEmbeddingText, computeEmbeddingTextHash } from './embedding-text.ts';
+export type { DynamicEmbeddingSource, PublicEmbeddingSource, PublicTextLimits } from './embedding-text.ts';
 export {
   buildPublicRerankText, createLoreReranker, DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_RERANK_TOP_K,
   MAX_RERANK_CORE_EXCERPT_CHARS, MAX_RERANK_DOC_CHARS, MAX_RERANK_TIMEOUT_MS, requestRerank,

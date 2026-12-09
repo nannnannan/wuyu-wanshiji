@@ -4,7 +4,7 @@ import type { Context, MiddlewareHandler } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import type { ZodType, output } from 'zod';
 
-export { roleSettingsCatalog } from './settings.ts';
+export { roleRoutingCatalog, roleSettingsCatalog } from './settings.ts';
 
 const failures = {
   INVALID_REQUEST: [400, '请求格式不正确。'],

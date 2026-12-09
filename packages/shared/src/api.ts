@@ -1,15 +1,20 @@
 import { z } from 'zod';
-import { AgentFamilySchema, AgentRoleSchema } from './agents.ts';
+import { AgentFamilySchema, AgentRoleSchema, AgentScopeKindSchema, RoleLaneSchema, RoleSecretSchema } from './agents.ts';
 import {
   BudgetCharsSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count,
   ProfileIdSchema, SaveModeSchema, TimestampSchema, WorldRevisionSchema,
 } from './common.ts';
 import { LoreIdSchema, PublicLoreEntrySchema } from './lore.ts';
 import { CandidateSchema, InspectorDiffSchema, InspectorSnapshotSchema, VerdictSummarySchema } from './messages.ts';
+import {
+  OpeningModeSchema, OpeningOptionsResponseSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema,
+} from './opening.ts';
 import { RealmVisibilitySchema } from './realm.ts';
 import {
-  BindingUpdateSchema, ChannelRatePolicySchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema, ContextSettingsRequestSchema,
-  ContextSettingsResponseSchema, ProfileBindingSchema, RoleSettingsResponseSchema,
+  BindingSourceSchema, BindingUpdateSchema, ChannelRatePolicySchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema,
+  ContextSettingsRequestSchema, ContextSettingsResponseSchema, EmbeddingRoleConfigSchema, ProfileBindingSchema, RerankerRoleConfigSchema,
+  RoleRoutingAliasSchema, RoleRoutingPatchRequestSchema, RoleRoutingResetRequestSchema, RoleRoutingTargetPatchRequestSchema,
+  RoleRoutingTargetSchema, RoleSettingsResponseSchema, RoleTuningSchema, ServiceBindingSourceSchema, ServiceTargetSchema,
 } from './settings.ts';
 import { CharacterDraftSchema, SceneStateSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
 import { CategoryCodeSchema, RegionSchema } from './taxonomy.ts';
@@ -86,12 +91,111 @@ export const ChannelProbeResponseSchema = z.strictObject({
 });
 export type ChannelProbeResponse = z.infer<typeof ChannelProbeResponseSchema>;
 
-export const SaveCreateRequestSchema = z.strictObject({ name: text, mode: SaveModeSchema, character: CharacterDraftSchema });
+export const RoleRoutingChannelSummarySchema = ChannelConfigSchema.extend({
+  hasCredential: z.boolean(),
+  credentialSource: z.enum(['inline', 'env_ref', 'none']),
+});
+export type RoleRoutingChannelSummary = z.infer<typeof RoleRoutingChannelSummarySchema>;
+
+export const EffectiveRoleBindingSchema = z.strictObject({
+  channel: text,
+  kind: ProviderKindSchema,
+  model: text,
+  fallback: z.array(ServiceTargetSchema),
+  source: BindingSourceSchema,
+});
+export type EffectiveRoleBinding = z.infer<typeof EffectiveRoleBindingSchema>;
+
+export const RoleRoutingFamilyEntrySchema = z.strictObject({
+  family: AgentFamilySchema,
+  nameZh: text,
+  aliases: z.array(RoleRoutingAliasSchema),
+  binding: ProfileBindingSchema.nullable(),
+  effective: EffectiveRoleBindingSchema.nullable(),
+});
+export type RoleRoutingFamilyEntry = z.infer<typeof RoleRoutingFamilyEntrySchema>;
+
+export const RoleRoutingEntrySchema = z.strictObject({
+  role: AgentRoleSchema,
+  family: AgentFamilySchema,
+  nameZh: text,
+  aliases: z.array(RoleRoutingAliasSchema),
+  canDisable: z.boolean(),
+  scopeKind: AgentScopeKindSchema,
+  lane: RoleLaneSchema,
+  secret: RoleSecretSchema,
+  binding: ProfileBindingSchema.nullable(),
+  effective: EffectiveRoleBindingSchema.nullable(),
+  tuning: RoleTuningSchema,
+  context: z.strictObject({
+    windowTokens: z.int().positive(),
+    focusTokens: z.int().nonnegative(),
+    maxOutputTokens: z.int().positive(),
+    clampedTo: z.int().nonnegative().optional(),
+  }),
+});
+export type RoleRoutingEntry = z.infer<typeof RoleRoutingEntrySchema>;
+
+export const EffectiveEmbeddingServiceSchema = z.strictObject({
+  channel: text,
+  kind: ProviderKindSchema,
+  model: text,
+  source: ServiceBindingSourceSchema,
+  dimensions: z.int().min(1).max(8_192).optional(),
+  sendDimensions: z.boolean(),
+  timeoutMs: z.int().min(100).max(10_000),
+  queryInstruction: text.optional(),
+});
+export type EffectiveEmbeddingService = z.infer<typeof EffectiveEmbeddingServiceSchema>;
+
+export const EffectiveRerankerServiceSchema = z.strictObject({
+  channel: text,
+  kind: ProviderKindSchema,
+  model: text,
+  source: ServiceBindingSourceSchema,
+  topK: z.int().min(2).max(64),
+  timeoutMs: z.int().min(100).max(10_000),
+  instruction: text,
+});
+export type EffectiveRerankerService = z.infer<typeof EffectiveRerankerServiceSchema>;
+
+export const RoleRoutingResponseSchema = z.strictObject({
+  channels: z.array(RoleRoutingChannelSummarySchema),
+  defaults: ProfileBindingSchema.nullable(),
+  families: z.array(RoleRoutingFamilyEntrySchema),
+  roles: z.array(RoleRoutingEntrySchema),
+  services: z.strictObject({
+    embedding: z.strictObject({
+      nameZh: text,
+      config: EmbeddingRoleConfigSchema,
+      effective: EffectiveEmbeddingServiceSchema.nullable(),
+    }),
+    reranker: z.strictObject({
+      nameZh: text,
+      config: RerankerRoleConfigSchema,
+      effective: EffectiveRerankerServiceSchema.nullable(),
+    }),
+  }),
+});
+export type RoleRoutingResponse = z.infer<typeof RoleRoutingResponseSchema>;
+
+export const RoleRoutingValidationResponseSchema = z.strictObject({
+  valid: z.literal(true),
+  routing: RoleRoutingResponseSchema,
+});
+export type RoleRoutingValidationResponse = z.infer<typeof RoleRoutingValidationResponseSchema>;
+
+export const SaveCreateRequestSchema = z.strictObject({
+  name: text, mode: SaveModeSchema, character: CharacterDraftSchema,
+  generateOpening: z.boolean().optional(), openingMode: OpeningModeSchema.optional(),
+});
 export type SaveCreateRequest = z.infer<typeof SaveCreateRequestSchema>;
-export const SaveCreateResponseSchema = z.strictObject({ saveId: text });
+export const SaveCreateResponseSchema = z.strictObject({
+  saveId: text, opening: SaveOpeningResponseSchema.optional(),
+});
 export type SaveCreateResponse = z.infer<typeof SaveCreateResponseSchema>;
-export const SaveSummarySchema = SaveCreateResponseSchema.extend({
-  name: text, mode: SaveModeSchema, createdAt: TimestampSchema,
+export const SaveSummarySchema = z.strictObject({
+  saveId: text, name: text, mode: SaveModeSchema, createdAt: TimestampSchema,
 });
 export type SaveSummary = z.infer<typeof SaveSummarySchema>;
 export const SaveListResponseSchema = z.array(SaveSummarySchema);
@@ -231,12 +335,30 @@ export const API_CONTRACTS = {
   'PUT /api/settings/roles/:role': {
     params: z.strictObject({ role: AgentRoleSchema }), body: BindingUpdateSchema, response: BindingUpdateSchema,
   },
+  'GET /api/settings/role-routing': { response: RoleRoutingResponseSchema },
+  'PUT /api/settings/role-routing': { body: RoleRoutingPatchRequestSchema, response: RoleRoutingResponseSchema },
+  'PATCH /api/settings/role-routing': { body: RoleRoutingPatchRequestSchema, response: RoleRoutingResponseSchema },
+  'PATCH /api/settings/role-routing/:target': {
+    params: z.strictObject({ target: RoleRoutingTargetSchema }),
+    body: RoleRoutingTargetPatchRequestSchema,
+    response: RoleRoutingResponseSchema,
+  },
+  'POST /api/settings/role-routing/validate': {
+    body: RoleRoutingPatchRequestSchema,
+    response: RoleRoutingValidationResponseSchema,
+  },
+  'POST /api/settings/role-routing/reset': {
+    body: RoleRoutingResetRequestSchema,
+    response: RoleRoutingResponseSchema,
+  },
   'PUT /api/settings/context': { body: ContextSettingsRequestSchema, response: ContextSettingsResponseSchema },
   'PUT /api/settings/concurrency': { body: ConcurrencySettingsRequestSchema, response: ConcurrencySettingsResponseSchema },
   'POST /api/channels/:id/probe': { params: id, response: ChannelProbeResponseSchema },
   'GET /api/profiles/:id/binding': { params: profileId, response: ProfileBindingSchema },
   'PUT /api/profiles/:id/binding': { params: profileId, body: ProfileBindingSchema, response: ProfileBindingSchema },
+  'GET /api/opening/options': { response: OpeningOptionsResponseSchema },
   'POST /api/saves': { body: SaveCreateRequestSchema, response: SaveCreateResponseSchema },
+  'POST /api/saves/:id/opening': { params: id, body: SaveOpeningRequestSchema, response: SaveOpeningResponseSchema },
   'GET /api/saves': { response: SaveListResponseSchema },
   'GET /api/saves/:id': { params: id, response: SaveDetailSchema },
   'GET /api/saves/:id/state': { params: id, query: StateQuerySchema, response: StateResponseSchema },

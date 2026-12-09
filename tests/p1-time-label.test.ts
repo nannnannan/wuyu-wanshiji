@@ -16,6 +16,8 @@ const at = (seasonIndex: number, dayInSeason: number, shichen: number) => ({ sea
 function oldSaveFixture(db: Db, version: 2 | 3) {
   db.transaction(() => {
     db.exec(`
+      DROP TRIGGER dynamic_lore_vectors_v6_update;
+      DROP TABLE dynamic_lore_vectors; DROP TABLE dynamic_lore_vector_cache;
       DROP TRIGGER memory_summary_v5_insert; DROP TRIGGER memory_episode_v5_insert; DROP TRIGGER memory_fact_v5_insert;
       DROP TRIGGER dynamic_lore_fts_v5_insert; DROP TRIGGER dynamic_lore_fts_v5_update; DROP TRIGGER dynamic_lore_fts_v5_delete;
       DROP TABLE memory_hook_events; DROP TABLE memory_hooks; DROP TABLE memory_fact_retractions;

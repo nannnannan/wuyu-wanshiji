@@ -1,8 +1,9 @@
 import { gzipSync, gunzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
-  ArcVisibilitySchema, AssembledContextSchema, DELTA_POLICY, DeltaOpSchema, EntityStateSchema, InspectorSnapshotSchema, isPlaceCategory, LoreIdSchema,
-  mergeKind, NarratorBriefSchema, ROLE_SPECS, SCOPE_POLICY, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
+  ArcVisibilitySchema, AssembledContextSchema, CategoryCodeSchema, CharacterDraftSchema, DELTA_POLICY, DeltaOpSchema, EntityStateSchema,
+  InspectorSnapshotSchema, isPlaceCategory, LoreIdSchema, mergeKind, MortalRegionSchema, NarratorBriefSchema, RegionSchema, ROLE_SPECS,
+  SCOPE_POLICY, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
 import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, TurnActivation, Uncertainty, WorldClock } from '@wuyu/shared';
 import { phrasesForFts } from '../context/activate/index.ts';
@@ -11,19 +12,20 @@ import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
 import { cooldownUntil, FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
 import type { AttemptGate, AttemptOutcome, FrozenVerdict } from '../domain/ledger/index.ts';
+import { buildDynamicEmbeddingText } from '../domain/lore/read/index.ts';
 import { JadeDraftSchema, MemoryDraftSchema, jadeThread, readChronicle, readJade, readMemory } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import { entity, lastDeltaSeq, packState, presentNpcEntityIds, publicState, readMaterializedLore, readMaterializedState, readWorldClock, replayState, stateBonds, stateLore, unpackState } from '../domain/state/read/index.ts';
-import type { Pace, ReplayState, StoredEntity } from '../domain/state/read/index.ts';
+import type { Pace, ReplayState, StoredDelta, StoredEntity } from '../domain/state/read/index.ts';
 import { appendDeltas, appendMemory, deltaEntityIds, materialize, materializeAcceptedDeltas, storyId, writeSceneProjection, WriteRejected } from '../domain/state/write/index.ts';
 import type { CatalogLookup } from '../domain/state/write/index.ts';
 import { activeHead, promptPath, readActivations, readCheckpoints, readNode, readTree, readTreePath } from '../domain/tree/index.ts';
 import type { StoryNode } from '../domain/tree/index.ts';
 import { advanceArc, FortuneArcDraftSchema, publicArcs, readArcs, readNews, realmRank } from '../domain/world/index.ts';
 import type { ArcEvent, FortuneArc } from '../domain/world/index.ts';
-import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5 } from '../infra/db/index.ts';
+import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5, upgradeSaveV6 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
-import { searchDynamicLore } from '../infra/db/read/index.ts';
+import { readDynamicLoreVectors, searchDynamicLore } from '../infra/db/read/index.ts';
 import { ActivityScoreSchema, EngineError, ExtractionSchema, SeasonGraphSchema, SeasonProposalSchema } from './contracts/index.ts';
 import type {
   CompletedProse, DurableEvent, EngineClock, ReservedRun, Run, RunKind, RunStatus, SeasonBasis, SeasonGraph, SeasonJob, SeasonJobStatus,
@@ -46,10 +48,49 @@ const runMap = (row: DbRow): Run => ({
   kind: row.gen_type as RunKind, seed: Number(row.seed), status: row.status as RunStatus,
 });
 
+export interface DynamicEmbeddingSpec {
+  readonly signature: string;
+  readonly model: string;
+  readonly dim: number;
+  readonly sendDimensions: boolean;
+  embedBatch(texts: readonly string[], signal: AbortSignal): Promise<readonly ArrayLike<number>[]>;
+}
+export type DynamicEmbedder = () => DynamicEmbeddingSpec | undefined;
+
+const DYNAMIC_EMBED_BATCH_SIZE = 16;
+const DYNAMIC_EMBED_MAX_QUEUE = 128;
+const DYNAMIC_EMBED_TIMEOUT_MS = 10_000;
+const DYNAMIC_EMBED_MAX_ATTEMPTS = 2;
+
+function usableDynamicVectorBlob(blob: unknown, dim: number): blob is Uint8Array {
+  if (!(blob instanceof Uint8Array) || blob.byteLength !== dim * 4) return false;
+  const view = new DataView(blob.buffer, blob.byteOffset, blob.byteLength);
+  let normSq = 0;
+  for (let i = 0; i < dim; i++) normSq += view.getFloat32(i * 4, true) ** 2;
+  return Number.isFinite(normSq) && normSq > 0;
+}
+
+function encodeDynamicVectorBlob(vector: ArrayLike<number>, dim: number): Uint8Array | undefined {
+  if (!vector || vector.length !== dim) return undefined;
+  let normSq = 0;
+  for (let i = 0; i < dim; i++) {
+    const val = vector[i]!;
+    if (!Number.isFinite(val)) return undefined;
+    normSq += val * val;
+  }
+  if (!Number.isFinite(normSq) || normSq <= 0) return undefined;
+  const norm = Math.sqrt(normSq);
+  const out = new Uint8Array(dim * 4);
+  const view = new DataView(out.buffer);
+  for (let i = 0; i < dim; i++) view.setFloat32(i * 4, vector[i]! / norm, true);
+  return out;
+}
+
 interface WriterOptions {
   clock: EngineClock; catalog: CatalogLookup; pace: Pace;
   newId?: (ms: number) => string;
   extractionDelayMs?: number | undefined;
+  dynamicEmbedder?: DynamicEmbedder | undefined;
 }
 interface Initialization {
   id: string; name: string; mode: SaveMode; tz: string; worldRevision: number;
@@ -95,15 +136,234 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
   const db = openWritableDb(file);
-  let meta: ReturnType<typeof upgradeSaveV5>;
+  let meta: ReturnType<typeof upgradeSaveV6>;
   let cachedPath: { nodes: readonly StoryNode[]; positions: Map<string, number> } | undefined;
   let activationCache: { head: string; length: number; rows: TurnActivation[] } | undefined;
+  let writerClosed = false;
+  const embedAbort = new AbortController();
+  let embedScheduled = false;
+  let embedRunning: Promise<void> | undefined;
+  let embedDirty = false;
+  let lastEmbedSignature: string | undefined;
+  const failedEmbedHashes = new Map<string, number>();
+
+  function parseDynamicSourceRow(row: DbRow) {
+    let keys: string[] = [];
+    let bodyJson: Record<string, unknown> = {};
+    try {
+      const parsedKeys: unknown = JSON.parse(String(row.keys_json ?? '[]'));
+      if (Array.isArray(parsedKeys)) keys = parsedKeys.filter((k): k is string => typeof k === 'string');
+    } catch { /* Keep empty keys on malformed row. */ }
+    try {
+      const parsedBody: unknown = JSON.parse(String(row.body_json ?? '{}'));
+      if (parsedBody && typeof parsedBody === 'object' && !Array.isArray(parsedBody)) {
+        bodyJson = parsedBody as Record<string, unknown>;
+      }
+    } catch { /* Keep empty body_json on malformed row. */ }
+    const category = CategoryCodeSchema.safeParse(row.category);
+    const region = RegionSchema.safeParse(row.region);
+    if (!category.success || !region.success || typeof row.id !== 'string') return undefined;
+    const { text, textHash } = buildDynamicEmbeddingText({
+      id: row.id,
+      category: category.data,
+      title: String(row.title ?? ''),
+      region: region.data,
+      summary_compact: String(row.summary_compact ?? ''),
+      content_core: String(row.content_core ?? ''),
+      keys,
+      body_json: bodyJson,
+    });
+    return { id: row.id, text, textHash };
+  }
+
+  function refreshTargetSignature(spec: DynamicEmbeddingSpec): void {
+    if (lastEmbedSignature !== spec.signature) {
+      lastEmbedSignature = spec.signature;
+      failedEmbedHashes.clear();
+    }
+  }
+
+  function restoreAndCollectMissingDynamicVectors(model: string, dim: number): Array<{ id: string; text: string; textHash: string }> {
+    const rows = db.all(
+      'SELECT id, category, title, region, summary_compact, content_core, keys_json, body_json FROM dynamic_lore ORDER BY id',
+    );
+    if (!rows.length) return [];
+    const existing = new Map(
+      db.all('SELECT lore_id, text_hash FROM dynamic_lore_vectors WHERE model = ? AND dim = ? AND length(vec) = ?', model, dim, dim * 4)
+        .map((r) => [String(r.lore_id), String(r.text_hash)]),
+    );
+    const findCache = db.prepare('SELECT vec FROM dynamic_lore_vector_cache WHERE text_hash = ? AND model = ? AND dim = ?');
+    const putActive = db.prepare(
+      'INSERT OR REPLACE INTO dynamic_lore_vectors(lore_id, model, dim, text_hash, vec, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+    );
+    const missing: Array<{ id: string; text: string; textHash: string }> = [];
+    const stamp = at();
+    for (const raw of rows) {
+      const parsed = parseDynamicSourceRow(raw);
+      if (!parsed) continue;
+      if (existing.get(parsed.id) === parsed.textHash) continue;
+      const cachedVec = findCache.get(parsed.textHash, model, dim)?.vec;
+      if (usableDynamicVectorBlob(cachedVec, dim)) {
+        putActive.run(parsed.id, model, dim, parsed.textHash, cachedVec, stamp);
+        continue;
+      }
+      const failKey = `${model}:${dim}:${parsed.textHash}`;
+      if ((failedEmbedHashes.get(failKey) ?? 0) >= DYNAMIC_EMBED_MAX_ATTEMPTS) continue;
+      if (missing.length < DYNAMIC_EMBED_MAX_QUEUE) missing.push(parsed);
+    }
+    return missing;
+  }
+
+  function recordEmbedFailure(failKey: string): void {
+    failedEmbedHashes.set(failKey, (failedEmbedHashes.get(failKey) ?? 0) + 1);
+    if (failedEmbedHashes.size > 512) failedEmbedHashes.delete(failedEmbedHashes.keys().next().value!);
+  }
+
+  async function pumpDynamicEmbed(): Promise<void> {
+    if (embedRunning) {
+      embedDirty = true;
+      return;
+    }
+    const task = (async () => {
+      while (embedDirty && !writerClosed && !embedAbort.signal.aborted) {
+        embedDirty = false;
+        let spec: DynamicEmbeddingSpec | undefined;
+        try { spec = options.dynamicEmbedder?.(); } catch { spec = undefined; }
+        if (!spec || !spec.model.trim() || !Number.isSafeInteger(spec.dim) || spec.dim < 1 || spec.dim > 8_192) break;
+        refreshTargetSignature(spec);
+        let missing: Array<{ id: string; text: string; textHash: string }>;
+        try {
+          missing = db.isTransaction
+            ? restoreAndCollectMissingDynamicVectors(spec.model, spec.dim)
+            : db.transaction(() => restoreAndCollectMissingDynamicVectors(spec.model, spec.dim));
+        } catch { break; }
+        if (!missing.length) break;
+
+        const byHash = new Map<string, { text: string; textHash: string; ids: string[] }>();
+        for (const item of missing) {
+          const group = byHash.get(item.textHash);
+          if (group) group.ids.push(item.id);
+          else byHash.set(item.textHash, { text: item.text, textHash: item.textHash, ids: [item.id] });
+        }
+        const unique = [...byHash.values()];
+        for (let offset = 0; offset < unique.length; offset += DYNAMIC_EMBED_BATCH_SIZE) {
+          if (writerClosed || embedAbort.signal.aborted) break;
+          const chunk = unique.slice(offset, offset + DYNAMIC_EMBED_BATCH_SIZE);
+          let vectors: readonly ArrayLike<number>[] | undefined;
+          try {
+            const batchSignal = AbortSignal.any([embedAbort.signal, AbortSignal.timeout(DYNAMIC_EMBED_TIMEOUT_MS)]);
+            vectors = await spec.embedBatch(chunk.map((item) => item.text), batchSignal);
+          } catch {
+            if (!writerClosed && !embedAbort.signal.aborted) {
+              for (const item of chunk) recordEmbedFailure(`${spec.model}:${spec.dim}:${item.textHash}`);
+            }
+            continue;
+          }
+          if (writerClosed || embedAbort.signal.aborted) break;
+          if (!Array.isArray(vectors) || vectors.length !== chunk.length) {
+            for (const item of chunk) recordEmbedFailure(`${spec.model}:${spec.dim}:${item.textHash}`);
+            continue;
+          }
+          const encoded = chunk.map((item, idx) => {
+            const blob = encodeDynamicVectorBlob(vectors[idx]!, spec.dim);
+            if (!blob) recordEmbedFailure(`${spec.model}:${spec.dim}:${item.textHash}`);
+            return blob;
+          });
+          try {
+            db.transaction(() => {
+              const stamp = at();
+              const putCache = db.prepare(
+                'INSERT OR REPLACE INTO dynamic_lore_vector_cache(text_hash, model, dim, vec, updated_at) VALUES (?, ?, ?, ?, ?)',
+              );
+              const readRow = db.prepare(
+                'SELECT id, category, title, region, summary_compact, content_core, keys_json, body_json FROM dynamic_lore WHERE id = ?',
+              );
+              const putActive = db.prepare(
+                'INSERT OR REPLACE INTO dynamic_lore_vectors(lore_id, model, dim, text_hash, vec, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+              );
+              for (let i = 0; i < chunk.length; i++) {
+                const blob = encoded[i];
+                const item = chunk[i]!;
+                if (!blob) continue;
+                failedEmbedHashes.delete(`${spec.model}:${spec.dim}:${item.textHash}`);
+                putCache.run(item.textHash, spec.model, spec.dim, blob, stamp);
+                for (const loreId of item.ids) {
+                  const current = readRow.get(loreId);
+                  if (!current) continue;
+                  const parsed = parseDynamicSourceRow(current);
+                  if (parsed && parsed.textHash === item.textHash) {
+                    putActive.run(loreId, spec.model, spec.dim, item.textHash, blob, stamp);
+                  }
+                }
+              }
+            });
+          } catch { /* Never let background embedding fail or crash the save writer. */ }
+        }
+      }
+    })().finally(() => {
+      embedRunning = undefined;
+      if (embedDirty && !writerClosed && !embedAbort.signal.aborted) scheduleDynamicEmbed();
+    });
+    embedRunning = task;
+    await task;
+  }
+
+  function scheduleDynamicEmbed(): void {
+    if (writerClosed || embedAbort.signal.aborted || !options.dynamicEmbedder) return;
+    embedDirty = true;
+    if (embedScheduled || embedRunning) return;
+    embedScheduled = true;
+    queueMicrotask(() => {
+      embedScheduled = false;
+      if (!writerClosed && !embedAbort.signal.aborted) void pumpDynamicEmbed();
+    });
+  }
+
+  function syncAndScheduleDynamicEmbed(): void {
+    if (writerClosed || embedAbort.signal.aborted || !options.dynamicEmbedder) return;
+    let spec: DynamicEmbeddingSpec | undefined;
+    try { spec = options.dynamicEmbedder(); } catch { spec = undefined; }
+    if (!spec || !spec.model.trim() || !Number.isSafeInteger(spec.dim) || spec.dim < 1 || spec.dim > 8_192) return;
+    refreshTargetSignature(spec);
+    try {
+      const missing = db.isTransaction
+        ? restoreAndCollectMissingDynamicVectors(spec.model, spec.dim)
+        : db.transaction(() => restoreAndCollectMissingDynamicVectors(spec.model, spec.dim));
+      if (missing.length > 0) scheduleDynamicEmbed();
+    } catch { /* Non-fatal fallback to FTS/keyword recall. */ }
+  }
+
+  async function flushDynamicEmbeddings(): Promise<void> {
+    while (!writerClosed && (embedScheduled || embedRunning)) {
+      if (embedRunning) await embedRunning;
+      else await new Promise<void>((resolve) => queueMicrotask(resolve));
+    }
+  }
+
+  function retryDynamicEmbeddings(): void {
+    failedEmbedHashes.clear();
+    syncAndScheduleDynamicEmbed();
+  }
+
+  function materializeState(nextState: ReplayState): void {
+    materialize(db, nextState);
+    if (nextState.dynamic.length > 0) syncAndScheduleDynamicEmbed();
+  }
+
+  function materializeDeltas(nextState: ReplayState, written: readonly StoredDelta[]): void {
+    materializeAcceptedDeltas(db, nextState, written);
+    if (written.some(({ op }) => op.op === 'entity.spawn' || op.op === 'lore.evolve')) {
+      syncAndScheduleDynamicEmbed();
+    }
+  }
+
   try {
     if (init) migrateSave(db, { mode: init.mode, tz: init.tz, worldMasterRevision: init.worldRevision, createdAt: at() });
     upgradeSaveV2(db, at());
     upgradeSaveV3(db, at());
     upgradeSaveV4(db, at());
-    meta = upgradeSaveV5(db, at());
+    upgradeSaveV5(db, at());
+    meta = upgradeSaveV6(db, at());
     if (init) db.transaction(() => initialize(db, init, clock.now(), id()));
     const missing = !activeHead(db) || !db.get('SELECT season_index FROM world_clock WHERE id = 1');
     if (missing) throw new EngineError('save_uninitialized', '该档没有 S5 起始基线。', 422);
@@ -115,7 +375,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     }
     db.run("UPDATE agent_tasks SET status = 'abandoned', error = 'interrupted', updated_at = ?, finished_at_ms = ? WHERE kind = 'front' AND status = 'running'", at(), clock.now());
     observe();
+    if (db.get('SELECT 1 FROM dynamic_lore LIMIT 1')) syncAndScheduleDynamicEmbed();
   } catch (error) {
+    writerClosed = true;
+    embedAbort.abort();
     db.close();
     throw error;
   }
@@ -277,6 +540,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   }
   const loreSearchAt = (base: string, seq: number) => (query: string, limit: number) =>
     head() === base && lastSeq() === seq ? searchDynamicLore(db, query, limit) : undefined;
+  const loreVectorsAt = (base: string, seq: number) => (model: string, dim: number) =>
+    head() === base && lastSeq() === seq ? readDynamicLoreVectors(db, model, dim) : undefined;
   function memorySceneKeys(state: ReplayState): string[] {
     const cast = presentNpcEntityIds(state);
     const location = entity(state, 'player')?.state.locationId;
@@ -319,7 +584,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         ...(verdict ? { verdict: { intent: verdict.intent, verdict: verdict.ruling.verdict, id: verdict.id, guidance: verdict.ruling.guidance } } : {}),
         ...(turnId ? { turnId } : {}),
       },
-      lore: { ...stateLore(replayed), ...(active ? { search: loreSearchAt(nodeId, lastSeq()) } : {}) }, lifeNo: replayed.life.no,
+      lore: {
+        ...stateLore(replayed),
+        ...(active ? { search: loreSearchAt(nodeId, lastSeq()), vectors: loreVectorsAt(nodeId, lastSeq()) } : {}),
+      }, lifeNo: replayed.life.no,
     };
   }
   function detail(saveId: string) {
@@ -408,7 +676,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   function reserveAtUser(user: StoryNode, kind: RunKind, seed: number): ReservedRun {
     const turnId = id();
     if (user.hidden) { cachedPath = undefined; db.run("UPDATE nodes SET hidden = 0, taint = nullif(taint, 'turn_failed') WHERE id = ?", user.id); }
-    if (head() !== user.id) materialize(db, setHead(user.id, clock.now()).state);
+    if (head() !== user.id) materializeState(setHead(user.id, clock.now()).state);
     insertRun(turnId, user.id, kind, seed, at());
     return { id: turnId, userNodeId: user.id, outputNodeId: null, status: 'streaming', kind, seed, fromHead: user.id };
   }
@@ -446,7 +714,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       }
       addNode(userNodeId, parent, 'user', storyline.state.clock.seasonIndex, stamp, nodeStamp(storyline.state.clock), input, input, 'player');
       const selected = setHead(userNodeId, clock.now());
-      materialize(db, selected.state);
+      materializeState(selected.state);
       insertRun(turnId, userNodeId, kind, seed, stamp);
       return { id: turnId, userNodeId, outputNodeId: null, status: 'streaming', kind, seed, fromHead: userNodeId };
     });
@@ -525,7 +793,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       }
       db.run('UPDATE turn_runs SET verdict_id = ? WHERE id = ?', choice.id, run.id);
       if (written.length && head() === user.id) {
-        materialize(db, branch.state);
+        materializeState(branch.state);
         if (written.some(({ op }) => op.op === 'scene.shift')) refreshShiftLocks(branch.state);
       }
       if (makeBrief) {
@@ -958,7 +1226,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         break;
     }
     if (written.length) {
-      materializeAcceptedDeltas(db, branchState, written);
+      materializeDeltas(branchState, written);
       if (written.some(({ op }) => op.op === 'scene.shift' || (isExtraction && branchState.scene && op.op === 'location.move' && op.target === 'player'))) {
         refreshShiftLocks(branchState);
       } else if (written.some(({ op }) => movesActor(op))) releaseMissingLocks(branch);
@@ -1251,7 +1519,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       let selected: ReturnType<typeof replay> | undefined;
       if ((run.kind === 'normal' || run.kind === 'after_edit' || (run.kind === 'continue' && output.status === 'done')) && head() === run.fromHead) {
         selected = setHead(outputNodeId, clock.now());
-        materialize(db, selected.state);
+        materializeState(selected.state);
         if (output.status === 'done') noticeBrief(run.userNodeId, storyline.state.clock.seasonIndex);
       }
       db.run(`UPDATE turn_runs SET output_node = ?, status = ?, ttft_ms = ?, total_ms = ?, usage_json = ? WHERE id = ?`,
@@ -1283,7 +1551,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         cachedPath = undefined;
         if (user.sealed) db.run('UPDATE nodes SET hidden = 1 WHERE id = ?', user.id);
         else db.run("UPDATE nodes SET hidden = 1, taint = 'turn_failed' WHERE id = ?", user.id);
-        if (head() === user.id && user.parentId) materialize(db, setHead(user.parentId, clock.now(), false).state);
+        if (head() === user.id && user.parentId) materializeState(setHead(user.parentId, clock.now(), false).state);
       }
       if (notes) annotate(run.id, (snap) => { snap.output = notes; });
       return appendEvents(run.id, [{ event: 'error', data: error }]);
@@ -1359,7 +1627,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const sameTurn = row.parentId !== null && (row.parentId === active.id || row.parentId === active.parentId);
       if (row.role !== 'narrator' || !sameTurn) throw new EngineError('swipe_not_current', '该回复不属于当前回合。');
       const branch = setHead(row.id, clock.now());
-      materialize(db, branch.state);
+      materializeState(branch.state);
       if (row.parentId && runForNode(row.id)?.status === 'done') completedL1(branch, node(row.parentId));
       if (row.parentId) noticeBrief(row.parentId, row.seasonIndex);
     });
@@ -1390,7 +1658,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (target.baseId !== replay().baseId) {
         if (meta.mode !== 'sandbox') throw sealed();
         restore(target.state, nodeId, clock.now());
-      } else materialize(db, setHead(nodeId, clock.now()).state);
+      } else materializeState(setHead(nodeId, clock.now()).state);
       return { state: state() };
     });
   }
@@ -1412,7 +1680,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     } else {
       db.run('INSERT INTO season_baselines VALUES (?, ?, ?, ?)', season, packState(next), base, stamp);
     }
-    materialize(db, next);
+    materializeState(next);
     setHead(base, Date.parse(stamp));
   }
   function recordClock(kind: 'sandbox_dial' | 'season_advance', from: number, to: number, now: number, jobId?: string) {
@@ -1694,7 +1962,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         || db.get('SELECT id FROM sim_jobs WHERE from_head = ?', nodeId)) {
         throw new EngineError('sandbox_node_retained', '这楼有后续剧情或账本引用，不能移出剧情树。');
       }
-      if (head() === nodeId) materialize(db, setHead(row.parentId, clock.now()).state);
+      if (head() === nodeId) materializeState(setHead(row.parentId, clock.now()).state);
       db.run('DELETE FROM checkpoints WHERE node_id = ?', nodeId);
       db.run('DELETE FROM heads WHERE node_id = ? AND is_active = 0', nodeId);
       // The retired leaf is no longer navigable. Keep the original floor and every referenced ledger row.
@@ -1719,7 +1987,17 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
 
   try { recoverTasks(); } catch (error) { db.close(); throw error; }
   return {
-    close: () => db.close(), head, detail, state, snapshot, node, observe, readRun, runForNode,
+    close: () => {
+      writerClosed = true;
+      embedAbort.abort();
+      db.close();
+    },
+    flushDynamicEmbeddings,
+    retryDynamicEmbeddings,
+    head, detail, state, snapshot: (nodeId?: string, userNodeId?: string, turnId?: string, opts?: { npcId: string; threadId: string; input?: string | undefined }) => {
+      if (nodeId === undefined || nodeId === head()) syncAndScheduleDynamicEmbed();
+      return snapshot(nodeId, userNodeId, turnId, opts);
+    }, node, observe, readRun, runForNode,
     tree: (query?: TreeQuery) => readTree(db, query),
     ownsNode: (nodeId: string) => Boolean(readNode(db, nodeId)),
     checkpoints: () => readCheckpoints(db), attempts: () => readAttempts(db), clockLedger: () => readClockLedger(db),
@@ -1731,13 +2009,68 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     deleteSandboxLeaf, dial, prepareSeason, readJob, jobStatus, readPlan, savePlan, readStep, beginStep, finishStep, commitSeason, seasonBasis,
     telemetry, queue, deliver, beginPresence, updatePresence, markJade,
     merger: SaveMerger, taskStore, mergeBasis, lockScene, actorEvidence, actorLoreId, locationEvidence, activeTargets, backgroundNote,
-    backgroundLore: () => ({ ...readMaterializedLore(db), search: loreSearchAt(head(), lastSeq()) }),
+    backgroundLore: () => {
+      const activeHeadId = head(), seq = lastSeq();
+      return { ...readMaterializedLore(db), search: loreSearchAt(activeHeadId, seq), vectors: loreVectorsAt(activeHeadId, seq) };
+    },
     publicGameState, setArcVisibility, openFortuneArc, markFortuneArc,
     mode: meta.mode,
     jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db),
     acceptedText,
+    characterDraft, assertOpeningAllowed, writeOpening,
     segments: (nodeId: string) => JSON.parse(String(db.get('SELECT segments_json FROM response_effects WHERE node_id = ?', nodeId)?.segments_json ?? '[]')) as Segment[],
   };
+  function characterDraft(): CharacterDraft {
+    const raw = db.get("SELECT value FROM save_meta WHERE key = 'character_draft_json'")?.value;
+    if (typeof raw === 'string') {
+      const parsed = CharacterDraftSchema.safeParse(JSON.parse(raw));
+      if (parsed.success) return parsed.data;
+    }
+    const life = db.get('SELECT name, origin_region, past_life_refs, obsession, legacy_json FROM lives ORDER BY life_no DESC LIMIT 1');
+    const currentPlayer = state().player;
+    const legacy = typeof life?.legacy_json === 'string' ? JSON.parse(life.legacy_json) as Record<string, unknown> : {};
+    const pastLifeRefs = typeof life?.past_life_refs === 'string' ? JSON.parse(life.past_life_refs) as unknown : [];
+    return CharacterDraftSchema.parse({
+      name: typeof life?.name === 'string' ? life.name : '旅人',
+      originRegion: MortalRegionSchema.parse(life?.origin_region ?? 'dongcang'),
+      obsession: typeof life?.obsession === 'string' ? life.obsession : currentPlayer.obsession,
+      pastLifeRefs: Array.isArray(pastLifeRefs) ? pastLifeRefs.filter((item): item is string => typeof item === 'string') : [],
+      talents: Array.isArray(legacy.talents) ? legacy.talents.filter((item): item is string => typeof item === 'string') : [],
+      ...(currentPlayer.rolePosition ? { rolePosition: currentPlayer.rolePosition } : {}),
+      ...(currentPlayer.customRoleLabel ? { customRoleLabel: currentPlayer.customRoleLabel } : {}),
+      ...(currentPlayer.pathTendency ? { pathTendency: currentPlayer.pathTendency } : {}),
+      ...(currentPlayer.locationId ? { startingLocationId: currentPlayer.locationId } : {}),
+    });
+  }
+  function assertOpeningAllowed() {
+    const branch = replay();
+    if (branch.path.some((item) => item.role === 'user') || branch.state.clock.seasonIndex > 0 || node(head()).sealed) {
+      throw new EngineError('opening_already_started', '该存档已开启对话，不能重设开场。', 409);
+    }
+    return branch;
+  }
+  function writeOpening(raw: string, canon: string, segments: Segment[]) {
+    observe();
+    return db.transaction(() => {
+      const branch = assertOpeningAllowed();
+      const rootNode = branch.path[0]!;
+      const currentHead = head();
+      if (currentHead !== rootNode.id) {
+        cachedPath = undefined;
+        db.run('UPDATE nodes SET hidden = 1 WHERE id = ?', currentHead);
+      }
+      const openingNodeId = id();
+      const stamp = at();
+      const speaker = segments.find((part) => part.type === 'dialogue')?.speaker ?? null;
+      addNode(openingNodeId, rootNode.id, 'narrator', branch.state.clock.seasonIndex, stamp, nodeStamp(branch.state.clock),
+        raw, canon, speaker);
+      db.run("INSERT INTO response_effects(node_id, status, accepted_text, segments_json) VALUES (?, 'ineligible', ?, ?)",
+        openingNodeId, canon, JSON.stringify(segments));
+      const selected = setHead(openingNodeId, clock.now(), false);
+      materializeState(selected.state);
+      return { nodeId: openingNodeId };
+    });
+  }
   function acceptedText(nodeId: string) {
     const row = db.get('SELECT accepted_text FROM response_effects WHERE node_id = ?', nodeId);
     return typeof row?.accepted_text === 'string' ? row.accepted_text : node(nodeId).content;
@@ -1746,20 +2079,35 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
 
 function initialize(db: Db, init: Initialization, now: number, root: string) {
   const stamp = iso(now);
-  db.run("INSERT INTO save_meta(key, value) VALUES ('save_id', ?), ('name', ?)", init.id, init.name);
+  const rolePosition = init.character.rolePosition ?? 'wandering_folk';
+  const customRoleLabel = rolePosition === 'custom' ? init.character.customRoleLabel : undefined;
+  const pathTendency = init.character.pathTendency;
+  const cultivationPath = pathTendency === 'zheng' ? 'zheng' : pathTendency === 'mo' ? 'mo' : 'undecided';
+  db.run("INSERT INTO save_meta(key, value) VALUES ('save_id', ?), ('name', ?), ('character_draft_json', ?)",
+    init.id, init.name, JSON.stringify(init.character));
   db.run(`INSERT INTO world_clock (id, era_name, year, season, season_index, day_in_season, shichen, solar_term, monotonic_anchor_ms, updated_at)
     VALUES (1, '天衍', 1, 0, 0, 1, 0, 0, ?, ?)`, now, stamp);
   db.run(`INSERT INTO lives(life_no, name, origin_region, past_life_refs, obsession, start_season_index, legacy_json)
     VALUES (1, ?, ?, ?, ?, 0, ?)`, init.character.name, init.character.originRegion, JSON.stringify(init.character.pastLifeRefs),
-  init.character.obsession, JSON.stringify({ talents: init.character.talents }));
+  init.character.obsession, JSON.stringify({
+    talents: init.character.talents,
+    rolePosition,
+    ...(customRoleLabel ? { customRoleLabel } : {}),
+    ...(pathTendency ? { pathTendency } : {}),
+    ...(init.character.startingLocationId ? { startingLocationId: init.character.startingLocationId } : {}),
+  }));
   db.run(`INSERT INTO nodes(id, role, season_index, content_raw, content_canon, created_at, day_in_season, shichen)
     VALUES (?, 'system_note', 0, '', '', ?, 1, 0)`, root, stamp);
   db.run("INSERT INTO heads VALUES ('active', ?, 1)", root);
   const initial: ReplayState = {
     clock: { eraName: '天衍', year: 1, season: 0, seasonIndex: 0, dayInSeason: 1, shichen: 0, solarTerm: 0, lastAdvanceLocalDay: null, updatedAt: stamp },
     entities: [{ id: 'player', kind: 'player', loreId: null, name: init.character.name, activeCircle: false,
-      state: { realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', lifespanYears: 80, obsession: init.character.obsession,
-        locationId: init.locationId, path: 'undecided' },
+      state: {
+        realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', lifespanYears: 80, obsession: init.character.obsession,
+        locationId: init.locationId, path: cultivationPath, rolePosition,
+        ...(customRoleLabel ? { customRoleLabel } : {}),
+        ...(pathTendency ? { pathTendency } : {}),
+      },
       updatedSeq: null, updatedAt: stamp }, ...init.npcs],
     relations: [], overlays: [], dynamic: [], bonds: [], flags: {}, life: { no: 1, originRegion: init.character.originRegion, end: null },
   };

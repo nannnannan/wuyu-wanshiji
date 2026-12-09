@@ -2,19 +2,26 @@ import { closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, 
 import { join } from 'node:path';
 import { z } from 'zod';
 import {
-  CheckpointCreateRequestSchema, isPlaceCategory, PLACE_CATEGORIES, roleForProfile, SaveCreateRequestSchema, SaveSummarySchema, SandboxDialRequestSchema,
+  CheckpointCreateRequestSchema, isPlaceCategory, OPENING_REGIONS_META, PLACE_CATEGORIES, ROLE_SPECS, roleForProfile,
+  SaveCreateRequestSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema, SaveSummarySchema, SandboxDialRequestSchema,
   TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
-import type { ContextRequest, ProfileId, SaveCreateRequest, TreeQuery, TurnCreateRequest } from '@wuyu/shared';
+import type {
+  CanonicalMessage, ContextRequest, OpeningMode, OpeningOptionsResponse, ProfileId, SaveCreateRequest, SaveCreateResponse,
+  SaveOpeningRequest, SaveOpeningResponse, TreeQuery, TurnCreateRequest,
+} from '@wuyu/shared';
 import { activationTuning, inactiveOverlay } from '../context/activate/index.ts';
 import { diffInspector } from '../context/inspector/index.ts';
 import { backgroundPart, backgroundWindow, loreRef } from '../context/layout/index.ts';
 import { compileCleaning } from '../context/render/index.ts';
 import type { Cleaner } from '../context/render/index.ts';
-import { getPublicLore, LoreIndex } from '../domain/lore/read/index.ts';
+import { getPublicLore, LoreIndex, shouldRequestEmbeddingDimensions } from '../domain/lore/read/index.ts';
 import type { LoreReranker, RerankOutcome, SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import { MemoryDraftSchema } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
+import {
+  buildOpeningOptions, composeCuratedOpening, resolveStartingLocationId, sanitizeInlineField, validateOpeningProse,
+} from '../domain/opening/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
 import { readLocalConfig } from '../infra/config.ts';
@@ -34,6 +41,7 @@ import { createLlmExtractor } from './extractor.ts';
 import { classifyIntent } from './intent-gate.ts';
 import { attemptGate, fallbackRuling, rule } from './judge.ts';
 import { deltaWriteRejection, newStoryId, openSaveWriter } from './ledger-writer.ts';
+import type { DynamicEmbedder, DynamicEmbeddingSpec } from './ledger-writer.ts';
 import { tickLife } from './life/index.ts';
 import { assembleNarrator, continuationContext, narrate } from './narrator/index.ts';
 import { replayLeakGuard, runFront } from './pipeline/index.ts';
@@ -46,6 +54,7 @@ import { createWorldSeason, runAmbient } from './world/index.ts';
 export { EngineError, ExtractionSchema, RawExtractionProposalSchema, RulingProposalSchema, SeasonProposalSchema } from './contracts/index.ts';
 export type { EngineClock, ExtractionContext, ExtractionDraft, Extractor, SeasonStep, SeasonPlugin, SeasonProposal } from './contracts/index.ts';
 export type { CompanionContextRequest } from './companion/index.ts';
+export type { DynamicEmbedder, DynamicEmbeddingSpec } from './ledger-writer.ts';
 
 export interface EngineOptions {
   dataDirectory?: string;
@@ -53,7 +62,8 @@ export interface EngineOptions {
   /** A caller-owned read-only world connection, or a file opened and closed by this engine. */
   world?: ReadonlyDb;
   worldFile?: string;
-  router?: ModelClient & Partial<Pick<ModelRouter, 'contextSettings'>>;
+  router?: ModelClient & Partial<Pick<ModelRouter, 'contextSettings' | 'serviceSettings' | 'embeddingTarget' | 'embedBatch' | 'embed'>>;
+  dynamicEmbedder?: DynamicEmbedder;
   clock?: EngineClock;
   now?: () => number;
   measure?: () => number;
@@ -185,7 +195,60 @@ export function createEngine(options: EngineOptions = {}) {
       return undefined;
     },
   };
-  const writerOptions = { clock, catalog, pace, newId: nextId, extractionDelayMs: options.extractionDelayMs };
+  function resolveDynamicEmbedder(): DynamicEmbeddingSpec | undefined {
+    if (closed || lifetime.signal.aborted) return undefined;
+    if (options.dynamicEmbedder) return options.dynamicEmbedder();
+    if (!router.embeddingTarget || (!router.embedBatch && !router.embed)) return undefined;
+    const meta = new Map(
+      world.all("SELECT key, value FROM meta WHERE key IN ('embedding_model', 'embedding_dim', 'embedding_send_dim')")
+        .map(({ key, value }) => [String(key), String(value)]),
+    );
+    const svc = router.serviceSettings?.().embedding;
+    const worldModel = meta.get('embedding_model')?.trim();
+    const rawWorldDim = meta.get('embedding_dim');
+    const worldDim = rawWorldDim && /^[1-9]\d*$/u.test(rawWorldDim) ? Number(rawWorldDim) : 0;
+
+    let model: string;
+    let dim: number;
+    let sendDimensions: boolean;
+    let target;
+    if (worldModel && worldDim > 0) {
+      target = router.embeddingTarget(worldModel);
+      if (!target || target.model !== worldModel) return undefined;
+      model = worldModel;
+      dim = worldDim;
+      sendDimensions = svc?.sendDimensions ?? shouldRequestEmbeddingDimensions(model, meta.get('embedding_send_dim'), dim);
+    } else {
+      target = router.embeddingTarget();
+      if (!target) return undefined;
+      model = target.model;
+      dim = svc?.dimensions ?? target.embeddingDimensions ?? 4096;
+      sendDimensions = svc?.sendDimensions ?? shouldRequestEmbeddingDimensions(model, undefined, dim);
+    }
+    const activeTarget = target;
+    const signature = JSON.stringify([
+      activeTarget.channel, activeTarget.kind, activeTarget.model, activeTarget.baseUrl ?? '', dim, sendDimensions,
+    ]);
+    return {
+      signature,
+      model,
+      dim,
+      sendDimensions,
+      async embedBatch(texts, signal) {
+        const combined = AbortSignal.any([signal, lifetime.signal]);
+        const embedOpts = { priority: 3 as const, signal: combined, ...(sendDimensions ? { dimensions: dim } : {}) };
+        if (router.embedBatch) return router.embedBatch(texts, activeTarget, embedOpts);
+        const results: number[][] = [];
+        for (const text of texts) results.push(await router.embed!(text, activeTarget, embedOpts));
+        return results;
+      },
+    };
+  }
+
+  const writerOptions = {
+    clock, catalog, pace, newId: nextId, extractionDelayMs: options.extractionDelayMs,
+    dynamicEmbedder: resolveDynamicEmbedder,
+  };
   const filename = (id: string) => join(directory, 'save_' + id + '.db');
   const uncheckedFiles = () => existsSync(directory) ? readdirSync(directory, { withFileTypes: true })
     .filter((entry) => entry.isFile()).map((entry) => /^save_([a-zA-Z0-9_-]{1,100})\.db$/u.exec(entry.name)?.[1])
@@ -244,16 +307,174 @@ export function createEngine(options: EngineOptions = {}) {
       } finally { db.close(); }
     }).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.saveId.localeCompare(b.saveId));
   }
-  function createSave(input: SaveCreateRequest) {
+  function openingOptions(): OpeningOptionsResponse {
+    assertOpen();
+    refreshLore();
+    return buildOpeningOptions(world);
+  }
+  function persistOpeningText(
+    saveId: string,
+    rawText: string,
+    cleanText: string,
+    segments: ReturnType<Cleaner['output']>['segments'],
+    requestedMode: OpeningMode,
+    effectiveMode: OpeningMode,
+    meta: ReturnType<typeof composeCuratedOpening>,
+    region: SaveOpeningResponse['region'],
+    locationId: string | null,
+  ): SaveOpeningResponse {
+    const writer = store(saveId);
+    const { nodeId } = writer.writeOpening(rawText, cleanText, segments);
+    nodeOwners.set(nodeId, saveId);
+    return SaveOpeningResponseSchema.parse({
+      saveId,
+      nodeId,
+      content: cleanText,
+      mode: requestedMode,
+      effectiveMode,
+      rolePosition: meta.rolePosition,
+      roleLabel: meta.roleLabel,
+      pathTendency: meta.pathTendency,
+      pathLabel: meta.pathLabel,
+      region,
+      locationId,
+      locationTitle: meta.locationTitle,
+    });
+  }
+  function writeCuratedOpening(saveId: string, requestedMode: OpeningMode = 'curated'): SaveOpeningResponse {
+    const writer = store(saveId);
+    const character = writer.characterDraft();
+    const locationId = writer.state().scene.locationId;
+    const composed = composeCuratedOpening(world, {
+      name: character.name,
+      originRegion: character.originRegion,
+      obsession: character.obsession,
+      pastLifeRefs: character.pastLifeRefs,
+      rolePosition: character.rolePosition,
+      customRoleLabel: character.customRoleLabel,
+      pathTendency: character.pathTendency,
+      locationId,
+    });
+    const cleaned = cleaner.output(composed.text);
+    const safeText = cleaned.blocked || !cleaned.text ? composed.text : cleaned.text;
+    return persistOpeningText(saveId, composed.text, safeText, cleaned.segments, requestedMode, 'curated', composed,
+      character.originRegion, locationId);
+  }
+  async function createOpening(
+    saveId: string,
+    request: Partial<SaveOpeningRequest> = {},
+    signal?: AbortSignal,
+  ): Promise<SaveOpeningResponse> {
+    assertOpen();
+    const { mode } = SaveOpeningRequestSchema.parse(request);
+    const release = acquire(saveId);
+    try {
+      const writer = store(saveId);
+      writer.assertOpeningAllowed();
+      if (mode === 'curated') return writeCuratedOpening(saveId, 'curated');
+      const character = writer.characterDraft();
+      const locationId = writer.state().scene.locationId;
+      const curated = composeCuratedOpening(world, {
+        name: character.name,
+        originRegion: character.originRegion,
+        obsession: character.obsession,
+        pastLifeRefs: character.pastLifeRefs,
+        rolePosition: character.rolePosition,
+        customRoleLabel: character.customRoleLabel,
+        pathTendency: character.pathTendency,
+        locationId,
+      });
+      const locationLore = locationId ? getPublicLore(world, locationId) : undefined;
+      const residentRows = locationId ? world.all(
+        `SELECT id FROM lore_entries WHERE status = 'canon' AND category IN ('npc_core', 'npc_archetype')
+         AND location_id = ? ORDER BY CASE category WHEN 'npc_archetype' THEN 0 ELSE 1 END, id LIMIT 3`,
+        locationId,
+      ) : [];
+      const residents = residentRows.flatMap(({ id }) => {
+        const entry = typeof id === 'string' ? getPublicLore(world, id) : undefined;
+        return entry ? [entry] : [];
+      });
+      const guardIds = [...(locationId ? [locationId] : []), ...residents.map(({ id }) => id)];
+      const guard = guardIds.length ? replayLeakGuard(world, guardIds) : undefined;
+      const regionName = OPENING_REGIONS_META[character.originRegion].nameZh;
+      const sceneLines = [
+        `【起始地域】${regionName}（${OPENING_REGIONS_META[character.originRegion].epithet}）`,
+        `【起始地点】${curated.locationTitle}` + (locationLore ? `\n公开简介：${sanitizeInlineField(locationLore.summary_compact)}` : ''),
+        ...residents.map((npc) => {
+          const publicRole = npc.category === 'npc_archetype' && typeof npc.body_json.occupation === 'string'
+            ? sanitizeInlineField(npc.body_json.occupation)
+            : sanitizeInlineField(npc.summary_compact);
+          return `【本地常驻人物（仅限初见陌生分寸）】${sanitizeInlineField(npc.title)}：${publicRole}`;
+        }),
+      ];
+      const messages: CanonicalMessage[] = [
+        {
+          kind: 'system',
+          zone: 'Z1',
+          text: [
+            z1Core,
+            '【入世开场主笔职责】撰写玩家踏入五域的第一幕开场白（220至360字，分3个自然段）。',
+            '硬性红线：全文严禁使用破折号，严禁出现似乎、仿佛、宛如、如同、几乎、进行、不禁、不由得等套话，严禁泄露任何人物里层隐秘或跨越初见陌生关系，末尾留出从容开口的余地，不替玩家做决定。',
+          ].join('\n'),
+        },
+        { kind: 'system', zone: 'Z2', text: sceneLines.join('\n') },
+        {
+          kind: 'turn',
+          role: 'user',
+          text: [
+            `时令：天衍元年立春晨时`,
+            `角色姓名：${sanitizeInlineField(character.name)}（炼气初期）`,
+            `入世定位：${curated.roleLabel}`,
+            `道途倾向：${curated.pathLabel}`,
+            `出身地域与落脚点：${regionName} · ${curated.locationTitle}`,
+            `随身执念：${sanitizeInlineField(character.obsession)}`,
+            `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位与随身执念。`,
+          ].join('\n'),
+        },
+      ];
+      try {
+        const combined = signal ? AbortSignal.any([signal, lifetime.signal]) : lifetime.signal;
+        const result = await model(saveId, null).call({
+          role: 'narrator',
+          scope: 'scene:' + (locationId ?? character.originRegion),
+          messages,
+          stream: false,
+          priority: ROLE_SPECS.narrator.priority,
+          maxOutputTokens: 900,
+          output: { type: 'text' },
+          signal: combined,
+        });
+        const rawText = (result.text ?? '').trim();
+        if (!result.degradation && result.stopReason === 'end' && rawText) {
+          const cleaned = cleaner.output(rawText);
+          const proseCheck = validateOpeningProse(cleaned.text);
+          const leaked = guard ? guard.hits(cleaned.text).length > 0 : false;
+          if (!cleaned.blocked && !cleaned.hardHits.length && !cleaned.softHits.length
+            && proseCheck.ok && !leaked && cleaned.text.includes(curated.locationTitle)) {
+            return persistOpeningText(saveId, rawText, cleaned.text, cleaned.segments, 'llm', 'llm', curated,
+              character.originRegion, locationId);
+          }
+        }
+      } catch {
+        // Offline or unconfigured narrator channel falls back deterministically to curated opening.
+      }
+      return writeCuratedOpening(saveId, 'llm');
+    } finally {
+      release();
+    }
+  }
+  function createSave(input: SaveCreateRequest): SaveCreateResponse {
     assertOpen();
     const draft = SaveCreateRequestSchema.parse(input);
     const now = clock.now();
     const saveId = nextId(now);
     if (!safeSaveId.test(saveId)) throw new Error('Invalid generated save identifier');
     const revision = WorldRevisionSchema.parse(refreshLore().revision);
-    const start = world.get(`SELECT id FROM lore_entries WHERE category = 'location_city' AND region = ? AND status = 'canon'
-      ORDER BY CASE importance WHEN 'S' THEN 0 WHEN 'A' THEN 1 ELSE 2 END, id LIMIT 1`, draft.character.originRegion)?.id;
-    const locationId = typeof start === 'string' ? start : null;
+    const resolvedLocation = resolveStartingLocationId(world, draft.character);
+    if (resolvedLocation.invalid) {
+      throw new EngineError('invalid_starting_location', '起始地点与所选出身地域不一致或不存在。', 400);
+    }
+    const locationId = resolvedLocation.locationId;
     const stamp = new Date(now).toISOString();
     const npcs = locationId ? world.all(`SELECT id FROM lore_entries WHERE status = 'canon' AND category IN ('npc_core','npc_archetype')
       AND location_id = ? ORDER BY category, id`, locationId)
@@ -267,8 +488,13 @@ export function createEngine(options: EngineOptions = {}) {
       });
       stores.set(saveId, writer);
       nodeOwners.set(writer.head(), saveId);
+      if (draft.generateOpening) {
+        const opening = writeCuratedOpening(saveId, draft.openingMode ?? 'curated');
+        return { saveId, opening };
+      }
       return { saveId };
     } catch (error) {
+      stores.delete(saveId);
       for (const suffix of ['', '-wal', '-shm']) rmSync(file + suffix, { force: true });
       throw error;
     }
@@ -277,12 +503,15 @@ export function createEngine(options: EngineOptions = {}) {
     const role = roleForProfile(profile);
     const modelBudget = role && router.budgetFor?.(role);
     const context = router.contextSettings?.();
+    const rerankerService = router.serviceSettings?.().reranker;
     const vectorTimeoutMs = typeof options.vectorTimeoutMs === 'function' ? options.vectorTimeoutMs() : options.vectorTimeoutMs;
     const rerankTimeoutMs = typeof options.rerankTimeoutMs === 'function' ? options.rerankTimeoutMs() : options.rerankTimeoutMs;
     return { lore: refreshLore().view(saveLore), cleaner, z1Core, profileTemplates: profiles, measure,
       ...(modelBudget ? { modelBudget } : {}),
-      ...(context || vectorTimeoutMs !== undefined || rerankTimeoutMs !== undefined ? { activation: {
+      ...(context || rerankerService || vectorTimeoutMs !== undefined || rerankTimeoutMs !== undefined ? { activation: {
         ...(context ? activationTuning(context) : {}),
+        ...(rerankerService?.topK === undefined ? {} : { rerankTopK: rerankerService.topK }),
+        ...(rerankerService?.instruction === undefined ? {} : { rerankInstruction: rerankerService.instruction }),
         ...(vectorTimeoutMs === undefined ? {} : { vectorTimeoutMs }),
         ...(rerankTimeoutMs === undefined ? {} : { rerankTimeoutMs }),
       } } : {}),
@@ -560,6 +789,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
 
   return {
+    openingOptions, createOpening,
     createSave, listSaves, getSave, getState, getTree, createTurn, startTurn: createTurn, abortTurn, retryTurn,
     save: getSave, state: getState, tree: getTree, turn: createTurn, abort: abortTurn,
     swipe, select, continue: continueTurn, continueTurn, edit, hide, switchBranch, checkpoint,
@@ -611,6 +841,8 @@ export function createEngine(options: EngineOptions = {}) {
     beginOnline(id: string) { const result = companions.enter(id); tasks.wake(id); return result; },
     pulseOnline(id: string, sessionId?: number) { const result = companions.tick(id, sessionId); tasks.wake(id); return result; },
     endOnline(id: string, sessionId?: number) { const result = companions.tick(id, sessionId, true); tasks.wake(id); return result; },
+    flushDynamicEmbeddings: (id: string) => store(id).flushDynamicEmbeddings(),
+    retryDynamicEmbeddings: (id: string) => store(id).retryDynamicEmbeddings(),
     close() {
       if (closed) return;
       closed = true;

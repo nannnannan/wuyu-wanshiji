@@ -2,16 +2,18 @@ import { Hono } from 'hono';
 import { ChannelProbeResponseSchema } from '@wuyu/shared';
 import type { Candidate, LoreSearchRequest } from '@wuyu/shared';
 import { getPublicLore, searchPublicLore } from '../../domain/lore/read/index.ts';
+import { buildOpeningOptions } from '../../domain/opening/index.ts';
 import {
-  InvalidLocalConfig, readLocalConfig, readPublicConfig, writeBinding, writeChannelSettings, writeConcurrencySettings,
-  writeContextSettings, writeProfileBinding,
+  InvalidLocalConfig, readLocalConfig, readPublicConfig, resetRoleRouting, validateRoleRoutingPatch, writeBinding,
+  writeChannelSettings, writeConcurrencySettings, writeContextSettings, writeProfileBinding, writeRoleRouting,
+  writeRoleRoutingTarget,
 } from '../../infra/config.ts';
 import type { RouterSettings } from '../../infra/config.ts';
 import { readLoreRevision } from '../../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { RouterError } from '../../infra/router/index.ts';
 import type { ModelRouter } from '../../infra/router/index.ts';
-import { ApiFault, jsonRoute, roleSettingsCatalog } from '../http/index.ts';
+import { ApiFault, jsonRoute, roleRoutingCatalog, roleSettingsCatalog } from '../http/index.ts';
 
 interface LocalRouteOptions {
   readonly world: ReadonlyDb;
@@ -66,6 +68,25 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
       update(() => writeBinding('role', params.role, body, dataDirectory));
       return body;
     }))
+    .get('/api/settings/role-routing', jsonRoute('GET /api/settings/role-routing', () =>
+      roleRoutingCatalog(readLocalConfig(dataDirectory))))
+    .put('/api/settings/role-routing', jsonRoute('PUT /api/settings/role-routing', ({ body }) =>
+      roleRoutingCatalog(update(() => writeRoleRouting(body, dataDirectory, 'put')).config)))
+    .patch('/api/settings/role-routing', jsonRoute('PATCH /api/settings/role-routing', ({ body }) =>
+      roleRoutingCatalog(update(() => writeRoleRouting(body, dataDirectory, 'patch')).config)))
+    .post('/api/settings/role-routing/validate', jsonRoute('POST /api/settings/role-routing/validate', ({ body }) => {
+      try {
+        const preview = validateRoleRoutingPatch(body, dataDirectory, 'patch');
+        return { valid: true as const, routing: roleRoutingCatalog(preview) };
+      } catch (error) {
+        if (error instanceof InvalidLocalConfig) throw new ApiFault('INVALID_SETTINGS');
+        throw error;
+      }
+    }))
+    .post('/api/settings/role-routing/reset', jsonRoute('POST /api/settings/role-routing/reset', ({ body }) =>
+      roleRoutingCatalog(update(() => resetRoleRouting(body.targets, dataDirectory)).config)))
+    .patch('/api/settings/role-routing/:target', jsonRoute('PATCH /api/settings/role-routing/:target', ({ params, body }) =>
+      roleRoutingCatalog(update(() => writeRoleRoutingTarget(params.target, body, dataDirectory)).config)))
     .put('/api/settings/context', jsonRoute('PUT /api/settings/context', ({ body }) => {
       const { context, frontPipeline } = update(() => writeContextSettings(body, dataDirectory)).config;
       return { context, frontPipeline };
@@ -97,6 +118,7 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
       update(() => writeProfileBinding(params.id, body, dataDirectory));
       return body;
     }))
+    .get('/api/opening/options', jsonRoute('GET /api/opening/options', () => buildOpeningOptions(world)))
     .post('/api/lore/search', jsonRoute('POST /api/lore/search', ({ body }) => search(world, body)))
     .get('/api/lore/:id', jsonRoute('GET /api/lore/:id', ({ params }) => {
       const lore = getPublicLore(world, params.id);

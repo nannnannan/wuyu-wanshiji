@@ -334,10 +334,25 @@ export function requestVector(recall: VectorRecall, query: VectorQuery, view: Lo
   return result;
 }
 
+export interface VectorRecallOptions {
+  model?: string;
+  dimension?: number;
+}
+
 // Do not retry an already observed embedding or timeout during a replay in this process.
 // S6 can freeze the observed outcome with the turn when it adds persisted replays.
-export function createVectorRecall(matrix: VectorMatrix, embed: EmbeddingProvider, timeoutMs = DEFAULT_VECTOR_TIMEOUT_MS): VectorRecall {
+export function createVectorRecall(
+  matrix: VectorMatrix | undefined,
+  embed: EmbeddingProvider,
+  timeoutMs = DEFAULT_VECTOR_TIMEOUT_MS,
+  options: VectorRecallOptions = {},
+): VectorRecall {
   validateTimeout(timeoutMs);
+  const rawDimension = matrix?.dimension ?? options.dimension;
+  if (rawDimension === undefined || !Number.isSafeInteger(rawDimension) || rawDimension < 1) {
+    throw new Error('Invalid embedding dimension');
+  }
+  const dimension: number = rawDimension;
   const results = new Map<string, Promise<{ status: 'ok'; value: Float32Array } | { status: 'timeout' | 'unavailable' }>>();
   const masks = new WeakMap<LoreView, Map<string, Uint8Array>>();
   function resolve(text: string) {
@@ -361,32 +376,52 @@ export function createVectorRecall(matrix: VectorMatrix, embed: EmbeddingProvide
     const work = embedding
       .then((value) => value === null
         ? { status: 'unavailable' } as const
-        : { status: 'ok', value: normalize(value, matrix.dimension) } as const)
+        : { status: 'ok', value: normalize(value, dimension) } as const)
       .catch(() => ({ status: 'unavailable' } as const));
     const settled = Promise.race([expiry, work]).finally(() => clearTimeout(timer));
     results.set(text, settled);
     if (results.size > 512) results.delete(results.keys().next().value!);
     return settled;
   }
+  const eligibleFor = (view: LoreView, query: VectorQuery, source: 'master' | 'dynamic') => (id: string) => {
+    const entry = view.get(id);
+    return !!entry && entry.source === source && entry.status === 'canon' && entry.activation !== 'manual'
+      && (entry.region === query.region || entry.region === 'global') && entry.realm_visibility <= query.visibility
+      && (entry.profiles === '*' || entry.profiles.split(',').includes(query.profile));
+  };
   return async (query, view) => {
     if (!query.text.trim()) return { status: 'disabled', ...empty };
-    let viewMasks = masks.get(view);
-    if (!viewMasks) masks.set(view, viewMasks = new Map());
-    const key = query.region + ':' + query.visibility + ':' + query.profile;
-    let mask = viewMasks.get(key);
-    if (!mask) {
-      mask = matrix.mask((id) => {
-        const entry = view.get(id);
-        return !!entry && entry.source === 'master' && entry.status === 'canon' && entry.activation !== 'manual'
-          && (entry.region === query.region || entry.region === 'global') && entry.realm_visibility <= query.visibility
-          && (entry.profiles === '*' || entry.profiles.split(',').includes(query.profile));
-      });
-      if (viewMasks.size >= 16) viewMasks.delete(viewMasks.keys().next().value!);
-      viewMasks.set(key, mask);
+    let mask: Uint8Array | undefined;
+    if (matrix) {
+      let viewMasks = masks.get(view);
+      if (!viewMasks) masks.set(view, viewMasks = new Map());
+      const key = query.region + ':' + query.visibility + ':' + query.profile;
+      mask = viewMasks.get(key);
+      if (!mask) {
+        mask = matrix.mask(eligibleFor(view, query, 'master'));
+        if (viewMasks.size >= 16) viewMasks.delete(viewMasks.keys().next().value!);
+        viewMasks.set(key, mask);
+      }
     }
-    if (!mask.some(Boolean)) return { status: 'ok', ...empty };
+    const dynMatrix = options.model ? view.dynamicVectors?.(options.model, dimension) : undefined;
+    const dynMask = dynMatrix?.mask(eligibleFor(view, query, 'dynamic'));
+    const hasMaster = Boolean(mask && mask.some(Boolean));
+    const hasDynamic = Boolean(dynMask && dynMask.some(Boolean));
+    if (!hasMaster && !hasDynamic) {
+      return { status: matrix || dynMatrix ? 'ok' : 'disabled', ...empty };
+    }
     const result = await resolve(query.text);
     if (result.status !== 'ok') return { status: result.status, ...empty };
-    return { status: 'ok', hits: matrix.topK(result.value, mask) };
+    const masterHits = hasMaster ? matrix!.topK(result.value, mask!) : [];
+    const dynHits = hasDynamic ? dynMatrix!.topK(result.value, dynMask!) : [];
+    if (!dynHits.length) return { status: 'ok', hits: masterHits };
+    if (!masterHits.length) return { status: 'ok', hits: dynHits };
+    const merged = [
+      ...dynHits.map((hit) => ({ hit, dyn: 1 })),
+      ...masterHits.map((hit) => ({ hit, dyn: 0 })),
+    ].sort((a, b) => b.hit.raw - a.hit.raw || b.dyn - a.dyn || compareText(a.hit.id, b.hit.id))
+      .slice(0, 12)
+      .map(({ hit }) => hit);
+    return { status: 'ok', hits: merged };
   };
 }

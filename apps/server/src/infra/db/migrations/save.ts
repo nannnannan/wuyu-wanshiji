@@ -170,3 +170,19 @@ export function upgradeSaveV5(db: Db, at = new Date().toISOString()): SaveMetada
     return saveMetadata(db);
   });
 }
+
+export function upgradeSaveV6(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 5) throw new Error('Initialize and upgrade the save to V5 before upgrading to V6');
+    saveMetadata(db);
+    if (version === 5) {
+      db.exec(readFileSync(new URL('save-v6.sql', import.meta.url), 'utf8'));
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (6, ?)', at);
+      db.run("UPDATE save_meta SET value = '6' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 6');
+    }
+    return saveMetadata(db);
+  });
+}

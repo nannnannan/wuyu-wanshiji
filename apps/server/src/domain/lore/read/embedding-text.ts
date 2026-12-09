@@ -118,3 +118,45 @@ export function buildPublicEmbeddingText(source: PublicEmbeddingSource, limits: 
 export function computeEmbeddingTextHash(embeddingText: string): string {
   return EMBEDDING_TEXT_SCHEMA_TAG + ':' + createHash('sha256').update(embeddingText, 'utf8').digest('hex');
 }
+
+export interface DynamicEmbeddingSource {
+  readonly id: string;
+  readonly category: CategoryCode;
+  readonly title: string;
+  readonly region: Region;
+  readonly summary_compact: string;
+  readonly content_core: string;
+  readonly keys: readonly string[];
+  readonly body_json?: Readonly<Record<string, unknown>> | undefined;
+}
+
+/** Build public-only embedding text and hash for a dynamic_lore entry (zero secret fields). */
+export function buildDynamicEmbeddingText(
+  source: DynamicEmbeddingSource,
+  limits?: PublicTextLimits,
+): { text: string; textHash: string } {
+  const seen = new Set<string>();
+  const keys: Array<Pick<LoreKey, 'key' | 'kind'>> = [];
+  const addKey = (raw: string, kind: 'primary' | 'alias') => {
+    const clean = raw.trim();
+    if ([...clean].length < 2 || seen.has(clean)) return;
+    seen.add(clean);
+    keys.push({ key: clean, kind });
+  };
+  addKey(source.title, 'primary');
+  for (const alias of source.keys) addKey(alias, 'alias');
+  const body = source.body_json && typeof source.body_json === 'object' && !Array.isArray(source.body_json)
+    ? source.body_json
+    : {};
+  const text = buildPublicEmbeddingText({
+    id: source.id,
+    category: source.category,
+    title: source.title,
+    region: source.region,
+    summary_compact: source.summary_compact,
+    content_core: source.content_core,
+    body_json: body,
+    keys,
+  }, limits);
+  return { text, textHash: computeEmbeddingTextHash(text) };
+}

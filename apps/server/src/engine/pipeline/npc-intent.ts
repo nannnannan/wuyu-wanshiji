@@ -1,4 +1,4 @@
-import { LoreIdSchema, NpcIntentWireSchema, RegionSchema } from '@wuyu/shared';
+import { formatPlayerPositioning, LoreIdSchema, NpcIntentWireSchema, RegionSchema } from '@wuyu/shared';
 import type { NpcIntent } from '@wuyu/shared';
 import { loreRef } from '../../context/layout/index.ts';
 import { FRONT_INSTRUCTIONS } from '../../context/profiles/index.ts';
@@ -86,7 +86,8 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
       const entry = id === 'player' ? undefined : lore.get(id);
       const stage = snap.state.relations.find(({ a, b }) => (a === ownEntity && b === alias) || (b === ownEntity && a === alias))?.stage ?? 'stranger';
       const title = id === 'player' ? snap.playerName ?? '玩家' : entry?.title ?? id;
-      return part('related_public_namecards_and_stages', title + '／关系阶段 ' + stage + (entry?.summary_compact ? '／' + entry.summary_compact : ''),
+      const positioning = id === 'player' ? formatPlayerPositioning(snap.state.player) : '';
+      return part('related_public_namecards_and_stages', title + '／关系阶段 ' + stage + positioning + (entry?.summary_compact ? '／' + entry.summary_compact : ''),
         [{ kind: 'entity', id }, ...(entry ? [loreRef(id)] : [])]);
     }),
     ...(snap.memory?.episodes ?? []).flatMap(({ owner, nodeId, text }, i) => owner === npcId || owner === ownEntity

@@ -3,6 +3,7 @@ import { NonemptyStringSchema as text, NonnegativeIntSchema as index, PositiveIn
 import { CategoryCodeSchema, MortalRegionSchema, RegionSchema } from './taxonomy.ts';
 import { RealmPhaseSchema, RealmStageSchema, normalizeLegacyRealm, normalizeRealmFields } from './realm.ts';
 import { TreasureGradeSchema, normalizeNatalGrade } from './body.ts';
+import { CustomRoleLabelSchema, PathTendencySchema, RolePositionSchema } from './opening.ts';
 
 export const EntityIdSchema = text;
 export type EntityId = z.infer<typeof EntityIdSchema>;
@@ -29,6 +30,8 @@ export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(in
   items: z.array(ItemRefSchema), locationId: text.nullable(), arts: z.array(ArtMasterySchema).optional(),
   region: RegionSchema.optional(), // Lore region for NPCs. Their current position is locationId.
   path: CultivationPathSchema.optional(), moodNote: text.optional(),
+  rolePosition: RolePositionSchema.optional(), customRoleLabel: CustomRoleLabelSchema.optional(),
+  pathTendency: PathTendencySchema.optional(),
   alive: z.boolean().optional(),
 }));
 export type EntityState = z.infer<typeof EntityStateSchema>;
@@ -176,6 +179,10 @@ export const PublicFortuneArcSchema = z.strictObject({
 export const CharacterDraftSchema = z.strictObject({
   name: text, originRegion: MortalRegionSchema, obsession: text,
   pastLifeRefs: z.array(text).default([]), talents: z.array(text).default([]),
+  rolePosition: RolePositionSchema.optional(),
+  customRoleLabel: CustomRoleLabelSchema.optional(),
+  pathTendency: PathTendencySchema.optional(),
+  startingLocationId: text.optional(),
 });
 export type CharacterDraft = z.infer<typeof CharacterDraftSchema>;
 

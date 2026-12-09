@@ -5,7 +5,7 @@ import {
 } from '@wuyu/shared';
 import type {
   AgentRole, BindingSource, BindingTarget, ChannelProbeResponse, ChannelWrite, ConcurrencyConfig, ContextConfig,
-  ProfileBinding, ProfileId, ProviderKind, PublicConfig, RoleBindings, RoleTunings, RoleWindowSettings,
+  ProfileBinding, ProfileId, ProviderKind, PublicConfig, RoleBindings, RoleTunings, RoleWindowSettings, ServiceRoleConfigs,
 } from '@wuyu/shared';
 import { z } from 'zod';
 import { createTokenEstimator } from '../index.ts';
@@ -33,6 +33,7 @@ type AttemptOptions = { role?: AgentRole; mode?: StructuredMode | undefined; has
   lifecycle?: ModelCall['attemptLifecycle'] };
 type RouterSettings = RoleBindings & {
   channels: ReadonlyMap<string, ChannelWrite>;
+  services: ServiceRoleConfigs;
   context: ContextConfig | undefined;
   roleTuning: RoleTunings;
   perChannelDefault: number;
@@ -43,6 +44,7 @@ const laneTiers: Partial<Record<AgentRole, number>> = {
   intent_gate: 0, tiandao_judge: 0, narrator: 0, npc_intent: 1, 'steward.scene': 1,
   'probe.undercurrent': 2, 'probe.memory': 2, 'probe.lore': 3,
 };
+const embeddingModelPatterns = [/^Qwen\/Qwen3-(?:VL-)?Embedding-/iu, /(?:^|[\/_-])embed(?:ding)?(?:[\/_-]|$)/iu];
 const rerankModelPatterns = [/^Qwen\/Qwen3-(?:VL-)?Reranker-/iu, /(?:^|[\/_-])rerank(?:er)?(?:[\/_-]|$)/iu];
 
 export interface AttemptRecord extends ModelTarget {
@@ -61,6 +63,7 @@ export interface RouterOptions {
   defaults?: RoleBindings['defaults'];
   families?: RoleBindings['families'];
   roles?: RoleBindings['roles'];
+  services?: ServiceRoleConfigs;
   context?: ContextConfig;
   roleTuning?: RoleTunings;
   /** @deprecated Pass the V2 role/family/default settings. */
@@ -88,7 +91,10 @@ export interface ModelBudget {
   estimateInputTokens?: (text: string) => number;
   narratorExcerptTokens?: number;
 }
-type SettingsUpdate = Pick<RouterOptions, 'channels' | 'defaults' | 'families' | 'roles' | 'bindings' | 'context' | 'roleTuning' | 'concurrency'>;
+type SettingsUpdate = Pick<
+  RouterOptions,
+  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'bindings' | 'context' | 'roleTuning' | 'concurrency'
+>;
 
 function notify<T>(handler: ((value: T) => void | Promise<void>) | undefined, value: T): void {
   try { void Promise.resolve(handler?.(value)).catch(() => {}); } catch { /* Observers cannot change routing. */ }
@@ -109,7 +115,7 @@ function retryAfter(res: Response): number | undefined {
 }
 
 export class ModelRouter {
-  #settings: RouterSettings = { channels: new Map(), defaults: null, families: {}, roles: {}, context: undefined,
+  #settings: RouterSettings = { channels: new Map(), defaults: null, families: {}, roles: {}, services: {}, context: undefined,
     roleTuning: {}, perChannelDefault: DEFAULT_CHANNEL_CONCURRENCY };
   readonly #caps: CapsStore;
   readonly #queue: PriorityQueue;
@@ -144,7 +150,7 @@ export class ModelRouter {
   }
 
   /** Apply persisted settings to future calls without draining or replacing the shared queue. */
-  updateSettings({ channels, defaults, families, roles, bindings, context, roleTuning, concurrency }: SettingsUpdate): void {
+  updateSettings({ channels, defaults, families, roles, services, bindings, context, roleTuning, concurrency }: SettingsUpdate): void {
     const previous = this.#settings;
     const legacy = bindings && upgradeLegacyBindings(bindings);
     const perChannelDefault = (typeof concurrency === 'number' ? concurrency : concurrency?.perChannelDefault) ?? previous.perChannelDefault;
@@ -158,6 +164,7 @@ export class ModelRouter {
       defaults: structuredClone(defaults !== undefined ? defaults : legacy ? legacy.defaults : previous.defaults),
       families: structuredClone(families ?? legacy?.families ?? previous.families),
       roles: structuredClone(roles ?? legacy?.roles ?? previous.roles),
+      services: services ? structuredClone(services) : previous.services,
       context: context ? structuredClone(context) : previous.context,
       roleTuning: roleTuning ? structuredClone(roleTuning) : previous.roleTuning,
       perChannelDefault,
@@ -165,25 +172,97 @@ export class ModelRouter {
     this.#queue.refresh();
   }
 
-  /** Resolve only an explicitly configured, embedding-capable channel for this exact model. */
-  embeddingTarget(model: string, channelId?: string): ModelSpec | undefined {
-    const settings = this.#settings;
-    const bound = this.#configuredTargets(settings);
+  #orderedServiceChannels(
+    settings: RouterSettings,
+    capable: (channel: ChannelWrite) => boolean,
+    channelId?: string,
+    preferredId?: string,
+  ): ChannelWrite[] {
+    if (channelId !== undefined) {
+      const exact = settings.channels.get(channelId);
+      return exact && capable(exact) ? [exact] : [];
+    }
+    const ordered: ChannelWrite[] = [];
+    const seen = new Set<string>();
+    const push = (id: string | undefined) => {
+      if (!id || seen.has(id)) return;
+      const channel = settings.channels.get(id);
+      if (channel && capable(channel)) {
+        seen.add(id);
+        ordered.push(channel);
+      }
+    };
+    push(preferredId);
+    push(settings.defaults?.channel);
     for (const channel of settings.channels.values()) {
-      if (!adapters[channel.kind].embedding || (channelId !== undefined ? channel.id !== channelId
-        : !(channel.models?.some((entry) => modelId(entry) === model)
-          || bound.some((target) => target.channel === channel.id && target.model === model)))) continue;
-      const spec = this.#serviceTarget(channel.id, model, settings);
-      if (spec) return spec;
+      if (!seen.has(channel.id) && capable(channel)) {
+        seen.add(channel.id);
+        ordered.push(channel);
+      }
+    }
+    return ordered;
+  }
+
+  /** Resolve an explicitly configured or auto-discovered embedding-capable channel. */
+  embeddingTarget(model?: string, channelId?: string): ModelSpec | undefined {
+    const settings = this.#settings;
+    const explicit = model?.trim() || undefined;
+    const svc = settings.services.embedding?.binding ?? undefined;
+    if (channelId === undefined && svc && (!explicit || svc.model === explicit)) {
+      const ch = settings.channels.get(svc.channel);
+      if (ch && adapters[ch.kind].embedding) {
+        const spec = this.#serviceTarget(ch.id, svc.model, settings);
+        if (spec) return spec;
+      }
+      if (!explicit) return undefined;
+    }
+    const channels = this.#orderedServiceChannels(settings, (ch) => Boolean(adapters[ch.kind].embedding), channelId, svc?.channel);
+    if (explicit) {
+      const bound = this.#configuredTargets(settings);
+      for (const channel of channels) {
+        if (channelId === undefined
+          && !channel.models?.some((entry) => modelId(entry) === explicit)
+          && !bound.some((target) => target.channel === channel.id && target.model === explicit)) continue;
+        const spec = this.#serviceTarget(channel.id, explicit, settings);
+        if (spec) return spec;
+      }
+      if (channelId === undefined && !svc && settings.defaults) {
+        const defCh = settings.channels.get(settings.defaults.channel);
+        if (defCh && adapters[defCh.kind].embedding && !defCh.models?.length) {
+          const spec = this.#serviceTarget(defCh.id, explicit, settings);
+          if (spec) return spec;
+        }
+      }
+      return undefined;
+    }
+    for (const channel of channels) {
+      for (const entry of channel.models ?? []) {
+        const candidate = modelId(entry);
+        const hasDim = typeof entry === 'object' && entry.dimensions !== undefined;
+        if (!hasDim && !embeddingModelPatterns.some((pattern) => pattern.test(candidate))) continue;
+        const spec = this.#serviceTarget(channel.id, candidate, settings);
+        if (spec) return spec;
+      }
+    }
+    if (channelId === undefined && settings.defaults) {
+      const defCh = settings.channels.get(settings.defaults.channel);
+      if (defCh && adapters[defCh.kind].embedding && embeddingModelPatterns.some((pattern) => pattern.test(settings.defaults!.model))) {
+        return this.#serviceTarget(defCh.id, settings.defaults.model, settings);
+      }
     }
     return undefined;
   }
 
   rerankTarget(model?: string, channelId?: string): ModelSpec | undefined {
     const settings = this.#settings;
-    const explicit = model?.trim() || settings.context?.rerankModel?.trim();
-    const channels = [...settings.channels.values()].filter((channel) =>
-      adapters[channel.kind].rerank && (channelId === undefined || channel.id === channelId));
+    const svc = settings.services.reranker?.binding ?? undefined;
+    if (channelId === undefined && !model?.trim() && svc) {
+      const ch = settings.channels.get(svc.channel);
+      if (!ch || !adapters[ch.kind].rerank) return undefined;
+      return this.#serviceTarget(ch.id, svc.model, settings);
+    }
+    const explicit = model?.trim() || svc?.model || settings.context?.rerankModel?.trim();
+    const channels = this.#orderedServiceChannels(settings, (ch) => Boolean(adapters[ch.kind].rerank), channelId, svc?.channel);
     if (explicit) {
       const bound = this.#configuredTargets(settings);
       for (const channel of channels) {
@@ -192,19 +271,37 @@ export class ModelRouter {
         const spec = this.#serviceTarget(channel.id, explicit, settings);
         if (spec) return spec;
       }
+      if (channelId === undefined && !svc && settings.defaults) {
+        const defCh = settings.channels.get(settings.defaults.channel);
+        if (defCh && adapters[defCh.kind].rerank && !defCh.models?.length) {
+          const spec = this.#serviceTarget(defCh.id, explicit, settings);
+          if (spec) return spec;
+        }
+      }
       return undefined;
     }
     for (const pattern of rerankModelPatterns) {
       for (const channel of channels) {
         for (const entry of channel.models ?? []) {
-          const model = modelId(entry);
-          if (!pattern.test(model)) continue;
-          const spec = this.#serviceTarget(channel.id, model, settings);
+          const candidate = modelId(entry);
+          if (!pattern.test(candidate)) continue;
+          const spec = this.#serviceTarget(channel.id, candidate, settings);
+          if (spec) return spec;
+        }
+      }
+      if (channelId === undefined && settings.defaults && pattern.test(settings.defaults.model)) {
+        const defCh = settings.channels.get(settings.defaults.channel);
+        if (defCh && adapters[defCh.kind].rerank) {
+          const spec = this.#serviceTarget(defCh.id, settings.defaults.model, settings);
           if (spec) return spec;
         }
       }
     }
     return undefined;
+  }
+
+  serviceSettings(): ServiceRoleConfigs {
+    return structuredClone(this.#settings.services);
   }
 
   contextSettings(): ContextConfig | undefined {
@@ -253,9 +350,23 @@ export class ModelRouter {
     const tuning = settings.roleTuning[role];
     const roleBudget = roleWindowSettings(settings.context, role);
     if (!Number.isSafeInteger(request.maxOutputTokens) || request.maxOutputTokens < 1) throw new RouterError('param');
-    const call: ModelCall<T> = { ...request, role, maxOutputTokens: Math.min(request.maxOutputTokens, roleBudget.maxOutputTokens),
-      ...(tuning?.temperature === undefined ? {} : { sampling: { ...request.sampling, temperature: tuning.temperature } }),
-      ...(tuning?.thinking ? { thinking: tuning.thinking } : {}) };
+    const hasSamplingTuning = tuning?.temperature !== undefined || tuning?.topP !== undefined || tuning?.topK !== undefined;
+    const call: ModelCall<T> = {
+      ...request,
+      role,
+      maxOutputTokens: Math.min(request.maxOutputTokens, roleBudget.maxOutputTokens),
+      ...(hasSamplingTuning
+        ? {
+            sampling: {
+              ...request.sampling,
+              ...(tuning?.temperature === undefined ? {} : { temperature: tuning.temperature }),
+              ...(tuning?.topP === undefined ? {} : { topP: tuning.topP }),
+              ...(tuning?.topK === undefined ? {} : { topK: tuning.topK }),
+            },
+          }
+        : {}),
+      ...(tuning?.thinking ? { thinking: tuning.thinking } : {}),
+    };
     if (call.signal?.aborted) return this.#deliver(call, resultFor('aborted'), options.onEvent, false);
     const chain = options.chain ?? this.#resolve(role, settings).chain;
     const conservative = ROLE_SPECS[role].fallback === 'conservative';
@@ -476,8 +587,11 @@ export class ModelRouter {
   }
 
   #configuredTargets(settings: RouterSettings): BindingTarget[] {
-    return [settings.defaults, ...Object.values(settings.families), ...Object.values(settings.roles)]
+    const roleTargets = [settings.defaults, ...Object.values(settings.families), ...Object.values(settings.roles)]
       .flatMap((binding) => binding ? bindingChain(binding) : []);
+    const serviceTargets = [settings.services.embedding?.binding, settings.services.reranker?.binding]
+      .filter((target): target is BindingTarget => Boolean(target));
+    return [...roleTargets, ...serviceTargets];
   }
 
   #resolve(role: AgentRole, settings = this.#settings): { chain: BindingTarget[]; source: BindingSource } {
