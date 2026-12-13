@@ -7,8 +7,9 @@ import {
 import { LoreIdSchema, PublicLoreEntrySchema } from './lore.ts';
 import { CandidateSchema, InspectorDiffSchema, InspectorSnapshotSchema, VerdictSummarySchema } from './messages.ts';
 import {
-  OpeningModeSchema, OpeningOptionsResponseSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema,
+  OpeningHeroineOptionSchema, OpeningModeSchema, OpeningOptionsResponseSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema,
 } from './opening.ts';
+export { OpeningHeroineOptionSchema };
 import { RealmVisibilitySchema } from './realm.ts';
 import {
   BindingSourceSchema, BindingUpdateSchema, ChannelRatePolicySchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema,

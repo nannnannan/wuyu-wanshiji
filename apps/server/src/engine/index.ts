@@ -20,7 +20,8 @@ import type { LoreReranker, RerankOutcome, SaveLore, VectorRecall } from '../dom
 import { MemoryDraftSchema } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import {
-  buildOpeningOptions, composeCuratedOpening, resolveStartingLocationId, sanitizeInlineField, validateOpeningProse,
+  buildHeroineStageOnePromptSlice, buildOpeningOptions, composeCuratedOpening, resolveOpeningHeroine,
+  resolveStartingLocationId, sanitizeInlineField, validateOpeningProse,
 } from '../domain/opening/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
@@ -339,11 +340,23 @@ export function createEngine(options: EngineOptions = {}) {
       region,
       locationId,
       locationTitle: meta.locationTitle,
+      heroineId: meta.heroineId,
+      heroineTitle: meta.heroineTitle,
+      suggestedReplies: [...meta.suggestedReplies],
     });
+  }
+  function resolveDraftHeroine(openingHeroineId: string | undefined) {
+    if (openingHeroineId === undefined) return undefined;
+    const resolved = resolveOpeningHeroine(world, openingHeroineId);
+    if (!resolved) {
+      throw new EngineError('invalid_opening_heroine', '所选开场结缘人物不存在或不可作为凡域入世初见对象。', 400);
+    }
+    return resolved;
   }
   function writeCuratedOpening(saveId: string, requestedMode: OpeningMode = 'curated'): SaveOpeningResponse {
     const writer = store(saveId);
     const character = writer.characterDraft();
+    const resolvedHeroine = resolveDraftHeroine(character.openingHeroineId);
     const locationId = writer.state().scene.locationId;
     const composed = composeCuratedOpening(world, {
       name: character.name,
@@ -354,6 +367,7 @@ export function createEngine(options: EngineOptions = {}) {
       customRoleLabel: character.customRoleLabel,
       pathTendency: character.pathTendency,
       locationId,
+      heroine: resolvedHeroine?.heroine,
     });
     const cleaned = cleaner.output(composed.text);
     const safeText = cleaned.blocked || !cleaned.text ? composed.text : cleaned.text;
@@ -371,9 +385,11 @@ export function createEngine(options: EngineOptions = {}) {
     try {
       const writer = store(saveId);
       writer.assertOpeningAllowed();
-      if (mode === 'curated') return writeCuratedOpening(saveId, 'curated');
       const character = writer.characterDraft();
+      const resolvedHeroine = resolveDraftHeroine(character.openingHeroineId);
+      if (mode === 'curated') return writeCuratedOpening(saveId, 'curated');
       const locationId = writer.state().scene.locationId;
+      const heroine = resolvedHeroine?.heroine;
       const curated = composeCuratedOpening(world, {
         name: character.name,
         originRegion: character.originRegion,
@@ -383,9 +399,10 @@ export function createEngine(options: EngineOptions = {}) {
         customRoleLabel: character.customRoleLabel,
         pathTendency: character.pathTendency,
         locationId,
+        heroine,
       });
       const locationLore = locationId ? getPublicLore(world, locationId) : undefined;
-      const residentRows = locationId ? world.all(
+      const residentRows = !heroine && locationId ? world.all(
         `SELECT id FROM lore_entries WHERE status = 'canon' AND category IN ('npc_core', 'npc_archetype')
          AND location_id = ? ORDER BY CASE category WHEN 'npc_archetype' THEN 0 ELSE 1 END, id LIMIT 3`,
         locationId,
@@ -394,18 +411,22 @@ export function createEngine(options: EngineOptions = {}) {
         const entry = typeof id === 'string' ? getPublicLore(world, id) : undefined;
         return entry ? [entry] : [];
       });
-      const guardIds = [...(locationId ? [locationId] : []), ...residents.map(({ id }) => id)];
+      const guardIds = [
+        ...(locationId ? [locationId] : []),
+        ...(heroine ? [heroine.id] : []),
+        ...residents.map(({ id }) => id),
+      ];
       const guard = guardIds.length ? replayLeakGuard(world, guardIds) : undefined;
       const regionName = OPENING_REGIONS_META[character.originRegion].nameZh;
       const sceneLines = [
         `【起始地域】${regionName}（${OPENING_REGIONS_META[character.originRegion].epithet}）`,
         `【起始地点】${curated.locationTitle}` + (locationLore ? `\n公开简介：${sanitizeInlineField(locationLore.summary_compact)}` : ''),
-        ...residents.map((npc) => {
+        ...(heroine ? [buildHeroineStageOnePromptSlice(world, heroine)] : residents.map((npc) => {
           const publicRole = npc.category === 'npc_archetype' && typeof npc.body_json.occupation === 'string'
             ? sanitizeInlineField(npc.body_json.occupation)
             : sanitizeInlineField(npc.summary_compact);
           return `【本地常驻人物（仅限初见陌生分寸）】${sanitizeInlineField(npc.title)}：${publicRole}`;
-        }),
+        })),
       ];
       const messages: CanonicalMessage[] = [
         {
@@ -413,7 +434,9 @@ export function createEngine(options: EngineOptions = {}) {
           zone: 'Z1',
           text: [
             z1Core,
-            '【入世开场主笔职责】撰写玩家踏入五域的第一幕开场白（220至360字，分3个自然段）。',
+            heroine
+              ? `【入世初见女主开场主笔职责】撰写玩家踏入五域并与「${heroine.title}」初见的第一幕互动开场白（260至420字，分3至4个自然段）。必须自然展现玩家抵达「${curated.locationTitle}」、看见${heroine.title}的日常状态，并让${heroine.title}先向玩家说出一句符合初识分寸的纯对话台词（使用「」引号，不含括号动作）。`
+              : '【入世开场主笔职责】撰写玩家踏入五域的第一幕开场白（220至360字，分3个自然段）。',
             '硬性红线：全文严禁使用破折号，严禁出现似乎、仿佛、宛如、如同、几乎、进行、不禁、不由得等套话，严禁泄露任何人物里层隐秘或跨越初见陌生关系，末尾留出从容开口的余地，不替玩家做决定。',
           ].join('\n'),
         },
@@ -428,7 +451,10 @@ export function createEngine(options: EngineOptions = {}) {
             `道途倾向：${curated.pathLabel}`,
             `出身地域与落脚点：${regionName} · ${curated.locationTitle}`,
             `随身执念：${sanitizeInlineField(character.obsession)}`,
-            `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位与随身执念。`,
+            ...(heroine ? [`初见在场女主：${heroine.title}（${heroine.epithet}）`] : []),
+            heroine
+              ? `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位、随身执念，以及「${heroine.title}」在场主动开口的第一句问候。`
+              : `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位与随身执念。`,
           ].join('\n'),
         },
       ];
@@ -449,8 +475,9 @@ export function createEngine(options: EngineOptions = {}) {
           const cleaned = cleaner.output(rawText);
           const proseCheck = validateOpeningProse(cleaned.text);
           const leaked = guard ? guard.hits(cleaned.text).length > 0 : false;
+          const mentionsHeroine = !heroine || cleaned.text.includes(heroine.title);
           if (!cleaned.blocked && !cleaned.hardHits.length && !cleaned.softHits.length
-            && proseCheck.ok && !leaked && cleaned.text.includes(curated.locationTitle)) {
+            && proseCheck.ok && !leaked && cleaned.text.includes(curated.locationTitle) && mentionsHeroine) {
             return persistOpeningText(saveId, rawText, cleaned.text, cleaned.segments, 'llm', 'llm', curated,
               character.originRegion, locationId);
           }
@@ -470,21 +497,71 @@ export function createEngine(options: EngineOptions = {}) {
     const saveId = nextId(now);
     if (!safeSaveId.test(saveId)) throw new Error('Invalid generated save identifier');
     const revision = WorldRevisionSchema.parse(refreshLore().revision);
-    const resolvedLocation = resolveStartingLocationId(world, draft.character);
-    if (resolvedLocation.invalid) {
-      throw new EngineError('invalid_starting_location', '起始地点与所选出身地域不一致或不存在。', 400);
+
+    let effectiveCharacter = draft.character;
+    let locationId: string | null;
+    const resolvedHeroine = resolveDraftHeroine(draft.character.openingHeroineId);
+    if (resolvedHeroine) {
+      const { heroine, worldLocationId } = resolvedHeroine;
+      if (draft.character.startingLocationId === undefined || draft.character.startingLocationId === heroine.locationId) {
+        locationId = worldLocationId;
+        effectiveCharacter = {
+          ...draft.character,
+          originRegion: heroine.region,
+          ...(worldLocationId ? { startingLocationId: worldLocationId } : {}),
+        };
+      } else {
+        let candidateRegion = draft.character.originRegion;
+        let resolvedLocation = resolveStartingLocationId(world, { ...draft.character, originRegion: candidateRegion });
+        if (resolvedLocation.invalid && candidateRegion !== heroine.region) {
+          candidateRegion = heroine.region;
+          resolvedLocation = resolveStartingLocationId(world, { ...draft.character, originRegion: candidateRegion });
+        }
+        if (resolvedLocation.invalid) {
+          throw new EngineError('invalid_starting_location', '起始地点与所选出身地域不一致或不存在。', 400);
+        }
+        locationId = resolvedLocation.locationId;
+        effectiveCharacter = {
+          ...draft.character,
+          originRegion: candidateRegion,
+          ...(locationId ? { startingLocationId: locationId } : {}),
+        };
+      }
+    } else {
+      const resolvedLocation = resolveStartingLocationId(world, draft.character);
+      if (resolvedLocation.invalid) {
+        throw new EngineError('invalid_starting_location', '起始地点与所选出身地域不一致或不存在。', 400);
+      }
+      locationId = resolvedLocation.locationId;
     }
-    const locationId = resolvedLocation.locationId;
+
     const stamp = new Date(now).toISOString();
     const npcs = locationId ? world.all(`SELECT id FROM lore_entries WHERE status = 'canon' AND category IN ('npc_core','npc_archetype')
       AND location_id = ? ORDER BY category, id`, locationId)
       .flatMap(({ id }) => { const found = npc(String(id), stamp); return found ? [found] : []; }) : [];
+    let presentNpcIds: string[] | undefined;
+    if (resolvedHeroine) {
+      const heroineId = resolvedHeroine.heroine.id;
+      const existing = npcs.find((entity) => entity.id === heroineId);
+      if (existing) {
+        existing.state = { ...existing.state, locationId };
+      } else {
+        const loaded = npc(heroineId, stamp);
+        if (loaded) {
+          loaded.state = { ...loaded.state, locationId };
+          npcs.unshift(loaded);
+        }
+      }
+      presentNpcIds = [heroineId];
+    }
+
     mkdirSync(directory, { recursive: true });
     const file = filename(saveId);
     closeSync(openSync(file, 'wx'));
     try {
       const writer = openSaveWriter(file, writerOptions, {
-        id: saveId, name: draft.name, mode: draft.mode, tz: timeZone, worldRevision: revision, character: draft.character, locationId, npcs,
+        id: saveId, name: draft.name, mode: draft.mode, tz: timeZone, worldRevision: revision,
+        character: effectiveCharacter, locationId, npcs, presentNpcIds,
       });
       stores.set(saveId, writer);
       nodeOwners.set(writer.head(), saveId);

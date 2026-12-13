@@ -183,6 +183,7 @@ export const CharacterDraftSchema = z.strictObject({
   customRoleLabel: CustomRoleLabelSchema.optional(),
   pathTendency: PathTendencySchema.optional(),
   startingLocationId: text.optional(),
+  openingHeroineId: text.optional(),
 });
 export type CharacterDraft = z.infer<typeof CharacterDraftSchema>;
 

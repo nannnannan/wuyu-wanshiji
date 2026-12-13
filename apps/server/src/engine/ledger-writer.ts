@@ -95,6 +95,7 @@ interface WriterOptions {
 interface Initialization {
   id: string; name: string; mode: SaveMode; tz: string; worldRevision: number;
   character: CharacterDraft; locationId: string | null; npcs: StoredEntity[];
+  presentNpcIds?: readonly string[] | undefined;
 }
 type SeasonLock = { locked: true; reason: string; nextUnlockAt: string };
 
@@ -2040,6 +2041,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       ...(currentPlayer.customRoleLabel ? { customRoleLabel: currentPlayer.customRoleLabel } : {}),
       ...(currentPlayer.pathTendency ? { pathTendency: currentPlayer.pathTendency } : {}),
       ...(currentPlayer.locationId ? { startingLocationId: currentPlayer.locationId } : {}),
+      ...(typeof legacy.openingHeroineId === 'string' ? { openingHeroineId: legacy.openingHeroineId } : {}),
     });
   }
   function assertOpeningAllowed() {
@@ -2095,6 +2097,7 @@ function initialize(db: Db, init: Initialization, now: number, root: string) {
     ...(customRoleLabel ? { customRoleLabel } : {}),
     ...(pathTendency ? { pathTendency } : {}),
     ...(init.character.startingLocationId ? { startingLocationId: init.character.startingLocationId } : {}),
+    ...(init.character.openingHeroineId ? { openingHeroineId: init.character.openingHeroineId } : {}),
   }));
   db.run(`INSERT INTO nodes(id, role, season_index, content_raw, content_canon, created_at, day_in_season, shichen)
     VALUES (?, 'system_note', 0, '', '', ?, 1, 0)`, root, stamp);
@@ -2109,7 +2112,9 @@ function initialize(db: Db, init: Initialization, now: number, root: string) {
         ...(pathTendency ? { pathTendency } : {}),
       },
       updatedSeq: null, updatedAt: stamp }, ...init.npcs],
-    relations: [], overlays: [], dynamic: [], bonds: [], flags: {}, life: { no: 1, originRegion: init.character.originRegion, end: null },
+    relations: [], overlays: [], dynamic: [], bonds: [], flags: {},
+    ...(init.presentNpcIds ? { scene: { presentNpcIds: [...init.presentNpcIds], companions: [] } } : {}),
+    life: { no: 1, originRegion: init.character.originRegion, end: null },
   };
   db.run('INSERT INTO season_baselines VALUES (0, ?, ?, ?)', packState(initial), root, stamp);
   materialize(db, initial);

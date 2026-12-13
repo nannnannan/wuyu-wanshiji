@@ -86,12 +86,30 @@ export const RandomRollPoolSchema = z.strictObject({
 });
 export type RandomRollPool = z.infer<typeof RandomRollPoolSchema>;
 
+export const OpeningHeroineOptionSchema = z.strictObject({
+  id: text,
+  title: text,
+  region: MortalRegionSchema,
+  alignment: PathTendencySchema,
+  locationId: text,
+  locationTitle: text,
+  epithet: text.refine((value) => {
+    const len = [...value].length;
+    return len >= 4 && len <= 14;
+  }, 'epithet 不超过 14 字且不少于 4 字'),
+  publicHook: text,
+  firstLine: text,
+  featured: z.boolean(),
+});
+export type OpeningHeroineOption = z.infer<typeof OpeningHeroineOptionSchema>;
+
 export const OpeningOptionsResponseSchema = z.strictObject({
   rolePositions: z.array(RolePositionPresetSchema).length(5),
   regions: z.array(OpeningRegionOptionSchema).length(4),
   pathTendencies: z.array(PathTendencyOptionSchema).length(3),
   sampleObsessions: z.array(SampleObsessionSchema).min(12),
   randomPool: RandomRollPoolSchema,
+  heroines: z.array(OpeningHeroineOptionSchema),
 });
 export type OpeningOptionsResponse = z.infer<typeof OpeningOptionsResponseSchema>;
 
@@ -113,6 +131,9 @@ export const SaveOpeningResponseSchema = z.strictObject({
   region: MortalRegionSchema,
   locationId: text.nullable(),
   locationTitle: text,
+  heroineId: text.nullable().optional(),
+  heroineTitle: text.nullable().optional(),
+  suggestedReplies: z.array(text).optional(),
 });
 export type SaveOpeningResponse = z.infer<typeof SaveOpeningResponseSchema>;
 

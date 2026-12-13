@@ -1,13 +1,14 @@
 import {
-  CURATED_STARTER_LOCATIONS, MORTAL_REGIONS, OPENING_RANDOM_POOL, OPENING_REGIONS_META, OpeningOptionsResponseSchema,
-  PATH_TENDENCY_OPTIONS, ROLE_POSITION_PRESETS, SAMPLE_OBSESSIONS, resolvePathLabel, resolveRoleLabel,
+  CURATED_STARTER_LOCATIONS, MORTAL_REGIONS, OPENING_RANDOM_POOL, OPENING_REGIONS_META, OpeningHeroineOptionSchema,
+  OpeningOptionsResponseSchema, PATH_TENDENCY_OPTIONS, ROLE_POSITION_PRESETS, SAMPLE_OBSESSIONS,
+  resolvePathLabel, resolveRoleLabel,
 } from '@wuyu/shared';
 import type {
-  CharacterDraft, CuratedStarterLocationSeed, FeaturedOpeningNpc, MortalRegion, OpeningOptionsResponse, PathTendency,
-  PublicLoreEntry, RolePosition, StarterLocationOption,
+  CharacterDraft, CuratedStarterLocationSeed, FeaturedOpeningNpc, MortalRegion, OpeningHeroineOption,
+  OpeningOptionsResponse, PathTendency, PublicLoreEntry, RolePosition, StarterLocationOption,
 } from '@wuyu/shared';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
-import { getPublicLore } from '../lore/read/index.ts';
+import { getPublicLore, parsePersona, slicePersonaDynamic, slicePersonaStatic } from '../lore/read/index.ts';
 
 export const OPENING_BANNED_PHRASES = [
   '——',
@@ -76,6 +77,621 @@ const REGION_FALLBACK_ATMOSPHERE: Readonly<Record<MortalRegion, string>> = {
   nanman: '山岚翠气绕着竹桥与干栏木檐，百草晒匾与山泉清渠相映，早市人声温和松快。',
   beihai: '暖玉灯映着蓝冰街廊，地热白雾与松炭铁壶的热气驱散寒意，炉畔留着待客温茶。',
 };
+
+interface CuratedFeaturedHeroineMeta {
+  readonly id: string;
+  readonly title: string;
+  readonly region: MortalRegion;
+  readonly alignment: PathTendency;
+  readonly fallbackLocationId: string;
+  readonly fallbackLocationTitle: string;
+  readonly epithet: string;
+  readonly publicHook: string;
+  readonly firstLine: string;
+}
+
+/**
+ * 20 iconic mortal-region heroines (5 per mortal region, interleaved across all 4 regions so
+ * the default "精选推荐" grid immediately showcases all 4 regions and all 3 alignments).
+ * Strictly Stage-1 public surface only: 0 secrets, 0 Stage-2/3 intimacy, 0 hidden-identity spoilers.
+ */
+export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
+  // Round 1: 4 flagship starters across 4 regions
+  {
+    id: 'npc.dongcang.gu_yanran',
+    title: '顾烟岚',
+    region: 'dongcang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.dongcang.baihong_city',
+    fallbackLocationTitle: '白虹城',
+    epithet: '南楼烹茶 · 慢剑庐主',
+    publicHook: '观云剑庐女剑师，常穿青灰粗葛宽袖剑衫，腰悬翠微清鸣剑与白瓷闻香小杯，最爱在白虹城南楼临窗支炉烹雨前镜水茶。',
+    firstLine: '莫急，水还没滚第二沸，急着落杯反而泡苦了雨前嫩芽。',
+  },
+  {
+    id: 'npc.xihuang.song_zhaoyue',
+    title: '宋昭月',
+    region: 'xihuang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.xihuang.yaoguang_tianchi_cheng',
+    fallbackLocationTitle: '瑶光天池城',
+    epithet: '天池明月 · 护水剑首',
+    publicHook: '瑶光天池城昭阳剑阁年轻女剑首，胡杨木簪半扎长发，腰佩素鞘长剑与星铁罗盘，常年护持天池水脉与过往商队安稳。',
+    firstLine: '剑影照进天池若有半缕躁气，便先去扫完三百阶浮沙再拔剑。',
+  },
+  {
+    id: 'npc.nanman.yun_shuyao',
+    title: '云书瑶',
+    region: 'nanman',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.nanman.jiuge_song_city',
+    fallbackLocationTitle: '九歌歌城',
+    epithet: '焦尾采风 · 九歌琴传',
+    publicHook: '九歌琴阁年轻采风传人，靛蓝蜡染短襦配水绿褶裙，背负焦尾青桐古琴行遍彩云花街，专注记下百族山歌与水巷清音。',
+    firstLine: '你这句夸人的气口飘了半拍，走音了，换句实在的听听。',
+  },
+  {
+    id: 'npc.beihai.ye_xueyin',
+    title: '叶雪吟',
+    region: 'beihai',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.beihai.hanmei_ancient_plum_grove',
+    fallbackLocationTitle: '寒梅渡古梅林与剑诗渡津',
+    epithet: '落梅刻诗 · 巡雪剑修',
+    publicHook: '太微玄冰宫巡雪营剑修，披月白狐毛边高领雪裘，挎黄铜碎锋勘测匣常驻寒梅古渡，平日替过路行客核验暖玉路牌。',
+    firstLine: '热雪茶在炉上，自己倒，喝完把碗扣回木架便是。',
+  },
+  // Round 2
+  {
+    id: 'npc.dongcang.shen_qingzhu',
+    title: '沈青竹',
+    region: 'dongcang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.dongcang.qingxiao_cloud_cliff_foot',
+    fallbackLocationTitle: '青霄云崖山麓阶',
+    epithet: '试锋执事 · 修鞘师姐',
+    publicHook: '青霄剑宗外峰执事大师姐，墨绿老竹簪束发，腰佩油柏木修鞘工具囊，常守山麓石阶替初来客校直剑鞘、备好山泉温茶。',
+    firstLine: '来者是客，先喝碗台边山泉茶喘口气，观云台以下任由赏云，不必拘礼。',
+  },
+  {
+    id: 'npc.xihuang.tang_xinyue',
+    title: '唐新月',
+    region: 'xihuang',
+    alignment: 'mo',
+    fallbackLocationId: 'loc.xihuang.wangxing_zhen_yeshi',
+    fallbackLocationTitle: '望星镇与星漠夜市',
+    epithet: '星漠算珠 · 夜市少主',
+    publicHook: '胡杨孤灯堡少堡主，发间斜插青铜星磁小钗，右腕戴九粒胡杨木算珠，常在望星镇夜市守着古玩奇石摊拨算听真。',
+    firstLine: '敲音听真，落秤不悔，这块陨铁星纹断了半寸，最多值你六成价。',
+  },
+  {
+    id: 'npc.nanman.miao_lingxi',
+    title: '苗灵汐',
+    region: 'nanman',
+    alignment: 'zhongli',
+    fallbackLocationId: 'loc.nanman.zhixing_gu_village',
+    fallbackLocationTitle: '织星灵蛊寨星蝶织丝坊',
+    epithet: '星蝶栖辫 · 织丝灵女',
+    publicHook: '南蛮织星灵蛊宗年轻传人，乌黑麻花辫梢栖着泛淡青微光的星蝶，常驻星蝶织丝坊慢纺灵丝，以花露清茶迎守规远客。',
+    firstLine: '来来来，喝了这碗花露茶，算你过了寨口第一道规矩，山里的路我替你指。',
+  },
+  {
+    id: 'npc.beihai.gu_hanyi',
+    title: '顾寒衣',
+    region: 'beihai',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.beihai.zhaoxin_everwarm_pavilion',
+    fallbackLocationTitle: '照心冰窟外不熄暖亭',
+    epithet: '白发守炉 · 玄冰宫主',
+    publicHook: '太微玄冰宫当代宫主，润青玉冰簪挽满头霜白长发，常独坐裂谷风口的不熄暖亭巡护雪线，泥炉上总煨着一壶热梅茶。',
+    firstLine: '玄冰剑道戒的是躁妄心魔，不是叫你们修成六亲不认的冷石头。',
+  },
+  // Round 3
+  {
+    id: 'npc.dongcang.jiang_yingxue',
+    title: '江映雪',
+    region: 'dongcang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.dongcang.qingxi_book_city',
+    fallbackLocationTitle: '青溪书城',
+    epithet: '松墨校碑 · 修史学士',
+    publicHook: '太虚书院山海修史局年轻女学士，乌木界尺钗斜绾长发，指尖常沾松烟墨渍，提六角船灯穿行青溪书城茶肆校勘残碑。',
+    firstLine: '茶钱我已放掌柜柜台上了，这壶雨前茶算你借我坐这半张桌的谢礼。',
+  },
+  {
+    id: 'npc.xihuang.m0_p2_44',
+    title: '焦断香',
+    region: 'xihuang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.xihuang.m0_p2_44_site',
+    fallbackLocationTitle: '漏雨土祠篝火坡',
+    epithet: '荒祠篝火 · 守匣野神',
+    publicHook: '驻留荒野漏雨土祠的无名清修阴神，穿洗净打补丁的旧神袍，肩背沉重青石镇碑匣，祠前常燃着一堆供过客避风的松木火。',
+    firstLine: '荒道破祠连遮雨的瓦都不全，过客避完风雪便请自便，不必浪费香烛。',
+  },
+  {
+    id: 'npc.nanman.m0_p3_18',
+    title: '廖惊杵',
+    region: 'nanman',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.nanman.m0_p3_18_site',
+    fallbackLocationTitle: '杏林坳白药听泉幽谷',
+    epithet: '玄铜药杵 · 杏林医尊',
+    publicHook: '坐镇杏林坳白药幽谷的高挑女医修，一袭纯白银边杏林医袍纤尘不染，肩头却云淡风轻扛着三百斤玄铜大药杵护持药庐。',
+    firstLine: '谁告诉你们医修就该任人宰割？三百斤玄铜砸下来，元婴以下概不负责。',
+  },
+  {
+    id: 'npc.beihai.m0_p4_09',
+    title: '完颜雪霁',
+    region: 'beihai',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.beihai.m0_p4_09_site',
+    fallbackLocationTitle: '玄冥冰城极光观晷台',
+    epithet: '冰雕星晷 · 苍雪王女',
+    publicHook: '苍雪王庭执掌金狼兵符的修长嫡女，着红狐滚边素白皮裘配银纹骑装，斜背七色极光冰雕星晷驻守观晷高台。',
+    firstLine: '外域的虚礼收起来，苍雪古部只认战功、契约与能扛风雪的脊梁。',
+  },
+  // Round 4
+  {
+    id: 'npc.dongcang.wen_feiyan',
+    title: '温绯烟',
+    region: 'dongcang',
+    alignment: 'zhongli',
+    fallbackLocationId: 'loc.dongcang.canglan_immortal_city',
+    fallbackLocationTitle: '沧澜仙城',
+    epithet: '水榭抚琴 · 听茶阙主',
+    publicHook: '云裳倾心阙当代阙主，穿暗绛云纱宽袖衫，乌发低挽旧乌木挑香匙，常驻沧澜仙城临湖水榭烹茶抚琴，不喜虚浮客套。',
+    firstLine: '千金灵玉放回袖中吧，我这炉炭火只换诚心话，不标市价。',
+  },
+  {
+    id: 'npc.xihuang.luo_ningxue',
+    title: '罗凝雪',
+    region: 'xihuang',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.xihuang.qiandeng_shiku_shoudengxiang',
+    fallbackLocationTitle: '千灯石窟守灯旧巷',
+    epithet: '古窟添油 · 千灯掌灯',
+    publicHook: '千灯守崖清修院掌灯人，着赭红拼月白棉麻袍，腰悬黄铜双头沙漏与小嘴铜油壶，长年在丹霞古窟临摹壁画、看护风灯。',
+    firstLine: '石窟内忌明火比斗，道友若要较艺，请下巷去南坡沙坪。',
+  },
+  {
+    id: 'npc.nanman.bai_zhixian',
+    title: '白芷仙',
+    region: 'nanman',
+    alignment: 'zhongli',
+    fallbackLocationId: 'loc.nanman.qingluan_baiyao_city',
+    fallbackLocationTitle: '免诊碑煎药坪',
+    epithet: '青梅佐药 · 义诊医官',
+    publicHook: '药王义诊堂主治女医官，穿束袖月白麻袍系多袋棉围裙，腰挂青釉小梅罐，在免诊碑前煎苦药时总配一枚清甜青梅干。',
+    firstLine: '兵刃先寄存门外木架上，不论正魔宗门，进药王义诊堂一律守卸兵旧规。',
+  },
+  {
+    id: 'npc.beihai.m0_p4_10',
+    title: '慕容镇关',
+    region: 'beihai',
+    alignment: 'zheng',
+    fallbackLocationId: 'loc.beihai.m0_p4_10_site',
+    fallbackLocationTitle: '断归荒城茉莉暖亭',
+    epithet: '玄甲镇北 · 断归藩王',
+    publicHook: '镇守北境苦寒荒城的世袭女藩王，身披玄铁轻甲与墨蓝毛领披风，眉峰英挺，虎口生满厚枪茧，治军严谨而极护城中军民。',
+    firstLine: '所有骂名、弹劾与血债，记在我慕容镇关一人名下便是，少拿城中军民与无干外客做文章。',
+  },
+  // Round 5
+  {
+    id: 'npc.dongcang.su_ciyue',
+    title: '苏辞月',
+    region: 'dongcang',
+    alignment: 'mo',
+    fallbackLocationId: 'loc.dongcang.jingshui_tea_roastery',
+    fallbackLocationTitle: '镜水茶焙坊',
+    epithet: '墨扇孤月 · 焙坊剑女',
+    publicHook: '东苍幽月魔阁新锐剑女，半支断尾素银簪松挽乌发，穿鸦青窄袖长衫手执墨竹折扇，常倚在镜水茶焙坊廊栏歇脚饮松炭清茶。',
+    firstLine: '扇风吹散了，方才那句没听真切，阁下不如换个清爽话头。',
+  },
+  {
+    id: 'npc.xihuang.lu_danxia',
+    title: '鲁丹霞',
+    region: 'xihuang',
+    alignment: 'zhongli',
+    fallbackLocationId: 'loc.xihuang.shenhuo_cheng_bailianfang',
+    fallbackLocationTitle: '神火城百炼大炉坊',
+    epithet: '百炼重锤 · 首席铸师',
+    publicHook: '神火城百炼大炉坊首席女铸师，精铁细錾挽高髻，穿赤褐防火麻褂立于地火大炉前听锤辨器，严守进门卸兵、问炉不问仇铁律。',
+    firstLine: '进门卸兵领铜筹，问炉不问仇，你要在老娘炉子前动武，我拿火钳连人带剑一起扔出去！',
+  },
+  {
+    id: 'npc.nanman.yan_honglian',
+    title: '颜红莲',
+    region: 'nanman',
+    alignment: 'mo',
+    fallbackLocationId: 'loc.nanman.honglian_red_cliff_tavern',
+    fallbackLocationTitle: '红莲无羁谷赤崖酒肆',
+    epithet: '赤崖船契 · 踏浪堂主',
+    publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，在赤崖酒肆豪爽立契护航往来船只。',
+    firstLine: '兵刃先挂门口鹿角架，进了赤崖酒肆不问正魔门第，只问你酒量够不够大。',
+  },
+  {
+    id: 'npc.beihai.xiao_mingzhu',
+    title: '萧明烛',
+    region: 'beihai',
+    alignment: 'mo',
+    fallbackLocationId: 'loc.beihai.guxing_cliff_warm_inn',
+    fallbackLocationTitle: '孤星崖壁暖火避风客栈',
+    epithet: '断崖暖灶 · 孤星执事',
+    publicHook: '孤星魔宗金丹女执事，暗红布带高扎马尾、别弯铁发簪，腰悬冷星铁令与冻疮膏锡盒，掌管幽烛断崖避风暖火客栈规矩。',
+    firstLine: '门楣白灰三条宿约长眼就自己看清，烤暖吃饱赶紧上路，别杵在门口挡着风往屋里灌。',
+  },
+] as const;
+
+const FEATURED_BY_ID = new Map<string, { meta: CuratedFeaturedHeroineMeta; order: number }>(
+  FEATURED_HEROINE_CATALOG.map((meta, order) => [meta.id, { meta, order }]),
+);
+
+const KNOWN_MALE_CORE_IDS = new Set([
+  'npc.dongcang.hua_xichao',
+  'npc.dongcang.lin_jichuan',
+  'npc.dongcang.pei_jingxing',
+  'npc.dongcang.mo_ziyuan',
+  'npc.nanman.shen_baicao',
+  'npc.nanman.lu_huohao',
+  'npc.beihai.qi_nuanlu',
+]);
+
+/**
+ * Strict Stage-1 public anti-spoiler / anti-early-intimacy filter.
+ * Rejects any clause referencing future romance stages, second-person intimacy, or hidden backface identities.
+ */
+const STAGE_SPOILER_HOOK_RE = /你|彼此|心上人|意中人|情敌|吃醋|飞醋|醋意|合葬|新婚|求娶|求偶|道侣|定情|倾心(?![阙阁])|心悦|怀里|被角|内袖|枕边|同睡|双修|偷亲|夫君|娘子|贤婿|护夫|假道侣|共乘|十指相扣|动情|动心|爱上|暗恋|偏宠|春宵|圆房|实为|实则|实乃|殊不知|无人知晓|全然不知|背地|私下|暗中|掉马|伪装|假装|背着|入夜|更深夜|三更换|蒙面|地下赌坊|暗卫|细作|密探|杀手|刺杀|夺舍|反噬|秘案|秘密|秘图|第二阶段|第三阶段|唯独|唯有|只对|只肯|只将|独留|偷偷|偷记|偷描|偷写|偷穿|偷塞|偷留|偷喝|颈窝|耳尖后颈|锁骨|蹭饭|蹭你|死敌|前世|上世|失忆/u;
+
+const STAGE_SPOILER_DIALOGUE_RE = /心上人|意中人|情敌|吃醋|飞醋|合葬|新婚|求娶|求偶|道侣|定情|怀里|被角|同睡|双修|偷亲|夫君|娘子|贤婿|假道侣|春宵|圆房|第二阶段|第三阶段/u;
+
+function normalizeAlignment(raw: unknown): PathTendency {
+  if (raw === 'zheng' || raw === 'mo' || raw === 'zhongli') return raw;
+  return 'zhongli';
+}
+
+function cleanPublicClauses(raw: unknown, firstSegmentOnly = false): string[] {
+  if (typeof raw !== 'string' || !raw.trim()) return [];
+  const base = raw.replace(/（[^）]*）|\([^)]*\)|【[^】]*】/gu, '');
+  const segments = base.split(/[；;\n]+/u).filter(Boolean);
+  const chosen = firstSegmentOnly ? segments.slice(0, 1) : segments;
+  return chosen
+    .flatMap((seg) => seg.split(/[。！？]+/u))
+    .flatMap((sent) => sent.split(/[，]+/u))
+    .map((part) => sanitizeInlineField(part))
+    .filter((part) => [...part].length >= 5 && part !== '寻一处心安之地' && !STAGE_SPOILER_HOOK_RE.test(part));
+}
+
+function deriveStageOneEpithet(summary: string, alignment: PathTendency, locationTitle: string): string {
+  const clauses = cleanPublicClauses(summary, true);
+  const roleSuffix = '(?:剑师|剑首|师姐|学士|阙主|剑女|掌灯人|女铸师|传人|医官|医尊|堂主|宫主|执事|掌柜|讼师|状师|司星|女匠|巧匠|镖头|镖师|校尉|战帅|圣女|舵手|琴师|乐师|画师|农官|农师|测师|水工|堰师|阵师|阵工|丹师|库官|女史|女官|渔姑|渔政|灯女|裁缝|皮匠|木师|木匠|大夫|兽医|驯师|牙人|东家|当家|掌勺|女厨|主事|少堡主|少门主|少庄主|少寨主|少堂主|副统领|女修|散修|剑客|刀客|游侠)';
+  const afterDeRe = new RegExp('的([\\u4e00-\\u9fa5]{2,10}' + roleSuffix + ')', 'u');
+  const directRe = new RegExp('([\\u4e00-\\u9fa5]{2,10}' + roleSuffix + ')', 'u');
+  for (const clause of clauses) {
+    const match = afterDeRe.exec(clause) ?? directRe.exec(clause);
+    if (!match?.[1]) continue;
+    const tag = sanitizeInlineField(match[1].replace(/^(?:常驻|坐镇|年轻|当代|出身|兼司|兼任|外派|特聘)/u, ''));
+    const len = [...tag].length;
+    if (len >= 4 && len <= 14 && !STAGE_SPOILER_HOOK_RE.test(tag)) return tag;
+  }
+  const cleanLoc = [...locationTitle.replace(/(?:与|及).*$/u, '')].slice(0, 6).join('');
+  const alignWord = alignment === 'mo' ? '魔道驻客' : alignment === 'zheng' ? '正道驻客' : '自在驻客';
+  const fallback = `${cleanLoc || '五域'} · ${alignWord}`;
+  return [...fallback].length <= 14 ? fallback : [...fallback].slice(0, 14).join('');
+}
+
+function deriveStageOnePublicHook(summary: string, appearance: unknown, locationTitle: string): string {
+  const sumClauses = cleanPublicClauses(summary, true);
+  const appClauses = cleanPublicClauses(appearance, true);
+  const picked: string[] = [];
+  for (const clause of [...sumClauses.slice(0, 2), ...appClauses.slice(0, 2)]) {
+    if (picked.length >= 3) break;
+    if (picked.some((existing) => existing.includes(clause) || clause.includes(existing))) continue;
+    picked.push(clause);
+  }
+  let combined = picked.join('，');
+  if ([...combined].length > 92 && picked.length > 2) {
+    combined = picked.slice(0, 2).join('，');
+  }
+  if ([...combined].length < 16) {
+    combined = `${locationTitle}常驻修士` + (combined ? `，${combined}` : '，平日在此安顿日常庶务，待初见行客守礼有度');
+  }
+  const clean = sanitizeInlineField(combined).replace(/[，、；：。！？]+$/u, '');
+  return clean + '。';
+}
+
+function stripDialogueBrackets(raw: string): string {
+  return raw
+    .trim()
+    .replace(/^[-*]\s*/u, '')
+    .replace(/^[「『“"']+|[」』”"']+$/gu, '')
+    .replace(/（[^）]*）|\([^)]*\)|\[[^\]]*\]|【[^】]*】/gu, '')
+    .replace(/[()（）\[\]【】「」『』“”]/gu, '')
+    .trim();
+}
+
+function deriveStageOneFirstLine(contentCore: string, voiceFallback?: unknown): string {
+  const persona = parsePersona('npc_core', contentCore);
+  if (persona.kind === 'core') {
+    const candidates = persona.facets[0]?.dialogue
+      .map((span) => stripDialogueBrackets(contentCore.slice(span.start, span.end)))
+      .map((line) => sanitizeInlineField(line))
+      .filter((line) =>
+        [...line].length >= 4
+        && line !== '寻一处心安之地'
+        && !/^[….。，、？！嗯啊哦唔]+$/u.test(line)
+        && !STAGE_SPOILER_DIALOGUE_RE.test(line)) ?? [];
+    const scored = candidates
+      .map((line, idx) => {
+        let score = 0;
+        if (/茶|请|坐|客|道友|阁下|规矩|歇|慢|莫急|来|喝|火|暖|风|雪|路|渡|摊|坊|门/u.test(line)) score += 3;
+        const len = [...line].length;
+        if (len >= 10 && len <= 48) score += 2;
+        return { line, score, idx };
+      })
+      .sort((a, b) => b.score - a.score || a.idx - b.idx);
+    if (scored.length > 0) return scored[0]!.line;
+  }
+  if (Array.isArray(voiceFallback)) {
+    for (const item of voiceFallback) {
+      if (typeof item !== 'string') continue;
+      const clean = sanitizeInlineField(stripDialogueBrackets(item));
+      if ([...clean].length >= 3 && clean !== '寻一处心安之地' && !STAGE_SPOILER_DIALOGUE_RE.test(clean)) {
+        return clean;
+      }
+    }
+  }
+  return '初来此地风尘未歇，不如先在檐下喝口热茶再走。';
+}
+
+function legacyDefaultLocation(world: ReadonlyDb, region: MortalRegion): string | null {
+  const start = world.get(
+    `SELECT id FROM lore_entries WHERE category = 'location_city' AND region = ? AND status = 'canon'
+     ORDER BY CASE importance WHEN 'S' THEN 0 WHEN 'A' THEN 1 ELSE 2 END, id LIMIT 1`,
+    region,
+  )?.id;
+  return typeof start === 'string' ? start : null;
+}
+
+export interface ResolvedHeroinePlacement {
+  readonly heroine: OpeningHeroineOption;
+  /** Resolved canon location_city ID in world_master.db (null only on empty-region minimal test DBs). */
+  readonly worldLocationId: string | null;
+}
+
+function resolveHeroineHomeLocation(
+  world: ReadonlyDb,
+  heroineId: string,
+  region: MortalRegion,
+  rawLocationId: string | null,
+): { locationId: string; locationTitle: string; worldLocationId: string | null } {
+  if (rawLocationId) {
+    const direct = world.get(
+      `SELECT id, title FROM lore_entries
+       WHERE id = ? AND category = 'location_city' AND region = ? AND status = 'canon' LIMIT 1`,
+      rawLocationId, region,
+    );
+    if (direct && typeof direct.id === 'string') {
+      return {
+        locationId: direct.id,
+        locationTitle: sanitizeInlineField(String(direct.title ?? direct.id)),
+        worldLocationId: direct.id,
+      };
+    }
+  }
+
+  const viaRelation = world.get(
+    `SELECT e.id, e.title
+     FROM lore_relations lr
+     JOIN lore_entries e ON e.id = lr.dst
+     WHERE lr.src = ? AND lr.rel = 'located_in'
+       AND e.category = 'location_city' AND e.region = ? AND e.status = 'canon'
+     ORDER BY lr.weight DESC, e.id LIMIT 1`,
+    heroineId, region,
+  );
+  if (viaRelation && typeof viaRelation.id === 'string') {
+    return {
+      locationId: viaRelation.id,
+      locationTitle: sanitizeInlineField(String(viaRelation.title ?? viaRelation.id)),
+      worldLocationId: viaRelation.id,
+    };
+  }
+
+  const regionDefaultId = legacyDefaultLocation(world, region);
+  if (regionDefaultId) {
+    const row = world.get('SELECT id, title FROM lore_entries WHERE id = ? LIMIT 1', regionDefaultId);
+    return {
+      locationId: regionDefaultId,
+      locationTitle: sanitizeInlineField(String(row?.title ?? CURATED_STARTER_LOCATIONS[region][0]!.title)),
+      worldLocationId: regionDefaultId,
+    };
+  }
+
+  const seed = CURATED_STARTER_LOCATIONS[region][0]!;
+  return {
+    locationId: seed.id,
+    locationTitle: seed.title,
+    worldLocationId: null,
+  };
+}
+
+function projectDbHeroineRow(
+  world: ReadonlyDb,
+  row: {
+    id: string;
+    title: string;
+    region: MortalRegion;
+    alignment: unknown;
+    location_id: string | null;
+    summary_compact: string;
+    content_core: string;
+    appearance: unknown;
+    voice?: unknown;
+  },
+): ResolvedHeroinePlacement {
+  const featuredEntry = FEATURED_BY_ID.get(row.id);
+  const resolvedLoc = resolveHeroineHomeLocation(world, row.id, row.region, row.location_id);
+  const alignment = normalizeAlignment(row.alignment);
+  const title = sanitizeInlineField(row.title);
+  const epithet = featuredEntry
+    ? sanitizeInlineField(featuredEntry.meta.epithet)
+    : deriveStageOneEpithet(row.summary_compact, alignment, resolvedLoc.locationTitle);
+  const publicHook = featuredEntry
+    ? sanitizeInlineField(featuredEntry.meta.publicHook)
+    : deriveStageOnePublicHook(row.summary_compact, row.appearance, resolvedLoc.locationTitle);
+  const firstLine = featuredEntry
+    ? sanitizeInlineField(stripDialogueBrackets(featuredEntry.meta.firstLine))
+    : deriveStageOneFirstLine(row.content_core, row.voice);
+
+  const heroine = OpeningHeroineOptionSchema.parse({
+    id: row.id,
+    title,
+    region: row.region,
+    alignment,
+    locationId: resolvedLoc.locationId,
+    locationTitle: resolvedLoc.locationTitle,
+    epithet,
+    publicHook: publicHook.endsWith('。') ? publicHook : publicHook + '。',
+    firstLine,
+    featured: Boolean(featuredEntry),
+  });
+  return { heroine, worldLocationId: resolvedLoc.worldLocationId };
+}
+
+/**
+ * Resolves and validates a chosen openingHeroineId against world_master.db.
+ * Strictly reads public columns only; returns undefined if nonexistent, non-canon, non-mortal, realm-gated, or male/spirit.
+ */
+export function resolveOpeningHeroine(world: ReadonlyDb, heroineId: string): ResolvedHeroinePlacement | undefined {
+  const entry = getPublicLore(world, heroineId);
+  if (!entry || entry.status !== 'canon' || entry.category !== 'npc_core') return undefined;
+  if (!(MORTAL_REGIONS as readonly string[]).includes(entry.region)) return undefined;
+  if (entry.realm_visibility !== 0) return undefined;
+  const gender = entry.body_json.gender;
+  if (gender === 'male' || gender === 'spirit' || (gender === undefined && KNOWN_MALE_CORE_IDS.has(entry.id))) {
+    return undefined;
+  }
+  return projectDbHeroineRow(world, {
+    id: entry.id,
+    title: entry.title,
+    region: entry.region as MortalRegion,
+    alignment: entry.alignment,
+    location_id: entry.location_id,
+    summary_compact: entry.summary_compact,
+    content_core: entry.content_core,
+    appearance: entry.body_json.appearance,
+    voice: entry.body_json.voice,
+  });
+}
+
+/**
+ * Builds a Stage-1-only public prompt briefing for the LLM narrator when openingMode === 'llm'.
+ * Never reads lore_secrets, Stage 2/3, Facet 2/3, tenderness, arc, or uniquenessTag.
+ */
+export function buildHeroineStageOnePromptSlice(world: ReadonlyDb, heroine: OpeningHeroineOption): string {
+  const entry = getPublicLore(world, heroine.id);
+  if (!entry || entry.category !== 'npc_core') {
+    return `【初见结缘女主（严格限制在第一阶段·初识陌生分寸）】${heroine.title}（${heroine.epithet}）：${heroine.publicHook}\n初见口风参考：「${heroine.firstLine}」`;
+  }
+  const persona = parsePersona('npc_core', entry.content_core);
+  const staticSlice = slicePersonaStatic(persona, 2, 'stranger', {
+    appearance: entry.body_json.appearance,
+    obsession: entry.body_json.obsession,
+    habit: entry.body_json.habit,
+    boundary: entry.body_json.boundary,
+  });
+  const dynamicSlice = slicePersonaDynamic(persona, 1, 'stranger', {});
+  return [
+    `【初见结缘女主（必须在场并开口说第一句话，严格限制在第一阶段·初识陌生分寸，严禁提前亲昵或泄露隐秘）】`,
+    `姓名：${heroine.title}（${heroine.epithet}）`,
+    `常驻初见印象：${heroine.publicHook}`,
+    sanitizeInlineField(staticSlice.text),
+    dynamicSlice.text ? sanitizeInlineField(dynamicSlice.text) : `口风参考：「${heroine.firstLine}」`,
+  ].filter(Boolean).join('\n');
+}
+
+function buildHeroineCatalog(world: ReadonlyDb): OpeningHeroineOption[] {
+  const femaleRows = world.all(
+    `SELECT id, title, region, alignment, location_id, summary_compact, content_core,
+            json_extract(body_json, '$.appearance') AS appearance
+     FROM lore_entries
+     WHERE category = 'npc_core'
+       AND status = 'canon'
+       AND region IN ('dongcang', 'xihuang', 'nanman', 'beihai')
+       AND realm_visibility = 0
+       AND json_extract(body_json, '$.gender') = 'female'
+     ORDER BY region, id`,
+  );
+
+  // On minimal test fixture DBs where V2.1 optional body_json.gender was omitted, include untagged non-male mortal npc_core rows.
+  const rows = femaleRows.length > 0
+    ? femaleRows
+    : world.all(
+        `SELECT id, title, region, alignment, location_id, summary_compact, content_core,
+                json_extract(body_json, '$.appearance') AS appearance
+         FROM lore_entries
+         WHERE category = 'npc_core'
+           AND status = 'canon'
+           AND region IN ('dongcang', 'xihuang', 'nanman', 'beihai')
+           AND realm_visibility = 0
+           AND json_extract(body_json, '$.gender') IS NULL
+         ORDER BY region, id`,
+      ).filter((row) => typeof row.id === 'string' && !KNOWN_MALE_CORE_IDS.has(row.id));
+
+  const projected: OpeningHeroineOption[] = [];
+  const seenIds = new Set<string>();
+
+  for (const row of rows) {
+    if (typeof row.id !== 'string' || typeof row.title !== 'string' || typeof row.region !== 'string') continue;
+    if (!(MORTAL_REGIONS as readonly string[]).includes(row.region)) continue;
+    const entry = getPublicLore(world, row.id);
+    const voice = entry && entry.category === 'npc_core' ? entry.body_json.voice : undefined;
+    const { heroine } = projectDbHeroineRow(world, {
+      id: row.id,
+      title: row.title,
+      region: row.region as MortalRegion,
+      alignment: row.alignment,
+      location_id: typeof row.location_id === 'string' ? row.location_id : null,
+      summary_compact: String(row.summary_compact ?? ''),
+      content_core: String(row.content_core ?? ''),
+      appearance: row.appearance,
+      voice,
+    });
+    seenIds.add(heroine.id);
+    projected.push(heroine);
+  }
+
+  // Only when running against a minimal test DB with missing regional female npc_core coverage, fill clean curated fallbacks.
+  if (femaleRows.length === 0) {
+    for (const meta of FEATURED_HEROINE_CATALOG.slice(0, 4)) {
+      if (seenIds.has(meta.id) || projected.some((item) => item.region === meta.region)) continue;
+      const resolvedLoc = resolveHeroineHomeLocation(world, meta.id, meta.region, meta.fallbackLocationId);
+      projected.push(OpeningHeroineOptionSchema.parse({
+        id: meta.id,
+        title: meta.title,
+        region: meta.region,
+        alignment: meta.alignment,
+        locationId: resolvedLoc.worldLocationId ?? meta.fallbackLocationId,
+        locationTitle: resolvedLoc.worldLocationId ? resolvedLoc.locationTitle : meta.fallbackLocationTitle,
+        epithet: meta.epithet,
+        publicHook: meta.publicHook,
+        firstLine: meta.firstLine,
+        featured: true,
+      }));
+    }
+  }
+
+  const regionOrder: Readonly<Record<MortalRegion, number>> = { dongcang: 0, xihuang: 1, nanman: 2, beihai: 3 };
+  return projected.sort((a, b) => {
+    if (a.featured !== b.featured) return a.featured ? -1 : 1;
+    if (a.featured && b.featured) {
+      const orderA = FEATURED_BY_ID.get(a.id)?.order ?? 999;
+      const orderB = FEATURED_BY_ID.get(b.id)?.order ?? 999;
+      if (orderA !== orderB) return orderA - orderB;
+    }
+    return regionOrder[a.region] - regionOrder[b.region] || a.id.localeCompare(b.id);
+  });
+}
 
 function queryFeaturedNpcs(world: ReadonlyDb, locationId: string): FeaturedOpeningNpc[] {
   return world.all(
@@ -166,22 +782,16 @@ export function buildOpeningOptions(world: ReadonlyDb): OpeningOptionsResponse {
     };
   });
 
+  const heroines = buildHeroineCatalog(world);
+
   return OpeningOptionsResponseSchema.parse({
     rolePositions: [...ROLE_POSITION_PRESETS],
     regions,
     pathTendencies: [...PATH_TENDENCY_OPTIONS],
     sampleObsessions: [...SAMPLE_OBSESSIONS],
     randomPool: OPENING_RANDOM_POOL,
+    heroines,
   });
-}
-
-function legacyDefaultLocation(world: ReadonlyDb, region: MortalRegion): string | null {
-  const start = world.get(
-    `SELECT id FROM lore_entries WHERE category = 'location_city' AND region = ? AND status = 'canon'
-     ORDER BY CASE importance WHEN 'S' THEN 0 WHEN 'A' THEN 1 ELSE 2 END, id LIMIT 1`,
-    region,
-  )?.id;
-  return typeof start === 'string' ? start : null;
 }
 
 export function resolveStartingLocationId(
@@ -240,9 +850,12 @@ function locationSceneSentence(
   region: MortalRegion,
   entry: PublicLoreEntry | undefined,
   seed: CuratedStarterLocationSeed,
+  explicitLocationId: string | null,
 ): { title: string; paragraph: string } {
   const title = sanitizeInlineField(entry?.title ?? seed.title);
-  const matchedCurated = entry ? CURATED_STARTER_LOCATIONS[region].find((item) => item.id === entry.id) : seed;
+  const matchedCurated = entry
+    ? CURATED_STARTER_LOCATIONS[region].find((item) => item.id === entry.id)
+    : (explicitLocationId ? CURATED_STARTER_LOCATIONS[region].find((item) => item.id === explicitLocationId) : seed);
   if (matchedCurated) {
     return {
       title,
@@ -355,6 +968,93 @@ const REGION_INVITATION_CLOSING: Readonly<Record<MortalRegion, string>> = {
   beihai: '炉畔热汤微沸，暖意融融，你大可先烘暖指尖，再决定要与谁搭第一句话。',
 };
 
+function heroinePresenceAndGreetingParagraphs(input: {
+  heroine: OpeningHeroineOption;
+  region: MortalRegion;
+  rolePosition: RolePosition;
+}): [string, string] {
+  const { heroine, region, rolePosition } = input;
+  const regionDetail: Readonly<Record<MortalRegion, string>> = {
+    dongcang: '晨光落在青石檐角与案头器物间，周遭茶烟清缓，自有一番不染躁气的日常风度。',
+    xihuang: '微暖晨晖映着檐下风物与炉畔烟火，行止干脆利落，透出边城特有的爽朗气度。',
+    nanman: '山岚与清渠水声在廊外轻缓流转，草木清气萦绕周身，神色从容而自有章法。',
+    beihai: '廊下暖意隔开了外头的峭冽寒风，炉火微光映在衣袂间，静定之中自见分寸。',
+  };
+  const presenceParagraph = `循着近处的动静望去，${heroine.title}就在前方不远处。${heroine.publicHook}${regionDetail[region]}`;
+
+  let noticeBeat: string;
+  switch (rolePosition) {
+    case 'sect_disciple':
+      noticeBeat = `许是留意到你袖口新浆的门人衣角与初来办差的生疏步履，${heroine.title}略一停手，抬眸向你这边看来`;
+      break;
+    case 'wandering_folk':
+      noticeBeat = `察觉到你卸下行路风尘在廊边驻足打量，${heroine.title}停下手头活计，抬眼朝你望来`;
+      break;
+    case 'legacy_heir':
+      noticeBeat = `留意到你妥帖护着怀中旧物、循着线索寻访至此的陌生面孔，${heroine.title}目光微驻，朝你开口道`;
+      break;
+    case 'reincarnated':
+      noticeBeat = `你在石阶前驻足片刻的静默引得${heroine.title}抬眸一瞥，她神色平和，向你开口道`;
+      break;
+    case 'custom':
+      noticeBeat = `见你带着随身行囊与一身风尘初抵此间驻足，${heroine.title}略一抬眼，随口向你搭话道`;
+      break;
+  }
+  const verb = noticeBeat.endsWith('道') ? '：' : '，随口搭话道：';
+  const greetingParagraph = `${noticeBeat}${verb}「${heroine.firstLine}」话音落下，四周风声与烟火气依旧温缓，她并未急着追问你的底细，正留出从容余地等你接下这初见的第一句话。`;
+  return [presenceParagraph, greetingParagraph];
+}
+
+export function buildSuggestedReplies(input: {
+  rolePosition: RolePosition;
+  roleLabel: string;
+  locationTitle: string;
+  obsession: string;
+  heroine?: OpeningHeroineOption | undefined;
+}): [string, string, string] {
+  const cleanLoc = sanitizeInlineField(input.locationTitle);
+  const cleanRole = sanitizeInlineField(input.roleLabel);
+  const rawObsession = sanitizeInlineField(input.obsession);
+  const shortObsession = [...rawObsession].length > 26
+    ? [...rawObsession].slice(0, 26).join('')
+    : rawObsession;
+
+  if (input.heroine) {
+    const heroineName = sanitizeInlineField(input.heroine.title);
+    let firstReply: string;
+    switch (input.rolePosition) {
+      case 'sect_disciple':
+        firstReply = `${heroineName}道友有礼，我是奉师门小差初来${cleanLoc}的弟子，不知此间有哪些规矩要先留意？`;
+        break;
+      case 'wandering_folk':
+        firstReply = `${heroineName}道友有礼，我是一介行路散修，刚到${cleanLoc}歇脚，不知近处哪里的茶饭风物最值得看看？`;
+        break;
+      case 'legacy_heir':
+        firstReply = `${heroineName}道友有礼，我循着长辈留下的旧线索寻到${cleanLoc}，初来乍到，想向道友打听些本地旧闻。`;
+        break;
+      case 'reincarnated':
+        firstReply = `${heroineName}道友有礼，初至${cleanLoc}便觉风物亲切，借檐下歇口气，不知今日坊间可有什么新鲜事？`;
+        break;
+      case 'custom':
+        firstReply = `${heroineName}道友有礼，我平日做些${cleanRole}的营生，刚落脚${cleanLoc}，特来请教本地规矩。`;
+        break;
+    }
+    const secondReply = `多谢${heroineName}提醒，我先把随身行囊安顿妥当；看道友正在忙手头庶务，可有我能搭把手的地方？`;
+    const thirdReply = `实不相瞒，我此行心里一直记挂着「${shortObsession}」，不知在${cleanLoc}可有机会寻到些门路？`;
+    return [
+      sanitizeInlineField(firstReply),
+      sanitizeInlineField(secondReply),
+      sanitizeInlineField(thirdReply),
+    ];
+  }
+
+  return [
+    sanitizeInlineField(`先在${cleanLoc}近处落座讨一碗热茶，听听周遭街坊都在聊些什么风物近况。`),
+    sanitizeInlineField(`向近处忙碌的本地常驻行客拱手问好，打听初来${cleanLoc}需要遵守哪些规矩。`),
+    sanitizeInlineField(`心里记着「${shortObsession}」，顺着${cleanLoc}街巷缓步走走，留意有无相关线索。`),
+  ];
+}
+
 export interface CuratedOpeningInput {
   readonly name: string;
   readonly originRegion: MortalRegion;
@@ -364,6 +1064,7 @@ export interface CuratedOpeningInput {
   readonly customRoleLabel?: string | undefined;
   readonly pathTendency?: PathTendency | undefined;
   readonly locationId: string | null;
+  readonly heroine?: OpeningHeroineOption | undefined;
 }
 
 export interface ComposedOpening {
@@ -373,6 +1074,9 @@ export interface ComposedOpening {
   readonly roleLabel: string;
   readonly pathTendency: PathTendency;
   readonly pathLabel: string;
+  readonly heroineId: string | null;
+  readonly heroineTitle: string | null;
+  readonly suggestedReplies: readonly [string, string, string];
 }
 
 export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningInput): ComposedOpening {
@@ -382,7 +1086,13 @@ export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningIn
   const pathLabel = resolvePathLabel(pathTendency);
   const seed = findCuratedSeed(input.originRegion, input.locationId);
   const entry = input.locationId ? getPublicLore(world, input.locationId) : undefined;
-  const { title: locationTitle, paragraph: firstParagraph } = locationSceneSentence(input.originRegion, entry, seed);
+  const { title: rawLocationTitle, paragraph: firstParagraph } = locationSceneSentence(
+    input.originRegion,
+    entry,
+    seed,
+    input.locationId,
+  );
+  const locationTitle = entry ? rawLocationTitle : (input.heroine?.locationTitle ?? rawLocationTitle);
   const secondParagraph = roleAndPathParagraph({
     name: input.name,
     region: input.originRegion,
@@ -393,14 +1103,36 @@ export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningIn
     roleLabel,
     pathTendency,
   });
-  const thirdParagraph = publicStageOnePresence(world, input.locationId, seed) + REGION_INVITATION_CLOSING[input.originRegion];
-  const text = [firstParagraph, secondParagraph, thirdParagraph].join('\n\n');
+
+  const paragraphs = [firstParagraph, secondParagraph];
+  if (input.heroine) {
+    const [presenceParagraph, greetingParagraph] = heroinePresenceAndGreetingParagraphs({
+      heroine: input.heroine,
+      region: input.originRegion,
+      rolePosition,
+    });
+    paragraphs.push(presenceParagraph, greetingParagraph);
+  } else {
+    paragraphs.push(publicStageOnePresence(world, input.locationId, seed) + REGION_INVITATION_CLOSING[input.originRegion]);
+  }
+
+  const suggestedReplies = buildSuggestedReplies({
+    rolePosition,
+    roleLabel,
+    locationTitle,
+    obsession: input.obsession,
+    heroine: input.heroine,
+  });
+
   return {
-    text,
+    text: paragraphs.join('\n\n'),
     locationTitle,
     rolePosition,
     roleLabel,
     pathTendency,
     pathLabel,
+    heroineId: input.heroine?.id ?? null,
+    heroineTitle: input.heroine?.title ?? null,
+    suggestedReplies,
   };
 }
