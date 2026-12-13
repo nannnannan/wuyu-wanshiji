@@ -1,0 +1,84 @@
+@media (max-width:980px) {
+  .stage { --side:20px; --bar-h:69px; --backdrop:clamp(145px,27dvh,300px); --rack-h:76px; min-height:550px }
+  .stage-layout { display:flex; flex-direction:column; padding: calc(var(--backdrop) - var(--bar-h) - env(safe-area-inset-top)) var(--side) env(safe-area-inset-bottom); gap:0 }
+  .stage-bg { height:calc(var(--backdrop) + 45%); bottom:auto; background:var(--paper) }
+  .stage-bg img { height:calc(var(--backdrop) + 10vh); object-position:45% 43% }
+  .stage.person-view .stage-bg img { object-position:var(--face) 20% }
+  .stage.person-view .stage-bg::after,.stage-bg::after { background:linear-gradient(0deg,#f6eddb 0%,#f6eddb 46%,transparent 69%) }
+  .stage.art-view .stage-bg { height:100% }
+  .stage.art-view .stage-bg img { height:100%; object-fit:cover; object-position:var(--face) 20% }
+  .reading-desk { flex:1; width:100% }
+  .side-scroll {
+    flex-direction:row; align-items:center; height:var(--rack-h); justify-content:space-between;
+    color:var(--deep); gap:0; position:static; flex-shrink:0
+  }
+  .scenery-tools { top:calc(var(--backdrop) - 51px); right:calc(var(--side) + 6px); gap:7px }
+  .book-rack { flex:4; display:contents }
+  .season-control { flex:1; position:static; align-items:center }
+  .season-control>div,.book-rack .self small { display:none }
+  .book-rack button,.book-rack .self,.season-control button {
+    flex:1; width:100%; min-width:0; min-height:54px; height:auto;
+    flex-direction:column; gap:6px; padding:5px 0; font-size:15px; letter-spacing:.04em; line-height:1.5;
+    display:flex; border:0; background:none; backdrop-filter:none; box-shadow:none; color:var(--deep)
+  }
+  .book-rack button svg,.season-control button svg { color:var(--jade); height:22px; width:22px }
+  .season-control button { color:#923727 }
+  .season-control button svg { color:var(--cinnabar) }
+  .season-control button svg:last-child { display:none }
+  .book-rack button em { top:-1px; right:calc(50% - 26px); min-width:19px; height:19px; font-size:12px }
+  .book-rack button:hover,.season-control button:hover { transform:none; background:none; color:var(--gold) }
+  .stage.night .stage-bg { height:calc(var(--backdrop) + 20px) }
+  .stage.night .stage-bg::after { background:linear-gradient(0deg,#081715,transparent 34%) }
+  .night .side-scroll button,.night .side-scroll button svg { color:#e8d9b9 }
+  .night .book-rack button,.night .book-rack button:hover { background:none; box-shadow:none }
+  .night .side-scroll .scenery-tools svg {color:var(--paper)}
+}
+@media (max-width:650px) {
+  .stage { --side:9px; --bar-h:54px; --backdrop:clamp(112px,22dvh,194px); --rack-h:67px; min-height:445px }
+  .stage .game-header { padding-inline:15px }
+  .stage .brand { text-shadow:0 0 6px var(--paper) }
+  .stage .scenery-tools { top:calc(var(--backdrop) - 43px) }
+  .stage .scenery-tools button { min-width:32px; width:32px; min-height:32px; height:32px }
+  .stage .scenery-tools svg { width:16px }
+  .stage .top-tools button { min-width:34px; min-height:34px }
+  .stage-bg img { height:calc(var(--backdrop) + 12vh) }
+  .stage.person-view .stage-bg img { object-position:var(--face) 14% }
+  .stage.art-view .stage-bg img { object-fit:contain }
+  .stage-layout { padding-bottom:max(2px,env(safe-area-inset-bottom)) }
+  .stage .book-rack button,.stage .season-control button { gap:4px; font-size:14px; letter-spacing:0 }
+  .page-heading { padding:5px 9px; gap:3px }
+  .page-place { font-size:16px; gap:4px; letter-spacing:.03em }
+  .page-place svg:first-child { display:none }
+  .page-heading .icon-button { min-width:30px; min-height:34px }
+  .page-date { font-size:12px; margin-right:3px; line-height:1.4 }
+  .page-heading .icon-button svg { width:16px }
+  .leaf-scroll { padding: 12px 15px 3px }
+  .verse { font-size:17px; line-height:1.92; letter-spacing:.02em }
+  .node-user { padding-left:12px }
+  .node-tools {gap:0}
+  .node-tools button { min-width:31px; font-size:13px }
+  .composer { padding:4px 9px 9px }
+  .composer-tools { gap:3px 3px; padding-bottom:4px }
+  .composer-tools button { font-size:13px; padding:4px; gap:4px; letter-spacing:0 }
+  .composer-tools button svg { width:14px; height:14px }
+  .composer-tools button.suggest-trigger svg:last-child { display:none }
+  .inkwell { padding: 7px; gap:6px }
+  .inkwell textarea { min-height:43px; font-size:16px; line-height:1.5; padding:0 2px; max-height:13dvh }
+  .inkwell .primary { min-height:40px; padding:7px 10px; font-size:15px; gap:5px }
+  .return-icon {display:none}
+  .daily-actions { position:static }
+  .send-failure { font-size:13px; max-height:98px; gap:0 }
+}
+@media (max-width:370px) {
+  .stage .book-rack button,.stage .season-control button { font-size:13px }
+  .composer-tools .config-link svg,.composer-tools .suggest-trigger svg { display:none }
+  .stage .brand { font-size:23px }
+}
+@media (max-height:610px) and (max-width:980px) {
+  .stage {--bar-h:50px; --backdrop:55px; --rack-h:58px; min-height:360px}
+  .stage .scenery-tools {display:none}
+  .stage .page-heading {padding-block:2px}
+  .stage .composer {padding-block:1px 5px}
+  .stage .book-rack button,.stage .season-control button {gap:1px; min-height:45px; font-size:13px}
+  .stage .inkwell textarea {min-height:34px}
+}

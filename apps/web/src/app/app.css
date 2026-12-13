@@ -1,0 +1,13 @@
+.first-load { display:grid; place-items:center; min-height:calc(100dvh - var(--bar-h)); background:linear-gradient(0deg,#fcf6e59e,#faf6ed 93%), url('/art/gu_yanran.webp') center /cover }
+.first-load .busy,.first-load .failure { background:var(--paper); margin:18px; border-radius:9px; box-shadow:0 8px 26px #382d1b1c; padding:24px; min-height:0 }
+.save-menu li+li { border-top:1px solid var(--line) }
+.save-menu button { display:flex; align-items:center; padding:18px 12px; gap:16px; width:100%; text-align:left; color:var(--jade) }
+.save-menu div { flex:1; min-width:0; overflow-wrap:anywhere }
+.save-menu strong { font-size:20px; color:var(--deep) }
+.save-menu small { display:block; margin-top:5px; font:14px/1.45 var(--sans); color:var(--muted) }
+.save-menu button:hover { background:#e9eee3 }
+.save-mark { font-size:15px; color:var(--cinnabar); padding:7px 3px; border:1px solid; border-radius:3px; writing-mode:vertical-rl; letter-spacing:.14em }
+.empty-saves { display:grid; justify-items:center; text-align:center; gap:24px; padding-block:40px }
+.cold-start { padding: 22px; background:var(--paper); text-align:center; border:1px solid var(--line); border-radius:8px; margin:24px }
+.cold-start .busy { box-shadow:none; min-height:auto; padding:0; margin:0 0 12px }
+.cold-start p { font:15px/1.8 var(--sans); color:var(--muted); margin-bottom:20px }

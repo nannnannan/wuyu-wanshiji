@@ -1,0 +1,101 @@
+.creation {
+  margin: 0 auto;
+  display:grid; grid-template-columns:.92fr 1.08fr;
+  padding: 0 clamp(24px,5vw,104px) clamp(22px,5vh,72px);
+  max-width:1740px; height:calc(100dvh - var(--bar-h)); min-height:565px;
+  animation:lift .45s var(--ease);
+}
+.creation-visual { position:relative; overflow:hidden; min-height:0; border-radius:10px 0 0 10px; background:var(--deep) }
+.creation-visual img {
+  height:100%; width:100%; object-fit:cover; object-position:var(--focal) 37%;
+  position:absolute; inset:0; animation:emerge .5s ease-out
+}
+.creation-caption {
+  position:absolute; inset:0; display:flex; flex-direction:column; justify-content:end; color:#fff9e8;
+  padding:clamp(28px,3vw,64px); background:linear-gradient(0deg, #0a211ff5,#122e29ac 24%,transparent 55%);
+  text-shadow:0 1px 7px #101d1b80;
+}
+.creation-caption::before { content:""; position:absolute; inset:11px; border:1px solid #fce6ac9e; border-radius:4px }
+.creation-caption div { display:flex; align-items:center; gap:8px; font:600 16px/1.7 var(--serif); letter-spacing:.12em; color:#fae4b7 }
+.creation-caption h1 { margin: .65rem 0 .9rem; font:400 clamp(34px,3.5vw,62px)/1.1 var(--brush); letter-spacing:.04em }
+.creation-caption p { font:500 clamp(16px,1.2vw,22px)/1.9 var(--serif); max-width:34em; text-wrap:pretty }
+.scroll-form {
+  min-height:0; min-width:0; display:flex; flex-direction:column; --gutter:clamp(24px,3.2vw,62px);
+  background:var(--paper-shade),#fffcf4; border:1px solid var(--line);
+  border-radius:0 10px 10px 0; box-shadow: 0 22px 50px #372b1411;
+}
+.form-head,.creation-foot>div:last-child { display:flex; align-items:center; justify-content:space-between; gap:10px }
+.form-head { padding:clamp(8px,1.6vh,20px) calc(var(--gutter) - 9px); border-bottom:1px solid var(--line) }
+.form-head h2 { font:400 clamp(31px,2.7vw,46px) var(--brush); letter-spacing:.17em; color:var(--deep) }
+.form-head button { font-size:16px }
+.form-scroll { padding:clamp(14px,2vh,32px) var(--gutter) 24px; flex:1; overflow:auto; overscroll-behavior-y:contain }
+.creation-fields { display:grid; gap:clamp(15px,2.3vh,32px); padding:0 0 18px; min-width:0 }
+.creation-fields fieldset { min-width:0 }
+.scroll-form legend,.scroll-form label { font:650 17px/1.5 var(--serif); color:var(--deep); letter-spacing:.1em }
+.scroll-form .field { letter-spacing:.025em; color:var(--ink) }
+.name-line { display:flex; align-items:center; gap:20px }
+.name-line label { flex:none }
+.name-input { display:flex; align-items:center; flex:1; min-width:0; position:relative }
+.name-input input { border:0; border-bottom:1px solid #baaa88; padding:6px 44px 7px 8px; background:transparent; border-radius:0; font:600 22px var(--serif); letter-spacing:.15em }
+.name-input button { position:absolute; right:1px }
+.solo-location { display:grid; grid-template-columns:1fr 1.6fr; gap:14px }
+.solo-location label { min-width:0 }
+.scroll-form label .field { margin-top:6px }
+.choice-set { display:flex; gap:8px; margin-top:9px; flex-wrap:wrap }
+.choice-set button { color:var(--ink); background:#fffcf4; border:1px solid #cdbfa8; border-radius:4px; min-height:42px;
+  padding:7px 11px; font: 550 15px/1.5 var(--serif); flex:1 1 auto }
+.choice-set button:hover { border-color:#81a79c }
+.choice-set [aria-pressed=true] { background:#e3efe7; border-color:var(--jade); color:#145649; font-weight:700; box-shadow:inset 0 -2px 0 var(--jade) }
+.field-note,.model-tip { font:14px/1.65 var(--sans); color:var(--muted); letter-spacing:.02em }
+.field-note { margin-top:7px }
+.creation-more { border-block:1px solid var(--line) }
+.creation-more summary { cursor:pointer; list-style:none; color:var(--jade); display:flex; align-items:center; gap:9px; min-height:46px; font-weight:600 }
+.creation-more summary svg:last-child { margin-left:auto; transition:transform .2s }
+.creation-more[open] summary svg:last-child { transform:rotate(180deg) }
+.creation-more label { display:block; margin-block:10px 18px; font-size:15px }
+.form-modes { display:grid; grid-template-columns:auto auto; gap:4px 14px; align-items:center; color:var(--deep) }
+.form-modes select { cursor:pointer; font:650 15px/1.4 var(--serif); min-height:33px; background:transparent; letter-spacing:.04em; padding:0 2px; border-bottom:1px solid var(--line) }
+.form-modes small,.form-modes .quiet { grid-column:1/-1; font:13px/1.7 var(--sans); color:var(--muted) }
+.model-tip { margin-bottom:9px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; color:var(--cinnabar) }
+.creation-foot { padding:clamp(13px,2vh,24px) var(--gutter); border-top:1px solid var(--line); box-shadow:0 -6px 26px #321d0905 }
+.creation-foot .failure { margin-bottom:12px; padding:8px 12px; font-size:14px }
+.creation-foot .lacquer { min-width:175px; height:50px }
+@media (max-width:1050px) {
+  .creation { grid-template-columns: .7fr 1fr; padding-inline:24px }
+  .scroll-form { --gutter:24px }
+}
+@media (max-width:790px) {
+  .creation { display:block; height:auto; padding:0 12px max(15px,env(safe-area-inset-bottom)) }
+  .creation-visual { height:clamp(180px,28svh,300px); border-radius:9px 9px 0 0 }
+  .creation-visual img { object-position:var(--focal) 25% }
+  .creation-caption { padding:20px; background:linear-gradient(0deg,#152822c9,transparent 70%) }
+  .creation-caption h1 { font-size:30px; margin:5px 0 0 }
+  .creation-caption div { font-size:14px }
+  .creation-caption p { display:none }
+  .scroll-form { --gutter:17px; border-radius:0 0 9px 9px }
+  .form-scroll { overflow:visible }
+  .form-head h2 { font-size:28px }
+  .form-head button { font-size:14px; padding-inline:6px }
+  .form-head { gap:4px }
+  .solo-location { gap:8px }
+  .choice-set { gap:6px }
+  .choice-set button { padding:7px 9px }
+  .creation-foot { position:sticky; bottom:0; background:var(--paper); z-index:2; padding-bottom:max(12px,env(safe-area-inset-bottom)) }
+  .creation-foot .lacquer { min-width:145px; font-size:16px; gap:8px; padding-inline:12px }
+  .form-modes { gap:4px 6px }
+  .form-modes select { font-size:14px; letter-spacing:0; padding:0 }
+}
+@media (max-width:410px) {
+  .creation-foot { padding-inline:10px }
+  .creation-foot .lacquer { font-size:15px; min-width:120px; gap:5px; padding-inline:9px }
+  .form-modes small { font-size:12px }
+}
+@media (max-width:370px) {
+  .form-head h2 { font-size:23px }
+  .solo-location { grid-template-columns:1fr }
+  .creation-foot>div:last-child { gap:4px }
+  .form-modes select { font-size:13px }
+  .creation-foot .lacquer { min-width:100px; padding-inline:12px }
+  .creation-foot .lacquer svg,.creation-foot .lacquer-ornament { display:none }
+  .scroll-form { --gutter:13px }
+}

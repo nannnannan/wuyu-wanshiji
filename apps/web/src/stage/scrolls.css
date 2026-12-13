@@ -1,0 +1,66 @@
+.profile-scroll,.alter-note,.branch-confirm,.season-page,.inbox { display:grid; gap:20px; overflow-wrap:anywhere; min-width:0 }
+.character-signature { display:flex; align-items:center; gap:18px; padding-bottom:18px; border-bottom:1px solid var(--line); min-width:0 }
+.character-signature>div { flex:1; min-width:0 }
+.surname-tile { width:66px; height:66px; border-radius:50%; flex:none; display:grid; place-items:center; background:linear-gradient(160deg,#527e69,#164e47); color:#ffedbd; font:36px var(--brush); border:1px solid #b3945d; box-shadow:inset 0 0 0 3px #164e47,inset 0 0 0 4px #b3945d }
+.profile-scroll h3,.letter h3 { letter-spacing:.08em; font:700 23px var(--serif); color:var(--deep); margin-bottom:6px }
+.profile-scroll h4 { letter-spacing:.1em; font-size:18px; font-weight:700; color:var(--gold); margin-bottom:10px }
+.profile-scroll .motto { font:23px/1.8 var(--kai) }
+.profile-scroll p { line-height:1.9 }
+.key-lines { display:grid; grid-template-columns:auto 1fr; gap:11px 20px; padding-block:18px; border-block:1px solid var(--line); overflow-wrap:anywhere }
+.key-lines dt { font-weight:650; letter-spacing:.05em; color:var(--deep) }
+.key-lines dd { text-align:right }
+.alter-note blockquote,.branch-confirm blockquote { border-left:2px solid var(--gold); padding:10px 16px; background:#d5c29f26 }
+.alter-note p,.branch-confirm p,.chronicle .muted,.inbox .muted,.key-lines+.muted { font:14px/1.8 var(--sans); color:var(--muted) }
+.branch-tabs,.inbox-head,.season-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap }
+.branch-tabs { padding-bottom:18px; border-bottom:1px solid var(--line); margin-bottom:18px }
+.branch-tabs button { padding:8px 14px }
+.branch-tabs button[aria-pressed=true] { background:var(--jade); color:var(--paper) }
+.branch-row,.bookmark-row,.letter-row { display:flex; gap:14px; align-items:center; padding:14px 4px; border-bottom:1px solid var(--line); width:100% }
+.branch-row>button:first-child { min-width:0; flex:1; text-align:left }
+.branch-row>button:first-child span,.letter-row span:not(.medallion,.surname) { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; width:100% }
+.branch-row small,.letter time,.letter-row time { color:var(--gold); font:14px/1.9 var(--sans) }
+.branch-row button:hover,.bookmark-row:hover,.letter-row:hover { color:var(--jade); background:#e1ebdf88 }
+.branch-list { max-height:52dvh; overflow:auto }
+.branch-confirm { justify-items:start }
+.branch-confirm blockquote { max-height:39dvh; overflow:auto; width:100% }
+.inbox { gap:12px }
+.inbox-head>span { margin-right:auto; color:var(--jade); font-weight:600 }
+.empty-inbox { display:grid; justify-items:center; gap:20px; padding:42px 0; color:var(--muted) }
+.letter { padding-block:14px; border-top:1px solid var(--line) }
+.letter h3 { margin-top:16px }
+.letter p { margin-top:18px }
+.letter-row { text-align:left; --diameter:48px }
+.letter-row>div { min-width:0; flex:1 }
+.letter-row small { color:var(--cinnabar); font:14px var(--sans); margin-left:10px }
+.chronicle details { border-bottom:1px solid var(--line); margin:14px 0 }
+.chronicle summary,.sandbox summary { cursor:pointer; padding:10px; color:var(--deep); font-weight:700 }
+.chronicle p { font-size:16px; line-height:1.94; padding-bottom:15px }
+.chronicle .clue { margin:18px 0 }
+.season-page { justify-items:center; text-align:center }
+.season-wheels,.season-page h3,.season-progress { display:flex; align-items:center; justify-content:center; color:var(--gold) }
+.season-wheels { margin-top:10px; width:100% }
+.season-wheels i { width:12%; height:1px; background:#b59b66; margin:0 11px }
+.season-wheels span { display:grid; place-items:center; font:43px var(--brush); color:var(--deep); width:78px; height:78px; border-radius:50%; border:1px solid #b7a478; box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b7a478 }
+.season-wheels span:last-child { background:#1b554d; color:#ffefca }
+.season-page h3 { font:650 20px/1.6 var(--serif); gap:12px; color:var(--deep) }
+.season-page p { font:16px/1.85 var(--sans); max-width:26em }
+.season-progress { gap:12px; margin:12px 0; font:15px var(--sans) }
+.season-progress progress { height:7px; accent-color:var(--jade) }
+.season-actions { justify-content:center; gap:14px }
+.sandbox { width:100%; border-top:1px solid var(--line); padding-top:12px; text-align:left }
+.sandbox p { margin:0 auto 20px; font-size:14px; color:var(--muted) }
+.sandbox select { width:145px }
+@media (max-width:520px) {
+  .branch-tabs { gap:3px }
+  .branch-tabs button { font-size:14px; padding:6px }
+  .inbox-head .quiet { padding-inline:5px; font-size:14px }
+  .inbox-head>span { width:100% }
+  .character-signature {gap:12px}
+  .character-signature p {font-size:15px}
+  .surname-tile { width:52px; height:52px; font-size:30px }
+  .key-lines { gap:12px; font-size:15px }
+  .season-page p { font-size:15px }
+  .season-wheels span { width:61px; height:61px; font-size:34px }
+  .season-actions { gap:8px }
+  .season-wheels i { width:8% }
+}

@@ -1,0 +1,60 @@
+import { ApiErrorSchema } from '@wuyu/shared';
+
+export class ApiFailure extends Error {
+  readonly status: number;
+  readonly code: string;
+  readonly retryable: boolean;
+
+  constructor(message: string, code: string, status: number, retryable = false) {
+    super(message);
+    this.name = 'ApiFailure';
+    this.status = status;
+    this.code = code;
+    this.retryable = retryable;
+  }
+}
+
+export type RequestOptions = {
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT';
+  body?: unknown;
+  signal?: AbortSignal | undefined;
+};
+
+const offline = '连不上本地服务。请确认服务已启动，再重试。';
+
+/** The local server validates responses with API_CONTRACTS. Do not echo proxy pages or upstream errors. */
+export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if (!path.startsWith('/api/') || /[\\\r\n]/u.test(path)) {
+    throw new ApiFailure('接口地址无效。', 'INVALID_PATH', 0);
+  }
+  const { method = 'GET', body, signal } = options;
+  const timeout = AbortSignal.timeout(method === 'GET' ? 35_000 : 180_000);
+  let reply: Response;
+  let data: unknown;
+  try {
+    reply = await fetch(path, {
+      method,
+      mode: 'same-origin',
+      redirect: 'error',
+      cache: 'no-store',
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
+    });
+    data = await reply.json().catch(() => undefined);
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    if (timeout.aborted) {
+      throw new ApiFailure('等待时间过长，请先刷新查看结果。', 'TIMEOUT', 0, true);
+    }
+    throw new ApiFailure(offline, 'NETWORK', 0, true);
+  }
+  if (!reply.ok || data === undefined) {
+    const result = ApiErrorSchema.safeParse(data);
+    if (result.success) {
+      const { message, code, retryable } = result.data;
+      throw new ApiFailure(message, code, reply.status, retryable);
+    }
+    throw new ApiFailure(offline, 'NO_RESPONSE', reply.status, true);
+  }
+  return data as T;
+}

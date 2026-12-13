@@ -1,0 +1,114 @@
+.entrance { min-height: 100svh; position: relative; background: var(--paper-shade),var(--paper); isolation: isolate }
+.encounter { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar-h)); --hero-left: clamp(54px,8.8vw,215px) }
+.encounter-art, .gold-dust { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
+.encounter-art { background: #faf3e8 }
+.illustration { height: 100%; width: 100%; object-fit: cover; object-position: 53% 30%; animation: emerge .45s ease-out }
+.encounter-art::after {
+  content:""; position:absolute; inset:0;
+  background: linear-gradient(90deg,#fff9ec29 0%,#fff9ee44 30%,transparent 48%),
+    linear-gradient(0deg,#faf6ec 0%,#faf6ebef 7%,#fbf6e98a 14%,transparent 26%);
+}
+.encounter-art:is(.scenery,.cutout)::after {
+  background: linear-gradient(90deg,#faf6eefc 0,#faf6eef8 22%,#faf6eed1 33%,transparent 65%),linear-gradient(0deg,var(--paper),#faf5ebd6 10%,transparent 35%);
+}
+.cutout .illustration { object-fit: contain; object-position: 80% bottom }
+.encounter-main { flex: 1 0 auto; display:flex; align-items:center; padding: 26px 0 4vh var(--hero-left) }
+.encounter-intro {
+  width: clamp(360px,31vw,570px); animation: lift .5s var(--ease) both;
+  text-shadow: 0 0 11px #fffaf2, 0 1px 4px #fff8ee;
+}
+.meets-at { display:flex; align-items:center; gap: 12px; font-weight: 650; font-size: clamp(16px,1.25vw,22px); color: #775329; letter-spacing: .14em }
+.meets-at svg { color: #916c3f; width: 2.1em; height: auto; flex-shrink: 0 }
+.meeting-name { display:flex; align-items:center; gap: 1.2rem; margin: clamp(12px,2vh,23px) 0 14px -5px }
+.meeting-name h1,.brush-title { font: 400 clamp(75px,min(7.7vw,13.5vh),150px)/1.12 var(--brush); color: #182e2b; white-space: nowrap; letter-spacing:.02em }
+.meeting-name h1.long-name { font-size: clamp(48px,4.8vw,80px); white-space:normal }
+.small-seal { display:inline-block; font: 600 clamp(14px,1.15vw,19px)/1 var(--serif); writing-mode: vertical-rl; letter-spacing: .15em;
+  color:#fff9ec; background: #ad412e; padding:.39em .24em .25em; border-radius: 4px 3px 5px 2px; transform: rotate(2deg) translateY(.22em);
+  box-shadow: 0 0 0 1px #fff5dc,0 0 0 2px #ab3e2d; text-shadow:none }
+.epithet { font-weight: 650; letter-spacing: .22em; font-size: clamp(20px,1.6vw,30px); color: var(--deep); line-height: 1.5 }
+.ink-stroke { display:flex; align-items:center; gap: 7px; margin:clamp(13px,2.4vh,30px) 0; color: var(--gold); width: min(84%,360px) }
+.ink-stroke svg { width: 17px; height: 17px }
+.ink-stroke::before, .ink-stroke::after { content:""; height:1px; width: 40px; background: linear-gradient(to right,#b4955d70,#a78041) }
+.ink-stroke::after { flex:1; background:linear-gradient(to right,#a78041, transparent) }
+.encounter-copy { position:relative }
+.spoken, .description { font: clamp(20px,1.67vw,33px)/1.85 var(--kai); letter-spacing:.04em; color: #2a3433; text-wrap: pretty; overflow-wrap:anywhere }
+.spoken { text-indent: -.5em; max-width:21em; text-wrap:balance }
+.description { font: 550 clamp(16px,1.22vw,24px)/1.9 var(--serif) }
+.learn-more { display:inline-flex; align-items:center; gap: 7px; color: #74522b; font: 600 15px var(--serif); letter-spacing:.12em; margin-top: 7px; min-height:38px; padding: 0 2px; text-shadow: inherit }
+.learn-more:hover { color: var(--cinnabar) }
+.meet-actions { display:flex; gap:clamp(21px,2.15vw,44px); margin-top: clamp(23px,4.3vh,58px); align-items:center }
+.meet-actions .lacquer { min-width: clamp(190px,14.5vw,260px); height:clamp(56px,6.8vh,71px); font-size:clamp(19px,1.45vw,25px) }
+.alone { display: inline-flex; align-items:center; gap:7px; padding: 10px 3px; font-size:clamp(16px,1.25vw,21px); font-weight:650; color:#243c38; letter-spacing:.13em; white-space:nowrap; text-shadow:inherit }
+.alone:hover { color:var(--cinnabar) }
+.gold-dust { mask-image: radial-gradient(ellipse 21% 35% at 69% 29%, transparent 60%, #000 100%) }
+.gold-dust i { position: absolute; width:3px; height:3px; border-radius: 50%; background: #fff4be; box-shadow: 0 0 8px 1px #ffe794; animation: drift 9s ease-in infinite }
+.gold-dust i:nth-child(3n) { width: 2px; height:3px }
+@keyframes drift { 0%,100% { opacity:0 } 15%,66% {opacity:.8} from { transform: translate(0,50px) } to { transform:translate(-82px,-45px) } }
+.cast { flex:none; padding:18px var(--side) max(3.4vh,env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:center }
+.cast-inner { display:flex; align-items:center; justify-content:center; gap: clamp(15px,2.1vw,40px); --diameter: clamp(63px,min(5.75vw,9.8vh),110px) }
+.cast-inner::before, .cast-inner::after { content: ""; height: 1px; width: clamp(30px,7vw,180px); background:linear-gradient(90deg,transparent,#ab8b56b0); margin-bottom: 24px }
+.cast-inner::after { transform: rotate(180deg) }
+.cast-strip { display: flex; gap:clamp(18px,2vw,40px) }
+.cast-member { display:flex; flex-direction:column; align-items:center; gap: 10px; min-width:74px; padding:4px 0; position:relative }
+.cast-member .cast-ring {
+  position: relative; display:block; border-radius:50%; border: 1px solid #bcab8c; padding:3px;
+  background:#fffaefed; transition: transform .3s var(--ease),box-shadow .25s ease;
+  box-shadow:0 2px 6px #48352318;
+}
+.cast-member[aria-pressed=true] .cast-ring { border-color: #aa8141; box-shadow: 0 0 0 2px #fffaed,0 0 0 4px #a67f3e,0 3px 15px #9d783946; transform: translateY(-5px) scale(1.06) }
+.cast-member[aria-pressed=true] .cast-ring::before {
+  content: ""; position:absolute; z-index:2; width:11px; height:11px; left:calc(50% - 5.5px); top:-9px; transform:rotate(45deg); border:2px solid #fff9ed; background:#b28d50; box-shadow:0 0 0 1px #9e7945;
+}
+.cast-member:hover .cast-ring { transform:translateY(-6px); border-color:var(--gold) }
+.cast-name { font:600 clamp(15px,1.14vw,20px) var(--serif); color:#44463d; letter-spacing:.12em; text-shadow: 0 0 6px #fff; white-space:nowrap }
+.cast-member[aria-pressed=true] .cast-name { color: #91402c; font-weight: 750 }
+.cast-arrow { width:44px; height:58px; color:#715838; display:grid; place-items:center; margin-top:-26px; position:relative }
+.cast-arrow::before {
+  content:""; position:absolute; inset:auto; width:30px; height:30px;
+  border:1px solid #bba17196; transform:rotate(45deg); border-radius: 2px;
+  background:#fff9ec71; z-index:-1;
+}
+.cast-arrow:hover::before { background:#fffbef; border-color:var(--gold) }
+.cast-arrow svg { width:20px }
+.cast-divider { width:1px; height:70px; background: linear-gradient(transparent,#a1804c,transparent); margin-top:-18px }
+.register-button { font-weight:650; font-size:16px; color: var(--deep); letter-spacing:.1em; display:grid; justify-items:center; gap:9px; min-height:58px; margin-top:-16px; padding:8px 0 }
+.register-button svg { width:31px; height:31px; stroke-width:1.4 }
+.register-button:hover { color: var(--cinnabar) }
+@media (min-aspect-ratio: 2/1) and (min-width: 1100px) {
+  .illustration {object-position: 50% 33%}
+  .encounter-main {padding: 15px 0 15px 8vw}
+  .encounter-intro { width: 35vw }
+  .meeting-name { margin-block:10px }
+  .ink-stroke { margin:10px 0 }
+  .meet-actions {margin-top:15px}
+}
+@media (max-width: 1150px) {
+  .cast-inner::before, .cast-inner::after { display:none }
+  .encounter { --hero-left: 6.5vw }
+  .cast-inner { gap: 14px }
+  .illustration { object-position: calc(var(--eye) - 4%) 30% }
+  .cast-strip { gap: 14px }
+}
+@media (max-height: 800px) and (min-width: 761px) {
+  .encounter-main { padding-block:10px 20px }
+  .meeting-name {margin-block: 8px}
+  .ink-stroke { margin-block: 12px }
+  .meet-actions {margin-top:17px}
+  .cast {padding-bottom:16px}
+  .cast-inner { --diameter: 59px }
+  .cast-member { gap:7px }
+  .spoken { font-size: 21px; line-height:1.65 }
+}
+@media (min-width:761px) and (max-aspect-ratio: 6/5) {
+  .encounter-art .illustration { object-position:calc(var(--eye) - 5%) 30% }
+  .encounter-art::after { background:linear-gradient(90deg,#faf6eef7,#fbf5e9c7 34%,transparent 61%),linear-gradient(to top, var(--paper) 0%,#faf6eace 12%,transparent 32%) }
+}
+@media (max-width: 940px) {
+  .cast-strip { gap:8px }
+  .cast-inner { --diameter: 55px; gap: 7px }
+  .encounter-main { padding-left:5vw }
+  .encounter-intro {width:min(44vw,370px)}
+  .encounter-art::after { background:linear-gradient(90deg,#faf6eede,#fbf5e9b8 33%,transparent 62%),linear-gradient(to top, var(--paper) 0%,#faf6eac2 12%,transparent 33%) }
+  .encounter .lacquer { min-width:158px; padding-inline:13px; font-size:17px }
+  .meet-actions {gap:14px}
+}

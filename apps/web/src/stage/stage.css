@@ -1,0 +1,102 @@
+.stage {
+  --bar-h: clamp(74px,9vh,110px);
+  --side: clamp(24px,4vw,100px);
+  --desk: #fffbf1ed; --leaf: #faf6ec; --hairline: #aa915f56; --reading: #212e2b;
+  position:relative; isolation:isolate; height:100dvh; min-height:500px;
+  display:grid; grid-template-rows:auto minmax(0,1fr); grid-template-columns:minmax(0,1fr); overflow:hidden;
+  background:#f2eadb;
+}
+.stage-bg { position:absolute; inset:0; overflow:hidden; z-index:-1 }
+.stage-bg img { width:100%; height:100%; object-fit:cover; object-position: 60% 25%; animation:emerge .55s ease-out }
+.stage.person-view .stage-bg img { object-position:calc(var(--face) - 12%) 23% }
+.stage-bg img.custom { object-position:85% bottom; object-fit:contain }
+.stage-bg::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(108deg,#17312b66,transparent 68%), linear-gradient(0deg,#091f1c99,transparent 31%),
+    linear-gradient(180deg,#081c174f,transparent 20%);
+}
+.stage:not(.person-view) .brand { color:#fff8e6; text-shadow:0 2px 7px #122e2e80 }
+.stage.person-view .stage-bg::after { background:linear-gradient(90deg,#eee7d47a,transparent 62%),
+   linear-gradient(0deg,#0d292980 0%,transparent 34%) }
+.stage-layout { min-height:0; min-width:0; display:grid; grid-template-columns: min(55vw,1010px) minmax(0,1fr); padding: 0 var(--side) max(3.7vh,24px); gap:16px }
+.reading-desk {
+  position:relative; min-height:0; min-width:0; color:var(--reading);
+  display:flex; flex-direction:column; border-radius:8px;
+  background:linear-gradient(130deg,var(--desk),var(--leaf)),url('/paper.svg');
+  border:1px solid #b69d738c; box-shadow:0 12px 45px #2a2b1c1c,inset 0 0 0 5px var(--leaf),inset 0 0 0 6px var(--hairline);
+  backdrop-filter:blur(10px); padding:6px; overflow:hidden;
+  animation:lift .45s var(--ease);
+}
+.page-heading { display:flex; align-items:center; padding: 14px clamp(16px,1.7vw,34px); gap:9px; border-bottom:1px solid var(--hairline); flex-shrink:0; color:var(--deep) }
+.page-place { display:flex; align-items:center; gap:10px; text-align:left; font-size:clamp(18px,1.4vw,24px); letter-spacing:.09em; font-weight:700; line-height:1.5; min-width:0 }
+.page-place span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.page-place:hover { color:var(--jade) }
+.page-place svg { color:var(--gold) }
+.page-date { margin-left:auto; margin-right:1rem; font-size:clamp(13px,1.05vw,17px); flex:none; color:var(--muted) }
+.page-date span+span { border-left: 1px solid var(--line); margin-left:1em; padding-left:1em }
+.page-heading .icon-button { min-width:34px; min-height:34px; border:none; background:none; box-shadow:none; color:var(--muted) }
+.page-heading .icon-button svg {width:18px; height:18px}
+.page-heading .icon-button:hover:enabled { color:var(--jade); box-shadow:none; background:#afc7b634 }
+.side-scroll { display:flex; position:relative; min-height:0; gap:10px; justify-content:center; align-items:flex-end; flex-direction:column }
+.book-rack,.season-control,.scenery-tools { display:flex; align-items:flex-end; text-align:right }
+.book-rack,.season-control { flex-direction:column }
+.book-rack { gap:clamp(10px,1.7vh,24px); margin-bottom:8vh }
+.book-rack button,.season-control button {
+  display:flex; gap:12px; align-items:center; justify-content:center;
+  padding:13px 19px; border:1px solid #cbb488b0; border-radius:5px;
+  background:#fff9ebed; color:var(--deep); min-width:154px;
+  box-shadow:0 3px 12px #182a2625,inset 0 0 0 3px #fff6e6,inset 0 0 0 4px #c5af7d6b;
+  backdrop-filter:blur(8px); position:relative; font-size:17px; font-weight:650; letter-spacing:.09em;
+}
+.book-rack .self { display:grid; grid-template-columns:auto 1fr; gap:3px 10px; padding-inline:15px }
+.book-rack .self small { grid-column:1/-1; font:13px/1.5 var(--serif); letter-spacing:.04em; text-align:center; color:var(--muted) }
+.book-rack button svg { color:var(--gold); width:22px; height:22px }
+.book-rack button em { display:grid; place-items:center; position:absolute; top:-7px; right:-7px; min-width:23px; padding:0 4px; height:23px; border-radius:20px; color:#fff8ed; background:var(--cinnabar); font:600 13px var(--sans); border:1px solid #f4dfbf }
+.book-rack button:hover,.season-control button:hover { transform:translateX(-5px); background:#fffdf5 }
+.season-control { position:absolute; bottom:0; gap:12px; right:0 }
+.season-control>div { font-size:15px; color:white; text-shadow:0 1px 8px #0a2220,0 0 4px #10211e; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; max-width:24vw }
+.season-control button { background:#184b43f7; border-color:#d8bd88; color:#fff4d8; min-width:196px; height:58px; box-shadow: 0 7px 19px #152d2736,inset 0 0 0 3px #194841,inset 0 0 0 4px #c4af7d; font-size:19px }
+.season-control button:hover { background:#246458 }
+.scenery-tools { position:absolute; top:0; right:0; gap:12px }
+.scenery-tools .icon-button { width:38px; height:38px; min-width:38px; min-height:38px }
+.scenery-tools svg { width:18px; height:18px }
+.stage.art-view { display:block }
+.stage.art-view .stage-bg::after { display:none }
+.stage.art-view .stage-bg img { object-position:var(--face) 28%; object-fit:contain; background:#172724 }
+.leave-art { position:absolute; bottom:6vh; right:var(--side); backdrop-filter:blur(5px) }
+.stage.night { background:#081715 }
+.night .reading-desk {
+  --desk: #172925f7; --leaf: #182a27; --reading:#ece7d7; --ink: #ece7d7; --muted:#c0bcae;
+  --deep:#f5e8c9; --jade:#aad8c6; --gold:#d8b87b; --cinnabar:#f2aa90;
+  --line:#526359; --hairline: #c8b38044;
+  color-scheme:dark;
+}
+.night:not(.art-view) .stage-bg { filter:brightness(.63) saturate(.75) }
+.night .brand { color:var(--paper); text-shadow:0 1px 3px #10221b }
+.night .book-rack button,.night .top-tools button,.night .scenery-tools button {
+  background:#1b302efa; color:#f6eddb; border-color:#b89b62aa;
+  box-shadow:0 2px 8px #061e1d22,inset 0 0 0 3px #17312b,inset 0 0 0 4px #ab915770;
+}
+.night .book-rack button svg,.night .book-rack .self small { color:#dac69d }
+.night .book-rack button:hover,.night .top-tools button:hover,.night .scenery-tools button:hover { background:#274942; color:var(--paper) }
+.night .reading-desk .primary { background:#27594f; color:var(--paper) }
+.night .reading-desk .secondary { background:#263b36; color:var(--paper) }
+@media (min-width:1900px) {
+  .stage { --side: min(12vw,calc((100vw - 1700px)/2)) }
+}
+@media (max-width:1200px) {
+  .stage { --side:28px }
+  .stage-layout { grid-template-columns:57vw 1fr }
+  .page-date { display:grid; margin-right:0; line-height:1.6; font-size:13px }
+  .page-date span+span { margin:0; padding:0; border:0 }
+  .page-heading {padding-block:8px}
+  .book-rack { gap:10px }
+  .book-rack button { font-size:16px; min-width:140px }
+}
+@media (max-height:690px) and (min-width:981px) {
+  .stage {--bar-h:60px; min-height:520px}
+  .stage-layout {padding-bottom:14px}
+  .book-rack button,.season-control button { padding-block:8px; min-height:39px }
+  .book-rack { gap:9px }
+  .page-heading {padding-block:6px}
+}
