@@ -1,10 +1,33 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 最后更新：2026-12-09（**V2.5［全角色独立 API/模型路由配置接口 + `save-v6` `dynamic_lore` 异步 4,096 维向量化与语义召回］与 V2.6［开场「我」角色定位系统（5 定位 × 4 域 × 3 心性 / 16 处真实暖场城池 / `curated` & `llm` 双模式）+ `/debug`「入世定位开场」试玩面板］全线落地［提交 `e6ad8e4`］，整仓 61/61 文件 / 778/778 测试 + `typecheck` + `lint:deps` 100% 全绿；叠加 21,402 条 795 星簇纵切精修满血真库，已就绪本地 `/debug` 真机试玩**）  
-> 当前版本：`v0.1.2-dev`（**M1–M4 + M0 全量 24 批 `21,402` 条内容工程 + 795 星簇纵切互文精修封箱 + V2.5 角色路由与动态词条向量化 + V2.6 角色定位开场系统**）  
-> 当前状态：`automated-evidence`（所有后端与词条工程均已落盘本地提交并通过全套 G1–G8 与 778/778 自动化回归；尚未签 `driver-accepted`，当前开启本地 `/debug` 供驾驶员真机实玩验收）
+> 最后更新 2026-12-12。BP-03 独立前端已有本机试玩版。根目录运行 `pnpm dev` 后打开 [五域万世纪](http://127.0.0.1:5173/)，使用说明见 [README](./README.md)。
+> 当前版本 `v0.1.3-dev`，在工作区 V2.6.1 后端和 21,402 条世界库基础上实现。以 `API_CONTRACTS` 实数为准，共 42 条。
+> 证据状态 `automated-evidence`，本机浏览器预览已过。未运行付费模型，未提交、推送或发布，仍待整机和驾驶员验收。
 
 ---
+
+## BP-03 当前工作
+
+2026-12-12 驾驶员要求接手并启动前端。沿用已审定的独立应用设计，在本索引内执行 BP-03，不增设平行蓝图。输入为现有 42 条共享接口、开场选项、公开世界资料与本地画稿。只改 `apps/web`、前端依赖与工作区入口、前端验证和已有交接文档。保留后端、正典、用户存档和原图，不改全局环境，不提交、推送或发布。
+
+### 当前可试玩范围
+
+- 默认从初见名册进入。完整世界库返回 298 位女主、四域 16 个独行地点、五种来处与三条道途。20 位精选各有独立人物画，其他人物取地点或地域图。共索引 303 张已有 JPG 场景，原图保留。首屏实测只请求 6 幅人物画、印章和纸纹。默认本地开场，主笔即兴另选。
+- 正文按当前分支显示，首屏最多 48 段，可分批向前查找。支持连续出字、断线续读、停笔、重试、换稿后选用、续写、编辑、隐藏与恢复、分支和书签。输入框里的草稿按当前浏览器标签页及存档暂存。失败的开场重试先核对已有正文。
+- 道果心境读存档状态。舆图点选、放大、查公开资料；人物只显示初见公开资料。天机录按已载入的分支分季整理亲历，另列已知机缘。传音收件箱只记当前浏览器收到的实时消息。渡季先确认，再跟踪进度，最终按重新读取的存档时钟判定成功。沙盒可双向拨时。
+- 可配置 OpenAI 兼容、Gemini、Anthropic 通道，默认模型、4 组和 21 角色，以及检索和运行参数。界面不回显服务端密钥。音频在浏览器内合成，需用户主动开启。美术判断和参考出处见 [总设计案](./总设计案.md)。
+
+### 本轮验证记录
+
+- 本轮交付时在本机回环地址启动页面 5173 和原服务 3721，未设开机自启。通过页面代理读取 `/api/health` 和 `/api/opening/options`，健康检查正常，298 人、20 精选、4 个开局地域。本机 Chromium 从该入口实际打开名册和北海舆图，只发 GET 请求，没有向外部服务发请求，也没有写正式档。首次加载截图见 [本机首页](./out/frontend-qa/live-front.jpg)。服务结束后在根目录重新运行 `pnpm dev`。
+- **最终整仓回归**用 `pnpm test --maxWorkers=1`，69 个文件、846 项全过，耗时 242.29 秒，日志为 `out/frontend-qa/final-regression.log`。长记忆和混合检索的第 95 百分位分别为 5.163 与 4.487 毫秒。收尾重新运行前端 64 项、类型、依赖与构建，均通过。
+- 补测隔离时钟。正式模式同一天第二次渡季在 03:59:55 被锁，到 04:00:01 能进入下一季，刷新后仍在新一季，见 `out/frontend-qa/day.log`。仅改变临时测试进程的时钟，未改操作系统时间。此项不能替代真实跨日游玩。
+- [本机预览图](./out/前端预览/) 包含初见、名册、入世帖、桌面主舞台、舆图、北海独行和手机画面等。图中均为隔离环境的试玩档。画面、音乐、真机触控及真实模型文本质量仍由驾驶员验收。
+- 项目根目录 `pnpm typecheck`、`pnpm lint:deps`（256 模块、1,312 条依赖，无违规）、`pnpm build:web`、`pnpm test apps/web --maxWorkers=1`（7 文件、64 项）通过。首轮整仓回归中，后端长记忆与混合检索的第 95 百分位分别为 8.333 和 5.829 毫秒，超过 8 和 5 毫秒门槛。原样单独复跑两文件 22 项通过，分别为 5.167 和 4.846 毫秒。未改测试或性能门槛。
+- 本机 Chromium 对初见、名册、入世帖和正文各测 18 个窗口尺寸（320 至 2560 像素），北海长地名撑开小屏的问题修复后 72 组均未发现横向溢出。模型设置另测 72 组布局，并在隔离配置中逐项保存、复读 4 组与 21 个角色。实测全屏、乐音启停、音量、五域分区点击、白虹城资料、顾烟岚公开资料和夜读。
+- 在项目内的世界库副本使用真实本机 HTTP 服务、SQLite 和流式传输。模型、提案和来信为离线测试替身，测试启动时另行注入在线状态。浏览器实测 12 轮对话，第二轮输出中刷新，12 次发言仅 12 次提交。另测拒绝直接筑基、换稿选用、续写、编辑分支、恢复隐藏、书签、主动停笔、春到夏后读取未读玉简、当日再渡季被锁、沙盒往返拨时。400 节点页面样本可追加历史且打字不改动旧段落。模拟开场已写入但返回丢失，重试没有重复提交。
+- 本地证据在 `out/frontend-qa/`，包括 `layout.log`、`pictures.log`、`flow.log`、`exercise.log`、`conversation.log`、`recovery.log`、`long.log` 和对应截图。测试主动注入的 503 见 `recovery.log`。这些均为本机输出，不随源码发布。
+- 开工检查使用本机权威插件目录，资料库快照 `2026-08-18`，路线 `orchestrate-project-blueprint`、`shadcn-tailwind-ui`、`rewrite-natural-prose`。已对照 ST-A0、ST-C3、ST-D7 和前端质量规范。无额外目录候选，未引入酒馆卡流程。
 
 ## 当前权威
 
@@ -63,6 +86,21 @@
 ---
 
 ## 最近证据
+
+- **2026-12-13 · 二轮全库正交跨星簇大网精修（R2，全员 `Gemini 4 Hydrogen XHigh` / 585 正交超级簇 / 20,500 条可编辑词条全覆）完成封箱（严守前端 `apps/web/` 零触碰隔离，`B20_npc_core` 640 人 100% 物理冻结，未提交/推送）**：
+  - **正交跨簇编排与精修规模**：`r2-architect` 构建 585 个正交超级簇（平均每簇横跨 29.85 个一轮星簇、把 44.63% 同域跨簇边与 49.96% 未兑现反向边直接拉进同簇、839/839 一轮孤岛 100% 覆盖），11 路 `Gemini 4 Hydrogen (XHigh)` 制片军团 + 4× 精简两读简报管线（`briefs/*.md` 均值 75.5 KB）跑通 **585 / 585** `strict_r2_polish` 哈希验真（20,448 条正文精修、21,670 条关系注记升级、`+5,640` 条新跨簇关系，`assignedWeaveTargetHitRate` 均值 **99.72%**）。
+  - **三代连贯性遥测对比（初稿 → 一轮 R1 → 二轮 R2）**：
+    - 可编辑词条零邻居正文孤岛：`1,981 (9.37%)` → `839 (3.97%)` → **`0 / 20,500 (0.00%)`**（全库 21,140 条仅余 5 条只读冻结 `B20`，降幅 99.4%）；全库 `>=2` 邻居正文提及率 **`98.91%`**、`>=3` 邻居提及率 **`82.58%`**；
+    - 关系正向互提（`src→dst`）：`68.72%` → `77.36%` → **`88.88%`**（66,012 / 74,269）；
+    - 关系反向互提（`dst→src`）：`2.55%` → `25.99%` → **`56.17%`**（41,718 / 74,269，较初稿 **22.0×**）；
+    - 关系双向互提（`src↔dst`）：`1.19%` → `22.52%` → **`50.94%`**（37,830 / 74,269，较初稿 **42.8×**）；
+    - 任意单向覆写（`eitherDir`）：**`94.01%`**（70,530 / 75,027）；同城跨品类互提 `19.89%` → `33.17%` → **`35.01%`**；
+    - `B07→B20` 提及率 `16.74%` → `83.03%` → **`95.02%`**（420/442）、`B11→B20` `41.01%` → `89.04%` → **`98.31%`**（350/356）、`B21→B20` **`99.28%`**、`B22→B20` **`99.91%`**，丰富注记（`>=12` 字）**`98.74%`**。
+  - **终版全门禁与真机向量验证**：对 6 对边缘 G8.2 撞线词条（`0.8810–0.8878`）做手术级差异化改写、并对 17 条第 5 节为 9–10 句的 `B21` 原型人物无损并句收口至 `<=8` 句后，终版全绿通过：`pnpm lore:index --check`（21,402 条 / 24 批 / 262 槽位）、`validate_canon.mjs`（0 错 0 警）、**G1–G6（0 报错，`fts_p95 = 5.12 ms`）**、**G7 `--strict`（0 违规，75,027 条关系，0 野生谓词，0 孤岛，平均度 `7.0623`）**、`pnpm world:build`（0 警告，`loreRevision = 30`）、`pnpm world:embed --dim 4096 --no-send-dim`（`21,402 / 21,402`，`remainingPending = 0`，V2.4 跨品类向量桥增至 **36,381** 条）、**G8（G8.1=0 / G8.2=0 扫遍 13,767,195 对 4,096 维且 `b20FemaleMaxCosine = 0.839` / G8.3=0）**、`vitest` 核心人设/向量混合检索（2 文件 26/26 全绿，`B20` 640/640 + `B21` 2,450/2,450 零回退、`activation_p95 = 2.905 ms`），实测 6 问零关键词真机 4,096 维召回 `0/964` 秘辛泄露。
+- **2026-12-09 · 后端 V2.6.1 新手零门槛「选女主初见开场」与 `/debug` 三步卡片界面落地（`Gemini 4 Carbon High` 主责，62/62 文件 / 782/782 测试全绿，待本地提交）**：
+  - **真库 298 位凡域女主直连与防剧透守卫**（[opening.ts](./packages/shared/src/opening.ts)、[domain/opening/index.ts](./apps/server/src/domain/opening/index.ts)）：`CharacterDraftSchema` 新增可选 `openingHeroineId`，`GET /api/opening/options` 动态返回全凡域 **298 位**初阶可遇女性 `npc_core`（东苍 78 / 西荒 78 / 南蛮 73 / 北海 69），置顶 **20 位**四域精选推荐；298/298 位均解析至真实 `location_city` 并通过 `PersonaSlicer` 第一阶段公开投影与 `replayLeakGuard`（**0 密档 / 0 二三阶段 / 0 早亲密 / 0 破折号 / 0 禁词 / 0 括号动作**）。
+  - **女主初见场景联动与破冰回复**（[engine/index.ts](./apps/server/src/engine/index.ts)、[ledger-writer.ts](./apps/server/src/engine/ledger-writer.ts)）：选定女主建档后自动对齐她的城池并将其写入 `initial.scene.presentNpcIds`，生成四段式互动开场白（以她的地道第一句台词收尾，`curated` / `llm` 双模式）并返回 **3 条 `suggestedReplies`** 破冰快捷回复（保留「独自入世」兼容）。
+  - **`/debug` 界面与全量验真**（[debug/index.ts](./apps/server/src/api/debug/index.ts)）：重构为「第一步选女主卡片（四域筛选/搜索/换一批/独自入世）→ 第二步 5 胶囊定位 + 天机一签 → 折叠进阶设定 → 破冰快捷回复气泡」；通过 `pnpm typecheck` 0 错、`pnpm lint:deps`（196 模块 / 1,145 依赖）0 违规、`pnpm test --maxWorkers=4` **62/62 文件 / 782/782 测试全绿**（含新增 [v26-opening-heroine.test.ts](./tests/v26-opening-heroine.test.ts)），并在本机浏览器打开 `http://127.0.0.1:3721/debug` 实看截图确认 0 报错加载。
 
 - **2026-12-07 · 后端 V2.5（全角色独立 API 路由 + `dynamic_lore` 异步 4,096 维向量化）与 V2.6（开场「我」角色定位系统 + `/debug` 试玩面板）落地与 778/778 全绿验收（`Gemini 4 Carbon High` 主责，本地提交 `e6ad8e4`）**：
   - **V2.5-A · 全并发角色独立 API / 模型配置接口闭环**（[settings.ts](./apps/server/src/api/http/settings.ts)、[api.ts](./packages/shared/src/api.ts)）：新增 `GET / PATCH / PUT /api/settings/role-routing`、`PATCH /api/settings/role-routing/:target`、`POST /api/settings/role-routing/validate`、`POST /api/settings/role-routing/reset`，覆盖全部 21 个并发角色、4 个角色家族及 `embedding / reranker`（兼容友好别名），`GET` 严格脱敏不回传 `apiKey`，支持原子写回 `data/config.json` 与 `ModelRouter` 热重载。
@@ -274,23 +312,40 @@
 
 ---
 
+## BP-03 前端对接清单
+
+> 后端已完成所有核心接口冻结，前端独立工程 `apps/web` 可直接依赖 `@wuyu/shared` 的 `API_CONTRACTS` 与 Zod Schema（见 [packages/shared/src/api.ts](./packages/shared/src/api.ts)），对接本地服务默认地址 `http://127.0.0.1:3721`（`pnpm dev:server`）。
+
+| 前端模块 | 已就绪后端契约（共 42 条 REST / SSE） | 说明与参考实现 |
+|---|---|---|
+| **1. 入世开场与选女主** | `GET /api/opening/options`、`POST /api/saves`、`POST /api/saves/:id/opening` | 返回 298 位凡域女主（20 精选）、5 定位、4 域 16 城、3 心性与「天机一签」；建档返回开场白 + 3 条 `suggestedReplies`（交互范本见 [debug/index.ts](./apps/server/src/api/debug/index.ts)） |
+| **2. 存档与状态读取** | `GET /api/health`、`GET /api/saves`、`GET /api/saves/:id`、`GET /api/saves/:id/state`、`GET /api/saves/:id/tree` | 完整返回双层时钟、玩家境界/定位/心境、当前城池与在场 NPC、关系阶段、盲盒机缘弧与对话分支树 |
+| **3. 叙事主舞台与分支操作** | `POST /api/saves/:id/turns`、`GET /api/turns/:turnId/stream`（SSE，支持 `Last-Event-ID` 断线续传）、`POST /api/turns/:turnId/abort`、`POST /api/turns/:id/retry`、`POST /api/nodes/:nodeId/{swipe,select,continue,edit,hide}`、`POST /api/saves/:id/branches/switch`、`POST /api/saves/:id/checkpoints` | 完整支持流式出字、中止、失败重试、换稿、续写、编辑、隐藏、分支切换与存档节点书签 |
+| **4. 传音玉简与全局实时流** | `GET /api/events`（SSE：`jade` 传音玉简、`job_progress` 后台/季度进度、`lore_revision` 世界库修订、`state_updated` 异步落账通知） | 驱动后台核心 NPC 主动发来传音玉简、场景/状态实时刷新与季度推演进度条 |
+| **5. 渡过本季与沙盒调试** | `POST /api/saves/:id/season/advance`、`POST /api/saves/:id/sandbox/dial` | 正式档硬锁每日 1 季（凌晨 04:00 刷新）；沙盒档可自由拨动季节检验长局推演 |
+| **6. 词条库、舆图与 Inspector** | `POST /api/lore/search`、`GET /api/lore/:id`、`GET /api/inspector/:turnId` | 支撑五域舆图点选城池、词条百科检索（自动隐藏里层密档）与单回合召回/预算透视 |
+| **7. 多通道与 21 角色独立设置** | `GET/PUT /api/settings/channels`、`POST /api/channels/:id/probe`、`GET/PATCH/PUT /api/settings/role-routing`、`PATCH /api/settings/role-routing/:target`、`POST /api/settings/role-routing/{validate,reset}`、`GET /api/settings/roles`、`PUT /api/settings/{defaults,context,concurrency}`、`PUT /api/settings/families/:family`、`PUT /api/settings/roles/:role`、`GET/PUT /api/profiles/:id/binding` | 支持 OpenAI 兼容 / Anthropic / Gemini 原生多通道、探活与 21 角色/4 家族/`embedding`/`reranker` 独立选配，所有 `GET` 严格脱敏不回传 `apiKey` |
+
+- 前端技术栈为 React + TypeScript + Vite + Tailwind CSS。开发端口 5173，构建预览端口 4173，两者都仅代理本机 `/api`。没有把静态托管加进后端。
+- 原有 V2.6.1 代码、测试、未跟踪素材和此前文档改动保留在本地。接手时 `main` 领先远端 5 笔，本次未作 Git 提交或推送。
+
+---
+
 ## 开放风险与待攻克项
 
-1. **真实主笔大模型多轮实玩手感尚未完成人工验收（`driver-accepted` 待签）**：21,402 条满血精修库 + V2.5/V2.6 后端均已通过 778/778 离线测试与 6 路实时向量/精排探针，但完整主笔 + 天道裁判 + 异步抽取器 + 季度推演连玩 10–30 回合的真机文风、首字时延、服务商限流与 `world_overlay`/`dynamic_lore` 实玩落账手感，仍待驾驶员在 `/debug` 亲测确认。
-2. **Git 远端推送受本机代理根证书阻塞**：本地 `main` 领先 `origin/main` 的封箱提交（含 M3/M4 21,402 封箱、795 星簇精修与 V2.5/V2.6）待本机代理恢复受信任证书或直连后补推至 GitHub 私有库。
-3. **正式高定新中式前端 `apps/web` 尚未开工**：目前以 `/debug` 页承接真机开场与多轮试玩验收，待驾驶员实玩确认后端手感后进入 BP-03 独立前端开发。
-4. **可选远期增强项**：① 约 40 个跨域大簇（`B23` 大势 + 域级 `B24` + 跨城商道枢纽）的宏观串联轻量精修；② `B20` `pack-meta.json` 若未来需声明 `M3/M4`，需按 `g5-registry.ts` 配额规则统一核准口径。
+1. **后端公开接口尚缺**。没有分档历史玉简、在线心跳、已读回执、专用回信、完整史官卷宗及书签列表的网页入口。实时传音不带存档号。前端不读取私库，不把本地副本写成引擎历史。现有角色草稿不含单独授予初始法宝的字段。后端如需调整由项目指定的 Carbon High 负责。
+2. **真实主笔大模型多轮实玩手感尚未签字（`driver-accepted` 待签）**：待接入真实模型在正式前端或 `/debug` 跑通 10–30 回合连续对话、天道裁判拦截、传音玉简与季度推演闭环并由驾驶员亲口确认。
+3. **Git 远端推送受本机代理根证书阻塞**：本地 `main` 领先 `origin/main` 的封箱提交待代理证书恢复或直连后补推 GitHub 私有库。
+4. **可选远期增强项**：① ~40 个跨域大簇（`B23` 大势 + 域级 `B24` + 跨城商道枢纽）的宏观串联精修；② `B20` `pack-meta.json` 里程碑标记口径核准。
 
 ---
 
 ## 下一道门
 
-- **当前门槛**：**全库 `21,402` 条 795 星簇纵切精修（G1–G8 + 4,096 维 + `35,307` 语义桥）+ V2.5（角色独立 API 路由 & `dynamic_lore` 异步向量化）+ V2.6（开场角色定位 & `/debug` 试玩面板）均已通过 61/61 文件 / 778/778 测试全绿**；下一步：
-  1. 驾驶员在本地 `/debug` 亲手试玩「入世定位开场」与多轮真机对话/裁判/传音/季度推演，给出反馈或签署后端真机验收；
-  2. 待网络证书恢复后推送 `origin/main`，随后正式启动 BP-03 高定新中式独立前端 `apps/web`。
+保留 BP-03 为当前阶段。下一步在本地页面试玩初见与独行、核对真实模型通道下的 10 至 30 回合体验。正式在线机制与史官卷宗交由后端接续。仍需驾驶员亲自确认画面、音乐与手感，未授权发布。
 
 ---
 
 ## 一句续接
 
-> 「《五域万世纪》`21,402` 条 795 星簇精修满血真库（G1–G8 全绿 / `35,307` 语义桥 / 双向互文 `18.9×`）与 V2.5/V2.6 后端（全角色独立路由 API、`save-v6` `dynamic_lore` 异步 4,096 维向量化、5×4×3 角色定位开场与 `/debug` 试玩面板，61/61 文件 778/778 测试全绿，本地提交 `e6ad8e4`）均已就绪；当前进入 `/debug` 本地真机实玩验收，随后推进 `apps/web` 高定新中式前端。」
+> 从 BP-03 试玩版继续，运行 `pnpm dev` 打开独立前端，复核真实模型多轮体验和正式服务在线投信，按试玩意见调整。不要覆盖本地存档，不代签验收。
