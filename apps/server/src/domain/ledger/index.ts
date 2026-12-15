@@ -18,8 +18,7 @@ const stepKey = ({ major, phase }: RealmStep) => major === 'zhenxian' ? major : 
 export const breakthroughAttemptKey = (from: RealmStep, to: RealmStep): string => stepKey(from) + '->' + stepKey(to);
 const legacyBreakthroughs = new Map(LEGACY_REALM_STAGES.slice(0, -1).map((from, i) => {
   const step = normalizeLegacyRealmWithPhase(from)!;
-  // Some old edges collapse into one phase or skip newly added ones. Keep their cooldown
-  // on the next legal step from the migrated origin, not on an edge that can no longer occur.
+  // Keep historical labels legible without changing the append-only rows.
   return [from + '->' + LEGACY_REALM_STAGES[i + 1]!, breakthroughAttemptKey(step, nextRealmStep(step.major, step.phase)!)] as const;
 }));
 
@@ -67,18 +66,6 @@ export function readAttempts(db: DbReader, limit = 50): AttemptEntry[] {
       cooldownUntilSeason: nullableNumber(row.cooldown_until_season), verdictId: nullableNumber(row.verdict_id),
     };
   });
-}
-
-export function cooldownUntil(db: DbReader, gate: AttemptGate, season: number): number | null {
-  const key = normalizeAttemptKey(gate.key, gate.kind);
-  const candidates = gate.kind === 'breakthrough' ? legacyBreakthroughs.keys() : gate.kind === 'wenxin' ? LEGACY_REALM_STAGES : [];
-  const aliases = new Set([key, gate.key]);
-  for (const old of candidates) if (normalizeAttemptKey(old, gate.kind) === key) aliases.add(old);
-  // Query the finite alias set through the existing (subject, key) index. Never amend ledger rows.
-  const placeholders = [...aliases].map(() => '?').join(', ');
-  return nullableNumber(db.get(`SELECT max(cooldown_until_season) AS until_season FROM attempt_ledger
-    WHERE kind = ? AND subject = ? AND key IN (${placeholders}) AND cooldown_until_season > ?`,
-  gate.kind, gate.subject, ...aliases, season)?.until_season);
 }
 
 export function readClockLedger(db: DbReader) {

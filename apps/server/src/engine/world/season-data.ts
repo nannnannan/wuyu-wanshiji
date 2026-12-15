@@ -5,9 +5,8 @@ import type { AgentRole, Claim, ContextConfig, ContextFact, MacroReport, NewsDra
 import { backgroundPart, backgroundWindow, loreRef } from '../../context/layout/index.ts';
 import type { WindowGrants, WindowRef } from '../../context/layout/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
-import { breakthroughAttemptKey } from '../../domain/ledger/index.ts';
 import type { EntryLite, LoreView, SaveLore } from '../../domain/lore/read/index.ts';
-import type { Pace, StoredEntity } from '../../domain/state/read/index.ts';
+import type { StoredEntity } from '../../domain/state/read/index.ts';
 import { claimEntityIds, realmRank, resourceKeys } from '../../domain/world/index.ts';
 import type { ClaimEnvironment, News } from '../../domain/world/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
@@ -31,7 +30,7 @@ export type ActorRow = z.infer<typeof actorRow>;
 
 type ItemRule = { grade: TreasureGrade; natal?: boolean; stackable?: boolean };
 export interface WorldSeasonPorts {
-  world: ReadonlyDb; cleaner: Cleaner; pace: Pace;
+  world: ReadonlyDb; cleaner: Cleaner;
   basis(saveId: string, head: string): SeasonBasis;
   lore(overlays: SaveLore): LoreView;
   npc(id: string, stamp: string): StoredEntity | undefined;
@@ -131,10 +130,10 @@ export function roleCall<T>(rt: SeasonRuntime, input: SeasonStepContext, stepId:
   return callTask(rt.model, { id: input.jobId + '/' + stepId, role, scope }, messages, output, rt.config.context, input.signal);
 }
 
-export const emptyReport = (scope: string, season: number, digest = '本季平稳。'): ScopeReport =>
+export const emptyReport = (scope: string, season: number, digest = '本年平稳。'): ScopeReport =>
   ({ scope, season, digest, claims: [], news: [], jadeSeeds: [], upward: [] });
 export const quietActor = (scope: string, season: number) => ({
-  ...emptyReport(scope, season, '本季安稳度日。'), intent: '安稳度日',
+  ...emptyReport(scope, season, '本年安稳度日。'), intent: '安稳度日',
 });
 export function scopedCards(rt: SeasonRuntime, projection: string, ids: readonly string[], secrets: readonly Inner[] = [], owner?: string) {
   const inner = new Map(secrets.map((row) => [row.id, row.body]));
@@ -201,7 +200,7 @@ export function safeReport<T extends ScopeReport>(rt: SeasonRuntime, input: Seas
   if (raw.scope !== scope || raw.season !== input.fromSeason) throw new Error('report_scope_or_season_mismatch');
   const tainted = (claim: Claim) => guard.tainted([claim.id, claim.op, claim.rationale, claim.atomicGroup]);
   const deniedGroups = new Set(raw.claims.filter((c) => c.atomicGroup && tainted(c)).map(({ atomicGroup }) => atomicGroup));
-  return { ...raw, digest: guard.text(raw.digest, '本季平稳。'),
+  return { ...raw, digest: guard.text(raw.digest, '本年平稳。'),
     claims: raw.claims.filter((c) => !tainted(c) && !deniedGroups.has(c.atomicGroup))
       .map((c) => ({ ...c, keys: resourceKeys(c.op, rt.item) })),
     news: safeNews(rt, raw.news, guard, allowed.lore),
@@ -242,13 +241,8 @@ export function claimEnvironment(rt: SeasonRuntime, heaven: readonly ScopeDirect
         ? 'region:' + row.region : 'heaven');
       return { region: row.region, scope };
     },
-    item: rt.item, owners: rt.owners, pace: rt.ports.pace, playerLifeEnded: !!rt.basis.state.life.end,
+    item: rt.item, owners: rt.owners, playerLifeEnded: !!rt.basis.state.life.end,
     canMoveTo: (id) => rt.ports.place(id) || rt.basis.state.dynamic.some((row) => row.id === id && row.category === 'location_city'),
-    cooldown(id, op) {
-      const base = rt.resolveActor(id)!.state;
-      return rt.basis.cooldown({ kind: 'breakthrough', subject: id,
-        key: breakthroughAttemptKey({ major: base.realm, phase: base.realmPhase }, { major: op.to, phase: op.phase }) });
-    },
     frozen: new Set(rt.basis.deltas.filter(({ source }) => source === 'judge').flatMap(({ op }) => resourceKeys(op, rt.item))),
     prohibitions: new Set(heaven.flatMap(({ constraints }) => constraints.flatMap((constraint) =>
       /^freeze:(?:ent|item|inv|lore|flag|rel|bond):[^\s]+$/u.test(constraint) ? [constraint.slice(7)] : []))),
@@ -261,6 +255,7 @@ export async function macroProposal(rt: SeasonRuntime, input: SeasonStepContext,
   instruction: string, grants: WindowGrants, parts: Part[], secrets: readonly Inner[], receivers: readonly string[],
   parents: readonly string[], senders: ReadonlySet<string>) {
   const result = await roleCall(rt, input, stepId, role, scope, windowId, instruction
+    + '\n本次推演跨一整年，四季和节气沿年内流转。'
     + '\n交 MacroReport JSON，scope 必须是 ' + scope + '，season 为 ' + input.fromSeason
     + '。只给允许的下游发公开大势、信号与约束，报告、新闻和指令都不复述密辛。可发往：' + receivers.join('、'),
   grants, parts, { type: 'json', name: 'scope_report', schema: MacroReportSchema });

@@ -97,7 +97,7 @@ export function realmRank(stage: RealmStage): number {
   return REALM_MAJORS.indexOf(stage);
 }
 
-// Major-only compatibility helper. State writes must use nextRealmStep.
+// Ladder helpers describe the conventional order for display and historical data.
 export function nextRealmStage(stage: RealmStage): RealmStage | undefined {
   return REALM_MAJORS[realmRank(stage) + 1];
 }

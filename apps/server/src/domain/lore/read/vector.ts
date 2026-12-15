@@ -1,3 +1,4 @@
+import { crc32 } from 'node:zlib';
 import { compareText } from './automaton.ts';
 import type { FtsHit, LoreView } from './lore-index.ts';
 import type { ProfileId, Region } from '@wuyu/shared';
@@ -147,10 +148,32 @@ function dot(rows: Float32Array, query: Float32Array, from: number, start: numbe
   return raw;
 }
 
+// Several public records can have identical embeddings. Share only the arithmetic,
+// never the record identity, eligibility mask or rank. The hash just narrows
+// candidates. A byte-for-byte comparison is required before reusing a score.
+function identicalRows(rows: Float32Array, dimension: number): Uint32Array | undefined {
+  const bytes = Buffer.from(rows.buffer, rows.byteOffset, rows.byteLength);
+  const width = dimension * Float32Array.BYTES_PER_ELEMENT;
+  const first = new Map<number, number>();
+  let aliases: Uint32Array | undefined;
+  for (let start = 0, i = 0; start < bytes.length; start += width, i++) {
+    const row = bytes.subarray(start, start + width);
+    const hash = crc32(row);
+    const prior = first.get(hash);
+    if (prior === undefined) first.set(hash, i);
+    else if (row.equals(bytes.subarray(prior * width, (prior + 1) * width))) {
+      aliases ??= new Uint32Array(rows.length / dimension);
+      aliases[i] = prior + 1;
+    }
+  }
+  return aliases;
+}
+
 // A contiguous, normalized Float32 matrix. The one-byte mask excludes rows before cosine scoring.
 export class VectorMatrix {
   readonly #ids: readonly string[];
   readonly #rows: Float32Array;
+  readonly #aliases: Uint32Array | undefined;
   readonly #prefix: number;
   readonly #tailNorms: Float32Array;
   readonly dimension: number;
@@ -163,6 +186,7 @@ export class VectorMatrix {
       pendingPrepacked = undefined;
       this.#ids = packed.ids;
       this.#rows = packed.rows;
+      this.#aliases = identicalRows(this.#rows, dimension);
       this.#prefix = packed.prefix;
       this.#tailNorms = packed.tailNorms;
       return;
@@ -190,6 +214,7 @@ export class VectorMatrix {
       const tail = packArrayLikeRow(sorted[i]!.values, dimension, this.#prefix, this.#rows, i * dimension);
       if (this.#prefix < dimension) this.#tailNorms[i] = tail;
     }
+    this.#aliases = identicalRows(this.#rows, dimension);
   }
 
   static fromLittleEndianRecords(
@@ -276,15 +301,25 @@ export class VectorMatrix {
     const prefix = this.#prefix;
     const tail = tailNorm(needle, prefix);
     const hits: FtsHit[] = [];
+    const aliases = this.#aliases;
+    const scores = aliases && new Float64Array(aliases.length).fill(NaN);
     let cutoff = min;
     for (let row = 0; row < this.#ids.length; row++) {
       if (!mask[row]) continue;
-      const from = row * dim;
-      let raw = dot(rows, needle, from, 0, prefix);
-      if (prefix < dim) {
-        // Cauchy–Schwarz bounds the unseen dot product. The slack covers Float32 norm rounding.
-        if (raw + this.#tailNorms[row]! * tail + 1e-6 < cutoff) continue;
-        raw += dot(rows, needle, from, prefix, dim);
+      const key = aliases?.[row] ? aliases[row]! - 1 : row;
+      let raw = scores?.[key] ?? NaN;
+      if (Number.isNaN(raw)) {
+        const from = row * dim;
+        raw = dot(rows, needle, from, 0, prefix);
+        if (prefix < dim) {
+          // The cutoff only increases, so a pruned row also rules out its exact copies.
+          if (raw + this.#tailNorms[row]! * tail + 1e-6 < cutoff) {
+            if (scores) scores[key] = -Infinity;
+            continue;
+          }
+          raw += dot(rows, needle, from, prefix, dim);
+        }
+        if (scores) scores[key] = raw;
       }
       if (raw >= cutoff) {
         const next = { id: this.#ids[row]!, raw: Math.min(1, raw) };

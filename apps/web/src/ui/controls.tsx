@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode, type CSSProperties } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { BookOpen, ChevronRight, Map as MapIcon, Maximize, Minimize, Music2, Settings2, VolumeOff, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Map as MapIcon, Maximize, Minimize, Music2, Settings2, VolumeOff, X } from 'lucide-react';
 import { portrait } from '../art/index.ts';
 
 export type Tool = 'settings' | 'atlas' | 'saves' | 'sound';
@@ -25,7 +25,7 @@ export function LandscapeMark() {
 export function Brand({ home }: {home?: (() => void) | undefined}) {
   const mark = <><span>五域万世纪</span><img alt="" src="/seal.svg" width="21" height="21"/></>;
   return home
-    ? <button className="brand" onClick={home} title="返回初见" aria-label="五域万世纪，返回初见">{mark}</button>
+    ? <button className="brand" onClick={home} title="返回" aria-label="五域万世纪，返回">{mark}</button>
     : <div className="brand">{mark}</div>;
 }
 
@@ -33,15 +33,16 @@ export function Medallion({ id, name, src, lazy = false }: {
   id: string; name: string; src?: string | undefined; lazy?: boolean;
 }) {
   const art = portrait(id);
-  const [failed, setFailed] = useState(false);
-  const url = art?.src ?? src;
+  const [unavailable, setUnavailable] = useState<string[]>([]);
+  const url = [art?.small,art?.src,src].find((item):item is string=>!!item && !unavailable.includes(item));
+  const painting=art && (url===art.src || url===art.small);
   const style = art ? { '--face-x': art.x + '%', '--face-y': art.y + '%' } as CSSProperties : undefined;
   return <span aria-hidden="true" className="medallion" style={style}>
-    {url && !failed
-      ? <img key={url} alt="" onError={() => setFailed(true)} loading={lazy ? 'lazy' : 'eager'}
-          className={art ? (art.custom ? 'custom-face' : 'painted-face') : 'view-face'} src={url} />
+    {url
+      ? <img key={url} alt="" onError={() => setUnavailable(old=>[...old,url])} loading={lazy ? 'lazy' : 'eager'} decoding="async"
+          className={painting ? (art.custom ? 'custom-face' : 'painted-face') : 'view-face'} src={url} />
       : <span className="surname">{name.slice(0, 1)}</span>}
-    {!art && url && !failed && <span className="surname on-picture">{name.slice(0, 1)}</span>}
+    {!painting && url && <span className="surname on-picture">{name.slice(0, 1)}</span>}
   </span>;
 }
 
@@ -54,8 +55,8 @@ export function IconButton({ label, children, onClick, active = false, disabled 
   </button>;
 }
 
-export function Tools({ show, playing, compact = false }: {
-  show: (id: Tool) => void; playing: boolean; compact?: boolean;
+export function Tools({ show, playing, compact = false, cover = false }: {
+  show: (id: Tool) => void; playing: boolean; compact?: boolean; cover?: boolean;
 }) {
   const [full, setFull] = useState(false);
   const [hint, setHint] = useState('');
@@ -78,7 +79,7 @@ export function Tools({ show, playing, compact = false }: {
   }
   return <nav className="top-tools" aria-label="游戏菜单">
     {!compact && <button className="tool-text" onClick={() => show('atlas')}><MapIcon/><span>五域舆图</span></button>}
-    <button className="tool-text" onClick={() => show('saves')}><BookOpen/><span>存档</span></button>
+    {!cover && <button className="tool-text" onClick={() => show('saves')}><BookOpen/><span>存档</span></button>}
     <IconButton label={playing ? '乐音设置，正在播放' : '乐音设置'} active={playing} onClick={() => show('sound')}>
       {playing ? <Music2/> : <VolumeOff/>}
     </IconButton>
@@ -90,19 +91,37 @@ export function Tools({ show, playing, compact = false }: {
   </nav>;
 }
 
+// A map link can replace one dialog with another in the same render. Remember the
+// original button even when the intermediate link disappears with the first portal.
+const origins=new WeakMap<Element,HTMLElement>();
+function opener() {
+  const active=document.activeElement;
+  const parent=active?.closest('[role="dialog"]');
+  const origin=parent && origins.get(parent);
+  return origin || (active instanceof HTMLElement && active!==document.body ? active : null);
+}
+
 export function Panel({ title, children, close, kind = '', width = 680, icon, suffix }: {
   title: string; children: ReactNode; close: () => void; kind?: string; width?: number; icon?: ReactNode; suffix?: ReactNode;
 }) {
-  const [returnFocus] = useState(() => document.activeElement);
+  const [returnFocus] = useState(opener);
   return <Dialog.Root open onOpenChange={open => { if (!open) close(); }}>
     <Dialog.Portal>
       <Dialog.Overlay className="panel-dim" />
       <Dialog.Content className={'panel ' + kind} style={{ '--panel-width': width + 'px' } as CSSProperties}
+        ref={element=>{if(element && returnFocus)origins.set(element,returnFocus);}}
         aria-describedby={undefined}
         onCloseAutoFocus={event => {
-          if (returnFocus instanceof HTMLElement && returnFocus.isConnected) {
+          if(document.querySelector('.panel[role="dialog"][data-state="open"]')) {
+            event.preventDefault();
+            return;
+          }
+          if (returnFocus?.isConnected && !returnFocus.matches(':disabled')) {
             event.preventDefault();
             returnFocus.focus({preventScroll:true});
+          } else {
+            const fallback=document.querySelector<HTMLElement>('.register-button,.page-place,.title-page .lacquer,.form-head button');
+            if(fallback){event.preventDefault();fallback.focus({preventScroll:true});}
           }
         }}>
         <header className="panel-top">
@@ -121,9 +140,11 @@ export function Action({ children, onClick, submit = false, disabled = false }: 
   children: ReactNode; onClick?: (() => void) | undefined; submit?: boolean; disabled?: boolean;
 }) {
   return <button type={submit ? 'submit' : 'button'} className="lacquer" onClick={onClick} disabled={disabled}>
-    <span className="lacquer-ornament" aria-hidden="true">❖</span>
-    <span>{children}</span>
-    <ChevronRight size={18}/>
+    <svg className="lacquer-ornament" width="24" height="24" viewBox="0 0 30 30" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <path d="M15 25Q3 24 2 12q9 1 13 13Q19 13 28 12q-1 12-13 13ZM15 23Q5 13 15 3q10 10 0 20Z"/>
+      <path d="M15 25V11M6 13 5 7l6 4m13 2 1-6-6 4"/>
+    </svg>
+    <span>{children}</span><ArrowRight size={19}/>
   </button>;
 }
 

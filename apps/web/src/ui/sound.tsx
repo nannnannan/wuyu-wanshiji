@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Music2, Play, Square } from 'lucide-react';
 import { Panel } from './controls.tsx';
 import { recall, remember } from './format.ts';
@@ -19,7 +19,8 @@ const music = [
   [0, -5, 2, 4, 7, 12, 9, 7, 4, 9, 4, 2, -3, 0],
 ] as const;
 const beats = [2, 1, 1, 3, 1, 1, 4, 2, 1, 2, 1, 1, 2, 5];
-const tonic: Record<string, number> = { dongcang: 196, xihuang: 174.61, nanman: 220, beihai: 164.81 };
+const tonic: Record<string, number> = { dongcang: 196, xihuang: 174.61, nanman: 220, beihai: 164.81, zhongtian:246.94 };
+type Ambience = {dusk:boolean; danger:boolean};
 
 function ensemble() {
   const ctx = new AudioContext();
@@ -75,6 +76,7 @@ function ensemble() {
 
   let base = 196;
   let offset = 0;
+  let dusk=false, danger=false;
   let index = 0;
   let next = 0;
   const timer = window.setInterval(() => {
@@ -82,13 +84,16 @@ function ensemble() {
     const t = Math.max(next, ctx.currentTime + .01);
     const n = index % 14;
     const phrase = music[(Math.floor(index / 14) + offset) % 4]!;
-    const frequency = base * 2 ** (phrase[n]! / 12);
+    const pitch = phrase[n]!;
+    const frequency = base * 2 ** ((danger && (pitch===4 || pitch===9) ? pitch-1:pitch) / 12);
     if (n % 7 === 0) pluck(strings, base / 2, t, .21, 5.1);
-    if (n === 5 || n === 11) pluck(strings, frequency * 1.125, t, .085, 1.1);
-    pluck(strings, frequency, t + .085, n % 3 === 0 ? .19 : .145, 3.7);
-    filter.frequency.setTargetAtTime(350 + 310 * (1 + Math.sin(index * .71)), t, 1.8);
+    if (!dusk && (n === 5 || n === 11)) pluck(strings, frequency * 1.125, t, .085, 1.1);
+    if (danger && n%7===3) pluck(strings,base*.75,t,.095,3.4);
+    const strength=(n % 3 === 0 ? .19 : .145) * (dusk ? .78 : 1);
+    pluck(strings,frequency,t+.085,strength,dusk ? 4.2 : 3.7);
+    filter.frequency.setTargetAtTime((dusk?240:350) + 310 * (1 + Math.sin(index * .71)), t, 1.8);
     index++;
-    next = t + beats[n]! * (.42 + offset * .022);
+    next = t + beats[n]! * (.42 + offset * .022) * (danger ? .93 : dusk ? 1.18 : 1);
   }, 90);
 
   return {
@@ -99,6 +104,7 @@ function ensemble() {
       chime.gain.setTargetAtTime(mix.chime / 100, ctx.currentTime, .07);
     },
     scene(region: string, season: number) { base = tonic[region] ?? 196; offset = season; },
+    ambience(value:Ambience){ dusk=value.dusk;danger=value.danger; },
     accent() {
       pluck(chime, 784, ctx.currentTime, .1, 1.6);
       pluck(chime, 1174.66, ctx.currentTime + .13, .08, 2.2);
@@ -112,14 +118,21 @@ export function useSound(region: string, season: number) {
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState('');
   const band = useRef<ReturnType<typeof ensemble> | null>(null);
+  const tone=useRef<Ambience>({dusk:false,danger:false});
+  const ambience=useCallback((value:Ambience)=>{
+    tone.current=value;
+    band.current?.ambience(value);
+  },[]);
   useEffect(() => () => { band.current?.close(); band.current = null; }, []);
   useEffect(() => { band.current?.scene(region, season); }, [region, season]);
   useEffect(() => {
     function visible() {
       const context = band.current?.ctx;
       if (!context || !playing) return;
-      if (document.hidden) void context.suspend();
-      else void context.resume().catch(() => setPlaying(false));
+      void (document.hidden ? context.suspend() : context.resume()).catch(()=>{
+        setError('乐音已暂停，请重新开启。');
+        setPlaying(false);
+      });
     }
     document.addEventListener('visibilitychange', visible);
     return () => document.removeEventListener('visibilitychange', visible);
@@ -134,6 +147,7 @@ export function useSound(region: string, season: number) {
         const player = band.current ??= ensemble();
         player.mix(mix);
         player.scene(region, season);
+        player.ambience(tone.current);
         await player.ctx.resume();
         setPlaying(true);
       }
@@ -145,7 +159,7 @@ export function useSound(region: string, season: number) {
     remember('mix', next);
     band.current?.mix(next);
   }
-  return { playing, toggle, mix, adjust, error, accent: () => { if (playing) band.current?.accent(); } };
+  return { playing, toggle, mix, adjust, error, ambience, accent: () => { if (playing) band.current?.accent(); } };
 }
 
 export type Sound = ReturnType<typeof useSound>;
@@ -164,7 +178,7 @@ export function SoundPanel({ sound, close }: { sound: Sound; close: () => void }
         <output>{sound.mix[key]}</output>
       </label>)}
       {sound.error && <p role="alert">{sound.error}</p>}
-      <p className="muted">曲调随地域与四季变化。切到别的页面时，乐音会暂停。</p>
+      <p className="muted">弦音随地域与四季而变。入夜后曲速放缓，风波蔓延时转入低音。切到别的页面时暂停。</p>
     </div>
   </Panel>;
 }

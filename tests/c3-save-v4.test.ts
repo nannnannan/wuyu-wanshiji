@@ -61,7 +61,7 @@ it('migrates V3 additively, changes only legacy realm fields in live entity rows
     const existingTelemetry = db.get('SELECT * FROM llm_calls');
     const upgraded = upgradeSaveV4(db, later);
     expect(upgraded).toMatchObject({ schemaVersion: 4, mode: 'sandbox', createdAt: stamp, tz: 'UTC' });
-    expect(SAVE_SCHEMA_VERSION).toBe(6);
+    expect(SAVE_SCHEMA_VERSION).toBe(7);
     expect(readDatabaseVersion(db, 'save')).toBe(4);
     expect(db.get('PRAGMA user_version')).toEqual({ user_version: 4 });
     expect(db.all('SELECT * FROM schema_migrations ORDER BY version')).toEqual([1, 2, 3, 4].map((version) =>

@@ -1,9 +1,9 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { OpeningOptionsResponseSchema } from '@wuyu/shared';
-import { ArrowLeft, BookOpen, ChevronRight, Map as MapIcon, RefreshCw, Settings2 } from 'lucide-react';
+import { OpeningOptionsResponseSchema, SaveListResponseSchema } from '@wuyu/shared';
+import { ArrowLeft, BookOpen, ChevronRight, Map as MapIcon, RefreshCw, Search, Settings2 } from 'lucide-react';
 import type { OpeningOptionsResponse, RoleRoutingResponse, SaveOpeningResponse, SaveSummary, StateResponse } from '@wuyu/shared';
-import { Creation, Encounter } from '../opening/index.ts';
-import { Brand, Busy, Failure, failureText, localTime, Panel, SoundPanel, Tools, useSound } from '../ui/index.ts';
+import { Cover, Creation, Encounter } from '../opening/index.ts';
+import { Brand, Busy, Failure, failureText, localTime, Panel, SoundPanel, Tools, useSound, remember } from '../ui/index.ts';
 import type { Tool } from '../ui/index.ts';
 import { ApiFailure, request } from '../net/index.ts';
 import type { SettingsGuard } from '../settings/index.ts';
@@ -27,26 +27,44 @@ export class AppBoundary extends Component<{children:ReactNode}, {failed:boolean
 
 function Saves({ open, close, current }: {open: (id:string) => void; close: () => void; current: string}) {
   const [saves, setSaves] = useState<SaveSummary[]>();
+  const [query,setQuery]=useState('');
+  const [mode,setMode]=useState('');
   const [error, setError] = useState('');
   const [revision, refresh] = useState(0);
   useEffect(() => {
     const ac = new AbortController();
     setError('');
-    void request<SaveSummary[]>('/api/saves', {signal:ac.signal})
-      .then(list => setSaves([...list].sort((a,b) => b.createdAt.localeCompare(a.createdAt))))
+    void request<unknown>('/api/saves', {signal:ac.signal})
+      .then(list => {
+        if(ac.signal.aborted)return;
+        const checked=SaveListResponseSchema.safeParse(list);
+        if(!checked.success)throw new Error('无法识别存档目录，请核对本地服务版本。');
+        setSaves(checked.data.sort((a,b)=>Number(b.saveId===current)-Number(a.saveId===current)||Date.parse(b.createdAt)-Date.parse(a.createdAt)));
+      })
       .catch(e => { if (!ac.signal.aborted) setError(failureText(e)); });
     return () => ac.abort();
-  }, [revision]);
+  }, [revision,current]);
+  const visible=saves?.filter(s=>(!mode||s.mode===mode)&&s.name.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))??[];
   return <Panel title="存档" icon={<BookOpen/>} close={close}
     suffix={<button className="quiet" title="刷新存档" aria-label="刷新存档" onClick={() => refresh(x=>x+1)}><RefreshCw size={17}/></button>}>
     {error ? <Failure message={error} retry={() => refresh(x=>x+1)}/> : !saves ? <Busy>正在读取存档</Busy> :
-      saves.length ? <ul className="save-menu">{saves.map(s => <li key={s.saveId}>
+      saves.length ? <>
+      <div className="save-find">
+        <label><Search size={17}/><input type="search" placeholder="查找姓名或初见之人" aria-label="查找存档" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+        <select className="field" aria-label="筛选存档" value={mode} onChange={e=>setMode(e.target.value)}>
+          <option value="">全部存档</option><option value="formal">正式档</option><option value="sandbox">沙盒档</option>
+        </select>
+      </div>
+      {visible.length===0 && <div className="empty-saves">没有找到相符的存档。
+        <button className="secondary" onClick={()=>{setMode('');setQuery('');}}>查看全部</button>
+      </div>}
+      <ul className="save-menu">{visible.map(s => <li key={s.saveId}>
         <button onClick={() => s.saveId === current ? close() : open(s.saveId)}>
           <span className="save-mark">{s.mode === 'formal' ? '正式' : '沙盒'}</span>
           <div><strong>{s.name}</strong><small>建于 {localTime(s.createdAt)}</small></div>
           {s.saveId === current ? <span>当前</span> : <ChevronRight size={18}/>}
         </button>
-      </li>)}</ul> : <div className="empty-saves"><p>还没有存档。选好初见之人，也可以独自入世。</p>
+      </li>)}</ul></> : <div className="empty-saves"><p>还没有存档。选好初见之人，也可以独自入世。</p>
         <button className="secondary" onClick={close}><ArrowLeft size={17}/>返回</button></div>}
   </Panel>;
 }
@@ -64,6 +82,8 @@ export function App() {
   const [panel, show] = useState<Tool | null>(null);
   const [heroine, setHeroine] = useState('');
   const [saveId, setSaveId] = useState(fromHash);
+  const [meeting, setMeeting] = useState(window.location.hash === '#meet');
+  const [listing, setListing] = useState(false);
   const [alone, setAlone] = useState<boolean | null>(null);
   const [creating, setCreating] = useState(false);
   const [opening, setOpening] = useState<SaveOpeningResponse>();
@@ -120,6 +140,8 @@ export function App() {
   useEffect(() => {
     function navigate() {
       setSaveId(fromHash());
+      setMeeting(window.location.hash === '#meet');
+      setListing(false);
       setCreating(false);
       setAlone(null);
       setWorld(null);
@@ -130,11 +152,21 @@ export function App() {
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
 
+  function visitGallery(register = false) {
+    window.history.pushState(null,'',window.location.pathname + window.location.search + '#meet');
+    setMeeting(true);
+    setListing(register);
+    setAlone(null);
+    window.scrollTo(0,0);
+  }
   function enter(id:string, first?:SaveOpeningResponse) {
     const url = window.location.pathname + window.location.search + (id ? '#save=' + encodeURIComponent(id) : '');
     window.history.pushState(null,'',url);
     setSaveId(id);
+    setMeeting(false);
+    setListing(false);
     setOpening(first);
+    if (id) remember('last-save',id);
     if (first) sound.accent();
     setWorld(null);
     setAlone(null);
@@ -143,7 +175,7 @@ export function App() {
   }
   function close() {
     if (panel === 'settings') {
-      if (guard.current === 'saving') return;
+      if (guard.current === 'saving' && !window.confirm('停止等待并关闭设置？已发出的请求可能仍会生效，请重新打开核对。')) return;
       if (guard.current === 'dirty' && !window.confirm('还有未保存的设置，确定放弃吗？')) return;
       guard.current = 'clean';
       checkModel();
@@ -163,14 +195,19 @@ export function App() {
         <Stage key={saveId} saveId={saveId} options={options} opening={opening} modelReady={modelReady}
           publish={setWorld} home={()=>enter('')} show={show} sound={sound}/>
       </Suspense> :
+    !saveId && !meeting && alone===null ? <Cover options={options} show={show} playing={sound.playing} enter={enter}
+      solo={()=>{ setAlone(true);window.scrollTo(0,0); }}
+      meet={(person,register)=>{ if(person) setHeroine(person.id);visitGallery(register); }}
+      error={error} connecting={connecting} retry={()=>reload(n=>n+1)}/> :
     <div className="entrance">
-      <header className="game-header"><Brand home={alone !== null && !creating ? () => setAlone(null) : undefined}/>
+      <header className="game-header"><Brand home={creating ? undefined : alone !== null ? () => setAlone(null) : () => enter('')}/>
         {!creating && <Tools show={show} playing={sound.playing}/>}
       </header>
       {!options ? <main className="first-load">{waiting()}</main> :
         alone !== null ? <Creation options={options} woman={alone ? null : focus} ready={modelReady} enter={enter}
           back={() => setAlone(null)} settings={() => show('settings')} busy={creating} onBusy={setCreating}/> :
-        <Encounter options={options} focus={focus} choose={h=>setHeroine(h.id)} start={solo=>{ setAlone(solo); window.scrollTo(0,0); }}/>}
+        <Encounter options={options} focus={focus} choose={h=>setHeroine(h.id)} home={()=>enter('')}
+          listing={listing} setListing={setListing} start={solo=>{ setAlone(solo); window.scrollTo(0,0); }}/>}
     </div>}
     {panel === 'saves' && <Saves close={close} current={saveId} open={enter}/>}
     {panel === 'sound' && <SoundPanel sound={sound} close={close}/>}

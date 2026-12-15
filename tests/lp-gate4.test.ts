@@ -12,6 +12,18 @@ describe('P2 gate 4: style, scoped allowances and spoiler masking', () => {
   let f: ReturnType<typeof lab>;
   beforeEach(() => { f = lab(); });
   afterEach(() => f.cleanup());
+  it('recognizes only exact B23 pool markers, not dangling references or arbitrary group names', () => {
+    const body_json = { omens: ['水涨'], phases: ['决堤', '断航'], response: ['合龙'], aftermath: '水退' };
+    f.single('B23', makeEntry('B23', 1, { body_json, bind_json: { events: ['crisis:periodic'] } }));
+    expect(f.check('B23', [1,2,4]).issues).toEqual([]);
+    f.single('B23', makeEntry('B23', 1, { body_json, group_key: 'crisis:irregular' }));
+    expect(f.check('B23', [1,2,4]).issues).toEqual([]);
+    f.single('B23', makeEntry('B23', 1, { group_key: 'crisis:irregular', bind_json: { events: ['crisis:periodic', 'crisis:unknown'] } }));
+    expect(codes(f.check('B23', [1,2]))).toEqual(expect.arrayContaining(['G1.crisis_pool', 'G1.crisis_stages', 'G2.dangling']));
+    f.single('B07', makeEntry('B07', 1, { bind_json: { events: ['crisis:periodic'] } }));
+    expect(codes(f.check('B07', [2]))).toContain('G2.dangling');
+  });
+
   const realLeak = () => {
     const { source, mapping, legacySeeds } = readPackIndexInput(f.files);
     const term = [...canonLeakTerms(draftCanon(source, mapping).entries, legacySeeds).values()].flat()
@@ -45,7 +57,7 @@ describe('P2 gate 4: style, scoped allowances and spoiler masking', () => {
     expect(codes(f.check('B07', [4]))).toEqual(['G4.forbidden_theme']);
   });
 
-  it.each(['兄弟袍泽', '父母骨肉亲情'])('does not misclassify public canon deny phrase %s', (text) => {
+  it.each(['兄弟袍泽', '父母骨肉亲情', '血祭与酷刑', '屠戮无辜', '愚民邪教', '役使黎民', '篡夺凡权', '竭泽而渔', '主仆奴役', '奴役契约', '口胡速通', '口胡升级'])('does not misclassify public canon deny phrase %s', (text) => {
     f.single('B07', makeEntry('B07', 1, { content_core: '本文讨论' + text + '。' }));
     expect(f.check('B07', [4])).toMatchObject({ ok: true, issues: [] });
   });

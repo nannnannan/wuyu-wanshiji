@@ -18,11 +18,11 @@ export function runTiandao(rt: SeasonRuntime, input: SeasonStepContext, stepId: 
     const secret = rt.lore.get(id)?.has_secret ? capability.read(rt.ports.world, id) : undefined;
     return secret ? [{ id, ...secret }] : [];
   });
-  const last = (rt.snapshot.memory?.chronicle ?? []).filter(({ region, seasonIndex }) => region === 'global' && seasonIndex === input.fromSeason - 1);
+  const last = (rt.snapshot.memory?.chronicle ?? []).filter(({ region, seasonIndex }) => region === 'global' && seasonIndex < input.fromSeason && seasonIndex >= input.fromSeason - 4);
   const flags = Object.fromEntries(Object.entries(rt.basis.state.flags).filter(([key]) => !/^(?:secret|life|scope|faction)\./u.test(key)));
   const parents = new Set([scope]);
   return macroProposal(rt, input, stepId, 'macro.tiandao', scope, scope,
-    '【天道总管】推演三界总势、天象、域外寂潮与跨界机缘。不可决断玩家境界。' +
+    '【天道总管】推演三界总势、天象、域外寂潮与跨界机缘。如实记录修行与执念变化。' +
       '需禁止某条明确的资源改动时，用 freeze:<资源键> 写进发给相应域的 constraints，其余约束用自然语言。',
     { scope: parents, lore: new Set(canon), secret: new Set(inner.map(({ id }) => id)) }, [
       ...scopedCards(rt, 'relevant_canon_secrets', canon, inner),

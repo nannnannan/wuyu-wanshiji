@@ -81,7 +81,7 @@ function confirmations(rows: ReturnType<typeof picked>) {
     const subject = claimSubjects([claim])[0] ?? '';
     // This is a short, typed authority request, never an actor's plan or rationale.
     const text = '待确认 ' + claim.id + ' 主体 ' + subject + ' '
-      + (op.op === 'realm.set' ? '相邻境界 ' + op.to + '/' + (op.phase ?? '') : '此世终结');
+      + (op.op === 'realm.set' ? '境界变为 ' + op.to + '/' + (op.phase ?? '') : '此世终结');
     return { claimId: claim.id, subject, text };
   });
 }

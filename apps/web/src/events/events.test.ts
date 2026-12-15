@@ -1,3 +1,4 @@
+import { YEAR_FLOW } from '@wuyu/shared';
 import type { SaveMode, StateResponse, WorldClock } from '@wuyu/shared';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createFeed } from './feed.ts';
@@ -135,11 +136,11 @@ it('lets a live source retry natively, recreates a closed one, and ignores a det
 
 function fixture(mode: SaveMode = 'formal', origin = 0, id = 'A') {
   const base = '/api/saves/' + id;
-  const file = { clock: clock(origin) };
+  const file = { clock: clock(origin), lastAdvanceJobId: '' };
   const post = vi.fn<(path: string, init: RequestInit) => Response | Promise<Response>>();
   const fetch = vi.fn((path: string, init: RequestInit) => {
     if (init.method === 'POST') return post(path, init);
-    if (path === base) return Response.json({ saveId: id, clock: file.clock, mode });
+    if (path === base) return Response.json({ saveId: id, clock: file.clock, mode, yearStatus: { lastAdvanceJobId: file.lastAdvanceJobId } });
     if (path === base + '/state') return Response.json(gameState(file.clock));
     throw new Error('Unrecognized endpoint');
   });
@@ -180,21 +181,21 @@ it('accepts job events before POST resolves, matching the acknowledged job only 
   const t = fixture();
   t.post.mockImplementationOnce(() => {
     t.source.job('running');
-    t.file.clock = clock(1);
+    t.file.clock = clock(4);
     t.source.job('committed');
     t.source.job('failed', 'other');
-    return Response.json({ jobId: 'job' });
+    return Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 });
   });
   const accepted = t.advance();
   expect(await t.advance()).toBe(false);
   expect(await t.dial(1)).toBe(false);
   expect(await accepted).toBe(true);
   expect(t.post).toHaveBeenCalledTimes(1);
-  expect(t.post.mock.calls[0]?.[0]).toBe('/api/saves/A/season/advance');
+  expect(t.post.mock.calls[0]?.[0]).toBe('/api/saves/A/year/advance');
   await tick();
   expect(t.view()).toMatchObject({
     phase: 'completed', busy: false, error: null, progress: { jobId: 'job', status: 'committed' },
-    transition: { kind: 'advance', from: clock(), to: clock(1) },
+    transition: { kind: 'advance', from: clock(), to: clock(4) },
   });
   expect(t.refresh).toHaveBeenCalledTimes(1);
   t.stop();
@@ -204,8 +205,8 @@ it('waits briefly for the subscription, then verifies through a save read even i
   const t = fixture();
   t.source.gap();
   t.post.mockImplementationOnce(() => {
-    t.file.clock = clock(1);
-    return Response.json({ jobId: 'job' });
+    t.file.clock = clock(4);
+    return Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 });
   });
   const pending = t.advance();
   await tick(999);
@@ -213,13 +214,13 @@ it('waits briefly for the subscription, then verifies through a save read even i
   await tick(2);
   expect(await pending).toBe(true);
   await tick(2_001);
-  expect(t.view()).toMatchObject({ phase: 'completed', progress: null, transition: { to: clock(1) } });
+  expect(t.view()).toMatchObject({ phase: 'completed', progress: null, transition: { to: clock(4) } });
   t.stop();
 });
 
 it('never declares success on a completed counter, an unrelated job, or a commit with the old clock', async () => {
   const t = fixture();
-  t.post.mockReturnValueOnce(Response.json({ jobId: 'job' }));
+  t.post.mockReturnValueOnce(Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 }));
   await t.advance();
   t.source.job('running');
   t.source.job('committed', 'other');
@@ -229,7 +230,7 @@ it('never declares success on a completed counter, an unrelated job, or a commit
   await tick(5);
   expect(t.view()).toMatchObject({ phase: 'uncertain', busy: false, transition: null });
   expect(await t.advance()).toBe(false);
-  t.file.clock = clock(1);
+  t.file.clock = clock(4);
   expect(await t.check()).toBe(true);
   expect(t.post).toHaveBeenCalledTimes(1);
   t.stop();
@@ -237,11 +238,11 @@ it('never declares success on a completed counter, an unrelated job, or a commit
 
 it('uses the stored clock after lost events and handles no evidence without a new POST', async () => {
   const t = fixture();
-  t.post.mockReturnValueOnce(Response.json({ jobId: 'job' }));
+  t.post.mockReturnValueOnce(Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 }));
   await t.advance();
   await tick(95_000);
   expect(t.view()).toMatchObject({ phase: 'uncertain', error: expect.any(String), busy: false });
-  t.file.clock = clock(1);
+  t.file.clock = clock(4);
   t.source.gap();
   t.source.open();
   await tick(10);
@@ -252,9 +253,9 @@ it('uses the stored clock after lost events and handles no evidence without a ne
 
 it('reads back the save when the POST response itself is lost', async () => {
   const t = fixture();
-  t.post.mockImplementationOnce(() => { t.file.clock = clock(1); throw new TypeError('network'); });
+  t.post.mockImplementationOnce(() => { t.file.clock = clock(4); throw new TypeError('network'); });
   expect(await t.advance()).toBe(true);
-  expect(t.view()).toMatchObject({ phase: 'completed', transition: { to: clock(1) } });
+  expect(t.view()).toMatchObject({ phase: 'completed', transition: { to: clock(4) } });
   expect(t.post).toHaveBeenCalledTimes(1);
   t.stop();
 });
@@ -275,7 +276,7 @@ it('only stops following an inconclusive write when explicitly dismissed and nev
 
 it.each(['daily_quota', 'clock_rollback'])('passes through the server lock reason %s and its precise unlock timestamp', async reason => {
   const t = fixture();
-  const lock = { locked: true, reason, nextUnlockAt: '2026-12-12T20:00:00.000Z' };
+  const lock = { ...YEAR_FLOW, year: 1, locked: true, reason, nextUnlockAt: '2026-12-12T20:00:00.000Z' };
   t.post.mockReturnValueOnce(Response.json(lock));
   expect(await t.advance()).toBe(false);
   expect(t.view()).toMatchObject({ phase: 'locked', busy: false, lock, transition: null });
@@ -286,7 +287,7 @@ it.each(['daily_quota', 'clock_rollback'])('passes through the server lock reaso
 
 it('tracks a resumed job past a stale failure but reports a real abandonment', async () => {
   const t = fixture();
-  t.post.mockReturnValueOnce(Response.json({ jobId: 'job' }));
+  t.post.mockReturnValueOnce(Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 }));
   await t.advance();
   t.source.job('failed');
   t.source.job('running');
@@ -306,16 +307,16 @@ it('ignores an old save callback and restores an interrupted receipt only under 
   await tick();
   a.stop();
   const b = fixture('formal', 0, 'B');
-  result.resolve(Response.json({ jobId: 'job' }));
+  result.resolve(Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 }));
   expect(await working).toBe(false);
   a.source.job('committed');
   await tick();
   expect(b.view().phase).toBe('idle');
   expect(b.fetch).not.toHaveBeenCalled();
   b.stop();
-  const restored = fixture('formal', 1, 'A');
+  const restored = fixture('formal', 4, 'A');
   await tick();
-  expect(restored.view()).toMatchObject({ phase: 'completed', transition: { from: clock(), to: clock(1) } });
+  expect(restored.view()).toMatchObject({ phase: 'completed', transition: { from: clock(), to: clock(4) } });
   expect(restored.post).not.toHaveBeenCalled();
   restored.stop();
 });
@@ -334,7 +335,7 @@ it('checks sandbox time travel in both directions and does not mistake it for a 
   const t = fixture('sandbox', 3);
   t.post.mockImplementationOnce(() => {
     t.file.clock = clock(1);
-    return Response.json(t.file);
+    return Response.json({ clock: t.file.clock });
   });
   expect(await t.dial(-2)).toBe(true);
   expect(t.view().transition).toEqual({ kind: 'dial', from: clock(3), to: clock(1) });
@@ -342,7 +343,7 @@ it('checks sandbox time travel in both directions and does not mistake it for a 
   t.stop();
 
   const second = fixture('sandbox', 1);
-  second.post.mockReturnValueOnce(Response.json({ jobId: 'job' }));
+  second.post.mockReturnValueOnce(Response.json({ ...YEAR_FLOW, jobId: 'job', fromYear: 1, year: 2 }));
   await second.advance();
   second.file.clock = clock(2);
   expect(await second.check()).toBe(false);
@@ -350,4 +351,31 @@ it('checks sandbox time travel in both directions and does not mistake it for a 
   expect(await second.check()).toBe(true);
   expect(second.view()).toMatchObject({ phase: 'idle', transition: null });
   second.stop();
+});
+
+it('recognizes the exact sandbox annual job after a missed event even on a repeat day', async () => {
+  const t = fixture('sandbox', 4);
+  t.post.mockReturnValueOnce(Response.json({ ...YEAR_FLOW, jobId: 'repeat', fromYear: 2, year: 3 }));
+  await t.advance();
+  t.file.clock = clock(8);
+  t.file.lastAdvanceJobId = 'repeat';
+  expect(await t.check()).toBe(true);
+  expect(t.view()).toMatchObject({ phase: 'completed', transition: { to: clock(8) } });
+  expect(t.post).toHaveBeenCalledTimes(1);
+  t.stop();
+});
+
+it('sends a year-only dial, verifies the baseline quarter and rejects fractional years',async()=>{
+  const t=fixture('sandbox',2);
+  expect(await t.dialYears(0.5)).toBe(false);
+  expect(await t.dialYears(-1)).toBe(false);
+  expect(t.post).not.toHaveBeenCalled();
+  t.post.mockImplementationOnce(()=>{
+    t.file.clock=clock(10);
+    return Response.json({clock:t.file.clock});
+  });
+  expect(await t.dialYears(2)).toBe(true);
+  expect(JSON.parse(String(t.post.mock.calls[0]?.[1].body))).toEqual({years:2});
+  expect(t.view().transition).toEqual({kind:'dial',from:clock(2),to:clock(10)});
+  t.stop();
 });

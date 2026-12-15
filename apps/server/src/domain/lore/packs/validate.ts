@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { compareUtf16, expandSlotOwnership, LORE_PACK_BATCHES, MilestoneSchema, SeedBundleSchema } from '@wuyu/shared';
+import { compareUtf16, expandSlotOwnership, isCrisisTag, LORE_PACK_BATCHES, MilestoneSchema, SeedBundleSchema } from '@wuyu/shared';
 import type { BatchSpec, Milestone, SeedBundle } from '@wuyu/shared';
 import { DEFAULT_SEED_FILE } from '../../../infra/paths/index.ts';
 import { draftCanon, readCanonMapping } from '../write/canon-mapping.ts';
@@ -87,7 +87,9 @@ function *references(view: PackView) {
   for (const { entry } of view.catalog.entries) {
     if (entry.location_id) yield entry.location_id;
     if (entry.faction_id) yield entry.faction_id;
-    for (const key of ['locations', 'npcs', 'factions', 'events'] as const) yield* entry.bind_json[key] ?? [];
+    for (const key of ['locations', 'npcs', 'factions', 'events'] as const) for (const id of entry.bind_json[key] ?? []) {
+      if (entry.category !== 'event_tianmo' || key !== 'events' || !isCrisisTag(id)) yield id;
+    }
   }
   for (const { value } of view.catalog.relations) { yield value.src; yield value.dst; }
   for (const { value } of view.catalog.facts) yield value.entry_id;

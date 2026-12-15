@@ -1,4 +1,4 @@
-import { AGENT_ROLES, LoreIdSchema, MilestoneSchema, REALM_MAJORS, SHARD_FILE_PATTERN } from '@wuyu/shared';
+import { AGENT_ROLES, isCrisisTag, LoreIdSchema, MilestoneSchema, REALM_MAJORS, SHARD_FILE_PATTERN } from '@wuyu/shared';
 import type { BatchSpec } from '@wuyu/shared';
 import { issue, place, quotaBucket } from '../validation-types.ts';
 import type { GateContext, Issue, IssuePlace } from '../validation-types.ts';
@@ -29,6 +29,13 @@ export function rawBundleIssues(raw: unknown, batch: BatchSpec, shard: string | 
       result.push(issue(1, 'G1.' + code, message, { ...p, field: 'entries.' + i + '.' + key }));
     };
     const body = object(entry.body_json);
+    if (entry.category === 'event_tianmo') {
+      const tags = new Set([entry.group_key, ...rows(object(entry.bind_json).events)].filter(isCrisisTag));
+      if (tags.size > 1) add('crisis_pool', 'bind_json', '同一危机只能属于一个池');
+      if (tags.size && (!rows(body.omens).length || rows(body.phases).length < 2 || !rows(body.response).length)) {
+        add('crisis_stages', 'body_json', '入池事件须有预兆、爆发、演化和解决方向');
+      }
+    }
     for (const key of ['stage', 'entryRealm'] as const) {
       if (typeof body[key] === 'string' && !realmMajors.has(body[key])) {
         add('legacy_value', 'body_json.' + key, '使用十三阶正式境界值，不能写旧境界或未知境界');

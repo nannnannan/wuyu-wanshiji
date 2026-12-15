@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { BookOpenText, ChevronLeft, ChevronRight, Dices, Feather, Search, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, BookOpenText, ChevronLeft, ChevronRight, Dices, Eye, Feather, Search, Sparkles, X } from 'lucide-react';
 import type { OpeningOptionsResponse, OpeningHeroineOption as Woman } from '@wuyu/shared';
 import { portrait, sceneArt } from '../art/index.ts';
 import { Action, Blossom, LandscapeMark, Medallion, Panel, regionName } from '../ui/index.ts';
@@ -10,9 +10,12 @@ interface Props {
   focus: Woman | null;
   choose: (woman: Woman) => void;
   start: (alone: boolean) => void;
+  home: () => void;
+  listing: boolean;
+  setListing: (v:boolean)=>void;
 }
 
-function Register({ options, focus, choose, close }: Omit<Props,'start'> & {close: () => void}) {
+function Register({ options, focus, choose, close }: Pick<Props,'options'|'focus'|'choose'> & {close: () => void}) {
   const [filter, setFilter] = useState('');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
@@ -68,12 +71,16 @@ function Register({ options, focus, choose, close }: Omit<Props,'start'> & {clos
   </Panel>;
 }
 
-export function Encounter({options, focus, choose, start}: Props) {
-  const [listing, setListing] = useState(false);
+export function Encounter({options, focus, choose, start, home, listing, setListing}: Props) {
   const [reading, setReading] = useState(false);
-  const [failed, setFailed] = useState('');
+  const [failed, setFailed] = useState<string[]>([]);
+  const [region, setRegion] = useState('');
+  const [painting,setPainting]=useState(false);
+  const gesture=useRef<{x:number;y:number}|null>(null);
   const featured = options.heroines.filter(h => h.featured);
-  const selections = !featured.length ? options.heroines : focus && !focus.featured ? [focus,...featured] : featured;
+  const source=featured.length?featured:options.heroines;
+  const selections=region?source.filter(h=>h.region===region)
+    : featured.length && focus && !focus.featured?[focus,...featured]:source;
   const at = selections.findIndex(h => h.id === focus?.id);
   const [first, setFirst] = useState(() => Math.floor(Math.max(at,0)/6)*6);
   const reel = useRef<HTMLDivElement>(null);
@@ -87,17 +94,27 @@ export function Encounter({options, focus, choose, start}: Props) {
   }, [first,focus?.id]);
   const strip = rotate(selections, first, 6);
   const art = focus && portrait(focus.id);
-  const missing = !art || failed === art.src;
+  const missing = !art || failed.includes(art.src);
   const backdrop = sceneArt(focus?.locationId ?? null, focus?.region ?? 'dongcang');
-  const src = missing ? backdrop : art.src;
+  const src = missing ? failed.includes(backdrop)?'/art/atlas.webp':backdrop : art.src;
 
   function pick(woman: Woman) {
     choose(woman);
     setReading(false);
-    if (woman.featured) {
-      const i = featured.findIndex(h => h.id === woman.id);
-      if (!strip.includes(woman) || !focus?.featured) setFirst(Math.floor(i / 6) * 6);
+    if (woman.featured || !featured.length) {
+      const i = (region && !listing?selections:source).findIndex(h => h.id === woman.id);
+      if (listing || !strip.includes(woman) || !focus?.featured) setFirst(Math.floor(i / 6) * 6);
     } else setFirst(0);
+    if(listing)setRegion('');
+  }
+  function byRegion(id:string){
+    const list=id?source.filter(h=>h.region===id):source;
+    if(!list.length)return;
+    const person=list.find(h=>h.id===focus?.id)??list[0]!;
+    setRegion(id);
+    setFirst(Math.floor(list.indexOf(person)/6)*6);
+    setReading(false);
+    choose(person);
   }
   function walk(dx:number) {
     if (selections.length) pick(selections[(at + dx + selections.length) % selections.length]!);
@@ -105,7 +122,7 @@ export function Encounter({options, focus, choose, start}: Props) {
   useEffect(() => {
     if (listing) return;
     const move = (event: KeyboardEvent) => {
-      if (document.querySelector('[role="dialog"]') || event.ctrlKey || event.altKey || event.metaKey) return;
+      if ((!painting && document.querySelector('[role="dialog"]')) || event.ctrlKey || event.altKey || event.metaKey) return;
       if (event.key === 'ArrowLeft') walk(-1);
       if (event.key === 'ArrowRight') walk(1);
     };
@@ -113,10 +130,26 @@ export function Encounter({options, focus, choose, start}: Props) {
     return () => window.removeEventListener('keydown', move);
   });
   const imageClass = missing ? ' scenery' : art.custom ? ' cutout' : '';
-  return <main className="encounter">
+  return <main className="encounter" data-region={focus?.region} onTouchStart={e=>{
+    const t=e.touches[0];
+    gesture.current=t && e.touches.length===1 && !(e.target as Element).closest('button,input,select,.cast-strip,[role=dialog]')
+      ? {x:t.clientX,y:t.clientY}:null;
+  }} onTouchEnd={e=>{
+    const start=gesture.current,t=e.changedTouches[0];
+    gesture.current=null;
+    if(t && start && Math.abs(t.clientX-start.x)>60 && Math.abs(t.clientY-start.y)<38)walk(t.clientX<start.x?1:-1);
+  }} onTouchCancel={()=>{gesture.current=null;}}>
+    <div className="encounter-path">
+      <button className="go-title" onClick={home}><ArrowLeft size={16}/>返回卷首</button>
+      {featured.length>0 && <div className="realm-picker" role="group" aria-label="各域初见">
+        <button aria-pressed={!region} onClick={()=>byRegion('')}>精选</button>
+        {options.regions.filter(r=>featured.some(h=>h.region===r.id)).map(r=>
+          <button key={r.id} aria-pressed={r.id===region} onClick={()=>byRegion(r.id)}>{r.nameZh}</button>)}
+      </div>}
+    </div>
     <div aria-hidden="true" className={'encounter-art' + imageClass} style={{'--eye': (art?.x ?? 68) + '%'} as CSSProperties}>
-      <img key={src} className="illustration" src={src} alt="" fetchPriority="high"
-        onError={() => setFailed(src)} />
+      {!failed.includes(src) && <img key={src} className="illustration" src={src} alt="" fetchPriority="high"
+        onError={() => setFailed(old=>[...old,src])} />}
     </div>
     <div className="gold-dust" aria-hidden="true">
       {Array.from({length:18},(_,i) => <i key={i} style={{
@@ -139,6 +172,7 @@ export function Encounter({options, focus, choose, start}: Props) {
             {reading ? <X size={15}/> : <Feather size={16}/>}
             {reading ? '回到初见' : '人物小传'}
           </button>
+          {!failed.includes(src) && <button className="learn-more see-art" onClick={()=>setPainting(true)}><Eye size={16}/>赏画</button>}
         </div>
         <div className="meet-actions">
           <Action onClick={() => start(false)}>与她相逢</Action>
@@ -166,6 +200,12 @@ export function Encounter({options, focus, choose, start}: Props) {
           onClick={() => setListing(true)}><BookOpenText/><span>初见名册</span></button>
       </div>
     </nav>}
+    {painting && <Panel title={focus?.title ?? '山海'} width={1800} kind="picture-panel" close={()=>setPainting(false)}>
+      <img src={src} alt={focus?.title ?? '山海'}/>
+      <button aria-label="上一幅" onClick={()=>walk(-1)}><ChevronLeft/></button>
+      <button aria-label="下一幅" onClick={()=>walk(1)}><ChevronRight/></button>
+      <span>{at+1} / {selections.length}</span>
+    </Panel>}
     {listing && <Register options={options} focus={focus} choose={pick} close={() => setListing(false)}/>}
   </main>;
 }

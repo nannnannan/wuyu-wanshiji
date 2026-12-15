@@ -9,6 +9,13 @@ export const SaveModeSchema = z.enum(['formal', 'sandbox']);
 export type SaveMode = z.infer<typeof SaveModeSchema>;
 export const SeasonSchema = z.literal([0, 1, 2, 3]);
 export const SolarTermSchema = z.int().min(0).max(23);
+// Historical storage uses quarter ordinals. One simulation now closes a whole game year.
+export const SEASONS_PER_YEAR = 4;
+export const yearAtSeason = (seasonIndex: number) => Math.floor(seasonIndex / SEASONS_PER_YEAR) + 1;
+export const YEAR_FLOW = { timeScale: 'real_day_to_game_year', yearsPerAdvance: 1 } as const;
+export const YearFlowSchema = z.strictObject({
+  timeScale: z.literal(YEAR_FLOW.timeScale), yearsPerAdvance: z.literal(YEAR_FLOW.yearsPerAdvance),
+});
 export const BudgetCharsSchema = z.int().min(8_000).max(4_000_000);
 export const WorldRevisionSchema = NonnegativeIntSchema;
 

@@ -28,7 +28,7 @@ export async function classifyIntent(input: string, prepare: () => PreparedConte
     if (choice.success && choice.data.confidence >= 0.65 && choice.data.spans.every((span) => input.includes(span))) return choice.data.intent;
   } catch (error) {
     if (error instanceof PurityViolation) throw error;
-    // A missing fast model is not authority to approve a state claim.
+    // Routing is optional. Selected narration can still supply the facts.
   }
   return 'daily';
 }

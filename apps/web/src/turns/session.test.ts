@@ -7,7 +7,7 @@ const node = (id: string, parentId: string | null, role: TreeNode['role'] = 'nar
   id, role, parentId, content: id, speaker: null, createdAt: '2026-01-01T00:00:00.000Z',
   seasonIndex: 0, hidden: false, edited: false, sealed: false,
 });
-const root = () => node('root', null, 'system_note');
+const root = () => ({...node('root', null, 'system_note'),content:''});
 const user = () => node('u', 'root', 'user');
 const answer = () => node('a', 'u');
 const frame = (id: number, name: string, data: object) => 'id: ' + id + '\nevent: ' + name + '\ndata: ' + JSON.stringify(data) + '\n\n';
@@ -73,6 +73,44 @@ it('keeps an opening failure visible until the user can retry',async ()=>{
   handler.mockImplementationOnce(()=>Response.json({code:'UNAVAILABLE',message:'服务暂时不可用。'},{status:503}));
   expect(await session.recoverOpening(vi.fn())).toBe(false);
   expect(session.view()).toMatchObject({busy:false,error:'服务暂时不可用。'});
+  session.close();
+});
+
+it('reads back an accepted player line when its POST receipt is lost, with no guessed stream or second write',async()=>{
+  const {open,tree,handler}=game();
+  const t=open();
+  await tick();
+  handler.mockImplementationOnce(()=>{
+    tree.nodes.push({...user(),content:'回渡口'});
+    tree.activeHead='u';
+    throw new TypeError('lost');
+  });
+  expect(await t.send('回渡口')).toBe(true);
+  expect(t.view().path.at(-1)?.id).toBe('u');
+  expect(t.view().canRetry).toBe(false);
+  expect(t.view().error).toContain('无需重发');
+  expect(handler).toHaveBeenCalledTimes(1);
+  t.close();
+});
+
+it('keeps the unsent draft when a turn receipt and the visible tree cannot confirm acceptance',async()=>{
+  const {open,handler}=game();
+  const t=open();
+  await tick();
+  handler.mockResolvedValueOnce(json({}));
+  expect(await t.send('回渡口')).toBe(false);
+  expect(t.view().error).toContain('已保留草稿');
+  expect(handler).toHaveBeenCalledTimes(1);
+  t.close();
+});
+
+it('does not reopen a root with an existing side branch, even when the active path has one node',async ()=>{
+  const {open,handler,tree}=game([root(),user(),answer()]);
+  tree.activeHead='root';
+  const session=open();
+  await tick();
+  await session.recoverOpening(vi.fn());
+  expect(handler).not.toHaveBeenCalled();
   session.close();
 });
 

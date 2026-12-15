@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import { ClaimSchema, ClusterRulingSchema, DELTA_POLICY, ScopeIdSchema, SeasonScopeIdSchema, SCOPE_POLICY, TREASURE_GRADES, nextRealmStep } from '@wuyu/shared';
+import { ClaimSchema, ClusterRulingSchema, DELTA_POLICY, ScopeIdSchema, SeasonScopeIdSchema, SCOPE_POLICY } from '@wuyu/shared';
 import type { Claim, ClusterRuling, DeltaOp, Region, Scope, Source, TreasureGrade } from '@wuyu/shared';
-import { itemGradeCeiling, orderedPair } from '../state/read/index.ts';
-import type { Pace, StoredEntity } from '../state/read/index.ts';
+import { orderedPair } from '../state/read/index.ts';
+import type { StoredEntity } from '../state/read/index.ts';
 
 type ItemRule = { grade: TreasureGrade; natal?: boolean; stackable?: boolean };
 const text = z.string().min(1);
@@ -31,6 +31,7 @@ export function resourceKeys(op: DeltaOp, item: (id: string) => ItemRule | undef
     case 'location.move': return [ent(op.target, 'loc')];
     case 'realm.set': return [ent(op.target, 'realm')];
     case 'life.end': return [ent(op.target ?? 'player', 'alive')];
+    case 'obsession.shift': return [ent(op.target, 'obsession')];
     case 'mood.shift': return [ent(op.target, 'mood')];
     case 'item.add': return [inventory(op.target, op.item.id)];
     case 'item.remove': return [inventory(op.target, op.itemId)];
@@ -70,8 +71,6 @@ export interface ClaimEnvironment {
   canMoveTo(id: string): boolean;
   item(id: string): ItemRule | undefined;
   owners(id: string): readonly string[];
-  pace: Pace;
-  cooldown(id: string, op: Extract<DeltaOp, { op: 'realm.set' }>): boolean;
   playerLifeEnded: boolean;
   frozen: ReadonlySet<string>;
   prohibitions: ReadonlySet<string>;
@@ -106,13 +105,13 @@ function permission(issuer: string, op: DeltaOp, env: ClaimEnvironment): number 
     case 'realm.set': case 'life.end':
       if (!area(env.area('actor:' + (op.target ?? 'player')))) return 0;
       break;
-    case 'mood.shift':
+    case 'obsession.shift': case 'mood.shift':
       if (op.target === 'player' || !area(env.area('actor:' + op.target))) return 0;
       break;
     case 'overlay.set': {
       const row = env.lore(op.loreId);
       if (!row || !area(row.scope)) return 0;
-      // Use the paced/confirmable operations for personal fields, not a world overlay loophole.
+      // Personal fields must use typed operations.
       if (op.field === 'realm' || op.field === 'alive') return 0;
       break;
     }
@@ -131,28 +130,19 @@ function permission(issuer: string, op: DeltaOp, env: ClaimEnvironment): number 
   return issuer === 'heaven' ? 4 : 2;
 }
 
-function paceDenial(op: DeltaOp, env: ClaimEnvironment): string | undefined {
+function invalidClaim(op: DeltaOp, env: ClaimEnvironment): string | undefined {
   if (claimEntityIds(op).some((id) => {
     const actor = env.actor(id);
     return actor?.id !== id || actor.state.alive === false;
   })) return 'unknown_or_inactive_entity';
   switch (op.op) {
     case 'location.move': return env.canMoveTo(op.to) ? undefined : 'unknown_location';
-    case 'realm.set': {
-      const state = env.actor(op.target)!.state;
-      const next = nextRealmStep(state.realm, state.realmPhase);
-      if (op.target === 'player') return 'player_realm_requires_judge';
-      if (!next || next.major !== op.to || next.phase !== op.phase) return 'realm_not_adjacent';
-      return env.cooldown(op.target, op) ? 'attempt_cooldown' : undefined;
-    }
     case 'life.end': return (!op.target || op.target === 'player') && env.playerLifeEnded ? 'life_already_ended' : undefined;
     case 'item.add': {
       const item = env.item(op.item.id);
       if (!item) return 'unknown_item_grade';
       if ((op.item.grade && op.item.grade !== item.grade) || (op.item.natal && !item.natal)) return 'item_grade_does_not_match_catalog';
-      const { realm, realmPhase, items } = env.actor(op.target)!.state;
-      const cap = itemGradeCeiling(env.pace, realm, realmPhase);
-      if (item.grade === 'zhenjie' || !cap || TREASURE_GRADES.indexOf(item.grade) > TREASURE_GRADES.indexOf(cap)) return 'pace_item_grade';
+      const { items } = env.actor(op.target)!.state;
       if ((!item.stackable || item.natal) && op.item.count !== 1) return 'unique_item_count';
       if (!Number.isSafeInteger((items.find(({ id }) => id === op.item.id)?.count ?? 0) + op.item.count)) return 'item_count_overflow';
       return undefined;
@@ -178,7 +168,7 @@ function rank(claim: Claim, issuer: string, env: ClaimEnvironment): RankedClaim 
     needsConfirmation: (claim.op.op === 'realm.set' || claim.op.op === 'life.end') && !issuer.startsWith('actor:') };
   if (exclusive(candidate).some((key) => env.frozen.has(key))) return 'frozen_front_ruling';
   if (issuer !== 'heaven' && keys.some((key) => env.prohibitions.has(key))) return 'tiandao_constraint';
-  const denial = paceDenial(claim.op, env);
+  const denial = invalidClaim(claim.op, env);
   if (denial) return denial;
   return candidate;
 }

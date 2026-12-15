@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  ArrowDown, Bookmark, Check, ChevronDown, CircleHelp, CornerDownLeft, EyeOff, Feather, FilePenLine, GitBranch,
+  ArrowDown, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CornerDownLeft, EyeOff, Feather, FilePenLine, GitBranch,
   History, LoaderCircle, MessageCircle, PenLine, RefreshCw, RotateCcw, SlidersHorizontal, Square, X,
 } from 'lucide-react';
 import type { SaveOpeningResponse, TreeNode } from '@wuyu/shared';
 import type { Turns } from '../turns/index.ts';
+import { needsOpening } from '../net/index.ts';
 import { Blossom, Panel, remember, seasonName } from '../ui/index.ts';
 import { Manuscripts, type Manuscript } from './Manuscripts.tsx';
-import { openingHint, verdictLabel, visibleNotes } from './reading.ts';
+import { editions, openingHint, readInspections, visibleNotes } from './reading.ts';
 
 interface Props {
   turns: Turns; opening: SaveOpeningResponse | undefined; locked: boolean; modelReady: boolean | null;
-  settings:()=>void; inspecting:()=>void;
+  settings:()=>void; inspecting:(id:string)=>void;
   reply: string; setReply:(text:string)=>void;
   clue:string | null; clearClue:()=>void;
 }
@@ -31,7 +32,7 @@ function SmallAction({label,children,run,disabled=false}: {
 
 export function Story({turns,opening,locked,modelReady,settings,inspecting,reply,setReply,clue,clearClue}:Props) {
   const {
-    detail, path, canAbort, draft, streaming, pendingInput, error, busy, editing, verdict, candidate, aborted,
+    detail, path, canAbort, draft, streaming, pendingInput, error, busy, editing, candidate, aborted, completed,
   } = turns;
   const [task,setTask] = useState<Manuscript | null>(null);
   const [suggest,setSuggest] = useState(false);
@@ -40,6 +41,7 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
   const [notice,setNotice] = useState('');
   const [limit,setLimit] = useState(pageSize);
   const visible = useMemo(()=>visibleNotes(path),[path]);
+  const recover=useMemo(()=>turns.tree?.nodes.length===1 && needsOpening(turns.tree),[turns.tree]);
   const hasEarlier = visible.length > limit || !!path[0]?.parentId;
   const list = useRef<HTMLDivElement>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
@@ -49,7 +51,18 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
   const hint = useMemo(() => openingHint(detail!.saveId,opening),[detail,opening]);
   const suggested = head?.id === hint.nodeId && !head.hidden ? hint.replies : [];
   const canRevise = head?.role==='narrator' && !head.sealed && path.at(-2)?.role==='user';
-  const fact = verdictLabel(verdict);
+  const [records,setRecords]=useState(()=>readInspections(detail!.saveId));
+  useEffect(()=>{
+    if(!completed)return;
+    const map=readInspections(detail!.saveId);
+    map.set(completed.nodeId,completed.turnId);
+    setRecords(map);
+    try {sessionStorage.setItem('wuyu.inspections.'+detail!.saveId,JSON.stringify([...map].slice(-80)));}
+    catch { /* This tab can still open the latest report. */ }
+  },[completed,detail!.saveId]);
+  const siblings=useMemo(()=>editions(turns.tree?.nodes??[],head),[turns.tree,head]);
+  const at=siblings.findIndex(n=>n.id===head?.id);
+  const report=records.get(candidate?.id ?? head?.id ?? '');
   const stopped = busy || locked;
   const mustRetry = turns.canRetry && head?.role === 'user';
   const firstTurn = path.length===2 && head?.role==='narrator' && !path[0]?.parentId;
@@ -106,7 +119,7 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
       else clearClue();
     }
   }
-  const { canRetry, clearError, swipe, continueTurn } = turns;
+  const { canRetry, clearError, swipe, continueTurn,select } = turns;
   const operate = useCallback((t:Manuscript) => {
     if (!canRetry) clearError();
     setTask(t);
@@ -128,31 +141,41 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
       <Prose text={n.content}/>
       {n.edited && <small className="edited-mark">已修改</small>}
       <div className="node-tools">
+      {n===head && at>=0 && siblings.length>1 && <div className="sibling-nav" role="group" aria-label="切换本回合稿件">
+        <SmallAction label="上一稿" disabled={stopped || at===0} run={()=>void select(siblings[at-1]!.id)}><ChevronLeft/></SmallAction>
+        <span>{at+1} / {siblings.length}</span>
+        <SmallAction label="下一稿" disabled={stopped || at+1>=siblings.length} run={()=>void select(siblings[at+1]!.id)}><ChevronRight/></SmallAction>
+      </div>}
+      {n!==head && records.has(n.id) && <SmallAction label="查看这回详情" run={()=>inspecting(records.get(n.id)!)}><CircleHelp/></SmallAction>}
       <SmallAction label="添加书签" disabled={stopped} run={()=>operate({kind:'bookmark',node:n})}><Bookmark/></SmallAction>
       {!n.sealed && <SmallAction label={n.role==='user' ? '改写发言' : '修改正文'} disabled={stopped} run={()=>operate({kind:'edit',node:n})}><FilePenLine/></SmallAction>}
       <SmallAction label="隐藏此段" disabled={stopped} run={()=>operate({kind:'hide',node:n})}><EyeOff/></SmallAction>
       {n===head && canRevise && <>
-        <SmallAction label="换稿" disabled={stopped} run={()=>{ latest();void swipe(n.id); }}><RefreshCw/><span>换稿</span></SmallAction>
-        <SmallAction label="续写" disabled={stopped} run={()=>{ latest();void continueTurn(n.id); }}><PenLine/><span>续写</span></SmallAction>
+        <SmallAction label="换稿" disabled={stopped} run={()=>{if(modelReady===false)return settings();latest();void swipe(n.id);}}><RefreshCw/><span>换稿</span></SmallAction>
+        <SmallAction label="续写" disabled={stopped} run={()=>{if(modelReady===false)return settings();latest();void continueTurn(n.id);}}><PenLine/><span>续写</span></SmallAction>
       </>}
       </div>
     </article>;
-  }),[visible,limit,stopped,head,canRevise,operate,latest,swipe,continueTurn]);
+  }),[visible,limit,stopped,head,canRevise,operate,latest,swipe,continueTurn,at,siblings,records,select,modelReady,settings,inspecting]);
   const apply = async () => { if (candidate && await turns.select(candidate.id)) { latest(); setNotice('已采用这份稿件。'); } };
   return <>
     <div className="leaves">
       <div className="leaf-scroll" tabIndex={0} aria-label="故事正文" ref={list} onScroll={track}>
         {hasEarlier && <button className="quiet old-turns" disabled={stopped} onClick={()=>void earlier()}><History size={16}/>载入更早的对话</button>}
         {opening?.mode === 'llm' && opening.effectiveMode !== opening.mode && <p className="turn-hint">主笔未能写好开场，已改用本地开场。</p>}
-        {path.length===1 && !path[0]?.parentId && path[0]?.role==='system_note' &&
+        {recover &&
           <div className="recover-opening"><p>这份存档还没有开场白。</p>
             <button className="secondary" disabled={stopped} onClick={()=>void turns.recoverOpening(first=>{
               remember('opening.' + detail!.saveId, {nodeId:first.nodeId,replies:first.suggestedReplies ?? [],heroine:first.heroineId ?? ''});
             })}>补写本地开场</button>
           </div>}
         {settled}
-        {!path.some(n=>n.role!=='system_note' && !n.hidden) && path.length>1 && !streaming &&
-          <p className="turn-hint">正文已收起，可在分支与书签中恢复。</p>}
+        {!recover && !path.some(n=>n.role!=='system_note' && !n.hidden) && !streaming &&
+          <div className="recover-opening">
+            <p>{path.some(n=>n.role!=='system_note' && n.hidden)?'正文已收起，可在分支与书签中恢复。':
+              '这条分支还没有正文。可以从这里落笔，也可以回到其他分支。'}</p>
+            <button className="secondary" onClick={()=>operate({kind:'branches'})}><GitBranch size={16}/>查找原稿</button>
+          </div>}
         {pendingInput && <article className="node node-user"><span className="self-label">我</span><Prose text={pendingInput}/></article>}
         {(streaming || editing) && <article className="streaming">
           {draft && <Prose text={draft}/>}
@@ -169,12 +192,12 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
           </div>
         </aside>}
         {aborted && !candidate && <p className="turn-hint">已停笔。</p>}
-        {fact && <p className="ruling" role="status"><Blossom/>{fact}</p>}
       </div>
     </div>
     <div className="composer">
       {(error || turns.canRetry) && !task && <div className="send-failure" role="alert">
         <span>{error || '上一回合尚未完成，可以重试。'}</span>
+        {!turns.canRetry && <button disabled={stopped} onClick={()=>{turns.clearError();void turns.refresh();}}><RefreshCw/>刷新存档</button>}
         {turns.canRetry && <button disabled={stopped} onClick={()=>void turns.retry()}><RotateCcw/>重试</button>}
         {lastSent && !turns.canRetry && !reply && head?.role==='user' && <button disabled={stopped} onClick={()=>choose(lastSent)}>取回文字</button>}
         <button onClick={settings}>模型设置</button>
@@ -185,9 +208,9 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
         {clue && <button className="suggest-trigger" title="取消关联机缘" onClick={clearClue}>回应机缘<X/></button>}
         {suggested.length>0 && <button className="suggest-trigger" onClick={()=>setSuggest(true)}><MessageCircle/>破冰回复<ChevronDown/></button>}
         <button onClick={()=>operate({kind:'branches'})}><GitBranch/>分支与书签</button>
-        {turns.turnId && !busy && <button onClick={inspecting}><CircleHelp/>回合详情</button>}
+        {report && !busy && <button onClick={()=>inspecting(report)}><CircleHelp/>{candidate?'备选稿详情':'回合详情'}</button>}
         {away && <button className="jump-end" aria-label="回到最新" title="回到最新" onClick={latest}><ArrowDown/><span>回到最新</span></button>}
-        {modelReady===false && <button className="config-link" onClick={settings}><SlidersHorizontal/>配置主笔</button>}
+        {modelReady!==true && <button className="config-link" onClick={settings}><SlidersHorizontal/>{modelReady===false?'配置主笔':'核对主笔'}</button>}
       </div>
       <div className="inkwell">
         <textarea ref={editor} rows={2} aria-label="想说的话或要做的事" value={reply} maxLength={32000}

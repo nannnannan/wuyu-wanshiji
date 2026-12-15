@@ -158,8 +158,8 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
   batch('B02', 'realm_tribulation', 'law', 'W1', 'realm', [[30, 1], [50, 1], [60, 2], [70, 2]], {
     regionQuotaM4: [rq(154, 'global'), rq(56, 'zhongtian')],
   }),
-  batch('B03', 'obsession_heart', 'law', 'W1', 'heart', [[35, 1], [65, 2], [80, 2], [160, 4]], {
-    regionQuotaM4: [rq(180, 'global'), rq(40, 'dongcang'), rq(40, 'xihuang'), rq(40, 'nanman'), rq(40, 'beihai')],
+  batch('B03', 'obsession_heart', 'law', 'W1', 'heart', [[35, 1], [65, 2], [80, 2], [184, 5]], {
+    regionQuotaM4: [rq(189, 'global'), rq(44, 'dongcang'), rq(44, 'xihuang'), rq(44, 'nanman'), rq(43, 'beihai')],
   }),
   batch('B04', 'calendar_custom', 'law', 'W1', 'custom', [[48, 2], [96, 2], [126, 3], [150, 3]], {
     regionQuotaM4: [rq(84, 'global'), rq(84, 'dongcang'), rq(84, 'xihuang'), rq(84, 'nanman'), rq(84, 'beihai')],
@@ -189,10 +189,10 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
     idRegionSegment: 'zhongtian_only', fixed: { region: 'zhongtian', alignment: 'difu' },
     regionQuotaM4: [rq(280, 'zhongtian')],
   }),
-  // Neon §5 gives a combined global + waihai target of 110, with no per-bucket split.
-  batch('B11', 'sect_force', 'realm_force', 'W3-A', 'sect', [[112, 4], [224, 6], [336, 8], [448, 10]], {
-    alignmentQuota: alignment([512, 128, 256]), regionQuotaEnforced: true,
-    regionQuotaM4: [rq(260, 'dongcang'), rq(255, 'xihuang'), rq(260, 'nanman'), rq(235, 'beihai'), rq(110, 'global', 'waihai')],
+  // Neon §5 gives a combined global + waihai target of 110; V3.0 adds +24 pure-evil demonic sects (1 shard).
+  batch('B11', 'sect_force', 'realm_force', 'W3-A', 'sect', [[112, 4], [224, 6], [336, 8], [472, 11]], {
+    alignmentQuota: alignment([512, 128, 280]), regionQuotaEnforced: true,
+    regionQuotaM4: [rq(265, 'dongcang'), rq(260, 'xihuang'), rq(265, 'nanman'), rq(240, 'beihai'), rq(114, 'global', 'waihai')],
   }),
   batch('B12', 'herb_flora', 'arts_items', 'W3-A', 'herb', [[90, 3], [210, 5], [310, 7], [430, 9]], {
     regionQuotaM4: [rq(230, 'dongcang'), rq(190, 'xihuang'), rq(320, 'nanman'), rq(180, 'beihai'), rq(120, 'waihai', 'zhongtian')],
@@ -226,11 +226,11 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
   }),
   // Informational: talisman, puppet, gu and music_incense each target 250.
   batch('B19', 'talisman_puppet_gu', 'arts_items', 'W4', 'craft', [[92, 3], [200, 5], [300, 7], [408, 9]]),
-  batch('B20', 'npc_core', 'beings', 'W5-A', 'npc', [[84, 4], [126, 5], [140, 5], [290, 10]], {
+  batch('B20', 'npc_core', 'beings', 'W5-A', 'npc', [[84, 4], [126, 5], [140, 5], [314, 11]], {
     shardSize: { min: 19, max: 30 },
-    alignmentQuota: alignment([308, 77, 154]), regionQuotaEnforced: true,
-    regionQuotaM4: [rq(140, 'dongcang'), rq(140, 'xihuang'), rq(132, 'nanman'), rq(124, 'beihai'),
-      rq(71, 'zhongtian'), rq(33, 'waihai', 'global')],
+    alignmentQuota: alignment([308, 77, 178]), regionQuotaEnforced: true,
+    regionQuotaM4: [rq(145, 'dongcang'), rq(145, 'xihuang'), rq(137, 'nanman'), rq(128, 'beihai'),
+      rq(74, 'zhongtian'), rq(35, 'waihai', 'global')],
     regionQuotaMilestones: {
       M1: [rq(19, 'dongcang'), rq(19, 'xihuang'), rq(19, 'nanman'), rq(17, 'beihai'),
         rq(5, 'zhongtian'), rq(5, 'waihai', 'global')],
@@ -238,11 +238,11 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
         rq(11, 'zhongtian'), rq(9, 'waihai', 'global')],
     },
   }),
-  batch('B21', 'npc_archetype', 'beings', 'W5-B', 'archetype', [[245, 7], [490, 12], [735, 16], [980, 21]], {
+  batch('B21', 'npc_archetype', 'beings', 'W5-B', 'archetype', [[245, 7], [490, 12], [735, 16], [1020, 22]], {
     shardSize: { min: 35, max: 47 },
-    alignmentQuota: alignment([1000, 250, 500]), regionQuotaEnforced: true,
-    regionQuotaM4: [rq(540, 'dongcang'), rq(540, 'xihuang'), rq(540, 'nanman'), rq(480, 'beihai'),
-      rq(170, 'zhongtian'), rq(180, 'waihai', 'global')],
+    alignmentQuota: alignment([1000, 250, 540]), regionQuotaEnforced: true,
+    regionQuotaM4: [rq(548, 'dongcang'), rq(548, 'xihuang'), rq(548, 'nanman'), rq(488, 'beihai'),
+      rq(174, 'zhongtian'), rq(184, 'waihai', 'global')],
   }),
   batch('B22', 'event_adventure', 'events', 'W6', 'event', [[180, 6], [360, 9], [600, 14], [750, 17]], {
     shardSize: { min: 30, max: 45 },

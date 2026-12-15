@@ -1,4 +1,13 @@
-import { ApiErrorSchema } from '@wuyu/shared';
+import { ApiErrorSchema, TreeSliceSchema } from '@wuyu/shared';
+
+// Only a single empty starting node proves another opening is needed.
+export function needsOpening(tree:unknown) {
+  const parsed=TreeSliceSchema.safeParse(tree);
+  if(!parsed.success || parsed.data.truncated || parsed.data.nodes.length!==1)return false;
+  const first=parsed.data.nodes[0]!;
+  return first.role==='system_note' && first.parentId===null && !first.content.trim() && !first.sealed &&
+    first.id===parsed.data.activeHead;
+}
 
 export class ApiFailure extends Error {
   readonly status: number;
@@ -15,7 +24,7 @@ export class ApiFailure extends Error {
 }
 
 export type RequestOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'PUT';
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal | undefined;
 };

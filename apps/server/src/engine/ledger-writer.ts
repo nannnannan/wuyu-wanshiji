@@ -3,15 +3,24 @@ import { z } from 'zod';
 import {
   ArcVisibilitySchema, AssembledContextSchema, CategoryCodeSchema, CharacterDraftSchema, DELTA_POLICY, DeltaOpSchema, EntityStateSchema,
   InspectorSnapshotSchema, isPlaceCategory, LoreIdSchema, mergeKind, MortalRegionSchema, NarratorBriefSchema, RegionSchema, ROLE_SPECS,
-  SCOPE_POLICY, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
+  contextUsage, CrisisConfigPatchSchema, CrisisDrawSchema, CrisisPatchSchema, ContextPreferencePatchSchema,
+  DailySummaryGenerateSchema, DailySummaryPatchSchema, DailySummaryQuerySchema, yearAtSeason,
+  SCOPE_POLICY, SEASONS_PER_YEAR, YEAR_FLOW, YearStatusSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
+import type {
+  ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummary, DailySummaryGenerate, DailySummaryPatch,
+  DailySummaryQuery, PublicCrisisTemplate,
+} from '@wuyu/shared';
+import { activeSignals, readCrises } from '../domain/crises/index.ts';
+import { activeSummary, managedEntries, preferences, summarizeDay, summaryLines, visibleSummaries } from '../domain/memory/index.ts';
+import { configureCrises, crisisActions, editSummary, refineSummary, saveSummary, setPreferences } from '../domain/state/write/index.ts';
 import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, TurnActivation, Uncertainty, WorldClock } from '@wuyu/shared';
 import { phrasesForFts } from '../context/activate/index.ts';
 import { addUncertainty, gzipInspector, hashText, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
 import { clockAtSeason, nextDayBoundary, observeClock, worldDay } from '../domain/clock/index.ts';
-import { cooldownUntil, FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
-import type { AttemptGate, AttemptOutcome, FrozenVerdict } from '../domain/ledger/index.ts';
+import { FrozenVerdictSchema, normalizeAttemptKey, readAttempts, readClockLedger, readVerdict } from '../domain/ledger/index.ts';
+import type { AttemptOutcome, FrozenVerdict } from '../domain/ledger/index.ts';
 import { buildDynamicEmbeddingText } from '../domain/lore/read/index.ts';
 import { JadeDraftSchema, MemoryDraftSchema, jadeThread, readChronicle, readJade, readMemory } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
@@ -23,7 +32,7 @@ import { activeHead, promptPath, readActivations, readCheckpoints, readNode, rea
 import type { StoryNode } from '../domain/tree/index.ts';
 import { advanceArc, FortuneArcDraftSchema, publicArcs, readArcs, readNews, realmRank } from '../domain/world/index.ts';
 import type { ArcEvent, FortuneArc } from '../domain/world/index.ts';
-import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5, upgradeSaveV6 } from '../infra/db/index.ts';
+import { migrateSave, openWritableDb, upgradeSaveV2, upgradeSaveV3, upgradeSaveV4, upgradeSaveV5, upgradeSaveV6, upgradeSaveV7 } from '../infra/db/index.ts';
 import type { Db, DbRow } from '../infra/db/index.ts';
 import { readDynamicLoreVectors, searchDynamicLore } from '../infra/db/read/index.ts';
 import { ActivityScoreSchema, EngineError, ExtractionSchema, SeasonGraphSchema, SeasonProposalSchema } from './contracts/index.ts';
@@ -41,7 +50,7 @@ const ok = { ok: true } as const;
 const noNode = () => new EngineError('node_not_found', '没有找到这一楼。', 404);
 const noTurn = () => new EngineError('turn_not_found', '没有找到这一回合。', 404);
 const moved = () => new EngineError('head_changed', '当前剧情位置已变化，请刷新后再试。');
-const sealed = () => new EngineError('season_sealed', '这一季已经落定，不能改写这一楼。');
+const sealed = () => new EngineError('season_sealed', '这一年已经落定，不能改写这一楼。');
 const nodeStamp = ({ dayInSeason, shichen }: WorldClock) => ({ day: dayInSeason, shichen });
 const runMap = (row: DbRow): Run => ({
   id: String(row.id), userNodeId: String(row.user_node), outputNodeId: row.output_node === null ? null : String(row.output_node),
@@ -87,6 +96,9 @@ function encodeDynamicVectorBlob(vector: ArrayLike<number>, dim: number): Uint8A
 }
 
 interface WriterOptions {
+  crises?: () => readonly PublicCrisisTemplate[];
+  publicName?: (id: string) => string | undefined;
+  refineDaily?: (s: DailySummary) => Promise<string | undefined>;
   clock: EngineClock; catalog: CatalogLookup; pace: Pace;
   newId?: (ms: number) => string;
   extractionDelayMs?: number | undefined;
@@ -97,7 +109,7 @@ interface Initialization {
   character: CharacterDraft; locationId: string | null; npcs: StoredEntity[];
   presentNpcIds?: readonly string[] | undefined;
 }
-type SeasonLock = { locked: true; reason: string; nextUnlockAt: string };
+type SeasonLock = Extract<import('@wuyu/shared').SeasonAdvanceResponse, { locked: true }>;
 
 const DeltaBatchSchema = z.strictObject({
   source: SourceSchema,
@@ -137,7 +149,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   const id = () => newId(clock.now());
   const at = () => iso(clock.now());
   const db = openWritableDb(file);
-  let meta: ReturnType<typeof upgradeSaveV6>;
+  let meta: ReturnType<typeof upgradeSaveV7>;
   let cachedPath: { nodes: readonly StoryNode[]; positions: Map<string, number> } | undefined;
   let activationCache: { head: string; length: number; rows: TurnActivation[] } | undefined;
   let writerClosed = false;
@@ -364,7 +376,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     upgradeSaveV3(db, at());
     upgradeSaveV4(db, at());
     upgradeSaveV5(db, at());
-    meta = upgradeSaveV6(db, at());
+    upgradeSaveV6(db, at());
+    meta = upgradeSaveV7(db, at());
     if (init) db.transaction(() => initialize(db, init, clock.now(), id()));
     const missing = !activeHead(db) || !db.get('SELECT season_index FROM world_clock WHERE id = 1');
     if (missing) throw new EngineError('save_uninitialized', '该档没有 S5 起始基线。', 422);
@@ -384,6 +397,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     throw error;
   }
 
+  const saveId = String(db.get("SELECT value FROM save_meta WHERE key='save_id'")?.value ?? init?.id ?? '');
   function node(nodeId: string): StoryNode {
     const row = readNode(db, nodeId);
     if (!row) throw noNode();
@@ -555,8 +569,6 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     game.clock.lastAdvanceLocalDay = readClock().clock.lastAdvanceLocalDay;
     const player = entity(replayed, 'player')!;
     const verdict = userNodeId ? readVerdict(db, userNodeId) : undefined;
-    const attempts = readAttempts(db, 10).map((row) => row.kind + '/' + row.subject + '/' + row.key + '：' + row.outcome
-      + (row.cooldownUntilSeason === null ? '' : '，冷却至第 ' + row.cooldownUntilSeason + ' 季'));
     const active = nodeId === head();
     const npcMeta = Object.fromEntries(replayed.entities.filter(({ id }) => id !== 'player').map((row) => [
       row.loreId ?? row.id, { entityId: row.id, state: row.state },
@@ -571,6 +583,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     const terms = [...new Set([...phrasesForFts(input?.slice(0, 512) ?? '').slice(0, 10),
       ...recent.flatMap((floor) => phrasesForFts(floor).slice(0, 3))])].slice(0, 16);
     const actorIds = (options ? [options.npcId] : game.scene.npcIds).flatMap((id) => [id, npcMeta[id]?.entityId ?? id]);
+    const signals = activeSignals(db, path);
+    const prefs = preferences(db, saveId);
     const memory = readMemory(db, cachedPath?.nodes === path ? cachedPath.positions : path, game.clock.seasonIndex,
       { locationId: options ? npcMeta[options.npcId]?.state.locationId ?? null : game.scene.locationId,
       actorIds, terms, ...(active ? {} : { commitments: replayed.commitments ?? [] }) });
@@ -579,8 +593,10 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         headNodeId: nodeId, loreRevision: meta.worldMasterRevision, state: game, messages: [], flags: replayed.flags,
         path: prompt, ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
         turnActivations: pathActivations(path), playerName: player.name,
+        activeEventIds: signals.map((item) => item.templateId),
         npcMeta,
-        memory: { ...memory, bonds: stateBonds(replayed), attempts,
+        memory: { ...memory, bonds: stateBonds(replayed),
+          managed: managedEntries(prefs, summaryLines(db, saveId, path, prefs), signals),
           ...(options ? { thread: jadeThread(db, options.threadId, options.npcId, game.clock.seasonIndex) } : {}) },
         ...(verdict ? { verdict: { intent: verdict.intent, verdict: verdict.ruling.verdict, id: verdict.id, guidance: verdict.ruling.guidance } } : {}),
         ...(turnId ? { turnId } : {}),
@@ -591,10 +607,116 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       }, lifeNo: replayed.life.no,
     };
   }
+  function yearStatus() {
+    const seen = observe();
+    const lock = seasonLock(seen);
+    const { year, season, seasonIndex, lastAdvanceLocalDay } = readClock().clock;
+    const latest = db.get("SELECT job_id FROM clock_ledger WHERE kind = 'season_advance' ORDER BY seq DESC LIMIT 1");
+    return YearStatusSchema.parse({ ...YEAR_FLOW, mode: meta.mode, year, season, seasonIndex, nextYear: year + 1,
+      tz: meta.tz, dayBoundaryHour: meta.dayBoundaryHour, realDayKey: realLocalDay(seen.anchorMs), lastAdvanceLocalDay,
+      lastAdvanceJobId: latest?.job_id ?? null, locked: !!lock, reason: lock?.reason ?? null, nextUnlockAt: lock?.nextUnlockAt ?? null });
+  }
+  function crises(path = pathFor(head()), year = readClock().clock.year) {
+    return readCrises(db, saveId, path.map((n) => n.id), year);
+  }
+  function crisisLedger(path = pathFor(head()), game = state()) {
+    const stamp = at();
+    return crisisActions(db, saveId, path.map((n) => n.id), game, stamp, realLocalDay(Date.parse(stamp)), id, options.crises ?? (() => []));
+  }
+  function patchCrisis(crisisId: string, patch: CrisisPatch) {
+    return db.transaction(() => {
+      const ledger = crisisLedger();
+      const item = ledger.current().active.find((c) => c.id === crisisId);
+      if (!item) throw new EngineError('missing_crisis', '没有找到活跃危机。', 404);
+      if (!ledger.change(item, CrisisPatchSchema.parse(patch))) throw new EngineError('invalid_stage', '危机阶段不能跳跃或倒退。');
+      const next = ledger.current();
+      return [...next.active, ...next.history].find((c) => c.id === crisisId)!;
+    });
+  }
+  function listDaily(query: DailySummaryQuery = {}) {
+    const q = DailySummaryQuerySchema.parse(query);
+    return visibleSummaries(db, saveId, pathFor(q.branchId ?? head()), q);
+  }
+  function management() {
+    const prefs = preferences(db, saveId);
+    const all = listDaily();
+    const draft = managedEntries(prefs, all, activeSignals(db, pathFor(head())));
+    const sizes = new Map(draft.entries.map((e) => [e.slot + ':' + e.id, [...e.text].length]));
+    const ids = (rows: DailySummary[]) => rows.map((s) => s.id);
+    return { preferences: prefs, active: ids(all.filter(activeSummary)), archived: ids(all.filter((s) => s.archived)),
+      pinned: ids(all.filter((s) => s.pinned)), muted: ids(all.filter((s) => !s.includedInContext)),
+      preview: contextUsage(draft, (key) => sizes.get(key)) };
+  }
+  function patchDaily(summaryId: string, patch: DailySummaryPatch | null) {
+    return db.transaction(() => {
+      const current = listDaily().find((s) => s.id === summaryId);
+      if (!current) throw new EngineError('missing_daily', '当前分支没有这条日录。', 404);
+      return editSummary(db, current, patch && DailySummaryPatchSchema.parse(patch), at());
+    });
+  }
+  async function refine(draft: DailySummary) {
+    if (!options.refineDaily || writerClosed || draft.editedByUser) return draft;
+    try {
+      const text = await options.refineDaily(draft);
+      if (text && !writerClosed) return db.transaction(() => refineSummary(db, draft, text, at()));
+    } catch { /* The public offline draft is already committed. */ }
+    return draft;
+  }
+  function persistDay(path: readonly StoryNode[], current: WorldClock, request: DailySummaryGenerate, automatic: boolean) {
+    const realDayKey = request.realDayKey ?? realLocalDay(clock.now());
+    const gameYear = request.gameYear ?? (request.realDayKey
+      ? yearAtSeason(path.findLast((n) => realLocalDay(Date.parse(n.createdAt)) === realDayKey)?.seasonIndex ?? current.seasonIndex)
+      : current.year);
+    const branchId = path.at(-1)!.id;
+    const old = visibleSummaries(db, saveId, path, { realDayKey, gameYear })[0];
+    if (old?.editedByUser && !request.overwriteEdited) return old;
+    const label = (key: string) => String(db.get('SELECT name FROM entities WHERE id=?', key)?.name ?? options.publicName?.(key) ?? key);
+    const day = summarizeDay(db, path, current, { realDayKey, gameYear }, realLocalDay, acceptedText, label);
+    const stamp = at();
+    const draft = saveSummary(db, {
+      ...day, season: day.season as WorldClock['season'], id: old?.branchId === branchId ? old.id : id(),
+      saveId, branchId, pinned: old?.pinned ?? false, archived: old?.archived ?? false,
+      includedInContext: old?.includedInContext ?? true, priority: old?.priority ?? 50,
+      generationMode: 'deterministic', editedByUser: false, revision: 1, createdAt: stamp, updatedAt: stamp,
+    });
+    if (automatic && request.mode === 'llm') queueMicrotask(() => {
+      if (!writerClosed && db.get('SELECT id FROM daily_summaries WHERE id=? AND revision=?', draft.id, draft.revision)) void refine(draft);
+    });
+    return draft;
+  }
+  function generateDaily(input: DailySummaryGenerate) {
+    const request = DailySummaryGenerateSchema.parse(input);
+    const result = db.transaction(() => persistDay(pathFor(head()), readClock().clock, request, false));
+    return (request.mode ?? preferences(db, saveId).summaryMode) === 'llm' ? refine(result) : Promise.resolve(result);
+  }
+  function closeDay(path: readonly StoryNode[], current: WorldClock, annual: boolean) {
+    const today = realLocalDay(clock.now());
+    const last = path.findLast((n) => n.role === 'narrator' && !n.hidden && yearAtSeason(n.seasonIndex) === current.year);
+    let prior = last && realLocalDay(Date.parse(last.createdAt));
+    if (prior !== today && db.get('SELECT 1 FROM crisis_events WHERE game_year=? LIMIT 1', current.year)) {
+      const event = db.get(`SELECT real_day_key FROM crisis_events WHERE game_year=?
+        AND node_id IN (SELECT value FROM json_each(?)) ORDER BY seq DESC LIMIT 1`,
+      current.year, JSON.stringify(path.map((n) => n.id)));
+      if (event && (!prior || String(event.real_day_key) > prior)) prior = String(event.real_day_key);
+    }
+    if (!annual && (!prior || prior === today)) return;
+    const prefs = preferences(db, saveId);
+    if (!prefs.autoSummaries) return;
+    const days = new Set(annual ? [today] : []);
+    if (prior && prior !== today) days.add(prior);
+    for (const realDayKey of days) {
+      const existing = db.all('SELECT branch_id,deleted FROM daily_summaries WHERE real_day_key=? AND game_year=?', realDayKey, current.year);
+      const seen = existing.length && path.findLast((node) => existing.some((r) => r.branch_id === node.id));
+      if (seen && existing.some((r) => r.branch_id === seen.id && r.deleted)) continue;
+      if (seen && realDayKey !== today && last && path.indexOf(seen) >= path.indexOf(last)
+        && !db.get('SELECT 1 FROM crisis_events WHERE real_day_key=? AND game_year=?', realDayKey, current.year)) continue;
+      persistDay(path, current, { realDayKey, gameYear: current.year, mode: prefs.summaryMode }, true);
+    }
+  }
   function detail(saveId: string) {
     const name = db.get("SELECT value FROM save_meta WHERE key = 'name'")?.value ?? saveId;
     return SaveDetailSchema.parse({ saveId, name, mode: meta.mode, createdAt: meta.createdAt, worldMasterRevision: meta.worldMasterRevision,
-      activeHead: head(), clock: readClock().clock });
+      activeHead: head(), yearStatus: yearStatus(), clock: readClock().clock });
   }
 
   function setHead(nodeId: string, now: number, defer = true) {
@@ -708,6 +830,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const turnId = id();
       const seed = seedFor(userNodeId);
       const kind = source ? 'after_edit' : 'normal';
+      if (!editOf) closeDay(storyline.path, storyline.state.clock, false);
       if (!editOf) respondToBrief(parentNode, input, arcResponses, storyline.state.clock.seasonIndex);
       if (dangling && (!source || source.id === active.id)) {
         cachedPath = undefined;
@@ -770,8 +893,6 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (run.kind !== 'normal' && run.kind !== 'after_edit') throw new EngineError('verdict_missing', '不能在重生成时重新裁定。');
       const branch = replay(user.id);
       const stamp = at();
-      const cooling = draft.gate && cooldownUntil(db, draft.gate, branch.state.clock.seasonIndex) !== null;
-      if (cooling && (draft.dice || draft.ruling.verdict === 'allow' || draft.ruling.deltas.length || draft.ruling.unlock?.length)) throw new WriteRejected('attempt_cooldown');
       const ruling = FrozenVerdictSchema.shape.ruling.parse(draft.ruling);
       if (ruling.deltas.some((op) => op.op === 'flag.set' && op.key.startsWith('secret.'))) throw new WriteRejected('unverified_secret_unlock');
       const grants: DeltaOp[] = [...new Set(ruling.unlock?.map(({ loreId }) => loreId))].map((loreId) =>
@@ -783,14 +904,14 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const writeBatch = deltaBatchFor({ ...branch, pathDeltas: branch.deltas, db, nodeId: user.id, userNodeId: user.id,
         at: stamp, catalog, pace, provenance: { kind: 'judge', verdict: choice, gate: draft.gate } });
       const written = writeBatch({ source: 'judge', ops: [...ruling.deltas, ...grants], nodeId: user.id, verdictId: choice.id });
-      if (draft.gate && !cooling) {
-        let outcome: AttemptOutcome = draft.dice?.won && choice.ruling.verdict === 'allow' ? 'success' : 'fail';
-        if (outcome === 'success' && draft.gate.kind === 'breakthrough' && !written.some(({ op }) => op.op === 'realm.set')) outcome = 'deferred';
-        if (!draft.dice) outcome = 'deferred';
-        db.run(`INSERT INTO attempt_ledger(kind, subject, key, season_index, outcome, cooldown_until_season, verdict_id, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`, draft.gate.kind, draft.gate.subject,
+      if (draft.gate) {
+        const outcome: AttemptOutcome = draft.dice ? (draft.dice.won ? 'success' : 'fail')
+          : draft.gate.kind === 'breakthrough' && !written.some(({ op }) => op.op === 'realm.set' && op.target === 'player')
+            ? 'deferred' : choice.ruling.verdict === 'allow' ? 'success' : 'deferred';
+        db.run(`INSERT INTO attempt_ledger(kind, subject, key, season_index, outcome, verdict_id, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?)`, draft.gate.kind, draft.gate.subject,
         normalizeAttemptKey(draft.gate.key, draft.gate.kind), branch.state.clock.seasonIndex,
-        outcome, branch.state.clock.seasonIndex + 1, Number(inserted.lastInsertRowid), stamp);
+        outcome, Number(inserted.lastInsertRowid), stamp);
       }
       db.run('UPDATE turn_runs SET verdict_id = ? WHERE id = ?', choice.id, run.id);
       if (written.length && head() === user.id) {
@@ -1134,7 +1255,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (isExtraction) checkSource();
       const affected = deltaEntityIds(op, branchState);
       // The selected reply may change its own finished stage. Other tasks still respect its locks.
-      const ownShift = isExtraction && (op.op === 'scene.shift' || (onDrop && op.op === 'location.move' && op.target === 'player'));
+      const ownShift = isExtraction && (op.op === 'realm.set' || op.op === 'scene.shift' || (onDrop && op.op === 'location.move' && op.target === 'player'));
       rejectUnless(ownShift || !movesActor(op) || !affected.some((key) => locked.has(key)), 'scene_locked');
       if (!isExtraction) checkSource();
       if (op.op === 'overlay.set') {
@@ -1525,7 +1646,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       }
       db.run(`UPDATE turn_runs SET output_node = ?, status = ?, ttft_ms = ?, total_ms = ?, usage_json = ? WHERE id = ?`,
         outputNodeId, output.status, output.ttftMs ?? null, output.totalMs, output.usage ? JSON.stringify(output.usage) : null, run.id);
-      if (selected && output.status === 'done') completedL1(selected, user);
+      if (selected && output.status === 'done') {
+        completedL1(selected, user);
+        if (run.kind === 'normal' || run.kind === 'after_edit') {
+          crisisLedger(selected.path, branchPublicState(selected.state)).draw(
+            { poolType: 'irregular', randomCheck: true }, JSON.stringify([saveId, user.id, 'turn-random']));
+        }
+      }
       annotate(run.id, (inspector) => {
         inspector.output = output.notes;
         if (output.usage) {
@@ -1634,13 +1761,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     });
     return ok;
   }
-  function editAnswer(nodeId: string, expected: string, canon: string, segments: Segment[], taint: string | null) {
+  function editAnswer(nodeId: string, expected: string, canon: string, segments: Segment[]) {
     observe();
     db.transaction(() => {
       const row = currentNode(nodeId);
       if (row.role !== 'narrator' || row.content !== expected) throw moved();
       cachedPath = undefined;
-      db.run('UPDATE nodes SET content_canon = ?, edited = 1, taint = ? WHERE id = ?', canon, taint ?? row.taint, nodeId);
+      db.run('UPDATE nodes SET content_canon = ?, edited = 1 WHERE id = ?', canon, nodeId);
       db.run('UPDATE response_effects SET segments_json = ? WHERE node_id = ?', JSON.stringify(segments), nodeId);
     });
     return { ...ok, nodeId };
@@ -1717,16 +1844,26 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (!seasons) return { clock: readClock().clock };
       if (seasons < 0) {
         const path = JSON.stringify(current.path.map(({ id }) => id));
-        const targets = db.all(`SELECT committed_head, snapshot_gz FROM season_baselines WHERE season_index = ?1
+        const targets = db.all(`SELECT committed_head, snapshot_gz FROM season_baselines WHERE season_index = ?1 AND committed_head IN (SELECT value FROM json_each(?2))
           UNION ALL SELECT committed_head, snapshot_gz FROM sandbox_baselines WHERE season_index = ?1
           AND committed_head IN (SELECT value FROM json_each(?2))`, to, path);
         const byHead = new Map(targets.map((row) => [row.committed_head, row]));
         const nearest = current.path.findLast(({ id }) => byHead.has(id));
-        const target = nearest ? byHead.get(nearest.id) : targets[0];
-        if (!target) throw new EngineError('season_baseline_missing', '目标季没有可以恢复的基线。', 404);
-        restore(unpackState(target.snapshot_gz), String(target.committed_head), now);
+        if (nearest) {
+          const target = byHead.get(nearest.id)!;
+          restore(unpackState(target.snapshot_gz), nearest.id, now);
+          return { clock: readClock().clock };
+        }
+        // The annual step skips three quarters. Start an unvisited quarter from
+        // its closest earlier ancestor, never from another branch or the future.
+        const prior = current.path.findLast((n) => n.seasonIndex < to);
+        if (!prior) throw new EngineError('season_baseline_missing', '找不到可恢复的基线。', 404);
+        const branch = replay(prior.id);
+        branch.state.clock = clockAtSeason(readClock().clock, to, iso(now));
+        restore(branch.state, prior.id, now);
       } else {
         const stamp = iso(now);
+        if (yearAtSeason(to) > current.state.clock.year) closeDay(current.path, current.state.clock, true);
         recordClock('sandbox_dial', from, to, now);
         sealPath(current);
         current.state.clock = clockAtSeason(readClock().clock, to, stamp);
@@ -1736,11 +1873,13 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     });
   }
   function seasonLock(seen: ReturnType<typeof observe>): SeasonLock | undefined {
-    if (seen.locked) return { locked: true, reason: 'clock_rollback', nextUnlockAt: iso(seen.rollbackUnlockMs) };
+    if (meta.mode === 'sandbox') return;
+    const flow = { ...YEAR_FLOW, year: readClock().clock.year };
+    if (seen.locked) return { ...flow, locked: true, reason: 'clock_rollback', nextUnlockAt: iso(seen.rollbackUnlockMs) };
     // A tolerated correction around the saved boundary cannot reopen the previous real-day quota.
     const day = realLocalDay(seen.anchorMs);
     if (db.get(`SELECT seq FROM clock_ledger WHERE real_local_day = ? AND kind IN ('season_advance','reincarnation_leap')`, day)) {
-      return { locked: true, reason: 'daily_quota', nextUnlockAt: iso(nextDayBoundary(seen.anchorMs, meta.tz, meta.dayBoundaryHour)) };
+      return { ...flow, locked: true, reason: 'daily_quota', nextUnlockAt: iso(nextDayBoundary(seen.anchorMs, meta.tz, meta.dayBoundaryHour)) };
     }
     return undefined;
   }
@@ -1753,15 +1892,18 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     const branch = replay(nodeId);
     const season = branch.state.clock.seasonIndex;
     const path = new Set(branch.path.map(({ id }) => id));
+    const activeTemplates = new Set(activeSignals(db, branch.path).map((s) => s.templateId));
+    const linked = (options.crises?.() ?? []).filter((item) => activeTemplates.has(item.id));
     const activity = db.all('SELECT entity_id AS id, kind, score, tier FROM activity_scores WHERE season_index = ? ORDER BY entity_id', season)
       .map((row) => ActivityScoreSchema.parse(row));
+    const previous = Number(db.get("SELECT from_season_index AS prev FROM clock_ledger WHERE kind = 'season_advance' AND to_season_index = ? ORDER BY seq DESC LIMIT 1", season)?.prev ?? season - 1);
     const reports = new Map<string, SeasonResult['report']>();
     for (const row of db.all(`SELECT r.scope, r.report_json, j.from_head FROM scope_reports r JOIN sim_jobs j ON j.id = r.job_id
-      WHERE r.source = 'season' AND r.season_index = ? AND j.status = 'committed' ORDER BY r.created_at DESC, r.rowid DESC`, season - 1)) {
+      WHERE r.source = 'season' AND r.season_index = ? AND j.status = 'committed' ORDER BY r.created_at DESC, r.rowid DESC`, previous)) {
       const scope = String(row.scope);
       if (!path.has(String(row.from_head)) || reports.has(scope)) continue;
       const parsed = SeasonProposalSchema.shape.report.parse(JSON.parse(String(row.report_json)));
-      if (parsed?.scope === scope && parsed.season === season - 1) reports.set(scope, parsed);
+      if (parsed?.scope === scope && parsed.season === previous) reports.set(scope, parsed);
     }
     const locationReports = new Map<string, string>();
     for (const row of db.all(`SELECT r.scope, r.report_json, q.bind_node FROM scope_reports r
@@ -1774,7 +1916,9 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (typeof digest === 'string' && !locationReports.has(scope)) locationReports.set(scope, digest);
     }
     return { state: branch.state, deltas: branch.deltas, lore: stateLore(branch.state), activity, reports, locationReports,
-      news: readNews(db, season, path), arcs: readArcs(db, season), cooldown: (gate) => cooldownUntil(db, gate, season) !== null };
+      crisisActors: new Set(linked.flatMap((item) => item.villainNpcIds)),
+      crisisFactions: new Set(linked.flatMap((item) => item.factionIds)),
+      news: readNews(db, season, path), arcs: readArcs(db, season) };
   }
   function prepareSeason(saveId: string): SeasonLock | SeasonJob {
     const seen = observe();
@@ -1934,16 +2078,18 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
           for (const row of step.chronicle) db.run(`INSERT INTO chronicle(season_index, scope, title, text, job_id, created_at)
             VALUES (?, ?, ?, ?, ?, ?)`, job.fromSeason, row.scope, row.title, row.text, job.id, stamp);
           for (const jade of step.jade) {
-            const queued = queue(jade, job.fromSeason + 1, stamp);
+            const queued = queue(jade, job.fromSeason + SEASONS_PER_YEAR, stamp);
             for (const newsId of step.carryNews ?? []) db.run(`INSERT INTO news_receipts(news_id, observer, via, jade_id, season_index)
-              VALUES (?, 'player', 'jade', ?, ?) ON CONFLICT(news_id, observer) DO NOTHING`, newsId, queued.id, job.fromSeason + 1);
+              VALUES (?, 'player', 'jade', ?, ?) ON CONFLICT(news_id, observer) DO NOTHING`, newsId, queued.id, job.fromSeason + SEASONS_PER_YEAR);
           }
         }
         const closingBranch = { ...branch, path: [...branch.path, node(close)] };
+        closeDay(closingBranch.path, branch.state.clock, true);
         sealPath(closingBranch);
-        recordClock('season_advance', job.fromSeason, job.fromSeason + 1, seen.now, job.id);
-        branch.state.clock = clockAtSeason(readClock().clock, job.fromSeason + 1, stamp);
+        recordClock('season_advance', job.fromSeason, job.fromSeason + SEASONS_PER_YEAR, seen.now, job.id);
+        branch.state.clock = clockAtSeason(readClock().clock, job.fromSeason + SEASONS_PER_YEAR, stamp);
         addBase(id(), close, branch.state, stamp);
+        crisisLedger().advanceYear();
         db.run("UPDATE sim_jobs SET status = 'committed', real_local_day = ?, updated_at = ? WHERE id = ?",
           realLocalDay(seen.anchorMs), stamp, job.id);
         return undefined;
@@ -1995,14 +2141,22 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     },
     flushDynamicEmbeddings,
     retryDynamicEmbeddings,
-    head, detail, state, snapshot: (nodeId?: string, userNodeId?: string, turnId?: string, opts?: { npcId: string; threadId: string; input?: string | undefined }) => {
+    listDaily, generateDaily, patchDaily, management, patchCrisis, crises: () => crises(),
+    drawCrisis: (draw: CrisisDraw) => db.transaction(() => crisisLedger().draw(CrisisDrawSchema.parse(draw))),
+    patchCrisisConfig: (patch: CrisisConfigPatch) => db.transaction(() =>
+      configureCrises(db, saveId, CrisisConfigPatchSchema.parse(patch))),
+    patchManagement: (patch: ContextPreferencePatch) => db.transaction(() => {
+      setPreferences(db, saveId, ContextPreferencePatchSchema.parse(patch));
+      return management();
+    }),
+    head, detail, yearStatus, state, snapshot: (nodeId?: string, userNodeId?: string, turnId?: string, opts?: { npcId: string; threadId: string; input?: string | undefined }) => {
       if (nodeId === undefined || nodeId === head()) syncAndScheduleDynamicEmbed();
       return snapshot(nodeId, userNodeId, turnId, opts);
     }, node, observe, readRun, runForNode,
     tree: (query?: TreeQuery) => readTree(db, query),
     ownsNode: (nodeId: string) => Boolean(readNode(db, nodeId)),
     checkpoints: () => readCheckpoints(db), attempts: () => readAttempts(db), clockLedger: () => readClockLedger(db),
-    cooldown: (gate: AttemptGate, season: number) => cooldownUntil(db, gate, season), verdict: (userId: string) => readVerdict(db, userId),
+    verdict: (userId: string) => readVerdict(db, userId),
     reserveNew, reserveRetry, reserveReplay, freeze, finish, fail, pending, frozenContext, frozenBrief, frontTasks, frontEvidence,
     guardLoreIds, parentInspector, saveContext, writeSummary, markSpoiler,
     appendEvent: (turnId: string, item: StreamPayload) => appendEvents(turnId, [item])[0]!, history, inspector,
@@ -2016,7 +2170,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     },
     publicGameState, setArcVisibility, openFortuneArc, markFortuneArc,
     mode: meta.mode,
-    jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db),
+    jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db, undefined, activePathIds()),
     acceptedText,
     characterDraft, assertOpeningAllowed, writeOpening,
     segments: (nodeId: string) => JSON.parse(String(db.get('SELECT segments_json FROM response_effects WHERE node_id = ?', nodeId)?.segments_json ?? '[]')) as Segment[],
@@ -2035,6 +2189,8 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       name: typeof life?.name === 'string' ? life.name : '旅人',
       originRegion: MortalRegionSchema.parse(life?.origin_region ?? 'dongcang'),
       obsession: typeof life?.obsession === 'string' ? life.obsession : currentPlayer.obsession,
+      ...(currentPlayer.obsessionPolarity ? { obsessionPolarity: currentPlayer.obsessionPolarity } : {}),
+      ...(currentPlayer.villainStance ? { villainStance: currentPlayer.villainStance } : {}),
       pastLifeRefs: Array.isArray(pastLifeRefs) ? pastLifeRefs.filter((item): item is string => typeof item === 'string') : [],
       talents: Array.isArray(legacy.talents) ? legacy.talents.filter((item): item is string => typeof item === 'string') : [],
       ...(currentPlayer.rolePosition ? { rolePosition: currentPlayer.rolePosition } : {}),
@@ -2103,10 +2259,12 @@ function initialize(db: Db, init: Initialization, now: number, root: string) {
     VALUES (?, 'system_note', 0, '', '', ?, 1, 0)`, root, stamp);
   db.run("INSERT INTO heads VALUES ('active', ?, 1)", root);
   const initial: ReplayState = {
-    clock: { eraName: '天衍', year: 1, season: 0, seasonIndex: 0, dayInSeason: 1, shichen: 0, solarTerm: 0, lastAdvanceLocalDay: null, updatedAt: stamp },
+    clock: { ...YEAR_FLOW, eraName: '天衍', year: 1, season: 0, seasonIndex: 0, dayInSeason: 1, shichen: 0, solarTerm: 0, lastAdvanceLocalDay: null, updatedAt: stamp },
     entities: [{ id: 'player', kind: 'player', loreId: null, name: init.character.name, activeCircle: false,
       state: {
         realm: 'lianqi', realmPhase: 'early', items: [], mood: '澄明', lifespanYears: 80, obsession: init.character.obsession,
+        ...(init.character.obsessionPolarity ? { obsessionPolarity: init.character.obsessionPolarity } : {}),
+        ...(init.character.villainStance ? { villainStance: init.character.villainStance } : {}),
         locationId: init.locationId, path: cultivationPath, rolePosition,
         ...(customRoleLabel ? { customRoleLabel } : {}),
         ...(pathTendency ? { pathTendency } : {}),

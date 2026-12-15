@@ -1,8 +1,16 @@
+import {
+  CrisisCatalogQuerySchema, CrisisConfigPatchSchema, CrisisConfigSchema, CrisisDrawResultSchema, CrisisDrawSchema,
+  CrisisPatchSchema, CrisisStateSchema, PublicCrisisTemplateSchema, SaveCrisisSchema,
+} from './crises.ts';
+import {
+  ContextManagementSchema, ContextPreferencePatchSchema, DailySummaryGenerateSchema, DailySummaryPatchSchema,
+  DailySummaryQuerySchema, DailySummarySchema,
+} from './summaries.ts';
 import { z } from 'zod';
 import { AgentFamilySchema, AgentRoleSchema, AgentScopeKindSchema, RoleLaneSchema, RoleSecretSchema } from './agents.ts';
 import {
   BudgetCharsSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count,
-  ProfileIdSchema, SaveModeSchema, TimestampSchema, WorldRevisionSchema,
+  ProfileIdSchema, SaveModeSchema, SEASONS_PER_YEAR, SeasonSchema, TimestampSchema, WorldRevisionSchema, YearFlowSchema,
 } from './common.ts';
 import { LoreIdSchema, PublicLoreEntrySchema } from './lore.ts';
 import { CandidateSchema, InspectorDiffSchema, InspectorSnapshotSchema, VerdictSummarySchema } from './messages.ts';
@@ -201,8 +209,15 @@ export const SaveSummarySchema = z.strictObject({
 export type SaveSummary = z.infer<typeof SaveSummarySchema>;
 export const SaveListResponseSchema = z.array(SaveSummarySchema);
 export type SaveListResponse = z.infer<typeof SaveListResponseSchema>;
+export const YearStatusSchema = YearFlowSchema.extend({
+  mode: SaveModeSchema, year: z.int().positive(), nextYear: z.int().positive(), season: SeasonSchema, seasonIndex: count,
+  tz: text, dayBoundaryHour: z.int().min(0).max(23), realDayKey: z.iso.date(), lastAdvanceLocalDay: z.iso.date().nullable(),
+  lastAdvanceJobId: text.nullable(), locked: z.boolean(), reason: text.nullable(), nextUnlockAt: TimestampSchema.nullable(),
+});
+export type YearStatus = z.infer<typeof YearStatusSchema>;
 export const SaveDetailSchema = SaveSummarySchema.extend({
   worldMasterRevision: WorldRevisionSchema, activeHead: text.nullable(), clock: WorldClockSchema.nullable(),
+  yearStatus: YearStatusSchema.optional(),
 });
 export type SaveDetail = z.infer<typeof SaveDetailSchema>;
 export const StateQuerySchema = z.strictObject({ head: text.optional() });
@@ -271,13 +286,19 @@ export type LoreSearchResponse = z.infer<typeof LoreSearchResponseSchema>;
 export const LoreGetResponseSchema = PublicLoreEntrySchema;
 export type LoreGetResponse = z.infer<typeof LoreGetResponseSchema>;
 
-export const SeasonAdvanceResponseSchema = z.union([
-  z.strictObject({ jobId: text }),
-  z.strictObject({ locked: z.literal(true), reason: text, nextUnlockAt: TimestampSchema }),
+// A job receipt names its target year. Only a committed job actually changes the clock.
+export const YearAdvanceResponseSchema = z.union([
+  YearFlowSchema.extend({ jobId: text, fromYear: z.int().positive(), year: z.int().positive() }),
+  YearFlowSchema.extend({ locked: z.literal(true), reason: text, nextUnlockAt: TimestampSchema, year: z.int().positive() }),
 ]);
+export type YearAdvanceResponse = z.infer<typeof YearAdvanceResponseSchema>;
+export const SeasonAdvanceResponseSchema = YearAdvanceResponseSchema;
 export type SeasonAdvanceResponse = z.infer<typeof SeasonAdvanceResponseSchema>;
-export const SandboxDialRequestSchema = z.strictObject({ seasons: z.int() });
-export type SandboxDialRequest = z.infer<typeof SandboxDialRequestSchema>;
+export const SandboxDialRequestSchema = z.union([
+  z.strictObject({ seasons: z.int() }),
+  z.strictObject({ years: z.int() }).transform(({ years }) => ({ seasons: years * SEASONS_PER_YEAR })),
+]).pipe(z.strictObject({ seasons: z.int() }));
+export type SandboxDialRequest = z.input<typeof SandboxDialRequestSchema>;
 export const SandboxDialResponseSchema = z.strictObject({ clock: WorldClockSchema });
 export type SandboxDialResponse = z.infer<typeof SandboxDialResponseSchema>;
 
@@ -382,6 +403,20 @@ export const API_CONTRACTS = {
   'POST /api/lore/search': { body: LoreSearchRequestSchema, response: LoreSearchResponseSchema },
   'GET /api/lore/:id': { params: z.strictObject({ id: LoreIdSchema }), response: LoreGetResponseSchema },
   'POST /api/saves/:id/season/advance': { params: id, response: SeasonAdvanceResponseSchema },
+  'POST /api/saves/:id/year/advance': { params: id, response: YearAdvanceResponseSchema },
+  'GET /api/crises/catalog': { query: CrisisCatalogQuerySchema, response: z.array(PublicCrisisTemplateSchema) },
+  'GET /api/saves/:id/crises': { params: id, response: CrisisStateSchema },
+  'POST /api/saves/:id/crises/draw': { params: id, body: CrisisDrawSchema, response: CrisisDrawResultSchema },
+  'PATCH /api/saves/:id/crises/config': { params: id, body: CrisisConfigPatchSchema, response: CrisisConfigSchema },
+  'PATCH /api/saves/:id/crises/:crisisId': { params: id.extend({ crisisId: text }), body: CrisisPatchSchema, response: SaveCrisisSchema },
+  'GET /api/saves/:id/daily-summaries': { params: id, query: DailySummaryQuerySchema, response: z.array(DailySummarySchema) },
+  'POST /api/saves/:id/daily-summaries': { params: id, body: DailySummaryGenerateSchema, response: DailySummarySchema },
+  'POST /api/saves/:id/daily-summaries/generate': { params: id, body: DailySummaryGenerateSchema, response: DailySummarySchema },
+  'PATCH /api/saves/:id/daily-summaries/:summaryId': { params: id.extend({ summaryId: text }), body: DailySummaryPatchSchema, response: DailySummarySchema },
+  'DELETE /api/saves/:id/daily-summaries/:summaryId': { params: id.extend({ summaryId: text }), response: z.strictObject({ ok: z.literal(true) }) },
+  'GET /api/saves/:id/context-management': { params: id, response: ContextManagementSchema },
+  'PATCH /api/saves/:id/context-management': { params: id, body: ContextPreferencePatchSchema, response: ContextManagementSchema },
+  'GET /api/saves/:id/year/status': { params: id, response: YearStatusSchema },
   'POST /api/saves/:id/sandbox/dial': { params: id, body: SandboxDialRequestSchema, response: SandboxDialResponseSchema },
   'GET /api/events': { stream: 'sse', response: GlobalStreamEventSchema },
 } as const;

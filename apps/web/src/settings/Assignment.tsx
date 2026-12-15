@@ -241,16 +241,16 @@ export function Assignment({ data, dirty, change, run, saved, navigate, services
 
   const count = list.filter(item => item.edited).length;
   function validate() {
-    run('正在本机校验…', async () => {
-      const result = await previewRouting(patch);
+    run('正在本机校验…', async signal => {
+      const result = await previewRouting(patch,signal);
       setPreview(result);
       return (dirty ? '通过本机校验，尚未保存。' : '当前设置通过本机校验。')
         + (services ? '' : result.roles.filter(r => r.effective).length + ' 个角色已分配模型。');
     });
   }
   function apply() {
-    run('正在校验并保存…', async () => {
-      const result = await saveRouting(patch);
+    run('正在校验并保存…', async signal => {
+      const result = await saveRouting(patch,signal);
       saved(result);
       setPatch({});
       setPreview(null);

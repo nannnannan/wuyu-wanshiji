@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { DeltaOp, Scope } from '../packages/shared/src/index.ts';
-import { readPace } from '../apps/server/src/domain/state/read/index.ts';
 import type { StoredEntity } from '../apps/server/src/domain/state/read/index.ts';
 import { approvedClaims, deterministicRuling, foldClaims, planClaims, resourceKeys, resolvedClaims, validateRuling } from '../apps/server/src/domain/world/index.ts';
 import type { ClaimEnvironment } from '../apps/server/src/domain/world/index.ts';
-import { readFileSync } from 'node:fs';
 import { proposal, stackableItem, uniqueItem } from './c6-fixture.ts';
 
 const item: ClaimEnvironment['item'] = (id) => id === stackableItem ? { grade: 'fanqi', stackable: true } : { grade: 'lingqi', stackable: false };
@@ -15,13 +13,12 @@ const west: Scope = { ...east, id: 'region:xihuang', region: 'xihuang' };
 const spirit = (id: string): StoredEntity => ({ id, loreId: id, name: id, kind: 'core_npc', activeCircle: true,
   state: { realm: 'lianqi', realmPhase: 'early', mood: '澄明', obsession: '种茶', lifespanYears: 100, items: [], locationId: 'loc.pier' },
   updatedSeq: null, updatedAt: '2026-11-28T00:00:00Z' });
-const pace = readPace(JSON.parse(readFileSync(new URL('../content/pace-table.json', import.meta.url), 'utf8')));
 const env = (patch: Partial<ClaimEnvironment> = {}): ClaimEnvironment => ({
   scopes: new Map([[east.id, east], [west.id, west]]), area: (id) => id === 'actor:z' ? west.id
     : id.startsWith('actor:') || id === 'location:loc.pier' ? east.id : id,
   actor: (id) => ['a', 'b', 'c', 'z', 'player'].includes(id) ? spirit(id) : undefined,
   lore: (id) => id === 'loc.pier' ? { scope: 'location:loc.pier', region: 'dongcang' } : undefined,
-  canMoveTo: (id) => id === 'loc.pier', item, pace, cooldown: () => false,
+  canMoveTo: (id) => id === 'loc.pier', item,
   members: () => new Set(), land: () => new Set(), owners: () => [], frozen: new Set(), prohibitions: new Set(), playerLifeEnded: false,
   ...patch,
 });

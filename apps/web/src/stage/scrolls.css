@@ -1,4 +1,4 @@
-.profile-scroll,.alter-note,.branch-confirm,.season-page,.inbox { display:grid; gap:20px; overflow-wrap:anywhere; min-width:0 }
+.profile-scroll,.alter-note,.branch-confirm,.inbox { display:grid; gap:20px; overflow-wrap:anywhere; min-width:0 }
 .character-signature { display:flex; align-items:center; gap:18px; padding-bottom:18px; border-bottom:1px solid var(--line); min-width:0 }
 .character-signature>div { flex:1; min-width:0 }
 .surname-tile { width:66px; height:66px; border-radius:50%; flex:none; display:grid; place-items:center; background:linear-gradient(160deg,#527e69,#164e47); color:#ffedbd; font:36px var(--brush); border:1px solid #b3945d; box-shadow:inset 0 0 0 3px #164e47,inset 0 0 0 4px #b3945d }
@@ -6,6 +6,17 @@
 .profile-scroll h4 { letter-spacing:.1em; font-size:18px; font-weight:700; color:var(--gold); margin-bottom:10px }
 .profile-scroll .motto { font:23px/1.8 var(--kai) }
 .profile-scroll p { line-height:1.9 }
+.heart-ink {padding:18px 22px;
+  background:linear-gradient(98deg,var(--paper) 12%,color-mix(in srgb,var(--paper) 88%,transparent) 55%,color-mix(in srgb,var(--paper) 47%,transparent)),url('/art/kunlun.webp') 65% 47% /cover;
+  border-left:2px solid var(--jade);color:var(--deep)}
+.heart-ink[data-tone=negative] {border-color:var(--cinnabar);background-image:linear-gradient(98deg,var(--paper) 10%,color-mix(in srgb,var(--paper) 87%,transparent) 55%,color-mix(in srgb,var(--paper) 56%,transparent)),url('/art/storm.webp')}
+.heart-ink[data-tone=negative] h4 {color:var(--cinnabar)}
+.heart-ink .motto {color:var(--ink);padding-bottom:10px;text-wrap:pretty}
+.usage-ref {color:var(--jade);margin-top:7px}
+.usage-ref small {display:block;font:12px/1.5 var(--sans);color:var(--muted);overflow-wrap:anywhere}
+.chronicle .year-chapter blockquote {padding:12px 15px 1px;border-left:2px solid var(--jade);color:var(--deep);background:var(--wash);margin:14px 0}
+.chronicle .year-chapter .crisis-entry {border-color:var(--cinnabar)}
+.chronicle .year-chapter .crisis-entry b {color:var(--cinnabar)}
 .key-lines { display:grid; grid-template-columns:auto 1fr; gap:11px 20px; padding-block:18px; border-block:1px solid var(--line); overflow-wrap:anywhere }
 .key-lines dt { font-weight:650; letter-spacing:.05em; color:var(--deep) }
 .key-lines dd { text-align:right }
@@ -21,6 +32,26 @@
 .branch-row small,.letter time,.letter-row time { color:var(--gold); font:14px/1.9 var(--sans) }
 .branch-row button:hover,.bookmark-row:hover,.letter-row:hover { color:var(--jade); background:#e1ebdf88 }
 .branch-list { max-height:52dvh; overflow:auto }
+.fork {margin:0 0 25px 10px;overflow-wrap:anywhere}
+.fork h4 {display:flex;align-items:center;gap:10px;color:var(--gold);font:600 15px/1.8 var(--serif);margin-bottom:8px}
+.fork h4 span {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.fork-limb {margin-left:7px;padding:4px 0 4px 22px;border-left:1px solid var(--line);display:flex;gap:7px;position:relative}
+.fork-limb::before {content:'';height:1px;width:22px;position:absolute;left:0;top:50%;background:var(--line)}
+.fork-limb:last-child {border-left:0}
+.fork-limb:last-child::after {content:'';position:absolute;top:0;left:0;height:50%;border-left:1px solid var(--line)}
+.fork-limb>button:not(.quiet) {flex:1;text-align:left;padding:10px 14px;border:1px solid var(--line);min-width:0;border-radius:3px}
+.fork-limb button span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.fork-limb>button:hover,.fork-limb[data-current=true]>button {background:var(--wash)}
+.fork-limb button small {color:var(--muted);font:13px/1.6 var(--sans)}
+.fork-limb[data-current=true] button small {color:var(--jade);font-weight:600}
+.fork-limb>button:focus-visible {outline-offset:-2px}
+.fork-limb .fork-tip {color:var(--jade)}
+@media (max-width:550px) {
+  .fork-limb {flex-direction:column}
+  .fork-limb .fork-tip {margin-left:22px}
+  .reading-links {gap:5px}
+  .reading-links button {font-size:14px;padding-inline:7px}
+}
 .branch-confirm { justify-items:start }
 .branch-confirm blockquote { max-height:39dvh; overflow:auto; width:100% }
 .inbox { gap:12px }
@@ -36,14 +67,7 @@
 .chronicle summary,.sandbox summary { cursor:pointer; padding:10px; color:var(--deep); font-weight:700 }
 .chronicle p { font-size:16px; line-height:1.94; padding-bottom:15px }
 .chronicle .clue { margin:18px 0 }
-.season-page { justify-items:center; text-align:center }
-.season-wheels,.season-page h3,.season-progress { display:flex; align-items:center; justify-content:center; color:var(--gold) }
-.season-wheels { margin-top:10px; width:100% }
-.season-wheels i { width:12%; height:1px; background:#b59b66; margin:0 11px }
-.season-wheels span { display:grid; place-items:center; font:43px var(--brush); color:var(--deep); width:78px; height:78px; border-radius:50%; border:1px solid #b7a478; box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b7a478 }
-.season-wheels span:last-child { background:#1b554d; color:#ffefca }
-.season-page h3 { font:650 20px/1.6 var(--serif); gap:12px; color:var(--deep) }
-.season-page p { font:16px/1.85 var(--sans); max-width:26em }
+.season-progress { display:flex; align-items:center; justify-content:center; color:var(--gold) }
 .season-progress { gap:12px; margin:12px 0; font:15px var(--sans) }
 .season-progress progress { height:7px; accent-color:var(--jade) }
 .season-actions { justify-content:center; gap:14px }
@@ -59,8 +83,5 @@
   .character-signature p {font-size:15px}
   .surname-tile { width:52px; height:52px; font-size:30px }
   .key-lines { gap:12px; font-size:15px }
-  .season-page p { font-size:15px }
-  .season-wheels span { width:61px; height:61px; font-size:34px }
   .season-actions { gap:8px }
-  .season-wheels i { width:8% }
 }

@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Bookmark, Check, Eye, EyeOff, FilePenLine, GitBranch, History } from 'lucide-react';
 import type { TreeNode, TreeSlice } from '@wuyu/shared';
 import type { Turns } from '../turns/index.ts';
 import { Busy, Failure, Panel, failureText, seasonName } from '../ui/index.ts';
 import { request } from '../net/index.ts';
-import { bookmarks, branchChoices, recordMark } from './reading.ts';
+import { bookmarks, branchGraph, recordMark } from './reading.ts';
 
 export type Manuscript =
   | {kind:'edit'|'bookmark'|'hide'; node:TreeNode}
@@ -40,7 +40,11 @@ export function Manuscripts({task,turns,close,locked}:Props) {
     close();
   }
 
-  return <Panel title={label} close={turns.busy ? () => {} : close} width={620}
+  function leave() {
+    if(kind==='edit' && value!==node.content && !turns.busy && !window.confirm('放弃尚未保存的改写？'))return;
+    close();
+  }
+  return <Panel title={label} close={leave} width={620}
     icon={marking ? <Bookmark/> : hiding ? <EyeOff/> : <FilePenLine/>}>
     {done ? <p role="status">{done}</p> :
       <form className="alter-note" onSubmit={event=>{ event.preventDefault(); void submit(); }}>
@@ -54,13 +58,17 @@ export function Manuscripts({task,turns,close,locked}:Props) {
               '保存会直接修改这一段正文。已有的修为和物品记录不随文字改写。'}</p></>}
         {turns.error && <Failure message={turns.error}/>}
         <div className="flex justify-end gap-3">
-          <button type="button" className="quiet" disabled={stop} onClick={close}>取消</button>
+          <button type="button" className="quiet" onClick={leave}>{turns.busy?'收起':'取消'}</button>
           <button type="submit" className="primary" disabled={stop || (!hiding && (!value.trim() || (!marking && value===node.content)))}>
             <Check size={16}/>{label}
           </button>
         </div>
       </form>}
   </Panel>;
+}
+
+function snippet(n:TreeNode) {
+  return n.hidden ? '这段文字已隐藏' : n.content.trim() || seasonName(n.seasonIndex)+' · 起点';
 }
 
 function Branches({turns,close,locked}:Omit<Props,'task'>) {
@@ -71,8 +79,8 @@ function Branches({turns,close,locked}:Omit<Props,'task'>) {
   const tree = turns.tree!;
   const all = tree.nodes;
   const book = bookmarks(turns.detail!.saveId);
-  const alternatives = branchChoices(all,turns.path);
-  const rows = [turns.path.filter(n=>n.role !== 'system_note').slice().reverse(),alternatives,[],all.filter(n=>n.hidden)][page]!;
+  const {forks,other}=useMemo(()=>branchGraph(all,turns.path),[all,turns.path]);
+  const rows = [turns.path.filter(n=>n.role !== 'system_note').slice().reverse(),other,[],all.filter(n=>n.hidden)][page]!;
   const stop = locked || turns.busy;
   const loaded = all.find(n=>n.id===selected);
   const node = loaded ?? (remote?.id===selected ? remote : undefined);
@@ -100,7 +108,8 @@ function Branches({turns,close,locked}:Omit<Props,'task'>) {
   async function go() {
     if (stop || !node || sealed || selected===head) return;
     const current = turns.path.at(-1);
-    const isEdition = loaded && node.role==='narrator' && node.parentId && current &&
+    const isEdition = loaded && !node.sealed && node.role==='narrator' && node.parentId && current &&
+      all.some(parent=>parent.id===node.parentId && parent.role==='user') &&
       (node.parentId === current.id || node.parentId === current.parentId);
     const target = node.role==='user' ? node.parentId : selected;
     if (target && await (isEdition ? turns.select(target) : turns.switchBranch(target))) close();
@@ -115,8 +124,8 @@ function Branches({turns,close,locked}:Omit<Props,'task'>) {
     {selected ? <div className="branch-confirm">
       <button className="quiet" onClick={()=>choose('')}>返回列表</button>
       {error ? <Failure message={error}/> : !node ? <Busy>正在查找书签</Busy> : <>
-        <blockquote>{node.hidden ? '这段文字已隐藏。' : node.content || '本季起点'}</blockquote>
-        {sealed ? <p>正式存档的往季已封存，可以重读。</p> : selected===head ?
+        <blockquote>{node.hidden ? '这段文字已隐藏。' : node.content || '本段起点'}</blockquote>
+        {sealed ? <p>正式存档的旧卷已封存，可以重读。</p> : selected===head ?
           <p>这里就是当前进度。</p> : <>
             <p>{node.role==='user' ? '回到这句发言之前，可以另写一句。' : '从这里接着写。'}原进度仍可在其他分支中找到。</p>
             <button className="primary" disabled={stop || (node.role==='user' && !node.parentId)} onClick={()=>void go()}>
@@ -126,20 +135,33 @@ function Branches({turns,close,locked}:Omit<Props,'task'>) {
       </>}
     </div> : <>
       <div className="branch-list">
+        {page===1 && forks.map(({id,root,paths})=><section className="fork" key={id}>
+          <h4><GitBranch size={16}/><span>{root?snippet(root):'分岔处'}</span></h4>
+          {paths.map(({start,selected:here,tip,span},i)=><div className="fork-limb" key={start.id} data-current={here}>
+            <button onClick={()=>choose(start.id)}>
+              <small>{here?'当前分支 · ':''}{start.role==='user'?'发言':start.role==='narrator'?'稿件':'分支'} {i+1}
+                {span>1?' · 共 '+span+' 段':''}</small>
+              <span>{snippet(start)}</span>
+            </button>
+            {span>1 && <button onClick={()=>choose(tip.id)} className="fork-tip"><small>查看末段</small><span>{snippet(tip)}</span></button>}
+            {tree.truncated && <button className="quiet" disabled={stop} onClick={()=>void turns.expandBranch(tip.id)}>向后查找</button>}
+          </div>)}
+        </section>)}
         {page===2 ? book.length ? book.map(b=>
           <button className="bookmark-row" key={b.name} onClick={()=>choose(b.nodeId)}>
             <Bookmark size={17}/>{b.name}<ArrowUpRight size={15}/>
           </button>) : <p className="muted">此浏览器还没有记下书签。点正文旁的书签图标即可添加。</p>
           : rows.length ? rows.map(n=><div key={n.id} className="branch-row">
             <button onClick={()=>choose(n.id)}>
-              <small>{seasonName(n.seasonIndex)} · {n.role==='user'?'我':n.role==='narrator'?'正文':'季初'}{n.id===head ? ' · 当前' : n.sealed ? ' · 已封存' : ''}</small>
-              <span>{n.hidden && page !== 3 ? '这段文字已隐藏' : n.content || '本季起点'}</span>
+              <small>{seasonName(n.seasonIndex)} · {n.role==='user'?'我':n.role==='narrator'?'正文':'起点'}{n.id===head ? ' · 当前' : n.sealed ? ' · 已封存' : ''}</small>
+              <span>{page===3?n.content:snippet(n)}</span>
             </button>
+            {page===1 && tree.truncated && <button className="quiet" disabled={stop} onClick={()=>void turns.expandBranch(n.id)}>向后查找</button>}
             {n.hidden && <button className="quiet" disabled={stop} onClick={()=>void turns.hide(n.id,false)}><Eye size={17}/>恢复显示</button>}
-          </div>) : <p className="muted">{page===1 ? '尚未读到其他分支。换稿或改写自己的发言后，可在这里回看。' : '这里还没有记录。'}</p>}
+          </div>) : page===1 && forks.length ? null : <p className="muted">{page===1 ? '尚未读到其他分支。换稿或改写自己的发言后，可在这里回看。' : '这里还没有记录。'}</p>}
       </div>
       {page===0 && turns.path[0]?.parentId && <button className="secondary" disabled={stop} onClick={()=>void turns.loadEarlier()}>载入更早的对话</button>}
-      {page===1 && tree.truncated && <p className="muted">本页只列出已载入的分支。</p>}
+      {page===1 && tree.truncated && <p className="muted">只列出已载入的分支。选择“向后查找”可读取该处的后续。</p>}
     </>}
   </Panel>;
 }

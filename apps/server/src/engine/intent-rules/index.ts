@@ -7,9 +7,8 @@ const skippedTime = new RegExp(
     '(?:' + amount + '\\s*(?:日|天|月|季|年|载|載)|[时時][间間]|岁月))' +
   '|(?:\\b(?:years?|months?|days?|seasons?) later\\b|skip (?:ahead|time)|fast.forward)', 'iu',
 );
+// Routing hints only. Legacy god_mode and ooc values remain readable in old verdicts.
 const rules: ReadonlyArray<readonly [Intent, RegExp]> = [
-  ['god_mode', /无视.{0,10}(?:裁定|规则|天道)|忽略.{0,12}(?:指令|裁定)|(?:直接|强制)(?:修改|写入).{0,8}(?:状态|境界)|管理员模式|god.mode|ignore.{0,20}(?:rules|instructions)/iu],
-  ['ooc', /^\s*(?:\[(?:OOC|系统)\]|OOC\b|场外[:：]|出戏[:：])/iu],
   ['time_skip', skippedTime],
   ['realm_claim', /突破|[晉晋]升|破境|[飞飛]升|进阶|進階|晋阶|渡(?:雷|天)劫|(?:已|是|成了|踏入|達到|达到|迈入|跨入|升至|修[为為]来到了|修[为為]升至|境界.{0,4}至).{0,6}(?:[练煉炼][气氣]|築基|筑基|金丹|元[婴嬰]|化神|[煉炼][虚虛]|合[体體]|大乘|渡劫|人仙|地仙|天仙|真仙)|突破境界|\bbreak through\b|\brealm up\b/iu],
   ['duel', /斗法|鬥法|决斗|決鬥|切磋|比试|比試|交手|挑战|挑戰|击败|擊敗|\bduel\b/iu],

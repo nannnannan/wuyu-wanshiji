@@ -1,14 +1,6 @@
-import type { CharacterDraft, OpeningHeroineOption, OpeningOptionsResponse, RolePosition, PathTendency, MortalRegion } from '@wuyu/shared';
-import { CharacterDraftSchema, TreeSliceSchema } from '@wuyu/shared';
-
-// Only a single empty starting node proves that another opening is needed.
-// An incomplete tree or an older server response is not permission to generate again.
-export function needsOpening(tree:unknown) {
-  const parsed = TreeSliceSchema.safeParse(tree);
-  if (!parsed.success || parsed.data.truncated || parsed.data.nodes.length !== 1) return false;
-  const first = parsed.data.nodes[0]!;
-  return first.role === 'system_note' && first.parentId === null && !first.content.trim() && first.id === parsed.data.activeHead;
-}
+import type { CharacterDraft, OpeningHeroineOption, OpeningOptionsResponse, RolePosition, PathTendency, MortalRegion, ObsessionPolarity, VillainStance } from '@wuyu/shared';
+import { CharacterDraftSchema } from '@wuyu/shared';
+export { needsOpening } from '../net/index.ts';
 
 export function selectMatches(heroines: OpeningHeroineOption[], filter: string, search: string) {
   const q = search.normalize('NFKC').replace(/\s/gu,'');
@@ -29,23 +21,42 @@ export function rollName({randomPool}: OpeningOptionsResponse) {
   return sample(randomPool.surnames) + sample(randomPool.givenNames);
 }
 
-export function allot(options: OpeningOptionsResponse, region: MortalRegion, role: RolePosition, path: PathTendency) {
-  const list = options.randomPool.obsessions;
-  const regional = list.filter(h => h.region === region);
-  const ideal = regional.filter(h => h.rolePosition === role || h.pathTendency === path);
-  return sample(ideal.length ? ideal : regional.length ? regional : list).text;
+// Editable writing prompts for the player, never assertions about the world or an NPC.
+export const inclinations: { id: ObsessionPolarity; title:string; note:string; prompts:string[] }[] = [
+  { id:'positive',title:'正向',note:'守护 · 长情',prompts:[
+    '我想活得比师父久些，给他送最后一程。',
+    '等她从海上回来，我还要在这儿等她。',
+    '我要在故乡留一处渡口，穷人也能过河。',
+  ] },
+  { id:'neutral',title:'中性',note:'求真 · 长生',prompts:[
+    '我想活到下一次星河倒转，亲眼看个究竟。',
+    '我只想知道，凡人这一生能把一招剑练到什么地步。',
+    '我要走到五域的尽头，看看海那边还有什么。',
+  ] },
+  { id:'negative',title:'负向',note:'贪欲 · 复仇',prompts:[
+    '我要亲手讨回那笔血债，谁来求情也没用。',
+    '我要登上最高的位置，让从前发号施令的人跪下来听我说话。',
+    '我想要长生，哪怕拿旁人的寿数来换。',
+  ] },
+];
+
+export function allot(polarity:ObsessionPolarity, previous = '') {
+  const choices = inclinations.find(p=>p.id===polarity)!.prompts;
+  return sample(choices.filter(s=>s!==previous));
 }
 
 export type Draft = {
   name: string; obsession: string; role: RolePosition; path: PathTendency; custom: string;
   region: MortalRegion; location: string; gifts: string; past: string;
+  polarity?: ObsessionPolarity;
+  stance?: VillainStance | '';
 };
 
 export function fresh(options: OpeningOptionsResponse, woman: OpeningHeroineOption | null): Draft {
   const region = woman?.region ?? options.regions[0]!.id;
   return {
     name: rollName(options), role: 'wandering_folk', path: 'zhongli', custom: '', region,
-    obsession: allot(options,region,'wandering_folk','zhongli'), gifts: '', past: '',
+    polarity:'neutral', stance:'', obsession:allot('neutral'), gifts:'', past:'',
     location: woman?.locationId ?? options.regions[0]!.defaultLocationId,
   };
 }
@@ -54,6 +65,8 @@ export function describe(draft: Draft, woman: OpeningHeroineOption | null): Char
   const {name, obsession, role, path, custom, region, location, gifts, past} = draft;
   return CharacterDraftSchema.parse({
     name: name.trim(), obsession: obsession.trim(), rolePosition: role, pathTendency: path,
+    ...(draft.polarity ? {obsessionPolarity:draft.polarity} : {}),
+    ...(draft.stance ? {villainStance:draft.stance} : {}),
     ...(role === 'custom' ? {customRoleLabel: custom.trim()} : {}),
     originRegion: woman?.region ?? region,
     ...(woman ? {openingHeroineId:woman.id} : {startingLocationId:location}),

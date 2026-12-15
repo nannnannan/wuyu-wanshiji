@@ -38,7 +38,7 @@ function harness(plugin: SeasonPlugin) {
     afterCommit() {},
   });
   const start = async () => {
-    expect(await coordinator.advance(saveId)).toEqual({ jobId: job.id });
+    expect(await coordinator.advance(saveId)).toEqual({ jobId: job.id, fromYear: 1, year: 2, timeScale: 'real_day_to_game_year', yearsPerAdvance: 1 });
     await settle();
   };
   return { job, steps, progress, commits, start, wait: () => coordinator.wait(saveId, job.id), close: coordinator.close };
@@ -223,7 +223,7 @@ it('retries one thrown proposal failure by default and records two attempts in S
     expect(run).toHaveBeenCalledTimes(2);
     expect(f.raw(save, (db) => db.get('SELECT step, attempts, status FROM sim_steps WHERE job_id = ?', job.jobId)))
       .toEqual({ step: 'retry', attempts: 2, status: 'done' });
-    expect(f.engine.listChronicle(save).map(({ title }) => title)).toEqual(['第二次通过']);
+    expect(f.engine.listChronicle(save).filter((entry) => entry.jobId !== null).map(({ title }) => title)).toEqual(['第二次通过']);
   } finally { f.cleanup(); }
 });
 
@@ -278,7 +278,7 @@ it('writes chronicle rows in declaration order even when SQLite checkpoints fini
     expect(f.engine.listChronicle(save)).toEqual([]);
     gate.resolve();
     expect(await f.engine.waitForSeasonJob(save, job.jobId)).toBe('committed');
-    expect(f.engine.listChronicle(save).map(({ title }) => title)).toEqual(['先声明', '后声明']);
+    expect(f.engine.listChronicle(save).filter((entry) => entry.jobId !== null).map(({ title }) => title)).toEqual(['先声明', '后声明']);
   } finally { gate.resolve(); f.cleanup(); }
 });
 

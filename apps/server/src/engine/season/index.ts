@@ -1,3 +1,4 @@
+import { YEAR_FLOW, yearAtSeason } from '@wuyu/shared';
 import { createHash } from 'node:crypto';
 import { setImmediate } from 'node:timers/promises';
 import type { GlobalStreamEvent, ReadSnapshot, SeasonAdvanceResponse, Uncertainty } from '@wuyu/shared';
@@ -115,7 +116,8 @@ export function createSeasons(ports: SeasonPorts) {
         });
         void result.catch(() => {});
         jobs.set(job.id, { controller, result });
-        return { jobId: job.id };
+        const fromYear = yearAtSeason(job.fromSeason);
+        return { ...YEAR_FLOW, jobId: job.id, fromYear, year: fromYear + 1 };
       } catch (error) {
         cleanup();
         throw error;

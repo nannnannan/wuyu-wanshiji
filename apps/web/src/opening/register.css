@@ -29,6 +29,7 @@
   .register-find { flex:auto }
 }
 @media (max-width:760px) {
+  .go-title { position:absolute; top:var(--bar-h); z-index:2; color:#362e23; margin-left:14px; font-size:14px; padding-inline:8px; background:#fff9eeae; border-radius:3px }
   .gold-dust { display:none }
   .encounter { --pic:clamp(270px,44dvh,440px); min-height:calc(100svh - var(--bar-h)); justify-content:flex-end }
   .encounter-art { height: calc(var(--pic) + 106px); bottom:auto }
@@ -93,6 +94,7 @@
   .register-filters button { padding: 4px }
 }
 @media (min-width:520px) and (max-width:760px) and (max-height:500px) {
+  .go-title {display:none}
   .encounter-main {padding:10px 0 12px 28px; background:none}
   .encounter-intro {width:46vw}
   .encounter-art .illustration {object-position: calc(var(--eye) - 6%) 28%}

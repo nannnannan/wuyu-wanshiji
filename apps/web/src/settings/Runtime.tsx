@@ -30,15 +30,16 @@ export function Runtime({ run, data, dirty, change, saved }: PaneProps) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    run('正在更新参数…', async () => {
+    run('正在更新参数…', async signal => {
       const body = runtimePatch(section, form);
-      const result = await request<Receipt>('/api/settings/' + section, { method: 'PUT', body });
+      const result = await request<Receipt>('/api/settings/' + section, { method: 'PUT', body, signal });
       setReceipt(old => ({ ...old, [section]: result }));
       redraw(n => n + 1);
       if (section === 'context') {
         try {
-          saved(await loadCatalog());
+          saved(await loadCatalog(signal));
         } catch {
+          signal.throwIfAborted();
           saved(null);
           throw new Error('参数已保存，未能重新读取角色窗口。请重试。');
         }

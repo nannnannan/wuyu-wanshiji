@@ -1,6 +1,14 @@
 .first-load { display:grid; place-items:center; min-height:calc(100dvh - var(--bar-h)); background:linear-gradient(0deg,#fcf6e59e,#faf6ed 93%), url('/art/gu_yanran.webp') center /cover }
 .first-load .busy,.first-load .failure { background:var(--paper); margin:18px; border-radius:9px; box-shadow:0 8px 26px #382d1b1c; padding:24px; min-height:0 }
 .save-menu li+li { border-top:1px solid var(--line) }
+.save-find {position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:1px 0 14px;background:linear-gradient(0deg,transparent,var(--paper) 15%)}
+.save-find label {display:flex;align-items:center;gap:8px;background:var(--input-bg);border:1px solid var(--line);color:var(--muted);padding:0 12px;min-width:0;flex:auto;border-radius:4px}
+.save-find label:focus-within {border-color:var(--jade)}
+.save-find input {min-height:43px;flex:1;background:transparent;color:var(--ink);font:16px var(--sans)}
+.save-find .field {width:auto;flex:none}
+.save-menu li {position:relative;z-index:0}
+.save-find {z-index:1}
+@media(max-width:400px) { .save-find label {padding:0 7px} .save-find .field {padding-inline:6px} .save-menu button {padding-inline:4px} }
 .save-menu button { display:flex; align-items:center; padding:18px 12px; gap:16px; width:100%; text-align:left; color:var(--jade) }
 .save-menu div { flex:1; min-width:0; overflow-wrap:anywhere }
 .save-menu strong { font-size:20px; color:var(--deep) }

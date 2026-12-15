@@ -6,11 +6,11 @@ import { openWorldMasterReadonly } from '../apps/server/src/infra/db/read/index.
 import { LORE_PACK_BATCHES, MilestoneSchema } from '../packages/shared/src/index.ts';
 import { bundle, lab, makeEntry, privateFront, shard } from './fixtures/lore-packs/validation.ts';
 
-it('measures merge, index, gates and assembly at 21,140 synthetic entries plus the actual 262 canon rows', { timeout: 180_000 }, async () => {
+it('measures merge, index, gates and assembly at 21,252 synthetic entries plus the actual 262 canon rows', { timeout: 180_000 }, async () => {
   const f = lab();
   try {
     const scale = process.env.CI ? 2 : 1;
-    const count = 21_140;
+    const count = 21_252;
     let total = 0;
     let b21 = 0;
     let maxMerge = 0;
@@ -44,7 +44,7 @@ it('measures merge, index, gates and assembly at 21,140 synthetic entries plus t
       const ms = performance.now() - before;
       maxMerge = Math.max(maxMerge, ms);
       if (code === 'B21') {
-        expect(merged).toMatchObject({ entries: 2_450, shards: 56 });
+        expect(merged).toMatchObject({ entries: 2_490, shards: 57 });
         b21 = ms;
         shardProbe = where.shardPaths.at(-1)!;
       }

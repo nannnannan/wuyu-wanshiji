@@ -1,4 +1,4 @@
-import { SandboxDialResponseSchema, SeasonAdvanceResponseSchema, WorldClockSchema } from '@wuyu/shared';
+import { SEASONS_PER_YEAR, SandboxDialResponseSchema, SeasonAdvanceResponseSchema, WorldClockSchema } from '@wuyu/shared';
 import type { GlobalStreamEvent, SaveDetail, SaveMode, SeasonAdvanceResponse, StateResponse, WorldClock } from '@wuyu/shared';
 import { ApiFailure, request } from '../net/index.ts';
 import type { createFeed, FeedUpdate } from './feed.ts';
@@ -23,7 +23,7 @@ type SeasonState = {
   error: string | null;
 };
 const initial: SeasonState = { phase: 'idle', busy: false, progress: null, lock: null, transition: null, error: null };
-const unknown = '还没确认存档是否跨季，请稍后核对。不会自动重复提交。';
+const unknown = '还没确认存档是否跨年，请稍后核对。不会自动重复提交。';
 const silenceMs = 90_000;
 
 // A reload may resume observing a job, never submit it again.
@@ -32,7 +32,7 @@ function readReceipt(key: string): Receipt | null {
     const item = JSON.parse(sessionStorage.getItem(key) ?? 'null') as Receipt | null;
     if (!item || !WorldClockSchema.safeParse(item.from).success || !Number.isSafeInteger(item.target)
       || item.target < 0 || !Number.isFinite(item.startedAt)) return null;
-    if (item.kind === 'advance' && item.target === item.from.seasonIndex + 1
+    if (item.kind === 'advance' && item.target === item.from.seasonIndex + SEASONS_PER_YEAR
         && (item.mode === 'formal' || item.mode === 'sandbox')
         && (item.jobId === undefined || typeof item.jobId === 'string')) return item;
     if (item.kind === 'dial' && item.target !== item.from.seasonIndex && item.mode === 'sandbox') return item;
@@ -99,7 +99,7 @@ export function createSeasonSession(saveId: string) {
     } catch (error) {
       if (signal.aborted || pending !== task) return false;
       if (error instanceof ApiFailure && error.status === 404) {
-        settle({ phase: 'failed', error: '找不到这份存档，无法核对跨季结果。' });
+        settle({ phase: 'failed', error: '找不到这份存档，无法核对跨年结果。' });
       } else waitOrWarn();
       return false;
     }
@@ -108,24 +108,31 @@ export function createSeasonSession(saveId: string) {
     const failed = status === 'failed' || status === 'abandoned';
     // Sandbox users can also move the clock manually. A lone season number there
     // cannot prove that an asynchronous advance (rather than a dial) completed.
-    const matches = task.kind === 'dial' || task.mode === 'formal' || status === 'committed'
+    let matches = task.kind === 'dial' || task.mode === 'formal' || status === 'committed'
       || (to.lastAdvanceLocalDay !== null && to.lastAdvanceLocalDay !== task.from.lastAdvanceLocalDay);
+    if (to.seasonIndex === task.target && !matches && !failed && task.jobId) {
+      // Two sandbox jobs may finish on the same local day. The persisted receipt
+      // distinguishes a committed annual simulation from a manual clock change.
+      const detail = await request<SaveDetail>(base, { signal }).catch(() => undefined);
+      if (signal.aborted || pending !== task) return false;
+      matches = detail?.yearStatus?.lastAdvanceJobId === task.jobId && detail.clock?.seasonIndex === task.target;
+    }
     if (to.seasonIndex === task.target && matches && !failed) {
       const synced = await refresh().catch(() => false);
       if (signal.aborted || pending !== task) return false;
       settle({
         phase: 'completed', transition: { kind: task.kind, from: task.from, to },
-        error: synced || clock?.seasonIndex === to.seasonIndex ? null : '已确认跨季。主舞台还没同步，请刷新存档。',
+        error: synced || clock?.seasonIndex === to.seasonIndex ? null : '已确认跨年。主舞台还没同步，请刷新存档。',
       });
       return true;
     }
     if (to.seasonIndex !== task.from.seasonIndex) {
-      settle({ phase: 'uncertain', error: '当前季节与预期不符，请核对存档。' });
+      settle({ phase: 'uncertain', error: '当前年月与预期不符，请核对存档。' });
       void refresh().catch(() => false);
     } else if (failed) {
-      settle({ phase: 'failed', error: status === 'failed' ? '本季推演未能完成，存档仍在原季。' : '本季推演中断，存档仍在原季。' });
+      settle({ phase: 'failed', error: status === 'failed' ? '年度推演未能完成，存档仍在原处。' : '年度推演中断，存档仍在原处。' });
     } else if (status === 'committed' || task.kind === 'dial') {
-      publish({ phase: 'uncertain', error: '存档仍在原季。请稍后核对。' });
+      publish({ phase: 'uncertain', error: '存档仍在原处。请稍后核对。' });
     } else waitOrWarn();
     return false;
   }
@@ -179,7 +186,7 @@ export function createSeasonSession(saveId: string) {
     refreshTimer = setTimeout(() => { void refresh().catch(() => false); }, 80);
   }
 
-  async function start(kind: Kind, seasons: number) {
+  async function start(kind: Kind, seasons: number, unit:'years'|'seasons'='seasons') {
     const signal = life?.signal;
     if (!signal || !saveId || state.busy) return false;
     if (pending) { publish({ error: unknown }); return false; }
@@ -206,7 +213,8 @@ export function createSeasonSession(saveId: string) {
       const task: Receipt = { kind, mode: detail.mode, from: detail.clock, target, startedAt: lastSeen };
       track(task);
       if (kind === 'dial') {
-        const response = await request<unknown>(base + '/sandbox/dial', { method: 'POST', body: { seasons }, signal });
+        const body=unit==='years'?{years:seasons/SEASONS_PER_YEAR}:{seasons};
+        const response = await request<unknown>(base + '/sandbox/dial', { method: 'POST', body, signal });
         signal.throwIfAborted();
         const dial = SandboxDialResponseSchema.safeParse(response);
         if (!dial.success || dial.data.clock.seasonIndex !== target) {
@@ -216,7 +224,7 @@ export function createSeasonSession(saveId: string) {
         publish({ phase: 'checking' });
         return check();
       }
-      const response = await request<unknown>(base + '/season/advance', { method: 'POST', signal });
+      const response = await request<unknown>(base + '/year/advance', { method: 'POST', signal });
       signal.throwIfAborted();
       const accepted = SeasonAdvanceResponseSchema.safeParse(response);
       if (!accepted.success) {
@@ -287,8 +295,10 @@ export function createSeasonSession(saveId: string) {
     snapshot: () => state,
     subscribe(fn: () => void) { subscribers.add(fn); return () => { subscribers.delete(fn); }; },
     actions: {
-      advance: () => start('advance', 1),
+      advance: () => start('advance', SEASONS_PER_YEAR),
       dial: (seasons: number) => start('dial', seasons),
+      dialYears: (years:number) => Number.isSafeInteger(years)
+        ? start('dial',years*SEASONS_PER_YEAR,'years') : Promise.resolve(false),
       check,
       clearResult() { if (!state.busy && life) settle(initial); },
     },

@@ -1,4 +1,4 @@
-import { ART_GRADES, REALM_MAJORS, REALM_PHASES, TREASURE_GRADES } from '@wuyu/shared';
+import { ART_GRADES, isCrisisTag, REALM_MAJORS, REALM_PHASES, TREASURE_GRADES } from '@wuyu/shared';
 import type { LintRuleId } from '@wuyu/shared';
 import { collectLeakCandidates, normalizeLeakText } from '../../write/canon-mapping.ts';
 import { canonLeakTerms, fingerprint, maskLabel, originalSpans, publicFields } from '../leak.ts';
@@ -160,7 +160,7 @@ export function compileGate4(ctx: GateContext, rules: ReturnType<typeof readLint
         }
         const field = at.field ?? '';
         const machine = lint.asciiAllowed(field, text) || (machineValues.get(field)?.has(text) ?? false)
-          || field === 'group_key' && ADV_SLOT_GROUP_KEY.test(text)
+          || field === 'group_key' && (ADV_SLOT_GROUP_KEY.test(text) || (batch === 'B23' && isCrisisTag(text)))
           || field.startsWith('canon_facts.') && current.refs.has(text);
         for (const { rule, term } of lint.patterns(text, level, machine)) match(rule, term);
         if (level !== 'meta' && lint.cleaningChanged(text)) match('cleaning_artifact', '清洗残留');

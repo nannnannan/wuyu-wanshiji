@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CheckCircle2, CircleAlert, Compass, LoaderCircle, Network, RefreshCw, SlidersHorizontal, Waypoints } from 'lucide-react';
 import type { Catalog, Guard } from './logic.ts';
 import { loadCatalog } from './network.ts';
@@ -25,7 +25,7 @@ export interface PaneProps {
   data: Catalog;
   dirty: boolean;
   change: (dirty: boolean) => void;
-  run: (action: string, work: () => Promise<string>) => void;
+  run: (action: string, work: (signal:AbortSignal) => Promise<string>) => void;
   saved: (data: Catalog | null) => void;
   navigate: (page: Page) => void;
 }
@@ -39,7 +39,8 @@ export function Settings({ onSaved, onGuardChange }: Props) {
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
   const [notice, setNotice] = useState<{ error: boolean; message: string } | null>(null);
-  const inFlight = useRef(false);
+  const inFlight = useRef<AbortController|null>(null);
+  useLayoutEffect(()=>()=>{inFlight.current?.abort();},[]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -52,7 +53,7 @@ export function Settings({ onSaved, onGuardChange }: Props) {
   }, [refresh]);
 
   const guard: Guard = busy ? 'saving' : dirty ? 'dirty' : 'clean';
-  useEffect(() => {
+  useLayoutEffect(() => {
     onGuardChange?.(guard);
   }, [onGuardChange, guard]);
   useEffect(() => {
@@ -81,18 +82,21 @@ export function Settings({ onSaved, onGuardChange }: Props) {
     }
   }
 
-  async function run(action: string, work: () => Promise<string>) {
+  async function run(action: string, work: (signal:AbortSignal) => Promise<string>) {
     if (inFlight.current) return;
-    inFlight.current = true;
+    const controller=inFlight.current=new AbortController();
     setBusy(action);
     setNotice(null);
     try {
-      setNotice({ error: false, message: await work() });
+      const message=await work(controller.signal);
+      controller.signal.throwIfAborted();
+      setNotice({error:false,message});
     } catch (error) {
-      setNotice({ error: true, message: messageOf(error) });
+      setNotice({ error: true, message: controller.signal.aborted
+        ? '已停止等待。已发出的请求可能仍会生效，请重新读取设置后核对。' : messageOf(error) });
     } finally {
       setBusy('');
-      inFlight.current = false;
+      inFlight.current = null;
     }
   }
 
@@ -123,6 +127,7 @@ export function Settings({ onSaved, onGuardChange }: Props) {
     {(busy || notice) && <div className="ms-note" role={notice?.error ? 'alert' : 'status'}>
       {busy ? <LoaderCircle size={17} className="ms-spin" /> : notice?.error ? <CircleAlert size={17} /> : <CheckCircle2 size={17} />}
       <span>{busy || notice?.message}</span>
+      {busy && <button type="button" className="quiet" onClick={()=>inFlight.current?.abort()}>停止等待</button>}
     </div>}
     <fieldset disabled={!!busy} className="ms-page" key={page} aria-label={pages.find(item => item.id === page)?.title}>
       {page === 'channels' ? <Channels {...props} /> : page === 'runtime' ? <Runtime {...props} />

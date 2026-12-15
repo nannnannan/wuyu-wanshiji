@@ -7,8 +7,8 @@ import type { ExtractionContext, ExtractionDraft, Extractor, ModelClient, RawExt
 import { callTask } from './tasks/index.ts';
 import type { Task } from './tasks/index.ts';
 
-const chineseDuration = '([1-6一二两兩三四五六])[ \\t]*(?:[个個][ \\t]*)?[时時]辰';
-const englishDuration = '([1-6]|one|two|three|four|five|six)[ \\t]+shichen';
+const chineseDuration = '([1-9][0-9]*|[一二两兩三四五六七八九十百千零]+)[ \\t]*(?:[个個][ \\t]*)?[时時]辰';
+const englishDuration = '([1-9][0-9]*|one|two|three|four|five|six)[ \\t]+shichen';
 const waiting = '(?:等(?:待|候)?|静候|静坐|打坐|休息)';
 const playerWait = new RegExp('^(?:我)?(?:想|要|打算|决定)?(?:在这里|在此|原地)?(?:再)?' + waiting
   + '(?:了|上)?[ \\t]*' + chineseDuration + '[。.]?$', 'u');
@@ -18,19 +18,29 @@ const elapsed = new RegExp('^(?:已经(?:过了|过去了)' + chineseDuration + 
   + '|' + chineseDuration + '(?:已经)?(?:过去了|已过))' + endOfClause, 'u');
 const elapsedEn = new RegExp('^(?:you (?:have )?waited (?:for )?' + englishDuration + '|'
   + englishDuration + ' (?:has |have )?passed)' + endOfClause, 'iu');
-const numbers: Record<string, number> = { 一: 1, 二: 2, 两: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6,
+const numbers: Record<string, number> = { 一: 1, 二: 2, 两: 2, 兩: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9,
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
-const count = (word: string) => numbers[word.toLowerCase()] ?? Number(word);
+function count(word: string) {
+  if (/^[0-9]+$/u.test(word)) return Number(word);
+  if (numbers[word.toLowerCase()]) return numbers[word.toLowerCase()]!;
+  const units: Record<string, number> = { 十: 10, 百: 100, 千: 1000 };
+  let total = 0, digit = 0;
+  for (const c of word) {
+    if (units[c]) { total += (digit || 1) * units[c]!; digit = 0; }
+    else digit = numbers[c] ?? 0;
+  }
+  return total + digit;
+}
 const qualified = /^[。.,]\s*(?:[?!]|但|不过|其实|实际|然而|只是|并非|或许|也许|好像|仿佛|\b(?:but|however|actually|perhaps|maybe|only)\b)/iu;
 const ambiguous = /[时時]辰|梦中|梦境|只是.{0,4}梦|幻觉|假设|想[象像]|设想|并没有|并未|其实没|\b(?:shichen|dream|imagined|hypothetical|did not)\b/iu;
 
 // Only recognize an explicit wait and an agreeing, completed opening clause in the accepted prose.
 // Ambiguous language, multiple durations and machine-shaped replies are not evidence.
 export const defaultExtractor: Extractor = ({ input, answer, verdict }, signal) => {
-  if (signal.aborted || verdict.intent !== 'daily' || verdict.ruling.verdict !== 'not_needed') return {};
+  if (signal.aborted || verdict.ruling.deltas.some(({ op }) => op === 'time.advance')) return {};
   const request = input.normalize('NFKC').trim();
   const asked = (playerWait.exec(request) ?? playerWaitEn.exec(request))?.[1];
-  if (!asked) return {};
+  if (!asked || !Number.isSafeInteger(count(asked)) || !count(asked)) return {};
   const prose = answer.normalize('NFKC').trim();
   if (/[{}\[\]`<>]/u.test(prose)) return {};
   const match = elapsed.exec(prose) ?? elapsedEn.exec(prose);
@@ -112,16 +122,15 @@ type ExtractionMenu = ReturnType<typeof buildExtractionMenu>;
 type SceneShift = Extract<DeltaOp, { op: 'scene.shift' }>;
 const minimumConfidence = 0.72;
 const byKind: MenuKind[] = ['actor', 'place', 'item', 'lore'];
-const scalarNumber = '(1[0-2]|[1-9]|十[一二]?|[一二两兩三四五六七八九])[ \t]*(?:[个個][ \t]*)?[时時]辰';
+const scalarNumber = chineseDuration;
 const completedTime = new RegExp('(?:^|[。！？，!,?\n])[ \t]*(?:(?:(?:已经|转眼)?(?:过了|过去了)|你' + waiting + '了)'
   + scalarNumber + '|' + scalarNumber + '(?:已经)?(?:过去了|已过))' + endOfClause, 'gu');
-const moreNumbers: Record<string, number> = { 七: 7, 八: 8, 九: 9, 十: 10, 十一: 11, 十二: 12 };
 function elapsedInProse(answer: string, amount: number) {
   const prose = answer.normalize('NFKC').trim();
   // The scalar has no quote field. Only accept a completed, explicit duration in the narrator's text.
   for (const match of prose.matchAll(completedTime)) {
     const value = match[1] ?? match[2]!;
-    if ((moreNumbers[value] ?? count(value)) === amount && !qualified.test(prose.slice(match.index + match[0].length))) return true;
+    if (count(value) === amount && !qualified.test(prose.slice(match.index + match[0].length))) return true;
   }
   const english = elapsedEn.exec(prose);
   return !!english && english.slice(1).some((word) => word && count(word) === amount) && !qualified.test(prose.slice(english[0].length));
@@ -139,7 +148,7 @@ export function sanitizeExtraction(raw: RawExtractionProposal, job: ExtractionCo
   const present = new Set(state.scene.npcIds.map((id) => address(id, 'actor') ?? id));
   const dead = new Set(Object.entries(job.snapshot.npcMeta ?? {}).filter(([, meta]) => meta.state?.alive === false)
     .map(([id, meta]) => meta.entityId ?? id));
-  const { intent, ruling } = job.verdict;
+  const { ruling } = job.verdict;
   const proof = (label: string, confidence: number, quote?: string) => {
     const reason = confidence < minimumConfidence ? 'low_confidence' : !quote ? 'missing_evidence'
       : !answer.includes(quote.normalize('NFC')) ? 'unmatched_evidence' : undefined;
@@ -151,12 +160,14 @@ export function sanitizeExtraction(raw: RawExtractionProposal, job: ExtractionCo
   const accept = (label: string, op: DeltaOp) => {
     let reason: string | undefined;
     if (!(DELTA_POLICY[op.op] as readonly Source[]).includes('extractor')) reason = 'source_forbidden:' + op.op;
-    else if (intent === 'god_mode' || intent === 'ooc') reason = 'untrusted_intent';
-    else if (ruling.verdict === 'reject') reason = 'verdict_does_not_allow_delta';
-    else if (op.op === 'time.advance' && intent === 'time_skip' && ruling.verdict !== 'allow') reason = 'judge_time_skip_not_allowed';
     else if ((op.op === 'location.move' || op.op === 'item.remove') && op.target !== 'player') reason = 'extractor_target_forbidden';
     else if (op.op === 'relation.step' && op.a !== 'player' && op.b !== 'player') reason = 'extractor_relation_requires_player';
     if (reason) { drop(label, reason); return; }
+    if (ruling.deltas.some((prior) => {
+      if (op.op === 'time.advance') return prior.op === op.op;
+      if (op.op === 'item.add' && prior.op === op.op) return prior.target === op.target && prior.item.id === op.item.id;
+      return JSON.stringify(prior) === JSON.stringify(op);
+    })) return;
     const key = JSON.stringify(op);
     if (acceptedOps.has(key)) return;
     if (op.op === 'scene.shift') {
@@ -260,7 +271,7 @@ export function sanitizeExtraction(raw: RawExtractionProposal, job: ExtractionCo
         break;
       }
     }
-    if (op.op === 'location.move' || op.op === 'item.remove') {
+    if ('target' in op && op.target !== undefined) {
       const target = address(op.target, 'actor');
       if (!target) { drop(label, 'unknown_entity'); continue; }
       op = { ...op, target };
@@ -315,7 +326,7 @@ export function sanitizeExtraction(raw: RawExtractionProposal, job: ExtractionCo
 export function createLlmExtractor(options: { router: ModelClient; context: ContextConfig; task: Pick<Task, 'id' | 'scope'>;
   lore: PublicLoreMenu; regionalPlaces: readonly string[] }): Extractor {
   return async (job, signal) => {
-    if (signal.aborted || job.verdict.intent === 'god_mode' || job.verdict.intent === 'ooc') return {};
+    if (signal.aborted) return {};
     const menu = buildExtractionMenu(job, options.lore, options.regionalPlaces);
     const { scene, player } = job.snapshot.state;
     const { intent, ruling, dice } = job.verdict;
@@ -326,7 +337,7 @@ export function createLlmExtractor(options: { router: ModelClient; context: Cont
       + '不同地点填 movedToLocationId。地标没有独立 ID 时，确有依据才选上级地点，并用 subLocation 保留地标名。'
       + 'enter/leave 只记录实际到场或离开的人。'
       + '同行未变化时省略 companionNpcIds，确认独行时填 []。旧地点未同行的人不随行。\n'
-      + 'ID 只用菜单，不造拼音。不能新增物品、提升境界、判定死亡或解锁密辛，不重复已写入的判决。'
+      + 'ID 只用菜单，不造拼音。照实记录境界、所得物品与执念变化。已记的事不要重复。死亡与密辛解锁另有记录。'
       + '只报告明确已过去的时辰。双方当真立约才用 pact.open，完成、违背或过期才用 pact.settle，结清只用已列出的编号。'
       + '伏笔新开用 open 并省略 hookId，推进或收束用菜单中的同一 hookId。确证同一事实被推翻才填 supersedesFactId，不能猜编号。\n'
       + '只有寒暄、剧情没有推进时，可以省略 sceneBeat。' },

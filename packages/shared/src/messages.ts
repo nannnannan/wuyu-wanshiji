@@ -1,3 +1,4 @@
+import { ContextUsageSchema, ManagedContextSchema } from './summaries.ts';
 import { z } from 'zod';
 import { BudgetCharsSchema, GenTypeSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, WorldRevisionSchema } from './common.ts';
 import { CommitmentSchema, FlagValueSchema, StateSnapshotSchema } from './state.ts';
@@ -94,6 +95,7 @@ export const InspectorSnapshotSchema = z.strictObject({
     windowTokens: count, focusTokens: count, maxOutputTokens: count, fixedUsed: count,
     effectiveWindow: count, effectiveFocus: count, clampedTo: count.optional(),
   }).optional(),
+  contextUsage: ContextUsageSchema.optional(),
   timingsMs: z.record(text, z.number().nonnegative()),
   candidates: z.array(inspectorCandidate),
   groups: z.array(z.strictObject({
@@ -195,6 +197,7 @@ export const ReadSnapshotSchema = z.strictObject({
     state: StateSnapshotSchema.shape.player.optional(),
   })).readonly().optional(),
   memory: z.strictObject({
+    managed: ManagedContextSchema.optional(),
     summaries: z.array(MemorySummarySchema).readonly().optional(),
     bonds: z.array(ContextBondSchema).readonly().optional(),
     facts: z.array(ContextFactSchema).readonly().optional(),

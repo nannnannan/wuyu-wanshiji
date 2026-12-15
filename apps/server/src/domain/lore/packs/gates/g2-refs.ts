@@ -1,3 +1,4 @@
+import { isCrisisTag } from '@wuyu/shared';
 import type { CanonFamily, CategoryCode, Milestone, SeedCategoryCode } from '@wuyu/shared';
 import { issue, place } from '../validation-types.ts';
 import type { GateContext, Issue, IssuePlace, PackView, RefRow } from '../validation-types.ts';
@@ -56,6 +57,7 @@ export function gate2(ctx: GateContext): Issue[] {
       if (entry.faction_id) check(entry.faction_id, from, place(pack, row, 'faction_id'), factionKinds);
       for (const field of ['locations', 'npcs', 'factions', 'events'] as const) {
         for (const [i, id] of (entry.bind_json[field] ?? []).entries()) {
+          if (entry.category === 'event_tianmo' && field === 'events' && isCrisisTag(id)) continue;
           check(id, from, place(pack, row, 'bind_json.' + field + '.' + i));
         }
       }

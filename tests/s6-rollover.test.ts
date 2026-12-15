@@ -26,8 +26,8 @@ it('forwards next-season jade once and only credits actual online time', async (
       expect(await engine.waitForSeasonJob(saveId, advance.jobId)).toBe('committed');
       const [ready] = engine.listJade(saveId, draft.threadId);
       const [waiting] = engine.listJade(saveId, 'online-only');
-      expect(ready).toMatchObject({ status: 'delivered', seasonIndex: 1 });
-      expect(waiting).toMatchObject({ status: 'queued', seasonIndex: 1 });
+      expect(ready).toMatchObject({ status: 'delivered', seasonIndex: 4 });
+      expect(waiting).toMatchObject({ status: 'queued', seasonIndex: 4 });
 
       clock.set(clock.now() + 30 * 86_400_000);
       expect(engine.pulseOnline(saveId).delivered).toEqual([]);

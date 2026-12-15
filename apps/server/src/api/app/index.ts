@@ -7,7 +7,9 @@ import { createLocalRoutes } from '../local/index.ts';
 
 /** The HTTP layer delegates story operations to the engine's public interface. */
 export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'createOpening' | 'listSaves' | 'save' | 'state' | 'tree' | 'turn' | 'abort' | 'retryTurn'
-  | 'swipe' | 'select' | 'continue' | 'edit' | 'hide' | 'switchBranch' | 'checkpoint' | 'inspector' | 'inspectorDiff' | 'advance' | 'dial'>;
+  | 'swipe' | 'select' | 'continue' | 'edit' | 'hide' | 'switchBranch' | 'checkpoint' | 'inspector' | 'inspectorDiff' | 'advance' | 'yearStatus' | 'dial'
+  | 'listDailySummaries' | 'generateDailySummary' | 'patchDailySummary' | 'deleteDailySummary' | 'contextManagement'
+  | 'patchContextManagement' | 'crisisCatalog' | 'listCrises' | 'drawCrisis' | 'patchCrisisConfig' | 'patchCrisis'>;
 
 type AppOptions = Parameters<typeof createLocalRoutes>[0] & {
   story: StoryRoutes;
@@ -81,6 +83,32 @@ export function createApp(options: AppOptions) {
       return jsonRoute('GET /api/inspector/:turnId', ({ params, query }) =>
         query.diff ? story.inspectorDiff(params.turnId, query.diff) : inspector(params.turnId))(c);
     })
+    .get('/api/crises/catalog', jsonRoute('GET /api/crises/catalog',
+      ({ query }) => story.crisisCatalog(query)))
+    .get('/api/saves/:id/crises', jsonRoute('GET /api/saves/:id/crises',
+      ({ params }) => story.listCrises(params.id)))
+    .post('/api/saves/:id/crises/draw', jsonRoute('POST /api/saves/:id/crises/draw',
+      ({ params, body }) => story.drawCrisis(params.id, body)))
+    .patch('/api/saves/:id/crises/config', jsonRoute('PATCH /api/saves/:id/crises/config',
+      ({ params, body }) => story.patchCrisisConfig(params.id, body)))
+    .patch('/api/saves/:id/crises/:crisisId', jsonRoute('PATCH /api/saves/:id/crises/:crisisId',
+      ({ params, body }) => story.patchCrisis(params.id, params.crisisId, body)))
+    .get('/api/saves/:id/daily-summaries', jsonRoute('GET /api/saves/:id/daily-summaries',
+      ({ params, query }) => story.listDailySummaries(params.id, query)))
+    .post('/api/saves/:id/daily-summaries', jsonRoute('POST /api/saves/:id/daily-summaries',
+      ({ params, body }) => story.generateDailySummary(params.id, body)))
+    .post('/api/saves/:id/daily-summaries/generate', jsonRoute('POST /api/saves/:id/daily-summaries/generate',
+      ({ params, body }) => story.generateDailySummary(params.id, body)))
+    .patch('/api/saves/:id/daily-summaries/:summaryId', jsonRoute('PATCH /api/saves/:id/daily-summaries/:summaryId',
+      ({ params, body }) => story.patchDailySummary(params.id, params.summaryId, body)))
+    .delete('/api/saves/:id/daily-summaries/:summaryId', jsonRoute('DELETE /api/saves/:id/daily-summaries/:summaryId',
+      ({ params }) => story.deleteDailySummary(params.id, params.summaryId)))
+    .get('/api/saves/:id/context-management', jsonRoute('GET /api/saves/:id/context-management',
+      ({ params }) => story.contextManagement(params.id)))
+    .patch('/api/saves/:id/context-management', jsonRoute('PATCH /api/saves/:id/context-management',
+      ({ params, body }) => story.patchContextManagement(params.id, body)))
+    .get('/api/saves/:id/year/status', jsonRoute('GET /api/saves/:id/year/status', ({ params }) => story.yearStatus(params.id)))
+    .post('/api/saves/:id/year/advance', jsonRoute('POST /api/saves/:id/year/advance', ({ params }) => story.advance(params.id)))
     .post('/api/saves/:id/season/advance', jsonRoute('POST /api/saves/:id/season/advance', ({ params }) => story.advance(params.id)))
     .post('/api/saves/:id/sandbox/dial', jsonRoute('POST /api/saves/:id/sandbox/dial', ({ params, body }) => story.dial(params.id, body.seasons)))
     .get('/api/events', (c) => c.req.method === 'HEAD' ? c.body(null, 204) : options.globalStream(c.req.raw));

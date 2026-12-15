@@ -114,7 +114,7 @@ it('freezes a soften verdict with no authoritative state changes when the actual
     const save = game.save();
     const before = game.engine.getState(save);
     const turn = await say(game.engine, save, '三年后，我回到旧渡。');
-    expect(game.engine.getVerdict(turn.userNodeId)).toMatchObject({ intent: 'time_skip', ruling: { verdict: 'soften', deltas: [] } });
+    expect(game.engine.getVerdict(turn.userNodeId)).toMatchObject({ intent: 'time_skip', ruling: { verdict: 'not_needed', deltas: [] } });
     expect(game.engine.getState(save).clock.seasonIndex).toBe(before.clock.seasonIndex);
     expect(game.engine.getState(save).player).toEqual(before.player);
     expect(fetch.mock.calls.map(([url]) => new URL(url).hostname)).toEqual(['judge.fixture.invalid', 'story.fixture.invalid']);

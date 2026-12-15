@@ -13,17 +13,18 @@ export async function loadCatalog(signal?: AbortSignal): Promise<Catalog> {
   return parsed.data;
 }
 
-export async function previewRouting(patch: RoutePatch): Promise<Catalog> {
-  const response = await request<unknown>(routes + '/validate', { method: 'POST', body: checkPatch(patch) });
+export async function previewRouting(patch: RoutePatch,signal?:AbortSignal): Promise<Catalog> {
+  const response = await request<unknown>(routes + '/validate', { method: 'POST', body: checkPatch(patch), signal });
   const parsed = RoleRoutingValidationResponseSchema.safeParse(response);
   if (!parsed.success) throw new Error(invalid);
   return parsed.data.routing;
 }
 
-export async function saveRouting(patch: RoutePatch): Promise<Catalog> {
+export async function saveRouting(patch: RoutePatch,signal?:AbortSignal): Promise<Catalog> {
   const body = checkPatch(patch);
-  await previewRouting(body);
-  const response = await request<unknown>(routes, { method: 'PATCH', body });
+  await previewRouting(body,signal);
+  signal?.throwIfAborted();
+  const response = await request<unknown>(routes, { method: 'PATCH', body, signal });
   const parsed = RoleRoutingResponseSchema.safeParse(response);
   if (!parsed.success) throw new Error(invalid);
   return parsed.data;

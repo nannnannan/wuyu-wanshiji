@@ -27,7 +27,7 @@ export const fields: Record<Section, Group[]> = {
   ],
   concurrency: [
     { id: 'concurrency', title: '同时请求上限', fields: [
-      ['perChannelDefault', '每个通道', 1, 1024], ['seasonMaxParallel', '季度推演', 1, 1024],
+      ['perChannelDefault', '每个通道', 1, 1024], ['seasonMaxParallel', '年度推演', 1, 1024],
       ['backgroundMaxParallel', '后台任务', 1, 1024],
     ] },
     { id: 'npcLife', title: '人物在线日常', fields: [
@@ -38,7 +38,7 @@ export const fields: Record<Section, Group[]> = {
       ['enabled', '更新氛围', toggle], ['locationIntervalMin', '各地点间隔（分钟）', 1, 1440],
       ['scope', '更新范围', { current_region: '当前域', all_active: '全部活跃地点' }],
     ] },
-    { id: 'world', title: '季度推演', fields: [['actorTierFloor', '最低人物层级', tiers]] },
+    { id: 'world', title: '年度推演', fields: [['actorTierFloor', '最低人物层级', tiers]] },
   ],
 };
 

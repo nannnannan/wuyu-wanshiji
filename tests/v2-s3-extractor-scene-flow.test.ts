@@ -233,9 +233,9 @@ describe('V2-S3 · selected-reply extraction and branch-local scene flow', () =>
       const proposal = (op: unknown, confidence = 0.97, evidenceQuote = arrival) => ({ op, confidence, evidenceQuote });
       f.reply(answer, { scene: { ...scene(), enteredNpcIds: ['镜水垂钓翁', 'npc.fake.ghost'] }, timeAdvanceShichen: 2,
         stateProposals: [
-          proposal({ op: 'realm.set', target: 'player', to: 'jindan' }),
+          proposal({ op: 'realm.set', target: 'player', to: 'jindan' }, 1, '你结成金丹。'),
           proposal({ op: 'item.add', target: 'player', item: { id: 'treasure.fake.star' }, provenance: arrival }),
-          proposal({ op: 'item.add', target: 'player', item: { id: '天心剑' }, provenance: arrival }),
+          proposal({ op: 'item.add', target: 'player', item: { id: '天心剑' }, provenance: arrival }, 1, '你收下天心剑。'),
           proposal({ op: 'flag.set', key: 'secret.example', value: 'full' }),
           proposal({ op: 'time.advance', shichen: 11 }, 0.71),
           proposal({ op: 'time.advance', shichen: 11 }, 1, '这是原文没写的时辰。'),
@@ -272,8 +272,8 @@ describe('V2-S3 · selected-reply extraction and branch-local scene flow', () =>
       expect(inspector?.stateWrites).toContainEqual({ source: 'extractor', status: 'accepted' });
       const dropped = inspector?.uncertainties?.filter(({ code }) => code === 'extraction_item_dropped').flatMap(({ refs }) => refs ?? []);
       expect(dropped).toEqual(expect.arrayContaining(['scene.enter[1]:unknown_scene_actor',
-        'stateProposals[0].realm.set:source_forbidden:realm.set', 'stateProposals[1].item.add:unknown_item',
-        'stateProposals[2].item.add:source_forbidden:item.add', 'stateProposals[3].flag.set:source_forbidden:flag.set',
+        'stateProposals[0].realm.set:unmatched_evidence', 'stateProposals[1].item.add:unknown_item',
+        'stateProposals[2].item.add:unmatched_evidence', 'stateProposals[3].flag.set:source_forbidden:flag.set',
         'stateProposals[4].time.advance:low_confidence', 'stateProposals[5].time.advance:unmatched_evidence',
         'stateProposals[6].time.advance:missing_evidence', 'stateProposals[7]:invalid_shape', 'item.remove:missing_item',
         'memory.episodes[1]:invalid_shape', 'memory.facts[1]:state_fact_requires_ledger', 'memory.facts[2]:canon_fact_conflict']));
@@ -384,18 +384,16 @@ describe('V2-S3 · selected-reply extraction and branch-local scene flow', () =>
     } finally { f.close(); }
   });
 
-  it('does not turn matching narrator prose into a state write when the frozen verdict rejects it', async () => {
+  it('records a scene with evidence even if an older judge model sends a rejection', async () => {
     const f = fixture();
     try {
       f.reply(arrival, { scene: scene() });
       const turn = await say(f.engine, f.saveId, '我要立下这份誓约。');
-      expect(f.engine.getVerdict(turn.userNodeId)?.ruling.verdict).toBe('reject');
+      expect(f.engine.getVerdict(turn.userNodeId)?.ruling.verdict).toBe('allow');
       await f.tick();
-      expect(f.engine.state(f.saveId).scene.locationId).toBe(city);
-      expect(f.actor(angler)).toBeUndefined();
-      expect(f.engine.inspector(turn.turnId)?.uncertainties).toContainEqual(expect.objectContaining({
-        code: 'extraction_item_dropped', refs: ['scene:verdict_does_not_allow_delta'],
-      }));
+      expect(f.engine.state(f.saveId).scene.locationId).toBe(lake);
+      expect(f.actor(angler)).toBeDefined();
+      expect(f.engine.inspector(turn.turnId)?.stateWrites).toContainEqual({ source: 'extractor', status: 'accepted' });
     } finally { f.close(); }
   });
 
@@ -422,7 +420,7 @@ describe('V2-S3 · selected-reply extraction and branch-local scene flow', () =>
       if (!('jobId' in job)) throw new Error(job.reason);
       expect(await f.engine.waitForSeasonJob(f.saveId, job.jobId)).toBe('committed');
       f.reopen();
-      expect(f.engine.state(f.saveId)).toMatchObject({ clock: { seasonIndex: 1 }, scene: stage });
+      expect(f.engine.state(f.saveId)).toMatchObject({ clock: { seasonIndex: 4 }, scene: stage });
       expect(f.read((db) => readDatabaseVersion(db, 'save'))).toBe(SAVE_SCHEMA_VERSION);
     } finally { f.close(); }
   });

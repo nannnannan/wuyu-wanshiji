@@ -129,7 +129,7 @@ describe('Feature 2: Save-V6 migration, async 4,096-dim dynamic_lore vectorizati
       expect(() => upgradeSaveV6(openWritableDb(':memory:'))).toThrow();
       const meta = upgradeSaveV6(db, later);
       expect(meta.schemaVersion).toBe(6);
-      expect(SAVE_SCHEMA_VERSION).toBe(6);
+      expect(SAVE_SCHEMA_VERSION).toBe(7);
       expect(upgradeSaveV6(db, later).schemaVersion).toBe(6); // Idempotent
       expect(readDatabaseVersion(db, 'save')).toBe(6);
 
@@ -174,7 +174,7 @@ describe('Feature 2: Save-V6 migration, async 4,096-dim dynamic_lore vectorizati
     }
   });
 
-  it.each([2, 3, 4, 5] as const)('upgrades existing V%i saves cleanly to V6 and asynchronously vectorizes pre-existing dynamic_lore at 4,096 dims', async (fromVersion) => {
+  it.each([2, 3, 4, 5] as const)('upgrades existing V%i saves cleanly to V7 and asynchronously vectorizes pre-existing dynamic_lore at 4,096 dims', async (fromVersion) => {
     const tmp = tempDirectory();
     const worldFile = join(tmp.path, 'world_master.db');
     seedWorld(worldFile);
@@ -220,7 +220,7 @@ describe('Feature 2: Save-V6 migration, async 4,096-dim dynamic_lore vectorizati
 
       const ro = openReadonlyDb(saveFile);
       try {
-        expect(readDatabaseVersion(ro, 'save')).toBe(6);
+        expect(readDatabaseVersion(ro, 'save')).toBe(7);
         const vecRow = ro.get('SELECT lore_id, model, dim, length(vec) AS bytes FROM dynamic_lore_vectors');
         expect(vecRow).toEqual({
           lore_id: 'dyn.legacy_herbalist',

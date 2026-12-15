@@ -98,7 +98,7 @@ export const RawExtractionProposalSchema = z.object({
     companionNpcIds: extractionList(extractionRef, 6).optional(),
     confidence: extractionConfidence, evidenceQuote: extractionText(160).optional(),
   }).nullable().catch(null).optional(),
-  timeAdvanceShichen: z.int().min(0).max(12).nullable().catch(null).default(0),
+  timeAdvanceShichen: z.int().min(0).nullable().catch(null).default(0),
   stateProposals: extractionList(z.object({
     op: DeltaOpSchema, confidence: extractionConfidence, evidenceQuote: extractionText(160).optional(),
   }), 16).default([]),
@@ -171,11 +171,11 @@ export const SeasonGraphSchema = z.strictObject({
 export type SeasonGraph = z.infer<typeof SeasonGraphSchema>;
 export type SeasonStepSpec = z.infer<typeof SeasonStepSpecSchema>;
 export interface SeasonBasis {
+  crisisActors: ReadonlySet<string>; crisisFactions: ReadonlySet<string>;
   state: ReplayState; lore: SaveLore; deltas: readonly StoredDelta[];
   activity: readonly ActivityScore[]; reports: ReadonlyMap<string, SeasonResult['report']>;
   locationReports: ReadonlyMap<string, string>;
   news: ReturnType<typeof readNews>; arcs: readonly FortuneArc[];
-  cooldown(gate: AttemptGate): boolean;
 }
 export interface SeasonStep {
   id: string;

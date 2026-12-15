@@ -5,7 +5,7 @@ import {
 } from '@wuyu/shared';
 import type { RealmPhase, RealmStage, TreasureGrade } from '@wuyu/shared';
 
-const maxShichenPerTurn = z.int().min(1).max(36);
+const maxShichenPerTurn = z.int().min(1);
 const gate = z.string().min(1);
 const PaceSchema = z.discriminatedUnion('schemaVersion', [
   z.object({
@@ -52,8 +52,8 @@ export function summarizePace(pace: Pace): string {
       groups.set(cap, names);
     }
   }
-  return '每轮上限 ' + pace.maxShichenPerTurn + ' 时辰。破境只进相邻小期，真仙无下一级。\n物品上限：'
-    + [...groups].map(([grade, names]) => names.join('、') + ' ' + grade).join(' / ') + '。镇界古器不由境界解锁。';
+  return '问心劫与叙事参考，修行快慢随经历而定。各境常见器物有'
+    + [...groups].map(([grade, names]) => names.join('、') + ' ' + grade).join(' / ') + '。器物按实际来历记录。';
 }
 
 export function readPace(input: unknown): Pace {
@@ -64,9 +64,6 @@ export function readPace(input: unknown): Pace {
     for (const rule of pace.stages) {
       const key = paceKey(rule.stage, rule.phase);
       if (maxGrade.has(key)) throw new Error('Incomplete or duplicate pace rules');
-      if (gradeRank(rule.maxItemGrade) > gradeRank(realmCeilings[rule.stage])) {
-        throw new Error('Item grade exceeds realm pace ceiling: ' + key);
-      }
       maxGrade.set(key, rule.maxItemGrade);
       gates.set(key, rule.gate);
     }

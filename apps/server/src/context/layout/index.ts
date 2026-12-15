@@ -161,7 +161,10 @@ export function prepareLayout(
   }
   const { lines, notes } = planMemory(req, snap, profile, view, path, planned.before, ranked);
   const memory = lines.filter((line) => has(line.zone));
-  const memoryDraft = memory.map((line) => ({ ...line, text: render(line.text, line.key, 0) }));
+  const memoryDraft = memory.map((line) => {
+    const text = render(line.text, line.key, 0);
+    return { ...line, text: /^(?:dailySummaries|crises):/u.test(line.key) ? clipText(text, chars(line.text)) : text };
+  });
   for (const line of memoryDraft) blocks.push({ key: line.key, slot: 'D', chars: chars(line.text),
     mode: line.required ? 'floor' : 'optional', ...(line.queue === undefined ? {} : { queue: line.queue }) });
   if (profile.id === 'workshop_writer') {

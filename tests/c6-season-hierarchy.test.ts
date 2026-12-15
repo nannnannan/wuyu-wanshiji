@@ -55,7 +55,7 @@ describe('C6 quarterly hierarchy on the normal game engine', () => {
         .toEqual({ tier: 'C', season_index: 0 });
       const quiet = f.raw((db) => db.get("SELECT report_json FROM scope_reports WHERE scope = ? AND source = 'season'", cast(40)));
       expect(ActorPlanSchema.parse(JSON.parse(String(quiet?.report_json)))).toMatchObject({ intent: '安稳度日', claims: [] });
-      expect(f.engine.listChronicle(f.save).map(({ scope }) => scope).sort()).toEqual(['world', 'personal', ...areas].sort());
+      expect(f.engine.listChronicle(f.save).filter((c) => c.jobId !== null).map(({ scope }) => scope).sort()).toEqual(['world', 'personal', ...areas].sort());
     } finally { f.cleanup(); }
   });
 
@@ -183,7 +183,7 @@ describe('C6 quarterly hierarchy on the normal game engine', () => {
       const home = sent(f, 'macro.location', 'location:' + loc(0));
       expect(section<{ digest: string }>(home, 'last_location_report').digest).toBe('本地摘要-S0');
       expect(f.raw((db) => db.all("SELECT season_index FROM scope_reports WHERE scope = ? AND source = 'season' ORDER BY season_index", cast(0))))
-        .toEqual([{ season_index: 0 }, { season_index: 1 }]);
+        .toEqual([{ season_index: 0 }, { season_index: 4 }]);
     } finally { f.cleanup(); }
   });
 
@@ -234,14 +234,13 @@ describe('C6 quarterly hierarchy on the normal game engine', () => {
       expect(blocked).toEqual(expect.arrayContaining([
         { id: 'location:' + loc(0) + '/blocked-by-heaven', reason: 'tiandao_constraint' },
         { id: cast(0) + '/cannot-shove', reason: 'scope_or_source_forbidden' },
-        { id: cast(0) + '/too-rare', reason: 'pace_item_grade' },
-        { id: cast(0) + '/rejected-with-rare', reason: 'pace_item_grade' },
       ]));
       const relation = f.raw((db) => db.all("SELECT payload_json FROM state_deltas WHERE op = 'relation.step'"));
       expect(relation.map(({ payload_json }) => JSON.parse(String(payload_json)).dir)).toEqual([1, 1]);
       expect(f.raw((db) => db.get('SELECT stage FROM relationships WHERE a = ? AND b = ?', actor(0), actor(1))?.stage)).toBe('friendly');
       const items = f.raw((db) => db.all("SELECT state_json FROM entities WHERE id IN (?, ?)", actor(0), actor(1)))
         .flatMap(({ state_json }) => JSON.parse(String(state_json)).items as { id: string; count: number }[]);
+      expect(items.find(({ id }) => id === highItem)?.count).toBe(1);
       expect(items.filter(({ id }) => id === uniqueItem)).toHaveLength(1);
       expect(items.find(({ id }) => id === stackableItem)?.count).toBe(5);
       expect(f.raw((db) => db.get("SELECT value FROM world_overlay WHERE lore_id = ? AND field = 'content_note'", loc(0))?.value)).toBe('域定稿');
@@ -368,10 +367,10 @@ describe('C6 quarterly hierarchy on the normal game engine', () => {
       expect(messageText(jade)).toContain(innerActor(actor(0)));
       expect(messageText(jade)).toContain(eastNews);
       expect(messageText(jade)).not.toContain(westNews);
-      expect(f.engine.listJade(f.save)).toMatchObject([{ sender: actor(0), seasonIndex: 1, status: 'queued' }]);
+      expect(f.engine.listJade(f.save)).toMatchObject([{ sender: actor(0), seasonIndex: 4, status: 'queued' }]);
       f.engine.beginOnline(f.save);
       expect(f.engine.listJade(f.save)).toMatchObject([{ sender: actor(0), status: 'delivered' }]);
-      const history = f.engine.listChronicle(f.save);
+      const history = f.engine.listChronicle(f.save).filter((c) => c.jobId !== null);
       expect(history).toHaveLength(10);
       expect(history.find(({ scope }) => scope === 'personal')?.text).toContain(eastNews);
       for (const call of listing(f, 'chronicle.historian')) expect(messageText(call)).not.toContain(westNews);
@@ -404,7 +403,7 @@ describe('C6 quarterly hierarchy on the normal game engine', () => {
       expect(f.calls).toEqual([]);
       expect(f.raw((db) => db.get('SELECT count(*) AS count FROM state_deltas')?.count)).toBe(560);
       expect(f.raw((db) => db.get('SELECT count(*) AS count FROM scene_locks')?.count)).toBe(0);
-      expect(f.engine.listChronicle(f.save)).toHaveLength(10);
+      expect(f.engine.listChronicle(f.save).filter((c) => c.jobId !== null)).toHaveLength(10);
     } finally { f.cleanup(); }
   });
 

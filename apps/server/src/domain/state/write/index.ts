@@ -1,17 +1,17 @@
+export { setPreferences, saveSummary, editSummary, refineSummary } from './daily.ts';
+export { configureCrises, crisisActions } from './crises.ts';
 import { randomBytes } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
-  DELTA_POLICY, DeltaOpSchema, isPlaceCategory, RealmStageSchema, SourceSchema, TREASURE_GRADES, nextRealmStep,
+  DELTA_POLICY, DeltaOpSchema, isPlaceCategory, RealmStageSchema, SourceSchema,
 } from '@wuyu/shared';
 import type { Commitment, DeltaOp, DynamicLoreDraft, Region, Source, TreasureGrade } from '@wuyu/shared';
 import type { DbReader, DbValue } from '../../../infra/db/read/index.ts';
-import { advanceShichen, shichenOf } from '../../clock/index.ts';
-import { breakthroughAttemptKey, cooldownUntil, normalizeAttemptKey } from '../../ledger/index.ts';
 import type { AttemptGate, FrozenVerdict } from '../../ledger/index.ts';
 import { MemoryDraftSchema } from '../../memory/index.ts';
 import type { MemoryDraft } from '../../memory/index.ts';
-import { applyDelta, entity, itemGradeCeiling, lastDeltaSeq, orderedPair, presentNpcEntityIds } from '../read/index.ts';
+import { applyDelta, entity, lastDeltaSeq, orderedPair, presentNpcEntityIds } from '../read/index.ts';
 import type { Pace, ReplayState, StoredDelta, StoredEntity } from '../read/index.ts';
 
 export { readPace } from '../read/index.ts';
@@ -54,7 +54,6 @@ type DropItem = (item: string, reason: string) => void;
 const opArray = z.array(DeltaOpSchema).max(32);
 const unlockOps = z.array(DeltaOpSchema);
 const seasonOps = z.array(DeltaOpSchema).max(512);
-const qualifiedItemIntent = new Set(['item_claim', 'duel', 'karma']);
 const keyPair = (a: string, b: string) => JSON.stringify(orderedPair(a, b));
 export function deltaEntityIds(op: DeltaOp, state?: Pick<ReplayState, 'scene'>): string[] {
   if (op.op === 'scene.shift') return ['player', ...op.enter ?? [], ...op.leave ?? [], ...op.companions ?? state?.scene?.companions ?? []];
@@ -88,7 +87,7 @@ export function storyId(ms: number): string {
 
 // Only already-authorized operations reach the deterministic reducer. The caller owns a single transaction.
 export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelta[] {
-  const { db, state, at, catalog, pace, nodeId, userNodeId, provenance } = opts;
+  const { db, state, at, catalog, nodeId, userNodeId, provenance } = opts;
   const source: Source = SourceSchema.parse(provenance.kind);
   const unlocks = new Set(provenance.kind === 'judge' ? provenance.verdict.ruling.unlock?.map(({ loreId }) => loreId) : []);
   const parsed = (source === 'season_sim' ? seasonOps : unlocks.size ? unlockOps.max(32 + unlocks.size) : opArray).safeParse(proposals);
@@ -106,15 +105,11 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
   const recent = source === 'npc_life' || source === 'steward' ? [] : opts.pathDeltas.filter((delta) =>
     delta.userNodeId === userNodeId && delta.source !== 'npc_life' && delta.source !== 'steward');
   const relations = new Map<string, number>();
-  const realms = new Set<string>();
-  let shichen = 0;
   for (const delta of recent) {
-    if (delta.op.op === 'time.advance') shichen += delta.op.shichen;
     if (delta.op.op === 'relation.step') {
       const key = keyPair(delta.op.a, delta.op.b);
       relations.set(key, (relations.get(key) ?? 0) + 1);
     }
-    if (delta.op.op === 'realm.set') realms.add(delta.op.target);
   }
   const written: StoredDelta[] = [];
   const touched = new Set<string>();
@@ -138,20 +133,12 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       requireWrite(op.op !== 'location.move' && op.op !== 'item.remove' && op.op !== 'bond.add', 'source_forbidden:' + op.op);
     }
     if (provenance.kind === 'judge') {
-      const { ruling, intent, dice } = provenance.verdict;
-      requireWrite(intent !== 'god_mode' && intent !== 'ooc' && (ruling.verdict === 'allow'
-        || (ruling.verdict === 'soften' && intent === 'time_skip' && op.op === 'time.advance')), 'verdict_does_not_allow_delta');
+      const { intent, dice } = provenance.verdict;
       if (intent === 'duel' && dice?.won === false) {
         requireWrite(op.op !== 'item.add' && op.op !== 'bond.add', 'dice_does_not_allow_reward');
       }
     }
     if (provenance.kind === 'extractor') {
-      const { intent, ruling } = provenance.verdict;
-      requireWrite(intent !== 'god_mode' && intent !== 'ooc', 'untrusted_intent');
-      if (opts.onDrop || op.op === 'scene.shift') requireWrite(ruling.verdict !== 'reject', 'verdict_does_not_allow_delta');
-      if (op.op === 'time.advance' && intent === 'time_skip') {
-        requireWrite(ruling.verdict === 'allow', 'judge_time_skip_not_allowed');
-      }
       if (op.op === 'location.move' || op.op === 'item.remove') requireWrite(op.target === 'player', 'extractor_target_forbidden');
       if (op.op === 'relation.step') requireWrite(op.a === 'player' || op.b === 'player', 'extractor_relation_requires_player');
       if (op.op === 'overlay.set') requireWrite(['title_alias', 'public_append', 'persona_shift'].includes(op.field), 'extractor_overlay_forbidden');
@@ -166,15 +153,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       return initial;
     };
     switch (op.op) {
-      case 'time.advance': {
-        const cap = Math.min(op.shichen, Math.max(0, pace.maxShichenPerTurn - shichen));
-        const clock = advanceShichen(state.clock, cap, shichen, at);
-        const allowed = shichenOf(clock) - shichenOf(state.clock);
-        if (allowed === 0) return;
-        shichen += allowed;
-        op = { ...op, shichen: allowed };
-        break;
-      }
+      case 'time.advance': break;
       case 'location.move': {
         const { to } = op;
         getEntity(op.target);
@@ -198,7 +177,7 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
           'companion_not_in_scene');
         break;
       }
-      case 'mood.shift': getEntity(op.target); break;
+      case 'obsession.shift': case 'realm.set': case 'mood.shift': getEntity(op.target); break;
       case 'relation.step': {
         requireWrite(op.a !== op.b, 'relation_to_self');
         const a = getEntity(op.a);
@@ -220,8 +199,6 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
         const { grade, natal } = rank;
         requireWrite((!op.item.grade || op.item.grade === grade) && (op.item.natal !== true || natal === true),
           'item_grade_does_not_match_catalog');
-        const ceiling = itemGradeCeiling(pace, target.state.realm, target.state.realmPhase);
-        requireWrite(grade !== 'zhenjie' && ceiling && TREASURE_GRADES.indexOf(grade) <= TREASURE_GRADES.indexOf(ceiling), 'pace_item_grade');
         const itemId = op.item.id;
         if (natal === true || rank.stackable === false) {
           requireWrite(op.item.count === 1, 'unique_item_count');
@@ -229,30 +206,12 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
           if (hierarchy) requireWrite(!state.entities.some((row) => row.state.items.some(({ id }) => id === itemId)), 'unique_item_owned');
         }
         requireWrite(Number.isSafeInteger((target.state.items.find(({ id }) => id === itemId)?.count ?? 0) + op.item.count), 'item_count_overflow');
-        if (provenance.kind === 'judge') requireWrite(qualifiedItemIntent.has(provenance.verdict.intent), 'item_requires_judge_provenance');
         op = { ...op, item: { id: itemId, count: op.item.count, grade, ...(natal === undefined ? {} : { natal }) } };
         break;
       }
       case 'item.remove': {
         const { itemId } = op;
         requireWrite(getEntity(op.target).state.items.some((item) => item.id === itemId), 'missing_item');
-        break;
-      }
-      case 'realm.set': {
-        const target = getEntity(op.target).state;
-        const next = nextRealmStep(target.realm, target.realmPhase);
-        requireWrite(next && next.major === op.to && next.phase === op.phase, 'realm_not_adjacent');
-        requireWrite(!realms.has(op.target), 'realm_step_limit');
-        realms.add(op.target);
-        const key = breakthroughAttemptKey({ major: target.realm, phase: target.realmPhase }, next);
-        const gate: AttemptGate = { kind: 'breakthrough', subject: op.target, key };
-        requireWrite(cooldownUntil(db, gate, currentSeason) === null, 'attempt_cooldown');
-        if (provenance.kind === 'judge') {
-          requireWrite(provenance.verdict.intent === 'realm_claim' && provenance.verdict.dice?.won
-            && provenance.gate?.kind === 'breakthrough' && normalizeAttemptKey(provenance.gate.key, 'breakthrough') === key
-            && provenance.gate.subject === op.target,
-          'realm_requires_breakthrough_provenance');
-        } else requireWrite(op.target !== 'player', 'player_realm_requires_judge');
         break;
       }
       case 'bond.add': {

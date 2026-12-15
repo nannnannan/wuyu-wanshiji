@@ -10,7 +10,7 @@ import {
 // Neon §4.2, with prefixes checked against Opus §3.5. Pairs are entries,shards.
 const expected = `B01 law_cosmology law W1 law 24,1 36,1 40,1 40,1 140,4 10
 B02 realm_tribulation law W1 realm 30,1 50,1 60,2 70,2 210,6 16
-B03 obsession_heart law W1 heart 35,1 65,2 80,2 160,4 340,9 5
+B03 obsession_heart law W1 heart 35,1 65,2 80,2 184,5 364,10 5
 B04 calendar_custom law W1 custom 48,2 96,2 126,3 150,3 420,10 4
 B05 currency_trade arts_items W1 economy 25,1 45,1 50,1 50,1 170,4 2
 B06 natal_talent arts_items W1 talent 42,2 68,2 80,2 90,2 280,8 3
@@ -18,7 +18,7 @@ B07 location_city realm_force W2-A loc 140,5 320,8 480,11 660,14 1600,38 27
 B08 secret_realm realm_force W2-B secret 54,2 106,3 160,4 220,5 540,14 11
 B09 celestial_court realm_force W2-B court 30,1 60,2 80,2 110,3 280,8 8
 B10 underworld_reincarnation realm_force W2-B underworld 30,1 60,2 80,2 110,3 280,8 5
-B11 sect_force realm_force W3-A sect 112,4 224,6 336,8 448,10 1120,28 27
+B11 sect_force realm_force W3-A sect 112,4 224,6 336,8 472,11 1144,29 27
 B12 herb_flora arts_items W3-A herb 90,3 210,5 310,7 430,9 1040,24 1
 B13 spirit_beast beings W3-A beast 85,3 196,5 294,7 405,9 980,24 3
 B14 material_ore arts_items W3-B ore 80,2 190,5 300,7 390,9 960,23 1
@@ -27,8 +27,8 @@ B16 treasure_artifact arts_items W4 treasure 126,4 252,6 378,9 504,11 1260,30 14
 B17 pill_medicine arts_items W4 pill 95,3 205,5 312,7 408,9 1020,24 2
 B18 formation_array arts_items W4 formation 75,2 165,4 255,6 345,8 840,20 2
 B19 talisman_puppet_gu arts_items W4 craft 92,3 200,5 300,7 408,9 1000,24 3
-B20 npc_core beings W5-A npc 84,4 126,5 140,5 290,10 640,24 26
-B21 npc_archetype beings W5-B archetype 245,7 490,12 735,16 980,21 2450,56 3
+B20 npc_core beings W5-A npc 84,4 126,5 140,5 314,11 664,25 26
+B21 npc_archetype beings W5-B archetype 245,7 490,12 735,16 1020,22 2490,57 3
 B22 event_adventure events W6 event 180,6 360,9 600,14 750,17 1890,46 7
 B23 event_tianmo events W6 macro 45,2 85,2 120,3 150,4 400,11 7
 B24 rumor_lore events W6 rumor 165,5 255,6 480,11 700,16 1600,38 69`.split('\n').map((line) => line.split(' '));
@@ -85,9 +85,9 @@ describe('P1 pack registry', () => {
     }
     expect(totalsByMilestone).toEqual([
       { entries: 2100, shards: 71 }, { entries: 4200, shards: 107 },
-      { entries: 6300, shards: 148 }, { entries: 8540, shards: 194 },
+      { entries: 6300, shards: 148 }, { entries: 8652, shards: 198 },
     ]);
-    expect(totalsByMilestone.reduce(([e, s], t) => [e! + t.entries, s! + t.shards], [0, 0])).toEqual([21140, 520]);
+    expect(totalsByMilestone.reduce(([e, s], t) => [e! + t.entries, s! + t.shards], [0, 0])).toEqual([21252, 524]);
   });
 
   it('uses a complete acyclic upstream closure with only the planned same-wave precedences', () => {
@@ -125,8 +125,8 @@ describe('P1 pack registry', () => {
     ]);
   });
 
-  it('locks exact alignment quotas and the 4:1:2 ratio', () => {
-    const targets = [[512, 128, 256], [960, 240, 480], [560, 140, 280], [308, 77, 154], [1000, 250, 500]];
+  it('locks exact alignment quotas (base 4:1:2 + V3.0 demonic villain expansion)', () => {
+    const targets = [[512, 128, 280], [960, 240, 480], [560, 140, 280], [308, 77, 178], [1000, 250, 540]];
     expect(LORE_PACK_BATCHES.filter(({ alignmentQuota }) => alignmentQuota).map(({ code }) => code)).toEqual(alignmentBatches);
     alignmentBatches.forEach((code, index) => {
       const quota = batchByCode.get(code)!.alignmentQuota!;
@@ -134,7 +134,8 @@ describe('P1 pack registry', () => {
       expect(quota).toEqual({ field: isPath ? 'body.path' : 'alignment',
         buckets: ['zheng', isPath ? 'neutral' : 'zhongli', 'mo'], ratio: [4, 1, 2], targetM4: targets[index] });
       const [zheng, neutral, mo] = quota.targetM4;
-      expect([zheng, mo]).toEqual([4 * neutral, 2 * neutral]);
+      expect(zheng).toBe(4 * neutral);
+      expect(mo).toBeGreaterThanOrEqual(2 * neutral);
     });
   });
 
@@ -143,12 +144,12 @@ describe('P1 pack registry', () => {
     expect(LORE_PACK_BATCHES.filter(({ regionQuotaEnforced, regionQuotaM4 }) => regionQuotaEnforced && regionQuotaM4)
       .map(({ code }) => code)).toEqual(forcedRegions);
     const quotas = (code: string) => batchByCode.get(code)?.regionQuotaM4?.map(({ buckets, count }) => [buckets.join('+'), count]);
-    expect(quotas('B11')).toEqual([['dongcang', 260], ['xihuang', 255], ['nanman', 260], ['beihai', 235], ['global+waihai', 110]]);
+    expect(quotas('B11')).toEqual([['dongcang', 265], ['xihuang', 260], ['nanman', 265], ['beihai', 240], ['global+waihai', 114]]);
     expect(quotas('B16')).toEqual([['dongcang', 240], ['xihuang', 240], ['nanman', 240], ['beihai', 240], ['waihai', 140], ['zhongtian+global', 160]]);
-    expect(quotas('B20')).toEqual([['dongcang', 140], ['xihuang', 140], ['nanman', 132], ['beihai', 124], ['zhongtian', 71], ['waihai+global', 33]]);
+    expect(quotas('B20')).toEqual([['dongcang', 145], ['xihuang', 145], ['nanman', 137], ['beihai', 128], ['zhongtian', 74], ['waihai+global', 35]]);
     expect(batchByCode.get('B20')?.regionQuotaMilestones?.M1?.map(({ count }) => count)).toEqual([19, 19, 19, 17, 5, 5]);
     expect(batchByCode.get('B20')?.regionQuotaMilestones?.M2?.map(({ count }) => count)).toEqual([51, 49, 49, 41, 11, 9]);
-    expect(quotas('B21')).toEqual([['dongcang', 540], ['xihuang', 540], ['nanman', 540], ['beihai', 480], ['zhongtian', 170], ['waihai+global', 180]]);
+    expect(quotas('B21')).toEqual([['dongcang', 548], ['xihuang', 548], ['nanman', 548], ['beihai', 488], ['zhongtian', 174], ['waihai+global', 184]]);
     expect(quotas('B15')).toBeUndefined();
   });
 

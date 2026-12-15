@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, ChevronRight, MapPin, Search, X } from 'lucide-react';
-import type { OpeningOptionsResponse, RealmStage, RealmVisibility, SceneState } from '@wuyu/shared';
+import { ArrowLeft, ChevronRight, MapPin, Search, Wind, X } from 'lucide-react';
+import type { OpeningOptionsResponse, RealmStage, RealmVisibility, SaveCrisis, SceneState } from '@wuyu/shared';
+import { affects, stages } from '../almanac/index.ts';
 import { portrait, sceneArt } from '../art/index.ts';
 import { placeName, regionName } from '../ui/index.ts';
 import { AtlasMap } from './AtlasMap.tsx';
@@ -13,6 +14,8 @@ interface AtlasProps {
   options: OpeningOptionsResponse;
   scene?: SceneState | undefined;
   realm?: RealmStage | undefined;
+  activeCrises?: SaveCrisis[] | undefined;
+  inspectCrisis?: (id:string)=>void;
 }
 
 interface SearchResult {
@@ -69,7 +72,7 @@ function Detail({ entry, cap, here, onBack }: {
   );
 }
 
-export function Atlas({ options, scene, realm = 'lianqi' }: AtlasProps) {
+export function Atlas({ options, scene, realm = 'lianqi',activeCrises,inspectCrisis }: AtlasProps) {
   const cap = atlasVisibility(realm);
   const { places, people, regions } = useMemo(() => atlasCatalog(options), [options]);
   const here = scene?.region === 'global' ? undefined : scene?.region;
@@ -85,6 +88,7 @@ export function Atlas({ options, scene, realm = 'lianqi' }: AtlasProps) {
   const list = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const region = regions.find(({ id }) => id === active) ?? regions[0]!;
+  const incidents=activeCrises?.filter(c=>affects(c,region.id)) ?? [];
   const currentPlace = places.find(({ id }) => id === scene?.locationId);
   const currentTitle = scene ? scene.subLocation || currentPlace?.title || placeName(options, scene) : undefined;
 
@@ -186,6 +190,12 @@ export function Atlas({ options, scene, realm = 'lianqi' }: AtlasProps) {
               <h3>{region.nameZh}</h3><span>{region.epithet}</span>
             </div>
             <p>{region.summary}</p>
+            {incidents.length>0 && inspectCrisis && <div className="wy-atlas-crises">
+              <h4><Wind size={18}/>此域风波 · {incidents.length}</h4>
+              {incidents.map(c=><button key={c.id} type="button" onClick={()=>inspectCrisis(c.id)}>
+                <b>{stages[c.stage]}</b><span>{c.title}</span><ChevronRight size={15}/>
+              </button>)}
+            </div>}
           </>}
           <ul className="wy-atlas-places">{rows.map(item => (
             <li key={item.id}>

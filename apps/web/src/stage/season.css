@@ -1,0 +1,52 @@
+.year-opening {display:grid;grid-template-columns:39% minmax(0,1fr);min-height:465px}
+.year-paint {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 16px;
+  background:linear-gradient(175deg,#0b2627e0 5%,#122f32cc 65%,#3f261d8a),url('/art/kunlun.webp') 77% 50% /cover; color:#f7dfb0}
+.sundial {width:190px;flex:none;filter:drop-shadow(0 2px 5px #10222133);animation:turn-year 1.2s var(--ease) both}
+@keyframes turn-year {from {opacity:.2;transform:rotate(-28deg) scale(.9)}}
+.sundial.small {width:54px;animation:none}
+.year-paint.revolving .sundial>g:first-child {transform-origin:center;animation:spin 24s linear infinite}
+.year-paint h3 {font:400 32px/1.5 var(--brush);margin-top:6px;letter-spacing:.075em}
+.year-paint p {color:#fff5df;letter-spacing:.09em}
+.terms-grid {display:grid;grid-template-columns:repeat(6,1fr);font-size:14px;gap:4px;margin-top:10px;text-align:center}
+.terms-grid span {padding:3px 4px;color:#f8edd5c9;white-space:nowrap}
+.terms-grid [aria-current=date] {background:#a93b28;color:#fff7da;outline:1px solid #cbb68d}
+.year-page {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:18px;
+  padding:clamp(24px,3.3vw,46px);animation:lift .5s var(--ease);min-width:0;overflow-wrap:anywhere}
+.year-page>small {font:600 15px/1.5 var(--serif);color:var(--gold);letter-spacing:.09em}
+.year-page h3,.year-page h4,.annual-news button,.dial-input {display:flex;align-items:center;gap:12px}
+.year-page h3 {font:600 clamp(23px,2vw,33px)/1.55 var(--serif);color:var(--deep);letter-spacing:.1em;flex-wrap:wrap}
+.year-page h3 svg {color:var(--gold)}
+.year-page h4 {font:600 20px/1.6 var(--serif);color:var(--jade)}
+.year-page p {font-size:17px;line-height:1.84}
+.year-page .warning {color:var(--cinnabar);font-size:15px}
+.year-page .season-actions {justify-content:flex-start;gap:9px}
+.year-page .sandbox {margin-top:4px}
+.year-page .sandbox summary {padding:8px 0;cursor:pointer}
+.year-page .sandbox p {font:14px/1.7 var(--sans);margin-block:8px}
+.dial-input {flex-wrap:wrap;gap:6px}
+.dial-input select.field,.dial-input input {width:84px}
+.dial-input button {margin-left:auto}
+.annual-news {border-block:1px solid var(--line);width:100%;padding:14px 0}
+.annual-news button {color:var(--jade);min-height:40px;font-weight:600}
+.annual-news button:hover {color:var(--cinnabar)}
+.annual-news h4 {font-size:16px;color:var(--gold);margin-top:10px}
+.annual-news p {font-size:16px;white-space:pre-wrap;max-height:142px;overflow:auto}
+.annual-news p b {color:var(--cinnabar)}
+@media (max-width:805px) {
+ .year-opening {display:block;min-height:0}
+ .year-paint {display:grid;grid-template-columns:auto auto;gap:6px 18px;justify-content:center;padding:18px;background-position:65% 47%}
+ .year-paint h3 {font-size:26px;align-self:end;margin:0}
+ .year-paint p {font-size:14px;align-self:start}
+ .year-paint .sundial {width:94px;grid-row:span 2}
+ .terms-grid {display:none}
+ .year-page {gap:13px;padding:20px}
+ .year-page p {font-size:16px}
+ .year-page .season-actions {flex-wrap:wrap}
+}
+@media (max-width:380px) {
+ .year-page {padding:15px}
+ .year-page h3 {font-size:20px;gap:6px}
+ .year-page .season-actions button {font-size:14px;padding-inline:10px}
+ .dial-input select.field,.dial-input input {width:67px;padding-inline:8px}
+ .dial-input .secondary {padding-inline:8px}
+}

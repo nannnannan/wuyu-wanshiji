@@ -1,84 +1,130 @@
 @media (max-width:980px) {
-  .stage { --side:20px; --bar-h:69px; --backdrop:clamp(145px,27dvh,300px); --rack-h:76px; min-height:550px }
-  .stage-layout { display:flex; flex-direction:column; padding: calc(var(--backdrop) - var(--bar-h) - env(safe-area-inset-top)) var(--side) env(safe-area-inset-bottom); gap:0 }
-  .stage-bg { height:calc(var(--backdrop) + 45%); bottom:auto; background:var(--paper) }
-  .stage-bg img { height:calc(var(--backdrop) + 10vh); object-position:45% 43% }
-  .stage.person-view .stage-bg img { object-position:var(--face) 20% }
-  .stage.person-view .stage-bg::after,.stage-bg::after { background:linear-gradient(0deg,#f6eddb 0%,#f6eddb 46%,transparent 69%) }
-  .stage.art-view .stage-bg { height:100% }
-  .stage.art-view .stage-bg img { height:100%; object-fit:cover; object-position:var(--face) 20% }
-  .reading-desk { flex:1; width:100% }
-  .side-scroll {
-    flex-direction:row; align-items:center; height:var(--rack-h); justify-content:space-between;
-    color:var(--deep); gap:0; position:static; flex-shrink:0
-  }
-  .scenery-tools { top:calc(var(--backdrop) - 51px); right:calc(var(--side) + 6px); gap:7px }
-  .book-rack { flex:4; display:contents }
-  .season-control { flex:1; position:static; align-items:center }
-  .season-control>div,.book-rack .self small { display:none }
-  .book-rack button,.book-rack .self,.season-control button {
-    flex:1; width:100%; min-width:0; min-height:54px; height:auto;
-    flex-direction:column; gap:6px; padding:5px 0; font-size:15px; letter-spacing:.04em; line-height:1.5;
-    display:flex; border:0; background:none; backdrop-filter:none; box-shadow:none; color:var(--deep)
-  }
-  .book-rack button svg,.season-control button svg { color:var(--jade); height:22px; width:22px }
-  .season-control button { color:#923727 }
-  .season-control button svg { color:var(--cinnabar) }
-  .season-control button svg:last-child { display:none }
-  .book-rack button em { top:-1px; right:calc(50% - 26px); min-width:19px; height:19px; font-size:12px }
-  .book-rack button:hover,.season-control button:hover { transform:none; background:none; color:var(--gold) }
-  .stage.night .stage-bg { height:calc(var(--backdrop) + 20px) }
-  .stage.night .stage-bg::after { background:linear-gradient(0deg,#081715,transparent 34%) }
-  .night .side-scroll button,.night .side-scroll button svg { color:#e8d9b9 }
-  .night .book-rack button,.night .book-rack button:hover { background:none; box-shadow:none }
-  .night .side-scroll .scenery-tools svg {color:var(--paper)}
+  .stage,.stage.quiet-page {--pad:clamp(19px,4vw,35px);--vista:clamp(168px,25dvh,300px);min-height:450px}
+  .stage .stage-frame {grid-template-columns:minmax(0,1fr);grid-template-rows:var(--vista) minmax(0,1fr) auto}
+  .stage .scene-pane {grid-row:1;position:relative;padding:max(10px,env(safe-area-inset-top)) var(--pad) 8px;pointer-events:none}
+  .stage .scene-pane button {pointer-events:auto}
+  .stage .scene-tools {margin-top:0;gap:7px}
+  .stage .scene-tools .top-tools {gap:7px}
+  .stage .scene-signature {position:absolute;left:var(--pad);bottom:18px;margin:0;justify-items:start;text-align:left;pointer-events:none;gap:0;max-width:62vw}
+  .scene-signature strong {font-size:30px;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:11em}
+  .scene-signature small {font-size:13px;margin-block:2px 0;letter-spacing:.1em}
+  .scene-signature .current-danger {font-size:14px;gap:5px;border:0;min-height:30px}
+  .stage .season-control {display:none}
+  .stage .stage-bg {left:0;height:calc(var(--vista) + 85px)}
+  .stage:not(.art-view) .stage-bg img {object-position:50% 43%}
+  .stage.person-view:not(.art-view) .stage-bg img {object-position:var(--face) 25%}
+  .stage .stage-bg::before {background:linear-gradient(27deg,#111f21de 17%,transparent 56%)}
+  .stage .stage-bg::after {display:none}
+  .stage.art-view .stage-bg {height:100%}
+  .stage .reading-desk {grid-row:2;--pad:clamp(19px,4vw,35px)}
+  .scene-pane::before {inset:auto 0 0;height:2px;width:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .stage .book-rack {grid-row:3;flex-direction:row;justify-content:space-around;gap:0;align-items:stretch;overflow:visible;
+    padding:3px max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+  .book-rack button,.book-rack [data-shelf=season],.stage.quiet-page .book-rack [data-shelf=season] {display:flex;flex:1;min-width:0;min-height:59px;font-size:14px;letter-spacing:.04em;gap:5px}
+  .book-rack button>svg {width:21px}
+  .book-rack .rail-seal,.rail-foot,.book-rack [data-shelf=days]::before,.book-rack::after {display:none}
+  .book-rack [data-shelf=days] {margin:0}
+  .book-rack [data-shelf=season] {color:#f3ca94}
+  .book-rack em {top:-4px;left:calc(50% + 5px);right:auto;line-height:15px;min-width:17px;font-size:11px}
+  .page-heading {padding-top:1px;min-height:55px;gap:5px}
+  .page-heading .brand {font-size:30px}
+  .stage .page-tools .icon-button {min-width:34px;min-height:36px}
+  .page-tools .icon-button svg {width:17px}
+  .day-strip {font-size:14px;padding:2px 0}
+  .stage.quiet-page {--vista:58px}
+  .stage.quiet-page .scene-pane {align-items:center}
+  .stage.quiet-page .scene-signature {display:none}
+  .stage.quiet-page .page-heading {min-height:48px}
+  .stage .composer {padding-inline:var(--pad)}
 }
 @media (max-width:650px) {
-  .stage { --side:9px; --bar-h:54px; --backdrop:clamp(112px,22dvh,194px); --rack-h:67px; min-height:445px }
-  .stage .game-header { padding-inline:15px }
-  .stage .brand { text-shadow:0 0 6px var(--paper) }
-  .stage .scenery-tools { top:calc(var(--backdrop) - 43px) }
-  .stage .scenery-tools button { min-width:32px; width:32px; min-height:32px; height:32px }
-  .stage .scenery-tools svg { width:16px }
-  .stage .top-tools button { min-width:34px; min-height:34px }
-  .stage-bg img { height:calc(var(--backdrop) + 12vh) }
-  .stage.person-view .stage-bg img { object-position:var(--face) 14% }
-  .stage.art-view .stage-bg img { object-fit:contain }
-  .stage-layout { padding-bottom:max(2px,env(safe-area-inset-bottom)) }
-  .stage .book-rack button,.stage .season-control button { gap:4px; font-size:14px; letter-spacing:0 }
-  .page-heading { padding:5px 9px; gap:3px }
-  .page-place { font-size:16px; gap:4px; letter-spacing:.03em }
-  .page-place svg:first-child { display:none }
-  .page-heading .icon-button { min-width:30px; min-height:34px }
-  .page-date { font-size:12px; margin-right:3px; line-height:1.4 }
-  .page-heading .icon-button svg { width:16px }
-  .leaf-scroll { padding: 12px 15px 3px }
-  .verse { font-size:17px; line-height:1.92; letter-spacing:.02em }
-  .node-user { padding-left:12px }
-  .node-tools {gap:0}
-  .node-tools button { min-width:31px; font-size:13px }
-  .composer { padding:4px 9px 9px }
-  .composer-tools { gap:3px 3px; padding-bottom:4px }
-  .composer-tools button { font-size:13px; padding:4px; gap:4px; letter-spacing:0 }
-  .composer-tools button svg { width:14px; height:14px }
-  .composer-tools button.suggest-trigger svg:last-child { display:none }
-  .inkwell { padding: 7px; gap:6px }
-  .inkwell textarea { min-height:43px; font-size:16px; line-height:1.5; padding:0 2px; max-height:13dvh }
-  .inkwell .primary { min-height:40px; padding:7px 10px; font-size:15px; gap:5px }
-  .return-icon {display:none}
-  .daily-actions { position:static }
-  .send-failure { font-size:13px; max-height:98px; gap:0 }
+  .stage .scene-tools .pocket-home {display:inline-flex}
+  .stage:not(.quiet-page) .scene-tools .pocket-home {margin-right:auto}
+  .stage:not(.quiet-page) .scene-tools {width:100%}
+  .stage {--vista:clamp(134px,21svh,202px)}
+  .stage .scene-pane {padding-inline:13px}
+  .stage .scene-signature {left:18px;bottom:9px}
+  .scene-signature strong {font-size:26px;max-width:57vw}
+  .scene-signature small {display:none}
+  .scene-tools .icon-button,.scene-tools .tool-text {min-width:35px;min-height:35px}
+  .stage .top-tools .icon-button svg,.stage .scene-tools .icon-button svg {width:17px}
+  .stage .scene-tools,.stage .scene-tools .top-tools {gap:6px}
+  .stage.person-view:not(.art-view) .stage-bg img {object-position:calc(var(--face) + 10%) 15%}
+  .stage .reading-desk {--pad:16px}
+  .page-heading {min-height:46px}
+  .page-heading .brand {display:none}
+  .page-place {font:600 17px/1.4 var(--serif);letter-spacing:.02em;gap:5px}
+  .page-place svg:first-child {width:19px}
+  .page-tools {gap:1px}
+  .day-strip {font-size:13px;gap:5px;padding-block:1px}
+  .day-strip button {gap:5px;min-height:30px}
+  .day-strip svg {display:none}
+  .day-strip .self span {max-width:4em}
+  .stage .book-rack button {font-size:13px;letter-spacing:0;min-height:52px;gap:4px}
+  .stage .book-rack button>svg {width:19px}
+  .stage .book-rack .rail-seal {display:none}
+  .stage .composer {padding:4px 10px 10px}
+  .stage .composer-tools {gap:2px 3px;padding-bottom:4px}
+  .stage .composer-tools button {font-size:13px;padding:4px;gap:4px;letter-spacing:0}
+  .composer-tools button svg {width:15px;height:15px}
+  .composer-tools button.suggest-trigger svg:last-child,.return-icon {display:none}
+  .stage .inkwell {padding:7px;gap:6px}
+  .stage .inkwell textarea {font-size:16px;padding:0 3px;line-height:1.5;min-height:44px;max-height:14dvh}
+  .stage .inkwell .primary {font-size:15px;min-height:40px;padding:7px 12px;gap:4px}
+  .stage .leaf-scroll {padding:12px var(--pad) 3px}
+  .stage .node-tools {gap:0}
+  .stage .node-tools button {padding:5px 6px;min-width:32px;font-size:13px}
+  .stage .send-failure {font-size:13px;max-height:98px;gap:0}
+  .stage .node-user {padding-left:12px}
+  .stage .sibling-nav button {min-width:29px}
+  .stage .verse {font-size:max(16px,calc(var(--text-size) - 1px));letter-spacing:.024em}
 }
 @media (max-width:370px) {
-  .stage .book-rack button,.stage .season-control button { font-size:13px }
-  .composer-tools .config-link svg,.composer-tools .suggest-trigger svg { display:none }
-  .stage .brand { font-size:23px }
+  .stage .reading-desk {--pad:12px}
+  .page-place svg:first-child,.composer-tools .config-link svg,.composer-tools .suggest-trigger svg,.day-strip .self span {display:none}
+  .stage .book-rack {padding-inline:2px}
+  .stage .book-rack button {font-size:12px}
+  .stage .book-rack button>svg {width:18px}
+  .stage .node-tools button {padding:3px 4px;min-width:29px}
 }
-@media (max-height:610px) and (max-width:980px) {
-  .stage {--bar-h:50px; --backdrop:55px; --rack-h:58px; min-height:360px}
-  .stage .scenery-tools {display:none}
-  .stage .page-heading {padding-block:2px}
-  .stage .composer {padding-block:1px 5px}
-  .stage .book-rack button,.stage .season-control button {gap:1px; min-height:45px; font-size:13px}
+@media (max-height:640px) and (max-width:980px) {
+  .stage,.stage.quiet-page {--vista:50px;min-height:340px}
+  .stage .scene-pane {padding-block:6px}
+  .stage .scene-signature {display:none}
+  .stage .scene-tools {align-self:center}
+  .stage .stage-bg {height:var(--vista)}
+  .stage .stage-bg img {filter:brightness(.66)}
+  .stage .page-heading {min-height:41px}
+  .stage .day-strip {padding:0}
+  .stage .composer {padding-block:0 5px}
+  .stage .book-rack button {gap:2px;min-height:44px;font-size:13px}
   .stage .inkwell textarea {min-height:34px}
+  .stage .scene-tools .icon-button,.stage .scene-tools .tool-text {min-width:34px;min-height:34px}
+  .stage .inkwell {padding:4px 7px}
+}
+@media (max-height:450px) and (max-width:980px) {
+  .stage .scene-tools .pocket-home {display:inline-flex}
+  .stage:not(.quiet-page) .scene-tools {width:auto}
+  .stage,.stage.quiet-page {--vista:0px;min-height:320px}
+  .stage .scene-tools {position:absolute;right:8px;top:3px;z-index:2}
+  .stage .scene-tools .tool-text {padding-inline:6px}
+  .stage .page-heading {padding-right:258px}
+  .stage .page-heading .brand,.stage .scene-tools .full-button,.stage .scene-tools .tool-text span {display:none}
+  .stage .stage-bg:not(.art-view .stage-bg) {display:none}
+  .stage .page-tools {margin-left:auto}
+  .stage .book-rack button {flex-direction:row}
+  .stage .day-strip button {min-height:23px}
+  .stage .leaf-scroll {padding-top:5px}
+  .stage .send-failure {max-height:44px}
+}
+@media (max-width:560px) and (max-height:450px) {
+  .stage .scene-tools {position:static}
+  .stage,.stage.quiet-page {--vista:44px;min-height:330px}
+  .stage .page-heading {padding-right:0}
+  .stage .book-rack button {flex-direction:column}
+  .stage .book-rack button svg {display:none}
+  .stage .book-rack button {min-height:32px}
+  .stage .scene-tools .tool-text {padding:0}
+  .stage .composer-tools button {min-height:28px}
+  .stage .send-failure {max-height:50px}
 }

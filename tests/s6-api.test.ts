@@ -133,8 +133,8 @@ it('runs a mocked turn through intent, vector context, streaming, frozen swipe, 
     const siblings = all.nodes.filter(({ parentId }) => parentId === first.userNodeId);
     expect(siblings.map(({ swipeIndex }) => swipeIndex)).toEqual([0, 1]);
     await decoded(await app.request('/api/nodes/' + alternate + '/select', { method: 'POST' }), 'POST /api/nodes/:nodeId/select');
-    const forbiddenEdit = await decoded(await app.request('/api/nodes/' + alternate + '/edit', json('POST', { text: '我已突破到筑基。' })), 'POST /api/nodes/:nodeId/edit');
-    expect(forbiddenEdit).toMatchObject({ rejected: true });
+    const realmEdit = await decoded(await app.request('/api/nodes/' + alternate + '/edit', json('POST', { text: '我已突破到筑基。' })), 'POST /api/nodes/:nodeId/edit');
+    expect(realmEdit).toEqual({ ok: true, nodeId: alternate });
     const edit = await decoded(await app.request('/api/nodes/' + alternate + '/edit', json('POST', { text: answer.replace('一寸', '两寸') })), 'POST /api/nodes/:nodeId/edit');
     expect(edit).toEqual({ ok: true, nodeId: alternate });
     await decoded(await app.request('/api/nodes/' + firstDone.data.nodeId + '/hide', json('POST', { hidden: true })), 'POST /api/nodes/:nodeId/hide');
@@ -150,7 +150,7 @@ it('runs a mocked turn through intent, vector context, streaming, frozen swipe, 
     const second = await decoded(await app.request(game.url + '/turns', json('POST', { headNodeId: following.data.nodeId, input: '十年以后再回旧渡。' })), 'POST /api/saves/:id/turns');
     const secondStream = await turnEvents(await app.request(streamPath(second.turnId)));
     await engine.waitForTurn(second.turnId);
-    expect(secondStream.find(({ event }) => event === 'verdict')?.data).toMatchObject({ intent: 'time_skip', verdict: 'soften' });
+    expect(secondStream.find(({ event }) => event === 'verdict')?.data).toMatchObject({ intent: 'time_skip', verdict: 'allow' });
     expect(structured).toEqual(['intent_proposal', 'tiandao_ruling']);
     expect(extract).toHaveBeenCalled();
     const current = await decoded(await app.request(game.url + '/state'), 'GET /api/saves/:id/state');

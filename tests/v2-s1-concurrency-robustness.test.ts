@@ -477,9 +477,9 @@ describe('V2-S1 · failed-turn tree and retry API', () => {
         expect(f.engine.readTurnEvents(run.turnId).at(-1)).toMatchObject({ event: 'error', data: { code: 'model_retryable' } });
         expect(f.engine.getSave(f.saveId).activeHead).toBe(first.userNodeId);
         originalVerdict ??= f.engine.getVerdict(first.userNodeId);
-        expect(originalVerdict).toMatchObject({ dice: { won: true }, ruling: { verdict: 'allow' } });
+        expect(originalVerdict).toMatchObject({ dice: null, ruling: { verdict: 'allow' } });
         expect(f.engine.getVerdict(run.userNodeId)).toEqual(originalVerdict);
-        expect(f.engine.attempts(f.saveId)).toMatchObject([{ verdictId: originalVerdict!.id, outcome: 'success', cooldownUntilSeason: 1 }]);
+        expect(f.engine.attempts(f.saveId)).toMatchObject([{ verdictId: originalVerdict!.id, outcome: 'success', cooldownUntilSeason: null }]);
         run = n % 2 === 0 ? await decoded(await retry(run.turnId), 'POST /api/turns/:id/retry') : await f.turn('  ' + input + '  ');
       }
       await vi.advanceTimersByTimeAsync(20_000);

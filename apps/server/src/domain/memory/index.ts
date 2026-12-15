@@ -1,3 +1,4 @@
+export * from './daily.ts';
 import { z } from 'zod';
 import { CommitmentSchema, ContextFactSchema, MemoryEpisodeSchema, MemoryHookSchema, MemorySummarySchema, NonemptyStringSchema, RegionSchema, ScopeIdSchema } from '@wuyu/shared';
 import type { Commitment, PathNode, ReadSnapshot } from '@wuyu/shared';
@@ -48,9 +49,10 @@ export function jadeThread(db: DbReader, threadId: string, npcId: string, season
   }));
 }
 
-export function readChronicle(db: DbReader, throughSeason?: number) {
+export function readChronicle(db: DbReader, throughSeason?: number, path?: ReadonlySet<string>) {
+  const hidden = new Set(path ? db.all('SELECT chronicle_id,node_id FROM crisis_events').filter((r) => !path.has(String(r.node_id))).map((r) => r.chronicle_id) : []);
   return db.all(`SELECT id, season_index AS seasonIndex, scope, title, text, job_id AS jobId, created_at AS createdAt
-    FROM chronicle WHERE (? IS NULL OR season_index <= ?) ORDER BY season_index, id`, throughSeason ?? null, throughSeason ?? null)
+    FROM chronicle WHERE (? IS NULL OR season_index <= ?) ORDER BY season_index, id`, throughSeason ?? null, throughSeason ?? null).filter((row) => !hidden.has(row.id))
     .map((row) => z.strictObject({ id: z.int(), seasonIndex: z.int(), scope: ChronicleDraftSchema.shape.scope.unwrap(),
       title: z.string(), text: z.string(), jobId: z.string().nullable(), createdAt: z.string() }).parse(row));
 }
@@ -255,7 +257,10 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
   const hooks = documents('hook', selectedHooks, 'id, title, summary, origin_node AS originNode, season_index AS seasonIndex, related_ids_json')
     .map(({ related_ids_json, ...row }, i) => MemoryHookSchema.parse({ ...row, status: selectedHooks[i]!.status,
       summary: selectedHooks[i]!.note || row.summary, relatedIds: JSON.parse(String(related_ids_json)) }));
-  const chronicle = statement(db, `SELECT scope, season_index AS seasonIndex, text FROM chronicle WHERE season_index = ? ORDER BY id LIMIT 32`).all(season - 1)
+  const chronicle = statement(db, `SELECT scope, season_index AS seasonIndex, text FROM chronicle
+    WHERE season_index = coalesce((SELECT from_season_index FROM clock_ledger WHERE kind='season_advance'
+      AND to_season_index=? ORDER BY seq DESC LIMIT 1), ?)
+    AND NOT EXISTS (SELECT 1 FROM crisis_events e WHERE e.chronicle_id=chronicle.id) ORDER BY id LIMIT 32`).all(season, season - 1)
     .flatMap(({ scope, seasonIndex, text }) => {
       const region = RegionSchema.safeParse(scope === 'world' ? 'global' : String(scope).replace(/^region:/u, ''));
       return region.success ? [{ region: region.data, seasonIndex: Number(seasonIndex), text: String(text) }] : [];

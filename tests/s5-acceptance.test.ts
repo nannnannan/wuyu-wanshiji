@@ -128,8 +128,8 @@ it('spends the anchored new day once after a tolerated rollback across 04:00', a
     if (!('jobId' in first)) throw new Error(first.reason);
     expect(await e.waitForSeasonJob(id, first.jobId)).toBe('committed');
     f.clock.set(boundary); // Local 04:00 is still the same anchored day.
-    expect(await e.advance(id)).toEqual({ locked: true, reason: 'daily_quota', nextUnlockAt: '2026-11-27T20:00:00.000Z' });
-    expect(e.getState(id).clock).toMatchObject({ seasonIndex: 1, lastAdvanceLocalDay: '2026-11-27' });
+    expect(await e.advance(id)).toMatchObject({ locked: true, year: 2, reason: 'daily_quota', nextUnlockAt: '2026-11-27T20:00:00.000Z' });
+    expect(e.getState(id).clock).toMatchObject({ seasonIndex: 4, lastAdvanceLocalDay: '2026-11-27' });
     expect(e.clockLedger(id)).toEqual([expect.objectContaining({ kind: 'season_advance', realLocalDay: '2026-11-27', realTsMs: boundary - 60_000 })]);
   } finally { f.cleanup(); }
 });
@@ -146,7 +146,7 @@ it('uses a persisted boundary for the charged day and the next unlock after reop
     expect(await e.waitForSeasonJob(id, first.jobId)).toBe('committed');
     expect(e.getState(id).clock.lastAdvanceLocalDay).toBe('2026-11-26');
     expect(e.clockLedger(id)[0]?.realLocalDay).toBe('2026-11-26');
-    expect(await e.advance(id)).toEqual({ locked: true, reason: 'daily_quota', nextUnlockAt: '2026-11-26T22:00:00.000Z' });
+    expect(await e.advance(id)).toMatchObject({ locked: true, year: 2, reason: 'daily_quota', nextUnlockAt: '2026-11-26T22:00:00.000Z' });
   } finally { f.cleanup(); }
 });
 
@@ -164,29 +164,29 @@ it.each([['degraded', true], ['threw', false], ['truncated', true]] as const)(
       const id = f.save(), e = f.engine;
       const first = await say(e, id, '我和兰舟斗法。');
       expect(e.getVerdict(first.userNodeId)).toMatchObject({ model: null, dice: rollGate(id, 1, 0, gate),
-        ruling: { verdict: 'soften', deltas: [], guidance: expect.stringContaining(won ? '获胜' : '落败') } });
+        ruling: { verdict: 'not_needed', deltas: [], guidance: expect.stringContaining(won ? '获胜' : '落败') } });
       const retry = await say(e, id, '我再和兰舟斗法。');
-      expect(e.getVerdict(retry.userNodeId)).toMatchObject({ dice: null, ruling: { verdict: 'reject' } });
-      expect(f.sent.filter(({ profile }) => profile === 'tiandao_judge')).toHaveLength(1);
+      expect(e.getVerdict(retry.userNodeId)).toMatchObject({ dice: rollGate(id, 1, 0, gate), ruling: { verdict: 'not_needed' } });
+      expect(f.sent.filter(({ profile }) => profile === 'tiandao_judge')).toHaveLength(2);
       expect(f.raw(id, (db) => db.all('SELECT op FROM state_deltas'))).toEqual([]);
     } finally { f.cleanup(); }
   },
 );
 
-it('protects changed English state clauses and still allows unrelated formal polish', async () => {
+it('allows changed English state clauses and unrestricted rewrites', async () => {
   const f = s5();
   try {
     const id = f.save(), e = f.engine;
     const text = 'The realm remains unchanged. She regained her composure under a soft autumn lantern.';
     f.prose.push(text);
     const { nodeId } = await say(e, id);
-    expect(await e.edit(nodeId, text.replace('unchanged', 'higher'))).toMatchObject({ rejected: true, reason: expect.stringContaining('天道不认') });
+    expect(await e.edit(nodeId, text.replace('unchanged', 'higher'))).toMatchObject({ ok: true });
     const polish = text.replace('soft', 'warm');
     expect(await e.edit(nodeId, polish)).toEqual({ ok: true, nodeId });
     expect(await e.edit(nodeId, polish.replace('regained', 'found'))).toEqual({ ok: true, nodeId });
     f.prose.push('abcdefghij');
     const short = (await say(e, id)).nodeId;
     expect(await e.edit(short, 'abZZefghij')).toEqual({ ok: true, nodeId: short });
-    expect(await e.edit(short, 'abZZZfghij')).toMatchObject({ rejected: true, reason: expect.stringContaining('20%') });
+    expect(await e.edit(short, 'abZZZfghij')).toMatchObject({ ok: true });
   } finally { f.cleanup(); }
 });

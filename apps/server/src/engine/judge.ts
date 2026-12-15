@@ -13,6 +13,7 @@ import type { Pace } from '../domain/state/read/index.ts';
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
 import { RouterError } from '../infra/router/index.ts';
 import type { ModelClient, PreparedContext, VerdictDraft } from './contracts/index.ts';
+import { createLeakGuard } from './pipeline/index.ts';
 import type { JudgeLane } from './pipeline/index.ts';
 
 const gentle = (reason: string, guidance: string, verdict: Ruling['verdict'] = 'soften'): Ruling =>
@@ -58,16 +59,11 @@ export function attemptGate(intent: Intent, prep: PreparedContext, input: string
   }
 }
 
-export interface RulingBasis { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null }
+export interface RulingBasis { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null }
 function local(input: RulingBasis): VerdictDraft | undefined {
-  const { intent, gate, dice, cooldown } = input;
+  const { intent, gate, dice } = input;
   const base = { intent, gate, dice, model: null };
   if (intent === 'daily') return { ...base, ruling: gentle('日常往来，无需裁定。', '自然回应。已落实的状态以道果卷轴为准。', 'not_needed') };
-  if (cooldown !== null) return { ...base, dice: null, ruling: gentle('同一关卡尚在冷却。', '保留已有结果。给玩家喘息和准备的余地，不重掷也不判成功。', 'reject') };
-  if (intent === 'ooc' || intent === 'god_mode') return { ...base,
-    ruling: gentle('这句话不能直接改动世界。', '接住玩家的用意，不承认越权改动，境界、物品与时间以状态为准。', 'reject') };
-  if (intent === 'realm_claim' && !gate) return { ...base,
-    ruling: gentle('当前境界没有可直接前往的下一小境。', '不写升境。', 'reject') };
   return undefined;
 }
 
@@ -75,13 +71,10 @@ export function fallbackRuling(input: RulingBasis): VerdictDraft {
   const existing = local(input);
   if (existing) return existing;
   const { intent, gate, dice } = input;
-  const fallback = intent === 'time_skip'
-    ? gentle('这一季不会随口翻过。', '把愿望落回当下，只写此刻能做的小事，不自行跳过岁月。')
-    : gentle('这件事暂不能定论。', '温柔接住意图，写准备或当下反应。不写境界、胜负或物品权威变更。');
-  const guidance = !dice ? fallback.guidance : intent === 'duel'
-    ? `斗法骰果固定为${dice.won ? '获胜' : '落败'}。接住当下反应，不改判，也不追加战利品或其他状态。`
-    : `代码骰${dice.won ? '已通过，但不能代替裁定' : '未通过，不写成已成功'}。先写当下或准备，不改变状态。`;
-  return { intent, gate, dice, model: null, ruling: { ...fallback, guidance } };
+  const guidance = intent === 'duel' && dice
+    ? '斗法骰果固定为' + (dice.won ? '获胜' : '落败') + '。写出交手的经过与余波。'
+    : '顺着玩家的叙述续写，已发生的变化由正文提取补记。问心劫可追问为何修仙。';
+  return { intent, gate, dice, model: null, ruling: gentle('暂由正文记录因果。', guidance, 'not_needed') };
 }
 
 export async function rule(input: RulingBasis & {
@@ -91,6 +84,7 @@ export async function rule(input: RulingBasis & {
   if (existing) return existing;
   const { intent, gate, dice, prepared, router, signal, lane, world } = input;
   let ruling: Ruling | undefined;
+  const privateBodies: { loreId: string; term: string }[] = [];
   let model: string | null = null;
   if (!signal.aborted) {
     try {
@@ -100,16 +94,18 @@ export async function rule(input: RulingBasis & {
         ? '代码骰固定为' + (dice.won ? '通过' : '未通过') + '。裁定不得改变骰果。'
         : '本次没有随机事件。';
       const player = snap.state.player;
-      const next = intent === 'realm_claim' ? nextRealmStep(player.realm, player.realmPhase) : undefined;
-      const realmStep = next ? '若准许破境，realm.set 只能写 to=' + next.major
-        + (next.phase ? '、phase=' + next.phase : '，不填 phase') + '。' : '';
-      const paceGate = next ? realmPaceGate(input.pace, next.major, next.phase) : undefined;
+      const paceGate = realmPaceGate(input.pace, player.realm, player.realmPhase);
+      const record = '你是温和的因果记录官与问心劫见证者。问心时可问人为何修仙。'
+        + '用 allow 如实记录境界跨越、物品、时间、关系和执念变化，未发生的事留空。'
+        + '执念可出于守护、求胜、复仇或掠夺。obsession.shift 可填 polarity 与 villainStance。'
+        + '魔道的恶执和敌意可以真实存在。reason 和 guidance 只写可公开的经历。';
       const { role, priority, defaults } = ROLE_SPECS.tiandao_judge;
       const scope = lane?.scope ?? 'turn:' + (snap.currentUserNodeId ?? snap.headNodeId);
       const relevant = lane?.secretIds ?? new Set<string>();
       const capability = FullSecretCapability();
       const related = [...relevant].flatMap((id) => {
         const body = capability.read(world, id)?.body;
+        if (body && !deps.lore.secretUnlocked(id, snap, 'narrator')) privateBodies.push({ loreId: id, term: body });
         return body ? [{ projection: 'ruling_relevant_secrets', text: '相关里层 ' + id + '：\n' + body, refs: [loreRef(id, 'secret')] }] : [];
       });
       // Suggestions are opportunistic. There is no dependency that holds back the judge lane.
@@ -131,8 +127,8 @@ export async function rule(input: RulingBasis & {
       const result = await router.call({ role, scope, ...(lane ? { taskId: lane.taskId, deadlineOwner: 'front' as const } : {}), stream: false, signal, priority,
         maxOutputTokens: context.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
         messages: [...(blocks.some(({ projection }) => projection === 'ruling_state_and_ledger') ? context.messages : []),
-          { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions + realmStep
-            + (paceGate ? '此小期条件：' + clipText(paceGate, 180) : '')
+          { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions + record
+            + (paceGate ? '问心引文可参考' + clipText(paceGate, 180) : '')
             + '\n只有已经发生且符合门槛的密辛可列入 unlock [{loreId,depth:"full"}]，不要直接提交 secret.* flag。\n'
             + blocks.map(({ text }) => text).filter(Boolean).join('\n') }],
         output: { type: 'json', name: 'tiandao_ruling', schema: RulingProposalSchema } });
@@ -147,28 +143,39 @@ export async function rule(input: RulingBasis & {
     return fallbackRuling(input);
   }
   const { unlock, ...proposal } = ruling;
-  ruling = lane ? { ...proposal,
-    reason: lane.stripLockedSentences(proposal.reason) || '依照已核实的条件裁定。',
-    guidance: lane.stripLockedSentences(proposal.guidance) || '依照公开结果接续，不揭示未获知的事实。',
-  } : proposal;
-  if (dice && !dice.won) {
-    ruling = gentle('代码骰未通过。', intent === 'duel'
-      ? '这场斗法已失先手，承认落败而不羞辱，也不改判胜负。'
-      : '这次尝试没有成功，写清仍可准备的方向。不可把境界、机缘或结果写成已到手。', 'reject');
+  const privateGuard = createLeakGuard(privateBodies);
+  const safe = (text: string) => privateGuard.strip(lane?.stripLockedSentences(text) ?? text);
+  // Do not allow a private judge to echo restricted material through public entity fields.
+  const deltas = proposal.deltas.map((op) => 'why' in op ? { ...op, why: safe(op.why) || '依本轮经过记录。' } : op)
+    .filter((op) => {
+      const serialized = JSON.stringify(op);
+      return safe(serialized) === serialized;
+    });
+  ruling = { ...proposal, deltas, reason: safe(proposal.reason) || '依照公开经历记录。',
+    guidance: safe(proposal.guidance) || '接续已经发生的事。' };
+  if (intent === 'duel' && dice && !dice.won) {
+    ruling = gentle('斗法落败。', '写出失去先手的经过和后果，给双方留出回应的余地。', 'reject');
   } else if (intent === 'duel' && dice?.won) {
     // Prose may express style and consequences, but winning or losing is not a model decision.
     ruling = { ...(ruling.verdict === 'allow' ? ruling : { ...ruling, deltas: [] }),
       verdict: 'allow', guidance: '代码骰固定为斗法获胜。不能改判，也不能擅加战利品。' + ruling.guidance };
     ruling.guidance = ruling.guidance.slice(0, 1500);
-  } else if (intent === 'realm_claim' && ruling.verdict === 'allow'
-    && !ruling.deltas.some(({ op }) => op === 'realm.set')) {
-    ruling = gentle('没有可入账的逐境裁定。', '不写成已经突破。');
+  } else if (ruling.verdict !== 'allow') {
+    ruling = { ...gentle('照实记录本轮经过。', '接续公开剧情，保留玩家的选择。', 'allow'), deltas: ruling.deltas };
   }
   if (unlock && proposal.verdict === 'allow' && ruling.verdict === 'allow' && lane) {
     const relevant = lane.secretIds;
     const accepted = [...new Map(unlock.filter(({ loreId }) => relevant.has(loreId)
       && !prepared.deps.lore.secretUnlocked(loreId, prepared.snap, 'narrator')).map((item) => [item.loreId, item])).values()];
     if (accepted.length) ruling.unlock = accepted;
+  }
+  if (gate?.kind === 'breakthrough') {
+    const last = ruling.deltas.findLast((op) => op.op === 'realm.set' && op.target === 'player');
+    if (last?.op === 'realm.set') {
+      const { realm, realmPhase } = prepared.snap.state.player;
+      return { intent, gate: { ...gate, key: breakthroughAttemptKey(
+        { major: realm, phase: realmPhase }, { major: last.to, phase: last.phase }) }, dice, model, ruling };
+    }
   }
   return { intent, gate, dice, model, ruling };
 }

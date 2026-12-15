@@ -25,7 +25,6 @@ export interface TurnStore {
   reserveReplay(nodeId: string, kind: 'swipe' | 'continue'): ReservedRun;
   freeze(run: ReservedRun, draft: VerdictDraft, brief?: (verdict: FrozenVerdict) => NarratorBrief): FrozenVerdict;
   verdict(id: string): FrozenVerdict | undefined;
-  cooldown(gate: AttemptGate, season: number): number | null;
   frozenContext(id: string): AssembledContext | undefined;
   frozenBrief(id: string): NarratorBrief | undefined;
   frontTasks(run: Run): FrontTaskStore;
@@ -41,8 +40,7 @@ export interface TurnStore {
   writeSummary(turnId: string, item: StateWrite): void;
   markSpoiler(turnId: string, refs: string[]): void;
   acceptedText(id: string): string;
-  editAnswer(id: string, expected: string, canon: string, segments: Segment[], taint: string | null): { ok: true; nodeId: string };
-  mode: 'formal' | 'sandbox';
+  editAnswer(id: string, expected: string, canon: string, segments: Segment[]): { ok: true; nodeId: string };
 }
 
 type ProseInput = {
@@ -50,7 +48,7 @@ type ProseInput = {
   onToken: (delta: string) => void; prior?: { raw: string; canon: string; accepted: string; taint?: string };
   guard?: ProseLeakGuard; onSpoiler?: (refs: string[]) => void; scope?: string;
 };
-type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null; cooldown: number | null };
+type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null };
 type FrontInput = Omit<Parameters<typeof runFront>[0], 'world' | 'context' | 'config' | 'clock'>;
 interface TurnPorts {
   clock: EngineClock; cleaner: Cleaner; measure: () => number;
@@ -70,7 +68,6 @@ interface TurnPorts {
   fallbackRule(input: RulingBasis): VerdictDraft;
   front(input: FrontInput): ReturnType<typeof runFront>;
   leakGuard(ids: readonly string[]): ProseLeakGuard;
-  editReason(original: string, updated: string): string | undefined;
   rejected(error: unknown): string | undefined;
   assemble(input: PreparedContext, front?: FrontLayoutInput): Promise<AssembledContext>;
   continueContext(input: PreparedContext, previous: StoryNode, frozen?: AssembledContext): Promise<AssembledContext>;
@@ -185,9 +182,8 @@ export function createTurns(ports: TurnPorts) {
         visibility = prepared.snap;
         const season = prepared.snap.state.clock.seasonIndex;
         const gate = ports.attemptGate(intent, prepared, input);
-        const cooldown = gate ? writer.cooldown(gate, season) : null;
-        const dice = gate && cooldown === null && !signal.aborted ? ports.dice(saveId, prepared.lifeNo, season, gate) : null;
-        const basis = { intent, gate, dice, cooldown };
+        const dice = gate?.kind === 'duel' && !signal.aborted ? ports.dice(saveId, prepared.lifeNo, season, gate) : null;
+        const basis = { intent, gate, dice };
         if (!signal.aborted) front = await ports.front({ prepared, userNodeId: run.userNodeId, router: routed, signal, intent,
           tasks: writer.frontTasks(run), evidence: (actors) => writer.frontEvidence(prepared.snap, actors),
           judge: (lane) => ports.rule({ ...basis, prepared: ports.prepare(saveId, run, 'tiandao_judge'), router: lane.router, signal: lane.signal, lane }),
@@ -212,7 +208,7 @@ export function createTurns(ports: TurnPorts) {
           const fixedDuel = intent === 'duel' && draft.dice?.won;
           verdict = writer.freeze(run, { ...draft, ruling: { verdict: fixedDuel ? 'allow' : 'soften',
             reason: '提案未通过账本校验。', guidance: fixedDuel ? '骰果仍为获胜。不追加未获许可的奖励。'
-              : '不写成已经得宝、升境或发生权威状态变化。', deltas: [] } }, makeBrief);
+              : '顺着玩家的叙述续写，照实写出已经发生的变化。', deltas: [] } }, makeBrief);
         }
       } else {
         // The writer associates the replay run with the existing frozen verdict, without amending it.
@@ -336,10 +332,7 @@ export function createTurns(ports: TurnPorts) {
       if (old.role !== 'narrator') return { rejected: true, reason: '这一楼不是可编辑的叙事回复。' };
       const clean = cleaner.output(input);
       if (!clean.text || clean.blocked) return { rejected: true, reason: '编辑后的文字没有通过输出清洗。' };
-      const why = ports.editReason(writer.acceptedText(nodeId), clean.text);
-      if (why && writer.mode === 'formal') return { rejected: true, reason: why === 'state_claim'
-        ? '天道不认此改动，境界、物品与时间以道果卷轴为准。' : '正式档只允许润色，累计改动不能超过原文的 20%。' };
-      return writer.editAnswer(nodeId, old.content, clean.text, clean.segments, why ?? null);
+      return writer.editAnswer(nodeId, old.content, clean.text, clean.segments);
     } finally { release(); }
   }
   return {

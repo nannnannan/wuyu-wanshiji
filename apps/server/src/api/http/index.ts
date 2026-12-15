@@ -106,7 +106,8 @@ export async function readInputs<E extends ApiEndpoint>(c: Context, endpoint: E)
   for (const part of parts) {
     const schema = contract[part];
     if (!schema) continue;
-    const raw = part === 'body' ? await jsonBody(c)
+    const defaultDay = endpoint === 'POST /api/saves/:id/daily-summaries' || endpoint === 'POST /api/saves/:id/daily-summaries/generate';
+    const raw = part === 'body' ? (defaultDay && !c.req.raw.body ? {} : await jsonBody(c))
       : part === 'params' ? c.req.param()
         : part === 'query' ? query(c)
           : c.req.header('last-event-id') === undefined ? {} : { 'last-event-id': c.req.header('last-event-id') };

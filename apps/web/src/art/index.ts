@@ -53,5 +53,6 @@ export function portrait(id: string) {
   if (slot) return { src: slot[1], x: 50, y: 28, custom: true };
   const art = paintings[id];
   if (!art) return null;
-  return { src: '/art/' + art[0] + '.webp', x: art[1], y: art[2], custom: false };
+  return { src: '/art/' + art[0] + '.webp', small: '/art/mini/' + art[0] + '.webp',
+    x: art[1], y: art[2], custom: false };
 }

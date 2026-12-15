@@ -254,7 +254,7 @@ export const debugPage = String.raw`<!doctype html>
             <button type="button" id="swipe" disabled>换一版（Swipe）</button>
             <button type="button" id="selectReply" disabled>选定这版</button>
             <button type="button" id="continueReply" disabled>续写</button>
-            <button type="button" id="season" disabled>渡过本季</button>
+            <button type="button" id="season" disabled>渡过本年</button>
           </div>
         </form>
         <p id="status" class="status" role="status" aria-live="polite">正在读取存档。</p>
@@ -287,7 +287,7 @@ let heroinePageOffset = 0;
 let soloMode = false;
 const suggestedRepliesBySave = new Map();
 
-const labels = { allow:'允许', soften:'温和改接', reject:'不认可', not_needed:'无需裁定' };
+const labels = { allow:'已记录', soften:'待续', reject:'未成', not_needed:'日常' };
 const regionNames = { dongcang:'东苍', xihuang:'西荒', nanman:'南蛮', beihai:'北海' };
 const alignmentLabels = { zheng:'正', zhongli:'中立', mo:'魔' };
 const roleLabels = {
@@ -692,7 +692,7 @@ async function refresh() {
     : null;
   const sceneTag = presentHeroine ? ' · 同场：' + presentHeroine.title : '';
   el('clock').textContent = (clock
-    ? mode + ' · 第 ' + (clock.seasonIndex + 1) + ' 季 · 第 ' + clock.dayInSeason + ' 日 · 时辰 ' + clock.shichen
+    ? mode + ' · 第 ' + clock.year + ' 年 ' + '春夏秋冬'[clock.season] + '季 · 第 ' + clock.dayInSeason + ' 日 · 时辰 ' + clock.shichen
     : mode) + roleTag + pathTag + sceneTag;
   const head = detail.activeHead;
   const nodes = head && !tree.nodes.some((node) => node.id === head)
@@ -773,7 +773,7 @@ function observe(turnId, kind) {
   source.addEventListener('open', () => status('主笔已接笔。'));
   source.addEventListener('verdict', (event) => {
     const verdict = JSON.parse(event.data);
-    status('天道裁定 · ' + (labels[verdict.verdict] || verdict.verdict));
+    status('因果记录 · ' + (labels[verdict.verdict] || verdict.verdict));
   });
   source.addEventListener('token', (event) => {
     el('live').textContent += JSON.parse(event.data).delta;
@@ -965,14 +965,14 @@ el('selectReply').addEventListener('click', () => action(async () => {
 }));
 el('season').addEventListener('click', () => action(async () => {
   const before = seasonIndex;
-  const result = await api(savePath() + '/season/advance','POST');
+  const result = await api(savePath() + '/year/advance','POST');
   if (result.locked) {
-    const reason = {daily_quota:'今日本季已推进一次',clock_rollback:'检测到系统时钟回拨'}[result.reason] || result.reason;
+    const reason = {daily_quota:'今日已跨年，凌晨四时刷新，不影响交谈与修行',clock_rollback:'检测到系统时钟回拨'}[result.reason] || result.reason;
     status(reason + ' · 下次可尝试 ' + new Date(result.nextUnlockAt).toLocaleString(), true);
     return;
   }
   await refresh();
-  status(seasonIndex !== before ? '本季已落定。' : '推演已受理，尚未落定。');
+  status(seasonIndex !== before ? '本年已落定。' : '推演已受理，尚未落定。');
 }));
 el('round').addEventListener('change', () => requestInspector());
 el('snapshot').addEventListener('click', () => requestInspector());

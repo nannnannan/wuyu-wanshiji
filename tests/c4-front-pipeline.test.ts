@@ -264,7 +264,7 @@ describe('C4 · fake clock + offline cassette foreground', () => {
       await f.clock.elapse(4_999); expect(narratesAt(f)).toEqual([]);
       await f.clock.elapse(1); await finished(f.engine, start);
       expect(narratesAt(f)).toEqual([5_000]);
-      expect(f.brief(start.userNodeId)).toMatchObject({ degraded: ['tiandao_judge:timeout'], verdict: { verdict: 'soften' } });
+      expect(f.brief(start.userNodeId)).toMatchObject({ degraded: ['tiandao_judge:timeout'], verdict: { verdict: 'not_needed' } });
       await f.clock.elapse(2_000); await flush();
       expect(f.raw((db) => db.get("SELECT output_json FROM agent_tasks WHERE role = 'tiandao_judge'"))?.output_json).toContain('"unlock"');
       expect(f.raw((db) => db.get('SELECT key FROM state_flags WHERE key = ?', 'secret.' + hiddenId))).toBeUndefined();

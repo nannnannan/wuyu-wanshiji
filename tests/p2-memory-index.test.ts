@@ -27,7 +27,7 @@ function snapshot(memory: ReadSnapshot['memory'], path?: PathNode[]) {
   } } satisfies ReadSnapshot;
 }
 const build = (snap: ReadSnapshot, changes?: Partial<ContextRequest>) => assembleContext(makeReq(snap, '', changes), snap, deps);
-const zone = (context: AssembledContext, name: 'Z2' | 'Z3a') =>
+const zone = (context: AssembledContext, name: 'Z1' | 'Z2' | 'Z3a') =>
   context.messages.find((m) => m.kind === 'system' && m.zone === name)?.text ?? '';
 const indexLines = (context: AssembledContext) => zone(context, 'Z3a').split('\n').filter((line) => /^忆M\d+〔/u.test(line));
 const indexIds = (context: AssembledContext) => indexLines(context).map((line) => Number(/^忆M(\d+)/u.exec(line)![1]));
@@ -156,13 +156,13 @@ it('can label the chronicle outside season-director prompts that have byte-compa
   ]);
 });
 
-// Full message hashes from 9b3b7b6, with only the chief/historian realm label updated for C1 (炼气一层 → 炼气初期).
+// Baseline 9b3b7b6, with the C1 realm labels and the V3 annual role instructions.
 const fixed = '【长期记忆】\n场景摘要：本季场景。\n事实：player／候渡／有凭据\n上游推演：第一批已完结。\n';
 it.each([
   ['region', '29cecda87c19a026037c2dc1bf8c249dd3e30210efb87fb9b9200ae75848edd8', '【长期记忆】\n上季天机录：旧季渡口收伞。\n'],
-  ['chief', '79f0b874d013cd1e1afb991a94ed5e14a82423439d28afcdf3b0f1af655bab88', fixed],
-  ['historian', 'f044fd4b020848006fb8421f11d0967b52322252412628f5a3363005bafc9d08', fixed],
-  ['npc_batch', '3b5a201d8f39aa8ead1a0a00e060cbfc2cebdc2f4fa185ae4fdb89249d9446e5', '【长期记忆】\n'],
+  ['chief', '13afbf53d4a5b5a99e0713bf959f4aed6710471bcc557e1f441127ae96877585', fixed],
+  ['historian', '1a0fa505edc49c446cdefc66b3aea8b89fd84a001bfca517c31aa9ec32bb501e', fixed],
+  ['npc_batch', '2b4955ed514431d757b4e27205eca55416b473a8412e3ceba59e5ab8d36dfb72', '【长期记忆】\n'],
 ])('keeps every season-director %s prompt byte-identical', async (subProfile, hash, z3a) => {
   const snap = makeSnap(fixture.index.revision, { memory: {
     summaries: [row(2, 1, 4, '本季场景。'), row(3, 1, 3, '上季场景。'), row(4, 2, 3, '不该被推演选用的季度摘要。')],
@@ -172,6 +172,9 @@ it.each([
   } });
   const result = await assembleContext(makeReq(snap, '继续推演', { profile: 'season_director', subProfile }), snap, deps);
   expect(zone(result, 'Z3a')).toBe(z3a);
+  if (subProfile === 'chief') expect(zone(result, 'Z1')).toContain('全年提案');
+  if (subProfile === 'historian') expect(zone(result, 'Z1')).toContain('年度事件');
+  if (subProfile === 'npc_batch') expect(zone(result, 'Z1')).toContain('本年行动');
   expect(result.contextHash).toBe('sha256:' + hash);
 });
 

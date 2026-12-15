@@ -55,16 +55,16 @@ export const SEASON_PROFILES = {
   },
   npc_batch: {
     ...seasonBase, key: 'season_director.npc_batch', channels: ['bound'], binding: 'batch',
-    memory: [], instruction: '只为这批活跃人物拟定本季行动，围绕各自执念、处境和边界。输出行动提案 JSON。',
+    memory: [], instruction: '只为这批活跃人物拟定本年行动，围绕各自执念、处境和边界。输出行动提案 JSON。',
   },
   chief: {
     ...seasonBase, key: 'season_director.chief', channels: [], binding: 'none', budget: budgets(1_600, 2_400, 2_000, 6_000),
-    memory: ['facts', 'summaries', 'priorSteps'], instruction: '合议各批结果，与事实账本对账，输出约束校验和全季提案 JSON。',
+    memory: ['facts', 'summaries', 'priorSteps'], instruction: '合议各批结果，与事实账本对账，输出约束校验和全年提案 JSON。',
   },
   historian: {
     ...seasonBase, key: 'season_director.historian', channels: [], binding: 'none', budget: budgets(1_200, 1_300, 1_500, 4_000),
     memory: ['facts', 'summaries', 'priorSteps'], output: 'text', stream: true,
-    instruction: '只把已确认的季节事件成书，写成清晰天机录。不要补写结果或更改状态。',
+    instruction: '只把已确认的年度事件成书，写成清晰天机录。不要补写结果或更改状态。',
   },
 } as const satisfies Record<string, ProfileSpec>;
 
@@ -86,14 +86,14 @@ export const PROFILES = {
     id: 'intent_gate', key: 'intent_gate', zones: ['Z1', 'history', 'user'],
     channels: [], secretAccess: 'none', binding: 'none', history: { mode: 'recent', limit: 2 },
     budget: budgets(600, 0, 0, 1_400), output: 'json', stream: false, cache: bp1, memory: [], lite: true,
-    instruction: '只做意图分诊，不裁定。可选 daily（日常）、time_skip（跳时）、realm_claim（宣称境界收益）、item_claim（宣称得物）、duel（斗法）、karma（重大因果）、god_mode（绕过世界规则）、ooc（脱离场景）。输出 JSON {intent, confidence, spans}，spans 引用触发判断的输入原文。',
+    instruction: '只做意图分诊，不裁定。可选 daily（日常）、time_skip（跳时）、realm_claim（境界变化）、item_claim（物品变化）、duel（斗法）、karma（重大因果）、god_mode（世界设定调整）、ooc（脱离场景）。输出 JSON {intent, confidence, spans}，spans 引用触发判断的输入原文。',
   },
   tiandao_judge: {
     id: 'tiandao_judge', key: 'tiandao_judge', zones: full, channels: ['bound', 'keyword'],
     secretAccess: 'judge', binding: 'scene', history: { mode: 'recent', limit: 6 },
     budget: budgets(1_700, 2_600, 1_700, 2_000), output: 'json', stream: false, cache: bp1,
     memory: ['facts', 'attempts'],
-    instruction: '只按状态、事实、尝试账本、节奏和物价规则做天道裁定。用 JSON 给出 verdict、世界内理由和待审核增量，不直接写状态。',
+    instruction: '作为温和的因果记录官，见证为何修仙的问心劫。按剧情用 JSON 记录修行、所得、关系和执念流转。节奏表仅供参考。',
   },
   npc_companion: {
     id: 'npc_companion', key: 'npc_companion', zones: full, channels: ['bound', 'relation'],

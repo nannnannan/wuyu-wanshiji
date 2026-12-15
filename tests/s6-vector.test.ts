@@ -362,3 +362,28 @@ it('boots createRuntime non-fatally even when world embedding metadata is corrup
     } finally { runtime.close(); }
   } finally { world.cleanup(); }
 });
+
+it('shares exact cosine work without sharing masks, IDs, tie ordering or results between queries', () => {
+  const dim = 320;
+  const axis = (index: number) => {
+    const values = new Float32Array(dim);
+    values[index] = 1;
+    return values;
+  };
+  const a = axis(0), b = axis(dim - 1);
+  const close = a.slice();
+  close[dim - 1] = 0.001;
+  close[0] = Math.sqrt(1 - close[dim - 1]! ** 2);
+  const rows = [a, b, a.slice(), b.slice(), close, a.slice()].map((values, i) => ({ id: 'row' + i, values }));
+  const packed = VectorMatrix.fromLittleEndianRecords(rows.map(({ id, values }) =>
+    ({ entry_id: id, vec: new Uint8Array(values.buffer) })), dim)!;
+  for (const matrix of [new VectorMatrix(rows, dim), packed]) {
+    const all = matrix.mask(() => true);
+    const subset = matrix.mask((id) => !['row0','row1'].includes(id));
+    expect(matrix.topK(a, all, 2)).toEqual([{id:'row0',raw:1},{id:'row2',raw:1}]);
+    expect(matrix.topK(b, subset)).toEqual([{id:'row3',raw:1}]);
+    expect(matrix.topK(a, subset).map((r) => r.id)).toEqual(['row2','row5','row4']);
+    expect(matrix.topK(b, all, 6, 0).find((r) => r.id === 'row4')!.raw).toBeCloseTo(0.001, 6);
+    expect(matrix.topK(b, all, 6, 0).find((r) => r.id === 'row2')!.raw).toBe(0);
+  }
+});

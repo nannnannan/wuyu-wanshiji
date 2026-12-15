@@ -2,7 +2,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { z } from 'zod';
 import {
   BondDraftSchema, CategoryCodeSchema, CommitmentSchema, DeltaOpSchema, DynamicLoreMetadataSchema, EntityStateSchema, FlagValueSchema, isPlaceCategory, LifeEndCauseSchema,
-  MortalRegionSchema, OverlayFieldSchema, RelationStageSchema, RegionSchema, SourceSchema, StateSnapshotSchema, WorldClockSchema,
+  MortalRegionSchema, OverlayFieldSchema, RelationStageSchema, RegionSchema, SourceSchema, StateSnapshotSchema, WorldClockSchema, YEAR_FLOW,
 } from '@wuyu/shared';
 import type { ContextBond, DeltaOp, RelationStage, Source, StateSnapshot } from '@wuyu/shared';
 import type { DbReader } from '../../../infra/db/read/index.ts';
@@ -124,6 +124,14 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
       break;
     case 'scene.shift': shift(op); break;
     case 'mood.shift': Object.assign(target(op.target), { mood: op.to, moodNote: op.why }); break;
+    case 'obsession.shift': {
+      const current = target(op.target);
+      if (op.to !== current.obsession) delete current.obsessionPolarity;
+      current.obsession = op.to;
+      if (op.polarity) current.obsessionPolarity = op.polarity;
+      if (op.villainStance) current.villainStance = op.villainStance;
+      break;
+    }
     case 'realm.set': {
       const current = target(op.target);
       current.realm = op.to;
@@ -265,7 +273,7 @@ export function readWorldClock(db: DbReader) {
   if (!row) throw new Error('Save clock is missing');
   return {
     clock: WorldClockSchema.parse({
-      eraName: row.era_name, year: row.year, season: row.season, seasonIndex: row.season_index, dayInSeason: row.day_in_season,
+      ...YEAR_FLOW, eraName: row.era_name, year: row.year, season: row.season, seasonIndex: row.season_index, dayInSeason: row.day_in_season,
       shichen: row.shichen, solarTerm: row.solar_term, updatedAt: row.updated_at, lastAdvanceLocalDay: row.last_advance_local_day,
     }),
     anchorMs: Number(row.monotonic_anchor_ms), rollbackLocked: row.rollback_locked === 1,
@@ -302,7 +310,7 @@ export function publicState(state: PublicStateRows, locationRegion: LocationRegi
   const companionIds = state.scene && new Set(state.scene.companions);
   const presentRows = state.entities.filter(({ id }) => present.has(id));
   const npcIds = presentRows.map(({ id, loreId }) => loreId ?? id).sort(compare);
-  return StateSnapshotSchema.parse({ clock: state.clock, player,
+  return StateSnapshotSchema.parse({ clock: { ...state.clock, ...YEAR_FLOW }, player,
     scene: { locationId, npcIds, region: (locationId ? locationRegion(locationId) : undefined) ?? state.life.originRegion,
       ...(state.scene?.subLocation !== undefined ? { subLocation: state.scene.subLocation } : {}),
       ...(companionIds ? { companions: presentRows.filter(({ id }) => companionIds.has(id)).map(({ id, loreId }) => loreId ?? id).sort(compare) } : {}) },

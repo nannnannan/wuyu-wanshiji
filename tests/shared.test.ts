@@ -161,6 +161,7 @@ describe('State and context contracts', () => {
       { op: 'location.move', target: 'player', to: 'loc.a' },
       { op: 'scene.shift', locationId: 'loc.a', subLocation: '石桥', enter: ['npc.a'], leave: ['npc.b'], companions: [] },
       { op: 'mood.shift', target: 'player', to: '微澜', why: '一场雨' },
+      { op: 'obsession.shift', target: 'player', to: '报仇', polarity: 'negative', why: '旧怨' },
       { op: 'relation.step', a: 'a', b: 'b', dir: -1, why: '争执' },
       { op: 'item.add', target: 'player', item: { id: 'item.a', count: 1 }, provenance: '赠礼' },
       { op: 'item.remove', target: 'player', itemId: 'item.a', why: '消耗' },
@@ -184,9 +185,9 @@ describe('State and context contracts', () => {
       expect(DeltaOpSchema.safeParse({ ...delta, source: 'judge' }).success).toBe(false);
       expect(DELTA_POLICY[delta.op]).not.toContain('narrator');
     }
-    expect(DELTA_POLICY['item.add']).toEqual(['judge', 'season_sim']);
+    expect(DELTA_POLICY['item.add']).toEqual(['extractor', 'judge', 'season_sim']);
     expect(DELTA_POLICY['scene.shift']).toEqual(['extractor', 'judge']);
-    expect(DELTA_POLICY['realm.set']).toEqual(['judge', 'season_sim']);
+    expect(DELTA_POLICY['realm.set']).toEqual(['extractor', 'judge', 'season_sim']);
     expect(DELTA_POLICY['overlay.set']).toEqual(['season_sim', 'system', 'sandbox', 'steward', 'extractor']);
     expect(MoodStateSchema.options).toEqual(['澄明', '微澜', '偏执', '化魔', '圆融']);
     expect(RelationStageSchema.options).toContain('jiaoxin');
@@ -261,6 +262,20 @@ describe('Transport contracts only', () => {
       'POST /api/nodes/:nodeId/select', 'POST /api/nodes/:nodeId/continue', 'POST /api/nodes/:nodeId/edit',
       'POST /api/nodes/:nodeId/hide', 'POST /api/saves/:id/branches/switch', 'POST /api/saves/:id/checkpoints',
       'GET /api/inspector/:turnId', 'POST /api/lore/search', 'GET /api/lore/:id', 'POST /api/saves/:id/season/advance',
+      'POST /api/saves/:id/year/advance',
+      'GET /api/crises/catalog',
+      'GET /api/saves/:id/crises',
+      'POST /api/saves/:id/crises/draw',
+      'PATCH /api/saves/:id/crises/config',
+      'PATCH /api/saves/:id/crises/:crisisId',
+      'GET /api/saves/:id/daily-summaries',
+      'POST /api/saves/:id/daily-summaries',
+      'POST /api/saves/:id/daily-summaries/generate',
+      'PATCH /api/saves/:id/daily-summaries/:summaryId',
+      'DELETE /api/saves/:id/daily-summaries/:summaryId',
+      'GET /api/saves/:id/context-management',
+      'PATCH /api/saves/:id/context-management',
+      'GET /api/saves/:id/year/status',
       'POST /api/saves/:id/sandbox/dial', 'GET /api/events',
     ]);
     expect(API_CONTRACTS['POST /api/nodes/:nodeId/edit'].response.safeParse({ rejected: true, reason: '越权' }).success).toBe(true);

@@ -2,10 +2,9 @@ import type { WorldClock } from '@wuyu/shared';
 
 export const DAY_BOUNDARY_HOUR = 4;
 export const ROLLBACK_TOLERANCE_MS = 10 * 60_000;
-export const MAX_SHICHEN_PER_TURN = 36;
 export const SHICHEN_PER_DAY = 12;
 export const DAYS_PER_SEASON = 90;
-const lastShichen = DAYS_PER_SEASON * SHICHEN_PER_DAY - 1;
+const shichenPerSeason = DAYS_PER_SEASON * SHICHEN_PER_DAY;
 const dayMs = 86_400_000;
 const calendars = new Map<string, Intl.DateTimeFormat>();
 
@@ -51,13 +50,17 @@ export function clockAtSeason(previous: WorldClock, seasonIndex: number, at: str
     dayInSeason: 1, shichen: 0, solarTerm: season * 6, updatedAt: at };
 }
 
-export function advanceShichen(clock: WorldClock, requested: number, usedThisTurn: number, at: string): WorldClock {
-  const current = (clock.dayInSeason - 1) * SHICHEN_PER_DAY + clock.shichen;
-  const next = Math.min(lastShichen, current + Math.max(0, Math.min(requested, MAX_SHICHEN_PER_TURN - usedThisTurn)));
-  if (next === current) return clock;
-  const dayInSeason = Math.floor(next / SHICHEN_PER_DAY) + 1;
-  return { ...clock, dayInSeason, shichen: next % SHICHEN_PER_DAY,
-    solarTerm: clock.season * 6 + Math.floor((dayInSeason - 1) / 15), updatedAt: at };
+// Store the full interval on the delta. Only the annual simulation moves the baseline
+// index and charges a real day. A scene's four seasons can cycle independently.
+export function advanceShichen(clock: WorldClock, requested: number, _usedThisTurn: number, at: string): WorldClock {
+  if (!Number.isSafeInteger(requested) || requested < 0) throw new Error('Invalid elapsed shichen');
+  if (requested === 0) return clock;
+  const year = 4 * shichenPerSeason;
+  const next = (clock.season * shichenPerSeason + shichenOf(clock) + requested % year) % year;
+  const season = Math.floor(next / shichenPerSeason) as WorldClock['season'];
+  const dayInSeason = Math.floor(next % shichenPerSeason / SHICHEN_PER_DAY) + 1;
+  return { ...clock, season, dayInSeason, shichen: next % SHICHEN_PER_DAY,
+    solarTerm: season * 6 + Math.floor((dayInSeason - 1) / 15), updatedAt: at };
 }
 
 export const shichenOf = (clock: WorldClock): number => (clock.dayInSeason - 1) * SHICHEN_PER_DAY + clock.shichen;

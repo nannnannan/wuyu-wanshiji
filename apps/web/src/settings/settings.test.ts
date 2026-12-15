@@ -216,4 +216,14 @@ describe('本机请求', () => {
     await expect(saveRouting({ defaults: { ...primary, model: '' } })).rejects.toThrow(/模型名/);
     expect(fetch).toHaveBeenCalledTimes(1);
   });
+  it('stops after validation if an impatient user closes the dialog before the write',async()=>{
+    const ac=new AbortController();
+    const fetch=vi.fn(async()=>{
+      ac.abort();
+      return Response.json({valid:true,routing:fixture()});
+    });
+    vi.stubGlobal('fetch',fetch);
+    await expect(saveRouting({},ac.signal)).rejects.toMatchObject({name:'AbortError'});
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
 });

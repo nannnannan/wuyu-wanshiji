@@ -1,3 +1,4 @@
+import { contextUsage } from '@wuyu/shared';
 import { ContextRequestSchema, ReadSnapshotSchema, roleForProfile, roleWindowSettings } from '@wuyu/shared';
 import type { AssembledContext, ContextRequest, InspectorSnapshot, ReadSnapshot, RoleWindowSettings } from '@wuyu/shared';
 import type { LoreReranker, LoreView, RerankOutcome, VectorOutcome, VectorRecall } from '../domain/lore/read/index.ts';
@@ -156,6 +157,8 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
   const inspector: InspectorSnapshot = {
     turnId: snapshot.turnId ?? snapshot.currentUserNodeId ?? request.headNodeId,
     profile: request.profile, seed: request.seed, contextHash, loreRevision: snapshot.loreRevision,
+    ...(snapshot.memory?.managed && request.profile === 'narrator'
+      ? { contextUsage: contextUsage(snapshot.memory.managed, (key) => allocation.blocks.get(key)) } : {}),
     budget: allocation.budget, timingsMs: timings.values,
     ...(focused ? { context: focused.context } : {}),
     candidates: activation.candidates.map((candidate) => {

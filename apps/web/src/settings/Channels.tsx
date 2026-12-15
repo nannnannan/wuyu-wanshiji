@@ -65,14 +65,15 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
   const references = channel ? usersOf(channel.id, data) : [];
   const defaultHere = data.defaults?.channel === channel?.id && !!channel;
 
-  async function reload(selected?: string) {
+  async function reload(signal:AbortSignal,selected?: string) {
     try {
       // Recreate the editor only after its updated row exists. Otherwise its
       // protocol and credential selector initialize from the empty form.
-      const result = await loadCatalog();
+      const result = await loadCatalog(signal);
       saved(result);
       open(selected, true);
     } catch {
+      signal.throwIfAborted();
       saved(null);
       throw new Error('通道已更新，但未能重新读取设置，请重试。');
     }
@@ -82,32 +83,34 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
-    run('正在保存通道…', async () => {
+    run('正在保存通道…', async signal => {
       const edited = buildChannel(values, channel);
       const useFirst = values.get('default') === 'on';
       const first = edited.models?.[0];
       if (useFirst && !first) throw new Error('请先填入要设为默认的模型名。');
-      const fresh = await loadCatalog();
+      const fresh = await loadCatalog(signal);
       if (useFirst && JSON.stringify(fresh.defaults) !== JSON.stringify(data.defaults)) {
         throw new Error('默认模型已在别处更改，请重新读取后再试。');
       }
       const body = mergeChannels(fresh.channels, channel, edited);
-      await request('/api/settings/channels', { method: 'PUT', body });
+      await request('/api/settings/channels', { method: 'PUT', body, signal });
+      signal.throwIfAborted();
       form.reset();
       if (useFirst && first) {
         try {
           const result = await saveRouting({
             defaults: { channel: edited.id, model: modelId(first), fallback: data.defaults?.fallback ?? [] },
-          });
+          },signal);
           open(edited.id, true);
           saved(result);
           return '通道已保存。未单独分派的角色会用 ' + modelId(first) + '。';
         } catch {
-          await reload(edited.id);
+          signal.throwIfAborted();
+          await reload(signal,edited.id);
           throw new Error('通道已保存，默认模型未能确认。请到“角色分派”核对。');
         }
       }
-      await reload(edited.id);
+      await reload(signal,edited.id);
       return '通道已保存。';
     });
   }
@@ -115,11 +118,11 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
   function remove() {
     if (!channel || references.length) return;
     if (!window.confirm('移除“' + (channel.name || channel.id) + '”及其本机凭据？此操作不能撤销。')) return;
-    run('正在移除通道…', async () => {
-      const fresh = await loadCatalog();
+    run('正在移除通道…', async signal => {
+      const fresh = await loadCatalog(signal);
       const body = mergeChannels(fresh.channels, channel, null);
-      await request('/api/settings/channels', { method: 'PUT', body });
-      await reload(body[0]?.id);
+      await request('/api/settings/channels', { method: 'PUT', body, signal });
+      await reload(signal,body[0]?.id);
       return '已移除通道。';
     });
   }
@@ -127,13 +130,13 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
   function probe() {
     if (!channel || dirty || !testing) return;
     setTesting(false);
-    run('正在向模型发送测试请求…', async () => {
-      const fresh = await loadCatalog();
+    run('正在向模型发送测试请求…', async signal => {
+      const fresh = await loadCatalog(signal);
       if (JSON.stringify(fresh.channels.find(c => c.id === channel.id)) !== JSON.stringify(channel)) {
         throw new Error('通道信息有变化，请重新读取设置后再测试。');
       }
       const result = await request<ChannelProbeResponse>('/api/channels/' + encodeURIComponent(channel.id) + '/probe',
-        { method: 'POST' });
+        { method: 'POST', signal });
       return '连接成功，首次请求耗时 ' + Math.round(result.latencyMs) + ' 毫秒。';
     });
   }

@@ -16,6 +16,12 @@ const at = (seasonIndex: number, dayInSeason: number, shichen: number) => ({ sea
 function oldSaveFixture(db: Db, version: 2 | 3) {
   db.transaction(() => {
     db.exec(`
+      DROP TABLE crisis_cooldowns; DROP TABLE crisis_events; DROP TABLE save_crises;
+      DROP TABLE crisis_config; DROP TABLE daily_summaries; DROP TABLE context_preferences;
+      DROP TRIGGER formal_daily_quota;
+      DROP INDEX idx_clock_advance_day;
+      CREATE UNIQUE INDEX uq_one_advance_per_day ON clock_ledger(real_local_day)
+        WHERE kind IN ('season_advance','reincarnation_leap');
       DROP TRIGGER dynamic_lore_vectors_v6_update;
       DROP TABLE dynamic_lore_vectors; DROP TABLE dynamic_lore_vector_cache;
       DROP TRIGGER memory_summary_v5_insert; DROP TRIGGER memory_episode_v5_insert; DROP TRIGGER memory_fact_v5_insert;
@@ -193,7 +199,7 @@ describe('P1 · save-v3 migration and node timestamps', () => {
       const after = f.raw(saveId, (db) => promptPath(readTreePath(db, head)));
       expect(after.slice(-2)).toMatchObject([
         { role: 'system_note', seasonIndex: 0, dayInSeason: 4, shichen: 0 },
-        { role: 'system_note', seasonIndex: 1, dayInSeason: 1, shichen: 0 },
+        { role: 'system_note', seasonIndex: 4, dayInSeason: 1, shichen: 0 },
       ]);
       expect(after.slice(0, before.length)).toEqual(before);
       const publicTree = f.raw(saveId, (db) => readTree(db));

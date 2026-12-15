@@ -54,7 +54,7 @@ export async function runActor(rt: SeasonRuntime, input: SeasonStepContext, step
   ];
   const lore = new Set(publicIds(rt, parts));
   const answer = await roleCall(rt, input, stepId, 'actor.npc', scope, actor.id,
-    '【人物本季行动】只扮演 ' + actor.name + '。只提本人动作与涉及本人的关系变化。' +
+    '【人物本年行动】只扮演 ' + actor.name + '。只提本人动作与涉及本人的关系变化。' +
       '不得在提案理由、摘要、新闻或传音引子中复述本人里层。输出 ActorPlan，scope=' + scope + '，season=' + input.fromSeason + '。',
     { lore, secret: new Set(card.inner && card.id ? [card.id] : []), ...(card.id ? { actorLoreId: card.id } : {}),
       scope: allowedScopes, entity: new Set([actor.id, ...people.map(({ value }) => value.id)]), episodeOwners: new Set([actor.id]) },
@@ -65,8 +65,8 @@ export async function runActor(rt: SeasonRuntime, input: SeasonStepContext, step
   if (report.mood && report.mood !== actor.state.mood && !report.claims.some(({ op }) => op.op === 'mood.shift' && op.target === actor.id)) {
     let id = 'self-mood';
     while (report.claims.some((claim) => claim.id === id)) id += '-auto';
-    report.claims.push({ id, op: { op: 'mood.shift', target: actor.id, to: report.mood, why: '本季心境' },
-      confidence: 1, rationale: '本季心境', keys: ['ent:' + actor.id + ':mood'] });
+    report.claims.push({ id, op: { op: 'mood.shift', target: actor.id, to: report.mood, why: '本年心境' },
+      confidence: 1, rationale: '本年心境', keys: ['ent:' + actor.id + ':mood'] });
   }
   return { report };
 }
@@ -113,7 +113,7 @@ export async function runSeasonJade(rt: SeasonRuntime, input: SeasonStepContext,
     jsonPart('actor_location_received_news', permitted, after.location ? [scopeRef(after.location)] : [scopeRef(scope)]),
   ];
   const answer = await roleCall(rt, input, stepId, 'npc_companion', scope, actor.id,
-    '【季末传音】以本人身份给玩家一封自然短笺。只写双方共同经历和允许捎带的本地新闻，绝不透露本人的硬密辛。只交正文。',
+    '【岁末传音】以本人身份给玩家一封自然短笺。只写双方共同经历和允许捎带的本地新闻，绝不透露本人的硬密辛。只交正文。',
     { lore: new Set(publicIds(rt, parts)), secret: new Set(card.inner && card.id ? [card.id] : []),
       entity: new Set([actor.id]), episodeOwners: new Set([actor.id]), scope: new Set([scope, after.location ?? scope]),
       memory: new Set(bonds.map(({ id }) => 'bond:' + id)) }, parts, { type: 'text' });

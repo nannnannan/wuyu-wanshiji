@@ -173,7 +173,7 @@ describe('C5 locks, rebase and front priority', () => {
       expect(f.read((db) => db.get('SELECT count(*) AS n FROM scene_locks')?.n)).toBe(0);
       expect(w.merger.drainOnce(false)).toEqual({ seq, status: 'rebased' });
       expect(w.actorEvidence(npcId).actor.state.mood).toBe('微澜');
-      expect(w.state().clock.seasonIndex).toBe(1);
+      expect(w.state().clock.seasonIndex).toBe(4);
     } finally { f.close(); }
   });
 

@@ -1,17 +1,21 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { BookOpenText, Calendar, ChevronRight, Eye, Image as ImageIcon, Mail, Map as MapIcon, MoonStar,
-  MountainSnow, RefreshCw, ScrollText, Sprout, Sun, UserRound } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { BookOpenText, BookMarked, CalendarDays, ChevronRight, Eye, Image as ImageIcon, Mail, Map as MapIcon,
+  House, MoonStar, MountainSnow, NotebookPen, RefreshCw, ScrollText, Sprout, Sun, Type, UserRound, Wind } from 'lucide-react';
 import { realmLabel } from '@wuyu/shared';
 import type { OpeningOptionsResponse, SaveOpeningResponse, StateResponse } from '@wuyu/shared';
 import { portrait, sceneArt } from '../art/index.ts';
-import { Brand, Busy, Failure, IconButton, Tools, dateName, placeName, recall, regionName,
-  remember, timeName, type Sound, type Tool } from '../ui/index.ts';
+import { Brand, Busy, Failure, IconButton, Panel, Tools, dateName, placeName, regionName, remember, timeName,
+  type Sound, type Tool } from '../ui/index.ts';
 import { useTurns } from '../turns/index.ts';
 import { useWorldEvents } from '../events/index.ts';
+import { stages, tension, useArchive, useRead } from '../almanac/index.ts';
 import { Story } from './Story.tsx';
 import { Character, Chronicle, Inbox, Inspector } from './Scrolls.tsx';
-import { Season } from './Season.tsx';
+import { Season, Sundial } from './Season.tsx';
+import { Almanac } from './Almanac.tsx';
+import { ReadingOptions, useReadingOptions } from './ReadingOptions.tsx';
 import { openingHint } from './reading.ts';
+import { calendarStatus, isDusk } from './calendar.ts';
 import './stage.css';
 import './story.css';
 import './scrolls.css';
@@ -28,11 +32,16 @@ interface Props {
   modelReady: boolean | null;
 }
 
-type Overlay = 'profile'|'inbox'|'chronicle'|'season'|'inspect';
-const lights = (v:unknown):v is boolean => typeof v==='boolean';
+const Atlas = lazy(async () => ({ default: (await import('../atlas/index.ts')).Atlas }));
+type Overlay = 'profile'|'inbox'|'chronicle'|'season'|'inspect'|'days'|'studio'|'crises'|'type'|'atlas';
+const shelves = [
+  ['profile','道果心境','道果',Sprout], ['atlas','五域舆图','舆图',MapIcon], ['inbox','传音玉简','玉简',Mail],
+  ['chronicle','天机录','天机',ScrollText], ['days','每日总结','日录',NotebookPen],
+  ['studio','上下文工坊','记忆',BookMarked], ['crises','危机态势','危机',Wind], ['season','渡过本年','岁序',CalendarDays],
+] as const;
 
-function readDraft(id:string) {
-  try { return sessionStorage.getItem('wuyu.input.' + id) ?? ''; } catch { return ''; }
+function sessionLine(type:string,id:string) {
+  try { return sessionStorage.getItem('wuyu.'+type+'.'+id) ?? ''; } catch { return ''; }
 }
 
 export function Stage({saveId,options,opening,show,home,publish,sound,modelReady}:Props) {
@@ -40,19 +49,56 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
   const { state, detail } = turns;
   const events = useWorldEvents(saveId,state,turns.refresh);
   const [overlay,setOverlay] = useState<Overlay | null>(null);
-  const [night,setNight] = useState(()=>recall('night',false,lights));
+  const reading = useReadingOptions();
+  const {prefs,update}=reading;
+  const night = prefs.theme==='night' || (prefs.theme==='auto' && !!state && isDusk(state.clock));
   const [aside,setAside] = useState(false);
   const [view,setView] = useState(false);
-  const [reply,setText] = useState(()=>readDraft(saveId));
-  const [clue,setClue] = useState<string | null>(()=>{
-    try { return sessionStorage.getItem('wuyu.clue.' + saveId); } catch { return null; }
-  });
+  const [reply,setText] = useState(()=>sessionLine('input',saveId));
+  const [clue,setClue] = useState<string | null>(()=>sessionLine('clue',saveId)||null);
   const activeClue = state?.fortuneArcs?.some(a=>a.id===clue && a.status!=='resolved') ? clue : null;
-  const [missing,setMissing] = useState('');
+  const [missing,setMissing] = useState<string[]>([]);
   const hint = useMemo(()=>openingHint(saveId,opening),[saveId,opening]);
   const top = useRef<string | null>(null);
   const oldSeason = useRef(events.phase);
+  const viewingArchive=overlay==='days'||overlay==='studio'||overlay==='crises';
+  const checkingYear=overlay==='season'||overlay==='days';
+  const pending=events.busy || events.phase==='uncertain';
+  const archive=useArchive(saveId,detail,{
+    journal:overlay==='days'||overlay==='studio'||overlay==='season'||overlay==='inspect'||overlay==='chronicle',
+    catalog:overlay==='crises',
+  },turns.busy||pending,turns.refresh);
+  const currentYear=useRead(detail?.clock ? saveId+'/'+detail.clock.seasonIndex : '',archive.api.status);
+  const status=currentYear.data ?? detail?.yearStatus;
+  const [inspect,setInspect]=useState('');
+  const [incident,setIncident]=useState('');
+  const artToggle=useRef<HTMLButtonElement>(null);
+  const artReturn=useRef<HTMLButtonElement>(null);
+  const [draftLost,setDraftLost]=useState(false);
+  const active=archive.crises.data?.active;
+  const threat=tension(active ?? [],state?.scene.region ?? 'global');
+  const dusk=!!state && isDusk(state.clock);
+
+  useEffect(()=>{
+    sound.ambience({dusk,danger:threat==='escalating' || threat==='erupted'});
+    return ()=>sound.ambience({dusk:false,danger:false});
+  },[threat,dusk,sound.ambience]);
+
   useEffect(()=>{ publish(state); },[state,publish]);
+  useLayoutEffect(()=>{
+    if(night)document.documentElement.dataset.reading='night';
+    return ()=>{delete document.documentElement.dataset.reading;};
+  },[night]);
+  useEffect(()=>{
+    if(!state)return;
+    const refresh=()=>{if(!document.hidden)currentYear.reload();};
+    const until=status?.nextUnlockAt ? Date.parse(status.nextUnlockAt)-Date.now() : 0;
+    if(checkingYear)refresh();
+    const timer=checkingYear?window.setInterval(refresh,60_000):undefined;
+    const boundary=until>0 ? window.setTimeout(refresh,Math.min(until+350,86_400_000)) : undefined;
+    document.addEventListener('visibilitychange',refresh);
+    return ()=>{clearInterval(timer);clearTimeout(boundary);document.removeEventListener('visibilitychange',refresh);};
+  },[checkingYear,currentYear.reload,status?.nextUnlockAt,!!state]);
   useEffect(()=>{
     if (!state) return;
     if (clue && !activeClue) setClue(null);
@@ -65,7 +111,8 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
     try {
       if (reply) sessionStorage.setItem('wuyu.input.' + saveId, reply);
       else sessionStorage.removeItem('wuyu.input.' + saveId);
-    } catch { /* Drafts still live in this tab. */ }
+      setDraftLost(false);
+    } catch {setDraftLost(!!reply);}
   },[reply,saveId]);
   useEffect(()=>{
     const letter = events.letters[0];
@@ -77,94 +124,141 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
     oldSeason.current=events.phase;
   },[events.phase,sound]);
   useEffect(()=>{
-    if (!view) return;
+    if(!view) return;
+    artReturn.current?.focus();
     function back(e:KeyboardEvent){ if (e.key==='Escape') setView(false); }
     window.addEventListener('keydown',back);
-    return ()=>window.removeEventListener('keydown',back);
+    return ()=>{window.removeEventListener('keydown',back);artToggle.current?.focus({preventScroll:true});};
   },[view]);
+
+  const setting = useCallback(() => {setOverlay(null);show('settings');},[show]);
+  const inspectTurn=useCallback((id:string)=>{setInspect(id);setOverlay('inspect');},[]);
   if (!state || !detail || !turns.tree) return <main className="first-load">
     {turns.error ? <div>
       <Failure message={turns.error} retry={()=>void turns.refresh()}/>
-      <div className="flex justify-center gap-3"><button className="secondary" onClick={home}>返回初见</button>
+      <div className="flex justify-center gap-3"><button className="secondary" onClick={home}>返回卷首</button>
         <button className="primary" onClick={()=>show('saves')}>选择存档</button></div></div> : <Busy>重展旧卷</Busy>}
   </main>;
 
   const { scene, player, clock } = state;
-  // A solo start can list the entire city's residents. Do not choose a lead from that list.
   const woman = options.heroines.find(h =>
     scene.npcIds.includes(h.id) && (hint.nodeId ? h.id === hint.heroine : detail.name.endsWith('·初见'+h.title)));
   const painted = woman && portrait(woman.id);
-  const hasArt = painted && painted.src!==missing;
+  const hasArt = painted && !missing.includes(painted.src);
   const showGirl = !!hasArt && !aside;
-  const art = showGirl ? painted.src : sceneArt(scene.locationId,scene.region);
+  const scenic=sceneArt(scene.locationId,scene.region);
+  const art = showGirl ? painted.src : missing.includes(scenic)?'/art/atlas.webp':scenic;
   const region = regionName(scene.region);
   const place = placeName(options,scene);
   const name = detail.name.split('·初见')[0] || detail.name;
-  const setting = () => {setOverlay(null);show('settings');};
   const close = () => {
     if (overlay==='season' && !events.busy && events.phase!=='uncertain') events.clearResult();
+    if(viewingArchive && !archive.action)archive.notify(undefined);
     setOverlay(null);
   };
-  const next = events.busy ? '推演中' : ({completed:'新季已至',locked: events.lock?.reason==='clock_rollback' ? '时钟有变' : '今日已渡季',failed:'推演未成',uncertain:'核对存档'} as Record<string,string>)[events.phase] ?? '渡过本季';
-  return <main className={'stage' + (night ? ' night' : '') + (view ? ' art-view' : '') + (showGirl ? ' person-view' : '')}>
-    <div className="stage-bg" aria-hidden="true" style={{'--face':(showGirl ? painted.x : 56)+'%'} as CSSProperties}>
-      <img key={art} alt="" src={art} onError={()=>setMissing(art)} className={showGirl && painted.custom ? 'custom' : ''}/>
+  function navigate(destination:Overlay,caseId='') {
+    if(overlay==='season' && !events.busy && events.phase!=='uncertain')events.clearResult();
+    if(destination==='crises'){setIncident(caseId);archive.crises.reload();}
+    setOverlay(destination);
+  }
+  const next = events.busy ? '推演中' : events.phase==='completed'
+    ? events.transition?.kind==='dial'?'拨时已成':'新岁已至'
+    : events.phase==='failed'?'推演未成':events.phase==='uncertain'?'核对存档':'渡过本年';
+  const calendar=calendarStatus(detail.mode,status);
+  const style={'--text-size':prefs.size+'px','--leading':prefs.leading,'--book-font':'var(--'+prefs.font+')',
+    '--face':(showGirl ? painted.x : 56)+'%','--eyes':(showGirl ? painted.y : 46)+'%'} as CSSProperties;
+  const focusMode=prefs.quiet && !view;
+  return <main className={'stage'+(night?' night':'')+(view?' art-view':'')+(showGirl?' person-view':'')+(focusMode?' quiet-page':'')}
+    style={style} data-region={scene.region} data-hour={dusk?'night':'day'} data-threat={threat}
+    data-obsession={player.obsessionPolarity} data-fallen={player.mood==='化魔'||undefined}>
+    <div className="stage-bg" aria-hidden="true">
+      {!missing.includes(art) && <img key={art} alt="" src={art} onError={()=>setMissing(prev=>[...prev,art])} className={showGirl && painted.custom ? 'custom' : ''}/>}
     </div>
-    {view ? <button className="secondary leave-art" onClick={()=>setView(false)} autoFocus><BookOpenText size={19}/>返回正文</button> :
-    <>
-      <header className="game-header">
-        <Brand home={home}/>
-        <Tools compact playing={sound.playing} show={show}/>
-      </header>
-      <div className="stage-layout">
-        <section className="reading-desk" aria-label="叙事主舞台">
-          <div className="page-heading">
-            <button className="page-place" onClick={()=>show('atlas')}>
-              <MountainSnow/><span>{region!==place && region + ' · '}{place}</span><ChevronRight size={16}/>
-            </button>
-            <div className="page-date"><span>{dateName(clock)}</span><span>{timeName(clock)}</span></div>
-            <IconButton label="刷新存档状态" disabled={turns.busy || events.busy} onClick={()=>void turns.refresh()}><RefreshCw/></IconButton>
-            <IconButton label={night?'切换为日间阅读':'切换为夜间阅读'} onClick={()=>{remember('night',!night);setNight(!night);}}>
-              {night ? <Sun/>:<MoonStar/>}
-            </IconButton>
+    {view && <button ref={artReturn} className="secondary leave-art" onClick={()=>setView(false)}><BookOpenText size={19}/>返回正文</button>}
+    <div className="stage-frame" inert={view}>
+      <nav className="book-rack" aria-label="行囊与见闻">
+        <button className="rail-seal" aria-label="返回卷首" onClick={home}><img alt="" src="/seal.svg" width="38" height="38"/></button>
+        {shelves.map(([key,title,short,Icon])=>{
+          const count=key==='inbox'?events.unread:key==='crises'?active?.length:0;
+          return <button key={key} data-shelf={key} aria-label={title} title={title} onClick={()=>navigate(key)}>
+            <Icon/><span>{short}</span>
+            {!!count && <em>{count}</em>}{key==='crises' && archive.crises.error && <em>!</em>}
+          </button>;
+        })}
+        <div className="rail-foot" aria-hidden="true"><MountainSnow/></div>
+      </nav>
+      <section className="reading-desk" aria-label="叙事主舞台">
+        <header className="page-heading">
+          <Brand home={home}/>
+          <button className="page-place" onClick={()=>navigate('atlas')} title={place}>
+            <MountainSnow/><span>{region!==place && region + ' · '}{place}</span><ChevronRight size={15}/>
+          </button>
+          <div className="page-tools">
+            <IconButton label="刷新存档状态" disabled={turns.busy || events.busy || !!archive.action} onClick={()=>{void turns.refresh();archive.reload();}}><RefreshCw/></IconButton>
+            <IconButton label={night?'切换为日间阅读':'切换为夜间阅读'} onClick={()=>update({theme:night?'day':'night'})}>{night?<Sun/>:<MoonStar/>}</IconButton>
+            <IconButton label="阅读偏好" onClick={()=>setOverlay('type')}><Type/></IconButton>
           </div>
-          <Story turns={turns} opening={opening} locked={events.busy || events.phase==='uncertain'} modelReady={modelReady}
-            settings={setting} inspecting={()=>setOverlay('inspect')} reply={reply} clue={activeClue} clearClue={()=>setClue(null)}
-            setReply={value=>{setText(value); if (!value) setClue(null);}}/>
-        </section>
-        <aside className="side-scroll" aria-label="行囊与见闻">
-          <div className="scenery-tools">
-            {!!hasArt && <IconButton label={aside?'查看人物立绘':'切换至风景'} onClick={()=>setAside(!aside)}>
-              {aside?<UserRound/>:<ImageIcon/>}
-            </IconButton>}
-            <IconButton label="收起界面赏画" onClick={()=>setView(true)}><Eye/></IconButton>
-          </div>
-          <div className="book-rack">
-            <button aria-label="道果心境" className="self" onClick={()=>setOverlay('profile')}>
-              <Sprout/><span>道果心境</span>
-              <small>{realmLabel(player.realm,player.realmPhase)} · {player.mood}</small>
-            </button>
-            <button onClick={()=>show('atlas')}><MapIcon/><span>五域舆图</span></button>
-            <button onClick={()=>setOverlay('inbox')}><Mail/><span>传音玉简</span>
-              {events.unread>0 && <em aria-label={events.unread+'封未读'}>{events.unread}</em>}
-            </button>
-            <button onClick={()=>setOverlay('chronicle')}><ScrollText/><span>天机录</span></button>
-          </div>
-          <div className="season-control">
-            <div><strong>{name}</strong> · {detail.mode==='formal' ? '正式档':'沙盒档'}</div>
-            <button onClick={()=>setOverlay('season')}><Calendar/><span>{next}</span><ChevronRight size={17}/></button>
-          </div>
-        </aside>
-      </div>
-      {overlay==='profile' && <Character options={options} close={close} state={state} name={name}/>}
-      {overlay==='inbox' && <Inbox options={options} close={close} events={events}/>}
-      {overlay==='chronicle' && <Chronicle turns={turns} close={close} follow={(text,id)=>{
-        setText(old=>[old,text].filter(Boolean).join('\n')); setClue(id);close();
-      }}/>}
-      {overlay==='inspect' && turns.turnId && <Inspector id={turns.turnId} verdict={turns.verdict} close={close}/>}
-      {overlay==='season' && <Season events={events} state={state} sandbox={detail.mode==='sandbox'}
-        close={close} locked={turns.busy || turns.canRetry} ledger={()=>{events.clearResult();setOverlay('chronicle');}}
-        modelReady={modelReady} settings={setting}/>}
-    </>}
+        </header>
+        <div className="day-strip">
+          <button onClick={()=>navigate('season')} aria-label="查看岁序">
+            <CalendarDays size={16}/>{dateName(clock)}<i/>{timeName(clock)}
+          </button>
+          <button onClick={()=>navigate('profile')} className="self"><span>{name}</span>{realmLabel(player.realm,player.realmPhase)} · {player.mood}</button>
+        </div>
+        {!viewingArchive && (archive.message || archive.action) && <div className="stage-note" role={archive.message?.error?'alert':'status'}>
+          {archive.action || archive.message?.text}
+          {!archive.action && <button onClick={()=>archive.notify(undefined)}>知道了</button>}
+        </div>}
+        {!overlay && events.phase!=='idle' && <div className="stage-note" role={events.error?'alert':'status'}>
+          <span>{events.error ?? (events.phase==='completed' && events.transition?.kind==='dial'?'已拨动沙盒历法':next)}</span>
+          <button onClick={()=>navigate('season')}>{events.busy?'查看进度':'查看结果'}</button>
+        </div>}
+        {(draftLost || events.connection==='reconnecting' || events.connection==='closed') && <div className="stage-note" role="status">
+          {draftLost?'草稿暂时只留在此页。':events.connection==='reconnecting'?'传音连接中断，正在重连。':'传音未连接，可刷新页面重试。'}
+        </div>}
+        <Story turns={turns} opening={opening} locked={pending || !!archive.action} modelReady={modelReady}
+          settings={setting} inspecting={inspectTurn} reply={reply} clue={activeClue} clearClue={()=>setClue(null)}
+          setReply={value=>{setText(value); if (!value) setClue(null);}}/>
+      </section>
+      <aside className="scene-pane" aria-label="此间风物">
+        <div className="scene-tools">
+          <IconButton className="pocket-home" label="返回卷首" onClick={home}><House/></IconButton>
+          <Tools compact playing={sound.playing} show={show}/>
+          {!!hasArt && <IconButton label={aside?'查看人物立绘':'切换至风景'} onClick={()=>setAside(!aside)}>
+            {aside?<UserRound/>:<ImageIcon/>}
+          </IconButton>}
+          <button ref={artToggle} className="icon-button" aria-label="收起界面赏画" title="收起界面赏画" onClick={()=>setView(true)}><Eye/></button>
+        </div>
+        <div className="scene-signature">
+          <button onClick={()=>navigate(showGirl?'profile':'atlas')}>
+            <strong>{showGirl ? woman!.title : place}</strong>
+            <small>{showGirl ? woman!.epithet : region}</small>
+          </button>
+          {!!active?.length && <button className="current-danger" onClick={()=>navigate('crises')}>
+            <Wind size={17}/>五域 {active.length} 件{threat!=='quiet' && ' · 当地'+stages[threat]}<ChevronRight size={15}/>
+          </button>}
+        </div>
+        <button className="season-control" onClick={()=>navigate('season')} aria-label={next}>
+          <Sundial clock={clock} small/>
+          <span><b>{next}</b><small>{calendar.caption}</small></span>
+          <ChevronRight size={17}/>
+        </button>
+      </aside>
+    </div>
+    {overlay==='profile' && <Character options={options} close={close} state={state} name={name}/>}
+    {overlay==='inbox' && <Inbox options={options} close={close} events={events}/>}
+    {overlay==='chronicle' && <Chronicle archive={archive} navigate={navigate} turns={turns} close={close} follow={(text,id)=>{
+      setText(old=>[old,text].filter(Boolean).join('\n'));setClue(id);close();
+    }}/>}
+    {overlay==='inspect' && inspect && <Inspector id={inspect} archive={archive} close={close}/>}
+    {overlay==='season' && <Season events={events} state={state} sandbox={detail.mode==='sandbox'} archive={archive}
+      status={status} checkStatus={currentYear} navigate={navigate} close={close} locked={turns.busy || turns.canRetry || !!archive.action}
+      modelReady={modelReady} settings={setting}/>}
+    {viewingArchive && <Almanac key={overlay} initial={overlay} archive={archive} status={status} close={close} instance={incident}/>}
+    {overlay==='atlas' && <Panel title="五域舆图" icon={<MapIcon/>} kind="edge-panel" close={close} width={1180}>
+      <Suspense fallback={<Busy>展开舆图</Busy>}><Atlas options={options} scene={scene} realm={player.realm}
+        activeCrises={active} inspectCrisis={id=>navigate('crises',id)}/></Suspense>
+    </Panel>}
+    {overlay==='type' && <ReadingOptions settings={reading} close={close}/>}
   </main>;
 }

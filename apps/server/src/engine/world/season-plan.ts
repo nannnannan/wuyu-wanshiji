@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
-import { ActorScopeIdSchema, ScopeIdSchema } from '@wuyu/shared';
+import { SEASONS_PER_YEAR, ActorScopeIdSchema, ScopeIdSchema } from '@wuyu/shared';
 import type { Scope } from '@wuyu/shared';
 import { planClaims, newsArrival } from '../../domain/world/index.ts';
 import type { ActivityScore, SeasonGraph, SeasonPlanContext, SeasonPlugin, SeasonStepContext, SeasonStepSpec } from '../contracts/index.ts';
@@ -114,17 +114,21 @@ function scanRoster(read: SeasonRead, input: SeasonPlanContext): { roster: Roste
     const flag = marked.get('actor:' + entity.id) ?? marked.get('actor:' + entity.loreId);
     const stage = relationship.get(entity.id) ?? relationship.get(entity.loreId ?? '');
     const importance = entity.loreId ? read.lore.get(entity.loreId)?.importance : undefined;
-    const tier: Tier = flag?.tier ?? (stage === 'daolv' || stage === 'qingxin' ? 'S'
+    const linked = read.basis.crisisActors.has(entity.id) || (!!entity.loreId && read.basis.crisisActors.has(entity.loreId));
+    const tier: Tier = linked ? 'S' : flag?.tier ?? (stage === 'daolv' || stage === 'qingxin' ? 'S'
       : entities.get(entity.id)?.activeCircle || importance === 'S' || importance === 'A' ? 'A' : stage || involved.has(entity.id) ? 'B' : 'C');
     activity.push({ id: entity.id, kind: 'actor', tier, score: flag?.score ?? 3 - tiers.indexOf(tier) });
     actors.push({ ...row, tier, active: tiers.indexOf(tier) <= floor });
   }
   const hot = new Set(useOwn(playerRow));
+  for (const faction of read.basis.crisisFactions) hot.add('faction:' + faction);
   for (const actor of actors) if (actor.tier === 'S' || actor.tier === 'A') useOwn(actor).forEach((scope) => hot.add(scope));
   for (const { originScope, loreId, ...news } of read.basis.news.rows) {
     const locations = unique([...(loreId ? ['location:' + loreId] : []), originScope]);
-    for (const scope of locations) if (world.get(scope)?.kind === 'location'
-        && newsArrival({ originScope, loreId: loreId ?? null, ...news }, scopeRegion(scope, world)) === input.fromSeason) hot.add(scope);
+    for (const scope of locations) if (world.get(scope)?.kind === 'location') {
+      const arrival = newsArrival({ originScope, loreId: loreId ?? null, ...news }, scopeRegion(scope, world));
+      if (arrival > input.fromSeason - SEASONS_PER_YEAR && arrival <= input.fromSeason) hot.add(scope);
+    }
   }
   const active: string[] = [];
   for (const scope of world.values()) if ((scope.kind === 'location' || scope.kind === 'faction') && areas.includes(scope.parent!)) {

@@ -35,7 +35,7 @@ function archive(rt: SeasonRuntime, scope: string, text: string): SeasonProposal
   const region = rt.scopes.get(scope);
   const name = region?.lore_id ? rt.lore.get(region.lore_id)?.title : undefined;
   const title = scope === 'world' ? '天下天机录' : scope === 'personal' ? '此身天机录' : (name ?? scope) + '天机录';
-  return { chronicle: [{ scope, title, text: text.trim().slice(0, 4000) || '本季暂无可记的公开异动。' }] };
+  return { chronicle: [{ scope, title, text: text.trim().slice(0, 4000) || '本年暂无可记的公开异动。' }] };
 }
 
 export function fallbackChronicle(rt: SeasonRuntime, input: SeasonStepContext, scope: string): SeasonProposal {

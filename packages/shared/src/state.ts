@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { NonemptyStringSchema as text, NonnegativeIntSchema as index, PositiveIntSchema as positive, SeasonSchema, SolarTermSchema, TimestampSchema } from './common.ts';
+import { NonemptyStringSchema as text, NonnegativeIntSchema as index, PositiveIntSchema as positive, SeasonSchema, SolarTermSchema, TimestampSchema, YearFlowSchema } from './common.ts';
 import { CategoryCodeSchema, MortalRegionSchema, RegionSchema } from './taxonomy.ts';
 import { RealmPhaseSchema, RealmStageSchema, normalizeLegacyRealm, normalizeRealmFields } from './realm.ts';
 import { TreasureGradeSchema, normalizeNatalGrade } from './body.ts';
@@ -14,6 +14,14 @@ export const RelationStageSchema = z.enum([
 export type RelationStage = z.infer<typeof RelationStageSchema>;
 export const MoodStateSchema = z.enum(['澄明', '微澜', '偏执', '化魔', '圆融']);
 export type MoodState = z.infer<typeof MoodStateSchema>;
+export const ObsessionPolaritySchema = z.enum(['positive', 'neutral', 'negative']);
+export type ObsessionPolarity = z.infer<typeof ObsessionPolaritySchema>;
+export const VillainStanceSchema = z.enum(['latent', 'hostile', 'withdrawn']);
+export type VillainStance = z.infer<typeof VillainStanceSchema>;
+// An unrecorded disposition remains unknown. Neither allegiance nor desire implies hostility.
+const disposition = {
+  obsessionPolarity: ObsessionPolaritySchema.optional(), villainStance: VillainStanceSchema.optional(),
+};
 export const CultivationPathSchema = z.enum(['zheng', 'mo', 'undecided', 'yuanrong']);
 export type CultivationPath = z.infer<typeof CultivationPathSchema>;
 export const FlagValueSchema = z.union([z.string(), z.number(), z.boolean()]);
@@ -26,6 +34,7 @@ export type ItemRef = z.infer<typeof ItemRefSchema>;
 export const ArtMasterySchema = z.strictObject({ id: text, mastery: z.int().min(1).max(100) });
 export type ArtMastery = z.infer<typeof ArtMasterySchema>;
 export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(input, 'realm', 'realmPhase', true), z.strictObject({
+  ...disposition,
   realm: RealmStageSchema, realmPhase: RealmPhaseSchema.optional(), obsession: text, mood: MoodStateSchema, lifespanYears: index,
   items: z.array(ItemRefSchema), locationId: text.nullable(), arts: z.array(ArtMasterySchema).optional(),
   region: RegionSchema.optional(), // Lore region for NPCs. Their current position is locationId.
@@ -90,6 +99,8 @@ const DeltaVariants = z.discriminatedUnion('op', [
     enter: z.array(EntityIdSchema).max(8).optional(), leave: z.array(EntityIdSchema).max(12).optional(),
     companions: z.array(EntityIdSchema).max(6).optional() }),
   z.strictObject({ op: z.literal('mood.shift'), target: EntityIdSchema, to: MoodStateSchema, why: text }),
+  z.strictObject({ op: z.literal('obsession.shift'), target: EntityIdSchema, to: text,
+    polarity: ObsessionPolaritySchema.optional(), villainStance: VillainStanceSchema.optional(), why: text }),
   z.strictObject({ op: z.literal('relation.step'), a: EntityIdSchema, b: EntityIdSchema, dir: z.literal([1, -1]), why: text }),
   z.strictObject({ op: z.literal('item.add'), target: EntityIdSchema, item: ItemRefSchema, provenance: text }),
   z.strictObject({ op: z.literal('item.remove'), target: EntityIdSchema, itemId: text, why: text }),
@@ -123,15 +134,16 @@ export const DELTA_POLICY = {
   'location.move':  ['extractor','judge','season_sim'],
   'scene.shift':    ['extractor','judge'],
   'mood.shift':     ['judge','season_sim','npc_life'],
+  'obsession.shift': ['extractor','judge','season_sim','npc_life'],
   'relation.step':  ['extractor','judge','season_sim','npc_life'],
-  'item.add':       ['judge','season_sim'],
+  'item.add':       ['extractor','judge','season_sim'],
   'item.remove':    ['extractor','judge','season_sim'],
-  'realm.set':      ['judge','season_sim'],
+  'realm.set':      ['extractor','judge','season_sim'],
   'flag.set':       ['judge','season_sim','system','npc_life','steward'],
   'bond.add':       ['judge','season_sim'],
   'pact.open':      ['extractor','judge','season_sim'],
   'pact.settle':    ['extractor','judge','season_sim'],
-  'art.learn':      ['judge','season_sim'],
+  'art.learn':      ['extractor','judge','season_sim'],
   'entity.spawn':   ['judge','season_sim'],
   'lore.evolve':    ['judge','season_sim'],
   'overlay.set':    ['season_sim','system','sandbox','steward','extractor'],
@@ -177,6 +189,7 @@ export const PublicFortuneArcSchema = z.strictObject({
 });
 
 export const CharacterDraftSchema = z.strictObject({
+  ...disposition,
   name: text, originRegion: MortalRegionSchema, obsession: text,
   pastLifeRefs: z.array(text).default([]), talents: z.array(text).default([]),
   rolePosition: RolePositionSchema.optional(),
@@ -188,6 +201,8 @@ export const CharacterDraftSchema = z.strictObject({
 export type CharacterDraft = z.infer<typeof CharacterDraftSchema>;
 
 export const WorldClockSchema = z.strictObject({
+  // Optional on pre-V7 branch snapshots and saved browser receipts.
+  ...YearFlowSchema.partial().shape,
   eraName: text, year: positive, season: SeasonSchema, seasonIndex: index,
   dayInSeason: z.int().min(1).max(90), shichen: z.int().min(0).max(11),
   solarTerm: SolarTermSchema, lastAdvanceLocalDay: z.iso.date().nullable(),

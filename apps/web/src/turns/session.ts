@@ -1,7 +1,8 @@
 import type {
   NodeEditResponse, SaveDetail, SaveOpeningResponse, StateResponse, TreeNode, TreeSlice, TurnCreateResponse, TurnStartResponse, VerdictSummary,
 } from '@wuyu/shared';
-import { ApiFailure, request } from '../net/index.ts';
+import { TurnCreateResponseSchema } from '@wuyu/shared';
+import { ApiFailure, needsOpening, request } from '../net/index.ts';
 import { activePath, extendTree, getBranch, readSave } from './history.ts';
 import { followTurn, MissingTurn, waitFor } from './stream.ts';
 
@@ -22,6 +23,7 @@ type View = {
   canRetry: boolean;
   error: string | null;
   turnId: string | null;
+  completed: {turnId:string;nodeId:string} | null;
   verdict: VerdictSummary | null;
   candidate: TreeNode | null;
   pendingInput: string;
@@ -31,7 +33,7 @@ type View = {
 const blankTurn = { turnId: null, verdict: null, candidate: null, aborted: false, draft: '', pendingInput: '' };
 const initial: View = {
   detail: null, state: null, tree: null, path: [], loading: true, busy: false, streaming: false, editing: false,
-  reconnecting: false, canAbort: false, canRetry: false, error: null, ...blankTurn,
+  reconnecting: false, canAbort: false, canRetry: false, error: null, completed:null, ...blankTurn,
 };
 const url = encodeURIComponent;
 const nodeUrl = (id: string) => '/api/nodes/' + url(id);
@@ -168,6 +170,25 @@ export function createTurnSession(saveId: string) {
       readError = null;
     }, true);
   }
+  function expandBranch(nodeId:string) {
+    const tree=view.tree;
+    if(!tree)return Promise.resolve(false);
+    return command(async signal=>{
+      ownNode(nodeId);
+      const page=await getBranch(base,nodeId,100,signal);
+      signal.throwIfAborted();
+      if(page.activeHead!==tree.activeHead){
+        queued=true;
+        throw new Error('另一个窗口已切换进度，正在重新读取。');
+      }
+      const nodes=new Map(tree.nodes.map(n=>[n.id,n]));
+      const before=nodes.size;
+      for(const n of page.nodes)nodes.set(n.id,n);
+      const expanded={...tree,nodes:[...nodes.values()]};
+      publish({tree:expanded,path:activePath(expanded),error:null});
+      if(nodes.size===before)throw new Error('这条分支已读到末尾。');
+    },true);
+  }
   function post<T>(path: string, signal: AbortSignal, body?: unknown) {
     return request<T>(path, { method: 'POST', body, signal });
   }
@@ -215,7 +236,8 @@ export function createTurnSession(saveId: string) {
     } else {
       remember(null);
       const candidate = currentUser(receipt.userId) ? view.tree?.nodes.find(n => n.id === alternate) : null;
-      publish({ aborted: end.data.status === 'aborted', candidate: candidate ?? null });
+      publish({ aborted: end.data.status === 'aborted', candidate: candidate ?? null,
+        completed:{turnId:receipt.turnId,nodeId:end.data.nodeId} });
     }
   }
   function observe(signal: AbortSignal, receipt: Receipt, input = '') {
@@ -239,7 +261,7 @@ export function createTurnSession(saveId: string) {
     return command(async signal => {
       // A previous opening may have committed after the tab lost its connection.
       await sync(signal);
-      if (view.path.length !== 1 || view.path[0]?.role !== 'system_note' || view.path[0]?.parentId) return;
+      if (!needsOpening(view.tree)) return;
       const first = await post<SaveOpeningResponse>(base + '/opening', signal, {mode:'curated'});
       signal.throwIfAborted();
       rememberOpening(first);
@@ -251,9 +273,26 @@ export function createTurnSession(saveId: string) {
       const headNodeId = view.tree?.activeHead;
       if (!headNodeId) throw new Error('请先载入存档。');
       const text = validText(input);
-      const started = await post<TurnCreateResponse>(base + '/turns', signal, {
-        headNodeId, input: text, ...(arcResponses?.length ? { arcResponses } : {}),
-      });
+      let started:TurnCreateResponse;
+      try {
+        const raw=await post<unknown>(base+'/turns',signal,{
+          headNodeId,input:text,...(arcResponses?.length?{arcResponses}:{}),
+        });
+        const receipt=TurnCreateResponseSchema.safeParse(raw);
+        if(!receipt.success) throw new ApiFailure('没有收到有效的回合编号。','NO_RESPONSE',0);
+        started=receipt.data;
+      } catch(error) {
+        if(signal.aborted || !(error instanceof ApiFailure) ||
+          (error.status>0 && error.code!=='NO_RESPONSE' && error.status<500))throw error;
+        // A lost POST cannot be retried or streamed by guessing an ID. Read the active tree once.
+        try {await sync(signal);} catch {
+          throw new Error(message(error)+' 发言可能已送达。请先刷新存档核对，不会自动重发。');
+        }
+        const received=view.path.find(row=>row.role==='user' && row.parentId===headNodeId && row.content.trim()===text);
+        if(!received)throw new Error(message(error)+' 尚未确认发言是否送达，已保留草稿。');
+        publish({error:'发言已写入存档，回合连接中断。请刷新查看后续文字，无需重发。'});
+        return;
+      }
       const echoed = view.path.at(-1)?.id === started.userNodeId;
       observe(signal, { kind: 'normal', turnId: started.turnId, userId: started.userNodeId }, echoed ? '' : text);
     });
@@ -349,7 +388,7 @@ export function createTurnSession(saveId: string) {
     getSnapshot: () => view,
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     actions: {
-      refresh, loadEarlier, recoverOpening, send, abort, retry, edit, hide, checkpoint,
+      refresh, loadEarlier, expandBranch, recoverOpening, send, abort, retry, edit, hide, checkpoint,
       swipe: (nodeId: string) => regenerate(nodeId, 'swipe'),
       continueTurn: (nodeId: string) => regenerate(nodeId, 'continue'),
       select: (nodeId: string) => switchHead(nodeId, true),

@@ -1,4 +1,4 @@
-import { formatPlayerPositioning, narratorSoftExcerptTokens, normalizeLegacyRealmWithPhase, RealmPhaseSchema, roleWindowSettings } from '@wuyu/shared';
+import { contextUsage, formatPlayerPositioning, narratorSoftExcerptTokens, normalizeLegacyRealmWithPhase, RealmPhaseSchema, roleWindowSettings } from '@wuyu/shared';
 import type { AssembledContext, CanonicalMessage, CategoryCode, ContextRequest, InspectorSnapshot, NarratorBrief, NpcIntent,
   OverlayField, PathNode, ReadSnapshot, RelationStage, SlotId, Uncertainty } from '@wuyu/shared';
 import { compareText, expandPersona, parsePersona, personaNamecard, relationStageForActor, slicePersonaDynamic,
@@ -433,6 +433,18 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     input = points.slice(0, least).join('');
     note({ code: 'input_clipped', detail: '本轮输入超过所选模型的可用窗口。' });
   }
+  // Pay for managed memories after the user's input and before optional excerpts/history.
+  const managed = snap.memory?.managed;
+  const included = new Map<string, number>();
+  if (managed) {
+    for (const { slot, id, text } of managed.entries) {
+      const line = clipText('\n' + clean(text.trimEnd(), 1), chars(text));
+      if (!line || estimate(fixed + line + input) > limit) continue;
+      state = { ...state, text: state.text + line };
+      fixed = fixedFor(state);
+      included.set(slot + ':' + id, chars(line));
+    }
+  }
   const fixedUsed = estimate(fixed + input);
   const focusTokens = deps.modelBudget?.narratorExcerptTokens ?? deps.modelBudget?.settings.focusTokens ?? narratorSoftExcerptTokens;
   const clamped = clampBudget({ ...settings, focusTokens, fixedUsed });
@@ -538,6 +550,7 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const excludedIds = new Set(excluded);
   const inspector: InspectorSnapshot = {
     turnId: turnId ?? currentUserNodeId ?? req.headNodeId, profile: req.profile, seed: req.seed, contextHash, loreRevision: view.revision,
+    ...(managed ? { contextUsage: contextUsage(managed, (key) => included.get(key)) } : {}),
     budget: { total: a + b + c + d, A: [a, a], B: [b, b], C: [c, c], D: [d, d] },
     context: { ...clamped, windowTokens: settings.windowTokens, focusTokens, maxOutputTokens: settings.maxOutputTokens, fixedUsed },
     timingsMs: times.values, candidates: [...new Set([...candidates.keys(), ...placed.keys()])].map((id) => {

@@ -1,4 +1,45 @@
 .entrance { min-height: 100svh; position: relative; background: var(--paper-shade),var(--paper); isolation: isolate }
+.go-title { display:inline-flex; align-items:center; gap:8px; align-self:flex-start; min-height:40px; margin-left:var(--side); color:#584530; text-shadow:0 0 5px #fff7de; font-weight:600; letter-spacing:.1em }
+.go-title:hover { color:var(--cinnabar) }
+.encounter-path,.realm-picker {display:flex;align-items:center;gap:18px}
+.realm-picker {font:600 16px/1 var(--serif);gap:2px;letter-spacing:.12em;color:#574536}
+.realm-picker::before {content:'';display:block;width:1px;height:20px;margin-right:15px;background:linear-gradient(transparent,var(--gold),transparent)}
+.realm-picker button {padding:10px 13px;min-height:40px;position:relative;text-shadow:0 1px 5px #fff6df,0 1px 5px #fff6df}
+.realm-picker button[aria-pressed=true],.realm-picker button:hover {color:#8e3220}
+.realm-picker button[aria-pressed=true]::after {content:'';height:2px;position:absolute;bottom:0;left:12%;right:12%;background:linear-gradient(90deg,transparent,#963924,transparent)}
+.see-art {margin-left:24px}
+.picture-panel {background:#102424;color:#fff5df;border:1px solid #c29e62;box-shadow:0 20px 40px #071a1850;overflow:hidden}
+.picture-panel .panel-top {position:absolute;top:0;left:0;right:0;z-index:2;background:none;border:none;color:#fff3d7;margin:0;justify-content:space-between;pointer-events:none}
+.picture-panel .panel-top h2,.picture-panel .panel-top>svg {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.picture-panel .panel-top .close-panel {margin-left:auto;pointer-events:auto}
+.picture-panel .panel-body {position:relative;padding:0;margin:0;overflow:hidden;width:100%}
+.picture-panel .panel-body img {width:100%;height:auto;max-height:88dvh;object-fit:contain}
+.picture-panel .panel-body button,.picture-panel .panel-top .close-panel,.picture-panel .panel-body span {
+  display:grid;place-items:center;color:#ffefcd;background:#071d1ba8;min-height:42px;min-width:42px;border-radius:50%;border:1px solid #d4c49880
+}
+.picture-panel .panel-body button {position:absolute;top:50%;transform:translateY(-50%);left:1.8%}
+.picture-panel .panel-body button+button {right:1.8%;left:auto}
+.picture-panel .panel-body span {position:absolute;bottom:4%;left:50%;transform:translateX(-50%);min-height:30px;min-width:6em;font-size:15px;border-radius:3px}
+.picture-panel .panel-body button:hover {background:#103730}
+@media(max-width:760px) {
+  .realm-picker {position:absolute;top:calc(var(--bar-h) + 50px);left:20px;flex-direction:column;background:#fff6e5c7;box-shadow:0 1px 8px #7556320d;gap:1px;border-radius:2px}
+  .realm-picker::before {display:none}
+  .realm-picker button {font-size:14px;padding:7px 9px;min-height:34px}
+  .picture-panel .panel-body {padding-block:50px}
+  .picture-panel .panel-body img {max-height:calc(90dvh - 100px)}
+  .picture-panel .panel-body button,.picture-panel .panel-body span {top:auto;bottom:4px;min-height:40px}
+  .picture-panel .panel-body button {transform:none}
+}
+@media(max-width:760px) and (max-height:560px) {
+  .realm-picker {display:none}
+}
+@media(max-height:660px) and (min-width:761px) {
+  .encounter-path {margin-top:-6px}
+  .realm-picker button, .go-title {min-height:36px;padding-block:4px}
+}
+.encounter[data-region="xihuang"] { --jade:#8d402a; --deep:#6c321f }
+.encounter[data-region="beihai"] { --jade:#386075; --deep:#203f53 }
+.encounter[data-region="nanman"] { --jade:#436638; --deep:#2a482b }
 .encounter { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar-h)); --hero-left: clamp(54px,8.8vw,215px) }
 .encounter-art, .gold-dust { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden }
 .encounter-art { background: #faf3e8 }

@@ -32,6 +32,9 @@ export function planMemory(
     .filter((id): id is string => !!id && safeId(id)));
   const people = new Set([...focus, ...[...focus].map((id) => snap.npcMeta?.[id]?.entityId).filter((id): id is string => !!id)]);
   const lines: MemoryLine[] = [];
+  if (profile.id === 'narrator') for (const { slot, text, id } of memory?.managed?.entries ?? []) {
+    lines.push({ key: slot + ':' + id, zone: 'Z3a', text, queue: 'memory_full' });
+  }
   const notes: MemoryNote[] = [];
   const anomalies = new Set<string>();
   const now = snap.state.clock;
@@ -139,10 +142,10 @@ export function planMemory(
   if (includes('chronicle')) {
     const region = contextRegion(req, snap, profile);
     for (const [i, record] of (memory?.chronicle ?? []).entries()) {
-      if (record.seasonIndex === now.seasonIndex - 1 && record.region === region) {
+      if (record.seasonIndex < now.seasonIndex && record.seasonIndex >= now.seasonIndex - 4 && record.region === region) {
         // Keep all existing season-director prompts byte-identical, including the regional sub-profile.
         const time = legacySeason ? '' : '〔' + absoluteWorldTime(now.eraName, record, 'day') + '〕';
-        lines.push({ key: 'chronicle:' + i, zone: 'Z3a', text: '上季天机录' + time + '：' + record.text + '\n' });
+        lines.push({ key: 'chronicle:' + i, zone: 'Z3a', text: (record.seasonIndex === now.seasonIndex - 1 ? '上季天机录' : '上年天机录') + time + '：' + record.text + '\n' });
       }
     }
   }

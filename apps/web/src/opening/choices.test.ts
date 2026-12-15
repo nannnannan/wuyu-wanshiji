@@ -1,6 +1,6 @@
 import { describe as suite, expect, it } from 'vitest';
 import type { OpeningHeroineOption } from '@wuyu/shared';
-import { describe, needsOpening, rotate, selectMatches, type Draft } from './choices.ts';
+import { allot, describe, inclinations, needsOpening, rotate, selectMatches, type Draft } from './choices.ts';
 
 const example:OpeningHeroineOption = {
   id:'npc.dongcang.gu_yanran', title:'顾烟岚', region:'dongcang', locationId:'loc.dongcang.baihong_city',
@@ -18,6 +18,12 @@ const draft: Draft = {
 };
 
 suite('初见与入世',()=>{
+  it.each(inclinations)('passes $id independently of path and stance, without rewriting the answer',({id,prompts})=>{
+    const c=describe({...draft,path:'mo',polarity:id,stance:'withdrawn'},example);
+    expect(c).toMatchObject({pathTendency:'mo',obsessionPolarity:id,villainStance:'withdrawn',obsession:'守护故人'});
+    expect(describe({...draft,polarity:id,stance:''},null)).not.toHaveProperty('villainStance');
+    expect(allot(id,prompts[0])).not.toBe(prompts[0]);
+  });
   it('will not repeat an opening if the server already wrote it or the response is inconclusive',()=>{
     const root = {id:'a',parentId:null,role:'system_note',speaker:null,seasonIndex:0,content:'',hidden:false,
       edited:false,sealed:false,createdAt:'2026-12-12T04:00:00.000Z'};

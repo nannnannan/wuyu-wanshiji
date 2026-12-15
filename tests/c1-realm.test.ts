@@ -11,7 +11,7 @@ import type { RealmPhase, RealmStage, TreasureGrade } from '../packages/shared/s
 import { assembleContext } from '../apps/server/src/context/index.ts';
 import { realmName, visibilityCap } from '../apps/server/src/context/activate/gates.ts';
 import { getProfile } from '../apps/server/src/context/profiles/index.ts';
-import { cooldownUntil, normalizeAttemptKey, readAttempts, readVerdict } from '../apps/server/src/domain/ledger/index.ts';
+import { normalizeAttemptKey, readAttempts, readVerdict } from '../apps/server/src/domain/ledger/index.ts';
 import { entity, readMaterializedState, replayState } from '../apps/server/src/domain/state/read/index.ts';
 import { appendDeltas, materialize, readPace } from '../apps/server/src/domain/state/write/index.ts';
 import type { CatalogLookup, Pace } from '../apps/server/src/domain/state/write/index.ts';
@@ -188,7 +188,7 @@ it('assembles the same prompt bytes from a legacy opening realm and its normaliz
   } finally { f.close(); }
 });
 
-it('validates every v2 pace cell and rejects gaps, duplicates, legacy IDs and level-unlocked 镇界', () => {
+it('validates every v2 pace cell and rejects gaps, duplicates, legacy IDs and accepts reference-only 镇界', () => {
   expect(paceInput.schemaVersion).toBe(2);
   const pace = readPace(paceInput);
   expect(pace.maxShichenPerTurn).toBe(36);
@@ -203,7 +203,7 @@ it('validates every v2 pace cell and rejects gaps, duplicates, legacy IDs and le
   expect(() => readPace({ ...paceInput, stages: [rest[0], ...rest] })).toThrow(/duplicate/u);
   expect(() => readPace({ ...paceInput, stages: [{ ...first, stage: 'lianqi_1' }, ...rest] })).toThrow();
   expect(() => readPace({ ...paceInput, stages: paceInput.stages.map((rule) =>
-    rule.stage === 'zhenxian' ? { ...rule, maxItemGrade: 'zhenjie' } : rule) })).toThrow(/ceiling/u);
+    rule.stage === 'zhenxian' ? { ...rule, maxItemGrade: 'zhenjie' } : rule) })).not.toThrow();
 });
 
 it('reads the original 15-row v1 pace table, preserving restrictive legacy ceilings and filling new realms', () => {
@@ -238,20 +238,20 @@ it('replays and materializes a sealed S5 lianqi_3 delta and natal item without c
   const initial = replayState(db, root).state;
   const player = entity(initial, 'player')!;
   const oldPlayer = { ...player.state, realm: 'lianqi_2', realmPhase: undefined, items: [{ id: 'blade', grade: 'natal' }] };
-  const oldBase = gzipSync(JSON.stringify({ ...initial, clock: { ...initial.clock, season: 1, solarTerm: 6, seasonIndex: 1 },
+  const oldBase = gzipSync(JSON.stringify({ ...initial, clock: { ...initial.clock, year: 2, season: 0, solarTerm: 0, seasonIndex: 4 },
     entities: initial.entities.map((row) => row.id === player.id ? { ...row, state: oldPlayer } : row) }));
   db.run(`INSERT INTO clock_ledger (kind, from_season_index, to_season_index, real_local_day, real_ts_ms)
-    VALUES ('season_advance', 0, 1, '2026-11-27', ?)`, Date.parse(stamp));
-  addNode(db, 'c1.base', root, 1);
-  db.run('INSERT INTO season_baselines VALUES (1, ?, ?, ?)', oldBase, 'c1.base', stamp);
-  addNode(db, 'c1.old', 'c1.base', 1);
+    VALUES ('season_advance', 0, 4, '2026-11-27', ?)`, Date.parse(stamp));
+  addNode(db, 'c1.base', root, 4);
+  db.run('INSERT INTO season_baselines VALUES (4, ?, ?, ?)', oldBase, 'c1.base', stamp);
+  addNode(db, 'c1.old', 'c1.base', 4);
   const op = { op: 'realm.set', target: 'player', to: 'lianqi_3' };
   const payload = JSON.stringify(op);
   const ruling = JSON.stringify(successful([op]));
   const verdict = db.run(`INSERT INTO verdicts (user_node, intent, verdict, ruling_json, created_at)
     VALUES ('c1.old', 'realm_claim', 'allow', ?, ?)`, ruling, stamp);
   db.run(`INSERT INTO state_deltas (node_id, season_index, source, op, payload_json, verdict_id, created_at)
-    VALUES ('c1.old', 1, 'judge', 'realm.set', ?, ?, ?)`, payload, Number(verdict.lastInsertRowid), stamp);
+    VALUES ('c1.old', 4, 'judge', 'realm.set', ?, ?, ?)`, payload, Number(verdict.lastInsertRowid), stamp);
   db.run("UPDATE nodes SET sealed = 1 WHERE id = 'c1.old'");
   db.run("UPDATE entities SET state_json = ? WHERE id = 'player'", JSON.stringify({ ...oldPlayer, realm: 'lianqi_8' }));
   expect(readMaterializedState(db, () => undefined).player).toMatchObject({ realm: 'lianqi', realmPhase: 'late' });
@@ -263,11 +263,11 @@ it('replays and materializes a sealed S5 lianqi_3 delta and natal item without c
   expect(stored).toMatchObject({ realm: 'lianqi', realmPhase: 'early', items: [{ id: 'blade', grade: 'fabao', natal: true }] });
   expect(db.get("SELECT payload_json FROM state_deltas WHERE node_id = 'c1.old'")?.payload_json).toBe(payload);
   expect(db.get("SELECT ruling_json FROM verdicts WHERE user_node = 'c1.old'")?.ruling_json).toBe(ruling);
-  expect(Buffer.from(db.get('SELECT snapshot_gz FROM season_baselines WHERE season_index = 1')!.snapshot_gz as Uint8Array)).toEqual(oldBase);
+  expect(Buffer.from(db.get('SELECT snapshot_gz FROM season_baselines WHERE season_index = 4')!.snapshot_gz as Uint8Array)).toEqual(oldBase);
   expect(() => db.run("UPDATE state_deltas SET payload_json = '{}' WHERE node_id = 'c1.old'")).toThrow('sealed delta');
 }));
 
-it('writes legal phases only, rejects skips and legendary-level unlocks, and writes canonical legacy inputs', () => withSave((db, root) => {
+it('writes legal phases only, allows skips and legendary-level finds, and writes canonical legacy inputs', () => withSave((db, root) => {
   const { state } = replayState(db, root);
   const npc = entity(state, npcId)!.state;
   const catalog: CatalogLookup = {
@@ -284,29 +284,27 @@ it('writes legal phases only, rejects skips and legendary-level unlocks, and wri
       pace, catalog, provenance: { kind: 'season_sim', jobId: 'c1.job' } }, [op]));
   };
   const change = { op: 'realm.set', target: npcId };
-  expect(() => write({ ...change, to: 'lianqi', phase: 'late' })).toThrow('realm_not_adjacent');
-  expect(() => write({ ...change, to: 'lianqi_3' })).toThrow('realm_not_adjacent');
-  expect(() => write({ ...change, to: 'zhuji' })).toThrow('realm_not_adjacent');
+  expect(() => write({ ...change, to: 'lianqi', phase: 'late' })).not.toThrow();
+  expect(() => write({ ...change, to: 'lianqi_3' })).not.toThrow();
+  expect(() => write({ ...change, to: 'zhuji' })).not.toThrow();
   const [middle] = write({ ...change, to: 'lianqi_4' });
   const stored = JSON.parse(String(db.get('SELECT payload_json FROM state_deltas WHERE seq = ?', middle!.seq)?.payload_json));
   expect(stored).toEqual({ ...change, to: 'lianqi', phase: 'middle' });
   Object.assign(npc, { realm: 'dujie', realmPhase: 'peak' });
-  expect(() => write({ ...change, to: 'renxian', phase: 'middle' })).toThrow('realm_not_adjacent');
+  expect(() => write({ ...change, to: 'renxian', phase: 'middle' })).not.toThrow();
   write({ ...change, to: 'renxian' });
   expect(npc).toMatchObject({ realm: 'renxian', realmPhase: 'early' });
   Object.assign(npc, { realm: 'tianxian', realmPhase: 'peak' });
   write({ ...change, to: 'zhenxian' });
   expect(npc.realm).toBe('zhenxian');
   expect(npc).not.toHaveProperty('realmPhase');
-  expect(() => write({ ...change, to: 'zhenxian' })).toThrow('realm_not_adjacent');
+  expect(() => write({ ...change, to: 'zhenxian' })).not.toThrow();
   const reward = { op: 'item.add', target: npcId, provenance: '测试物品上限' };
-  const pace = readPace(paceInput);
-  expect(() => write({ ...reward, item: { id: 'relic' } })).toThrow('pace_item_grade');
-  expect(() => write({ ...reward, item: { id: 'relic' } },
-    { ...pace, maxGrade: new Map(pace.maxGrade).set('zhenxian/early', 'zhenjie') })).toThrow('pace_item_grade');
+  write({ ...reward, item: { id: 'relic' } });
+  expect(() => write({ ...change, to: 'invalid' })).toThrow('invalid_delta_shape');
   write({ ...reward, item: { id: 'permitted' } });
   write({ ...reward, item: { id: 'natal', grade: 'natal' } });
-  expect(npc.items).toEqual([{ id: 'permitted', count: 1, grade: 'xianqi' }, { id: 'natal', count: 1, grade: 'fabao', natal: true }]);
+  expect(npc.items).toEqual([{ id: 'relic', count: 1, grade: 'zhenjie' }, { id: 'permitted', count: 1, grade: 'xianqi' }, { id: 'natal', count: 1, grade: 'fabao', natal: true }]);
 }));
 
 function oldAttempt(db: Db, kind: 'breakthrough' | 'wenxin' | 'duel', key: string, until: number) {
@@ -326,27 +324,22 @@ it('resolves old and new cooldown aliases without editing or crossing other atte
   oldAttempt(db, 'breakthrough', key, 2);
   oldAttempt(db, 'wenxin', 'lianqi_5', 4);
   oldAttempt(db, 'duel', 'lianqi_5', 5);
-  const gate = { kind: 'breakthrough', subject: 'player', key } as const;
-  expect(cooldownUntil(db, gate, 2)).toBe(3);
-  expect(cooldownUntil(db, { ...gate, key: legacy }, 3)).toBeNull();
-  expect(cooldownUntil(db, { ...gate, key: 'lianqi/middle->lianqi/late' }, 0)).toBeNull();
-  expect(cooldownUntil(db, { ...gate, subject: npcId }, 0)).toBeNull();
-  expect(cooldownUntil(db, { kind: 'wenxin', subject: 'player', key: 'lianqi' }, 0)).toBe(4);
+  expect(readAttempts(db).map((row) => row.cooldownUntilSeason)).toEqual([5, 4, 2, 3]);
   expect(readAttempts(db).map((row) => row.key)).toEqual(['lianqi_5', 'lianqi', key, key]);
   expect(db.get('SELECT key FROM attempt_ledger WHERE id = 1')?.key).toBe(legacy);
   expect(() => db.run('UPDATE attempt_ledger SET key = ? WHERE id = 1', key)).toThrow('append only');
 }));
 
-it('blocks a new S5 breakthrough before rolling or judging when the old key is still cooling', async () => {
+it('records a new breakthrough despite a legacy cooldown', async () => {
   const f = s5({ judgement: successful([{ op: 'realm.set', target: 'player', to: 'lianqi_4' }]) });
   try {
     const save = f.save();
     f.raw(save, (db) => oldAttempt(db, 'breakthrough', 'lianqi_3->lianqi_4', 1));
     const turn = await say(f.engine, save, '我要突破到炼气中期。');
-    expect(f.engine.getVerdict(turn.userNodeId)).toMatchObject({ dice: null, ruling: { verdict: 'reject' } });
-    expect(f.sent.some((call) => call.profile === 'tiandao_judge')).toBe(false);
-    expect(f.engine.getState(save).player).toMatchObject({ realm: 'lianqi', realmPhase: 'early' });
-    expect(f.raw(save, (db) => db.all('SELECT key FROM attempt_ledger'))).toEqual([{ key: 'lianqi_3->lianqi_4' }]);
+    expect(f.engine.getVerdict(turn.userNodeId)).toMatchObject({ dice: null, ruling: { verdict: 'allow' } });
+    expect(f.sent.some((call) => call.profile === 'tiandao_judge')).toBe(true);
+    expect(f.engine.getState(save).player).toMatchObject({ realm: 'lianqi', realmPhase: 'middle' });
+    expect(f.engine.attempts(save).map((item) => item.cooldownUntilSeason)).toEqual([null, 1]);
   } finally { f.cleanup(); }
 });
 
@@ -357,8 +350,8 @@ it('routes the new phase gate through the offline judge and persists only canoni
     const save = f.save();
     const turn = await say(f.engine, save, '我已稳住吐纳，想突破到炼气中期。');
     const judge = f.sent.find((call) => call.profile === 'tiandao_judge');
-    expect(JSON.stringify(judge?.messages)).toContain('to=lianqi、phase=middle');
-    expect(JSON.stringify(judge?.messages)).toContain('初期功课已有实证');
+    expect(JSON.stringify(judge?.messages)).toContain('因果记录官');
+    expect(JSON.stringify(judge?.messages)).toContain('一问初心');
     expect(f.engine.getState(save).player).toMatchObject({ realm: 'lianqi', realmPhase: 'middle' });
     f.raw(save, (db) => {
       const op = { op: 'realm.set', target: 'player', to: 'lianqi', phase: 'middle' };
