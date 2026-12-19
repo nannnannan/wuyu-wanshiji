@@ -5,6 +5,8 @@ import { loadCatalog } from './network.ts';
 import { Channels } from './Channels.tsx';
 import { Assignment } from './Assignment.tsx';
 import { Runtime } from './Runtime.tsx';
+import { ScrollText } from 'lucide-react';
+import { Diagnostics } from './Diagnostics.tsx';
 import './settings.css';
 
 const pages = [
@@ -12,6 +14,7 @@ const pages = [
   { id: 'roles', title: '角色分派', icon: Network },
   { id: 'services', title: '检索服务', icon: Compass },
   { id: 'runtime', title: '运行参数', icon: SlidersHorizontal },
+  { id: 'log', title: '报错日志', icon: ScrollText },
 ] as const;
 
 type Page = typeof pages[number]['id'];
@@ -107,9 +110,11 @@ export function Settings({ onSaved, onGuardChange }: Props) {
   }
 
   if (!data) {
+    if(page==='log') return <div className="model-settings"><button className="quiet" type="button" onClick={()=>setPage('channels')}>返回设置</button><Diagnostics/></div>;
     return <div className="model-settings ms-loading" role={notice?.error ? 'alert' : 'status'}>
       {notice ? <><CircleAlert /><span>{notice.message}</span>
-        <button className="secondary" type="button" onClick={() => navigate()}>重新读取</button></>
+        <button className="secondary" type="button" onClick={() => navigate()}>重新读取</button>
+        <button className="quiet" type="button" onClick={()=>navigate('log')}>报错日志</button></>
         : <><LoaderCircle className="ms-spin" />正在读取本机设置…</>}
     </div>;
   }
@@ -117,9 +122,10 @@ export function Settings({ onSaved, onGuardChange }: Props) {
   const props: PaneProps = { data, dirty, change, run, saved, navigate };
   return <div className="model-settings">
     <nav aria-label="模型设置分类" className="ms-tabs">
-      {pages.map(({ id, title, icon: Icon }) => <button key={id} type="button" aria-pressed={page === id}
+      {pages.map(({ id, title, icon: Icon }) => <button key={id} type="button" aria-label={title} aria-pressed={page === id}
         onClick={() => navigate(id)} disabled={!!busy}>
-        <Icon size={18} aria-hidden />{title}
+        <Icon size={18} aria-hidden /><span className="ms-full-label">{title}</span>
+        <span className="ms-short-label">{({channels:'通道',roles:'分派',services:'检索',runtime:'参数',log:'日志'})[id]}</span>
       </button>)}
       <button className="ms-refresh" type="button" title="重新读取设置" aria-label="重新读取设置" disabled={!!busy}
         onClick={() => navigate()}><RefreshCw size={16} aria-hidden /></button>
@@ -130,7 +136,7 @@ export function Settings({ onSaved, onGuardChange }: Props) {
       {busy && <button type="button" className="quiet" onClick={()=>inFlight.current?.abort()}>停止等待</button>}
     </div>}
     <fieldset disabled={!!busy} className="ms-page" key={page} aria-label={pages.find(item => item.id === page)?.title}>
-      {page === 'channels' ? <Channels {...props} /> : page === 'runtime' ? <Runtime {...props} />
+      {page === 'log' ? <Diagnostics /> : page === 'channels' ? <Channels {...props} /> : page === 'runtime' ? <Runtime {...props} />
         : <Assignment {...props} services={page === 'services'} />}
     </fieldset>
   </div>;

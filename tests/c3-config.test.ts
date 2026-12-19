@@ -60,7 +60,7 @@ it('upgrades V1 on read, writes V2 once, preserves keys and drops retired worksh
   } finally { warn.mockRestore(); temp.cleanup(); }
 });
 
-it('upgrades an unversioned file without narrator to the first supported binding and preserves r3 narrator defaults at the old stock budget', () => {
+it('upgrades an unversioned file without narrator to the first supported binding and uses the full default window at the old stock budget', () => {
   const temp = tempDirectory();
   const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
   try {
@@ -72,7 +72,7 @@ it('upgrades an unversioned file without narrator to the first supported binding
     expect(config.defaults).toEqual(narrow);
     expect(config.roles).toEqual({ 'macro.region': narrow, tiandao_judge: wide });
     expect(config.context.roles).toEqual({});
-    expect(roleWindowSettings(config.context, 'narrator').focusTokens).toBe(200_000);
+    expect(roleWindowSettings(config.context, 'narrator').focusTokens).toBe(1_000_000);
     expect(readRouterSettings(temp.path)).not.toHaveProperty('bindings');
   } finally { warn.mockRestore(); temp.cleanup(); }
 });
@@ -104,29 +104,29 @@ it('enforces the exact defaults, configuration ranges, and absence of offline, i
     { concurrency: { perChannelDefault: 1025 } }, { concurrency: { seasonMaxParallel: 1025 } },
     { concurrency: { backgroundMaxParallel: 1025 } }, { channels: [{ ...providers[0], maxConcurrent: 0 }] },
     { channels: [{ ...providers[0], maxConcurrent: 1025 }] }, { roleTuning: { narrator: { enabled: false } } },
-    { context: { defaultModelWindowTokens: 31_999 } }, { context: { roles: { narrator: { windowTokens: 7_999 } } } },
-    { context: { roles: { narrator: { focusTokens: -1 } } } }, { context: { roles: { narrator: { maxOutputTokens: 63 } } } },
+    { context: { defaultModelWindowTokens: 0 } }, { context: { roles: { narrator: { windowTokens: 0 } } } },
+    { context: { roles: { narrator: { focusTokens: -1 } } } }, { context: { roles: { narrator: { maxOutputTokens: 0 } } } },
   ]) expect(LocalConfigV2.safeParse({ configVersion: 2, ...invalid }).success).toBe(false);
 });
 
-it('clamps the model window, reserves output plus two percent, then subtracts fixed input from the focus budget', () => {
+it('uses the whole window and deducts only an explicit output allowance and fixed input', () => {
   for (const role of AGENT_ROLES) {
     const configured = roleWindowSettings(undefined, role);
     expect(configured.windowTokens).toBe(1_000_000);
     expect(clampBudget(configured)).toEqual({
-      effectiveWindow: 980_000 - ROLE_SPECS[role].defaults.maxOutputTokens, effectiveFocus: ROLE_SPECS[role].defaults.focusTokens,
+      effectiveWindow: 1_000_000, effectiveFocus: ROLE_SPECS[role].defaults.focusTokens,
     });
   }
   const narrator = roleWindowSettings(undefined, 'narrator');
   expect(clampBudget({ ...narrator, modelWindowTokens: 200_000, fixedUsed: 14_000 }))
-    .toEqual({ effectiveWindow: 188_000, effectiveFocus: 174_000, clampedTo: 188_000 });
+    .toEqual({ effectiveWindow: 1_000_000, effectiveFocus: 986_000 });
   expect(clampBudget({ ...narrator, modelWindowTokens: 200_000, windowTokens: 90_000, fixedUsed: 14_000 }))
-    .toEqual({ effectiveWindow: 80_200, effectiveFocus: 66_200 });
-  expect(clampBudget({ ...narrator, modelWindowTokens: 8_000 })).toEqual({ effectiveWindow: 0, effectiveFocus: 0, clampedTo: 0 });
-  expect(clampBudget({ ...narrator, modelWindowTokens: 200_000, fixedUsed: 200_000 }).effectiveFocus).toBe(0);
+    .toEqual({ effectiveWindow: 90_000, effectiveFocus: 76_000 });
+  expect(clampBudget({ ...narrator, modelWindowTokens: 8_000, maxOutputTokens: 8_000 })).toEqual({ effectiveWindow: 0, effectiveFocus: 0, clampedTo: 0 });
+  expect(clampBudget({ ...narrator, modelWindowTokens: 200_000, maxOutputTokens: 1_000, fixedUsed: 200_000 }).effectiveFocus).toBe(0);
 });
 
-it('exposes the six settings routes with four groups, 21 advanced roles, effective source and model clamp, and no secrets', async () => {
+it('exposes the six settings routes with four groups, 22 advanced roles, effective source and model reference, and no secrets', async () => {
   const fixture = fixtureWorld();
   const configFile = join(fixture.path, 'config.json');
   writeFileSync(configFile, JSON.stringify({ configVersion: 2, channels: providers, roleTuning: { narrator: { temperature: 0.4 } } }), 'utf8');
@@ -144,7 +144,7 @@ it('exposes the six settings routes with four groups, 21 advanced roles, effecti
     const empty = await catalog();
     expect(empty.defaults).toBeNull();
     expect(empty.groups.map(({ family, roles }) => [family, roles.length])).toEqual([
-      ['front', 8], ['memory', 2], ['companion', 2], ['world', 9],
+      ['front', 8], ['memory', 3], ['companion', 2], ['world', 9],
     ]);
     expect(empty.groups.flatMap(({ roles }) => roles.map(({ role }) => role))).toEqual(AGENT_ROLES);
     expect(empty.groups.every(({ roles }) => roles.every(({ advanced, effective }) => advanced && effective === null))).toBe(true);
@@ -155,7 +155,7 @@ it('exposes the six settings routes with four groups, 21 advanced roles, effecti
     const lookup = (role: string) => current.groups.flatMap(({ roles }) => roles).find((item) => item.role === role);
     expect(lookup('narrator')).toMatchObject({
       advanced: true, effective: { channel: 'narrow', model: 'tight', source: 'role' },
-      context: { windowTokens: 1_000_000, focusTokens: 200_000, maxOutputTokens: 8_000, clampedTo: 188_000 },
+      context: { windowTokens: 1_000_000, focusTokens: 1_000_000, modelWindowTokens: 200_000, effectiveWindow: 1_000_000 },
       tuning: { temperature: 0.4 },
     });
     expect(lookup('intent_gate')?.effective?.source).toBe('family');
@@ -208,7 +208,7 @@ it('keeps the old profile write contract and maps a legacy sub-profile to a live
   } finally { runtime.close(); fixture.cleanup(); }
 });
 
-it('uses the active model window in actual turn assembly and records its clamp and fixed input in Inspector', async () => {
+it('treats channel size as advisory in turn assembly and reserves the configured output', async () => {
   const fixture = fixtureWorld();
   const fetch = vi.fn<ModelFetch>(async (_url, init) => {
     const body = JSON.parse(String(init.body));
@@ -229,17 +229,19 @@ it('uses the active model window in actual turn assembly and records its clamp a
     expect(engine.readTurnEvents(turnId).at(-1)?.event).toBe('done');
     const inspector = await decoded(await app.request('/api/inspector/' + turnId), 'GET /api/inspector/:turnId');
     expect(inspector).toMatchObject({
-      context: { windowTokens: 1_000_000, fixedUsed: 6_840, effectiveWindow: 6_840, effectiveFocus: 0, maxOutputTokens: 1_000, clampedTo: 6_840 },
-      input: { originalChars: 8_000, usedChars: expect.any(Number) },
-      uncertainties: expect.arrayContaining([expect.objectContaining({ code: 'window_clamped_by_model' }), expect.objectContaining({ code: 'input_clipped' })]),
+      context: { windowTokens: 1_000_000, fixedUsed: expect.any(Number), effectiveWindow: 999_000, effectiveFocus: 0, maxOutputTokens: 1_000 },
+      input: { originalChars: 8_000, usedChars: 8_000 },
     });
+    if (!('context' in inspector)) throw new Error('Missing full inspector');
+    expect(inspector.context?.fixedUsed).toBeGreaterThan(8_000);
+    expect(inspector.uncertainties?.some(note => ['window_clamped_by_model','input_clipped'].includes(note.code)) ?? false).toBe(false);
     const narrator = fetch.mock.calls.map(([, init]) => JSON.parse(String(init.body))).filter(({ stream }) => stream === true);
     expect(narrator).toHaveLength(1);
     expect(narrator[0]).toMatchObject({ model: 'chat', max_completion_tokens: 1_000 });
   } finally { runtime.close(); fixture.cleanup(); }
 });
 
-it('does not send an oversized frozen prompt to a smaller fallback model', async () => {
+it('respects fallback order even when a model advertises a smaller window', async () => {
   const fetch = vi.fn<ModelFetch>(async (url) => url.startsWith('https://first.')
     ? Response.json({ error: { message: 'offline denied' } }, { status: 401 }) : openaiJson('大窗接续'));
   const channels = ['first', 'tiny', 'roomy'].map((id) => ({
@@ -252,6 +254,6 @@ it('does not send an oversized frozen prompt to a smaller fallback model', async
   });
   const call: ModelCall = { role: 'narrator', messages: [{ kind: 'turn', role: 'user', text: 'a'.repeat(4_000) }],
     maxOutputTokens: 1_000, priority: 0, output: { type: 'text' }, stream: false };
-  expect((await router.call(call)).target?.channel).toBe('roomy');
-  expect(fetch.mock.calls.map(([url]) => new URL(url).hostname)).toEqual(['first.fixture.invalid', 'roomy.fixture.invalid']);
+  expect((await router.call(call)).target?.channel).toBe('tiny');
+  expect(fetch.mock.calls.map(([url]) => new URL(url).hostname)).toEqual(['first.fixture.invalid', 'tiny.fixture.invalid']);
 });

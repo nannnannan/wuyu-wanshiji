@@ -52,16 +52,14 @@ it('indexes the four quarters and a life newest-first, while keeping the origina
   expect(memory).not.toContain('记忆索引');
 });
 
-it('caps the index at twelve after sorting same-season summaries by descending id', async () => {
+it('keeps all fourteen same-season summaries in descending order while they fit', async () => {
   const snap = snapshot({ summaries: Array.from({ length: 14 }, (_, i) => row(i + 1, 2, 12)) });
   const result = await build(snap);
-  expect(indexIds(result)).toEqual([14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3]);
-  expect(result.inspector.uncertainties).toContainEqual(expect.objectContaining({
-    code: 'memory_index_truncated', refs: ['summary:1', 'summary:2'],
-  }));
+  expect(indexIds(result)).toEqual([14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]);
+  expect(result.inspector.uncertainties ?? []).not.toContainEqual(expect.objectContaining({code:'memory_index_truncated'}));
 });
 
-it('keeps only the adjacent scene summary, without superseded, off-path or future entries', async () => {
+it('omits scenes covered by history as well as superseded, off-path and future entries', async () => {
   const path = pathTurns(15, 13);
   const snap = snapshot({ summaries: [
     row(1, 1, 13, longText, { toNode: 'a3' }),
@@ -72,12 +70,13 @@ it('keeps only the adjacent scene summary, without superseded, off-path or futur
     row(6, 2, 14),
   ] }, path);
   const result = await build(snap);
-  expect(indexIds(result)).toEqual([2, 4]);
-  expect(indexLines(result)[0]).toMatch(/^忆M2〔场｜/u);
-  expect(result.inspector.history.summariesUsed).toEqual([4, 2]);
+  expect(indexIds(result)).toEqual([4]);
+  expect(indexLines(result)[0]).toMatch(/^忆M4〔季｜/u);
+  expect(result.inspector.history.summariesUsed).toEqual([4]);
+  expect(result.inspector.history.rawTurns).toBe(15);
 });
 
-it('keeps a 60-character Unicode anchor, prefers a long enough sentence, and deduplicates short full entries', async () => {
+it('keeps Unicode bodies beyond the former 60-character anchor without repeating selected entries', async () => {
   const early = '短句。' + '𠮷'.repeat(75);
   const sentence = '渡口的人都在雨里等了很久，终于看见了船上的灯。';
   const result = await build(snapshot({ summaries: [
@@ -85,25 +84,25 @@ it('keeps a 60-character Unicode anchor, prefers a long enough sentence, and ded
     row(8, 2, 11, early),
     row(9, 2, 12, '只留一份。'),
   ] }));
-  expect(indexIds(result)).toEqual([8, 7]);
+  expect(indexIds(result)).toEqual([9, 8, 7]);
   const anchors = indexLines(result).map((line) => line.slice(line.indexOf('〕') + 1));
-  expect(chars(anchors[0]!)).toBe(60);
-  expect(anchors[0]).toBe('短句。' + '𠮷'.repeat(56) + '…');
-  expect(anchors[1]).toBe(sentence);
+  expect(anchors).toEqual(['', '', sentence + '余'.repeat(100)]);
+  expect(zone(result, 'Z3a').split(early)).toHaveLength(2);
+  expect(zone(result, 'Z3a').split('只留一份。')).toHaveLength(2);
   expect(zone(result, 'Z3a')).toContain('忆M9·详〔上季〕：只留一份。');
 });
 
-it('spends scarce D-slot budget on index lines before full summaries, with a near-full history', async () => {
+it('shares the window between history and full summaries when one zone would have overflowed', async () => {
   const path = pathTurns(14, 13).map((node) => ({ ...node, contentCanon: '渡'.repeat(124) }));
   const snap = snapshot({ summaries: [row(1, 2, 12, '渡口旧时。'.repeat(125)), row(2, 2, 11, '收过雨伞。'.repeat(125))] }, path);
   const result = await build(snap, { budgetChars: 8_000 });
-  expect(result.inspector.history.rawTurns).toBe(13);
+  expect(result.inspector.history.rawTurns).toBe(14);
   expect(indexIds(result)).toEqual([1, 2]);
-  expect(result.inspector.history.summariesUsed).toEqual([]);
+  expect(result.inspector.history.summariesUsed).toEqual([1, 2]);
   expect(result.messages.reduce((n, message) => n + chars(message.text), 0)).toBeLessThanOrEqual(8_000);
 });
 
-it('limits solo indexes to six entries owned by the focused NPC, its entity, or the world', async () => {
+it('keeps all relevant solo indexes, scoped to the focused NPC, its entity, or the world', async () => {
   const npc = npcIds[0]!;
   const snap = { ...snapshot({ summaries: [
     ...Array.from({ length: 8 }, (_, i) => row(i + 1, 2, 12, longText, { owner: i % 2 ? 'world' : npc })),
@@ -111,11 +110,9 @@ it('limits solo indexes to six entries owned by the focused NPC, its entity, or 
     row(100, 2, 12, '旁人的记忆。', { owner: npcIds[1]! }),
   ] }), npcMeta: { [npc]: { entityId: 'entity-of-focus' } } };
   const result = await build(snap, { profile: 'npc_companion', focus: { npcId: npc } });
-  expect(indexIds(result)).toEqual([9, 8, 7, 6, 5, 4]);
+  expect(indexIds(result)).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1]);
   expect(zone(result, 'Z3a')).not.toContain('旁人的记忆');
-  expect(result.inspector.uncertainties).toContainEqual(expect.objectContaining({
-    code: 'memory_index_truncated', refs: ['summary:1', 'summary:2', 'summary:3'],
-  }));
+  expect(result.inspector.uncertainties ?? []).not.toContainEqual(expect.objectContaining({code:'memory_index_truncated'}));
 });
 
 it('uses day precision for companion episodes, preserving untimestamped fixtures', async () => {

@@ -57,13 +57,14 @@ function reply(call: ModelCall): Tape {
     case 'npc_life': return { json: { log: '一日平安。', contact: false, proposals: [] } };
     case 'macro.location': return { json: { digest: '最近报告 ' + call.scope, news: [{ text: '新近传闻 ' + call.scope }] } };
     case 'npc_companion': return { text: '茶叶已经晒过了，记得带伞。' };
+    case 'lore_scribe': return { json: { newEntries: [], updateEntries: [], overlays: [] } };
     case 'memory_compactor': return { json: { summaries: [{ level: 1, text: '这一段在河边候茶。' }] } };
     default: throw new Error('Unexpected C5 model role ' + call.role);
   }
 }
 
 export async function spin() { await settle(); await settle(); }
-export function c5(options: { cast?: number; config?: object; stub?: Stub; extractor?: EngineOptions['extractor'] } = {}) {
+export function c5(options: { dynamicEmbedder?: EngineOptions['dynamicEmbedder']; cast?: number; config?: object; stub?: Stub; extractor?: EngineOptions['extractor'] } = {}) {
   const tmp = tempDirectory();
   const path = join(tmp.path, 'master.db');
   seedWorldMaster(path, bundle(options.cast ?? 1));
@@ -85,6 +86,7 @@ export function c5(options: { cast?: number; config?: object; stub?: Stub; extra
   } };
   const world = openWorldMasterReadonly(path);
   const create = () => createEngine({ clock, dataDirectory: tmp.path, world, router, timeZone: 'UTC',
+    ...(options.dynamicEmbedder ? { dynamicEmbedder: options.dynamicEmbedder } : {}),
     ...(options.extractor ? { extractor: options.extractor } : {}) });
   let engine = create();
   const { saveId } = engine.createSave({ name: 'C5', mode: 'sandbox',
@@ -98,7 +100,7 @@ export function c5(options: { cast?: number; config?: object; stub?: Stub; extra
     dev: true, story: engine, signal: new AbortController().signal, storyError: () => undefined,
     turnStream: () => new Response(null, { status: 200 }), globalStream: () => new Response(null, { status: 200 }) });
   return {
-    get engine() { return engine; }, saveId, root, clock, calls, raw, http,
+    get engine() { return engine; }, saveId, root, clock, calls, raw, http, worldFile: path,
     worldRaw<T>(fn: (db: Db) => T): T { const db = openWritableDb(path); try { return fn(db); } finally { db.close(); } },
     restart() { engine.close(); engine = create(); },
     config(value: object) { writeLocalConfig({ configVersion: 2, ...value }, tmp.path); },

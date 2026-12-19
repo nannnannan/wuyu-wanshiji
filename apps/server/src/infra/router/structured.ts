@@ -1,14 +1,16 @@
 import { z } from 'zod';
-import type { CanonicalMessage, ProviderKind } from '@wuyu/shared';
+import type { CanonicalMessage, ProviderKind, StructuredModePreference } from '@wuyu/shared';
 import { RouterError } from './types.ts';
 import type { FinalResult, ModelCall, ModelCaps, ModelOutput, StructuredMode, WireStructure } from './types.ts';
 
 type JsonOutput<T> = Extract<ModelOutput<T>, { type: 'json' }>;
 
-export function structureModes(kind: ProviderKind, caps: ModelCaps): StructuredMode[] {
+export function structureModes(kind: ProviderKind, caps: ModelCaps, preference: StructuredModePreference = 'auto'): StructuredMode[] {
   const modes: StructuredMode[] = [];
   if (kind !== 'anthropic' && caps.jsonMode === 'schema' && !caps.disabled?.includes('response_format')) modes.push('schema');
   if ((caps.tools ?? caps.jsonMode === 'tools') && !caps.disabled?.includes('tools')) modes.push('tools');
+  if (preference === 'prompt') return ['prompt'];
+  if (preference !== 'auto' && modes.includes(preference)) return [preference,...modes.filter(m => m !== preference),'prompt'];
   return [...modes, 'prompt'];
 }
 
@@ -23,7 +25,7 @@ export function makeStructure(output: JsonOutput<unknown>, mode: StructuredMode,
 
 export function wireStructure(call: ModelCall, kind: ProviderKind, caps: ModelCaps, provided?: WireStructure): WireStructure | undefined {
   if (call.output.type === 'text') return undefined;
-  return provided ?? makeStructure(call.output, structureModes(kind, caps)[0] ?? 'prompt');
+  return provided ?? makeStructure(call.output, structureModes(kind, caps, call.structuredModePreference)[0] ?? 'prompt');
 }
 
 export function withStructurePrompt(messages: ModelCall['messages'], wire?: WireStructure): readonly CanonicalMessage[] {

@@ -94,10 +94,12 @@ const scene = (ids: string[] = [lead.id]) => {
 };
 
 function assemble(snap: ReadSnapshot, input = '我按住茶盏，询问城中近况。', options: {
-  view?: LoreView; lore?: LorePick[]; cast?: NpcIntent[]; budgetChars?: number;
+  view?: LoreView; lore?: LorePick[]; cast?: NpcIntent[]; budgetChars?: number; excerptTokens?: number;
 } = {}) {
   const loreView = options.view ?? fixture.view;
-  const deps = { lore: loreView, cleaner, z1Core: '以眼前可见的事写下去，照顾说话的分寸。' };
+  const deps = { lore: loreView, cleaner, z1Core: '以眼前可见的事写下去，照顾说话的分寸。',
+    ...(options.excerptTokens === undefined ? {} : { modelBudget: { settings:roleWindowSettings(undefined,'narrator'),
+      narratorExcerptTokens:options.excerptTokens } }) };
   const req = makeReq(snap, input, options.budgetChars === undefined ? {} : { budgetChars: options.budgetChars });
   const ids = sceneActors(snap, loreView);
   const prefix = frontScenePrefix(snap, deps, ids);
@@ -192,7 +194,7 @@ describe('V2-S2 · real persona projections', () => {
     expect(p95(times)).toBeLessThan(0.2);
   });
 
-  it('keeps 15 matched real entries and eight turns while cutting the full-body window by over 55%', () => {
+  it('keeps 15 matched real entries and eight turns with complete public fields and supports an explicit compact excerpt budget', () => {
     expect(matched).toHaveLength(15);
     expect(actors.every(({ content_core }) => content_core.length >= 5_500 && content_core.length <= 6_100)).toBe(true);
     const history = pathTurns(8).map((floor, i) => ({ ...floor, speaker: floor.role === 'user' ? 'player' : null,
@@ -224,8 +226,13 @@ describe('V2-S2 · real persona projections', () => {
     });
     process.stdout.write(`[V2-S2 narrator] baseline=${baseline} chars sliced=${size} chars drop=${(100 * drop).toFixed(2)}% p95=${p95(times).toFixed(3)}ms n=${times.length}\n`);
     expect(baseline).toBeGreaterThan(20_000);
-    expect(size).toBeLessThanOrEqual(9_500);
-    expect(drop).toBeGreaterThan(0.55);
+    expect(size).toBeLessThanOrEqual(actual.inspector.context!.effectiveWindow);
+    for (const entry of matched.slice(0, 8)) expect(allText(actual)).toContain(entry.content_core);
+    expect(size).toBeLessThan(baseline);
+    const limited = assemble(snap, input, { lore: picks, excerptTokens: 4_500 });
+    expect(limited.inspector.budget.C[0]).toBeLessThan(actual.inspector.budget.C[0]);
+    const compact = limited.messages.reduce((total, {text}) => total + chars(text), 0);
+    expect(1 - compact / baseline).toBeGreaterThan(0.55);
     expect(p95(times)).toBeLessThan(25);
   });
 
@@ -420,22 +427,22 @@ describe('V2-S2 · real persona projections', () => {
     }
   }));
 
-  it('honors lore granularity, caps by relevance and ID, and does not drop an unlocked secret when downgraded', () => {
+  it('honors all requested public and unlocked levels and preserves relevance and ID ordering', () => {
     const bare = scene();
     const snap = { ...bare, flags: { 's2.unlock': true } };
     const picks = lore.map(({ id }, i): LorePick => ({ id, granularity: i === 5 ? 2 : i === 6 ? 1 : 3,
       relevance: [0.7, 0.95, 0.95, 0.9, 0.55, 0.99, 0.99][i]! })).reverse();
     const actual = assemble(snap, '逐条问清这几份货签。', { lore: picks });
-    const expectedGrades = [2, 3, 3, 3, 2, 2, 1];
+    const expectedGrades = [3, 3, 3, 3, 3, 2, 1];
     for (const [i, entry] of lore.entries()) {
       const line = actual.messages.find((m) => m.kind === 'injection' && m.label === 'lore' && m.text.includes('【' + entry.title + '】'))?.text;
       expect(line).toBeDefined();
       if (expectedGrades[i] === 3) expect(line).toContain(entry.content_core);
       else {
-        expect(line).not.toContain('公开正文终点' + i);
+        if (expectedGrades[i] === 1) expect(line).not.toContain('公开正文终点' + i);
         if (expectedGrades[i] === 2) {
           expect(line).toContain('消息来源：舵房账簿' + i);
-          expect(line).toContain('公开正文起点' + i);
+          expect(line).toContain(entry.content_core);
         } else expect(line).not.toContain('公开正文起点' + i);
       }
       if (entry.content_secret) expect(line).toContain(entry.content_secret);
@@ -445,12 +452,12 @@ describe('V2-S2 · real persona projections', () => {
     expect(assemble(snap, '逐条问清这几份货签。', { lore: [...picks].reverse() }).contextHash).toBe(actual.contextHash);
   });
 
-  it('uses the routine 4500 focus allowance and honors an explicit large settings override', () => {
-    const config = ContextConfigSchema.parse({ roles: { narrator: { focusTokens: 200_000 } } });
+  it('uses the full focus allowance and honors an explicit smaller excerpt override', () => {
+    const config = ContextConfigSchema.parse({ roles: { narrator: { narratorSoftExcerptTokens: 200_000 } } });
     const router = new ModelRouter({ context: config, caps: new CapsStore({ overrideFile: false }), channels: [] });
     expect(router.budgetFor('narrator').narratorExcerptTokens).toBe(200_000);
     expect(router.budgetFor('npc_intent').narratorExcerptTokens).toBeUndefined();
-    expect(assemble(scene()).inspector.context?.focusTokens).toBe(4500);
-    expect(roleWindowSettings(config, 'narrator').focusTokens).toBe(200_000);
+    expect(assemble(scene()).inspector.context?.focusTokens).toBe(1_000_000);
+    expect(roleWindowSettings(config, 'narrator').focusTokens).toBe(1_000_000);
   });
 });

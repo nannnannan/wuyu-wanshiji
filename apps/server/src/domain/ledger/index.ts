@@ -34,7 +34,7 @@ export const DiceSchema = z.strictObject({
 export type FrozenDice = z.infer<typeof DiceSchema>;
 export const RulingProposalSchema = z.strictObject({
   verdict: z.enum(['allow', 'soften', 'reject']),
-  reason: z.string().min(1).max(1000), guidance: z.string().min(1).max(1500),
+  reason: z.string().min(1), guidance: z.string().min(1),
   deltas: z.array(DeltaOpSchema).max(32).default([]),
   unlock: z.array(UnlockSuggestionSchema).optional(),
 });

@@ -1,5 +1,8 @@
 import { ContextUsageSchema, ManagedContextSchema } from './summaries.ts';
 import { z } from 'zod';
+import { NarrativePresetConfigSchema, NpcPatchSchema } from './presets.ts';
+import { PackOriginSchema, PackRunSchema, StoryAppendixSchema } from './prompt-packs.ts';
+import { PlayerBookContextSchema } from './player-book.ts';
 import { BudgetCharsSchema, GenTypeSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count, PositiveIntSchema as positive, ProfileIdSchema, WorldRevisionSchema } from './common.ts';
 import { CommitmentSchema, FlagValueSchema, StateSnapshotSchema } from './state.ts';
 import { CategoryCodeSchema, GranularitySchema, RegionSchema, SlotIdSchema } from './taxonomy.ts';
@@ -52,7 +55,8 @@ export const CanonicalMessageSchema = z.discriminatedUnion('kind', [
     nodeId: text.optional(), cacheBreakpoint: z.boolean().optional(),
   }),
   z.strictObject({
-    kind: z.literal('injection'), depth: z.literal([0, 1]), label: z.enum(['state', 'lore', 'tail', 'hint']),
+    kind: z.literal('injection'), depth: z.literal([0, 1]), label: z.enum(['state', 'lore', 'tail', 'hint','preset']),
+    origin: PackOriginSchema.optional(),
     text: z.string(),
   }),
 ]);
@@ -90,9 +94,13 @@ export type Uncertainty = z.infer<typeof UncertaintySchema>;
 
 export const InspectorSnapshotSchema = z.strictObject({
   turnId: text, profile: ProfileIdSchema, seed: count, contextHash: text, loreRevision: WorldRevisionSchema,
-  budget: z.strictObject({ total: count, A: budgetSlot, B: budgetSlot, C: budgetSlot, D: budgetSlot }),
+  budget: z.strictObject({
+    total: count, A: budgetSlot, B: budgetSlot, C: budgetSlot, D: budgetSlot,
+    capacity: count.optional(), used: count.optional(), unit: z.enum(['chars', 'tokens']).optional(),
+    truncated: count.optional(), excluded: count.optional(), reasons: z.array(text).optional(),
+  }),
   context: z.strictObject({
-    windowTokens: count, focusTokens: count, maxOutputTokens: count, fixedUsed: count,
+    windowTokens: count, focusTokens: count, maxOutputTokens: count.optional(), fixedUsed: count,
     effectiveWindow: count, effectiveFocus: count, clampedTo: count.optional(),
   }).optional(),
   contextUsage: ContextUsageSchema.optional(),
@@ -112,6 +120,7 @@ export const InspectorSnapshotSchema = z.strictObject({
   }),
   front: z.strictObject({
     sceneEpoch: count,
+    waitMs: z.strictObject({ safety: count, cast: count }).optional(),
     lanes: z.array(z.strictObject({
       role: AgentRoleSchema, scope: text, outcome: z.enum(['ok', 'error', 'timeout', 'soft_deadline', 'aborted', 'straggler_cutoff']),
       settledMs: count, stableHash: z.strictObject({ Z1: text, Z2: text.optional() }).optional(),
@@ -126,7 +135,8 @@ export const InspectorSnapshotSchema = z.strictObject({
   stateWrites: z.array(z.strictObject({
     source: z.enum(['judge', 'extractor']), status: z.enum(['accepted', 'rejected']), reason: text.optional(),
   })).optional(),
-  output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text), spoilerRefs: z.array(text).optional() }).optional(),
+  output: z.strictObject({ hardHits: z.array(text), softHits: z.array(text), spoilerRefs: z.array(text).optional(),
+    appendix:StoryAppendixSchema.optional() }).optional(),
   uncertainties: z.array(UncertaintySchema).max(32).optional(),
 });
 export type InspectorSnapshot = z.infer<typeof InspectorSnapshotSchema>;
@@ -141,6 +151,9 @@ export const InspectorDiffSchema = z.strictObject({
 export type InspectorDiff = z.infer<typeof InspectorDiffSchema>;
 
 export const AssembledContextSchema = z.strictObject({
+  pack: PackRunSchema.optional(),
+  // Offset in the state message before public memory is appended. No private text is repeated here.
+  stateBodyEnd: count.optional(),
   messages: z.array(CanonicalMessageSchema), contextHash: text, inspector: InspectorSnapshotSchema,
 });
 export type AssembledContext = z.infer<typeof AssembledContextSchema>;
@@ -148,7 +161,8 @@ export type AssembledContext = z.infer<typeof AssembledContextSchema>;
 export const PathNodeSchema = z.strictObject({
   id: text, role: z.enum(['user', 'narrator', 'system_note']), speaker: text.nullable(),
   contentCanon: z.string(), summary: z.string().nullable(), seasonIndex: count,
-  addressedNpcId: text.optional(),
+  presentNpcIds: z.array(text).readonly().optional(),
+  addressedNpcId: text.optional(), sceneSeason: z.int().min(0).max(3).optional(),
   dayInSeason: z.int().min(1).max(90).optional(),
   shichen: z.int().min(0).max(11).optional(),
 });
@@ -189,9 +203,11 @@ export const ReadSnapshotSchema = z.strictObject({
   currentUserNodeId: text.optional(),
   turnActivations: z.array(TurnActivationSchema.readonly()).readonly().optional(),
   playerName: text.optional(),
+  playerBook:PlayerBookContextSchema.optional(),
   playerFactionId: text.optional(),
   activeEventIds: z.array(text).readonly().optional(),
   sceneSummary: z.string().optional(),
+  preset: NarrativePresetConfigSchema.optional(), npcPatches: z.array(NpcPatchSchema).readonly().optional(),
   npcMeta: z.record(text, z.strictObject({
     entityId: text.optional(), title: text.optional(), initiative: z.number().optional(),
     state: StateSnapshotSchema.shape.player.optional(),

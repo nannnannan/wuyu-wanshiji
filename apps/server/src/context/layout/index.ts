@@ -1,15 +1,17 @@
-import { formatPlayerPositioning } from '@wuyu/shared';
+import { dailyRecord, formatPlayerPositioning, formatPublicPlayerPersona, playerBookPrompt } from '@wuyu/shared';
 import type { CanonicalMessage, ContextRequest, InspectorSnapshot, PathNode, ReadSnapshot } from '@wuyu/shared';
 import { compareText } from '../../domain/lore/read/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
 import { contextRegion, publicReferenceAllowed, realmName } from '../activate/index.ts';
 import type { ActivationCandidate } from '../activate/index.ts';
-import { chars, clipText, cutPublic, scaleBudget } from '../budget/index.ts';
+import { chars, clipText } from '../budget/index.ts';
 import type { BudgetBlock, BudgetResult } from '../budget/index.ts';
+import { presetPrefix, presetTail } from '../presets/index.ts';
 import type { ProfileSpec, Zone } from '../profiles/index.ts';
 import type { MacroValues } from '../render/index.ts';
 import type { SceneDirector } from './director.ts';
 import { planHistory } from './history.ts';
+import { dailyRecordRule } from './front.ts';
 import { planMemory } from './memory.ts';
 import type { MemoryLine, MemoryNote } from './memory.ts';
 
@@ -37,14 +39,14 @@ export function macroValues(
   const { clock, player, scene } = snap.state;
   const location = scene.locationId ? view.get(scene.locationId) : undefined;
   return {
-    player: clipText(snap.playerName ?? '玩家', 60),
+    player: snap.playerName ?? '玩家',
     'player.realm': realmName(player.realm, player.realmPhase ?? 'early'),
     'player.region': regions[scene.region],
-    npc: director.main ? clipText(director.main.title, 60) : '',
-    'npc.title': director.main ? clipText(snap.npcMeta?.[director.main.id]?.title ?? director.main.title, 60) : '',
+    npc: director.main ? director.main.title : '',
+    'npc.title': director.main ? (snap.npcMeta?.[director.main.id]?.title ?? director.main.title) : '',
     season: seasons[clock.season]!, solar_term: terms[clock.solarTerm]!, shichen: shichen[clock.shichen]! + '时',
-    era_year: clipText(clock.eraName, 20) + clock.year + '年',
-    location: location && publicReferenceAllowed(location, req, snap, profile, view) ? clipText(location.title, 60) : '未定地点',
+    era_year: clock.eraName + clock.year + '年',
+    location: location && publicReferenceAllowed(location, req, snap, profile, view) ? location.title : '未定地点',
   };
 }
 
@@ -75,69 +77,72 @@ export function prepareLayout(
     fixed[zone] = text;
     blocks.push({ key: zone, slot, chars: chars(text), mode });
   };
-  const tidy = (text: string, size: number) => clipText(render(text, 'state', 0).replace(/\s+/gu, ' '), size);
-  const coreLimit = Math.floor(scaleBudget(profile.budget, req.budgetChars).A * 0.52);
+  const tidy = (text: string) => render(text, 'state', 0).replace(/\s+/gu, ' ');
   put('Z1', 'A', [
-    !profile.lite && z1Core ? cutPublic(render(z1Core, 'z1-core', 0, true).trim(), coreLimit) : '',
+    !profile.lite && z1Core ? render(z1Core, 'z1-core', 0, true).trim() : '',
     '【职责】' + render(profile.instruction, profile.key, 0, true),
+    profile.id === 'narrator' && snap.memory?.managed ? dailyRecordRule : '',
+    profile.id === 'narrator' && snap.preset ? presetPrefix(snap) : '',
     profileTemplate ? render(profileTemplate, profile.key + ':static', 0, true).trim() : '',
   ].filter(Boolean).join('\n') + '\n');
 
   const sceneOn = profile.binding === 'scene' || profile.binding === 'none' && profile.id === 'season_director';
   let sceneText = '【场景与人物】\n';
   if (sceneOn) {
-    sceneText += '玩家道果：' + tidy(values.player, 60) + '／' + tidy(values['player.realm'], 20)
-      + tidy(formatPlayerPositioning(player), 80)
-      + '／道心' + player.mood + '／执念「' + tidy(player.obsession, 120) + '」。\n';
+    sceneText += '玩家道果：' + tidy(values.player) + '／' + tidy(values['player.realm'])
+      + tidy(formatPlayerPositioning(player))
+      + '／道心' + player.mood + '／执念「' + tidy(player.obsession) + '」。\n';
   }
   if (profile.id === 'tiandao_judge') {
-    sceneText += '玩家完整状态：' + render(JSON.stringify(player), 'judge-player-state', 0) + '\n';
+    // Self-reported background must not enter the authoritative ledger JSON.
+    const { persona, talents, pastLifeRefs, ...ledger } = player;
+    sceneText += '玩家完整状态：' + render(JSON.stringify(ledger), 'judge-player-state', 0) + '\n';
     const relevant = new Set([...scene.npcIds, req.focus?.npcId].filter((id): id is string => !!id));
     for (const id of [...relevant].sort()) {
       const entry = view.get(id);
       const npc = snap.npcMeta?.[id]?.state;
       if (npc && entry && publicReferenceAllowed(entry, req, snap, profile, view)) {
-        sceneText += tidy(entry.title, 60) + '状态：' + render(JSON.stringify(npc), 'judge-npc-state', 0) + '\n';
+        sceneText += tidy(entry.title) + '状态：' + render(JSON.stringify(npc), 'judge-npc-state', 0) + '\n';
       }
     }
   }
   put('Z2', 'B', sceneText);
   put('Z3a', 'D', '【长期记忆】\n');
   const stateTitle = profile.binding === 'scene'
-    ? '；地点' + tidy(values.location, 60) + '；玩家境界' + values['player.realm'] : '';
-  put('inj_state_lore', 'C', '【当前状态，以此为准】' + tidy(values.era_year, 40) + ' ' + values.season + '／' + values.solar_term
-    + '／' + values.shichen + '；' + regions[contextRegion(req, snap, profile)] + stateTitle + '。\n');
+    ? '；地点' + tidy(values.location) + '；玩家境界' + values['player.realm'] : '';
+  const background = profile.id==='narrator'&&snap.playerBook ? playerBookPrompt(snap.playerBook)
+    :profile.id === 'narrator' || profile.id === 'tiandao_judge' ? formatPublicPlayerPersona(player) : '';
+  put('inj_state_lore', 'C', '【当前状态，以此为准】' + tidy(values.era_year) + ' ' + values.season + '／' + values.solar_term
+    + '／' + values.shichen + '；' + regions[contextRegion(req, snap, profile)] + stateTitle + '。\n'
+    + (background ? render(background, 'player-background', 1) + '\n' : ''));
   if (input !== '') put('user', 'D', render(input, 'user-input', 0), 'clip');
-  const companion = director.interjections.length ? '；可插话：' + director.interjections.map(({ title }) => tidy(title, 60)).join('、') : '';
+  const companion = director.interjections.length ? '；可插话：' + director.interjections.map(({ title }) => tidy(title)).join('、') : '';
   const directorText = profile.id === 'narrator' && director.main
-    ? '本轮主回应者：' + tidy(director.main.title, 60) + companion + '；其余在场者仅作背景，不抢戏。\n' : '';
+    ? '本轮主回应者：' + tidy(director.main.title) + companion + '；其余在场者仅作背景，不抢戏。\n' : '';
   const verdict = profile.id === 'narrator' && snap.verdict?.guidance
-    ? '天道接梗：' + tidy(snap.verdict.guidance, 500) + '\n' : '';
+    ? '天道接梗：' + tidy(snap.verdict.guidance) + '\n' : '';
   let rule: string;
   switch (profile.output) {
-    case 'quote_speaker': rule = '以人设和裁定优先于百科。用 @人物ID「对白」，留出玩家回应的位置。'; break;
+    case 'quote_speaker': rule = snap.preset ? presetTail(snap) : '以人设和裁定优先于百科。用 @人物ID「对白」，留出玩家回应的位置。'; break;
     case 'json': rule = '按职责输出 JSON，不在 JSON 外追加解释。'; break;
     case 'text_or_json': rule = '按传音约定输出正文或结构化回执。'; break;
     case 'text': rule = '输出正文，保持已确认事实。'; break;
   }
   put('inj_tail', 'D', '【尾置指令】\n' + verdict + directorText + rule);
 
-  const planned = planHistory(profile, path, snap.memory?.thread);
+  const planned = planHistory(profile, path, snap.memory?.thread, snap.preset?.summary.preserveRecentFloors);
   const history: HistoryBlock[] = [];
   let depth = 0;
   let stableEnd = planned.turns.findIndex((turn) => turn.key === planned.stableKey);
   if (profile.history.mode === 'staircase' && stableEnd >= 0) {
     // Test stability as of the fixed cache anchor, not as of this turn. If a reply may
-    // cross a cleaning/summary boundary later in the same window, keep it after BP3.
+    // cross a cleaning boundary later in the same window, keep it after BP3.
     const prefix = planned.turns.slice(0, stableEnd + 1);
     let atAnchor = prefix.reduce((sum, turn) => sum + turn.nodes.length, 0);
     for (const [i, turn] of prefix.entries()) {
       for (const node of turn.nodes) {
         const depthAtAnchor = atAnchor--;
-        const floorAtAnchor = i >= prefix.length - planned.floor;
-        const mightSummarize = !!node.summary && (floorAtAnchor || depthAtAnchor <= profile.history.deepSummary);
-        const canonical = node.summary && !mightSummarize ? '（楼层摘要）' + node.summary : node.contentCanon;
-        if (mightSummarize || promptStable?.(canonical, depthAtAnchor) === false) stableEnd = Math.min(stableEnd, i - 1);
+        if (promptStable?.(node.contentCanon, depthAtAnchor) === false) stableEnd = Math.min(stableEnd, i - 1);
       }
     }
   }
@@ -149,21 +154,24 @@ export function prepareLayout(
     for (let j = turn.nodes.length - 1; j >= 0; j--) {
       const node = turn.nodes[j]!;
       const currentDepth = ++depth;
-      const summarized = !required && profile.history.mode === 'staircase'
-        && currentDepth > profile.history.deepSummary && !!node.summary;
-      const text = render(summarized ? '（楼层摘要）' + node.summary : node.contentCanon, 'history:' + node.id, currentDepth);
+      const text = render(node.contentCanon, 'history:' + node.id, currentDepth);
       messages.unshift({ kind: 'turn', role: node.role === 'user' ? 'user' : 'assistant', text, nodeId: node.id });
     }
     const key = 'history:' + turn.key;
-    history.unshift({ key, messages });
+    history.push({ key, messages });
     blocks.push({ key, slot: 'D', chars: messages.reduce((sum, message) => sum + chars(message.text), 0),
       mode: required ? 'floor' : 'optional', queue: 'raw' });
   }
+  history.reverse();
   const { lines, notes } = planMemory(req, snap, profile, view, path, planned.before, ranked);
   const memory = lines.filter((line) => has(line.zone));
   const memoryDraft = memory.map((line) => {
     const text = render(line.text, line.key, 0);
-    return { ...line, text: /^(?:dailySummaries|crises):/u.test(line.key) ? clipText(text, chars(line.text)) : text };
+    if (line.key.startsWith('dailySummaries:')) {
+      const entry = snap.memory?.managed?.entries.find(({ slot, id }) => slot + ':' + id === line.key);
+      return { ...line, text: dailyRecord(text, entry?.source) + '\n' };
+    }
+    return { ...line, text };
   });
   for (const line of memoryDraft) blocks.push({ key: line.key, slot: 'D', chars: chars(line.text),
     mode: line.required ? 'floor' : 'optional', ...(line.queue === undefined ? {} : { queue: line.queue }) });
@@ -174,8 +182,8 @@ export function prepareLayout(
       const key = 'parent-entry:' + id;
       const body = view.publicBody(id);
       if (!body) continue;
-      const text = '父条目【' + tidy(entry.title, 60) + '】'
-        + cutPublic(render(body, key, 0, entry.source === 'master'), 500) + '\n';
+      const text = '父条目【' + tidy(entry.title) + '】'
+        + render(body, key, 0, entry.source === 'master') + '\n';
       memoryDraft.push({ key, zone: 'Z2', text });
       blocks.push({ key, slot: 'B', chars: chars(text) });
     }

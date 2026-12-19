@@ -5,7 +5,7 @@ import {
   AGENT_ROLES, AgentFamilySchema, FAMILY_NAME_ZH, ROLE_SPECS, RoleRoutingResponseSchema,
 } from '@wuyu/shared';
 import {
-  buildChannel, checkPatch, mergeChannels, nextId, roleBinding, serviceChannels, usersOf,
+  buildChannel, checkPatch, mergeChannels, nextId, removedBindings, roleBinding, serviceChannels, unlistedModel, usersOf, validateWindows,
 } from './logic.ts';
 import type { Channel } from './logic.ts';
 import { loadCatalog, previewRouting, saveRouting } from './network.ts';
@@ -47,6 +47,15 @@ function form(fields: Record<string, string>) {
   for (const [key, value] of Object.entries(fields)) input.set(key, value);
   return input;
 }
+
+it('saves Responses as a separate generation protocol and keeps it out of retrieval', () => {
+  const saved = buildChannel(form({id:'responses', kind:'openai_responses', baseUrl:'https://relay.invalid/v1', models:'writer'}));
+  expect(saved).toMatchObject({kind:'openai_responses', models:['writer']});
+  const row:Channel = { ...source, id:'responses', kind:'openai_responses' };
+  expect(serviceChannels('embedding', [row,source])).toEqual([source]);
+  expect(serviceChannels('reranker', [row,source])).toEqual([source]);
+  expect(() => buildChannel(form({id:'main',kind:'openai_responses', baseUrl:source.baseUrl!}),source)).toThrow('重新填写凭据');
+});
 
 function channelForm(overrides: Record<string, string> = {}) {
   return form({
@@ -113,9 +122,9 @@ describe('模型通道', () => {
 });
 
 describe('模型分派', () => {
-  it('resolves draft overrides and null resets in role, family, default order for all 21 roles', () => {
+  it('resolves draft overrides and null resets in role, family, default order for all 22 roles', () => {
     const data = fixture();
-    expect(data.roles).toHaveLength(21);
+    expect(data.roles).toHaveLength(22);
     for (const item of data.roles) {
       const { family, role } = item;
       expect(roleBinding(data, {}, role).effective).toEqual(primary);
@@ -225,5 +234,46 @@ describe('本机请求', () => {
     vi.stubGlobal('fetch',fetch);
     await expect(saveRouting({},ac.signal)).rejects.toMatchObject({name:'AbortError'});
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
+
+
+describe('司书、通道清理和不限输出',()=>{
+  it('warns only when the selected channel has a nonempty list and the bound model is missing',()=>{
+    const data=fixture();
+    const stale={...primary,model:'old-model'};
+    expect(unlistedModel(stale,data.channels)).toBe(true);
+    expect(unlistedModel(primary,data.channels)).toBe(false);
+    expect(unlistedModel({...primary,model:'vec'},data.channels)).toBe(false);
+    expect(unlistedModel(secondary,data.channels)).toBe(false);
+    expect(unlistedModel(null,data.channels)).toBe(false);
+    expect(unlistedModel(stale,[{...source,models:[]}])).toBe(false);
+  });
+  it('clears only affected primary and backup overrides, preserving direct parameters and unrelated models',()=>{
+    const data=fixture();
+    data.families.find(f=>f.family==='memory')!.binding=primary;
+    data.roles.find(r=>r.role==='narrator')!.binding=primary;
+    data.roles.find(r=>r.role==='lore_scribe')!.binding={...secondary,fallback:[primary,...secondary.fallback]};
+    const impact=removedBindings(data,source,['vec','writer-renamed']);
+    expect(impact.names).toHaveLength(3);
+    expect(impact.defaultRemoved).toBe(true);
+    expect(impact.patch).toEqual({families:{memory:null},roles:{narrator:{binding:null},lore_scribe:{binding:secondary}}});
+    expect(removedBindings(data,source,['vec','writer']).names).toEqual([]);
+    expect(removedBindings(data,source,[]).names).toEqual(impact.names);
+    expect(roleBinding(data,impact.patch,'narrator').source).toBe('随默认');
+  });
+  it('keeps unlimited output empty, supports exact positive budgets and rejects nonpositive remaining input',()=>{
+    const data=fixture();
+    const narrator=data.roles.find(r=>r.role==='narrator')!;
+    narrator.context={windowTokens:1_000_000,focusTokens:1_000_000,modelWindowTokens:8192};
+    const patch=(maxOutputTokens:number|null)=>({roles:{narrator:{context:{maxOutputTokens}}}});
+    for(const value of [null,1,999_999])expect(()=>validateWindows(data,checkPatch(patch(value)))).not.toThrow();
+    for(const value of [1_000_000,1_000_001])expect(()=>validateWindows(data,checkPatch(patch(value)))).toThrow('总窗口');
+    expect(checkPatch(patch(null))).toEqual(patch(null));
+    expect(runtimePatch('context',form({'context.defaultModelWindowTokens':'4000001'})))
+      .toEqual({context:{defaultModelWindowTokens:4_000_001}});
+    expect(runtimePatch('concurrency',form({'scribe.autoFillLore':'false','scribe.maxParallel':'3'})))
+      .toEqual({scribe:{autoFillLore:false,maxParallel:3}});
+    expect(()=>runtimePatch('concurrency',form({'scribe.maxParallel':'0'}))).toThrow('范围');
   });
 });

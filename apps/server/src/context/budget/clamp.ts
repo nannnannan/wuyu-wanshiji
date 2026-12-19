@@ -5,15 +5,15 @@ export interface ClampBudgetInput {
   windowTokens?: number;
   modelWindowTokens?: number;
   focusTokens: number;
-  maxOutputTokens: number;
+  maxOutputTokens?: number | undefined;
   fixedUsed?: number;
 }
 
 export function clampBudget({
   defaultModelWindowTokens = DEFAULT_MODEL_WINDOW_TOKENS, windowTokens = defaultModelWindowTokens,
-  modelWindowTokens = defaultModelWindowTokens, focusTokens, maxOutputTokens, fixedUsed = 0,
+  modelWindowTokens, focusTokens, maxOutputTokens, fixedUsed = 0,
 }: ClampBudgetInput) {
-  const effectiveWindow = usableInputWindow(Math.min(windowTokens, modelWindowTokens), maxOutputTokens);
+  const effectiveWindow = usableInputWindow(windowTokens, maxOutputTokens, modelWindowTokens);
   const effectiveFocus = Math.max(0, Math.min(focusTokens, effectiveWindow - fixedUsed));
-  return { effectiveWindow, effectiveFocus, ...(modelWindowTokens < windowTokens ? { clampedTo: effectiveWindow } : {}) };
+  return { effectiveWindow, effectiveFocus, ...(maxOutputTokens !== undefined && modelWindowTokens !== undefined && modelWindowTokens < windowTokens ? { clampedTo: effectiveWindow } : {}) };
 }

@@ -7,7 +7,9 @@ import type { activeTiming } from './path.ts';
 
 export const seedDraw = (seed: number, key: string): number => createRng(JSON.stringify([seed, key])).next();
 
-export function contextRegion(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec): Region {
+type ReferenceRequest = Pick<ContextRequest, 'profile' | 'focus'>;
+
+export function contextRegion(req: ReferenceRequest, snap: ReadSnapshot, profile: ProfileSpec): Region {
   return profile.binding === 'scene' ? snap.state.scene.region : req.focus?.region ?? snap.state.scene.region;
 }
 
@@ -24,7 +26,7 @@ export function inactiveOverlay(rows: readonly LoreOverlay[]): LoreOverlay | und
     || (field === 'status' && overlayValue(value) === 'destroyed'));
 }
 
-function isCanon(entry: EntryLite, rows: readonly LoreOverlay[]): boolean {
+export function isCanon(entry: EntryLite, rows: readonly LoreOverlay[]): boolean {
   return entry.status === 'canon' && !rows.some(({ field, value }) => field === 'status' && overlayValue(value) === 'deprecated');
 }
 
@@ -32,13 +34,13 @@ export function isNpc(entry: EntryLite): boolean {
   return entry.category === 'npc_core' || entry.category === 'npc_archetype' || entry.category === 'canon_fig';
 }
 
-export function visibilityCap(req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec): number {
+export function visibilityCap(req: ReferenceRequest, snap: ReadSnapshot, profile: ProfileSpec): number {
   const top = realmVisibility('zhenxian');
   return profile.secretAccess === 'judge' && req.profile === 'tiandao_judge'
     ? top : Math.min(top, realmVisibility(snap.state.player.realm) + 1);
 }
 
-export function profileAllows(entry: EntryLite, req: ContextRequest, profile: ProfileSpec): boolean {
+export function profileAllows(entry: EntryLite, req: ReferenceRequest, profile: ProfileSpec): boolean {
   if (entry.profiles !== '*' && !entry.profiles.split(',').includes(req.profile)) return false;
   if (profile.binding === 'solo' && isNpc(entry) && entry.id !== req.focus?.npcId) return false;
   return true;
@@ -46,7 +48,7 @@ export function profileAllows(entry: EntryLite, req: ContextRequest, profile: Pr
 
 // Used by summaries/facts/state references, which do not carry a main-name keyword hit.
 export function publicReferenceAllowed(
-  entry: EntryLite, req: ContextRequest, snap: ReadSnapshot, profile: ProfileSpec, view: LoreView,
+  entry: EntryLite, req: ReferenceRequest, snap: ReadSnapshot, profile: ProfileSpec, view: LoreView,
 ): boolean {
   const overlays = view.overlays(entry.id);
   return isCanon(entry, overlays) && !inactiveOverlay(overlays)

@@ -103,7 +103,7 @@ afterEach(() => {
 });
 
 describe('Feature 1: Per-role independent API / model / parameter routing endpoints', () => {
-  it('redacts all raw apiKey and apiKeyRef secrets on GET while projecting default inheritance across all 21 roles and services', async () => {
+  it('redacts all raw apiKey and apiKeyRef secrets on GET while projecting default inheritance across all 22 roles and services', async () => {
     vi.stubEnv('WUYU_V25_EMBED_TOKEN', embedResolvedSecret);
     const harness = createTestHarness(async () => { throw new Error('No network traffic on GET'); });
     try {

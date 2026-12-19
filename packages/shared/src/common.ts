@@ -16,7 +16,7 @@ export const YEAR_FLOW = { timeScale: 'real_day_to_game_year', yearsPerAdvance: 
 export const YearFlowSchema = z.strictObject({
   timeScale: z.literal(YEAR_FLOW.timeScale), yearsPerAdvance: z.literal(YEAR_FLOW.yearsPerAdvance),
 });
-export const BudgetCharsSchema = z.int().min(8_000).max(4_000_000);
+export const BudgetCharsSchema = PositiveIntSchema;
 export const WorldRevisionSchema = NonnegativeIntSchema;
 
 export const ProfileIdSchema = z.enum([...AGENT_ROLES, ...LEGACY_PROFILE_IDS]);

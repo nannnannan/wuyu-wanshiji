@@ -1,0 +1,22 @@
+.player-page{color:var(--ink);font:16px/1.8 var(--serif)}
+.player-page :is(h4,.folio-heading small),.player-page button,.player-book-open.secondary{display:flex;gap:.5rem;align-items:center}
+.player-page h4{color:var(--deep);font:650 19px/1.6 var(--serif);letter-spacing:.08em;margin-bottom:.6rem}
+.player-page .player-ink{padding:1rem 1.2rem;border-left:2px solid var(--gold);background:var(--wash)}
+.player-page .folio-note{margin:.5rem 0 .85rem}
+.player-page .player-ask{display:flex;gap:.5rem;flex-wrap:wrap;padding-top:.7rem;border-top:1px solid var(--line)}
+.player-ask p{flex-basis:100%;font:15px/1.7 var(--sans)}
+.player-page .folio-buttons{justify-content:flex-end}
+.player-page .folio-buttons small{margin-right:auto;color:var(--muted);font-family:var(--sans)}
+.player-page dl>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:.85em;padding-block:.45rem;border-top:1px solid var(--line)}
+.player-page dt{color:var(--jade);font-weight:600}
+.player-page dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.player-page ol{list-style:decimal;padding-left:1.5em}
+.player-page li{margin-bottom:.65rem}
+.player-page li::marker{color:var(--gold)}
+.player-book-open.secondary{justify-content:center}
+@media(max-width:480px){
+  .player-page dl>div{grid-template-columns:1fr;gap:0}
+  .player-page .player-ink{padding:.9rem}
+  .player-page .folio-buttons{flex-wrap:wrap;gap:.35rem}
+  .player-page .folio-buttons button{padding-inline:.5rem}
+}

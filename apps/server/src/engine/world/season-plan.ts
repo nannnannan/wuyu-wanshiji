@@ -256,13 +256,17 @@ export function createWorldSeason(ports: WorldSeasonPorts): SeasonPlugin {
     },
     fallback(current, input: SeasonStepContext, graph) {
       const { kind, scope } = data(current);
+      const source = { heaven: '天道总管', region: '域级总管', location: '地点总管', faction: '势力总管', actor: '人物本年行动',
+        cluster: '冲突仲裁', regionCouncil: '域级合议', history: '天机录史官', jade: '岁末传音',
+        prepare: '年度推演', finalize: '年度推演', worldCouncil: '年度推演' } as const;
+      const warning = { source: source[kind], reason: '未能取得有效回复' } as const;
       switch (kind) {
-        case 'heaven': case 'region': case 'location': case 'faction': return { report: emptyReport(scope, input.fromSeason), directives: [] };
-        case 'actor': return { report: quietActor('actor:' + scope, input.fromSeason) };
-        case 'cluster': return fallbackCluster(storedCluster(input, scope));
-        case 'regionCouncil': return fallbackRegion(get(input, graph), input, scope);
-        case 'history': return fallbackChronicle(get(input, graph), input, scope);
-        case 'jade': return {};
+        case 'heaven': case 'region': case 'location': case 'faction': return { warning, report: emptyReport(scope, input.fromSeason), directives: [] };
+        case 'actor': return { warning, report: quietActor('actor:' + scope, input.fromSeason) };
+        case 'cluster': return { ...fallbackCluster(storedCluster(input, scope)), warning };
+        case 'regionCouncil': return { ...fallbackRegion(get(input, graph), input, scope), warning };
+        case 'history': return { ...fallbackChronicle(get(input, graph), input, scope), warning };
+        case 'jade': return { warning };
         default: return undefined;
       }
     },

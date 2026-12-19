@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -13,7 +12,7 @@ import {
 } from '../apps/server/src/domain/opening/index.ts';
 import { writeLocalConfig } from '../apps/server/src/infra/config.ts';
 import { openWorldMasterReadonly } from '../apps/server/src/infra/db/read/index.ts';
-import { WORKSPACE_ROOT } from '../apps/server/src/infra/paths/index.ts';
+import { openingWorld } from './opening-world.ts';
 import type { ModelFetch } from '../apps/server/src/infra/router/index.ts';
 import { stamp, tempDirectory } from './helpers.ts';
 import {
@@ -239,9 +238,8 @@ describe('v26 Opening & Player Role-Positioning System', () => {
       runtime.dispose();
     }
 
-    const liveMaster = join(WORKSPACE_ROOT, 'data', 'world_master.db');
-    if (existsSync(liveMaster)) {
-      const liveDb = openWorldMasterReadonly(liveMaster);
+    {
+      const liveDb = openWorldMasterReadonly(openingWorld);
       try {
         const liveOptions = buildOpeningOptions(liveDb);
         for (const region of liveOptions.regions) {
@@ -593,9 +591,8 @@ describe('v26 Opening & Player Role-Positioning System', () => {
       minimal.cleanup();
     }
 
-    const liveMaster = join(WORKSPACE_ROOT, 'data', 'world_master.db');
-    if (existsSync(liveMaster)) {
-      const liveDb = openWorldMasterReadonly(liveMaster);
+    {
+      const liveDb = openWorldMasterReadonly(openingWorld);
       try {
         const liveOptions = buildOpeningOptions(liveDb);
         for (const regionOpt of liveOptions.regions) {

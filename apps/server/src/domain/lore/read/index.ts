@@ -27,7 +27,7 @@ export { buildDynamicEmbeddingText, buildPublicEmbeddingText, computeEmbeddingTe
 export type { DynamicEmbeddingSource, PublicEmbeddingSource, PublicTextLimits } from './embedding-text.ts';
 export {
   buildPublicRerankText, createLoreReranker, DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_RERANK_TOP_K,
-  MAX_RERANK_CORE_EXCERPT_CHARS, MAX_RERANK_DOC_CHARS, MAX_RERANK_TIMEOUT_MS, requestRerank,
+  MAX_RERANK_TIMEOUT_MS, requestRerank,
 } from './rerank.ts';
 export type { LoreReranker, RerankOutcome, RerankProvider, RerankQuery, RerankStatus } from './rerank.ts';
 export {

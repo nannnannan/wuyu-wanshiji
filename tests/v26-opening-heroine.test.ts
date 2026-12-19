@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ROLE_POSITIONS } from '../packages/shared/src/index.ts';
@@ -13,7 +12,7 @@ import {
 import { replayLeakGuard } from '../apps/server/src/engine/pipeline/index.ts';
 import { writeLocalConfig } from '../apps/server/src/infra/config.ts';
 import { openWorldMasterReadonly } from '../apps/server/src/infra/db/read/index.ts';
-import { WORKSPACE_ROOT } from '../apps/server/src/infra/paths/index.ts';
+import { openingWorld } from './opening-world.ts';
 import type { ModelFetch } from '../apps/server/src/infra/router/index.ts';
 import { stamp, tempDirectory } from './helpers.ts';
 import {
@@ -405,9 +404,8 @@ describe('v26.1 Beginner-Friendly Heroine-First Opening System', () => {
       runtime.dispose();
     }
 
-    const liveMaster = join(WORKSPACE_ROOT, 'data', 'world_master.db');
-    if (existsSync(liveMaster)) {
-      const liveDb = openWorldMasterReadonly(liveMaster);
+    {
+      const liveDb = openWorldMasterReadonly(openingWorld);
       try {
         const liveOptions = buildOpeningOptions(liveDb);
         expect(liveOptions.heroines.length).toBeGreaterThanOrEqual(200);

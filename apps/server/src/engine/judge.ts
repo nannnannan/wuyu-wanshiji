@@ -1,7 +1,6 @@
 import { nextRealmStep, ROLE_SPECS } from '@wuyu/shared';
 import type { Intent, ProfileId, ReadSnapshot } from '@wuyu/shared';
 import { assembleContext } from '../context/index.ts';
-import { clipText } from '../context/budget/index.ts';
 import { hashText } from '../context/inspector/index.ts';
 import { assertPurity, loreRef } from '../context/layout/index.ts';
 import { RulingProposalSchema, breakthroughAttemptKey } from '../domain/ledger/index.ts';
@@ -95,11 +94,7 @@ export async function rule(input: RulingBasis & {
         : '本次没有随机事件。';
       const player = snap.state.player;
       const paceGate = realmPaceGate(input.pace, player.realm, player.realmPhase);
-      const record = '你是温和的因果记录官与问心劫见证者。问心时可问人为何修仙。'
-        + '用 allow 如实记录境界跨越、物品、时间、关系和执念变化，未发生的事留空。'
-        + '执念可出于守护、求胜、复仇或掠夺。obsession.shift 可填 polarity 与 villainStance。'
-        + '魔道的恶执和敌意可以真实存在。reason 和 guidance 只写可公开的经历。';
-      const { role, priority, defaults } = ROLE_SPECS.tiandao_judge;
+      const { role, priority } = ROLE_SPECS.tiandao_judge;
       const scope = lane?.scope ?? 'turn:' + (snap.currentUserNodeId ?? snap.headNodeId);
       const relevant = lane?.secretIds ?? new Set<string>();
       const capability = FullSecretCapability();
@@ -125,12 +120,11 @@ export async function rule(input: RulingBasis & {
       const stableHash = stable ? { Z1: hashText(stable.text) } : undefined;
       if (stableHash) lane?.onWindow({ stableHash });
       const result = await router.call({ role, scope, ...(lane ? { taskId: lane.taskId, deadlineOwner: 'front' as const } : {}), stream: false, signal, priority,
-        maxOutputTokens: context.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
+        maxOutputTokens: context.inspector.context?.maxOutputTokens,
         messages: [...(blocks.some(({ projection }) => projection === 'ruling_state_and_ledger') ? context.messages : []),
-          { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions + record
-            + (paceGate ? '问心引文可参考' + clipText(paceGate, 180) : '')
-            + '\n只有已经发生且符合门槛的密辛可列入 unlock [{loreId,depth:"full"}]，不要直接提交 secret.* flag。\n'
-            + blocks.map(({ text }) => text).filter(Boolean).join('\n') }],
+          { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions
+            + (paceGate ? '\n问心引文可参考「' + paceGate + '」。' : '')
+            + '\n' + blocks.map(({ text }) => text).filter(Boolean).join('\n') }],
         output: { type: 'json', name: 'tiandao_ruling', schema: RulingProposalSchema } });
       if (stableHash) lane?.onWindow({ stableHash, ...(result.usage.inputTokens ? {
         cacheReadRatio: Math.min(1, result.usage.cacheReadTokens / result.usage.inputTokens) } : {}) });
@@ -159,7 +153,6 @@ export async function rule(input: RulingBasis & {
     // Prose may express style and consequences, but winning or losing is not a model decision.
     ruling = { ...(ruling.verdict === 'allow' ? ruling : { ...ruling, deltas: [] }),
       verdict: 'allow', guidance: '代码骰固定为斗法获胜。不能改判，也不能擅加战利品。' + ruling.guidance };
-    ruling.guidance = ruling.guidance.slice(0, 1500);
   } else if (ruling.verdict !== 'allow') {
     ruling = { ...gentle('照实记录本轮经过。', '接续公开剧情，保留玩家的选择。', 'allow'), deltas: ruling.deltas };
   }

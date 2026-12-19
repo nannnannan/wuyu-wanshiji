@@ -3,8 +3,6 @@ import { TAXONOMY } from '@wuyu/shared';
 import type { CategoryCode, LoreKey, NpcTierRole, Region, SEED_CATEGORY_CODES } from '@wuyu/shared';
 
 export const EMBEDDING_TEXT_SCHEMA_TAG = 'v22';
-export const MAX_EMBEDDING_TEXT_CHARS = 1_200;
-export const MAX_CORE_EXCERPT_CHARS = 600;
 
 export interface PublicEmbeddingSource {
   readonly id: string;
@@ -59,7 +57,7 @@ function excerpt(text: string, maxChars: number): string {
   return text.length <= maxChars ? text : [...text].slice(0, maxChars).join('');
 }
 
-function cleanPublicProse(text: string, maxChars: number): string {
+function cleanPublicProse(text: string, maxChars = Infinity): string {
   return excerpt(text.replace(/`?\[\[ref:[^\]\n]+\]\]`?/gu, '').replace(/[*#`]/gu, '')
     .replace(/\s+/gu, ' ').trim(), maxChars);
 }
@@ -70,7 +68,7 @@ function extractPublicBodyTags(category: CategoryCode, body: PublicEmbeddingSour
   const tags: string[] = [];
   const add = (value: unknown) => {
     if (typeof value !== 'string') return;
-    const text = cleanPublicProse(value, 240);
+    const text = cleanPublicProse(value);
     if (text) tags.push(text);
   };
   for (const field of fields) {
@@ -87,7 +85,7 @@ function extractPublicBodyTags(category: CategoryCode, body: PublicEmbeddingSour
       }
     }
   }
-  return excerpt([...new Set(tags)].join('｜'), 240);
+  return [...new Set(tags)].join('｜');
 }
 
 export interface PublicTextLimits {
@@ -96,14 +94,13 @@ export interface PublicTextLimits {
 }
 
 export function buildPublicEmbeddingText(source: PublicEmbeddingSource, limits: PublicTextLimits = {}): string {
-  const maxCore = limits.maxCoreChars ?? MAX_CORE_EXCERPT_CHARS;
-  const maxTotal = limits.maxTotalChars ?? MAX_EMBEDDING_TEXT_CHARS;
+  const maxCore = limits.maxCoreChars ?? Infinity;
+  const maxTotal = limits.maxTotalChars ?? Infinity;
   const aliases = new Set<string>();
   for (const { key, kind } of source.keys) {
     if (kind !== 'primary' && kind !== 'alias') continue;
     const label = cleanPublicProse(key, maxTotal);
     if (label) aliases.add(label);
-    if (aliases.size >= 12) break;
   }
   return excerpt([
     '标题：' + cleanPublicProse(source.title, maxTotal),

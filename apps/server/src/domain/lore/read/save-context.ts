@@ -8,6 +8,7 @@ const pathSql = `WITH RECURSIVE path(id) AS (
 )`;
 
 // No default to the latest head. The caller chooses a branch, and aborted or sibling runs never count.
+/** @deprecated 仅供旧格式兼容和测试。线上请用当前分支的引擎快照。 */
 export function readSavePath(db: ReadonlyDb, headNodeId: string): {
   path: PathNode[];
   turnActivations: TurnActivation[];

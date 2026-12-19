@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { ArrowLeft, BookOpen, ChevronDown, Dices, Feather, Leaf, MapPin, RefreshCw, Sparkles, Check } from 'lucide-react';
+import { ArrowLeft, BookOpen, BookUser, ChevronRight, Dices, Leaf, MapPin, RefreshCw, Sparkles, Check } from 'lucide-react';
+import { PACKS, PackChoiceSchema, type PackId } from '@wuyu/shared';
 import type {
   OpeningHeroineOption, OpeningMode, OpeningOptionsResponse, SaveCreateRequest, SaveCreateResponse, SaveMode, SaveOpeningResponse,
 } from '@wuyu/shared';
@@ -7,7 +8,10 @@ import { portrait, sceneArt } from '../art/index.ts';
 import { Action, Failure, failureText, regionName, remember } from '../ui/index.ts';
 import { request } from '../net/index.ts';
 import { allot, describe, fresh, inclinations, needsOpening, rollName, sample, type Draft } from './choices.ts';
+import { applyTemplate, inputError, keepDraft, pendingDraft, sections, type Chapter } from './personas.ts';
+import { PackSelector, PersonaFields, ReviewPersona, TemplateShelf } from './PersonaEditor.tsx';
 import './creation.css';
+import './persona.css';
 
 interface Props {
   woman: OpeningHeroineOption | null;
@@ -27,12 +31,26 @@ const pathNotes = {
 };
 
 export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: Props) {
-  const [draft, setDraft] = useState<Draft>(() => fresh(options,woman));
+  const [resumed,markResumed]=useState(()=>pendingDraft(options,woman));
+  const [draft, setDraft] = useState<Draft>(() => resumed??fresh(options,woman));
+  const [section,setSection]=useState<Chapter>('identity');
+  const [picker,showPicker]=useState(false);
+  const [temporary,setTemporary]=useState(false);
+  const [pack,setPack]=useState<PackId|''>('');
+  const [modified,markModified]=useState(!!resumed);
+  const page=sections.find(s=>s.id===section)!;
+  const next=sections[sections.indexOf(page)+1];
+  const scroll=useRef<HTMLDivElement>(null);
+  const tabs=useRef<HTMLElement>(null);
+  function go(id:Chapter){
+    setSection(id);scroll.current?.scrollTo(0,0);
+    if(window.innerWidth<=790&&tabs.current&&tabs.current.getBoundingClientRect().top<0)tabs.current.scrollIntoView({block:'start'});
+  }
   const [mode,setMode] = useState<SaveMode>('formal');
   const [style,setStyle] = useState<OpeningMode>('curated');
   const [error,setError] = useState('');
   const [saved,setSaved] = useState('');
-  const [written,setWritten] = useState(false);
+  const [written,setWritten] = useState(!!resumed);
   const [failedArt,setFailedArt] = useState('');
   const inFlight = useRef<AbortController | null>(null);
   useLayoutEffect(()=>()=>inFlight.current?.abort(),[]);
@@ -44,7 +62,9 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
   const bg = painting && painting.src!==failedArt ? painting.src : sceneArt(draft.location,draft.region);
 
   function update(patch: Partial<Draft>) {
-    setDraft(d => ({...d,...patch}));
+    const changed={...draft,...patch};
+    setDraft(changed);markModified(true);markResumed(undefined);
+    setTemporary(!keepDraft(changed));
     setError('');
   }
   function cancelWait() {
@@ -56,7 +76,7 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
     setError(saved?'存档已建好。重试时先核对开场是否已有正文。':'建档结果尚未确认。请先查阅存档，避免重复建档。');
   }
   function roll() {
-    if (written && !window.confirm('重新抽签会换掉手写的执念。继续吗？')) return;
+    if (modified && !window.confirm('抽签会重选姓名、身份、道途和执念。自填的身世与修行经历保留，继续吗？')) return;
     const role = sample(options.rolePositions).id;
     const path = sample(options.pathTendencies).id;
     const polarity = sample(inclinations).id;
@@ -68,9 +88,8 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (inFlight.current) return;
-    if (!draft.name.trim()) return setError('请写下姓名。');
-    if (draft.role === 'custom' && !draft.custom.trim()) return setError('请写下你的身份。');
-    if (!draft.obsession.trim()) return setError('请写下一件放不下的事。');
+    const issue=inputError(draft);
+    if(issue){go(issue.page);setError(issue.message);return;}
     if (!saved && style === 'llm' && ready === false) return setError('还没有可用的主笔模型。可改用本地开场。');
     setError('');
     const { signal } = inFlight.current = new AbortController();
@@ -81,11 +100,13 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
         const character = describe(draft,woman);
         const body:SaveCreateRequest = {
           name: character.name + (woman ? '·初见' + woman.title : ''), mode, character,
+          ...(pack?{pack:PackChoiceSchema.parse({id:pack})}:{}),
         };
         const created = await request<SaveCreateResponse>('/api/saves',{method:'POST',body,signal});
         signal.throwIfAborted();
         id = created.saveId;
         setSaved(id);
+        keepDraft(null);
       } else {
         const tree = await request<unknown>('/api/saves/' + encodeURIComponent(id) + '/tree', {signal});
         signal.throwIfAborted();
@@ -114,14 +135,27 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
         <p>{woman?.publicHook ?? where?.atmosphere}</p>
       </div>
     </div>
-    <form className="scroll-form" onSubmit={e=>void submit(e)}>
+    <form className="scroll-form" noValidate onSubmit={e=>void submit(e)} onKeyDown={e=>{
+      if(e.key==='Enter'&&e.target instanceof HTMLInputElement&&!e.nativeEvent.isComposing)e.preventDefault();
+    }}>
       <div className="form-head">
         <button className="quiet" type="button" onClick={busy?cancelWait:back}><ArrowLeft size={18}/>{busy?'停止等待':'返回'}</button>
         <h2>入世帖</h2>
-        <button type="button" disabled={busy || !!saved} onClick={roll} className="quiet"><Dices size={19}/>天机一签</button>
+        <button type="button" disabled={busy || !!saved} onClick={()=>showPicker(true)} className="quiet"><BookUser size={18}/>我的人设</button>
       </div>
-      <div className="form-scroll">
+      <nav aria-label="捏人步骤" ref={tabs} className="persona-tabs">
+        {sections.map(s=><button type="button" key={s.id} onClick={()=>go(s.id)} aria-pressed={section===s.id}
+          data-filled={s.fields.some(key=>draft.persona?.[key]?.trim())||undefined}>{s.title}</button>)}
+      </nav>
+      <div className="form-scroll" ref={scroll}>
+        {temporary&&<p className="field-note persona-warning" role="alert">浏览器不能暂存草稿，返回前请先导出人设。</p>}
+        {resumed&&<div className="persona-resumed"><p>已接续未落印的人设。</p><button type="button" className="quiet" onClick={()=>{
+          if(window.confirm('舍弃未落印的草稿，另起一份人设？')){
+            setDraft(fresh(options,woman));setTemporary(false);setWritten(false);markModified(false);markResumed(undefined);keepDraft(null);go('identity');
+          }
+        }}>另起一帖</button></div>}
         <fieldset disabled={busy || !!saved} className="creation-fields">
+          {section==='identity'?<>
           <div className="name-line">
             <label htmlFor="traveller">姓名</label>
             <div className="name-input">
@@ -131,7 +165,21 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
                 <RefreshCw size={16}/>
               </button>
             </div>
+            <button type="button" onClick={roll} className="quiet roll-life"><Dices size={18}/>天机一签</button>
           </div>
+          <PersonaFields draft={draft} update={update} fields={page.fields}/>
+          <fieldset>
+            <legend>入世身份</legend>
+            <div className="choice-set origin-options">
+              {options.rolePositions.map(r=><button type="button" key={r.id} title={r.description}
+                aria-pressed={draft.role === r.id} onClick={() => update({role:r.id})}>{r.allowsCustomLabel?'自选身份':r.nameZh}</button>)}
+            </div>
+            {role.allowsCustomLabel ? <><input className="field mt-2" aria-label="自定义身份" value={draft.custom} maxLength={40}
+              required onChange={e=>update({custom:e.target.value})} placeholder="写下自己的身份，或挑一个再改"/>
+              <div className="persona-suggestions">{options.randomPool.customRoleLabels.map(s=><button type="button" key={s}
+                aria-pressed={s===draft.custom} onClick={()=>update({custom:s})}>{s}</button>)}</div></>
+              : <p className="field-note">{role.tagline}</p>}
+          </fieldset>
           {!woman && <div className="solo-location">
             <label>出身地域
               <select className="field" aria-label="出身地域" value={draft.region} onChange={e => {
@@ -167,16 +215,6 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
             <p className="field-note">念起时无分正邪。你选的执念、所走的道途和对人的态度各自独立。</p>
           </fieldset>
           <fieldset>
-            <legend>来处</legend>
-            <div className="choice-set origin-options">
-              {options.rolePositions.map(r=><button type="button" key={r.id} title={r.description}
-                aria-pressed={draft.role === r.id} onClick={() => update({role:r.id})}>{r.nameZh}</button>)}
-            </div>
-            {role.allowsCustomLabel ? <input className="field mt-2" aria-label="自定义身份" value={draft.custom} maxLength={40}
-              required onChange={e=>update({custom:e.target.value})} placeholder={options.randomPool.customRoleLabels[0]}/>
-              : <p className="field-note">{role.tagline}</p>}
-          </fieldset>
-          <fieldset>
             <legend>道途</legend>
             <div className="choice-set path-options">
               {options.pathTendencies.map(p=><button type="button" key={p.id} title={pathNotes[p.id]}
@@ -184,21 +222,32 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
             </div>
             <p className="field-note">{pathNotes[path.id]}</p>
           </fieldset>
-          <details className="creation-more">
-            <summary><Feather size={17}/>立场、天赋与前世因缘<ChevronDown size={16}/></summary>
+          <PackSelector value={pack} choose={setPack}/>
+          </>:<>
+          {section==='review'&&<ReviewPersona draft={draft} place={regionName(draft.region)+' · '+(woman?.locationTitle??where?.title??'')}/>}
+          {section==='practice'&&<p className="field-note">这些设定会随人物入世。修为与行囊仍按实际经历记载。</p>}
+          <PersonaFields draft={draft} update={update} fields={page.fields}/>
+          {section==='practice'&&<>
+            <label>天赋与特长
+              <input className="field" maxLength={240} placeholder="多项可用顿号分开" value={draft.gifts} onChange={e=>update({gifts:e.target.value})}/>
+            </label>
             <label>反派立场
               <select className="field" aria-label="反派立场" value={draft.stance ?? ''} onChange={e=>update({stance:e.target.value as NonNullable<Draft['stance']>})}>
                 <option value="">暂不设定</option><option value="latent">潜伏</option>
                 <option value="hostile">敌对</option><option value="withdrawn">退隐</option>
               </select>
             </label>
-            <label>灵根与天赋
-              <input className="field" maxLength={240} placeholder="多项可用顿号分开" value={draft.gifts} onChange={e=>update({gifts:e.target.value})}/>
-            </label>
-            <label>前世因缘
+          </>}
+          {section==='past'&&<label>前世因缘
               <textarea className="field" maxLength={400} rows={2} placeholder="可留空" value={draft.past} onChange={e=>update({past:e.target.value})}/>
-            </label>
-          </details>
+            </label>}
+          {section==='review'&&<><PackSelector value={pack} choose={setPack}/>
+            <button type="button" className="secondary persona-keep" onClick={()=>showPicker(true)}><BookUser size={17}/>存为人设模板</button></>}
+          </>}
+          <div className="persona-turn">
+            <span>{section==='review'?'落印后可在“道果心境”回看。':'其余各页选填，随时可以落印。'}</span>
+            <button type="button" className="secondary" onClick={()=>go(next?.id??'identity')}>{next?'继续填 · '+next.title:'回到身份'}<ChevronRight size={16}/></button>
+          </div>
         </fieldset>
       </div>
       <footer className="creation-foot">
@@ -215,11 +264,14 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
               <option value="curated">本地开场</option><option value="llm">主笔即兴</option>
             </select>
             {saved && !busy ? <button className="quiet" type="button" onClick={() => enter(saved)}><BookOpen size={17}/>直接读档</button> :
-              <small>{mode === 'formal' ? '每天可跨一年，04:00 刷新' : '跨年不限次数，可自由拨时'}</small>}
+              <small>{pack?PACKS[pack].title+' · ':''}{mode === 'formal' ? '每天可跨一年，04:00 刷新' : '跨年不限次数，可自由拨时'}</small>}
           </div>
           <Action submit disabled={busy || (!saved && style==='llm' && ready===false)}>{busy ? saved ? '落笔中…' : '建档中…' : saved ? '重试开场' : '落印入世'}</Action>
         </div>
       </footer>
     </form>
+    {picker&&<TemplateShelf draft={draft} close={()=>showPicker(false)} load={t=>{
+      update(applyTemplate(t,draft,woman));setWritten(true);go('review');
+    }}/>}
   </main>;
 }

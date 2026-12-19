@@ -19,17 +19,23 @@ export interface Turn { role: 'system' | 'user' | 'assistant'; blocks: Block[] }
 export function conversation(messages: readonly CanonicalMessage[], midSystem: boolean, firstUser: boolean): { system: Block[]; turns: Turn[] } {
   const system: Block[] = [];
   const turns: Turn[] = [];
+  const ordered = messages.some(m => m.kind==='injection' && m.label==='preset');
   for (const message of messages) {
+    const sourceRole = message.kind==='injection' ? message.origin?.role : undefined;
+    const prefix = message.kind==='system' && (!ordered || !turns.length)
+      || sourceRole==='system' && !turns.length;
     const block: Block = {
-      text: message.kind === 'injection' && !midSystem ? '【天道】' + message.text + '【/天道】' : message.text,
+      text: !prefix && message.kind !== 'turn' && !midSystem && (!sourceRole || sourceRole==='system')
+        ? '【天道】' + message.text + '【/天道】' : message.text,
       ...(message.kind !== 'injection' && message.cacheBreakpoint ? { breakpoint: true } : {}),
     };
-    if (message.kind === 'system') {
+    if (prefix) {
       if (block.text) system.push(block);
       continue;
     }
     if (!block.text) continue;
-    const role = message.kind === 'turn' ? message.role : midSystem ? 'system' : 'user';
+    const role = message.kind === 'turn' ? message.role :
+      sourceRole && sourceRole!=='system' ? sourceRole : midSystem ? 'system' : 'user';
     const last = turns.at(-1);
     if (last?.role === role) last.blocks.push(block);
     else turns.push({ role, blocks: [block] });
@@ -72,6 +78,9 @@ export function classifyHttp(status: number, body: unknown): RouterError {
   }
   if (status === 429 || status === 408 || status >= 500) return new RouterError('retryable', details);
   if (status === 400 || status === 422) {
+    if (/\b(?:context_length_exceeded|context_window_exceeded|input_too_long)\b/iu.test(code)) {
+      return new RouterError('param',{...details,hint:'context_window_exceeded'});
+    }
     const parameter = status === 400 ? rejectedParameter(body) : undefined;
     return new RouterError('param', { ...details, ...(parameter ? { parameter } : {}) });
   }
@@ -79,14 +88,14 @@ export function classifyHttp(status: number, body: unknown): RouterError {
 }
 
 export function inBandError(body: Obj, event?: string): RouterError | undefined {
-  if (body.error === undefined && event !== 'error' && body.type !== 'error') return undefined;
+  if (body.error == null && event !== 'error' && body.type !== 'error') return undefined;
   const error = obj(body.error ?? body);
   const code = str(error.code) + ' ' + str(error.type) + ' ' + str(error.status);
   const explicit = Number(error.code ?? error.status);
   const status = Number.isInteger(explicit) && explicit >= 400 && explicit <= 599 ? explicit
-    : /\boverloaded_error\b/iu.test(code) ? 529
+    : /\b(?:overloaded_error|model_overloaded)\b/iu.test(code) ? 529
       : /\b(?:rate_limit_error|RATE_LIMIT_EXCEEDED|RESOURCE_EXHAUSTED|insufficient_quota)\b/iu.test(code) ? 429
-        : /\b(?:api_error|server_error|INTERNAL|UNAVAILABLE)\b/iu.test(code) ? 500
+        : /\b(?:api_error|server_error|INTERNAL|UNAVAILABLE|service_unavailable|timeout|request_timeout)\b/iu.test(code) ? 500
           : /\b(?:authentication_error|UNAUTHENTICATED|invalid_api_key)\b/iu.test(code) ? 401
             : 400;
   return classifyHttp(status, body);

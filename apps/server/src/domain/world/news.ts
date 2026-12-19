@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { REALM_LADDER } from '@wuyu/shared';
-import type { RealmStage } from '@wuyu/shared';
+import { REALM_LADDER, SEASONS_PER_YEAR } from '@wuyu/shared';
+import type { RealmStage, SceneNews } from '@wuyu/shared';
 import { z } from 'zod';
 import type { DbReader } from '../../infra/db/read/index.ts';
 
@@ -50,7 +50,10 @@ export function visibleNews(rows: readonly News[], observer: NewsObserver, now: 
   });
 }
 
-export function readNews(db: DbReader, now: number, path: ReadonlySet<string>) {
+const influence = { S: 2 * SEASONS_PER_YEAR, A: SEASONS_PER_YEAR, B: 2 } as const;
+const recency = { new: 0, active: 1, archive: 2 } as const;
+/** Transport and embargo checks need complete rows. Only relevant, delivered public records reach each model. */
+export function readNews(db: DbReader, now: number, path: ReadonlySet<string>, terms: readonly string[] = []) {
   const rows = db.all(`SELECT l.id, l.season_index AS seasonIndex, l.origin_scope AS originScope, l.origin_region AS originRegion,
     l.scope, l.importance, l.public_text AS publicText, l.omen_text AS omenText, l.min_realm_rank AS minRealmRank, l.lore_ref AS loreId,
     coalesce(j.from_head, q.bind_node) AS bind_node
@@ -72,8 +75,29 @@ export function readNews(db: DbReader, now: number, path: ReadonlySet<string>) {
     const origin = localOrigins.get(newsId);
     return via === 'presence' && origin && observer !== origin && 'location:' + observer !== origin;
   }).map(({ newsId }) => newsId));
-  return { rows, at: (observer: NewsObserver) => {
-    const received = new Set(receipts.filter(({ observer: id }) => observer.ids.includes(id)).map(({ newsId }) => newsId));
-    return visibleNews(rows.filter(({ id }) => !addressed.has(id) || received.has(id)), observer, now, receipts);
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  return { rows, at: (observer: NewsObserver): SceneNews[] => {
+    const received = new Map<string, number>();
+    for (const receipt of receipts) if (observer.ids.includes(receipt.observer)) {
+      received.set(receipt.newsId, Math.min(receipt.seasonIndex, received.get(receipt.newsId) ?? Infinity));
+    }
+    const visible = visibleNews(rows.filter(({ id }) => !addressed.has(id) || received.has(id)), observer, now, receipts);
+    const ranked = visible.flatMap(({ newsId, text }) => {
+      const row = byId.get(newsId)!;
+      const arrival = Math.min(addressed.has(newsId) ? Infinity : newsArrival(row, observer.region), received.get(newsId) ?? Infinity);
+      const age = now - arrival;
+      const freshness = age === 0 ? 'new' as const : age <= influence[row.importance] ? 'active' as const : 'archive' as const;
+      if (freshness === 'archive' && !terms.some((term) => term.length >= 2 && text.includes(term))) return [];
+      return [{ newsId, text, freshness, age, weight: influence[row.importance] }];
+    }).sort((a, b) => recency[a.freshness] - recency[b.freshness] || b.weight - a.weight || a.age - b.age);
+    const seen = new Set<string>();
+    const result: SceneNews[] = [];
+    for (const { newsId, text, freshness } of ranked) {
+      const key = text.replace(/\s+/gu, '');
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      result.push({ newsId, text, freshness });
+    }
+    return result;
   } };
 }

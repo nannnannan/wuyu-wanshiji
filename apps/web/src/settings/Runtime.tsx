@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { BookOpen, Check, Gauge } from 'lucide-react';
+import { DEFAULT_MODEL_WINDOW_TOKENS } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 import { loadCatalog } from './network.ts';
 import type { PaneProps } from './Settings.tsx';
@@ -35,13 +36,13 @@ export function Runtime({ run, data, dirty, change, saved }: PaneProps) {
       const result = await request<Receipt>('/api/settings/' + section, { method: 'PUT', body, signal });
       setReceipt(old => ({ ...old, [section]: result }));
       redraw(n => n + 1);
-      if (section === 'context') {
+      if (section === 'context' || result.scribe) {
         try {
           saved(await loadCatalog(signal));
         } catch {
           signal.throwIfAborted();
           saved(null);
-          throw new Error('参数已保存，未能重新读取角色窗口。请重试。');
+          throw new Error('参数已保存，未能重新读取设置。请重试。');
         }
       } else saved(data);
       return title + '已保存。';
@@ -59,23 +60,25 @@ export function Runtime({ run, data, dirty, change, saved }: PaneProps) {
       <div className="ms-scroll">
         <div className="ms-head">
           <div><h3>{title}</h3>
-            <p>只填需要更改的项目，留空则保持原值。服务仅在保存后返回本页参数。</p></div>
+            <p>只填要改的项目。留空会保留当前值。</p></div>
         </div>
-        {section === 'concurrency' && <p className="ms-hint">同时请求数越高，通道负担越重。缩短日常间隔可能增加费用。</p>}
+        {section === 'concurrency' && <p className="ms-hint">司书专线和普通后台分开计数。每次填词条都可能产生模型费用，可单独关闭自动填词条。</p>}
         {fields[section].map(group => <div className="ms-param-section" key={group.id}>
           <h4>{group.title}</h4>
           <div className="ms-grid">
             {group.fields.map(([key, label, rule, max, step]) => {
-              const current = receipt[section]?.[group.id]?.[key];
+              const current = receipt[section]?.[group.id]?.[key] ?? (group.id === 'scribe'
+                ? data.scribe?.[key as keyof NonNullable<typeof data.scribe>]
+                : key === 'defaultModelWindowTokens' ? data.defaultModelWindowTokens ?? DEFAULT_MODEL_WINDOW_TOKENS : undefined);
               const known = current === undefined ? undefined : current === null ? '不限'
-                : typeof rule === 'number' ? String(current) : rule[String(current)];
+                : typeof rule === 'number' ? Number(current).toLocaleString('en-US') : rule[String(current)];
               const name = group.id + '.' + key;
               return <label key={key}>{label}
                 {typeof rule === 'number'
                   ? <input className="field" name={name} type="number" min={rule} max={max} step={step || 1}
-                    placeholder={known !== undefined ? '上次保存 · ' + known : '不修改 · ' + rule + ' 至 ' + max} />
+                    placeholder={known !== undefined ? '当前 ' + known : max === undefined ? '不修改' : '不修改 · ' + rule + ' 至 ' + max} />
                   : <select className="field" name={name} defaultValue="">
-                    <option value="">{known ? '上次保存 · ' + known : '不修改'}</option>
+                    <option value="">{known ? '当前 ' + known : '不修改'}</option>
                     {Object.entries(rule).map(([value, caption]) => <option key={value} value={value}>{caption}</option>)}
                   </select>}
               </label>;

@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
 import { Check, ChevronRight, CirclePlus, ScanLine, X } from 'lucide-react';
-import { modelId } from '@wuyu/shared';
+import { modelId, SAMPLING_GUIDE, ROLE_SPECS } from '@wuyu/shared';
 import type {
   EmbeddingRolePatch, ProfileBinding, RerankerRolePatch, RoleOverridePatch, RoleRoutingEntry, ServiceRole, ServiceTarget,
 } from '@wuyu/shared';
 import type { PaneProps } from './Settings.tsx';
-import { roleBinding, serviceChannels } from './logic.ts';
+import { roleBinding, serviceChannels, unlistedModel, validateWindows } from './logic.ts';
 import type { Catalog, Channel, RoutePatch } from './logic.ts';
 import { previewRouting, saveRouting } from './network.ts';
 
@@ -86,9 +86,16 @@ function RoleEditor({ role, edit, update }: {
   update: (patch: RoleOverridePatch) => void;
 }) {
   const tuning = { ...role.tuning, ...edit.tuning };
+  const { context } = role;
+  const narrator = role.role === 'narrator';
+  const source = context.excerptSource === 'legacy_focus' ? '沿用旧版重点内容'
+    : (narrator ? context.excerptSource : context.focusSource) === 'role' ? '角色设置' : '系统默认';
   return <>
     <details>
       <summary>生成偏好{tuning.enabled === false && ' · 已停用'}</summary>
+      {(narrator || ROLE_SPECS[role.role].output!=='text') && <p>采样建议（仅供参考）<br/>
+        {SAMPLING_GUIDE.filter(r=>narrator?r.role==='主笔':r.role==='结构化后台')
+          .map(r=><span key={r.channel}>{r.channel} · {r.values}<br/></span>)}</p>}
       <div className="ms-grid">
         {role.canDisable && <label>角色状态
           <select className="field" value={String(tuning.enabled ?? '')}
@@ -115,21 +122,31 @@ function RoleEditor({ role, edit, update }: {
     </details>
     <details>
       <summary>上下文与输出</summary>
-      <p>按模型的计量单位 Token 填写。灰字为已保存的用量上限，清空已填写的值可恢复系统设置。</p>
+      <p>窗口按 Token 计。清空最大输出可恢复不限。</p>
+      {context.modelWindowTokens !== undefined && <p role="status">
+        {context.windowAssumed ? '模型窗口未登记，参考值为 ' : '通道登记的窗口为 '}{context.modelWindowTokens.toLocaleString('en-US')}，仅供参考。
+      </p>}
+      {context.effectiveWindow !== undefined && <p>
+        当前可用输入 {context.effectiveWindow.toLocaleString('en-US')} Token。
+        {narrator ? '世界书动态摘录' : '重点内容'}可用 {context.effectiveFocus?.toLocaleString('en-US')} Token（{source}），与其他材料共用窗口。
+      </p>}
       <div className="ms-grid">
-        {([['windowTokens', '总窗口', 8000, 2000000], ['focusTokens', '重点内容', 0, 2000000],
-          ['maxOutputTokens', '最大输出', 64, 128000]] as const).map(([key, title, min, max]) =>
+        {([['windowTokens', '总窗口', 1],
+          [narrator ? 'narratorSoftExcerptTokens' : 'focusTokens', narrator ? '世界书动态摘录' : '重点内容', 0],
+          ['maxOutputTokens', '最大输出', 1]] as const).map(([key, title, min]) =>
           <label key={key}>{title}
-            <input className="field" type="number" value={edit.context?.[key] ?? ''} min={min} max={max}
-              placeholder={edit.context?.[key] === null ? '随系统' : String(role.context[key])}
+            <input className="field" type="number" value={edit.context?.[key] === undefined ? context[key] ?? '' : edit.context[key] ?? ''} min={min}
+              placeholder={key === 'maxOutputTokens' ? '不限' : '随系统'}
               onChange={e => update({
                 context: { ...edit.context, [key]: e.target.value === '' ? null : e.target.valueAsNumber },
               })} />
           </label>)}
       </div>
-      {role.context.clampedTo !== undefined && <p>受模型窗口限制，当前预算已调至 {role.context.clampedTo} Token。</p>}
+      <p>不限时，OpenAI 兼容和 Gemini 不发送输出上限。Anthropic 原生协议强制要求 max_tokens，自动填 64,000。模型自身的限制仍然生效。</p>
+      {context.effectiveWindow === 0 && <p role="alert">请减小最大输出，或留空恢复不限。</p>}
       <button className="quiet" type="button"
-        onClick={() => update({ context: { windowTokens: null, focusTokens: null, maxOutputTokens: null } })}>
+        onClick={() => update({ context: { windowTokens: null, focusTokens: null, maxOutputTokens: null,
+          ...(narrator ? { narratorSoftExcerptTokens: null } : {}) } })}>
         恢复本角色的默认窗口
       </button>
     </details>
@@ -204,8 +221,9 @@ export function Assignment({ data, dirty, change, run, saved, navigate, services
       const binding = chosen === undefined ? family.binding : chosen;
       list.push({ id: family.family, title: family.nameZh + '组', hint: binding?.model || '随默认', edited: chosen !== undefined, primary: true });
       for (const role of data.roles.filter(item => item.family === family.family)) {
-        const { source } = roleBinding(data, patch, role.role);
-        list.push({ id: role.role, title: role.nameZh, hint: source, edited: patch.roles?.[role.role] !== undefined });
+        const { source, binding: own } = roleBinding(data, patch, role.role);
+        list.push({ id: role.role, title: role.nameZh, hint: unlistedModel(own, data.channels) ? '模型已移除' : source,
+          edited: patch.roles?.[role.role] !== undefined });
       }
     }
   }
@@ -242,6 +260,7 @@ export function Assignment({ data, dirty, change, run, saved, navigate, services
   const count = list.filter(item => item.edited).length;
   function validate() {
     run('正在本机校验…', async signal => {
+      validateWindows(data, patch);
       const result = await previewRouting(patch,signal);
       setPreview(result);
       return (dirty ? '通过本机校验，尚未保存。' : '当前设置通过本机校验。')
@@ -250,6 +269,7 @@ export function Assignment({ data, dirty, change, run, saved, navigate, services
   }
   function apply() {
     run('正在校验并保存…', async signal => {
+      validateWindows(data, patch);
       const result = await saveRouting(patch,signal);
       saved(result);
       setPatch({});
@@ -286,6 +306,10 @@ export function Assignment({ data, dirty, change, run, saved, navigate, services
         {!data.channels.length && <button type="button" className="secondary" onClick={() => navigate('channels')}>
           先添加通道 <ChevronRight size={16} aria-hidden /></button>}
         {services ? <Services data={data} patch={patch} change={update} service={service} /> : <>
+          {unlistedModel(binding, data.channels) && <div className="ms-warning" role="alert">
+            <p>该模型已不在当前通道列表中</p>
+            {(role || family) && <button type="button" className="secondary" onClick={() => editBinding(null)}>清除覆盖，跟随默认</button>}
+          </div>}
           <Binding binding={binding} channels={data.channels} skip={role ? '跟随分组' : family ? '跟随默认' : '不设默认'}
             update={editBinding} />
           {role && <RoleEditor role={previewRole ?? role} edit={roleEdit} update={editRole} />}

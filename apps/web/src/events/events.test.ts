@@ -379,3 +379,28 @@ it('sends a year-only dial, verifies the baseline quarter and rejects fractional
   expect(t.view().transition).toEqual({kind:'dial',from:clock(2),to:clock(10)});
   t.stop();
 });
+
+it('keeps save-specific inboxes, unread flags and summary notifications separate even with identical message IDs',()=>{
+  const browser=new EventTarget();
+  vi.stubGlobal('window',browser);
+  const left=createFeed('A'), right=createFeed('B');
+  const offA=left.connect(), offB=right.connect();
+  const updates:string[]=[];
+  browser.addEventListener('wuyu:summary_updated',e=>updates.push((e as CustomEvent<{saveId:string}>).detail.saveId));
+  for(const source of sources){
+    source.send('jade',message);
+    source.send('jade',{...message,saveId:'A',content:'甲档来信'});
+    source.send('jade',{...message,saveId:'B',content:'乙档来信'});
+    source.send('summary_updated',{saveId:'A',headNodeId:'node'});
+  }
+  expect(updates).toEqual(['A']);
+  expect(left.snapshot().letters.map(l=>l.content)).toEqual(['甲档来信']);
+  expect(right.snapshot().letters.map(l=>l.content)).toEqual(['乙档来信']);
+  left.actions.markRead();
+  expect(right.snapshot().unread).toBe(1);
+  left.actions.clearLetters();
+  offA();offB();
+  const again=createFeed('B'),disconnect=again.connect();
+  expect(again.snapshot().letters.map(l=>l.content)).toEqual(['乙档来信']);
+  disconnect();
+});

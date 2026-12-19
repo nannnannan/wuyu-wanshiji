@@ -41,7 +41,7 @@ export function resourceKeys(op: DeltaOp, item: (id: string) => ItemRule | undef
     case 'bond.add': return ['bond:' + pair(op.bond.a, op.bond.b) + '|' + op.bond.kind];
     case 'pact.open': case 'pact.settle': return ['pact:' + op.id];
     case 'art.learn': return [ent(op.target, 'art:' + op.artId)];
-    case 'lore.evolve': return ['lore:' + op.loreId + ':dynamic'];
+    case 'lore.create': case 'lore.delete': case 'lore.evolve': return ['lore:' + op.loreId + ':dynamic'];
     case 'scene.shift': case 'entity.spawn': case 'time.advance': return [];
   }
 }

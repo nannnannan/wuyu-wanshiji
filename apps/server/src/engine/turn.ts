@@ -2,6 +2,8 @@ import type {
   AssembledContext, InspectorSnapshot, Intent, NarratorBrief, NodeEditResponse, ProfileId, ReadSnapshot, TurnCreateResponse, TurnStartResponse, Uncertainty,
 } from '@wuyu/shared';
 import { addUncertainty } from '../context/inspector/index.ts';
+import { BudgetFloorError } from '../context/budget/index.ts';
+import type { DiagnosticInput } from '@wuyu/shared';
 import { chooseResponder, frontScenePrefix, sceneActors, withFrontHint, withoutFrontHint } from '../context/layout/index.ts';
 import { activePath, currentInput } from '../context/activate/index.ts';
 import { getProfile } from '../context/profiles/index.ts';
@@ -27,11 +29,13 @@ export interface TurnStore {
   verdict(id: string): FrozenVerdict | undefined;
   frozenContext(id: string): AssembledContext | undefined;
   frozenBrief(id: string): NarratorBrief | undefined;
+  rebuiltFor(nodeId: string): { brief: NarratorBrief; context: AssembledContext } | undefined;
   frontTasks(run: Run): FrontTaskStore;
   frontEvidence(snap: ReadSnapshot, actors: readonly string[]): FrontEvidence;
   guardLoreIds(id: string): string[];
   parentInspector(id: string): InspectorSnapshot | undefined;
-  saveContext(run: Run, context: AssembledContext, freeze?: AssembledContext): void;
+  saveContext(run: Run, context: AssembledContext, freeze?: AssembledContext,
+    rebuilt?: { brief:NarratorBrief; context:AssembledContext }): void;
   finish(run: ReservedRun, output: CompletedProse): DurableEvent[];
   fail(run: Run, error: Extract<StreamPayload, { event: 'error' }>['data'], totalMs?: number, notes?: OutputNotes, ttftMs?: number): DurableEvent[];
   appendEvent(id: string, item: StreamPayload): DurableEvent;
@@ -51,6 +55,8 @@ type ProseInput = {
 type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null };
 type FrontInput = Omit<Parameters<typeof runFront>[0], 'world' | 'context' | 'config' | 'clock'>;
 interface TurnPorts {
+  capture?:(saveId:string,turnId:string,context:AssembledContext)=>void;
+  report?: ((event:DiagnosticInput)=>void) | undefined;
   clock: EngineClock; cleaner: Cleaner; measure: () => number;
   store(saveId: string): TurnStore;
   acquire(saveId: string): () => void;
@@ -135,7 +141,7 @@ export function createTurns(ports: TurnPorts) {
       unlock();
     });
     // play persists its own errors; a failure in SQLite itself must never be an unhandled promise rejection.
-    void finished.catch(() => {});
+    void finished.catch(() => ports.report?.({source:'story',action:'对话',code:'TURN_FAILED',level:'error'}));
     active.set(run.id, { controller, finished });
   }
   async function play(saveId: string, run: ReservedRun, signal: AbortSignal, unlock: () => void) {
@@ -153,6 +159,8 @@ export function createTurns(ports: TurnPorts) {
       ports.publish(run.id, rows);
     };
     const fail = (problem: Extract<StreamPayload, { event: 'error' }>['data'], notes?: OutputNotes, ttftMs?: number) => {
+      ports.report?.({source:'story',action:run.kind==='swipe'?'换稿':run.kind==='continue'?'续写':'对话',level:'error',durationMs:elapsed(),
+        code:problem.code==='context_window'?'WINDOW':problem.code==='output_blocked'||problem.code==='empty_reply'?'EMPTY_REPLY':'TURN_FAILED'});
       const rows = writer.fail(run, problem, elapsed(), notes, ttftMs);
       unlock();
       ports.publish(run.id, rows);
@@ -171,7 +179,9 @@ export function createTurns(ports: TurnPorts) {
     try {
       lock(ports.prepare(saveId, run, 'narrator', writer.head()));
       let verdict = writer.verdict(run.userNodeId);
-      let brief = writer.frozenBrief(run.userNodeId);
+      const inherited = !run.rebuildContext && run.replayOf ? writer.rebuiltFor(run.replayOf) : undefined;
+      let brief = inherited?.brief ?? writer.frozenBrief(run.userNodeId);
+      let rebuilt: PreparedContext | undefined;
       let front: Awaited<ReturnType<typeof runFront>> | undefined;
       let visibility: ReadSnapshot | undefined;
       if (!verdict) {
@@ -212,7 +222,27 @@ export function createTurns(ports: TurnPorts) {
         }
       } else {
         // The writer associates the replay run with the existing frozen verdict, without amending it.
-        writer.freeze(run, { intent: verdict.intent, gate: null, dice: verdict.dice, model: verdict.model, ruling: verdict.ruling });
+        const accepted = { intent: verdict.intent, gate: null, dice: verdict.dice, model: verdict.model, ruling: verdict.ruling };
+        writer.freeze(run, accepted);
+        if (run.rebuildContext && !signal.aborted) {
+          // Re-read public material, but never reclassify, re-roll the dice, replay writes, or grant this turn's unlocks early.
+          const parentId = writer.node(run.userNodeId).parentId!;
+          const parent = ports.prepare(saveId, run, 'narrator', parentId);
+          const current = ports.prepare(saveId, run, 'narrator');
+          const active = writer.node(run.fromHead);
+          const managed = active.role === 'narrator' && active.parentId === run.userNodeId && !active.hidden
+            ? ports.prepare(saveId,run,'narrator',active.id).snap.memory?.managed : undefined;
+          rebuilt = managed ? { ...current, snap: { ...current.snap, memory: { ...current.snap.memory, managed } } } : current;
+          const before: PreparedContext = { ...parent, req: current.req,
+            snap: { ...parent.snap, headNodeId: run.userNodeId, path: current.snap.path, currentUserNodeId: run.userNodeId } };
+          visibility = before.snap;
+          front = await ports.front({ prepared: before, userNodeId: run.userNodeId, router:routed, signal, intent:verdict.intent,
+            tasks:writer.frontTasks(run), evidence: actors => writer.frontEvidence(before.snap,actors), reuseVerdict:true,
+            judge: async () => accepted, fallbackJudge: () => accepted });
+          if (stopped) return;
+          before.deps.lore.assertRevision();
+          brief = freezeBrief({ ...front, userNodeId:run.userNodeId, sceneEpoch:front.prefix.sceneEpoch, verdict });
+        }
       }
       emit(saveId, run.id, { event: 'verdict', data: { id: verdict.id, intent: verdict.intent, verdict: verdict.ruling.verdict } });
       if (signal.aborted) { complete(abortedProse); return; }
@@ -221,10 +251,10 @@ export function createTurns(ports: TurnPorts) {
         lock(ports.prepare(saveId, run, 'narrator', writer.head()));
       }
 
-      const freeze = writer.frozenContext(run.userNodeId);
+      const freeze = rebuilt ? undefined : inherited?.context ?? writer.frozenContext(run.userNodeId);
       const old = run.continuationOf ? writer.node(run.continuationOf) : undefined;
       const previous = old?.taint === 'spoiler_risk' ? { ...old, content: writer.acceptedText(old.id) } : old;
-      const prep = freeze && !old ? undefined : ports.prepare(saveId, run, 'narrator');
+      const prep = rebuilt ?? (freeze && !old ? undefined : ports.prepare(saveId, run, 'narrator'));
       let pinned: AssembledContext;
       let saveFrozen: AssembledContext | undefined;
       if (brief && freeze) {
@@ -249,10 +279,12 @@ export function createTurns(ports: TurnPorts) {
       if (stopped) return;
       const inspector: InspectorSnapshot = { ...pinned.inspector, turnId: run.id };
       const context = { ...pinned, inspector };
-      writer.saveContext(run, context, saveFrozen);
+      const overlay = rebuilt && brief && saveFrozen ? { context:saveFrozen, brief } : inherited;
+      writer.saveContext(run, context, overlay ? undefined : saveFrozen, overlay);
       if (writeNote) writer.writeSummary(run.id, writeNote);
       if (signal.aborted) { complete(abortedProse); return; }
       const guard = front?.guard ?? (brief ? ports.leakGuard(writer.guardLoreIds(run.userNodeId)) : undefined);
+      ports.capture?.(saveId,run.id,context);
       const output = await ports.narrate({ router: routed, assembled: context, cleaner, signal, measure: ports.measure,
         onToken: (delta) => emit(saveId, run.id, { event: 'token', data: { delta } }),
         ...(guard ? { guard, onSpoiler: (refs) => { try { writer.markSpoiler(run.id, refs); } catch { /* Inspector must not stop prose. */ } } } : {}),
@@ -267,10 +299,12 @@ export function createTurns(ports: TurnPorts) {
           : { code: error.code, message: error.message, retryable: error.retryable };
         fail(problem, output.notes, output.ttftMs);
       } else complete(output);
-    } catch {
+    } catch (error) {
       if (stopped) return;
       if (signal.aborted) {
         complete(abortedProse);
+      } else if (error instanceof BudgetFloorError) {
+        fail({code:'context_window', message:'提示词超过可用窗口。请缩减预设或更换模型。',retryable:true});
       } else {
         fail({ code: 'turn_failed', message: '这一回合没能完成，请重试。', retryable: true });
       }
@@ -291,7 +325,7 @@ export function createTurns(ports: TurnPorts) {
   }
 
   async function create(saveId: string, headNodeId: string, input: string, editOf?: string, arcResponses?: readonly string[]): Promise<TurnCreateResponse> {
-    if (!input.trim() || input.length > 32_000) throw invalidText();
+    if (!input.trim()) throw invalidText();
     const release = ports.acquire(saveId);
     try {
       const writer = store(saveId);
@@ -303,11 +337,11 @@ export function createTurns(ports: TurnPorts) {
       return { turnId: run.id, userNodeId: run.userNodeId };
     } catch (error) { release(); throw error; }
   }
-  function regenerate(saveId: string, nodeId: string, kind: 'swipe' | 'continue'): TurnStartResponse {
+  function regenerate(saveId: string, nodeId: string, kind: 'swipe' | 'continue', rebuildContext = false): TurnStartResponse {
     const release = ports.acquire(saveId);
     try {
       const run = store(saveId).reserveReplay(nodeId, kind);
-      start(saveId, run, release);
+      start(saveId, { ...run, replayOf:nodeId, rebuildContext:kind==='swipe' && rebuildContext }, release);
       return { turnId: run.id };
     } catch (error) { release(); throw error; }
   }
@@ -320,7 +354,7 @@ export function createTurns(ports: TurnPorts) {
     } catch (error) { release(); throw error; }
   }
   async function edit(saveId: string, nodeId: string, input: string): Promise<NodeEditResponse> {
-    if (!input.trim() || input.length > 32_000) throw invalidText();
+    if (!input.trim()) throw invalidText();
     const writer = store(saveId);
     const old = writer.node(nodeId);
     if (old.role === 'user') {
@@ -332,7 +366,9 @@ export function createTurns(ports: TurnPorts) {
       if (old.role !== 'narrator') return { rejected: true, reason: '这一楼不是可编辑的叙事回复。' };
       const clean = cleaner.output(input);
       if (!clean.text || clean.blocked) return { rejected: true, reason: '编辑后的文字没有通过输出清洗。' };
-      return writer.editAnswer(nodeId, old.content, clean.text, clean.segments);
+      const updated = writer.editAnswer(nodeId, old.content, clean.text, clean.segments);
+      ports.sceneChanged(saveId);
+      return updated;
     } finally { release(); }
   }
   return {

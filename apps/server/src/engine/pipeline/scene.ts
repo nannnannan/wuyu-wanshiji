@@ -23,7 +23,9 @@ export function drawnSceneRumors(ctx: FrontContext, activation: ActivationResult
 export function staticScene(ctx: FrontContext, rumors: readonly string[]): SceneAmbience {
   const { snap, deps: { lore } } = ctx.prepared;
   const id = snap.state.scene.locationId;
-  return { sensory: id && lore.get(id)?.status === 'canon' ? lore.publicBody(id) ?? '' : '', crowd: ctx.evidence.report?.text ?? '',
+  const entry = id ? lore.get(id) : undefined;
+  const allowed = entry && publicReferenceAllowed(entry, { profile: 'narrator' }, snap, getProfile('narrator'), lore);
+  return { sensory: allowed ? lore.publicBody(entry.id) ?? '' : '', crowd: ctx.evidence.report?.text ?? '',
     weather: calendarStamp(snap), rumors: [...ctx.evidence.localNews.map(({ text }) => text), ...rumors], offstage: ctx.evidence.report?.offstage ?? [] };
 }
 
@@ -31,19 +33,20 @@ export async function stewardScene(ctx: FrontContext, lane: LaneCall, rumors: re
   const { snap, deps: { lore } } = ctx.prepared;
   const { locationId: id, region } = snap.state.scene;
   const entry = id === null ? undefined : lore.get(id);
-  const visible = id !== null && lore.secretUnlocked(id, snap, 'narrator');
+  const allowed = entry && publicReferenceAllowed(entry, { profile: 'narrator' }, snap, getProfile('narrator'), lore);
+  const visible = allowed && id !== null && lore.secretUnlocked(id, snap, 'narrator');
   const secret = visible ? lore.unlockedSecret(id, snap, 'narrator') : undefined;
   const scope = 'location:' + (id ?? region);
   const own = new Set(id === null ? [] : [id]);
   const projection = { kind: 'scope', id: scope } as const;
   const positioning = formatPlayerPositioning(snap.state.player);
   const draft = await scopedJson(ctx, lane, 'steward.scene', id ?? region, { lore: own, unlocked: visible ? own : new Set(), scope: new Set([scope]) }, [
-    ...(entry?.status === 'canon' && id !== null ? [part('location_public_and_unlocked', '【当前地点】' + entry.title + '\n'
+    ...(allowed && id !== null ? [part('location_public_and_unlocked', '【当前地点】' + entry.title + '\n'
       + (lore.publicBody(id) ?? '') + (secret ? '\n已解锁里层：' + secret : ''), secret ? [loreRef(id), loreRef(id, 'unlocked')] : [loreRef(id)], true)] : []),
     part('calendar_and_sky', calendarStamp(snap) + (positioning ? '；在场旅人' + positioning.slice(1) : '')),
     ...(ctx.evidence.report ? [
       part('location_latest_reports', '本地最近报告：' + ctx.evidence.report.text, [projection]),
-      ...ctx.evidence.report.offstage.map((text) => part('offstage_events', text, [projection])),
+      ...ctx.evidence.report.offstage.map((text) => part('offstage_events', '【场外，主角尚不知情】仅入 offstage：' + text, [projection])),
     ] : []),
     ...ctx.evidence.localNews.map(({ text }) => part('location_received_news', '抵达本地的消息：' + text, [projection])),
     ...(rumors.length ? [part('location_drawn_rumors', '本地闲谈（作为未证实的传闻写入 rumors，或融入场景氛围）：\n'

@@ -3,20 +3,27 @@ import {
   ArrowDown, Bookmark, Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CornerDownLeft, EyeOff, Feather, FilePenLine, GitBranch,
   History, LoaderCircle, MessageCircle, PenLine, RefreshCw, RotateCcw, SlidersHorizontal, Square, X,
 } from 'lucide-react';
-import type { SaveOpeningResponse, TreeNode } from '@wuyu/shared';
+import type { NarrativePresetConfig, SaveOpeningResponse, TreeNode } from '@wuyu/shared';
 import type { Turns } from '../turns/index.ts';
 import { needsOpening } from '../net/index.ts';
 import { Blossom, Panel, remember, seasonName } from '../ui/index.ts';
 import { Manuscripts, type Manuscript } from './Manuscripts.tsx';
-import { editions, openingHint, readInspections, visibleNotes } from './reading.ts';
+import { editions, openingHint, visibleNotes } from './reading.ts';
 
 interface Props {
+  generation?:NarrativePresetConfig['generation']|undefined;
   turns: Turns; opening: SaveOpeningResponse | undefined; locked: boolean; modelReady: boolean | null;
   settings:()=>void; inspecting:(id:string)=>void;
   reply: string; setReply:(text:string)=>void;
   clue:string | null; clearClue:()=>void;
 }
 const pageSize = 48;
+const openingReasons: Record<string, string> = {
+  'stopReason=refusal': '模型拒绝了请求。', 'stopReason=safety': '通道拦截了这次生成。',
+  'stopReason=length': '模型提前截断了正文。', 'stopReason=aborted': '请求中断。',
+  hard_hit: '正文含禁用内容。', leaked: '正文涉及未公开内容。', empty: '模型未返回正文。',
+  too_short: '正文不足 40 字。', request_error: '请求失败，请检查主笔通道和模型。',
+};
 
 function Prose({text}: {text:string}) {
   return <div className="verse">{text.split(/\n[\t ]*\n/u).map((part,i) =>
@@ -30,9 +37,9 @@ function SmallAction({label,children,run,disabled=false}: {
   return <button type="button" disabled={disabled} title={label} aria-label={label} onClick={run}>{children}</button>;
 }
 
-export function Story({turns,opening,locked,modelReady,settings,inspecting,reply,setReply,clue,clearClue}:Props) {
+export function Story({turns,generation,opening,locked,modelReady,settings,inspecting,reply,setReply,clue,clearClue}:Props) {
   const {
-    detail, path, canAbort, draft, streaming, pendingInput, error, busy, editing, candidate, aborted, completed,
+    detail, path, canAbort, draft, streaming, pendingInput, error, busy, editing, candidate, aborted,
   } = turns;
   const [task,setTask] = useState<Manuscript | null>(null);
   const [suggest,setSuggest] = useState(false);
@@ -49,20 +56,12 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
   const previous = useRef('');
   const head = path.at(-1);
   const hint = useMemo(() => openingHint(detail!.saveId,opening),[detail,opening]);
-  const suggested = head?.id === hint.nodeId && !head.hidden ? hint.replies : [];
+  const suggested = head?.id === hint.nodeId && !head.hidden ? hint.replies : head?.appendix?.options??[];
+  const optionName = head?.appendix?.options?.length?'可选行动':'破冰回复';
   const canRevise = head?.role==='narrator' && !head.sealed && path.at(-2)?.role==='user';
-  const [records,setRecords]=useState(()=>readInspections(detail!.saveId));
-  useEffect(()=>{
-    if(!completed)return;
-    const map=readInspections(detail!.saveId);
-    map.set(completed.nodeId,completed.turnId);
-    setRecords(map);
-    try {sessionStorage.setItem('wuyu.inspections.'+detail!.saveId,JSON.stringify([...map].slice(-80)));}
-    catch { /* This tab can still open the latest report. */ }
-  },[completed,detail!.saveId]);
   const siblings=useMemo(()=>editions(turns.tree?.nodes??[],head),[turns.tree,head]);
   const at=siblings.findIndex(n=>n.id===head?.id);
-  const report=records.get(candidate?.id ?? head?.id ?? '');
+  const report=candidate?.id ?? (head?.role==='narrator' && path.at(-2)?.role==='user' ? head.id : undefined);
   const stopped = busy || locked;
   const mustRetry = turns.canRetry && head?.role === 'user';
   const firstTurn = path.length===2 && head?.role==='narrator' && !path[0]?.parentId;
@@ -139,6 +138,17 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
     return <article key={n.id} className={'node node-' + n.role}>
       {n.role==='user' && <span className="self-label">我</span>}
       <Prose text={n.content}/>
+      {n===head&&n.appendix&&(n.appendix.summary||n.appendix.time)&&<details className="story-appendix">
+        <summary>随文附页</summary>
+        {n.appendix.time&&<p>{n.appendix.time}</p>}
+        {n.appendix.summary&&<p>{n.appendix.summary}</p>}
+      </details>}
+      {n===head && canRevise && n.truncated && generation?.truncationHint!==false && <p className="length-notice" role="status">
+        本段因长度上限停笔，可点续写补全。
+        <button type="button" className="secondary" disabled={stopped} onClick={()=>{
+          if(modelReady===false)return settings();latest();void continueTurn(n.id);
+        }}><PenLine size={15}/>续写补全</button>
+      </p>}
       {n.edited && <small className="edited-mark">已修改</small>}
       <div className="node-tools">
       {n===head && at>=0 && siblings.length>1 && <div className="sibling-nav" role="group" aria-label="切换本回合稿件">
@@ -146,23 +156,29 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
         <span>{at+1} / {siblings.length}</span>
         <SmallAction label="下一稿" disabled={stopped || at+1>=siblings.length} run={()=>void select(siblings[at+1]!.id)}><ChevronRight/></SmallAction>
       </div>}
-      {n!==head && records.has(n.id) && <SmallAction label="查看这回详情" run={()=>inspecting(records.get(n.id)!)}><CircleHelp/></SmallAction>}
+      {n!==head && n.role==='narrator' && n.id!==hint.nodeId && path.find(p=>p.id===n.parentId)?.role!=='system_note' && <SmallAction label="查看这回详情" run={()=>inspecting(n.id)}><CircleHelp/></SmallAction>}
       <SmallAction label="添加书签" disabled={stopped} run={()=>operate({kind:'bookmark',node:n})}><Bookmark/></SmallAction>
       {!n.sealed && <SmallAction label={n.role==='user' ? '改写发言' : '修改正文'} disabled={stopped} run={()=>operate({kind:'edit',node:n})}><FilePenLine/></SmallAction>}
       <SmallAction label="隐藏此段" disabled={stopped} run={()=>operate({kind:'hide',node:n})}><EyeOff/></SmallAction>
       {n===head && canRevise && <>
-        <SmallAction label="换稿" disabled={stopped} run={()=>{if(modelReady===false)return settings();latest();void swipe(n.id);}}><RefreshCw/><span>换稿</span></SmallAction>
+        {(generation?.swipeMode==='rebuild_latest'?[true,false]:[false,true]).map((rebuild,index)=>{
+          const label=rebuild?'重建重 roll':generation?.swipeMode==='rebuild_latest'?'沿用换稿':'换稿';
+          return <SmallAction key={label} label={label} disabled={stopped}
+            run={()=>{if(modelReady===false)return settings();latest();void swipe(n.id,rebuild ? true : generation ? false : undefined);}}>
+            {rebuild?<SlidersHorizontal/>:<RefreshCw/>}<span>{label}</span>{!index && <i className="default-swipe" aria-label="默认方式"/>}
+          </SmallAction>;
+        })}
         <SmallAction label="续写" disabled={stopped} run={()=>{if(modelReady===false)return settings();latest();void continueTurn(n.id);}}><PenLine/><span>续写</span></SmallAction>
       </>}
       </div>
     </article>;
-  }),[visible,limit,stopped,head,canRevise,operate,latest,swipe,continueTurn,at,siblings,records,select,modelReady,settings,inspecting]);
+  }),[visible,limit,stopped,head,canRevise,generation,operate,latest,swipe,continueTurn,at,siblings,hint.nodeId,path,select,modelReady,settings,inspecting]);
   const apply = async () => { if (candidate && await turns.select(candidate.id)) { latest(); setNotice('已采用这份稿件。'); } };
   return <>
     <div className="leaves">
       <div className="leaf-scroll" tabIndex={0} aria-label="故事正文" ref={list} onScroll={track}>
         {hasEarlier && <button className="quiet old-turns" disabled={stopped} onClick={()=>void earlier()}><History size={16}/>载入更早的对话</button>}
-        {opening?.mode === 'llm' && opening.effectiveMode !== opening.mode && <p className="turn-hint">主笔未能写好开场，已改用本地开场。</p>}
+        {opening?.mode === 'llm' && opening.effectiveMode !== opening.mode && <p className="turn-hint">主笔未能写好开场，已改用本地开场。{opening.fallbackReason && openingReasons[opening.fallbackReason]}</p>}
         {recover &&
           <div className="recover-opening"><p>这份存档还没有开场白。</p>
             <button className="secondary" disabled={stopped} onClick={()=>void turns.recoverOpening(first=>{
@@ -186,6 +202,7 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
         {candidate && <aside className="candidate">
           <h3>{aborted ? '未完的备选稿' : '备选稿'}</h3>
           <Prose text={candidate.content}/>
+          {candidate.truncated && generation?.truncationHint!==false && <p className="length-notice">本段因长度上限停笔，采用后可续写补全。</p>}
           <div className="flex justify-end gap-2 flex-wrap">
             <button className="quiet" disabled={stopped} onClick={()=>turns.dismissCandidate()}>保留原稿</button>
             <button className="primary" disabled={stopped} onClick={()=>void apply()}><Check size={16}/>采用此稿</button>
@@ -206,14 +223,14 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
       {notice && <span className="turn-hint" role="status">{notice}</span>}
       <div className="composer-tools">
         {clue && <button className="suggest-trigger" title="取消关联机缘" onClick={clearClue}>回应机缘<X/></button>}
-        {suggested.length>0 && <button className="suggest-trigger" onClick={()=>setSuggest(true)}><MessageCircle/>破冰回复<ChevronDown/></button>}
+        {suggested.length>0 && <button className="suggest-trigger" onClick={()=>setSuggest(true)}><MessageCircle/>{optionName}<ChevronDown/></button>}
         <button onClick={()=>operate({kind:'branches'})}><GitBranch/>分支与书签</button>
         {report && !busy && <button onClick={()=>inspecting(report)}><CircleHelp/>{candidate?'备选稿详情':'回合详情'}</button>}
         {away && <button className="jump-end" aria-label="回到最新" title="回到最新" onClick={latest}><ArrowDown/><span>回到最新</span></button>}
         {modelReady!==true && <button className="config-link" onClick={settings}><SlidersHorizontal/>{modelReady===false?'配置主笔':'核对主笔'}</button>}
       </div>
       <div className="inkwell">
-        <textarea ref={editor} rows={2} aria-label="想说的话或要做的事" value={reply} maxLength={32000}
+        <textarea ref={editor} rows={2} aria-label="想说的话或要做的事" value={reply}
           onChange={e=>setReply(e.currentTarget.value)} placeholder="写下想说的话，或要做的事…"
           onKeyDown={e=>{
             if (e.key==='Enter' && !e.shiftKey && !e.nativeEvent.isComposing && !e.repeat &&
@@ -227,7 +244,7 @@ export function Story({turns,opening,locked,modelReady,settings,inspecting,reply
           </button>}
       </div>
     </div>
-    {suggest && <Panel title="破冰回复" width={600} icon={<MessageCircle/>} close={()=>setSuggest(false)}>
+    {suggest && <Panel title={optionName} width={600} icon={<MessageCircle/>} close={()=>setSuggest(false)}>
       <p className="muted mb-3">先选一句，改好再发。</p>
       <div className="reply-choices">{suggested.map((text,i)=>
         <button key={i} onClick={()=>choose(text)}><span>{i+1}</span>{text}</button>)}</div>

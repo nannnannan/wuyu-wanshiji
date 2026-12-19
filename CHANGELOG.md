@@ -4,6 +4,46 @@
 
 ---
 
+## [v0.2.3-dev] - 2026-12-19（V3.3 · 本地未发布）
+
+- 新增「提示词透镜」，按模块展示主笔输入、实际通道用量、下回预览与分工底稿。分支、隐藏、改写和暗线有单独的显示边界。
+- 引入四份本机预设的 572 个文字模块，支持逐档切换、改写、调整深度和排序。原件独立留存，酒馆脚本和任意正则不执行。
+- 新增 OpenAI Responses 协议与本机脱敏报错日志。保留原三个协议，检索继续使用有相应能力的通道。
+- 新增「五域图鉴」，默认看本局见闻，可以查当前境界的公开全书。
+- 入世帖扩展 17 个选填人设字段，保留独行、初见和原有设定。人设模板支持导入导出。玩家世界书常驻本档，支持司书选摘、分支经历与玩家校准。
+- 保持世界库 V3 与存档 V9。增加独立好友私服示例，未在公网或云端运行。测试结果和边界见 [NEXT](./NEXT.md)。
+
+---
+
+## [v0.2.2-dev] - 2026-12-16（未发布 · V3.2 百万上下文、无默认输出上限、独立司书并发池与执念动态流转）
+
+### Batch 3：百万上下文、输出上限清理与独立 `scribe` 并发池（零迁移，维持 V9）
+- **百万 Token 窗口与隐性截断清理**：`ASSUMED_MODEL_WINDOW_TOKENS`、`DEFAULT_BUDGET_CHARS`、`narratorSoftExcerptTokens` 与全部 22 角色默认 `focusTokens` 统一放开至 `1,000,000`；移除人为 `.max(...)` 边界、旧配置 `budgetChars: 15000` 压窗，以及日录/危机/主笔历史 14 轮阶梯/传音 10 封/记忆探针/传闻/年度天道/向量精排/人物摘录等隐性截断（保留 `BP3` 四轮断点、相关性筛选与密辛权限）。
+- **无默认输出上限与开场/日志/绑定修复**：全部 22 角色及开场/精炼/探活默认 `maxOutputTokens` 改为 `undefined`（OpenAI 兼容与 Gemini 省略该字段；Anthropic 因协议必填回退为 `64,000`）；修复开场误拒并补齐脱敏 `[opening]`、`[api]` 日志与 `fallbackReason`；设置页新增过期模型覆盖提醒与一键「清除覆盖，跟随默认」。
+- **独立 `scribe` 并发池与第 22 角色 `lore_scribe`（司书·填词条）**：`extractor` 与 `lore_scribe` 共用跨存档独立并发池（默认 `maxParallel: 2`，不阻塞聊天与跨年，跨年单槽可让位）；新增 `lore.create` / `lore.delete`、4 条动态词条/司书接口及 `Almanac.tsx` 第 5 页 `DynamicLore.tsx`（API 总数 66 → 70）。
+
+### 执念动态流转小修（零迁移）
+- 为 `EntityStateSchema` 新增最多 10 条公开 `obsessionHistory`（不含后台 `op.why`），`DELTA_POLICY['obsession.shift']` 允许 `'system'` 写入；`front.ts` 在有极性或历史时注入玩家当下执念、极性与最近 3 条曾执，并在 `actorText` 为流转过的在场 NPC 补充 `现执念`。
+- 更新 `narrator`、`npc_intent`、`tiandao_judge`、`extractor`、`lore_scribe`、`actor.npc` 6 处提示词以体现执念会随经历动态流转（0 破折号）。
+- 新增第 71 条 API `PATCH /api/saves/:id/obsession`（走 `ledger-writer.ts` 单写入口），并在「道果心境」执念卡新增「改写执念」内联表单与折叠「流转轨迹」。
+- 验证：Batch 3 全仓 `pnpm test --maxWorkers=1`（90 文件 / 1,058 项）与 `pnpm lore:index --check` 全绿；执念小修后 `pnpm typecheck`、`pnpm lint:deps`（313 模块 / 1,595 依赖 / 0 违规）、15 文件 216 项定向回归测试（含新增 `tests/v3-2-obsession-flow.test.ts` 5 项）与正常完整模式 `pnpm build:web`（2,268 模块，8.71s）全绿；其余 76 个测试文件小修后未重跑，真实浏览器、真实付费模型与驾驶员验收待完成。
+
+---
+
+## [v0.2.1-dev] - 2026-12-16（未发布 · V3.1 上下文/总结修复与预设导航、21 角色提示词、记忆中心）
+
+### Batch 1：上下文管理与总结系统 43 项修复（`save-v8.sql`）
+- 修复全部 2 项 P0、17 项 P1、18 项指定 P2、4 项指定 P3 与 2 项额外隔离问题：日录与偏好 `revision` 乐观锁（409 冲突保护与草稿对照）、原始 V4 缺列存档兼容与单档隔离、跨年末轮 800ms 提取收束、跨 `04:00` 逐日补卷、改标题后新增经历进待合并区不冻结、编辑/隐藏正文后派生记忆失效、场幕压缩失败退避重试与超窗拆半、停笔残稿隔离、离线总结分桶防时间流水顶掉对话、历史传闻分级限额移出固定前缀、实际主笔最近历史硬保底、设置页 `focusTokens` 与 `narratorExcerptTokens` 透明区分并拒绝零输入窗口、模型精炼结构化证据与事实校验/泄漏扫描、年度天机录绑定结算节点、年度推演本年摘要与远方 NPC 独立记忆、年度天道世界书预算、`frontScenePrefix()` 复用可见性检查、手改日录 XML 数据围栏、非核心前置角色显式默认超时与降级、精炼任务持久化到 `agent_tasks`、生产版脱敏公开回合回执、FTS 分支补查与双字人名、剥离公开关系 `notes` 与心境 `moodNote`、浏览器传音收件箱按 `saveId` 隔离等。
+
+### Batch 2：模块化预设、21 角色提示词与记忆中心（`save-v9.sql`）
+- 新增 `packages/shared/src/presets.ts` 与 `apps/server/src/context/presets/`：3 套内置方案、10 条独立叙事保真开关、共享只读提示词预览；默认第三人称、默认开启提前熔断（温和版，不复活防口胡）、默认压缩总结、默认关闭天机切片；`npc_patch` 与精确照面时间差注入 `Z4` 不击穿 `BP3`，`Z5` 替换为极短贴底动态锚点；补充 8K/16K/32K 小窗口保护。
+- 路由器支持 `structuredModePreference`（`auto / tools / schema / prompt`）与 `retryMaxAttempts`；换稿接口支持可选 `rebuildContext: true`（重建重 roll）；API 总数扩至 66 条；`content/z1-core.md` 原文件未改动。
+- 全面升级 21 个角色提示词（`apps/server/src/context/profiles/{front,memory,world}-prompts.ts`）；升级后台五锚点 `sceneBeat`、五段式日录模板（含服务端可核验玉简传讯与 `【场外，主角尚不知情】` 标注）及最近 3 版日录历史回退。
+- 新增前端侧栏「行文预设」9 组导航页（`apps/web/src/presets/`）、正文「重建重 roll」与截断续写提示；将「日录与记忆」升级为 4 页中心（日录总结、记忆工坊、人物与关系含轻量 SVG 星图、后台任务队列与重试）。
+- 全仓验证：`pnpm typecheck`、`pnpm lint:deps`（311 模块 / 1,576 依赖 / 0 违规）、`pnpm test --maxWorkers=1`（89 文件 / 1,020 项通过）、`pnpm build:web`（隔离与完整双通过）、`pnpm lore:index --check` 全部退出码 0。真实浏览器截图、真实旧档、真实付费模型与驾驶员验收待完成。
+
+---
+
 ## [v0.2.0-dev] - 2026-12-14 ～ 2026-12-15（V3.0 六项世界观与引擎大重构 + A1 全库清仓 + 全新 V3.0 前端）
 
 ### 世界观正典与 21,514 条全库清仓/扩容

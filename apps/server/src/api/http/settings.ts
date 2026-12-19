@@ -1,9 +1,9 @@
 import {
   AGENT_FAMILIES, AGENT_ROLES, AgentFamilySchema, aliasesForRole, canDisableRole, FAMILY_NAME_ZH,
-  modelEmbeddingDimensions, modelId, modelWindowTokens, resolveRoleBinding, ROLE_SPECS, roleWindowSettings,
-  SERVICE_ROLE_NAME_ZH,
+  ASSUMED_MODEL_WINDOW_TOKENS, modelEmbeddingDimensions, modelId, modelWindowTokens, narratorExcerpt, resolveRoleBinding, ROLE_SPECS, roleWindowSettings,
+  SERVICE_ROLE_NAME_ZH, supportsEmbedding,
 } from '@wuyu/shared';
-import type { ChannelWrite, ProfileBinding, RoleRoutingResponse, RoleSettingsResponse, ServiceBindingSource } from '@wuyu/shared';
+import type { AgentRole, BindingTarget, ChannelWrite, ProfileBinding, RoleRoutingResponse, RoleSettingsResponse, ServiceBindingSource } from '@wuyu/shared';
 import { clampBudget } from '../../context/budget/index.ts';
 import {
   DEFAULT_RERANK_INSTRUCTION, DEFAULT_RERANK_TIMEOUT_MS, DEFAULT_RERANK_TOP_K, PRODUCTION_VECTOR_TIMEOUT_MS,
@@ -13,6 +13,19 @@ import type { LocalConfigV2 } from '../../infra/config.ts';
 
 const embeddingPatterns = [/^Qwen\/Qwen3-(?:VL-)?Embedding-/iu, /(?:^|[\/_-])embed(?:ding)?(?:[\/_-]|$)/iu];
 const rerankPatterns = [/^Qwen\/Qwen3-(?:VL-)?Reranker-/iu, /(?:^|[\/_-])rerank(?:er)?(?:[\/_-]|$)/iu];
+
+/** Pre-turn limits. The actual remaining allowance also depends on that turn's required messages. */
+function roleBudget(config: LocalConfigV2, role: AgentRole, channels: Map<string, ChannelWrite>, target: BindingTarget | null) {
+  const { defaultModelWindowTokens, ...budget } = roleWindowSettings(config.context, role);
+  const known = target ? modelWindowTokens(channels.get(target.channel), target.model) : undefined;
+  const windowAssumed = !!target && known === undefined;
+  const modelWindow = known ?? (windowAssumed ? ASSUMED_MODEL_WINDOW_TOKENS : defaultModelWindowTokens);
+  const excerpt = role === 'narrator' ? narratorExcerpt(config.context) : undefined;
+  const applied = clampBudget({ ...budget, focusTokens: excerpt?.tokens ?? budget.focusTokens });
+  return { ...budget, ...applied, windowAssumed, modelWindowTokens: modelWindow,
+    focusSource: config.context.roles[role]?.focusTokens !== undefined ? 'role' as const : 'default' as const,
+    ...(excerpt ? { narratorSoftExcerptTokens: excerpt.tokens, excerptSource: excerpt.source } : {}) };
+}
 
 /** Explicit projection. Neither channel records nor resolved, credential-bearing router specs reach HTTP. */
 export function roleSettingsCatalog(config: LocalConfigV2): RoleSettingsResponse {
@@ -26,12 +39,8 @@ export function roleSettingsCatalog(config: LocalConfigV2): RoleSettingsResponse
         const selected = resolveRoleBinding(role, config);
         const effective = selected
           ? { channel: selected.binding.channel, model: selected.binding.model, source: selected.source } : null;
-        const { defaultModelWindowTokens, ...budget } = roleWindowSettings(config.context, role);
-        const modelWindow = effective ? modelWindowTokens(channels.get(effective.channel), effective.model) : undefined;
-        const { clampedTo } = clampBudget({ ...budget, defaultModelWindowTokens,
-          ...(modelWindow === undefined ? {} : { modelWindowTokens: modelWindow }) });
         return { role, nameZh, advanced: true, scopeKind, lane, secret, effective,
-          context: { ...budget, ...(clampedTo === undefined ? {} : { clampedTo }) }, tuning: config.roleTuning[role] ?? {} };
+          context: roleBudget(config, role, channels, effective), tuning: config.roleTuning[role] ?? {} };
       }),
     })),
   };
@@ -81,11 +90,11 @@ function resolveEffectiveEmbedding(config: LocalConfigV2, byId: ReadonlyMap<stri
 
   if (svc?.binding) {
     const channel = byId.get(svc.binding.channel);
-    if (channel && channel.kind !== 'anthropic') return build(channel, svc.binding.model, 'service');
+    if (channel && supportsEmbedding(channel.kind)) return build(channel, svc.binding.model, 'service');
     return null;
   }
 
-  const candidates = orderedChannels(config.channels, (c) => c.kind !== 'anthropic', config.defaults?.channel);
+  const candidates = orderedChannels(config.channels, (c) => supportsEmbedding(c.kind), config.defaults?.channel);
   for (const channel of candidates) {
     for (const entry of channel.models ?? []) {
       const candidate = modelId(entry);
@@ -97,7 +106,7 @@ function resolveEffectiveEmbedding(config: LocalConfigV2, byId: ReadonlyMap<stri
   }
   if (config.defaults) {
     const defCh = byId.get(config.defaults.channel);
-    if (defCh && defCh.kind !== 'anthropic' && (!defCh.models?.length || embeddingPatterns.some((p) => p.test(config.defaults!.model)))) {
+    if (defCh && supportsEmbedding(defCh.kind) && (!defCh.models?.length || embeddingPatterns.some((p) => p.test(config.defaults!.model)))) {
       return build(defCh, config.defaults.model, 'default');
     }
   }
@@ -179,6 +188,7 @@ function projectEffectiveBinding(
 export function roleRoutingCatalog(config: LocalConfigV2): RoleRoutingResponse {
   const byId = new Map(config.channels.map((channel) => [channel.id, channel]));
   return {
+    scribe: config.scribe, defaultModelWindowTokens: config.context.defaultModelWindowTokens,
     channels: config.channels.map(({ apiKey, apiKeyRef, ...publicChannel }) => ({
       ...publicChannel,
       hasCredential: Boolean(apiKey || apiKeyRef),
@@ -205,13 +215,6 @@ export function roleRoutingCatalog(config: LocalConfigV2): RoleRoutingResponse {
       const binding = config.roles[role] ?? null;
       const selected = resolveRoleBinding(role, config);
       const effective = projectEffectiveBinding(selected, byId);
-      const { defaultModelWindowTokens, ...budget } = roleWindowSettings(config.context, role);
-      const modelWindow = effective ? modelWindowTokens(byId.get(effective.channel), effective.model) : undefined;
-      const { clampedTo } = clampBudget({
-        ...budget,
-        defaultModelWindowTokens,
-        ...(modelWindow === undefined ? {} : { modelWindowTokens: modelWindow }),
-      });
       return {
         role,
         family,
@@ -224,7 +227,7 @@ export function roleRoutingCatalog(config: LocalConfigV2): RoleRoutingResponse {
         binding,
         effective,
         tuning: config.roleTuning[role] ?? {},
-        context: { ...budget, ...(clampedTo === undefined ? {} : { clampedTo }) },
+        context: roleBudget(config, role, byId, effective),
       };
     }),
     services: {

@@ -4,14 +4,11 @@ import type { TimeGranularity, WorldStamp } from '../../domain/clock/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
 import type { ActivationCandidate } from '../activate/index.ts';
 import { contextRegion, publicReferenceAllowed } from '../activate/index.ts';
-import { chars, clipText, cutPublic } from '../budget/index.ts';
 import type { ProfileSpec } from '../profiles/index.ts';
 
 export interface MemoryLine { key: string; zone: 'Z2' | 'Z3a'; text: string; summaryId?: number; required?: boolean; queue?: string }
 export interface MemoryNote { code: 'memory_index_truncated' | 'time_anomaly'; refs: string[] }
 
-const MEMORY_INDEX_MAX = 12;
-const ANCHOR_CHARS = 60;
 const levels = { 1: '场', 2: '季', 3: '世' } as const;
 const summaryKey = (summary: MemorySummary) => 'summary:' + summary.id;
 
@@ -44,6 +41,7 @@ export function planMemory(
     const index = id === null ? undefined : positions.get(id);
     const node = snap.path && index !== undefined ? path[index] : undefined;
     return node ? { seasonIndex: node.seasonIndex,
+      ...(node.sceneSeason === undefined ? {} : { sceneSeason: node.sceneSeason }),
       ...(node.dayInSeason === undefined ? {} : { dayInSeason: node.dayInSeason }),
       ...(node.shichen === undefined ? {} : { shichen: node.shichen }),
     } : { seasonIndex };
@@ -97,17 +95,12 @@ export function planMemory(
     const timeFor = (summary: MemorySummary) => label(summaryKey(summary), stampAt(summary.toNode, summary.seasonIndex), 'day');
     if (!legacySeason) {
       const full = new Set(selected.map(({ id }) => id));
-      const entries = valid.filter((summary) => (summary.level !== 1 || full.has(summary.id))
-        && (!full.has(summary.id) || chars(summary.text) > ANCHOR_CHARS));
-      const max = profile.binding === 'solo' ? MEMORY_INDEX_MAX / 2 : MEMORY_INDEX_MAX;
-      for (const summary of entries.slice(0, max)) {
+      for (const summary of valid) {
+        if (summary.level === 1 && !full.has(summary.id)) continue;
         const time = timeFor(summary);
-        const cut = cutPublic(summary.text, ANCHOR_CHARS);
-        const anchor = chars(cut) < 20 ? clipText(summary.text, ANCHOR_CHARS) : cut;
         lines.push({ key: 'summary-index:' + summary.id, zone: 'Z3a', queue: 'memory_index',
-          text: '忆M' + summary.id + '〔' + levels[summary.level] + '｜' + time.absolute + '｜' + time.relative + '〕' + anchor + '\n' });
+          text: '忆M' + summary.id + '〔' + levels[summary.level] + '｜' + time.absolute + '｜' + time.relative + '〕' + (full.has(summary.id) ? '' : summary.text) + '\n' });
       }
-      if (entries.length > max) notes.push({ code: 'memory_index_truncated', refs: entries.slice(max).map(summaryKey) });
     }
     for (const summary of selected) {
       const prefix = legacySeason ? ['', '场景摘要：', '季度摘要：', '一世摘要：'][summary.level]!

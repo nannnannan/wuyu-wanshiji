@@ -14,12 +14,13 @@ import type { KeywordEvidence } from './keywords.ts';
 import { activePath, activeTiming, buildScanBuffer, currentInput, EXPOSURE_WINDOW } from './path.ts';
 import type { ScanSegment } from './path.ts';
 
-export { contextRegion, inactiveOverlay, isNpc, publicReferenceAllowed, realmName, seedDraw } from './gates.ts';
+export { contextRegion, inactiveOverlay, isCanon, isNpc, publicReferenceAllowed, realmName, seedDraw } from './gates.ts';
 export { phrasesForFts } from './keywords.ts';
 export { activePath, buildScanBuffer, currentInput } from './path.ts';
 export { relationFactor } from '../../domain/lore/read/index.ts';
 
 export interface ActivationCandidate extends Candidate {
+  cooling?: boolean;
   entry: EntryLite;
   allowed: boolean;
   maxGranularity: Granularity;
@@ -198,7 +199,9 @@ function exposureFactor(row: ActivationCandidate, input: GateInput, halfLife: nu
   if (!record?.recentExposures || row.sticky || row.primary || row.hits.some(({ channel, detail }) =>
     channel === 'constant' || (channel === 'bound' && protectedBindings.has(detail)))) return 1;
   const age = input.timing.current - record.latest.turn;
-  if (age < 1 || age > EXPOSURE_WINDOW) return 1;
+  const rounds = input.snap.preset?.summary.entryCooldownRounds ?? EXPOSURE_WINDOW;
+  if (age < 1 || age > rounds) return 1;
+  if (input.snap.preset) row.cooling = true;
   return Math.max(0.25, (1 - 0.55 * 2 ** (-(age - 1) / halfLife)) * 0.88 ** (record.recentExposures - 1));
 }
 

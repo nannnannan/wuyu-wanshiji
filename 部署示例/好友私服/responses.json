@@ -1,0 +1,24 @@
+{
+  "configVersion": 2,
+  "channels": [
+    {
+      "id": "main",
+      "name": "个人通道",
+      "kind": "openai_responses",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyRef": "env:WUYU_API_KEY",
+      "models": ["REPLACE_WITH_MODEL_ID"],
+      "maxConcurrent": 2,
+      "minConcurrent": 1,
+      "initialConcurrent": 1
+    }
+  ],
+  "defaults": {
+    "channel": "main",
+    "model": "REPLACE_WITH_MODEL_ID",
+    "fallback": []
+  },
+  "scribe": { "enabled": true, "maxParallel": 1, "autoFillLore": true, "autoFillTables": true },
+  "ambient": { "enabled": false },
+  "npcLife": { "enabled": false }
+}

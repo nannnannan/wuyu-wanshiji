@@ -1,4 +1,4 @@
-import { API_CONTRACTS, ApiErrorSchema } from '@wuyu/shared';
+import { API_CONTRACTS, ApiErrorSchema, ArchiveConflictSchema } from '@wuyu/shared';
 import type { ApiEndpoint, ApiError, ApiResponse } from '@wuyu/shared';
 import type { Context, MiddlewareHandler } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
@@ -30,9 +30,11 @@ export type ErrorCode = keyof typeof failures;
 
 /** No exception messages, validation details, upstream bodies or Error causes cross this boundary. */
 export class ApiFault extends Error {
-  constructor(code: ErrorCode) {
+  readonly upstreamStatus:number|undefined;
+  constructor(code: ErrorCode, upstreamStatus?:number) {
     super(code);
     this.code = code;
+    this.upstreamStatus=upstreamStatus;
   }
 
   readonly code: ErrorCode;
@@ -43,8 +45,15 @@ export function apiError(code: ErrorCode): { status: ContentfulStatusCode; body:
   return { status, body: ApiErrorSchema.parse({ code, message, ...(retryable ? { retryable } : {}) }) };
 }
 
-export function errorResponse(c: Context, code: ErrorCode) {
+export function errorResponse(c: Context, code: ErrorCode, latest?: unknown) {
   const { status, body } = apiError(code);
+  if (code === 'CONFLICT' && latest) {
+    const current = ArchiveConflictSchema.safeParse(latest);
+    if (current.success) {
+      body.latest = current.data;
+      body.message = '该卷或当前分支已有更新，本次未写入。请对照最新版本。';
+    }
+  }
   return c.json(body, status, { 'Cache-Control': 'no-store' });
 }
 
@@ -106,8 +115,8 @@ export async function readInputs<E extends ApiEndpoint>(c: Context, endpoint: E)
   for (const part of parts) {
     const schema = contract[part];
     if (!schema) continue;
-    const defaultDay = endpoint === 'POST /api/saves/:id/daily-summaries' || endpoint === 'POST /api/saves/:id/daily-summaries/generate';
-    const raw = part === 'body' ? (defaultDay && !c.req.raw.body ? {} : await jsonBody(c))
+    const optionalBody = endpoint === 'POST /api/saves/:id/lore-scribe/run' || endpoint === 'POST /api/nodes/:nodeId/swipe' || endpoint === 'POST /api/saves/:id/daily-summaries' || endpoint === 'POST /api/saves/:id/daily-summaries/generate';
+    const raw = part === 'body' ? (optionalBody && !c.req.raw.body ? {} : await jsonBody(c))
       : part === 'params' ? c.req.param()
         : part === 'query' ? query(c)
           : c.req.header('last-event-id') === undefined ? {} : { 'last-event-id': c.req.header('last-event-id') };

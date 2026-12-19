@@ -1,6 +1,7 @@
 import { ROLE_SPECS } from '@wuyu/shared';
 import type { AssembledContext, PathNode } from '@wuyu/shared';
 import { assembleContext } from '../../context/index.ts';
+import { generationForPack, readPackOutput } from '../../context/presets/index.ts';
 import { assembleFrontLayout, frontContinuation } from '../../context/layout/index.ts';
 import type { FrontLayoutInput } from '../../context/layout/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
@@ -24,7 +25,6 @@ export async function continuationContext({ req, snap, deps }: PreparedContext, 
   { ...rest, headNodeId: previous.id, path: [...snap.path ?? [], last] }, deps);
 }
 
-const maxProseChars = 32_000;
 function omitUnfinishedReasoningTag(text: string): string {
   const end = text.lastIndexOf('<');
   if (end <= text.lastIndexOf('>')) return text;
@@ -48,7 +48,7 @@ export async function narrate(input: {
   function show(input: string, complete: boolean) {
     const incomplete = !complete ? input.lastIndexOf('<') : -1;
     const stable = incomplete > input.lastIndexOf('>') ? input.slice(0, incomplete) : omitUnfinishedReasoningTag(input);
-    const clean = cleaner.output(stable);
+    const clean = cleaner.output(assembled.pack?readPackOutput(stable,assembled.pack.id).text:stable);
     // A later match may rewrite an earlier suffix. Final segments are canonical; never send reasoning/hard hits as tokens.
     if (!clean.blocked && clean.text.startsWith(visible) && clean.text.length > visible.length) {
       const delta = clean.text.slice(visible.length);
@@ -62,11 +62,16 @@ export async function narrate(input: {
   }
   function complete(status: 'done' | 'aborted', usage?: CompletedProse['usage']) {
     const joined = prior && raw ? prior.raw + '\n' + raw : prior?.raw ?? raw;
-    const newText = cleaner.output(omitUnfinishedReasoningTag(raw));
+    const packet = assembled.pack?readPackOutput(raw,assembled.pack.id):undefined;
+    const newText = cleaner.output(packet?.text??omitUnfinishedReasoningTag(raw));
     const clean = cleaner.output(prior ? [prior.canon, newText.text].filter(Boolean).join('\n') : newText.text);
     const spoilerRefs = [...new Set([...(scan?.refs() ?? []), ...(guard?.hits(newText.text) ?? [])])].sort();
     const notes: OutputNotes = { hardHits: [...new Set([...newText.hardHits, ...clean.hardHits])],
       softHits: [...new Set([...newText.softHits, ...clean.softHits])], ...(spoilerRefs.length ? { spoilerRefs } : {}) };
+    if(packet?.extras&&status==='done'&&!spoilerRefs.length){
+      const extraText=JSON.stringify(packet.extras);
+      if(!guard?.hits(extraText).length&&!cleaner.output(extraText).blocked)notes.appendix=packet.extras;
+    }
     if (status === 'done' && (notes.hardHits.length || !newText.text)) {
       return { error: new EngineError(notes.hardHits.length ? 'output_blocked' : 'empty_reply', '这次没有可用的叙事回复。', 502, true),
         notes, ...timing() };
@@ -80,19 +85,21 @@ export async function narrate(input: {
   }
   let streamFailure: unknown;
   try {
-    const { role, priority, defaults } = ROLE_SPECS.narrator;
+    const { role, priority } = ROLE_SPECS.narrator;
     const result = await router.call({ role, ...(scope ? { scope } : {}), messages: assembled.messages, stream: true,
-      maxOutputTokens: assembled.inspector.context?.maxOutputTokens ?? defaults.maxOutputTokens,
+      // Frozen messages can be replayed, but an old inspector must not resurrect a cleared output limit.
+      ...generationForPack(assembled.pack, router.budgetFor ? router.budgetFor(role).settings.maxOutputTokens : assembled.inspector.context?.maxOutputTokens),
       priority, output: { type: 'text' }, signal }, { onEvent(event) {
         if (signal.aborted || event.type !== 'text' || streamFailure) return;
-        try { raw = (raw + event.delta).slice(0, maxProseChars); show(raw, false); }
+        try { raw += event.delta; show(raw, false); }
         catch (error) { streamFailure = error; }
       } });
     if (streamFailure) throw streamFailure;
-    raw = (result.text || raw).slice(0, maxProseChars);
+    raw = result.text || raw;
     if (signal.aborted || result.stopReason === 'aborted') return complete('aborted', result.usage);
     if (result.stopReason === 'refusal' || result.stopReason === 'safety') return { error: new RouterError('refusal'), ...timing() };
-    return complete('done', result.usage);
+    const done = complete('done', result.usage);
+    return result.stopReason === 'length' ? { ...done, truncated: true } : done;
   } catch (error) {
     if (signal.aborted) return complete('aborted');
     return { error: error instanceof RouterError || error instanceof EngineError ? error : new EngineError('generation_failed', '叙事生成没有完成。', 502, true), ...timing() };

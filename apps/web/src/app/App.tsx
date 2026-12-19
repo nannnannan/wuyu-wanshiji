@@ -5,7 +5,7 @@ import type { OpeningOptionsResponse, RoleRoutingResponse, SaveOpeningResponse, 
 import { Cover, Creation, Encounter } from '../opening/index.ts';
 import { Brand, Busy, Failure, failureText, localTime, Panel, SoundPanel, Tools, useSound, remember } from '../ui/index.ts';
 import type { Tool } from '../ui/index.ts';
-import { ApiFailure, request } from '../net/index.ts';
+import { ApiFailure, browserIssue, request } from '../net/index.ts';
 import type { SettingsGuard } from '../settings/index.ts';
 
 const Atlas = lazy(async () => ({ default: (await import('../atlas/index.ts')).Atlas }));
@@ -14,6 +14,7 @@ const Settings = lazy(async () => ({ default: (await import('../settings/index.t
 
 // A tab left open across a rebuild can briefly reference a file from the previous build.
 export class AppBoundary extends Component<{children:ReactNode}, {failed:boolean}> {
+  override componentDidCatch(){browserIssue('CLIENT_ERROR');}
   override state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
   override render() {
@@ -203,11 +204,13 @@ export function App() {
       <header className="game-header"><Brand home={creating ? undefined : alone !== null ? () => setAlone(null) : () => enter('')}/>
         {!creating && <Tools show={show} playing={sound.playing}/>}
       </header>
+      <Suspense fallback={<main className="first-load"><Busy>展开入世帖</Busy></main>}>
       {!options ? <main className="first-load">{waiting()}</main> :
         alone !== null ? <Creation options={options} woman={alone ? null : focus} ready={modelReady} enter={enter}
           back={() => setAlone(null)} settings={() => show('settings')} busy={creating} onBusy={setCreating}/> :
         <Encounter options={options} focus={focus} choose={h=>setHeroine(h.id)} home={()=>enter('')}
           listing={listing} setListing={setListing} start={solo=>{ setAlone(solo); window.scrollTo(0,0); }}/>}
+      </Suspense>
     </div>}
     {panel === 'saves' && <Saves close={close} current={saveId} open={enter}/>}
     {panel === 'sound' && <SoundPanel sound={sound} close={close}/>}

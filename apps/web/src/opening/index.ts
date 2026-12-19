@@ -1,5 +1,4 @@
-import './encounter.css';
-import './register.css';
+import { lazy } from 'react';
 export { Cover } from './Cover.tsx';
-export { Encounter } from './Encounter.tsx';
-export { Creation } from './Creation.tsx';
+export const Encounter=lazy(async()=>({default:(await import('./Encounter.tsx')).Encounter}));
+export const Creation=lazy(async()=>({default:(await import('./Creation.tsx')).Creation}));

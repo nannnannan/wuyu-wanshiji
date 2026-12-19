@@ -27,7 +27,7 @@ const details = {
   input_clipped: '本轮输入超出字数预算，发送前已截短。',
   unknown_reference: '当前地点或在场人物找不到对应的词条。',
   npc_state_missing: '在场人物缺少存档状态。',
-  memory_index_truncated: '记忆索引超过条数上限，只保留最新的条目。',
+  memory_index_truncated: '记忆索引超出可用窗口，部分旧记录未带入。',
   time_anomaly: '记忆时间晚于当前分支时钟，时序待核。',
   window_clamped_by_model: '所选模型窗口小于设定，可用输入已按模型窗口缩减。',
 } as const satisfies Partial<Record<UncertaintyCode, string>>;

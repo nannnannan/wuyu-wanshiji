@@ -13,12 +13,9 @@ type FeedState = {
   storageWarning: string | null;
 };
 
-// The wire message has no saveId. Keep one explicit browser inbox, never attach
-// a letter to the active save or send a local read flag to the story engine.
-const inboxKey = 'wuyu.jade.inbox.v1';
 const storageWarning = '浏览器无法保存传音。关闭本页后，未保存的传音和已读标记会丢失。';
 
-function readInbox(): JadeLetter[] {
+function readInbox(inboxKey: string, saveId?: string): JadeLetter[] {
   const stored: unknown = JSON.parse(localStorage.getItem(inboxKey) ?? '[]');
   if (!Array.isArray(stored)) throw new Error('传音副本格式无效。');
   const letters: JadeLetter[] = [];
@@ -28,14 +25,16 @@ function readInbox(): JadeLetter[] {
     const { read, receivedAt, ...data } = row;
     const item = GlobalStreamEventSchema.safeParse({ event: 'jade', data });
     if (typeof read !== 'boolean' || !TimestampSchema.safeParse(receivedAt).success
-      || !item.success || item.data.event !== 'jade' || ids.has(item.data.data.id)) continue;
+      || !item.success || item.data.event !== 'jade' || item.data.data.saveId !== saveId || ids.has(item.data.data.id)) continue;
     ids.add(item.data.data.id);
     letters.push({ ...item.data.data, read, receivedAt });
   }
   return letters;
 }
 
-export function createFeed() {
+export function createFeed(saveId?: string) {
+  // Old letters carry no ownership. Never assign them to whichever save happens to open first.
+  const inboxKey = saveId ? 'wuyu.jade.inbox.v2.' + encodeURIComponent(saveId) : 'wuyu.jade.inbox.v1';
   let state: FeedState = { connection: 'connecting', letters: [], unread: 0, storageWarning: null };
   const subscribers = new Set<() => void>();
   let listener: ((event: FeedUpdate) => void) | undefined;
@@ -45,7 +44,7 @@ export function createFeed() {
     for (const fn of subscribers) fn();
   }
   function restore() {
-    try { publish({ letters: readInbox(), storageWarning: null }); }
+    try { publish({ letters: readInbox(inboxKey, saveId), storageWarning: null }); }
     catch { publish({ storageWarning }); }
   }
   function update(change: (letters: JadeLetter[]) => JadeLetter[]) {
@@ -53,7 +52,7 @@ export function createFeed() {
     let warning: string | null = null;
     // Avoid undoing a read or a clear in another tab if its storage event is still queued.
     if (!state.storageWarning) {
-      try { latest = readInbox(); }
+      try { latest = readInbox(inboxKey, saveId); }
       catch { warning = storageWarning; }
     }
     const letters = change(latest);
@@ -77,7 +76,12 @@ export function createFeed() {
     const result = GlobalStreamEventSchema.safeParse({ event: event.type, data });
     if (!result.success) return;
     const frame = result.data;
-    if (frame.event === 'jade') {
+    if (frame.event === 'summary_updated') {
+      if (frame.data.saveId === saveId && typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('wuyu:summary_updated', { detail: frame.data }));
+      }
+    } else if (frame.event === 'jade') {
+      if (frame.data.saveId !== saveId) return;
       update(letters => letters.some(row => row.id === frame.data.id) ? letters
         : [{ ...frame.data, read: false, receivedAt: new Date().toISOString() }, ...letters]);
     } else if (frame.event !== 'lore_revision') listener?.(frame);
@@ -132,7 +136,7 @@ export function createFeed() {
           delay = Math.min(delay * 2, 30_000);
         }
       };
-      for (const name of ['jade', 'job_progress', 'state_updated']) {
+      for (const name of ['jade', 'job_progress', 'state_updated', 'summary_updated']) {
         active.addEventListener(name, event => {
           if (active === source) accept(event as MessageEvent<string>);
         });

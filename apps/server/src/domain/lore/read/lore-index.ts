@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  BindRuleSchema, CanonRefSectionSchema, CategoryCodeSchema, ContextFactSchema, DynamicLoreMetadataSchema, LoreKeySchema, LoreRelationSchema, MatchRuleSchema,
+  BindRuleSchema, CanonRefSectionSchema, CategoryCodeSchema, ContextFactSchema, DynamicLoreMetadataSchema, LoreKeySchema, LoreRelationSchema, MatchRuleSchema, PLAYER_BOOK_ID,
   isStandardRelationPredicate, OverlayFieldSchema, RealmVisibilitySchema, RegionSchema, ScopeMemberSchema, ScopeSchema, SecretGateSchema, TimedRuleSchema,
 } from '@wuyu/shared';
 import type { CanonRefSection, ContextFact, LoreRelation, ProfileId, ReadSnapshot, Region, Scope, ScopeId, ScopeMember,
@@ -173,7 +173,7 @@ export function readSaveLore(db: DbReader): SaveLore {
   const vectorized = version >= 6;
   const metadata = indexed ? ', location_id, faction_id, importance, activation, bind_json, body_json' : '';
   return {
-    dynamic: db.all('SELECT id, category, title, region, summary_compact, content_core, keys_json' + metadata + ' FROM dynamic_lore ORDER BY id')
+    dynamic: db.all('SELECT id, category, title, region, summary_compact, content_core, keys_json' + metadata + ' FROM dynamic_lore WHERE id<>? ORDER BY id',PLAYER_BOOK_ID)
       .map(({ keys_json, bind_json, body_json, ...row }) => dynamicSchema.parse({ ...row, keys: json(keys_json),
         ...(indexed ? { bind_json: json(bind_json), body_json: json(body_json) } : {}) })),
     overlays: db.all('SELECT lore_id AS loreId, field, value, since_season_index AS sinceSeasonIndex FROM world_overlay ORDER BY lore_id, field')

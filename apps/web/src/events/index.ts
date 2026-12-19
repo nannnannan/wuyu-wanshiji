@@ -7,7 +7,7 @@ export type { JadeLetter } from './feed.ts';
 export type { SeasonProgress } from './season.ts';
 
 export function useWorldEvents(saveId: string, state: StateResponse | null, refresh: () => Promise<boolean>) {
-  const feed = useMemo(createFeed, []);
+  const feed = useMemo(() => createFeed(saveId), [saveId]);
   const season = useMemo(() => createSeasonSession(saveId), [saveId]);
   useLayoutEffect(() => season.bind(state, refresh), [season, state, refresh]);
   useEffect(() => season.connect(feed), [season, feed]);

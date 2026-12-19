@@ -152,27 +152,16 @@ export function relationStageForActor(snap: ReadSnapshot, id: string): RelationS
   return stage(entity) ?? (entity === id ? undefined : stage(id)) ?? 'stranger';
 }
 
-function cut(text: string, limit: number): string {
-  if (limit <= 0) return '';
-  if (text.length <= limit) return text;
-  let end = limit;
-  if (/[\uD800-\uDBFF]/u.test(text.charAt(end - 1))) end--;
-  const head = text.slice(0, end);
-  // Choose a close sentence boundary, not an early subsection heading or a one-line color label.
-  const stop = Math.max(head.lastIndexOf('。'), head.lastIndexOf('！'), head.lastIndexOf('？'), head.lastIndexOf('；'), head.lastIndexOf('\n'));
-  return (stop >= end * 0.72 ? head.slice(0, stop + 1) : head).trimEnd();
-}
-
 function slice(whole: string) {
   const parts: string[] = [];
   const spans: Span[] = [];
   const add = (text: string) => { if (text) parts.push(text); };
   return {
     add,
-    take(range: Span | undefined, limit = Infinity) {
+    take(range: Span | undefined) {
       if (!range) return;
       const raw = whole.slice(range.start, range.end);
-      const text = cut(raw.trim(), limit);
+      const text = raw.trim();
       if (!text) return;
       const start = range.start + raw.length - raw.trimStart().length;
       spans.push({ start, end: start + text.length });
@@ -187,43 +176,43 @@ function field(data: PersonaFields, key: string): string {
   return typeof value === 'string' ? value.replace(/\s+/gu, ' ').trim() : '';
 }
 
-export function personaNamecard(title: string, summary: string, limit = 120): string {
-  const head = '【' + cut(title, 40) + '】';
-  return head + cut(summary.replace(/\s+/gu, ' ').trim(), limit - head.length);
+export function personaNamecard(title: string, summary: string): string {
+  const head = '【' + title + '】';
+  return head + summary.replace(/\s+/gu, ' ').trim();
 }
 
 /** Stage-stable P1/P2. Deliberately don't use body_json.arc, tenderness or the mixed-stage voice bank here. */
 export function slicePersonaStatic(persona: ParsedPersona, tier: 1 | 2, stage: RelationStage, fields?: PersonaFields, shift?: string): PersonaSlice {
   const { whole } = persona;
   const out = slice(whole);
-  const addField = (label: string, key: string, limit: number) => {
+  const addField = (label: string, key: string) => {
     const value = field(fields, key);
-    if (value) out.add(label + '：' + cut(value, limit));
+    if (value) out.add(label + '：' + value);
     return !!value;
   };
   const currentColor = shift?.replace(/\s+/gu, ' ').trim();
-  if (currentColor) out.add('现世性情（以此为准）：' + cut(currentColor, 180));
+  if (currentColor) out.add('现世性情（以此为准）：' + currentColor);
   if (tier === 2 && persona.kind === 'core') {
-    out.take(persona.basics, 130);
-    if (!addField('外貌', 'appearance', 120)) out.take(persona.appearance, 120);
-    out.take(persona.base, 85);
-    out.take(persona.common, 95);
-    out.take(persona.stages[personaPaletteStage(stage) - 1], 235);
+    out.take(persona.basics);
+    if (!addField('外貌', 'appearance')) out.take(persona.appearance);
+    out.take(persona.base);
+    out.take(persona.common);
+    out.take(persona.stages[personaPaletteStage(stage) - 1]);
     const firm = stage === 'estranged' || stage === 'rival';
-    addField(firm ? '当前底线（勿越界）' : '底线', 'boundary', 100);
+    addField(firm ? '当前底线（勿越界）' : '底线', 'boundary');
   } else if (persona.kind === 'archetype') {
-    if (!addField('身份', 'occupation', 85)) out.take(persona.modules[0], 80);
-    if (!addField('外貌', 'surface', 105)) out.take(persona.modules[1], 105);
-    if (!addField('行事缘由', 'motive', 95)) out.take(persona.modules[2], 95);
-    if (tier === 2) out.take(persona.modules[3], 150);
+    if (!addField('身份', 'occupation')) out.take(persona.modules[0]);
+    if (!addField('外貌', 'surface')) out.take(persona.modules[1]);
+    if (!addField('行事缘由', 'motive')) out.take(persona.modules[2]);
+    if (tier === 2) out.take(persona.modules[3]);
   } else if (persona.kind === 'core') {
-    if (!addField('外貌', 'appearance', 105)) out.take(persona.appearance, 105);
-    if (!addField('执念底色', 'obsession', 95)) out.take(persona.base, 95);
-    if (!addField('日常习惯', 'habit', 95)) out.take(persona.common, 95);
+    if (!addField('外貌', 'appearance')) out.take(persona.appearance);
+    if (!addField('执念底色', 'obsession')) out.take(persona.base);
+    if (!addField('日常习惯', 'habit')) out.take(persona.common);
   } else {
     // An unstructured legacy card is still readable. A malformed *staged* card must not re-open all palettes.
     if (!/(?:^|\n)\s*(?:[-*]\s+)?(?:\*\*)?【?第[二三]阶段/u.test(whole)) {
-      out.take({ start: 0, end: whole.length }, tier === 2 ? Infinity : 280);
+      out.take({ start: 0, end: whole.length });
     }
   }
   return out.finish();
@@ -233,7 +222,7 @@ export function slicePersonaDynamic(persona: ParsedPersona, tier: 1 | 2, stage: 
   const out = slice(persona.whole);
   if (persona.kind === 'archetype') {
     if (persona.dialogue.length) out.add('口风参考：');
-    for (const line of persona.dialogue.slice(0, tier === 1 ? 1 : 5)) out.take(line);
+    for (const line of persona.dialogue) out.take(line);
   } else if (persona.kind === 'core') {
     const palette = personaPaletteStage(stage);
     const available = (range: Span | undefined) => {
@@ -253,10 +242,10 @@ export function slicePersonaDynamic(persona: ParsedPersona, tier: 1 | 2, stage: 
     if (!facet) return out.finish();
     const active = persona.facets.indexOf(facet) + 1;
     out.take(facet.heading);
-    out.take(facet.trigger, 74);
-    if (available(facet.energy)) out.take(facet.energy, 48);
-    if (available(facet.body)) out.take(facet.body, 108);
-    if (available(facet.purpose)) out.take(facet.purpose, 55);
+    out.take(facet.trigger);
+    if (available(facet.energy)) out.take(facet.energy);
+    if (available(facet.body)) out.take(facet.body);
+    if (available(facet.purpose)) out.take(facet.purpose);
     const dialogue = facet.dialogue.filter(available);
     if (dialogue.length) out.add('纯对话参考：');
     for (const line of dialogue) out.take(line);
@@ -265,14 +254,14 @@ export function slicePersonaDynamic(persona: ParsedPersona, tier: 1 | 2, stage: 
       : persona.transitions.find((bridge) => bridge.to === nav.transitionTo && matches(bridge));
     const leak = persona.leakage.find((bridge) => bridge.to === (nav.transitionTo ?? (active === 1 ? 2 : 1)) && matches(bridge))
       ?? persona.leakage.find(matches);
-    out.take((transition ?? leak)?.span, 85);
+    out.take((transition ?? leak)?.span);
     const topic = nav.guardrailTopic ? normalizeTopic(nav.guardrailTopic) : '';
-    if (topic) out.take(persona.guardrails.find(({ key, span }) => key === topic && available(span))?.span, 128);
+    if (topic) out.take(persona.guardrails.find(({ key, span }) => key === topic && available(span))?.span);
   }
   return out.finish();
 }
 
-/** P3 replaces the regular Z4 slice. Every unshown source character remains, including clipped paragraph tails. */
+/** P3 replaces the regular Z4 slice. Every unshown source section remains. */
 export function expandPersona(persona: ParsedPersona, shown: PersonaSlice): string {
   const pieces: string[] = [];
   let from = 0;

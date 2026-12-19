@@ -46,10 +46,11 @@
 @keyframes ms-spin { to { transform: rotate(1turn); } }
 
 .ms-tabs {
+  overflow-x: auto;
   display: flex;
   flex: none;
   align-items: stretch;
-  gap: clamp(0px, 1.5cqi, 2rem);
+  gap: clamp(0px, .65cqi, 1rem);
   padding-inline: clamp(0px, 1.5cqi, 1.75rem);
   border-bottom: 1px solid var(--line);
 }
@@ -306,6 +307,15 @@
   .ms-list { display: none; }
   .ms-rail.ms-sections .ms-list-item { width: auto; flex: 1; padding: .4rem .55rem; }
   .ms-scroll { padding-top: .9rem; gap: 1rem; }
+}
+.ms-short-label{display:none}
+@container model-settings (width < 720px) {
+  .model-settings .ms-tabs button{padding-inline:.4rem}
+  .ms-tabs button:not(.ms-refresh) svg {display:none}
+}
+@container model-settings (width < 480px) {
+  .ms-full-label{display:none}
+  .ms-short-label{display:inline}
 }
 @container model-settings (width < 570px) {
   .ms-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }

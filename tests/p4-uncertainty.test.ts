@@ -93,7 +93,7 @@ it('reports missing NPC state in scene-bound profiles, not other profiles or kno
   expect(derive({ snapshot, profile: getProfile('npc_companion') })).toEqual([]);
 });
 
-it('propagates index truncation and future timestamps from the actual memory layout', async () => {
+it('reports future timestamps but no spurious truncation when all 14 indexes fit', async () => {
   const summaries = Array.from({ length: 14 }, (_, i) => ({
     id: i + 1, level: 2 as const, owner: 'world', fromNode: null, toNode: i === 13 ? 'a1' : null, seasonIndex: 4,
     supersededBy: null, text: '这段记忆可以显示在长期记忆索引里。',
@@ -104,9 +104,9 @@ it('propagates index truncation and future timestamps from the actual memory lay
   });
   const { inspector, messages } = await build(snap);
   expect(inspector.uncertainties).toEqual([
-    { code: 'memory_index_truncated', detail: expect.any(String), refs: ['summary:1', 'summary:2'] },
     { code: 'time_anomaly', detail: expect.any(String), refs: ['summary:14'] },
   ]);
+  expect(messages.map(m=>m.text).join('').match(/忆M\d+〔/gu)).toHaveLength(14);
   expect(messages.some(({ text }) => text.includes('忆M14〔季｜星历二年·春·第三日｜时序待核〕'))).toBe(true);
 });
 

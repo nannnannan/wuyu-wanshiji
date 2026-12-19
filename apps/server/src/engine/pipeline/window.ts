@@ -47,7 +47,6 @@ export const part = (projection: string, text: string, refs: WindowRef[] = [], s
 export async function scopedJson<S extends z.ZodType>(
   ctx: FrontContext, lane: LaneCall, role: ProbeRole, id: string, grants: WindowGrants, parts: Part[], name: string, schema: S,
   instruction: string = FRONT_INSTRUCTIONS[role],
-  inputLimit = Infinity,
 ): Promise<z.output<S>> {
   const spec = ROLE_SPECS[role];
   const safe = assertPurity({ role, scope: { kind: spec.purity.kind, id }, grants, parts }, { onViolation: lane.onViolation });
@@ -64,7 +63,7 @@ export async function scopedJson<S extends z.ZodType>(
   const budget = lane.router.budgetFor?.(role);
   const settings = budget?.settings ?? roleWindowSettings(ctx.config, role);
   const { effectiveWindow } = clampBudget(settings);
-  if ((budget?.estimateInputTokens ?? chars)(messages.map(({ text }) => text).join('')) > Math.min(effectiveWindow, inputLimit)) {
+  if ((budget?.estimateInputTokens ?? chars)(messages.map(({ text }) => text).join('')) > effectiveWindow) {
     throw new RouterError('param', { hint: 'context_window_exceeded' });
   }
   const result = await lane.router.call({ role, priority: spec.priority, scope: spec.purity.kind + ':' + id, taskId: lane.taskId,

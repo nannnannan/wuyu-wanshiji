@@ -60,7 +60,7 @@
 .folio input[type=checkbox] {width:17px;height:17px;flex:none;accent-color:var(--accent)}
 .folio .field {background:var(--input-bg);border-radius:3px;min-width:0}
 .folio .day-title {font:650 21px/1.6 var(--serif);border:0;border-bottom:1px solid var(--gold);background:transparent;letter-spacing:.06em;padding:6px 1px;color:var(--deep)}
-.folio .day-body {font:17px/1.94 var(--serif);height:clamp(156px,25vh,295px)}
+.folio .day-body {font:17px/1.94 var(--serif);height:clamp(300px,42vh,470px);resize:vertical}
 .folio-count {float:right;font-weight:400}
 .folio-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .folio-buttons {justify-content:flex-end;flex-wrap:wrap;gap:8px}
@@ -107,7 +107,7 @@
   .folio-tabs button {padding-block:8px;min-height:40px}
   .folio-fields,.studio>.folio-form,.budget-preview,.folio-form {gap:10px}
   .folio-form,.budget-preview {padding-top:16px;padding-bottom:18px}
-  .folio .day-body {height:21vh;min-height:134px}
+  .folio .day-body {height:36vh;min-height:230px}
   .pool-setting {padding-block:5px}
   .folio-buttons {margin-top:2px}
 }
@@ -202,4 +202,79 @@
   .folio .panel-top,.folio-tabs button {padding-block:3px;min-height:37px}
   .folio-index {overflow:auto}
   .folio-list {overflow:visible;flex:none}
+}
+.folio .memory-schedule,.cast-detail .patch-inline {padding-block-start:13px;border-top:1px solid var(--line)}
+.memory-schedule legend {padding-right:12px}
+.memory-usage {width:100%;table-layout:fixed;border-collapse:collapse;background:var(--wash);font:14px/1.6 var(--sans);text-align:center}
+.memory-usage th,.memory-usage td {padding:10px 4px;border-bottom:1px solid var(--line)}
+.memory-usage th {color:var(--deep)}
+.memory-usage td:last-child {color:var(--accent);font-weight:600}
+.out-of-scene {padding:12px 15px;background:color-mix(in srgb,var(--gold) 8%,transparent);border-left:2px solid var(--gold);
+  color:var(--muted);font:15px/1.8 var(--serif)}
+.version-drawer summary svg {display:inline;vertical-align:-3px;margin-right:7px}
+.version-drawer article {padding:16px 0;border-bottom:1px solid var(--line)}
+.version-drawer article h4 {margin-top:5px}
+.version-drawer small {font:14px var(--sans);color:var(--muted)}
+.version-preview {max-height:150px;overflow:auto;line-height:1.8;margin:6px 0 12px}
+.version-preview p {margin:0}
+.cast-detail section {padding-top:12px;border-top:1px solid var(--line)}
+.cast-detail h4 {font:650 17px/1.8 var(--serif);letter-spacing:.06em;color:var(--deep)}
+.cast-detail section ul {padding-inline-start:18px;list-style:circle}
+.cast-detail li {padding-block:5px;font:16px/1.85 var(--serif)}
+.patch-inline textarea {line-height:1.8;font-weight:400;resize:vertical}
+.cast-stars svg {width:100%;height:auto;display:block}
+.cast-stars svg text {font:600 17px var(--serif);fill:var(--deep);text-anchor:middle}
+.cast-stars .cast-orbit {stroke:var(--line);fill:none;stroke-dasharray:4 8}
+.cast-stars line,.cast-stars rect {stroke:var(--gold);stroke-width:1.3;fill:var(--paper)}
+.cast-stars .selected {stroke:var(--jade);stroke-width:2}
+.cast-stars .cast-self {fill:var(--jade)}
+.cast-stars text.cast-me {fill:var(--on-ink);font-size:22px}
+.cast-stars text.cast-stage {fill:var(--muted);font:14px var(--sans)}
+.cast-edges {display:none}
+.task-disabled {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.queue-page .folio-heading>button {float:right}
+.queue-page .folio-heading>p {clear:both}
+.queue-items li {display:grid;align-items:center;gap:16px;grid-template-columns:100px minmax(0,1fr) 156px 146px;
+  padding:20px 8px;border-top:1px solid var(--line)}
+.queue-items p,.queue-items time,.task-state {font:14px/1.7 var(--sans);color:var(--muted)}
+.task-state {display:flex;gap:8px;align-items:center;font-weight:600}
+.queue-items [data-state=done] .task-state,.queue-items [data-state=running] .task-state {color:var(--jade)}
+.queue-items [data-state=failed] .task-state {color:var(--cinnabar)}
+.queue-items button {justify-self:end;max-width:100%;padding-inline:12px}
+.folio .folio-search {min-width:0}
+@media(max-width:800px) {
+  .queue-items li {grid-template-columns:1fr auto;gap:10px;padding:15px 0}
+  .queue-items li>div:nth-child(2) {grid-column:1/-1;grid-row:2}
+  .queue-items li>button {grid-column:1/-1;justify-self:start}
+  .task-at {text-align:right}
+  .folio-tabs button {font-size:15px;padding-inline:8px;letter-spacing:.02em}
+}
+@media(max-width:580px) {
+  .folio-tabs {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;gap:0 4px;padding:4px 10px}
+  .folio-tabs button {min-width:0;min-height:38px;padding:6px 2px;font-size:15px}
+  .folio-tabs button.folio-reload {grid-row:1/3;grid-column:3;justify-self:center;margin:0}
+  .cast-stars svg,.star-limit {display:none}
+  .cast-detail .cast-edges {display:grid;gap:6px;padding:0;list-style:none}
+  .cast-edges li {display:flex;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--wash)}
+  .cast-edges b {color:var(--jade);flex:none}
+  .queue-page .folio-heading>button {padding:6px 9px;min-height:38px;font-size:14px}
+  .folio-tabs button[aria-pressed=true]::after {width:4px;height:4px;bottom:0}
+}
+@media(max-height:540px) and (max-width:580px) {
+  .folio-tabs {display:flex;gap:1px;padding:0 4px}
+  .folio-tabs button {font-size:13px;line-height:1.3;min-height:34px}
+  .folio-tabs button.folio-reload {padding:4px}
+}
+
+.scribe-pool {display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;background:var(--wash);border-inline-start:3px solid var(--jade)}
+.scribe-pool h4 {font:600 18px/1.65 var(--serif);color:var(--deep)}
+.scribe-pool p,.scribe-pool small {color:var(--muted);font:14px/1.8 var(--sans)}
+.lore-editor,.lore-editor textarea {overflow-wrap:anywhere}
+.lore-editor>p {white-space:pre-wrap;line-height:1.95}
+.studio .budget-control label .field {width:112px}
+.budget-control .quiet {font:14px/1.6 var(--sans);color:var(--jade);margin-top:4px}
+@media(max-width:680px) {
+  .folio-tabs:has(button:nth-child(6)) {display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;gap:3px;padding:0 8px}
+  .folio-tabs:has(button:nth-child(6)) button {flex:none;padding:9px 7px;white-space:nowrap;min-height:42px}
+  .scribe-pool {gap:10px;padding:12px}
 }

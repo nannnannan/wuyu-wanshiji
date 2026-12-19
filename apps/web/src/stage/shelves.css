@@ -1,0 +1,22 @@
+.stage .book-rack [data-shelf=more]{display:none}
+.player-background{border-block:1px solid var(--line);padding:.9rem 0}
+.player-background summary{cursor:pointer;color:var(--jade);font:600 17px/1.6 var(--serif);overflow-wrap:anywhere}
+.player-background[open] summary{margin-bottom:1rem}
+.player-background dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.shelf-directory{display:grid}
+.shelf-directory button{display:flex;gap:1rem;align-items:center;text-align:left;color:var(--deep);padding:.85em .3rem;border-bottom:1px solid var(--line);font:600 17px/1.4 var(--serif)}
+.shelf-directory button:hover{background:var(--wash)}
+.shelf-directory button svg:first-child{color:var(--gold)}
+.shelf-directory button svg:last-child{margin-left:auto}
+.shelf-directory button span{font:14px var(--sans);color:var(--cinnabar)}
+@media(min-width:981px){
+  .stage .book-rack{gap:clamp(3px,.7dvh,10px)}
+  .stage .book-rack button{min-height:clamp(48px,7.1dvh,86px);gap:clamp(2px,.5dvh,7px)}
+  .stage.quiet-page .book-rack button{min-height:clamp(45px,6.6dvh,80px)}
+  .stage .book-rack .rail-seal{margin-bottom:.35dvh}
+  .stage .book-rack [data-shelf=days]::before{top:calc(-.75vh - 3px)}
+}
+@media(max-width:980px){
+  .stage .book-rack [data-shelf=more]{display:flex}
+  .stage .book-rack button[data-fold]{display:none}
+}

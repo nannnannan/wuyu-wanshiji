@@ -87,7 +87,7 @@ function allocateFocusedContext(
   function allocate(extra: number) {
     const plan = scaleBudget(base, extra);
     const allocation = allocateBudget({ total: fixedChars + extra,
-      A: plan.A + required.A, B: plan.B + required.B, C: plan.C + required.C, D: plan.D + required.D }, lore, layout.blocks);
+      A: plan.A + required.A, B: plan.B + required.B, C: plan.C + required.C, D: plan.D + required.D }, lore, layout.blocks, true);
     return { allocation, placed: timings.run('layout', () => placeLayout(layout, allocation)) };
   }
   // A changed mix of ASCII and Han can move the estimate. Never send a window beyond its measured cap.
@@ -134,14 +134,17 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
   const configured: ContextDeps['modelBudget'] = request.budgetChars === undefined && role
     ? deps.modelBudget ?? { settings: roleWindowSettings(undefined, role) } : undefined;
   const plan = scaleBudget(profile.budget, request.budgetChars);
-  const sceneCapacity = configured ? scaleBudget(profile.budget, clampBudget(configured.settings).effectiveWindow).B : plan.B;
-  const sceneBudget = sceneCapacity - layout.blocks.filter(({ slot, mode }) => slot === 'B' && mode === 'floor')
+  const sceneCapacity = configured ? clampBudget(configured.settings).effectiveWindow : plan.total;
+  const sceneBudget = sceneCapacity - layout.blocks.filter(({ mode }) => mode === 'floor')
     .reduce((sum, block) => sum + block.chars, 0);
   const lore = prepareLore(activation.ranked, deps.lore, request, snapshot, profile, director.main?.id, director.named, render, sceneBudget);
   const focused = configured && timings.run('budget', () =>
     allocateFocusedContext(profile.budget, layout, lore.items, configured.settings, configured.estimateInputTokens ?? chars, timings));
-  const allocation = focused?.allocation ?? timings.run('budget', () => allocateBudget(plan, lore.items, layout.blocks));
+  const allocation = focused?.allocation ?? timings.run('budget', () => allocateBudget(plan, lore.items, layout.blocks, true));
   const { messages, history, cache } = focused?.placed ?? timings.run('layout', () => placeLayout(layout, allocation));
+  const missingIndex = layout.memory.filter(line => line.queue === 'memory_index' && !allocation.blocks.has(line.key));
+  if (missingIndex.length) layout.notes.push({ code: 'memory_index_truncated',
+    refs: missingIndex.map(line => line.key.replace('summary-index:', 'summary:')) });
   deps.lore.assertRevision();
 
   const contextHash = timings.run('hash', () => hashContext(messages));
@@ -158,7 +161,8 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
     turnId: snapshot.turnId ?? snapshot.currentUserNodeId ?? request.headNodeId,
     profile: request.profile, seed: request.seed, contextHash, loreRevision: snapshot.loreRevision,
     ...(snapshot.memory?.managed && request.profile === 'narrator'
-      ? { contextUsage: contextUsage(snapshot.memory.managed, (key) => allocation.blocks.get(key)) } : {}),
+      ? { contextUsage: contextUsage(snapshot.memory.managed, (key) => allocation.blocks.has(key)
+        ? chars(snapshot.memory!.managed!.entries.find(({ slot, id }) => slot + ':' + id === key)!.text) : undefined) } : {}),
     budget: allocation.budget, timingsMs: timings.values,
     ...(focused ? { context: focused.context } : {}),
     candidates: activation.candidates.map((candidate) => {
@@ -176,6 +180,14 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
     } : {}),
     ...(uncertainties.length ? { uncertainties } : {}),
   };
+  const missing = inspector.candidates.filter((candidate) => !candidate.placed).length;
+  const omitted = layout.blocks.filter(({ key }) => !allocation.blocks.has(key)).length;
+  const shortened = allocation.placements.filter(({ trimmedFrom }) => trimmedFrom !== undefined).length;
+  const clipped = !!inputUsage && inputUsage.usedChars < inputUsage.originalChars;
+  inspector.budget = { ...allocation.budget, capacity: total, used: sent, unit: 'chars',
+    truncated: shortened + Number(clipped), excluded: missing + omitted,
+    reasons: [...(missing ? ['词条未通过筛选或超出预算'] : []), ...(omitted ? ['可选材料空间不足'] : []),
+      ...(shortened ? ['词条改用精简版本'] : []), ...(clipped ? ['本轮输入超出窗口'] : [])] };
   finish();
   return { messages, contextHash, inspector };
 }

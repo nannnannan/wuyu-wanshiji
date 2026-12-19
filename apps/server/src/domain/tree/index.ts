@@ -9,14 +9,27 @@ export interface StoryNode extends TreeNode {
   taint: string | null;
   dayInSeason: number | null;
   shichen: number | null;
+  sceneSeason?: number | null;
+  contentRevision?: number;
+  presentNpcIds?: string[];
+  businessDay?: string | null;
 }
 
-const columns = `n.id, n.parent_id AS parentId, n.role, n.speaker, n.season_index AS seasonIndex,
+const baseColumns = `n.id, n.parent_id AS parentId, n.role, n.speaker, n.season_index AS seasonIndex,
   n.content_canon AS content, n.hidden, n.edited, n.sealed, n.created_at AS createdAt,
   n.swipe_group AS swipeGroup, n.swipe_index AS swipeIndex, n.content_raw AS contentRaw, n.summary, n.scene_id AS sceneId, n.taint,
   n.day_in_season AS dayInSeason, n.shichen`;
+const modern = new WeakSet<DbReader>();
+function columns(db: DbReader) {
+  const version = modern.has(db) ? 9 : Number(db.get('PRAGMA user_version')?.user_version);
+  if (version < 8) return baseColumns + ', NULL AS sceneSeason, 1 AS contentRevision, NULL AS businessDay';
+  const v8 = baseColumns + ', n.scene_season AS sceneSeason, n.content_revision AS contentRevision, n.business_day AS businessDay';
+  if (version < 9) return v8;
+  modern.add(db);
+  return v8 + ', n.present_npcs_json AS castJson, n.reply_truncated AS clipped';
+}
 function mapNode(row: DbRow): StoryNode {
-  const { contentRaw, summary, sceneId, taint, dayInSeason, shichen, hidden, edited, sealed, swipeGroup, swipeIndex, ...rest } = row;
+  const { contentRaw, summary, sceneId, taint, dayInSeason, shichen, sceneSeason, contentRevision, businessDay, castJson, clipped, hidden, edited, sealed, swipeGroup, swipeIndex, ...rest } = row;
   if (typeof contentRaw !== 'string' || !(summary === null || typeof summary === 'string')
     || !(sceneId === null || typeof sceneId === 'string') || !(taint === null || typeof taint === 'string')
     || !(dayInSeason === null || typeof dayInSeason === 'number') || !(shichen === null || typeof shichen === 'number')) {
@@ -25,12 +38,15 @@ function mapNode(row: DbRow): StoryNode {
   return {
     ...TreeNodeSchema.parse({ ...rest, hidden: hidden === 1, edited: edited === 1, sealed: sealed === 1,
       ...(swipeGroup === null ? {} : { swipeGroup }), ...(swipeIndex === null ? {} : { swipeIndex }) }),
-    contentRaw, summary, sceneId, taint, dayInSeason, shichen,
+    ...(castJson ? { presentNpcIds: JSON.parse(String(castJson)) as string[] } : {}),
+    ...(clipped ? { truncated: true } : {}),
+    contentRaw, summary, sceneId, taint, dayInSeason, shichen, sceneSeason: sceneSeason === null ? null : Number(sceneSeason),
+    contentRevision: Number(contentRevision), businessDay: typeof businessDay === 'string' ? businessDay : null,
   };
 }
 
 export function readNode(db: DbReader, id: string): StoryNode | undefined {
-  const row = db.get('SELECT ' + columns + " FROM nodes n WHERE n.id = ? AND n.taint IS NOT 'sandbox_retired'", id);
+  const row = db.get('SELECT ' + columns(db) + " FROM nodes n WHERE n.id = ? AND n.taint IS NOT 'sandbox_retired'", id);
   return row ? mapNode(row) : undefined;
 }
 
@@ -46,7 +62,7 @@ const ancestry = `WITH RECURSIVE path(id) AS (
 
 // Hidden nodes still carry topology and historical state.
 export function readTreePath(db: DbReader, head: string): StoryNode[] {
-  const rows = db.all(ancestry + ' SELECT ' + columns + ' FROM nodes n JOIN path p ON p.id = n.id', head);
+  const rows = db.all(ancestry + ' SELECT ' + columns(db) + ' FROM nodes n JOIN path p ON p.id = n.id', head);
   const nodes = new Map(rows.map((row) => [row.id, mapNode(row)] as const));
   const path: StoryNode[] = [];
   let current: string | null = head;
@@ -71,7 +87,9 @@ export function promptPath(path: readonly StoryNode[], currentUserNodeId?: strin
     if (existing) return existing;
     const floor = Object.freeze<PathNode>({ id: node.id, role: concealed ? 'system_note' : node.role, speaker: concealed ? null : node.speaker,
       contentCanon: concealed ? '' : node.content, summary: concealed ? null : node.summary, seasonIndex: node.seasonIndex,
+      ...(!concealed && node.presentNpcIds ? { presentNpcIds: node.presentNpcIds } : {}),
       ...(node.dayInSeason === null ? {} : { dayInSeason: node.dayInSeason }),
+      ...(node.sceneSeason == null ? {} : { sceneSeason: node.sceneSeason }),
       ...(node.shichen === null ? {} : { shichen: node.shichen }) });
     cache.set(node, floor);
     return floor;
@@ -101,11 +119,11 @@ export function readTree(db: DbReader, query: TreeQuery = {}): TreeSlice {
       SELECT ?, 0 UNION ALL SELECT n.id, s.level + 1 FROM nodes n JOIN subtree s ON n.parent_id = s.id
       WHERE s.level <= ? AND n.taint IS NOT 'sandbox_retired' LIMIT ?
     )
-    SELECT ${columns}, s.level FROM nodes n JOIN subtree s ON s.id = n.id
+    SELECT ${columns(db)}, s.level FROM nodes n JOIN subtree s ON s.id = n.id
     ORDER BY s.level, n.created_at, n.swipe_index, n.id`, from, depth, limit + 1);
   return { activeHead: head, truncated: rows.length > limit || rows.some(({ level }) => Number(level) > depth),
     nodes: rows.filter(({ level }) => Number(level) <= depth).slice(0, limit).map(({ level: _, ...row }) => {
-      const { contentRaw: _raw, summary: _summary, taint: _taint, sceneId: _scene, dayInSeason: _day, shichen: _shichen, ...node } = mapNode(row);
+      const { contentRaw: _raw, summary: _summary, taint: _taint, sceneId: _scene, dayInSeason: _day, shichen: _shichen, sceneSeason: _season, businessDay: _dayKey, contentRevision: _revision, presentNpcIds: _cast, ...node } = mapNode(row);
       return node;
     }) };
 }

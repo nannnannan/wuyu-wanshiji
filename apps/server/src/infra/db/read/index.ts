@@ -1,4 +1,5 @@
 import { readDatabaseVersion, SCHEMA_VERSION } from '../database-version.ts';
+import { PLAYER_BOOK_ID } from '@wuyu/shared';
 import { openReadonlyDb } from '../node-sqlite.ts';
 import type { DbReader, ReadonlyDb } from '../types.ts';
 
@@ -19,7 +20,7 @@ export function literalFtsQuery(terms: readonly string[]): string {
 export type DynamicLoreSearch = (query: string, limit: number) => { id: string; raw: number }[] | undefined;
 export function searchDynamicLore(db: DbReader, query: string, limit: number) {
   return db.all(`SELECT lore_id AS id, -bm25(dynamic_lore_fts) AS raw FROM dynamic_lore_fts
-    WHERE dynamic_lore_fts MATCH ? ORDER BY rank, rowid LIMIT ?`, query, limit)
+    WHERE dynamic_lore_fts MATCH ? AND lore_id<>? ORDER BY rank, rowid LIMIT ?`, query,PLAYER_BOOK_ID,limit)
     .map(({ id, raw }) => ({ id: String(id), raw: Number(raw) }));
 }
 
@@ -38,9 +39,9 @@ export function readDynamicLoreVectors(db: DbReader, model: string, dim: number)
   return db.all(
     `SELECT lore_id AS id, text_hash AS textHash, vec
      FROM dynamic_lore_vectors
-     WHERE model = ? AND dim = ? AND length(vec) = ?
+     WHERE model = ? AND dim = ? AND length(vec) = ? AND lore_id<>?
      ORDER BY lore_id`,
-    model, dim, rowBytes,
+    model, dim, rowBytes,PLAYER_BOOK_ID,
   ).flatMap((row) => (typeof row.id === 'string' && typeof row.textHash === 'string' && row.vec instanceof Uint8Array
     && row.vec.byteLength === rowBytes
     ? [{ id: row.id, textHash: row.textHash, vec: row.vec }]

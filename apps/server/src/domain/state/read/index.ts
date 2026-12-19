@@ -60,6 +60,40 @@ export function unpackState(blob: unknown): ReplayState {
   return ReplayStateSchema.parse(JSON.parse(gunzipSync(blob, { maxOutputLength: blobLimit }).toString('utf8')));
 }
 
+// Pre-persona saves kept these two lists only in lives and the opening draft. Read the
+// corresponding life, never a later incarnation or a different branch's active player.
+function readPlayerLife(db: DbReader, entities: SceneRows['entities'], lifeNo?: number) {
+  const columns = 'SELECT origin_region, past_life_refs, legacy_json FROM lives';
+  const life = lifeNo === undefined ? db.get(columns + ' ORDER BY life_no DESC LIMIT 1')
+    : db.get(columns + ' WHERE life_no = ?', lifeNo);
+  const player = entities.find(row => row.id === 'player')?.state;
+  if (player && life) {
+    const strings = (value: unknown) => Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === 'string' && !!item.trim()) : [];
+    if (!player.talents && typeof life.legacy_json === 'string') {
+      const talents = strings(JSON.parse(life.legacy_json)?.talents);
+      if (talents.length) player.talents = talents;
+    }
+    if (!player.pastLifeRefs && typeof life.past_life_refs === 'string') {
+      const past = strings(JSON.parse(life.past_life_refs));
+      if (past.length) player.pastLifeRefs = past;
+    }
+  }
+  return life;
+}
+
+// Replays mutate their state. Cache only the last validated baseline per connection, never the
+// branch or its applied deltas. Comparing the bytes also covers a replaced sandbox baseline.
+const lastBaseline = new WeakMap<DbReader, { bytes: Buffer; json: string }>();
+export function baselineForReplay(db: DbReader, blob: unknown): ReplayState {
+  const prior = lastBaseline.get(db);
+  if (prior && blob instanceof Uint8Array && prior.bytes.equals(blob)) return JSON.parse(prior.json) as ReplayState;
+  const state = unpackState(blob);
+  readPlayerLife(db, state.entities, state.life.no);
+  lastBaseline.set(db, { bytes: Buffer.from(blob as Uint8Array), json: JSON.stringify(state) });
+  return state;
+}
+
 export const entity = (state: ReplayState, id: string) => state.entities.find((row) => row.id === id);
 export const orderedPair = (a: string, b: string): [string, string] => a < b ? [a, b] : [b, a];
 const relationLadder = ['rival', 'estranged', 'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv'] as const;
@@ -126,7 +160,11 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
     case 'mood.shift': Object.assign(target(op.target), { mood: op.to, moodNote: op.why }); break;
     case 'obsession.shift': {
       const current = target(op.target);
-      if (op.to !== current.obsession) delete current.obsessionPolarity;
+      if (op.to !== current.obsession) {
+        const entry = { from: current.obsession, to: op.to, ...(op.polarity ? { polarity: op.polarity } : {}) };
+        current.obsessionHistory = [...(current.obsessionHistory ?? []), entry].slice(-10);
+        delete current.obsessionPolarity;
+      }
       current.obsession = op.to;
       if (op.polarity) current.obsessionPolarity = op.polarity;
       if (op.villainStance) current.villainStance = op.villainStance;
@@ -205,11 +243,20 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
         createdNode: nodeId, createdSeasonIndex: state.clock.seasonIndex });
       break;
     }
+    case 'lore.create':
+      state.dynamic.push({ ...op.draft, id: op.loreId, promoted: false, createdNode: nodeId, createdSeasonIndex: state.clock.seasonIndex });
+      break;
+    case 'lore.delete':
+      state.dynamic = state.dynamic.filter(row => row.id !== op.loreId);
+      state.overlays = state.overlays.filter(row => row.loreId !== op.loreId);
+      break;
     case 'lore.evolve': {
       const row = state.dynamic.find(({ id }) => id === op.loreId);
       if (!row) throw new Error('Evolution delta refers to unknown dynamic lore');
       Object.assign(row, op.patch, { updatedNode: nodeId });
       if (op.patch.keys) row.keys = op.patch.keys.filter((key) => [...key].length >= 2);
+      const actor = entity(state, op.loreId);
+      if (op.patch.title && actor?.kind === 'dynamic') actor.name = op.patch.title;
       break;
     }
     case 'overlay.set': {
@@ -237,7 +284,7 @@ export function replayState(db: DbReader, head: string, path: readonly StoryNode
   const start = path.findLastIndex(({ id }) => bases.has(id));
   if (start < 0) throw new Error('Save has no season baseline for this path');
   const baseId = path[start]!.id;
-  const state = unpackState(db.get(`SELECT snapshot_gz FROM season_baselines WHERE committed_head = ?1
+  const state = baselineForReplay(db, db.get(`SELECT snapshot_gz FROM season_baselines WHERE committed_head = ?1
     UNION ALL SELECT snapshot_gz FROM sandbox_baselines WHERE committed_head = ?1 LIMIT 1`, baseId)?.snapshot_gz);
   // A new baseline is itself a playable head. Online effects can arrive there before its first turn.
   const sameEpoch = path.slice(start);
@@ -288,7 +335,7 @@ export function readMaterializedState(db: DbReader, locationRegion: LocationRegi
   const relations = db.all('SELECT a, b, stage, notes FROM relationships').map((row) => ({
     a: String(row.a), b: String(row.b), stage: RelationStageSchema.parse(row.stage), notes: String(row.notes),
   }));
-  const originRegion = MortalRegionSchema.parse(db.get('SELECT origin_region FROM lives ORDER BY life_no DESC LIMIT 1')?.origin_region);
+  const originRegion = MortalRegionSchema.parse(readPlayerLife(db, entities)?.origin_region);
   const cast = db.get(`SELECT *, (SELECT value FROM save_meta WHERE key = 'scene_projection_kind') AS kind
     FROM scene_projection WHERE id = 1`);
   const scene = cast?.kind === 'explicit' || cast?.kind === 'explicit_unset' ? {
@@ -310,12 +357,13 @@ export function publicState(state: PublicStateRows, locationRegion: LocationRegi
   const companionIds = state.scene && new Set(state.scene.companions);
   const presentRows = state.entities.filter(({ id }) => present.has(id));
   const npcIds = presentRows.map(({ id, loreId }) => loreId ?? id).sort(compare);
-  return StateSnapshotSchema.parse({ clock: { ...state.clock, ...YEAR_FLOW }, player,
+  const { moodNote: _internal, ...visiblePlayer } = player;
+  return StateSnapshotSchema.parse({ clock: { ...state.clock, ...YEAR_FLOW }, player: visiblePlayer,
     scene: { locationId, npcIds, region: (locationId ? locationRegion(locationId) : undefined) ?? state.life.originRegion,
       ...(state.scene?.subLocation !== undefined ? { subLocation: state.scene.subLocation } : {}),
       ...(companionIds ? { companions: presentRows.filter(({ id }) => companionIds.has(id)).map(({ id, loreId }) => loreId ?? id).sort(compare) } : {}) },
     relations: [...state.relations].sort((x, y) => compare(x.a, y.a) || compare(x.b, y.b))
-      .map(({ a, b, stage, notes }) => ({ a, b, stage, notes })),
+      .map(({ a, b, stage }) => ({ a, b, stage })),
   });
 }
 

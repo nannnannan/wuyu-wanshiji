@@ -1,6 +1,7 @@
 import { ActorPlanSchema, LoreIdSchema } from '@wuyu/shared';
 import type { ActorPlan } from '@wuyu/shared';
 import { loreRef } from '../../context/layout/index.ts';
+import { COMPANION_PROMPTS, WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { SelfSecretCapability } from '../../domain/lore/read/secret.ts';
 import { stepRelationStage } from '../../domain/state/read/index.ts';
 import type { StoredEntity } from '../../domain/state/read/index.ts';
@@ -40,10 +41,12 @@ export async function runActor(rt: SeasonRuntime, input: SeasonStepContext, step
   const people = related(rt, actor);
   const directives = directivesFor(input, scope).filter(({ from }) => from === row.location || row.factions.includes(from));
   const allowedScopes = new Set([scope, ...(row.location ? [row.location] : []), ...row.factions]);
-  const memories = rt.snapshot.memory;
+  const memories = rt.basis.actorMemory(actor.id, actor.loreId);
+  const confirmed = unique([actor.id, actor.loreId ?? actor.id].flatMap(id => rt.basis.annual.byActor.get(id) ?? []));
   const parts = [
     card.part, jsonPart('actor_full_card', actor.state, [entityRef(actor.id)]),
     ...people.map(({ value, refs }) => jsonPart('related_public_namecards_and_stages', value, refs)),
+    ...(confirmed.length ? [jsonPart('actor_memory', { confirmed }, [episode(actor.id, 'annual')])] : []),
     ...(memories?.episodes ?? []).filter(({ owner }) => owns(actor, owner)).map(({ nodeId, text }, i) =>
       jsonPart('actor_memory', text, [episode(actor.id, (nodeId ?? 'episode') + ':' + i)])),
     ...(memories?.summaries ?? []).filter(({ owner, supersededBy }) => owns(actor, owner) && supersededBy === null)
@@ -54,8 +57,7 @@ export async function runActor(rt: SeasonRuntime, input: SeasonStepContext, step
   ];
   const lore = new Set(publicIds(rt, parts));
   const answer = await roleCall(rt, input, stepId, 'actor.npc', scope, actor.id,
-    '【人物本年行动】只扮演 ' + actor.name + '。只提本人动作与涉及本人的关系变化。' +
-      '不得在提案理由、摘要、新闻或传音引子中复述本人里层。输出 ActorPlan，scope=' + scope + '，season=' + input.fromSeason + '。',
+    WORLD_PROMPTS['actor.npc'] + '\n只扮演 ' + actor.name + '。输出 ActorPlan，scope=' + scope + '，season=' + input.fromSeason + '。',
     { lore, secret: new Set(card.inner && card.id ? [card.id] : []), ...(card.id ? { actorLoreId: card.id } : {}),
       scope: allowedScopes, entity: new Set([actor.id, ...people.map(({ value }) => value.id)]), episodeOwners: new Set([actor.id]) },
     parts, { type: 'json', name: 'actor_plan', schema: ActorPlanSchema });
@@ -79,8 +81,8 @@ export async function runSeasonJade(rt: SeasonRuntime, input: SeasonStepContext,
   const scope = 'actor:' + actor.id;
   const memory = rt.snapshot.memory;
   const bonds = memory?.bonds?.filter(({ a, b }) => (a === 'player' && owns(actor, b)) || (b === 'player' && owns(actor, a))) ?? [];
-  const originalStage = related(rt, actor).find(({ value }) => value.id === 'player')?.value.stage ?? 'stranger';
-  const stage = stepRelationStage(originalStage, final.ops.reduce((net, op) => op.op === 'relation.step'
+  const originalStage = related(rt, actor).find(({ value }) => value.id === 'player')?.value.stage;
+  const stage = stepRelationStage(originalStage ?? 'stranger', final.ops.reduce((net, op) => op.op === 'relation.step'
     && ((op.a === 'player' && owns(actor, op.b)) || (op.b === 'player' && owns(actor, op.a))) ? net + op.dir : net, 0));
   const cutThrough = stage === 'daolv' || stage === 'qingxin';
   const moved = final.ops.find((op) => op.op === 'location.move' && op.target === actor.id);
@@ -109,16 +111,21 @@ export async function runSeasonJade(rt: SeasonRuntime, input: SeasonStepContext,
   const withheld = arrived.filter(({ newsId, text }) => !maySay.has(newsId) && playerKnown.get(newsId) !== text);
   const parts = [
     card.part,
+    ...(originalStage !== undefined || stage !== 'stranger'
+      ? [jsonPart('shared_experiences', '与玩家的当前关系阶段：' + stage, [entityRef(actor.id)])] : []),
     ...bonds.map(({ id, summary }) => jsonPart('shared_experiences', summary, [{ kind: 'memory', id: 'bond:' + id }])),
     jsonPart('actor_location_received_news', permitted, after.location ? [scopeRef(after.location)] : [scopeRef(scope)]),
   ];
   const answer = await roleCall(rt, input, stepId, 'npc_companion', scope, actor.id,
-    '【岁末传音】以本人身份给玩家一封自然短笺。只写双方共同经历和允许捎带的本地新闻，绝不透露本人的硬密辛。只交正文。',
+    COMPANION_PROMPTS.npc_companion +
+      '\n【岁末传音】以本人身份给玩家一封自然短笺。只写双方共同经历和允许捎带的本地新闻。若捎带消息，完整照录获准的那一句。绝不透露本人的硬密辛。只交正文。',
     { lore: new Set(publicIds(rt, parts)), secret: new Set(card.inner && card.id ? [card.id] : []),
       entity: new Set([actor.id]), episodeOwners: new Set([actor.id]), scope: new Set([scope, after.location ?? scope]),
       memory: new Set(bonds.map(({ id }) => 'bond:' + id)) }, parts, { type: 'text' });
   const clean = rt.ports.cleaner.output(answer.text);
-  if (clean.blocked || !clean.text.trim() || card.guard.tainted(clean.text) || withheld.some(({ text }) => clean.text.includes(text))) return {};
-  return { jade: [{ sender: row.id, threadId: scope, content: clean.text.slice(0, 4000), kind: 'scheduled' }],
+  if (clean.blocked || !clean.text.trim() || card.guard.tainted(clean.text) || withheld.some(({ text }) => clean.text.includes(text))) {
+    return { warning: { source: '岁末传音', reason: '回复未通过公开检查' } };
+  }
+  return { jade: [{ sender: row.id, threadId: scope, content: clean.text, kind: 'scheduled' }],
     carryNews: carries.filter(({ text }) => clean.text.includes(text)).map(({ newsId }) => newsId) };
 }

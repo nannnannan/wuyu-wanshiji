@@ -202,3 +202,35 @@ export function upgradeSaveV7(db: Db, at = new Date().toISOString()): SaveMetada
     return saveMetadata(db);
   });
 }
+
+export function upgradeSaveV8(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 7) throw new Error('Upgrade the save to V7 before upgrading to V8');
+    saveMetadata(db);
+    if (version === 7) {
+      db.exec(readFileSync(new URL('save-v8.sql', import.meta.url), 'utf8'));
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (8, ?)', at);
+      db.run("UPDATE save_meta SET value = '8' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 8');
+    }
+    return saveMetadata(db);
+  });
+}
+
+export function upgradeSaveV9(db: Db, at = new Date().toISOString()): SaveMetadata {
+  at = TimestampSchema.parse(at);
+  return db.transaction(() => {
+    const version = readDatabaseVersion(db, 'save');
+    if (version < 8) throw new Error('Upgrade the save to V8 before upgrading to V9');
+    saveMetadata(db);
+    if (version === 8) {
+      db.exec(readFileSync(new URL('save-v9.sql', import.meta.url), 'utf8'));
+      db.run('INSERT INTO schema_migrations(version, applied_at) VALUES (9, ?)', at);
+      db.run("UPDATE save_meta SET value = '9' WHERE key = 'schema_version'");
+      db.exec('PRAGMA user_version = 9');
+    }
+    return saveMetadata(db);
+  });
+}

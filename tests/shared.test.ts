@@ -175,6 +175,9 @@ describe('State and context contracts', () => {
         category: 'npc_archetype', title: '一舟人', region: 'dongcang',
         summary_compact: '渡口舟人', content_core: '独自候潮', keys: ['舟人'],
       } },
+      { op: 'lore.create', loreId: 'dyn.dongcang.lamp', draft: { title: '纸灯', region:'dongcang', category:'treasure_artifact',
+        summary_compact:'纸糊的灯', content_core:'灯摆在茶桌上。', keys:['纸灯'] } },
+      { op: 'lore.delete', loreId: 'dyn.dongcang.lamp' },
       { op: 'lore.evolve', loreId: 'dyn.lake', patch: { content_core: '湖边多了一座书院', importance: 'A', bind_json: { locations: ['loc.a'] } } },
       { op: 'overlay.set', loreId: 'loc.a', field: 'content_note', value: '' },
       { op: 'life.end', cause: 'battle' },
@@ -209,7 +212,8 @@ describe('State and context contracts', () => {
     };
     expect(ContextRequestSchema.parse(request)).toEqual(request);
     expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 4_000_000 }).success).toBe(true);
-    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 4_000_001 }).success).toBe(false);
+    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 4_000_001 }).success).toBe(true);
+    expect(ContextRequestSchema.safeParse({ ...request, budgetChars: 0 }).success).toBe(false);
     expect(ContextRequestSchema.safeParse({ ...request, genType: 'retry' }).success).toBe(false);
     expect(CanonicalMessageSchema.safeParse({ kind: 'system', zone: 'Z3a', text: '' }).success).toBe(true);
     expect(CanonicalMessageSchema.safeParse({ kind: 'system', zone: 'Z4', text: '' }).success).toBe(false);
@@ -249,7 +253,10 @@ describe('State and context contracts', () => {
 describe('Transport contracts only', () => {
   it('covers every §7.2 and r3 C3 method/path, keeping credential inputs separate from public responses', () => {
     expect(Object.keys(API_CONTRACTS)).toEqual([
-      'GET /api/health', 'GET /api/settings/channels', 'PUT /api/settings/channels', 'GET /api/settings/roles',
+      'GET /api/health', 'GET /api/diagnostics', 'DELETE /api/diagnostics',
+      'GET /api/preset-packs', 'GET /api/preset-packs/:packId',
+      'GET /api/prompt-roles', 'GET /api/saves/:id/lens', 'POST /api/saves/:id/lens/preview',
+      'GET /api/settings/channels', 'PUT /api/settings/channels', 'GET /api/settings/roles',
       'PUT /api/settings/defaults', 'PUT /api/settings/families/:family', 'PUT /api/settings/roles/:role',
       'GET /api/settings/role-routing', 'PUT /api/settings/role-routing', 'PATCH /api/settings/role-routing',
       'PATCH /api/settings/role-routing/:target', 'POST /api/settings/role-routing/validate',
@@ -258,21 +265,29 @@ describe('Transport contracts only', () => {
       'GET /api/profiles/:id/binding', 'PUT /api/profiles/:id/binding',
       'GET /api/opening/options', 'POST /api/saves', 'POST /api/saves/:id/opening', 'GET /api/saves',
       'GET /api/saves/:id', 'GET /api/saves/:id/state', 'GET /api/saves/:id/tree', 'POST /api/saves/:id/turns',
-      'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/turns/:id/retry', 'POST /api/nodes/:nodeId/swipe',
+      'GET /api/turns/:turnId/stream', 'POST /api/turns/:turnId/abort', 'POST /api/turns/:id/retry',
+      'POST /api/saves/:id/memory-tasks/:taskId/retry', 'POST /api/nodes/:nodeId/swipe',
       'POST /api/nodes/:nodeId/select', 'POST /api/nodes/:nodeId/continue', 'POST /api/nodes/:nodeId/edit',
       'POST /api/nodes/:nodeId/hide', 'POST /api/saves/:id/branches/switch', 'POST /api/saves/:id/checkpoints',
-      'GET /api/inspector/:turnId', 'POST /api/lore/search', 'GET /api/lore/:id', 'POST /api/saves/:id/season/advance',
+      'GET /api/nodes/:nodeId/receipt', 'GET /api/inspector/:turnId', 'POST /api/lore/search', 'GET /api/lore/:id', 'POST /api/saves/:id/season/advance',
       'POST /api/saves/:id/year/advance',
       'GET /api/crises/catalog',
       'GET /api/saves/:id/crises',
       'POST /api/saves/:id/crises/draw',
       'PATCH /api/saves/:id/crises/config',
       'PATCH /api/saves/:id/crises/:crisisId',
-      'GET /api/saves/:id/daily-summaries',
+      'GET /api/saves/:id/daily-summary-target', 'GET /api/saves/:id/daily-summaries',
       'POST /api/saves/:id/daily-summaries',
       'POST /api/saves/:id/daily-summaries/generate',
       'PATCH /api/saves/:id/daily-summaries/:summaryId',
       'DELETE /api/saves/:id/daily-summaries/:summaryId',
+      'GET /api/saves/:id/presets', 'PATCH /api/saves/:id/presets', 'PUT /api/saves/:id/npc-patches/:npcId',
+      'GET /api/saves/:id/cast-memory', 'GET /api/saves/:id/codex', 'GET /api/saves/:id/codex/:loreId',
+      'GET /api/saves/:id/dynamic-lore',
+      'POST /api/saves/:id/player-lore/compile', 'PATCH /api/saves/:id/player-lore',
+      'PATCH /api/saves/:id/dynamic-lore/:loreId', 'DELETE /api/saves/:id/dynamic-lore/:loreId',
+      'POST /api/saves/:id/lore-scribe/run', 'PATCH /api/saves/:id/obsession', 'GET /api/saves/:id/memory-tasks',
+      'GET /api/saves/:id/daily-summaries/:summaryId/versions', 'POST /api/saves/:id/daily-summaries/:summaryId/restore',
       'GET /api/saves/:id/context-management',
       'PATCH /api/saves/:id/context-management',
       'GET /api/saves/:id/year/status',

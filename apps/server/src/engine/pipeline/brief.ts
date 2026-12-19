@@ -1,4 +1,4 @@
-import { NarratorBriefSchema } from '@wuyu/shared';
+import { NarratorBriefSchema, OFFSTAGE_LABEL } from '@wuyu/shared';
 import type { LorePick, NarratorBrief, NpcIntent, Recall, SceneAmbience, SceneNews, Undercurrent } from '@wuyu/shared';
 import type { FrozenVerdict } from '../contracts/index.ts';
 import type { LeakGuard } from './leak-guard.ts';
@@ -14,6 +14,10 @@ export function freezeBrief(input: {
 }): NarratorBrief {
   const { userNodeId, sceneEpoch, verdict, lore, cast, ambience, memory, undercurrent, news, degraded, guard } = input;
   const { strip } = guard;
+  // Keep private scene cuts in their own channel even if a steward repeats one as a rumor.
+  const cuts = [...new Set((ambience?.offstage ?? []).map(strip)
+    .map(line => line.replaceAll(OFFSTAGE_LABEL,'').trim()).filter(Boolean))];
+  const local = (value: string) => value.includes(OFFSTAGE_LABEL) || cuts.some(cut => value.includes(cut)) ? '' : strip(value);
   return NarratorBriefSchema.parse({
     v: 3, userNodeId, sceneEpoch, verdict: { verdict: verdict.ruling.verdict, guidance: strip(verdict.ruling.guidance) },
     lore: rankPicks([...lore]), cast: cast.map(({ npcId, stance, desire, beat, emotion, withhold, activeFacet, transitionTo, guardrailTopic, escalateFullPersona }) => {
@@ -24,12 +28,12 @@ export function freezeBrief(input: {
         ...(topic ? { guardrailTopic: topic } : {}), ...(escalateFullPersona === undefined ? {} : { escalateFullPersona }),
       };
     }),
-    ambience: ambience && { sensory: strip(ambience.sensory), crowd: strip(ambience.crowd), weather: strip(ambience.weather),
-      rumors: ambience.rumors.map(strip).filter(Boolean), offstage: ambience.offstage.map(strip).filter(Boolean) },
-    recall: [...memory.callbacks, ...memory.continuity.map((text, i) => ({ ref: 'continuity:' + i, text, why: '前后照应' }))]
+    ambience: ambience && { sensory: local(ambience.sensory), crowd: local(ambience.crowd), weather: local(ambience.weather),
+      rumors: ambience.rumors.map(local).filter(Boolean), offstage: cuts.map(cut => OFFSTAGE_LABEL + cut) },
+    recall: memory.callbacks
       .map(({ ref, text, why }) => ({ ref, text: strip(text), why: strip(why) })).filter(({ text }) => text !== ''),
     hint: undercurrent.hint === null ? null : strip(undercurrent.hint) || null,
-    news: news.map(({ newsId, text }) => ({ newsId, text: strip(text) })).filter(({ text }) => text !== ''),
+    news: news.map((row) => ({ ...row, text: strip(row.text) })).filter(({ text }) => text !== ''),
     arcClues: undercurrent.arcClues.map(({ arcId, clue }) => ({ arcId, clue: strip(clue) })).filter(({ clue }) => clue !== ''), degraded,
   });
 }

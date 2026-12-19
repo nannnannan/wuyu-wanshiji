@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { closeSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  AmbientConfigSchema, BudgetCharsSchema, ChannelSettingsRequestSchema, ConcurrencyConfigSchema, ContextConfigSchema,
-  DEFAULT_BUDGET_CHARS, FrontPipelineConfigSchema, legacyBindingDestination, LEGACY_ROLE_ALIAS, MAX_ROLE_WINDOW_TOKENS,
+  AGENT_ROLES, ScribeConfigSchema, AmbientConfigSchema, BudgetCharsSchema, ChannelSettingsRequestSchema, ConcurrencyConfigSchema, ContextConfigSchema,
+  DEFAULT_BUDGET_CHARS, FrontPipelineConfigSchema, legacyBindingDestination, LEGACY_ROLE_ALIAS,
   NpcLifeConfigSchema, ProfileBindingSchema, ProfileIdSchema, PublicConfigSchema, resolveRoleRoutingTarget,
   RoleBindingsSchema, RoleOverridePatchSchema, RoleTuningsSchema, ServiceRoleConfigsSchema, upgradeLegacyBindings,
-  WorldConfigSchema,
+  WorldConfigSchema, roleWindowSettings, supportsEmbedding, usableInputWindow,
 } from '@wuyu/shared';
 import type {
   AgentFamily, AgentRole, ChannelSettingsRequest, ConcurrencySettingsRequest, ContextSettingsRequest,
@@ -38,6 +38,7 @@ export const LocalConfigV2 = z.strictObject({
   context: ContextConfigSchema.prefault({}),
   frontPipeline: FrontPipelineConfigSchema.prefault({}),
   concurrency: ConcurrencyConfigSchema.prefault({}),
+  scribe: ScribeConfigSchema.prefault({}),
   npcLife: NpcLifeConfigSchema.prefault({}),
   ambient: AmbientConfigSchema.prefault({}),
   world: WorldConfigSchema.prefault({}),
@@ -60,7 +61,7 @@ export const LocalConfigV2 = z.strictObject({
   if (embedTarget) {
     const channel = byId.get(embedTarget.channel);
     if (!channel) ctx.addIssue({ code: 'custom', message: 'embedding binding references an unknown channel' });
-    else if (channel.kind === 'anthropic') {
+    else if (!supportsEmbedding(channel.kind)) {
       ctx.addIssue({ code: 'custom', message: 'embedding binding requires an embedding-capable channel' });
     }
     if (!validModelName(embedTarget.model)) {
@@ -82,10 +83,27 @@ export const LocalConfigV2 = z.strictObject({
 export type LocalConfigV2 = z.infer<typeof LocalConfigV2>;
 export type RouterSettings = Pick<
   LocalConfigV2,
-  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'context' | 'roleTuning' | 'concurrency'
+  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'context' | 'frontPipeline' | 'roleTuning' | 'concurrency' | 'scribe'
 >;
 
 export class InvalidLocalConfig extends Error {}
+
+/** Keep old files readable and let their owner correct one invalid role at a time. */
+function validateWindows(next: LocalConfigV2, previous: () => LocalConfigV2) {
+  function limits(config: LocalConfigV2, role: AgentRole) {
+    const { windowTokens, maxOutputTokens } = roleWindowSettings(config.context, role);
+    return { windowTokens, maxOutputTokens };
+  }
+  let old: LocalConfigV2 | undefined;
+  for (const role of AGENT_ROLES) {
+    if (role !== 'narrator' && next.context.roles[role]?.narratorSoftExcerptTokens !== undefined)
+      throw new InvalidLocalConfig('Only narrator uses excerpt tokens');
+    const current = limits(next, role);
+    if (usableInputWindow(current.windowTokens, current.maxOutputTokens) > 0) continue;
+    old ??= previous();
+    if (JSON.stringify(current) !== JSON.stringify(limits(old, role))) throw new InvalidLocalConfig('No usable input window: ' + role);
+  }
+}
 
 function validate(input: unknown): LocalConfigV2 {
   const result = LocalConfigV2.safeParse(input);
@@ -105,9 +123,8 @@ function parseConfig(input: unknown): { config: LocalConfigV2; upgraded: boolean
   if (!legacy.success) throw new InvalidLocalConfig('Invalid local config');
   const { channels, bindings, budgetChars } = legacy.data;
   const discarded: Array<'workshop_writer' | 'workshop_critic'> = [];
-  // V1 has no calibrated model token counts. Use the unknown-model estimate, one character per token.
-  const focus = budgetChars === DEFAULT_BUDGET_CHARS ? {}
-    : { narrator: { focusTokens: Math.min(budgetChars, MAX_ROLE_WINDOW_TOKENS) } };
+  // V1 wrote 15,000 even when the player had never set a budget. Preserve only custom V1 overrides.
+  const focus = budgetChars === 15_000 || budgetChars === DEFAULT_BUDGET_CHARS ? {} : { narrator: { focusTokens: budgetChars } };
   const config = validate({ configVersion: 2, channels, ...upgradeLegacyBindings(bindings, (id) => discarded.push(id)),
     budgetChars, context: { roles: focus } });
   for (const id of discarded) deprecated(id);
@@ -221,7 +238,9 @@ export function writeContextSettings(input: ContextSettingsRequest, dataDirector
   const roles = { ...config.context.roles };
   for (const [role, setting] of Object.entries(context?.roles ?? {})) {
     const id = role as AgentRole;
-    roles[id] = { ...roles[id], ...setting };
+    const merged = mergeNullableFields(roles[id], setting);
+    if (merged) roles[id] = merged;
+    else delete roles[id];
   }
   return updateConfig({ ...config, context: { ...config.context, ...context, roles },
     frontPipeline: { ...config.frontPipeline, ...frontPipeline } }, dataDirectory);
@@ -229,7 +248,7 @@ export function writeContextSettings(input: ContextSettingsRequest, dataDirector
 
 export function writeConcurrencySettings(input: ConcurrencySettingsRequest, dataDirectory: string): ConfigUpdate {
   const config = readLocalConfig(dataDirectory);
-  return updateConfig({ ...config, concurrency: { ...config.concurrency, ...input.concurrency },
+  return updateConfig({ ...config, scribe: { ...config.scribe, ...input.scribe }, concurrency: { ...config.concurrency, ...input.concurrency },
     npcLife: { ...config.npcLife, ...input.npcLife }, ambient: { ...config.ambient, ...input.ambient },
     world: { ...config.world, ...input.world } }, dataDirectory);
 }
@@ -330,7 +349,9 @@ export function applyRoleRoutingPatch(
     }
   }
 
-  return validate(next);
+  const config = validate(next);
+  validateWindows(config, () => previous);
+  return config;
 }
 
 function patchFromSingleTarget(target: string, body: RoleRoutingTargetPatchRequest): RoleRoutingPatchRequest {
@@ -426,12 +447,13 @@ export function resetRoleRouting(
   return updateConfig(current, dataDirectory);
 }
 
-function routerSettings({ channels, defaults, families, roles, services, context, roleTuning, concurrency }: LocalConfigV2): RouterSettings {
-  return { channels, defaults, families, roles, services, context, roleTuning, concurrency };
+function routerSettings({ channels, defaults, families, roles, services, context, frontPipeline, roleTuning, concurrency, scribe }: LocalConfigV2): RouterSettings {
+  return { channels, defaults, families, roles, services, context, frontPipeline, roleTuning, concurrency, scribe };
 }
 
 function updateConfig(input: unknown, dataDirectory: string): ConfigUpdate {
   const config = validate(input);
+  validateWindows(config, () => readLocalConfig(dataDirectory, { migrate: false }));
   const publicConfig = project(config);
   persistConfig(config, dataDirectory);
   return { config, publicConfig, routerSettings: routerSettings(config) };

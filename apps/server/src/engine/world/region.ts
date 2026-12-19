@@ -1,3 +1,4 @@
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { SeasonStepContext } from '../contracts/index.ts';
 import { areaOf, directivesFor, isPerson, jsonPart, macroProposal, newsAt, reportParts, scopeRef, scopedCards, unique } from './season-data.ts';
@@ -24,7 +25,7 @@ export function runRegion(rt: SeasonRuntime, input: SeasonStepContext, stepId: s
   });
   const directives = directivesFor(input, id);
   return macroProposal(rt, input, stepId, 'macro.region', id, id,
-    '【域级总管】只推演本域地理、势力与季节异动。可以发指令点名本域地点与势力，不读取、复述他域密辛。',
+    WORLD_PROMPTS['macro.region'],
     { scope: new Set([id, 'heaven']), lore: new Set(allowed), secret: new Set(inner.map(({ id }) => id)) }, [
       ...scopedCards(rt, 'region_canon_and_history', allowed, inner),
       ...directives.map((item) => jsonPart('heaven_directive', item, [scopeRef('heaven'), scopeRef(id)])),

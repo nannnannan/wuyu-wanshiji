@@ -124,6 +124,7 @@ export const SaveOpeningResponseSchema = z.strictObject({
   content: text,
   mode: OpeningModeSchema,
   effectiveMode: OpeningModeSchema,
+  fallbackReason: text.optional(),
   rolePosition: RolePositionSchema,
   roleLabel: text,
   pathTendency: PathTendencySchema,

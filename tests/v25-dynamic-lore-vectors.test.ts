@@ -129,7 +129,7 @@ describe('Feature 2: Save-V6 migration, async 4,096-dim dynamic_lore vectorizati
       expect(() => upgradeSaveV6(openWritableDb(':memory:'))).toThrow();
       const meta = upgradeSaveV6(db, later);
       expect(meta.schemaVersion).toBe(6);
-      expect(SAVE_SCHEMA_VERSION).toBe(7);
+      expect(SAVE_SCHEMA_VERSION).toBe(9);
       expect(upgradeSaveV6(db, later).schemaVersion).toBe(6); // Idempotent
       expect(readDatabaseVersion(db, 'save')).toBe(6);
 
@@ -220,7 +220,7 @@ describe('Feature 2: Save-V6 migration, async 4,096-dim dynamic_lore vectorizati
 
       const ro = openReadonlyDb(saveFile);
       try {
-        expect(readDatabaseVersion(ro, 'save')).toBe(7);
+        expect(readDatabaseVersion(ro, 'save')).toBe(9);
         const vecRow = ro.get('SELECT lore_id, model, dim, length(vec) AS bytes FROM dynamic_lore_vectors');
         expect(vecRow).toEqual({
           lore_id: 'dyn.legacy_herbalist',

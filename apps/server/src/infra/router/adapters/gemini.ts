@@ -85,7 +85,7 @@ async function* stream(response: Response, signal?: AbortSignal): AsyncGenerator
   yield { type: 'stop', reason };
 }
 
-export const gemini: ProviderAdapter = {
+export const gemini: ProviderAdapter<'gemini'> = {
   kind: 'gemini',
   build(call, spec, caps, structure) {
     const wire = wireStructure(call, 'gemini', caps, structure);
@@ -96,7 +96,7 @@ export const gemini: ProviderAdapter = {
     };
     if (system.length) body.systemInstruction = { parts: toParts(system) };
     const config: Obj = {};
-    if (!caps.disabled?.includes('maxOutputTokens')) config.maxOutputTokens = call.maxOutputTokens;
+    if (call.maxOutputTokens !== undefined && !caps.disabled?.includes('maxOutputTokens')) config.maxOutputTokens = call.maxOutputTokens;
     if (caps.temperature && call.sampling?.temperature !== undefined) config.temperature = call.sampling.temperature;
     if (caps.topP && call.sampling?.topP !== undefined && !(caps.exclusiveTempTopP && config.temperature !== undefined)) config.topP = call.sampling.topP;
     if (caps.topK && call.sampling?.topK !== undefined) config.topK = call.sampling.topK;

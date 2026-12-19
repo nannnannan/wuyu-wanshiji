@@ -53,7 +53,7 @@ export function Manuscripts({task,turns,close,locked}:Props) {
           required value={value} onChange={e=>setValue(e.target.value)}/> : hiding ?
           <p>本段会从正文中收起。可以在分支与书签里恢复。</p> :
           <><textarea className="field" aria-label="修改内容" required value={value} onChange={e=>setValue(e.target.value)}
-            maxLength={32000} rows={node.role==='user' ? 5 : 10}/>
+            rows={node.role==='user' ? 5 : 10}/>
             <p>{node.role==='user' ? '会从此处另开分支并调用模型。原对话保留在分支中。' :
               '保存会直接修改这一段正文。已有的修为和物品记录不随文字改写。'}</p></>}
         {turns.error && <Failure message={turns.error}/>}

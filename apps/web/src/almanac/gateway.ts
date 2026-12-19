@@ -1,10 +1,12 @@
 import {
-  API_CONTRACTS, ContextManagementSchema, ContextPreferencePatchSchema, CrisisConfigPatchSchema, CrisisConfigSchema,
+  API_CONTRACTS, CastMemorySchema, DynamicLoreListSchema, DynamicLorePatchSchema, LoreScribeReceiptSchema, DailyRestoreSchema, MemoryQueueSchema, NpcPatchEditSchema, PresetPatchSchema, PresetViewSchema,
+  ContextManagementSchema, ContextPreferencePatchSchema, CrisisConfigPatchSchema, CrisisConfigSchema,
   CrisisDrawResultSchema, CrisisDrawSchema, CrisisPatchSchema, CrisisStateSchema, DailySummaryGenerateSchema,
-  DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema, YearStatusSchema,
+  DailyTargetSchema, RevisionGuardSchema, DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema, YearStatusSchema,
 } from '@wuyu/shared';
-import type { ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummary, DailySummaryGenerate, DailySummaryPatch } from '@wuyu/shared';
+import type { DynamicLorePatch, DailyRestore, PresetPatch, ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummaryGenerate, DailySummaryPatch, RevisionGuard } from '@wuyu/shared';
 import { request, type RequestOptions } from '../net/index.ts';
+import { PlayerBookGuardSchema, PlayerBookPatchSchema, PlayerBookSchema, type PlayerBookGuard, type PlayerBookPatch } from '@wuyu/shared';
 
 type Schema<T> = {safeParse:(value:unknown)=>{success:true;data:T}|{success:false}};
 function parse<T>(schema:Schema<T>, value:unknown, message:string) {
@@ -30,22 +32,38 @@ export function archiveApi(saveId:string) {
     status:(signal:AbortSignal)=>read(base+'/year/status',YearStatusSchema,{signal}),
     crises:(signal:AbortSignal)=>read(crises,CrisisStateSchema,{signal}),
     context:(signal:AbortSignal)=>read(context,ContextManagementSchema,{signal}),
-    async checkDay(day:DailySummary,signal:AbortSignal) {
-      const query=new URLSearchParams({realDayKey:day.realDayKey,gameYear:String(day.gameYear)});
-      const selected=await read(days+'?'+query,dayList,{signal});
-      const current=selected.find(s=>s.id===day.id && s.saveId===saveId);
-      if(current?.revision!==day.revision) throw new Error('这篇日录已在别处改过。请先复制手稿，再重新读取。');
-    },
+    target:(realDayKey:string,signal:AbortSignal)=>read(base+'/daily-summary-target?'+new URLSearchParams({realDayKey}),DailyTargetSchema,{signal}),
+    presets:(signal:AbortSignal)=>read(base+'/presets',PresetViewSchema,{signal}),
+    savePresets:(body:PresetPatch,signal:AbortSignal)=>read(base+'/presets',PresetViewSchema,
+      {method:'PATCH',body:validated(PresetPatchSchema,body),signal}),
+    savePatch:(npcId:string,body:RevisionGuard & {note:string},signal:AbortSignal)=>read(base+'/npc-patches/'+encodeURIComponent(npcId),
+      PresetViewSchema,{method:'PUT',body:validated(NpcPatchEditSchema,body),signal}),
+    cast:(signal:AbortSignal)=>read(base+'/cast-memory',CastMemorySchema,{signal}),
+    dynamicLore:(signal:AbortSignal)=>read(base+'/dynamic-lore',DynamicLoreListSchema,{signal}),
+    playerBook:(body:PlayerBookPatch,signal:AbortSignal)=>read(base+'/player-lore',PlayerBookSchema,
+      {method:'PATCH',body:validated(PlayerBookPatchSchema,body),signal}),
+    compileBook:(body:PlayerBookGuard,signal:AbortSignal)=>read(base+'/player-lore/compile',PlayerBookSchema,
+      {method:'POST',body:validated(PlayerBookGuardSchema,body),signal}),
+    editLore:(id:string,patch:DynamicLorePatch,signal:AbortSignal)=>read(base+'/dynamic-lore/'+encodeURIComponent(id),OkResponseSchema,
+      {method:'PATCH',body:validated(DynamicLorePatchSchema,patch),signal}),
+    deleteLore:(id:string,signal:AbortSignal)=>read(base+'/dynamic-lore/'+encodeURIComponent(id),OkResponseSchema,{method:'DELETE',signal}),
+    runScribe:(signal:AbortSignal,nodeId?:string)=>read(base+'/lore-scribe/run',LoreScribeReceiptSchema,{method:'POST',body:{nodeId},signal}),
+    tasks:(signal:AbortSignal)=>read(base+'/memory-tasks',MemoryQueueSchema,{signal}),
+    versions:(id:string,signal:AbortSignal)=>read(days+'/'+encodeURIComponent(id)+'/versions',
+      API_CONTRACTS['GET /api/saves/:id/daily-summaries/:summaryId/versions'].response,{signal}),
+    restore:(id:string,body:DailyRestore,signal:AbortSignal)=>read(days+'/'+encodeURIComponent(id)+'/restore',
+      DailySummarySchema,{method:'POST',body:validated(DailyRestoreSchema,body),signal}),
+    retryMemory:(id:string,signal:AbortSignal)=>read(base+'/memory-tasks/'+encodeURIComponent(id)+'/retry',OkResponseSchema,{method:'POST',signal}),
     async journal(signal:AbortSignal) {
       const [rows,management]=await Promise.all([read(days,dayList,{signal}),read(context,ContextManagementSchema,{signal})]);
       if(rows.some(s=>s.saveId!==saveId)) throw new Error('日录与当前存档不符，请重新读取。');
       return {rows,management};
     },
-    generate:(body:DailySummaryGenerate,signal:AbortSignal)=>read(days+'/generate',DailySummarySchema,
-      {method:'POST',body:validated(DailySummaryGenerateSchema,body),signal}),
+    generate:(body:DailySummaryGenerate & RevisionGuard,signal:AbortSignal)=>read(days+'/generate',DailySummarySchema,
+      {method:'POST',body:validated(DailySummaryGenerateSchema.extend(RevisionGuardSchema.shape),body),signal}),
     edit:(id:string,body:DailySummaryPatch,signal:AbortSignal)=>read(days+'/'+encodeURIComponent(id),DailySummarySchema,
       {method:'PATCH',body:validated(DailySummaryPatchSchema,body),signal}),
-    remove:(id:string,signal:AbortSignal)=>read(days+'/'+encodeURIComponent(id),OkResponseSchema,{method:'DELETE',signal}),
+    remove:(id:string,guard:RevisionGuard,signal:AbortSignal)=>read(days+'/'+encodeURIComponent(id),OkResponseSchema,{method:'DELETE',body:validated(RevisionGuardSchema,guard),signal}),
     preferences:(body:ContextPreferencePatch,signal:AbortSignal)=>read(context,ContextManagementSchema,
       {method:'PATCH',body:validated(ContextPreferencePatchSchema,body),signal}),
     draw:(body:CrisisDraw,signal:AbortSignal)=>read(crises+'/draw',CrisisDrawResultSchema,

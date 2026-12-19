@@ -45,7 +45,7 @@ export type RunStatus = 'streaming' | 'done' | 'aborted' | 'failed';
 export interface Run {
   id: string; userNodeId: string; outputNodeId: string | null; kind: RunKind; seed: number; status: RunStatus;
 }
-export interface ReservedRun extends Run { fromHead: string; continuationOf?: string }
+export interface ReservedRun extends Run { fromHead: string; continuationOf?: string; replayOf?: string; rebuildContext?: boolean }
 export type StreamPayload<T = TurnStreamEvent> = T extends { id: string } ? Omit<T, 'id'> : never;
 export type DurableEvent = Extract<TurnStreamEvent, { id: string }>;
 export type StateWrite = NonNullable<InspectorSnapshot['stateWrites']>[number];
@@ -57,7 +57,7 @@ export interface ProseLeakGuard {
 }
 export interface CompletedProse {
   raw: string; canon: string; segments: Segment[]; notes: OutputNotes;
-  extractionText?: string; taint?: string;
+  extractionText?: string; taint?: string; truncated?: boolean;
   status: 'done' | 'aborted'; ttftMs?: number; totalMs: number; usage?: Usage;
 }
 export interface VerdictDraft {
@@ -72,8 +72,17 @@ export type { StoryNode } from '../../domain/tree/index.ts';
 export const IntentProposalSchema = z.strictObject({
   intent: IntentSchema, confidence: z.number().min(0).max(1), spans: z.array(z.string().min(1)).max(12),
 });
+const beatText = (max: number, min = 1) => z.string().trim().refine(t => [...t].length >= min && [...t].length <= max);
+export const SceneBeatSchema = z.strictObject({
+  headline:beatText(25), summary:beatText(160,80), keyQuote:beatText(160).optional(), witnesses:z.array(beatText(160)).max(64),
+  unsettled:beatText(160).optional(), userActionDigest:beatText(120).optional(),
+});
+export type SceneBeat = z.infer<typeof SceneBeatSchema>;
 export const ExtractionSchema = z.strictObject({
   deltas: z.array(DeltaOpSchema).max(32).default([]), memory: MemoryDraftSchema.prefault({}),
+  // Internal receipts may also hold the normalized legacy (short, unstructured) beat.
+  sceneBeat: SceneBeatSchema.extend({ summary:beatText(300), witnesses:z.array(z.string().min(1)) }).optional(),
+  userActionDigest: beatText(120).optional(),
   // Present for V2 model drafts. Legacy injected extractors retain all-or-nothing batch validation.
   review: z.strictObject({ droppedItems: z.array(z.string().min(1).max(160)).max(128) }).optional(),
 });
@@ -103,7 +112,8 @@ export const RawExtractionProposalSchema = z.object({
     op: DeltaOpSchema, confidence: extractionConfidence, evidenceQuote: extractionText(160).optional(),
   }), 16).default([]),
   memory: z.object({
-    sceneBeat: extractionText(300).nullable().catch(null).optional(),
+    sceneBeat: z.union([SceneBeatSchema,beatText(300)]).nullable().catch(null).optional(),
+    userActionDigest: beatText(120).catch('').optional(),
     episodes: extractionList(z.object({
       owner: extractionRef, text: extractionText(400), importance: z.int().min(1).max(10), relatedIds: extractionList(extractionRef, 8).default([]),
     }), 8).default([]),
@@ -133,7 +143,24 @@ export const SeasonFinalSchema = z.strictObject({
   events: z.array(z.strictObject({ scope: ScopeIdSchema, subject: z.string(), text: z.string() })),
 });
 export type SeasonFinal = z.infer<typeof SeasonFinalSchema>;
+const seasonWarning = z.strictObject({
+  source: z.enum(['天道总管', '域级总管', '地点总管', '势力总管', '人物本年行动', '冲突仲裁', '域级合议', '天机录史官', '岁末传音', '年度推演']),
+  reason: z.enum(['输入超窗', '角色停用', '未能取得有效回复', '回复未通过公开检查']),
+});
+// This is the only public projection of degradation records. No raw error, step or scope IDs.
+export function seasonWarnings(rows: readonly unknown[]): string[] {
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    if (!row) continue;
+    const warning = seasonWarning.safeParse(row);
+    if (!warning.success) continue;
+    const title = warning.data.source + '（' + warning.data.reason + '）';
+    counts.set(title, (counts.get(title) ?? 0) + 1);
+  }
+  return [...counts].map(([title, count]) => title + '有 ' + count + ' 项改用了保底结果。');
+}
 export const SeasonProposalSchema = z.strictObject({
+  warning: seasonWarning.optional(),
   deltas: z.array(DeltaOpSchema).max(32).default([]), memory: MemoryDraftSchema.prefault({}),
   chronicle: z.array(ChronicleDraftSchema).max(32).default([]), jade: z.array(JadeDraftSchema).max(48).default([]),
   report: z.union([ActorPlanSchema, ScopeReportSchema]).optional(),
@@ -172,6 +199,9 @@ export type SeasonGraph = z.infer<typeof SeasonGraphSchema>;
 export type SeasonStepSpec = z.infer<typeof SeasonStepSpecSchema>;
 export interface SeasonBasis {
   crisisActors: ReadonlySet<string>; crisisFactions: ReadonlySet<string>;
+  crises: { templateId: string; title: string; publicText: string; regions: readonly string[]; factionIds: readonly string[] }[];
+  annual: { public: string[]; byActor: ReadonlyMap<string, string[]>; byLocation: ReadonlyMap<string, string[]> };
+  actorMemory(id: string, loreId: string | null): NonNullable<ReadSnapshot['memory']>;
   state: ReplayState; lore: SaveLore; deltas: readonly StoredDelta[];
   activity: readonly ActivityScore[]; reports: ReadonlyMap<string, SeasonResult['report']>;
   locationReports: ReadonlyMap<string, string>;

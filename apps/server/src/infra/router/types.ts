@@ -1,4 +1,4 @@
-import type { AgentPriority, AgentRole, CanonicalMessage, ModelCaps as SharedModelCaps, ProfileId, ProviderKind } from '@wuyu/shared';
+import type { AgentPriority, AgentRole, CanonicalMessage, ModelCaps as SharedModelCaps, ProfileId, ProviderKind, StructuredModePreference } from '@wuyu/shared';
 import type { ZodType } from 'zod';
 
 export type Priority = AgentPriority;
@@ -8,6 +8,8 @@ export interface ModelCall<T = unknown> {
   role: AgentRole;
   scope?: string;
   taskId?: string;
+  structuredModePreference?: StructuredModePreference;
+  retryMaxAttempts?: number;
   /** Front structured lanes own one deadline, covering queueing, retries and the entire response. */
   deadlineOwner?: 'front';
   /** A front lane can allow an in-flight response to finish without authorizing another network attempt. */
@@ -17,7 +19,7 @@ export interface ModelCall<T = unknown> {
   messages: readonly CanonicalMessage[];
   output: ModelOutput<T>;
   stream: boolean;
-  maxOutputTokens: number;
+  maxOutputTokens?: number | undefined;
   sampling?: { temperature?: number; topP?: number; topK?: number };
   thinking?: 'off' | 'low' | 'medium' | 'high';
   priority: Priority;
@@ -33,9 +35,9 @@ export interface ModelSpec extends ModelTarget {
 }
 
 export const rejectedParameters = [
-  'temperature', 'top_p', 'top_k', 'max_completion_tokens', 'max_tokens', 'maxOutputTokens',
+  'temperature', 'top_p', 'top_k', 'max_completion_tokens', 'max_tokens', 'maxOutputTokens', 'max_output_tokens',
   'reasoning_effort', 'thinking', 'output_config', 'stream_options', 'response_format', 'tools',
-  'cache_control', 'mid_system', 'dimensions', 'instruction',
+  'cache_control', 'mid_system', 'dimensions', 'instruction', 'parallel_tool_calls',
 ] as const;
 export type RejectedParameter = typeof rejectedParameters[number];
 export type ModelCaps = { [K in keyof SharedModelCaps]-?: NonNullable<SharedModelCaps[K]> } & {
@@ -108,8 +110,8 @@ export class RouterError extends Error {
 export type ModelFetch = (url: string, init: RequestInit) => Promise<Response>;
 export interface WireRequest { url: string; init: RequestInit }
 export interface RerankHit { index: number; relevanceScore: number }
-export interface ProviderAdapter {
-  readonly kind: ProviderKind;
+export interface ProviderAdapter<K extends ProviderKind = ProviderKind> {
+  readonly kind: K;
   build(call: ModelCall, spec: ModelSpec, caps: ModelCaps, structure?: WireStructure): WireRequest;
   stream(res: Response, signal?: AbortSignal): AsyncIterable<ProviderEvent>;
   final(json: unknown): FinalResult;

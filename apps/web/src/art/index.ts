@@ -1,6 +1,6 @@
 // Build the URL index from place paintings alone. The browser requests an image only when shown.
 const files = import.meta.glob<string>(
-  '../../../../assets/cg/places/*.jpg',
+  '@place-art/*.jpg',
   { eager: true, import: 'default', query: '?url' },
 );
 const scenes = new Map(Object.entries(files).map(([path, url]) => [path.split('/').at(-1)?.replace(/\.jpg$/u, ''), url]));

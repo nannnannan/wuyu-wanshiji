@@ -1,8 +1,10 @@
 import { Hono } from 'hono';
-import { ChannelProbeResponseSchema } from '@wuyu/shared';
+import { AGENT_ROLES, ChannelProbeResponseSchema } from '@wuyu/shared';
+import { ROLE_PROMPTS } from '../../context/profiles/index.ts';
 import type { Candidate, LoreSearchRequest } from '@wuyu/shared';
 import { getPublicLore, searchPublicLore } from '../../domain/lore/read/index.ts';
 import { buildOpeningOptions } from '../../domain/opening/index.ts';
+import { availablePacks, readPack } from '../../context/presets/index.ts';
 import {
   InvalidLocalConfig, readLocalConfig, readPublicConfig, resetRoleRouting, validateRoleRoutingPatch, writeBinding,
   writeChannelSettings, writeConcurrencySettings, writeContextSettings, writeProfileBinding, writeRoleRouting,
@@ -49,6 +51,13 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
   }
 
   return new Hono()
+    .get('/api/prompt-roles',jsonRoute('GET /api/prompt-roles',()=>AGENT_ROLES.map(role=>({role,text:ROLE_PROMPTS[role]}))))
+    .get('/api/preset-packs',jsonRoute('GET /api/preset-packs',()=>availablePacks()))
+    .get('/api/preset-packs/:packId',jsonRoute('GET /api/preset-packs/:packId',({params})=>{
+      const pack=readPack(params.packId);
+      if(!pack)throw new ApiFault('NOT_FOUND');
+      return pack;
+    }))
     .get('/api/health', jsonRoute('GET /api/health', () => ({
       ok: true, loreRevision: readLoreRevision(world), node: process.version, sqlite: process.versions.sqlite ?? 'unknown',
     })))
@@ -92,8 +101,8 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
       return { context, frontPipeline };
     }))
     .put('/api/settings/concurrency', jsonRoute('PUT /api/settings/concurrency', ({ body }) => {
-      const { concurrency, npcLife, ambient, world } = update(() => writeConcurrencySettings(body, dataDirectory)).config;
-      return { concurrency, npcLife, ambient, world };
+      const { concurrency, scribe, npcLife, ambient, world } = update(() => writeConcurrencySettings(body, dataDirectory)).config;
+      return { concurrency, scribe, npcLife, ambient, world };
     }))
     .post('/api/channels/:id/probe', jsonRoute('POST /api/channels/:id/probe', async ({ params }, c) => {
       if (!readPublicConfig(dataDirectory).channels.some((channel) => channel.id === params.id)) throw new ApiFault('NOT_FOUND');
@@ -102,9 +111,10 @@ export function createLocalRoutes({ world, dataDirectory, router, signal }: Loca
         return ChannelProbeResponseSchema.parse(probe);
       } catch (error) {
         if (error instanceof RouterError) {
-          if (error.kind === 'auth') throw new ApiFault('UPSTREAM_AUTH');
-          if (error.kind === 'quota') throw new ApiFault('UPSTREAM_QUOTA');
-          if (error.kind === 'retryable') throw new ApiFault('UPSTREAM_RETRYABLE');
+          if (error.kind === 'auth') throw new ApiFault('UPSTREAM_AUTH',error.details.status);
+          if (error.kind === 'quota') throw new ApiFault('UPSTREAM_QUOTA',error.details.status);
+          if (error.kind === 'retryable') throw new ApiFault('UPSTREAM_RETRYABLE',error.details.status);
+          throw new ApiFault('UPSTREAM_UNAVAILABLE',error.details.status);
         }
         throw new ApiFault('UPSTREAM_UNAVAILABLE');
       }

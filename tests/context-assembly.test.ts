@@ -132,8 +132,8 @@ it('omits the already-recorded result when replaying the same user node for swip
   expect(swipe.messages).toEqual(normal.messages);
 });
 
-it('holds the history prefix across the window and retires exactly four turns on overflow', async () => {
-  expect([9, 10, 14, 15, 16, 18, 19].map((n) => n - staircaseStart(n))).toEqual([9, 10, 14, 11, 12, 14, 11]);
+it('keeps raw exchanges and advances the cached prefix once every four turns', async () => {
+  expect([9, 10, 14, 15, 16, 18, 19].map((n) => n - staircaseStart(n))).toEqual([9, 10, 14, 15, 16, 18, 19]);
   const path = pathTurns(15).map((node) => ({ ...node, summary: '楼摘要' + node.id }));
   const ten = await build('寒灯', attachPath(path.slice(0, 20)));
   const fourteen = await build('玄塔', attachPath(path.slice(0, 28)));
@@ -141,15 +141,17 @@ it('holds the history prefix across the window and retires exactly four turns on
   const cached = (result: typeof ten) => result.messages.slice(0, 1 + result.messages.findLastIndex((message) =>
     message.kind === 'turn' && !!message.cacheBreakpoint));
   expect(ten.inspector.cache.breakpoints.at(-1)).toMatch(/^history@/u);
-  expect(fourteen.inspector.cache.breakpoints).toEqual(ten.inspector.cache.breakpoints);
-  expect(cached(fourteen)).toEqual(cached(ten));
+  expect(ten.inspector.cache.breakpoints.at(-1)).toBe('history@a8');
+  expect(fourteen.inspector.cache.breakpoints.at(-1)).toBe('history@a12');
+  expect(fourteen.inspector.cache.breakpoints).toEqual(fifteen.inspector.cache.breakpoints);
+  expect(cached(fourteen)).toEqual(cached(fifteen));
   expect(ten.messages.filter(isHistory).find((message) => 'nodeId' in message && message.nodeId === 'a6')?.text).toBe('旁白原话6');
-  expect(ten.messages.filter(isHistory).find((message) => 'nodeId' in message && message.nodeId === 'a3')?.text).toBe('（楼层摘要）楼摘要a3');
-  expect(fifteen.inspector.history.windowStart).toBe('u5');
-  expect(fifteen.inspector.history.rawTurns).toBe(11);
+  expect(ten.messages.filter(isHistory).find((message) => 'nodeId' in message && message.nodeId === 'a3')?.text).toBe('旁白原话3');
+  expect(fifteen.inspector.history.windowStart).toBe('u1');
+  expect(fifteen.inspector.history.rawTurns).toBe(15);
 });
 
-it('uses permanent bonds and three summary levels but not summaries or facts from a sibling path', async () => {
+it('uses bonds and higher summaries, omitting covered scenes and sibling sources', async () => {
   const path = pathTurns(15);
   const snap: ReadSnapshot = { ...attachPath(path, scene([npcIds[0]!])), memory: {
     summaries: [
@@ -169,7 +171,8 @@ it('uses permanent bonds and three summary levels but not summaries or facts fro
     ],
   } };
   const built = await build('', snap);
-  expect(built.inspector.history.summariesUsed).toEqual([14, 12, 13, 11]);
+  expect(built.inspector.history.summariesUsed).toEqual([14, 12, 13]);
+  expect(msg(built)).not.toContain('窗口外场景摘要');
   expect(msg(built)).toMatch(/跨世的约定|有凭据/u);
   expect(msg(built)).not.toMatch(/兄弟支|不在本分支/u);
 });
@@ -205,20 +208,20 @@ it('focuses every Profile on its declared history, channels, budgets and output'
   expect(Object.keys(SEASON_PROFILES)).toEqual(['region', 'npc_batch', 'chief', 'historian']);
   const snap = attachPath(pathTurns(12), scene(npcIds.slice(0, 2)));
   const intent = await assembleContext(makeReq(snap, '玻盏', { profile: 'intent_gate' }), snap, deps);
-  expect(intent.inspector).toMatchObject({ context: { effectiveFocus: 20_000 }, candidates: [], history: { rawTurns: 2 }, cache: { breakpoints: ['Z1'] } });
-  expect(intent.inspector.budget.total).toBe(20_000 + intent.inspector.context!.fixedUsed);
+  expect(intent.inspector).toMatchObject({ context: { effectiveFocus: 1_000_000 - intent.inspector.context!.fixedUsed }, candidates: [], history: { rawTurns: 2 }, cache: { breakpoints: ['Z1'] } });
+  expect(intent.inspector.budget.total).toBe(1_000_000);
   const judge = await assembleContext(makeReq(snap, '', { profile: 'tiandao_judge' }), snap, deps);
   expect(judge.inspector.history.rawTurns).toBe(6);
   const solo = await assembleContext(makeReq(snap, '', { profile: 'npc_companion', focus: { npcId: npcIds[0]! } }),
     { ...snap, memory: { thread: pathTurns(8) } }, deps);
-  expect(solo.inspector.history.rawTurns).toBe(10);
+  expect(solo.inspector.history.rawTurns).toBe(16);
   expect(solo.inspector.candidates.find(({ id }) => id === npcIds[1])).toBeUndefined();
   for (const key of Object.keys(SEASON_PROFILES)) {
     const result = await assembleContext(makeReq(snap, '', { profile: 'season_director', subProfile: key }), snap, deps);
     expect(result.inspector.history.rawTurns).toBe(0);
     const role = roleForProfile('season_director', key)!;
-    expect(result.inspector.context?.effectiveFocus).toBe(ROLE_SPECS[role].defaults.focusTokens);
-    expect(result.inspector.budget.total).toBe(ROLE_SPECS[role].defaults.focusTokens + result.inspector.context!.fixedUsed);
+    expect(result.inspector.context?.effectiveFocus).toBe(ROLE_SPECS[role].defaults.focusTokens - result.inspector.context!.fixedUsed);
+    expect(result.inspector.budget.total).toBe(1_000_000);
     if (key === 'region') expect(result.inspector.candidates.find(({ id }) => id === faction)?.placed?.granularity).toBe(1);
   }
   const writer = await assembleContext(makeReq(snap, '', { profile: 'workshop_writer', focus: { entryIds: ['test.rel_root'] } }), snap, deps);
@@ -254,7 +257,9 @@ it('keeps the cacheable scene order independent of keyword scores and fits four 
   })) });
   const out = await assembleContext(makeReq(snap, '说今天的渡事', { budgetChars: 8_000 }), snap, { ...deps, lore });
   for (const id of present) {
-    expect(out.inspector.candidates.find((row) => row.id === id)?.placed).toMatchObject({ slot: 'B', granularity: 2 });
+    const placed = out.inspector.candidates.find((row) => row.id === id)?.placed;
+    expect(placed?.slot).toBe('B');
+    expect(placed?.granularity).toBeGreaterThanOrEqual(2);
   }
   expect(out.inspector.budget.B[0]).toBeLessThanOrEqual(out.inspector.budget.B[1]);
 });

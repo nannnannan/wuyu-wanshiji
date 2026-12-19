@@ -1,12 +1,32 @@
 import { wireStructure, withStructurePrompt } from '../structured.ts';
 import { RouterError } from '../types.ts';
-import type { FinalResult, ModelSpec, ProviderAdapter, ProviderEvent, RerankHit, StopReason, ToolOutput, Usage } from '../types.ts';
+import type { FinalResult, ModelCall, ModelSpec, ProviderAdapter, ProviderEvent, RerankHit, StopReason, ToolOutput, Usage } from '../types.ts';
 import { classifyHttp, conversation, count, embeddingVector, endpoint, first, frames, inBandError, isObject, list, obj, post, str } from './common.ts';
 import type { Obj } from './common.ts';
 
-const base = 'https://api.openai.com/v1';
-const headers = (spec: ModelSpec): Record<string, string> => spec.apiKey ? { authorization: 'Bearer ' + spec.apiKey } : {};
+export const openaiBase = 'https://api.openai.com/v1';
+export const openaiHeaders = (spec: ModelSpec): Record<string, string> => spec.apiKey ? { authorization: 'Bearer ' + spec.apiKey } : {};
 const joinBlocks = (blocks: readonly { text: string }[]) => blocks.map(({ text }) => text).join('\n\n');
+
+export function openaiMessages(source: ModelCall['messages'], midSystem: boolean) {
+  const { system, turns } = conversation(source, midSystem, false);
+  // The source presets distinguish consecutive author, user and assistant messages.
+  // Preserve their boundaries on OpenAI; only squash system blocks when the source requests it.
+  const pack=source.find(item=>item.kind==='injection'&&item.origin?.squash!==undefined);
+  if(pack?.kind==='injection'&&pack.origin){
+    const squash=pack.origin.squash;
+    const rows=(role:'system'|'user'|'assistant',blocks:readonly {text:string}[])=>role==='system'&&squash&&blocks.length
+      ?[{role,content:joinBlocks(blocks)}]:blocks.map(b=>({role,content:b.text}));
+    return [...rows('system',system),...turns.flatMap(({role,blocks})=>rows(role,blocks))];
+  }
+  const messages = turns.map(({ role, blocks }) => ({ role, content: joinBlocks(blocks) }));
+  if (system.length) {
+    const prefix = joinBlocks(system);
+    if (messages[0]?.role === 'system') messages[0].content = prefix + '\n\n' + messages[0].content;
+    else messages.unshift({ role: 'system', content: prefix });
+  }
+  return messages;
+}
 
 function usage(data: Obj): Usage {
   return {
@@ -25,8 +45,10 @@ const content = (value: unknown): string => typeof value === 'string' ? value : 
   .map((part) => obj(part)).filter((part) => part.type === 'text').map((part) => str(part.text)).join('');
 
 // Leave the caller's Zod semantics intact; unsupported strict schemas fall through to the next mode.
-function strictSchema(schema: Obj): Obj {
+export function strictSchema(schema: Obj): Obj {
   const result = { ...schema };
+  // Defaults belong to local validation. Strict response_format rejects this annotation.
+  delete result.default;
   for (const key of ['properties', 'definitions', '$defs']) {
     if (isObject(schema[key])) {
       result[key] = Object.fromEntries(Object.entries(obj(schema[key])).map(([name, child]) =>
@@ -96,22 +118,15 @@ async function* stream(response: Response, signal?: AbortSignal): AsyncGenerator
   yield { type: 'stop', reason };
 }
 
-export const openaiCompat: ProviderAdapter = {
+export const openaiCompat: ProviderAdapter<'openai_compat'> = {
   kind: 'openai_compat',
   build(call, spec, caps, structure) {
     const wire = wireStructure(call, 'openai_compat', caps, structure);
-    const { system, turns } = conversation(withStructurePrompt(call.messages, wire), caps.midSystem, false);
-    const messages = [
-      ...(system.length ? [{ role: 'system', content: joinBlocks(system) }] : []),
-      ...turns.map(({ role, blocks }) => ({ role, content: joinBlocks(blocks) })),
-    ];
-    if (messages[0]?.role === 'system' && messages[1]?.role === 'system') {
-      messages[0].content += '\n\n' + messages[1].content;
-      messages.splice(1, 1);
-    }
+    const messages = openaiMessages(withStructurePrompt(call.messages, wire), caps.midSystem);
     const body: Obj = { model: spec.model, messages, stream: call.stream };
     if (call.stream && !caps.disabled?.includes('stream_options')) body.stream_options = { include_usage: true };
-    if (caps.maxOutputField !== 'maxOutputTokens' && !caps.disabled?.includes(caps.maxOutputField)) {
+    if (call.maxOutputTokens !== undefined && (caps.maxOutputField === 'max_tokens' || caps.maxOutputField === 'max_completion_tokens')
+      && !caps.disabled?.includes(caps.maxOutputField)) {
       body[caps.maxOutputField] = call.maxOutputTokens;
     }
     if (caps.temperature && call.sampling?.temperature !== undefined) body.temperature = call.sampling.temperature;
@@ -124,14 +139,14 @@ export const openaiCompat: ProviderAdapter = {
       body.tools = [{ type: 'function', function: { name: wire.name, parameters: wire.schema } }];
       body.tool_choice = { type: 'function', function: { name: wire.name } };
     }
-    return post(endpoint(spec, base, '/chat/completions'), body, headers(spec), call.signal);
+    return post(endpoint(spec, openaiBase, '/chat/completions'), body, openaiHeaders(spec), call.signal);
   },
   stream, final, classify: classifyHttp,
   embedding: {
     build(input, spec, signal, options) {
       const dimensions = options?.caps?.disabled?.includes('dimensions') ? undefined : options?.dimensions;
-      return post(endpoint(spec, base, '/embeddings'),
-        { model: spec.model, input, ...(dimensions === undefined ? {} : { dimensions }) }, headers(spec), signal);
+      return post(endpoint(spec, openaiBase, '/embeddings'),
+        { model: spec.model, input, ...(dimensions === undefined ? {} : { dimensions }) }, openaiHeaders(spec), signal);
     },
     final(json) {
       const error = inBandError(obj(json));
@@ -158,10 +173,10 @@ export const openaiCompat: ProviderAdapter = {
     build(query, documents, spec, signal, options) {
       const instruction = options?.caps?.disabled?.includes('instruction') ? undefined : options?.instruction?.trim() || undefined;
       const topN = Math.min(Math.max(1, options?.topN ?? documents.length), documents.length);
-      return post(endpoint(spec, base, '/rerank'), {
+      return post(endpoint(spec, openaiBase, '/rerank'), {
         model: spec.model, query, documents, top_n: topN, return_documents: false,
         ...(instruction === undefined ? {} : { instruction }),
-      }, headers(spec), signal);
+      }, openaiHeaders(spec), signal);
     },
     final(json, expectedCount) {
       const body = obj(json);

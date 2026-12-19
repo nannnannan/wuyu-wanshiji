@@ -1,4 +1,4 @@
-import { ROLE_SPECS } from '@wuyu/shared';
+import { frontTimeouts, ROLE_SPECS } from '@wuyu/shared';
 import type { ContextConfig, FrontPipelineConfigSchema, InspectorSnapshot, Intent, LorePick, NpcIntent, Recall, SceneAmbience,
   Undercurrent, Uncertainty, UnlockSuggestion } from '@wuyu/shared';
 import type { z } from 'zod';
@@ -11,7 +11,7 @@ import type { EngineClock, ModelClient, PreparedContext, VerdictDraft } from '..
 import { defaultIntent, npcIntent } from './npc-intent.ts';
 import { fallbackLore, probeLore, sceneLorePool, shardLore } from './probe-lore.ts';
 import type { LoreShard } from './probe-lore.ts';
-import { emptyRecall, probeMemory } from './probe-memory.ts';
+import { emptyRecall, fallbackRecall, probeMemory } from './probe-memory.ts';
 import { drawnSceneRumors, staticScene, stewardScene } from './scene.ts';
 import { emptyUndercurrent, lockedTerms, probeUndercurrent, readSceneSecrets, replayTerms } from './undercurrent.ts';
 import { createLeakGuard } from './leak-guard.ts';
@@ -55,14 +55,15 @@ type Slot = {
 };
 type AdaptiveGroup = 'critical' | 'scene' | 'lore';
 type AdaptiveLane = { group: AdaptiveGroup; settledMs?: number | undefined };
-type AdaptiveConfig = Pick<Config, 'safetyTimeoutMs' | 'castTimeoutMs' | 'loreMinFloorMs' | 'loreStragglerGraceMs'>;
+type AdaptiveConfig = Pick<Config, 'safetyTimeoutMs' | 'castTimeoutMs' | 'disableTimeout' | 'loreMinFloorMs' | 'loreStragglerGraceMs'>;
 const groupOf = (plan: PlanLane, main?: string): AdaptiveGroup => plan.role === 'probe.lore' ? 'lore'
   : plan.role === 'tiandao_judge' || (plan.role === 'npc_intent' && plan.id === main) ? 'critical' : 'scene';
 
 /** All times are relative to the front start. Infinity means no configured deadline. */
 export function adaptiveRelease(config: AdaptiveConfig, elapsedMs: number, lanes: readonly AdaptiveLane[]) {
-  const safety = config.safetyTimeoutMs || Infinity;
-  const cast = Math.min(safety, config.castTimeoutMs || Infinity);
+  const timeout = frontTimeouts(config);
+  const safety = timeout.safety || Infinity;
+  const cast = timeout.cast || Infinity;
   const lore = lanes.filter(({ group }) => group === 'lore');
   const settled = lore.flatMap(({ settledMs }) => settledMs === undefined ? [] : [settledMs]).sort((a, b) => a - b);
   const quorumAt = settled[Math.ceil(2 * lore.length / 3) - 1];
@@ -83,6 +84,7 @@ interface FrontInput {
   userNodeId: string; intent: Intent; prepared: PreparedContext; world: ReadonlyDb; context: ContextConfig; config: Config;
   clock: EngineClock; signal: AbortSignal; router: ModelClient; tasks: FrontTaskStore;
   evidence(actors: readonly string[]): FrontEvidence;
+  reuseVerdict?: boolean;
   judge(lane: JudgeLane): Promise<VerdictDraft>;
   fallbackJudge(): VerdictDraft;
 }
@@ -114,12 +116,15 @@ export async function runFront(input: FrontInput) {
   const lockedLoreIds = [...new Set(terms.map(({ loreId }) => loreId))];
   const guard = createLeakGuard(terms);
   const sceneId = snap.state.scene.locationId ?? snap.state.scene.region;
-  const plans = planFrontLanes(shardLore(pool, config.loreShards), actors, sceneId, input.userNodeId, input.intent);
+  const plans = planFrontLanes(shardLore(pool, config.loreShards), actors, sceneId, input.userNodeId, input.intent)
+    .filter(lane => !input.reuseVerdict || lane.role !== 'tiandao_judge');
   const main = chooseResponder(req, snap, getProfile('narrator'), deps.lore, activePath(snap), ctx.input, new Set(actors)).main?.id;
 
   const begin = clock.now();
   const elapsed = () => Math.max(0, Math.floor(clock.now() - begin));
-  const { mode, safetyTimeoutMs: hard, softDeadlineMs } = input.config;
+  const { mode, softDeadlineMs } = input.config;
+  const waitMs = frontTimeouts(input.config);
+  const hard = waitMs.safety;
   const soft = hard > 0 ? Math.min(hard, softDeadlineMs) : softDeadlineMs;
   let softReached = mode === 'soft_deadline' && soft === 0;
   let released = false;
@@ -138,7 +143,7 @@ export async function runFront(input: FrontInput) {
     switch (role) {
       case 'probe.lore': return { role, output: fallbackLore(shard!, config.minRelevance) };
       case 'probe.undercurrent': return { role, output: emptyUndercurrent() };
-      case 'probe.memory': return { role, output: emptyRecall() };
+      case 'probe.memory': return { role, output: fallbackRecall(ctx) };
       case 'steward.scene': return { role, output: staticScene(ctx, rumors) };
       case 'npc_intent': return { role, output: defaultIntent(ctx, id) };
       case 'tiandao_judge': return { role, output: input.fallbackJudge() };
@@ -272,7 +277,7 @@ export async function runFront(input: FrontInput) {
 
   const results = await waiter;
   const degraded = results.filter(({ usage }) => usage.outcome !== 'ok').map(({ plan, usage }) => plan.label + ':' + usage.outcome);
-  const front: NonNullable<InspectorSnapshot['front']> = { sceneEpoch: prefix.sceneEpoch, lanes: results.map(({ usage }) => usage), degraded };
+  const front: NonNullable<InspectorSnapshot['front']> = { sceneEpoch: prefix.sceneEpoch, waitMs, lanes: results.map(({ usage }) => usage), degraded };
   const choices = { draft: input.fallbackJudge(), lore: [] as LorePick[], cast: [] as NpcIntent[], ambience: null as SceneAmbience | null,
     memory: emptyRecall(), undercurrent: emptyUndercurrent() };
   for (const { value } of results) switch (value.role) {

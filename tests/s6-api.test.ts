@@ -289,13 +289,20 @@ it('forwards real job and jade events, detects a world publication, and rejects 
     const advance = await decoded(await app.request(game.url + '/season/advance', { method: 'POST' }), 'POST /api/saves/:id/season/advance');
     if (!('jobId' in advance)) throw new Error('Expected a season job');
     expect(await engine.waitForSeasonJob(game.saveId, advance.jobId)).toBe('committed');
-    const jobs = [];
-    for (let i = 0; i < 5; i++) {
+    const jobs = [], updates = [];
+    for (let i = 0; i < 7; i++) {
       const event = await nextGlobal(global);
+      if (event.event === 'state_updated' || event.event === 'summary_updated') {
+        expect(event.data.saveId).toBe(game.saveId);
+        expect(event.data.headNodeId).toBe(event.event === 'state_updated' ? reply.data.nodeId : engine.save(game.saveId).activeHead);
+        updates.push(event.event);
+        continue;
+      }
       if (event.event !== 'job_progress') throw new Error('Expected a typed job event');
       expect(event.data.jobId).toBe(advance.jobId);
       jobs.push(event.data.status);
     }
+    expect(updates).toEqual(['state_updated', 'summary_updated']);
     expect(jobs).toEqual(['pending', 'running', 'running', 'awaiting_commit', 'committed']);
     const locked = await decoded(await app.request(game.url + '/season/advance', { method: 'POST' }), 'POST /api/saves/:id/season/advance');
     expect(locked).toMatchObject({ locked: true, reason: 'daily_quota' });

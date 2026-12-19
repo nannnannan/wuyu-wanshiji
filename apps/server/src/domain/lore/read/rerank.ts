@@ -6,8 +6,6 @@ import type { LoreView } from './lore-index.ts';
 export const DEFAULT_RERANK_TIMEOUT_MS = 1_500;
 export const MAX_RERANK_TIMEOUT_MS = 10_000;
 export const DEFAULT_RERANK_TOP_K = 16;
-export const MAX_RERANK_CORE_EXCERPT_CHARS = 220;
-export const MAX_RERANK_DOC_CHARS = 420;
 export const DEFAULT_RERANK_INSTRUCTION =
   'Given a player action or dialogue in a xianxia cultivation RPG, judge whether the candidate lore entry directly addresses the player intent, named person, clue, item, adventure, or causal hook.';
 
@@ -40,11 +38,10 @@ function validateTimeout(timeoutMs: number): void {
 export function buildPublicRerankText(id: string, view: LoreView): string | undefined {
   const entry = view.get(id);
   if (!entry) return undefined;
-  const text = buildPublicEmbeddingText({
+  return buildPublicEmbeddingText({
     id, category: entry.category, title: entry.title, region: entry.region, summary_compact: entry.summary_compact,
     content_core: view.publicBody(id) ?? '', body_json: view.publicBodyFields(id) ?? {}, keys: view.keys(id),
-  }, { maxCoreChars: MAX_RERANK_CORE_EXCERPT_CHARS, maxTotalChars: MAX_RERANK_DOC_CHARS });
-  return text.slice(0, MAX_RERANK_DOC_CHARS).replace(/[\uD800-\uDBFF]$/u, '');
+  });
 }
 
 export function createLoreReranker(provider: RerankProvider,

@@ -1,10 +1,33 @@
-import type { WorldClock } from '@wuyu/shared';
+import type { PathNode, WorldClock } from '@wuyu/shared';
 
 export const DAY_BOUNDARY_HOUR = 4;
 export const ROLLBACK_TOLERANCE_MS = 10 * 60_000;
 export const SHICHEN_PER_DAY = 12;
 export const DAYS_PER_SEASON = 90;
 const shichenPerSeason = DAYS_PER_SEASON * SHICHEN_PER_DAY;
+/** Older floors have no cast stamp. A speaker or direct addressee is still evidence of contact. */
+export function meetingGap(now: WorldClock, path: readonly PathNode[], id: string, alias = id, exclude?: string): string {
+  const match = (value?: string | null) => value === id || value === alias;
+  const last = path.findLast(n => n.role !== 'system_note' && n.id !== exclude &&
+    (n.presentNpcIds?.some(match) || match(n.speaker) || match(n.addressedNpcId)));
+  if (!last) return '初次照面';
+  let quarters = (Math.floor(now.seasonIndex / 4) - Math.floor(last.seasonIndex / 4)) * 4
+    + now.season - (last.sceneSeason ?? last.seasonIndex % 4);
+  // Scene time can roll through winter while the separate annual clock stays in its current year.
+  if (now.seasonIndex === last.seasonIndex && quarters < 0 && last.sceneSeason !== undefined) quarters += 4;
+  if (quarters < 0) return '时序待核';
+  const days = quarters * DAYS_PER_SEASON + (last.dayInSeason === undefined ? 0 : now.dayInSeason - last.dayInSeason);
+  if (days < 0) return '时序待核';
+  if (days === 0) {
+    if (last.dayInSeason === undefined) return '本季';
+    if (last.shichen === undefined) return '同日';
+    return last.shichen === now.shichen ? '方才' : '同日早些时候';
+  }
+  if (days < DAYS_PER_SEASON) return days + ' 日前';
+  const seasons = Math.floor(days / DAYS_PER_SEASON);
+  const years = Math.floor(seasons / 4);
+  return '约 ' + [years ? years + ' 年' : '', seasons % 4 ? seasons % 4 + ' 季' : ''].filter(Boolean).join(' ');
+}
 const dayMs = 86_400_000;
 const calendars = new Map<string, Intl.DateTimeFormat>();
 

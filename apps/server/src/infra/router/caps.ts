@@ -28,6 +28,12 @@ type Entry = z.infer<typeof entrySchema>;
 export const defaultCapsFile = join(WORKSPACE_ROOT, 'content', 'model-caps.json');
 
 function emptyCaps(kind: ProviderKind): ModelCaps {
+  // Responses has its own wire format even when a gateway also offers Chat Completions.
+  if (kind === 'openai_responses') return {
+    temperature: true, topP: true, topK: false, exclusiveTempTopP: false,
+    maxOutputField: 'max_output_tokens', thinkingStyle: 'reasoning_effort', minCacheTokens: 1024,
+    jsonMode: 'schema', tools: true, midSystem: true,
+  };
   return {
     temperature: false, topP: false, topK: false, exclusiveTempTopP: kind === 'anthropic',
     maxOutputField: kind === 'openai_compat' ? 'max_completion_tokens' : kind === 'gemini' ? 'maxOutputTokens' : 'max_tokens',
@@ -137,13 +143,15 @@ const aliases: Record<RejectedParameter, string> = {
   top_k: 'top_k|topK',
   max_completion_tokens: 'max_completion_tokens',
   max_tokens: 'max_tokens',
-  maxOutputTokens: 'max_output_tokens|maxOutputTokens',
-  reasoning_effort: 'reasoning_effort',
+  maxOutputTokens: 'generationConfig\\.max_output_tokens|maxOutputTokens',
+  max_output_tokens: 'max_output_tokens',
+  reasoning_effort: 'reasoning_effort|reasoning\\.effort',
   thinking: 'thinking|thinking_config|thinkingConfig|thinking_budget|thinkingBudget|thinking_level|thinkingLevel',
   output_config: 'output_config',
   stream_options: 'stream_options|include_usage',
-  response_format: 'response_format|json_schema|response_schema|responseSchema|response_mime_type|responseMimeType',
+  response_format: 'response_format|text\\.format|json_schema|response_schema|responseSchema|response_mime_type|responseMimeType',
   tools: 'tools|tool_choice|tool_config|toolConfig|function_declarations|functionDeclarations',
+  parallel_tool_calls: 'parallel_tool_calls',
   cache_control: 'cache_control',
   mid_system: 'mid_system',
   dimensions: 'dimensions',
@@ -179,6 +187,8 @@ export function rejectedParameter(body: unknown): RejectedParameter | undefined 
     if (!unsupported.test(message) && !unsupportedCode.test(code)) continue;
     if (/\b(?:invalid schema|schema validation|schema keyword)\b/iu.test(message)) continue;
     const field = asText(report.param ?? report.parameter ?? report.field);
+    if (field === 'reasoning' || (!field && /['"]reasoning['"]/iu.test(message))) return 'reasoning_effort';
+    if (field === 'text' || (!field && /['"]text['"]/iu.test(message))) return 'response_format';
     const match = parameterPatterns.map(([name, pattern]) => ({ name, match: pattern.exec(field || message) }))
       .filter(({ match }) => match !== null)
       .sort((a, b) => a.match!.index - b.match!.index)[0];
@@ -192,8 +202,12 @@ export function requestUsed(body: BodyInit | null | undefined, parameter: Reject
   if (typeof body !== 'string') return false;
   const root = asObject(JSON.parse(body) as unknown);
   const config = asObject(root.generationConfig);
-  if (parameter === 'mid_system') return Array.isArray(root.messages)
-    && root.messages.slice(1).some((message: unknown) => asObject(message).role === 'system');
+  if (parameter === 'mid_system') {
+    const messages = root.messages ?? root.input;
+    return Array.isArray(messages) && messages.slice(1).some((message: unknown) => asObject(message).role === 'system');
+  }
+  if (parameter === 'response_format' && asObject(root.text).format !== undefined) return true;
+  if (parameter === 'reasoning_effort' && asObject(root.reasoning).effort !== undefined) return true;
   if (parameter === 'cache_control') {
     const hasMarker = (blocks: unknown) => Array.isArray(blocks) && blocks.some((block: unknown) => 'cache_control' in asObject(block));
     return hasMarker(root.system) || (Array.isArray(root.messages) && root.messages.some((message: unknown) => hasMarker(asObject(message).content)));

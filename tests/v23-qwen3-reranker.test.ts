@@ -344,7 +344,7 @@ it('Case 6: sends zero bytes of content_secret even when unlocked and reuses the
     expect(wire.documents).toHaveLength(1);
     expect(wire.documents[0]).toContain(entry.title);
     expect(wire.documents[0]).toContain('渡簿修补者');
-    expect(wire.documents[0]!.length).toBeLessThanOrEqual(720);
+    expect(wire.documents[0]).toContain('🪶'.repeat(400));
     for (const excluded of [secret, nonPublicField, regex, '[[ref:']) expect(JSON.stringify(wire)).not.toContain(excluded);
 
     const overlay = f.index.view({ dynamic: [{ id: entry.id, category: entry.category, region: entry.region, title: entry.title,

@@ -1,24 +1,29 @@
 import { useEffect, useState } from 'react';
+import { PLAYER_PERSONA_FIELDS } from '@wuyu/shared';
 import { NotebookPen, Waves, BookMarked, BookOpenText, Eye, Mail, MailOpen, ScrollText, Sprout, Trash2 } from 'lucide-react';
-import { InspectorSnapshotSchema, REALM_LADDER, realmLabel, resolvePathLabel, resolveRoleLabel } from '@wuyu/shared';
-import type { InspectorSnapshot, OpeningOptionsResponse, RelationshipState, StateResponse } from '@wuyu/shared';
+import { PublicReceiptSchema, ROLE_SPECS, REALM_LADDER, realmLabel, resolvePathLabel, resolveRoleLabel } from '@wuyu/shared';
+import type { CastMember, ObsessionPolarity, PublicReceipt, OpeningOptionsResponse, StateResponse } from '@wuyu/shared';
 import { Busy, Failure, Medallion, Panel, dateName, failureText, localTime, placeName, regionName, seasonName, timeName } from '../ui/index.ts';
 import type { Turns } from '../turns/index.ts';
 import type { WorldEvents } from '../events/index.ts';
 import { request } from '../net/index.ts';
-import { ReadNotice, stages, type Archive } from '../almanac/index.ts';
+import { MarkedText, ReadNotice, relationship as bonds, stages, type Archive } from '../almanac/index.ts';
 import { years, speaker, verdictLabel } from './reading.ts';
 import { polarityTitle, stanceTitle } from './calendar.ts';
 
 type Sheet = { options: OpeningOptionsResponse; close:()=>void };
-const bonds:Record<RelationshipState['stage'],string> = {
-  stranger:'陌路',acquainted:'初识',friendly:'相熟',confidant:'知己',jiaoxin:'交心',
-  xindong:'心动',qingxin:'倾心',daolv:'道侣',estranged:'疏远',rival:'对手',
-};
 
-export function Character({options,state,name,close}:Sheet & {state:StateResponse;name:string}) {
+export function Character({options,state,name,close,calibrate,members=[],saveId,refresh,playerBook}:Sheet & {
+  playerBook?:()=>void;
+  state:StateResponse;name:string;members?:CastMember[];calibrate?:(id:string)=>void;saveId?:string;refresh?:()=>Promise<unknown>|void;
+}) {
   const {player,clock,scene,relations} = state;
   const [titles,setTitles] = useState<Record<string,string>>({});
+  const [editing,setEditing] = useState(false);
+  const [draft,setDraft] = useState(player.obsession);
+  const [tone,setTone] = useState<ObsessionPolarity | ''>(player.obsessionPolarity ?? '');
+  const [saving,setSaving] = useState(false);
+  const [error,setError] = useState<unknown>(null);
   useEffect(()=>{
     const controller = new AbortController();
     const {signal} = controller;
@@ -39,6 +44,8 @@ export function Character({options,state,name,close}:Sheet & {state:StateRespons
   const region = regionName(scene.region);
   const realm=REALM_LADDER.find(r=>r.id===player.realm);
   const present = options.heroines.filter(h=>scene.npcIds.includes(h.id));
+  const known=(id:string)=>members.find(m=>m.npcId===id || m.entityId===id);
+  const npcName=(id:string)=>known(id)?.name ?? speaker(options,id);
   const myRelations = relations.filter(r=> r.a==='player' || r.b==='player');
   return <Panel title="道果心境" icon={<Sprout/>} close={close} width={700}>
     <div className="profile-scroll">
@@ -47,12 +54,59 @@ export function Character({options,state,name,close}:Sheet & {state:StateRespons
         <div><h3>{name}</h3><p>{resolveRoleLabel(player.rolePosition,player.customRoleLabel)} · {realmLabel(player.realm,player.realmPhase)}</p></div>
         <span className="small-seal">{player.mood}</span>
       </div>
+      {playerBook&&<button type="button" className="secondary player-book-open" onClick={playerBook}><BookMarked size={17}/>玩家世界书</button>}
       <section className="heart-ink" data-tone={player.obsessionPolarity}>
-        <h4>心中执念 · {player.obsessionPolarity ? polarityTitle[player.obsessionPolarity] : '极性未记'}</h4>
-        <p className="motto">「{player.obsession}」</p>
+        <div className="heart-ink-head">
+          <h4>心中执念 · {player.obsessionPolarity ? polarityTitle[player.obsessionPolarity] : '极性未记'}</h4>
+          {saveId && !editing && <button type="button" className="quiet" onClick={()=>{
+            setDraft(player.obsession);setTone(player.obsessionPolarity ?? '');setError(null);setEditing(true);
+          }}>改写执念</button>}
+        </div>
+        {editing ? <form className="heart-ink-form" onSubmit={async(event)=>{
+          event.preventDefault();
+          const trimmed = draft.trim();
+          if (!trimmed) { setError(new Error('请先写下当下的执念。')); return; }
+          if (!saveId || saving) return;
+          setSaving(true);setError(null);
+          try {
+            await request('/api/saves/' + encodeURIComponent(saveId) + '/obsession', {
+              method: 'PATCH', body: { obsession: trimmed, ...(tone ? { polarity: tone } : {}) },
+            });
+            setEditing(false);
+            await refresh?.();
+          } catch (caught) { setError(caught); } finally { setSaving(false); }
+        }}>
+          <input type="text" value={draft} onChange={e=>setDraft(e.target.value)} aria-label="当下执念" disabled={saving}/>
+          <div className="heart-ink-actions">
+            <select value={tone} onChange={e=>setTone(e.target.value as ObsessionPolarity | '')} aria-label="执念极性" disabled={saving}>
+              <option value="">{draft.trim() === player.obsession && player.obsessionPolarity ? '维持当前极性' : '不设极性'}</option>
+              <option value="positive">{polarityTitle.positive}</option>
+              <option value="neutral">{polarityTitle.neutral}</option>
+              <option value="negative">{polarityTitle.negative}</option>
+            </select>
+            <button type="submit" className="primary" disabled={saving}>{saving ? '记下中' : '记下'}</button>
+            <button type="button" className="quiet" disabled={saving} onClick={()=>{setEditing(false);setError(null);}}>取消</button>
+          </div>
+          {!!error && <Failure message={failureText(error)}/>}
+        </form> : <p className="motto">「{player.obsession}」</p>}
+        {!!player.obsessionHistory?.length && <details className="heart-ink-history">
+          <summary>流转轨迹（{player.obsessionHistory.length}）</summary>
+          <ol>{[...player.obsessionHistory].reverse().map((item,i)=><li key={i}>
+            「{item.from}」→「{item.to}」{item.polarity ? ' · ' + polarityTitle[item.polarity] : ''}
+          </li>)}</ol>
+        </details>}
         {realm?.wenxin && <p>问心劫 · {realm.wenxin}</p>}
-        {player.moodNote && <p>{player.moodNote}</p>}
       </section>
+      {(!!Object.keys(player.persona??{}).length||!!player.talents?.length||!!player.pastLifeRefs?.length)&&
+        <details className="player-background">
+          <summary>入世人设 · {player.persona?.alias||name}</summary>
+          <dl className="key-lines">
+            {PLAYER_PERSONA_FIELDS.map(({key,label})=>player.persona?.[key]&&<div key={key} className="contents">
+              <dt>{label}</dt><dd>{player.persona[key]}</dd></div>)}
+            {!!player.talents?.length&&<><dt>天赋</dt><dd>{player.talents.join('、')}</dd></>}
+            {!!player.pastLifeRefs?.length&&<><dt>前世因缘</dt><dd>{player.pastLifeRefs.join('、')}</dd></>}
+          </dl>
+        </details>}
       <dl className="key-lines">
         <dt>入世道途</dt><dd>{player.pathTendency ? resolvePathLabel(player.pathTendency) : '尚未记录'}</dd>
         <dt>当下道途</dt><dd>{({mo:'魔道',zheng:'正道',yuanrong:'圆融',undecided:'未定'} as const)[player.path ?? 'undecided']}</dd>
@@ -69,9 +123,14 @@ export function Character({options,state,name,close}:Sheet & {state:StateRespons
         <div className="flex items-center gap-4"><Medallion name={h.title} id={h.id}/>
           <div><strong>{h.title} · {h.epithet}</strong><p>{h.publicHook}</p></div></div>
       </section>)}
+      {calibrate && scene.npcIds.length>0 && <section><h4>在场人物校准</h4>
+        <div className="flex flex-wrap gap-2">{scene.npcIds.map(id=><button key={id} className="secondary"
+          onClick={()=>calibrate(id)}><NotebookPen size={15}/>{npcName(id)} · 人设校准条</button>)}</div>
+      </section>}
       <section><h4>人间缘分</h4>
         {myRelations.length ? myRelations.map(r=><p key={r.a+' '+r.b}>
-          {speaker(options,r.a==='player'?r.b:r.a)} · {bonds[r.stage]} {r.notes}
+          {npcName(r.a==='player'?r.b:r.a)} · {bonds[r.stage]}
+          {calibrate && <button type="button" className="quiet" onClick={()=>calibrate(r.a==='player'?r.b:r.a)}>校准</button>}
         </p>) : <p className="muted">还没有记下交情。</p>}
       </section>
     </div>
@@ -105,7 +164,7 @@ export function Chronicle({turns,close,follow,archive,navigate}: {
           .map(e=>({title:c.title,event:e}))).sort((a,b)=>a.event.createdAt.localeCompare(b.event.createdAt)):[];
         return <details key={year+'-'+i} open={i===0} className="year-chapter">
           <summary>第 {year} 年 · {entries.length} 段 {sealed && ' · 已封存'}</summary>
-          {notes.map(d=><blockquote key={d.id}><b>{d.title}</b><p>{d.summaryText}</p></blockquote>)}
+          {notes.map(d=><blockquote key={d.id}><b>{d.title}</b><MarkedText text={d.summaryText}/></blockquote>)}
           {updates.map(({title,event},j)=><blockquote className="crisis-entry" key={j}>
             <b>{stages[event.stage]} · {title}</b><p>{event.text}</p>{event.response && <p>应对　{event.response}</p>}
           </blockquote>)}
@@ -155,38 +214,45 @@ export function Inbox({options,events,close}:Sheet & {events:WorldEvents}) {
   </Panel>;
 }
 
-export function Inspector({id,archive,close}:{id:string;archive:Archive;close:()=>void}) {
+export function Inspector({id,archive,close,lens}:{id:string;archive:Archive;close:()=>void;lens?:()=>void}) {
   const [attempt,retry]=useState(0);
   const titles=new Map([...archive.journal.data?.rows??[],...archive.crises.data?.active??[],
     ...archive.crises.data?.history??[]].map(s=>[s.id,s.title]));
-  const [result,setResult] = useState<InspectorSnapshot>();
+  const [result,setResult] = useState<PublicReceipt>();
   const [error,setError] = useState('');
   useEffect(()=>{
     const controller = new AbortController();
     setResult(undefined);setError('');
-    void request<unknown>('/api/inspector/'+encodeURIComponent(id),{signal:controller.signal})
+    void request<unknown>('/api/nodes/'+encodeURIComponent(id)+'/receipt',{signal:controller.signal})
       .then(data=>{
         if(controller.signal.aborted)return;
-        const snapshot=InspectorSnapshotSchema.safeParse(data);
-        if(!snapshot.success || snapshot.data.turnId!==id)throw new Error('回合资料与当前记录不符。');
+        const snapshot=PublicReceiptSchema.safeParse(data);
+        if(!snapshot.success || snapshot.data.nodeId!==id)throw new Error('回合资料与当前记录不符。');
         setResult(snapshot.data);
       }).catch(e=>{if (!controller.signal.aborted) setError(failureText(e));});
     return ()=>controller.abort();
   },[id,attempt]);
-  return <Panel title="回合详情" icon={<Eye/>} close={close}>
-    {error ? <Failure message={error+' 回合详情仅在本地开发服务中开放。'} retry={()=>retry(n=>n+1)}/> : !result ? <Busy>查阅中</Busy> : <>
+  return <Panel title="回合详情" icon={<Eye/>} close={close} suffix={lens&&<button className="quiet" type="button" onClick={lens}>提示词透镜</button>}>
+    {error ? <Failure message={error+' 开场白和已超出留存范围的回合可能没有回执。'} retry={()=>retry(n=>n+1)}/> : !result ? <Busy>查阅中</Busy> : <>
       <dl className="key-lines">
         <dt>因果记录</dt><dd>{verdictLabel(result.verdict ?? null) || '日常'}</dd>
-        <dt>已取用的词条</dt><dd>{result.candidates.filter(c=>c.placed && c.placed.granularity > 0).length} 条</dd>
+        <dt>已取用的词条</dt><dd>{result.entriesUsed} 条</dd>
         <dt>历史对话</dt><dd>{result.history.rawTurns} 个回合</dd>
-        <dt>检索预算</dt><dd>{result.budget.total.toLocaleString()} 字</dd>
+        <dt>场幕摘要</dt><dd>{result.history.summariesUsed.length} 条</dd>
+        <dt>检索预算</dt><dd>已用 {result.budget.used.toLocaleString()} / 容量 {result.budget.capacity.toLocaleString()} {result.budget.unit==='tokens'?'估算词元':'字'}
+          {result.budget.legacy ? <p>旧回执仅能估算当时用量。</p> : <p>截短 {result.budget.truncated} 项 · 未带入 {result.budget.excluded} 项</p>}
+          {result.budget.reasons.map(reason=><p key={reason}>{reason}</p>)}</dd>
         {result.contextUsage && Object.entries(result.contextUsage).map(([slot, usage]) => <div key={slot} className="contents">
           <dt>{slot === 'dailySummaries' ? '每日总结' : '危机态势'}</dt>
           <dd>{usage.ids.length} 条 · {usage.usedChars} / {usage.budgetChars} 字
             {usage.ids.map(ref=><p className="usage-ref" key={ref}>{titles.get(ref) ?? '已取用记录'}<small>{ref}</small></p>)}</dd>
         </div>)}
-        {result.front && <><dt>并行任务</dt><dd>{result.front.lanes.filter(l=>l.outcome==='ok').length} / {result.front.lanes.length} 路完成</dd></>}
-        {!!result.stateWrites?.length && <><dt>状态变更</dt><dd>{result.stateWrites.filter(w=>w.status==='accepted').length} 项已采纳</dd></>}
+        {result.front && <><dt>并行任务</dt><dd>{result.front.lanes.filter(l=>l.outcome==='ok').length} / {result.front.lanes.length} 路完成
+          {result.front.waitMs && <p>{result.front.waitMs.safety
+            ? '前置等待上限 '+result.front.waitMs.safety/1000+' 秒，场景与探针 '+result.front.waitMs.cast/1000+' 秒'
+            : '已关闭前置等待上限'}</p>}
+          {result.front.lanes.filter(l=>l.outcome!=='ok').map((l,i)=><p key={i}>{ROLE_SPECS[l.role].nameZh} · {l.outcome==='timeout'?'等待超时':l.outcome==='error'?'调用失败':'提前收束'}，已降级</p>)}</dd></>}
+        {result.acceptedWrites>0 && <><dt>状态变更</dt><dd>{result.acceptedWrites} 项已采纳</dd></>}
       </dl>
       <p className="muted mt-4">这里是该回合实际送出的编号和用量。标题取自当前分支，后续改名不改变历史用量。</p>
     </>}

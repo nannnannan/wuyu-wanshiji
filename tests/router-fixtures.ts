@@ -8,19 +8,19 @@ export const targets = {
   openai_compat: { channel: 'openai', kind: 'openai_compat', baseUrl: 'https://openai.fixture.invalid/v1', model: 'gpt-4o-mini' },
   gemini: { channel: 'gemini', kind: 'gemini', baseUrl: 'https://gemini.fixture.invalid/v1beta', model: 'gemini-2.5-flash' },
   anthropic: { channel: 'anthropic', kind: 'anthropic', baseUrl: 'https://anthropic.fixture.invalid/v1', model: 'claude-sonnet-4-6' },
-} satisfies Record<ProviderKind, ModelSpec>;
+} satisfies Record<Exclude<ProviderKind, 'openai_responses'>, ModelSpec>;
 
 export const textCall: ModelCall = {
   role: 'narrator', output: { type: 'text' }, messages: [{ kind: 'turn', role: 'user', text: '夜里去渡口。' }],
   stream: true, maxOutputTokens: 64, priority: 0,
 };
 export const probeCall: ModelCall = {
-  ...textCall, messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }], maxOutputTokens: 1024, priority: 1,
+  ...textCall, messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }], maxOutputTokens: undefined, priority: 1,
   sampling: { temperature: 0.3, topP: 0.8, topK: 16 },
 };
 
 export const textPieces = ['通道就绪，', '五域𠮷灯🐉。'] as const;
-export const expectedUsage: Record<ProviderKind, Usage> = {
+export const expectedUsage: Record<keyof typeof targets, Usage> = {
   openai_compat: { inputTokens: 1280, outputTokens: 11, cacheReadTokens: 1024, cacheWriteTokens: 0 },
   gemini: { inputTokens: 1200, outputTokens: 9, cacheReadTokens: 1024, cacheWriteTokens: 0 },
   anthropic: { inputTokens: 1536, outputTokens: 12, cacheReadTokens: 1024, cacheWriteTokens: 384 },
@@ -71,7 +71,7 @@ export const openaiJson = (text: string, reason = 'stop') => Response.json({
 });
 
 // Synthetic traces based on the provider protocols. No credentials or real chat history.
-export const probeSse: Record<ProviderKind, string> = {
+export const probeSse: Record<keyof typeof targets, string> = {
   openai_compat: '\uFEFF: fixture keepalive\r\n\r\n'
     + 'event: message\r\ndata: {"choices":[\r\ndata: {"index":0,"delta":{"content":"' + textPieces[0] + '"}}]}\r\n\r\n'
     + openaiFrame(textPieces[1])

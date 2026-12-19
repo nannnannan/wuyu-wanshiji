@@ -16,6 +16,15 @@ const at = (seasonIndex: number, dayInSeason: number, shichen: number) => ({ sea
 function oldSaveFixture(db: Db, version: 2 | 3) {
   db.transaction(() => {
     db.exec(`
+      DROP TABLE daily_summary_versions; DROP TABLE npc_patches; DROP TABLE rebuilt_turn_contexts;
+      DROP INDEX idx_jade_delivered;
+      ALTER TABLE jade_messages DROP COLUMN delivered_node_id; ALTER TABLE jade_messages DROP COLUMN origin_node_id;
+      ALTER TABLE nodes DROP COLUMN reply_truncated; ALTER TABLE nodes DROP COLUMN present_npcs_json;
+      DROP TABLE memory_provenance; DROP INDEX idx_chronicle_close; DROP INDEX idx_memory_changed_nodes;
+      DROP INDEX idx_memory_ineligible; DROP INDEX idx_daily_tasks;
+      ALTER TABLE chronicle DROP COLUMN close_node_id; ALTER TABLE sim_jobs DROP COLUMN input_fingerprint;
+      ALTER TABLE nodes DROP COLUMN scene_season; ALTER TABLE nodes DROP COLUMN content_revision;
+      ALTER TABLE nodes DROP COLUMN business_day;
       DROP TABLE crisis_cooldowns; DROP TABLE crisis_events; DROP TABLE save_crises;
       DROP TABLE crisis_config; DROP TABLE daily_summaries; DROP TABLE context_preferences;
       DROP TRIGGER formal_daily_quota;

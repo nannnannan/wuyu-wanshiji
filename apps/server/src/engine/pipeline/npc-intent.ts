@@ -17,11 +17,6 @@ const actorPrefixes = new Set(['actor', 'entity', 'npc', 'archetype', 'npc_core'
 const regionCodes = new Set<string>(RegionSchema.options);
 const segments = (value: string) => value.split(/[.:/]+/u);
 const slug = (value: string) => value.replace(/[-_]/gu, '');
-const instruction = [FRONT_INSTRUCTIONS.npc_intent,
-  '你能读到本人的全部人设。只把符合当前关系阶段的外显反应交给主笔，不摘抄尚未达到的阶段、未触发的面或里层。',
-  'activeFacet 填当下压力实际触发的第一、第二或第三面（数字 1、2、3）。人物的面不等于关系阶段，但未达到该面写明的关系条件就别选它。只有此刻正在切面，才填 transitionTo 为将转入的那一面。',
-  '需要纠偏时，guardrailTopic 原样填本人的「关于…」标题，不写正文或自造主题。只在问心、生死护道、正式告白或结契、初遇首秀特写、或面具彻底崩裂的高光回把 escalateFullPersona 置 true。',
-].join('\n');
 
 export function normalizeIntentActorId(rawId: string | null | undefined, targetNpcId: string, ctx: FrontContext): string {
   if (rawId === undefined || rawId === null || !rawId.trim()) return targetNpcId;
@@ -95,7 +90,7 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
     ...(ctx.evidence.actorPlans.has(npcId) ? [part('actor_previous_plan', '本人上次打算：' + ctx.evidence.actorPlans.get(npcId),
       [{ kind: 'entity', id: npcId }])] : []),
     part('recent_6_floors', '近六楼：\n' + floorText(ctx.recent)), part('input', '本轮输入：' + ctx.input),
-  ], 'npc_intent', NpcIntentWireSchema, instruction);
+  ], 'npc_intent', NpcIntentWireSchema, FRONT_INSTRUCTIONS.npc_intent);
   try { return { ...known, npcId: normalizeIntentActorId(known.npcId, npcId, ctx) }; }
   catch (error) {
     lane.onViolation({ code: 'npc_intent_actor_mismatch', detail: '人物意图回填了不属于该窗口的角色编号，只采用本人的兜底意图。', refs: [npcId] });

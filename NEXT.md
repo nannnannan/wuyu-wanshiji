@@ -1,10 +1,123 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 最后更新 2026-12-15。**V3.0 全套重构（世界观正典 + 方案 A1 全库清仓 + 反派/恶魔道与双危机池扩容 + V3.0 后端引擎 + 全新 V3.0 独立前端）已全部完工并通过全仓自动化与离线真浏览器验证（`v0.2.0-dev`，尚未执行 Git 提交/推送，等待驾驶员醒后亲测验收与授权提交）**。
+> 2026-12-19　V3.3（v0.2.3-dev）接在工作区 V3.2 之上。当前仍为本地未提交状态，Git 基线为 V3.0 `b1dde6f`。本轮保留了之前未提交的源码、测试与文档。世界库 V3、存档 V9，未新增第三方依赖。驾驶员验收仍为 pending。
+
+## V3.3 当前接手点
+
+先读[总设计案](./总设计案.md)与[原蓝图索引](./蓝图集/BLUEPRINT_INDEX.md)。本次在 BP-03 内联动 BP-02，未增设权威子蓝图。命令 `pnpm dev`，打开 [本机游戏](http://127.0.0.1:5173/)。快速入口见 [README](./README.md)，[实测图册](./out/v33/试玩图册.html)和[好友私服开服指南](./部署示例/好友私服/开服指南.md)。
+
+| 驾驶员要求 | 实现与试用方法 |
+|---|---|
+| 提示词透镜 | 打开左侧「透镜」或「回合详情 → 提示词透镜」。看主笔交给通道前的分段消息，支持分类、检索、复制、用量和 22 个角色底稿。下回预览不调用模型，历史、实时检索和导演简报在真实落笔时加入。隐藏资料由服务端遮蔽。常规回合从冻结稿回读，开场和续写等无独立冻结稿的请求依赖当前进程的有界缓存。 |
+| 四份指定预设 | 原件在本机 `local-presets/`，已按摘要和字节复核。Eclipse 201 项，Ny-Gemini 104 项且有两套编排，v0.85 共 104 项，我即浪潮 163 项。默认主编排分别启用 65、39、48、86 项。原件未编排的模块单列。入口在「行文预设 → 酒馆预设」及入世帖。支持开关、顺序、深度、改写、采样、常用变量、随机宏和草稿预览。每档分套保存修改。 |
+| OpenAI Responses | 通道选择 `openai_responses`，生成使用 `/responses`，支持流式、非流式、结构化返回、工具参数、拒答、截断、探活、取消和降级。通道对话与向量、精排服务分开。保留另三种协议。 |
+| 报错日志 | 「模型设置 → 报错日志」。本机服务最多 250 组，浏览器同标签页最近 60 组，连续同类错误合并。只写入允许的类别、状态码、角色、计时等字段，能筛选、复制、导出和清空。 |
+| 五域图鉴 | 默认本局见闻，可切公开全书。只读查询、按地域和分类浏览、翻页、名称和简介检索、关联跳转。见闻以本分支已采用回复、当下场景等证据为准。公共范围受境界、剧情与密辛限制。 |
+| 捏人和常驻世界书 | 独行和初见都保留。新增 17 个可选人设字段、模板导入导出和草稿接续。手写人设在建档时写到本档 `dynamic_lore` 的 `player.identity`，已有相应设定的旧档在打开时补建。该条目独立于 NPC 检索，排除普通向量任务。可从「道果心境 → 玩家世界书」或「日录与记忆 → 动态词条」查看。 |
+
+**防失忆机制**　让原设和亲笔校准直达主笔的固定区域。司书复用已选正文的现有任务，提炼最多 6 个经原文核对的重点。短字段保留整句，避免摘掉否定和条件。经历须为主角参与、可核对的原句。主笔带入当前分支最近 12 条有效经历，隐藏、改写、切支时重核来源。手动整理会请求一次司书任务，可能产生费用。自动填词条关闭时手动整理仍可用，司书整体停用时原设仍在。普通换稿复用冻结上下文，需要立刻用新资料时选重建换稿。仅存证收到资料，不能保证线上模型永远不忘。
+
+**适配边界**　四份附件按资料处理，未执行其 JavaScript、任意正则、EJS、远程导入或日志上传。保留五域的事实优先级、知情边界、正文对白格式。可识别正文、行动选项、时间栏、随文摘要并隔离内部草稿。插件专属界面和行为未逐项复刻。默认维持五域无额外输出上限，用户可选原件上限。换机需带上有权使用的本机原件，或用 `node scripts/import-preset-packs.ts "原件目录"` 恢复。
+
+### 已完成验证
+
+| 项目 | 最终实测 |
+|---|---|
+| [类型](./out/v33/types14.log)与[分层守卫](./out/v33/lint14.log) | `pnpm typecheck` 退出 0，`pnpm lint:deps` 检查 348 个模块和 1,741 条依赖，0 违规。共享接口 82 项。 |
+| [全仓复跑](./out/v33/full-2.log) | `pnpm test --maxWorkers=1`，99/99 文件、1,150/1,150 测试通过，446.12 秒。前一轮测试过程中代码仍在改动，两个协议用例失败，一项 NPC 别名测试超时。定向和全仓复测都通过，未提高该用例时限。 |
+| [长局验证](./out/v33/fresh14.log) | 3,000 回合模拟档重载后，8,192 字窗口内实际带入 8,180 字，略过 2,763 项。常驻玩家世界书 341 字，可见原设、司书提要和亲笔校准，出现一次。 |
+| [完整生产构建](./out/v33/web-production.log) | `pnpm build:web` 含原有场景图。首次受系统临时文件占用影响，之后将当前命令的 TEMP、TMP 和 TMPDIR 指向项目 `out/v33/temp` 重试成功。最大脚本 275.64 kB。 |
+| [词条索引](./out/v33/lore-index.log)与[公开图鉴](./out/v33/codex-bench/read-only.json) | `pnpm lore:index --check` 核对 21,514 条、24 批、262/262 槽位。隔离世界库副本的青溪书城炼气档 5 条见闻，公开 19,613 条、37 类，按每页 60 条查完 327 页并逐条核对详情。含 839 条带密档的公开部分，规则检查未发现泄漏、越权引用或重复缺项。搜索 P95 为 5.16 毫秒，详情 P95 为 0.28 毫秒。 |
+| [Chrome](./out/v33/browser.json)与[Edge](./out/v33/mobile.json) | 生产前端、隔离服务、真实世界库副本与离线模拟模型。36 张截图、110 组额外页面尺寸检查，覆盖 320 至 2560 像素。Chrome 主流程包含故意让模型返回 401、本机返回 502 的日志测试。Edge 无页面错误。已核对人设与预设进入同一条 Responses 请求、回合透镜、原句续记、重载和模板导入导出。 |
+| [好友私服本机演练](./out/v33/dual-evidence.json) | 两个进程、两个独立目录、模拟私网身份。44 项检查通过，包含身份不符、跨端口请求、通道设置保护、跨实例访问和事件流。两个进程各自启动峰值约 1.6 GiB。[入口补验](./out/v33/private-ingress.json)覆盖模拟 HTTPS 域名、静态资源、配置样例、请求大小限制和凭据隔离。未在服务器上线。 |
+
+工程材料按 Gemini 插件路径核对，资料库快照 2026-08-18。路由 `orchestrate-project-blueprint`、`rewrite-natural-prose`、`worldbook-design-and-writing`，读入 ST-A0、ST-A3、ST-A4，未选用目录素材。参考[提示词编排](https://docs.sillytavern.app/usage/prompts/prompt-manager/)、[文本宏](https://docs.sillytavern.app/usage/core-concepts/macros/)、[故宫藏品总目](https://zm-digicol.dpm.org.cn/cultural/list)的目录筛选、[OpenAI Responses 协议](https://developers.openai.com/api/docs/guides/migrate-to-responses)与[流式事件](https://developers.openai.com/api/docs/guides/streaming-responses)。外部页面以文本规则和目录结构为参考，未移植其设计资产。
+
+### 下一道门
+
+未连接真实付费模型、未用用户正式旧档写入测试、未验证真实手机和隔夜、未在 Linux 或真实 Tailscale 网络演练、未代签驾驶员验收。未购买、部署、对外传输、提交或推送。先用两位真实账号验收私网隔离，再根据费用预算接模型。用户尚未指定模型服务商的实际额度或云主机地区。
+
+## V3.2 续接原文
+
+> 最后更新 2026-12-16。**V3.2（Batch 3：百万 Token 上下文与无默认输出上限、开场兜底/日志修复与过期绑定提示、独立 `scribe` 并发池与第 22 角色司书 `lore_scribe` + 执念动态流转小修）已在 V3.1 之上于本地工作区完工，零数据库迁移（维持 V9）、零新增依赖、尚未执行 Git 提交/推送（上次推送基线为 V3.0 `b1dde6f`），等待驾驶员亲测验收与授权提交**。
 
 ---
 
-## V3.0 完工总览（2026-12-14 ～ 2026-12-15）
+## V3.2 完工总览（2026-12-16，基于本地 V3.1）
+
+### 1. 已交付成果
+1. **Batch 3：全场景百万窗口、删除默认输出上限与独立 `scribe` 并发池（`codex-6.3-astra`, `persistent`）**：
+   - **零数据库迁移**：维持 V9（不动 `save-v1..v9.sql`、`content/z1-core.md`、`content/lore-packs/`、`content/crisis-pools/`、`世界观正典/`、`data/world_master.db` 与 `data/saves/`），复用 `dynamic_lore`、`dynamic_lore_fts`、`dynamic_lore_vectors`、`world_overlay`、`agent_tasks`、`proposal_queue` 与 `state_deltas`；
+   - **全场景放开至 100 万 Token**：`ASSUMED_MODEL_WINDOW_TOKENS`、`DEFAULT_MODEL_WINDOW_TOKENS`、`DEFAULT_BUDGET_CHARS`、`narratorSoftExcerptTokens` 与全部 22 个角色默认 `focusTokens` 统一为 `1,000,000`；取消人为 `.max(...)` 校验与旧配置 `budgetChars: 15000` 压窗；移除日录（100 万 / 10,000 条）、危机（100 万）、主笔历史 14 轮阶梯上限（保留每 4 轮推进的 `BP3` 缓存断点）、传音 10 封、记忆探针 5,300/5,999、传闻、年度天道、向量/精排与人物场景摘录等多处隐性截断；保留相关性筛选、关系阶段、密辛权限与送达边界；
+   - **删除默认输出上限并修复开场/日志/绑定**：移除开场 `900`、精炼 `800/2000`、探活 `1024` 与全部 22 角色默认 `maxOutputTokens`（统一 `undefined`）；OpenAI 兼容与 Gemini 在未设上限时不传输出上限字段；Anthropic 因原生协议必填 `max_tokens`（缺省报 HTTP 400）发送协议回退值 `64,000`（已在代码与界面标注）；修复 `apps/server/src/engine/index.ts` 开场误拒（不再因软命中、常见词、`—` 或略短地名回退本地模板，保留拒答/空文本/`<40`/硬命中/泄密守卫），补充脱敏 `[opening]` 与 `app.onError` `[api]` 日志及 `SaveOpeningResponse.fallbackReason`；在 `Assignment.tsx` 与 `Channels.tsx` 新增过期模型覆盖提醒与一键「清除覆盖，跟随默认」；
+   - **独立 `scribe` 并发池与第 22 角色 `lore_scribe`（司书·填词条）**：`scribe` 配置默认 `{ enabled: true, maxParallel: 2, autoFillTables: true, autoFillLore: true }`，同引擎跨存档共享且与前台/`backgroundMaxParallel` 隔离；`extractor`（填表）与 `lore_scribe`（填词条）共用该池，绝不阻塞聊天与跨年，跨年收束时单槽模式下 `extractor` 可优先让位；新增 `lore.create` / `lore.delete` 状态操作、保护玩家手改/删除不被晚到写入覆盖、序列化前逐字段密辛扫描；新增 4 条接口（`GET/PATCH/DELETE /api/saves/:id/dynamic-lore(/:loreId)`、`POST /api/saves/:id/lore-scribe/run`），并在 `GET /api/saves/:id/memory-tasks` 附带 `scribePool`；`Almanac.tsx` 新增第 5 页 `apps/web/src/almanac/DynamicLore.tsx`；
+   - **本机模型配置清理**：按驾驶员要求清理 `data/config.json` 中残留的 `roles.narrator = deepseek-flash` 覆盖（`roles: {}`、`families: {}`、`defaults: { channel: 'main', model: 'gpt-6.3-astra', fallback: [] }`），保留通道密钥与 `siliconflow-embed`；不提交 `data/`。
+2. **执念动态流转小修（主代理直接施工，零数据库迁移）**：
+   - **公开流转轨迹**：`packages/shared/src/state.ts` 为 `EntityStateSchema` 新增可选 `obsessionHistory`（最多 10 条 `{ from, to, polarity? }`），并将 `'system'` 加入 `DELTA_POLICY['obsession.shift']`；`apps/server/src/domain/state/read/index.ts` 在 `obsession.shift` 文本变化时追加轨迹（绝不写入或暴露后台 `op.why`），同文改极性不重复记轨，换文且未给极性时清除旧极性；
+   - **主笔上下文注入**：`apps/server/src/context/layout/front.ts` 在玩家无极性且无历史时保持原格式 `执念「...」` 不变；有极性或历史时注入 `当下执念「...」（极性；曾执：最近 3 条）`；在场 NPC 若发生过执念流转，在 `actorText` 附加 `现执念「...」（极性）`；
+   - **6 处核心提示词微调**：`front-prompts.ts`（`narrator`、`npc_intent`、`tiandao_judge`）、`memory-prompts.ts`（`extractor`、`lore_scribe`）与 `world-prompts.ts`（`actor.npc`）各补 1 句明确执念会随经历动摇、深化、转向或放下（0 破折号）；`extractor` 明确正文有明证时发 `obsession.shift`，`lore_scribe` 明确已有母库人物公开转向可用 `overlays` 记入 `content_note` / `public_append`；
+   - **玩家亲手改写与轨迹展示**：新增第 71 条 API `PATCH /api/saves/:id/obsession`（经 `ledger-writer.ts` 单写入口事务落账，拒绝空白输入，同文同极性跳过写入）；`apps/web/src/stage/Scrolls.tsx` 与 `Stage.tsx` 在「道果心境」执念卡新增「改写执念」内联表单（支持正/中/负极性与空输入校验）及折叠「流转轨迹（n）」。
+
+### 2. V3.2 实测验证记录（2026-12-16）
+> 说明：以下明确区分 **Batch 3 全仓验证（执念小修前）** 与 **执念小修后定向复验**，未把定向复验冒充为小修后的全仓 91 文件重跑。
+
+| 阶段 / 验证项 | 实测结果 |
+|---|---|
+| Batch 3 · `pnpm typecheck` | ✅ 退出码 0（11.20s） |
+| Batch 3 · `pnpm lint:deps` | ✅ 退出码 0（313 模块、1,595 依赖、0 违规，7.58s） |
+| Batch 3 · `pnpm test --maxWorkers=1`（全仓） | ✅ 退出码 0（**90/90 文件、1,058/1,058 项通过**，447.61s；较 V3.1 新增 38 项：后端 32、前端 6；3,000 回合记忆快照 P95 `7.344 ms`、混合召回 P95 `1.326 ms`） |
+| Batch 3 · `WUYU_ISOLATED_BUILD=1 pnpm build:web` | ✅ 退出码 0（1,932 模块，6.17s） |
+| Batch 3 · `pnpm lore:index --check` | ✅ 退出码 0（21,514 条、24 批、262/262 槽位绑定） |
+| 执念小修后 · `pnpm typecheck` | ✅ 退出码 0（0 错误） |
+| 执念小修后 · `pnpm lint:deps` | ✅ 退出码 0（**313 模块、1,595 依赖、0 违规**） |
+| 执念小修后 · 定向回归测试（15 文件） | ✅ 退出码 0（**15/15 文件、216/216 项通过**：首批 9 文件 156 项含新增 `tests/v3-2-obsession-flow.test.ts` 5 项，补跑 6 文件 60 项；其余 76 个测试文件仅在 Batch 3 全仓中跑过，小修后未重跑） |
+| 执念小修后 · `pnpm build:web`（正常完整模式） | ✅ 退出码 0（含全部实景画，**2,268 模块，8.71s**；1 条 Vite 软提示：主 JS 包 `506.18 kB` / gzip `164.09 kB` 略超 500 kB 默认提示线） |
+| 执念小修后 · 文风/编码/边界 | ✅ 14 个编辑与新增文件 0 破折号、0 UTF-8 BOM；0 越界改动（`save-v1..v7.sql`、`save-v10.sql`、`content/z1-core.md`、`data/`、`assets/`、`素材/`、`世界观正典/`、根 `package.json` 均未动） |
+
+- **既有测试断言/快照变更（执念小修）**：`tests/shared.test.ts` 补入 `'PATCH /api/saves/:id/obsession'`；`tests/v3-1-presets-and-prompts.test.ts` 接口数由 `70` 改为 `71`；`tests/__snapshots__/context-assembly.test.ts.snap` 随 `narrator` 新增 54 字执念提示更新（`A` 槽 `118 → 172`、`used` `538 → 592`、`contextHash` `0bfe8e94... → 4e869e6d...`）。Batch 3 的断言与 8 份探活录制变更详见当次施工报告。
+
+### 3. V3.2 显式未验证边界与下一道门
+- **尚未验证**：① 执念小修后全仓其余 76 个测试文件未重跑（仅在 Batch 3 全仓跑过 90 文件 / 1,058 项）；② Batch 3 与执念小修后的真实浏览器视觉与交互检查（此前仅在 V3.1 做了 `http://127.0.0.1:5173/` 只读冒烟）；③ 真实付费大模型（含 `gpt-6.3-astra` 与 Anthropic `64,000` 协议回退值对个别小输出上限模型的兼容性、百万窗口长输入与自动 `lore_scribe` 费用表现）；④ 真实 `data/saves/` 历史旧档长期试玩、真实隔夜 `04:00` 切日与实体手机真机触控；⑤ 驾驶员最终亲测验收（`driver-accepted` 保持 `pending`）。
+- **Git 状态**：自 V3.0 `b1dde6f` 以来，V3.1（Batch 1+2）与 V3.2（Batch 3 + 执念动态流转小修）全部改动均保留在本地工作区，**未执行 `git commit`、`git push` 或对外发布**（注意 `assets/`、`素材/`、`data/` 不应提交）；待驾驶员试玩确认并明确授权后再提交推送。
+
+---
+
+## V3.1 完工总览（2026-12-15 ～ 2026-12-16，基于 `b1dde6f`）
+
+### 1. 已交付成果
+1. **Batch 1：上下文管理与总结系统深度审查与 43 项修复（`codex-6.3-astra`, `max` 审查 + `persistent` 修复）**：
+   - 基于只读全链路审查（总评 5.2/10，识别 2 P0 / 17 P1 / 26 P2 / 6 P3），一次性修复全部 **P0（2/2）+ P1（17/17）+ 指定 P2（18/18）+ 指定 P3（4/4）+ 额外隔离（2/2）= 43 项**；
+   - 新增增量迁移 `apps/server/src/infra/db/migrations/save-v8.sql`（5 张旧表新增 16 列、新建 `memory_provenance` 表与 6 个索引；不动 `save-v1..v7.sql`）；
+   - 关键修复：日录与偏好 `revision` 乐观锁（409 冲突保护与本地草稿留存/新版对照）、原始无 C5 `input_json` V4 存档兼容与单档故障隔离、跨年末轮 800ms 提取收束、跨 `04:00` 逐日补卷、手改标题后新增经历进待合并区不冻结、编辑/隐藏正文后派生记忆失效与 `spoiler_risk` 重洗、场幕压缩失败退避重试与超窗拆半、停笔半截回复统一隔离（保留合法开场白）、离线总结分桶防时间流水顶掉对话、历史传闻分级限额并移出不可裁剪固定前缀、真实主笔 `assembleFrontLayout()` 补齐最近历史硬保底、设置页区分通用额度与实际 `narratorExcerptTokens`（4,500）并拒绝零输入窗口、模型精炼改为结构化证据输入 + 确定性事实校验 + 泄漏扫描、年度天机录绑定结算节点隔离分支、年度推演补本年公开摘要与远方 NPC 独立记忆查询、年度天道世界书分项预算与降级回执、`frontScenePrefix()` 复用 `publicReferenceAllowed()`、手改日录 XML 数据围栏与边界声明、非核心前置角色显式默认超时与 `disableTimeout` 选项、日录精炼持久化到 `agent_tasks`、共享选卷/排序/截取函数、SSE `summary_updated` 与 `sessionStorage` 草稿恢复、生产版脱敏公开回合回执接口（解除 80 条映射限制）、FTS 分支补查与双字人名匹配、大词条世界书逐级降级不打断后续条目、停用记忆压实停止空转轮询、剥离公开关系 `notes` 与心境 `moodNote`、浏览器传音收件箱按 `saveId` 隔离；
+   - 按约定延后项（留待后续批次）：`P2-03`（跨世 L2/L3 自动折叠）、`P2-06`、`P2-09`、`P2-18`、`P2-20`、`P2-21`、`P2-22`、`P2-25`、`P3-04`、`P3-06`（拆分 `ledger-writer.ts`）。
+2. **Batch 2：模块化预设、全 21 角色提示词升级与智脑式记忆中心（`codex-6.3-astra`, `persistent`）**：
+   - 新增增量迁移 `apps/server/src/infra/db/migrations/save-v9.sql`（3 张 `STRICT` 表：`npc_patches`、`daily_summary_versions`、`rebuilt_turn_contexts`；6 个新增列与 2 个索引；不动 `save-v1..v8.sql`）；`content/z1-core.md` 原文件一字未动；
+   - **模块化预设与缓存分层（`packages/shared/src/presets.ts`、`apps/server/src/context/presets/`）**：3 套内置方案（`wuyu_balanced` / `slow_romance` / `sharp_qiudao`）、10 条独立叙事保真开关、共享 `PRESET_CATALOG` 只读提示词预览；默认 **第三人称（`third`）**、**开启提前熔断（温和版，不复活防口胡/修炼限制）**、**压缩总结（`compact`）**、**关闭天机切片**、**换稿沿用冻结上下文（`reuse_frozen`）**；低频预设放 `Z1/BP1`，`npc_patch` 与代码精确计算的照面时间差放 `Z4`（不插历史 `depth@4`，不击穿 `BP3`），`Z5` 替换为 92 码点极短贴底动态锚点；补充 8K/16K/32K 小窗口保护；
+   - **原生结构化通道与重建重 roll**：路由器支持 `structuredModePreference`（`auto / tools / schema / prompt`）与 `retryMaxAttempts`（0–3）；主笔维持流式输出与 `@人物ID「对白」`；`POST /api/nodes/:nodeId/swipe` 支持可选 `rebuildContext: true`（不重复分诊/裁定/掷骰/记账，保留独立冻结上下文）；API 总数由 56（V3.0）→ 59（Batch 1）→ **66**（Batch 2）；
+   - **合规边界说明**：所有新增预设与提示词均为 100% 原创健康向仙侠 RPG 叙事/记忆工程实现，未植入任何破限/越狱、NSFW、噪声锚点或伪装工具调用规避机制；
+   - **全 21 角色提示词升级**：集中至 `apps/server/src/context/profiles/{front,memory,world}-prompts.ts`（`ROLE_PROMPTS` 汇总），零破折号、去 AI 味、严格保留 V3.0 口径与保密/JSON 契约；
+   - **后台五锚点小记与五段式日录**：`extractor` 兼容扩展结构化 `sceneBeat`（含长输入 >120 码点 `userActionDigest`）；`daily.ts` 与 `memory_compactor` 升级为五段式模板（`compact` 约 400 字 / `detailed` 约 1,000 字），联动服务端可核验分支与送达时间的玉简传讯，场外动态强制标注 `【场外，主角尚不知情】`；支持保留与回退最近 3 版日录历史（带 `expectedRevision` 乐观锁）；
+   - **前端新页面**：侧栏新增 **「行文预设」9 组导航页**（`apps/web/src/presets/`）；正文操作栏增加「重建重 roll」与截断续写提示，人物详情页接入校准条编辑；`Almanac.tsx` 非危机态升级为 **「日录与记忆」4 页中心**（日录总结 + 最近 3 版历史、记忆工坊调度、人物与关系 `CastMemory.tsx` 含轻量 SVG 星图、后台任务 `TaskQueue.tsx` 监控与重试）。
+
+### 2. V3.1 实测验证记录（2026-12-16）
+| 验证项 | 实测结果 |
+|---|---|
+| `pnpm typecheck` | ✅ 退出码 0（8.76s，0 错误） |
+| `pnpm lint:deps` | ✅ 退出码 0（**311 个模块、1,576 条依赖、0 违规**，含单写入口与密辛依赖守卫） |
+| `pnpm test --maxWorkers=1` | ✅ 退出码 0（**89/89 文件、1,020/1,020 项通过**，348.49s；较 V3.0 新增 **117** 条回归测试：Batch 1 +54、Batch 2 +63） |
+| `pnpm build:web`（隔离模式） | ✅ 退出码 0（`WUYU_ISOLATED_BUILD=1`，1,931 模块，4.35s） |
+| `pnpm build:web`（正常完整模式） | ✅ 退出码 0（含全部实景画，4.73s；1 条 Vite 软提示：主 JS 包 `504.32 kB` / gzip `163.56 kB` 略超 500 kB 默认提示线） |
+| `pnpm lore:index --check` | ✅ 退出码 0（21,514 条词条、24 批、262/262 槽位绑定） |
+| 文风与边界核验 | ✅ 新增提示词/预设/前端文件 0 破折号；137 个范围内文件 UTF-8 无 BOM；`git diff --check` 退出码 0；0 新增 npm 依赖；`content/z1-core.md`、`save-v1..v8.sql`、`data/`、`assets/`、`素材/`、`世界观正典/` 均未越界改动 |
+| 关键性能实测 | 百万字符主笔装配 P95 `12.494 ms`；3,000 回合记忆快照 P95 `3.938 ms`；多人物主笔上下文 `28,031 → 9,215` 字（省 `67.13%`）；21,262 词条混合召回 P95 `0.943 ms` |
+
+### 3. V3.1 显式未验证边界与下一道门
+- **尚未验证**：① 真实浏览器截图与 320–2560px 视觉/横向溢出/日夜主题/双标签并发点击检查（Codex 沙箱内本机 Chromium 图形进程反复退出与初始化超时，未降低沙箱或装依赖；离线检查脚本保留在已忽略的 `apps/web/out/v3-1/`）；② 真实付费大模型多轮叙事质量、21 角色口风、各供应商原生 `tools`/`schema` 兼容性与真实前缀缓存命中率/账单；③ 真实 `data/saves/` 历史旧档迁移（本轮仅在临时隔离库验证 V2–V8→V9）；④ 真实隔夜 `04:00` 切日与实体手机真机触控；⑤ 驾驶员最终亲测验收（`driver-accepted` 保持 `pending`）。
+- **Git 状态**：V3.0 基线已推送至 `origin/main`（`b1dde6f`）。V3.1 全部改动（107 个已跟踪文件修改、+3,271 / -1,037 行，另含 Batch 1+2 新增源码/迁移/测试文件，以及本交接与日志更新）仅保留在本地工作区，**未执行 `git commit`、`git push` 或对外发布**（注意 `assets/`、`素材/`、`data/` 不应提交）；待驾驶员试玩确认并明确授权后再提交推送。
+
+---
+
+## V3.0 完工总览（2026-12-14 ～ 2026-12-15，已推送 `b1dde6f`）
 
 ### 1. 已交付成果
 1. **十二册《世界观正典》重构 + 天碑卷首总铭（`世界观正典/`）**：

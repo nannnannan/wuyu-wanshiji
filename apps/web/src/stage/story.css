@@ -5,6 +5,9 @@
 }
 .leaf-scroll:focus-visible { outline:2px solid var(--hairline) }
 .node { margin-bottom:9px; position:relative }
+.story-appendix{margin-top:.9rem;padding:.65rem .85rem;background:var(--wash);border-left:2px solid var(--gold);font:16px/1.7 var(--kai);color:var(--reading)}
+.story-appendix summary{cursor:pointer;color:var(--jade);font:600 15px/1.5 var(--serif)}
+.story-appendix p{margin-top:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .verse,.letter p,.chronicle p,.branch-confirm blockquote {
   font:500 clamp(17px,1.18vw,22px)/2.05 var(--serif);
   letter-spacing:.048em; white-space:pre-wrap; overflow-wrap:anywhere; text-align:justify;
@@ -80,3 +83,7 @@
   .leaf-scroll { padding: 15px var(--pad) 6px }
   .verse { font-size:17px; line-height:1.94 }
 }
+.length-notice {display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;margin-top:10px;border-left:2px solid var(--gold);
+  background:var(--wash);font:15px/1.65 var(--sans);color:var(--deep)}
+.length-notice button {margin-left:auto;min-height:35px;font-size:14px;padding:5px 9px}
+.default-swipe {width:5px;height:5px;rotate:45deg;background:var(--gold);margin-inline:2px;flex:none}

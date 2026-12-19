@@ -15,6 +15,11 @@ import { runLorePacksCli } from '../apps/server/src/cli/lore-packs.ts';
 import { bundle, lab, makeEntry, privateFront, shard } from './fixtures/lore-packs/validation.ts';
 import { character, decoded, json, rejected } from './s6-fixture.ts';
 
+function stampFor(e: StoryEngine, id: string, summaryId?: string) {
+  const revision = summaryId ? e.listDailySummaries(id).find(s=>s.id===summaryId)?.revision : e.contextManagement(id).revision;
+  return { expectedRevision: revision ?? 0, expectedHeadNodeId: e.save(id).activeHead! };
+}
+
 async function advance(e: StoryEngine, id: string) {
   const result = await e.advanceYear(id);
   if ('locked' in result) throw new Error(result.reason);
@@ -59,7 +64,7 @@ describe('V3 annual clock and continuity', () => {
       expect(e.clockLedger(id).map((r) => r.realLocalDay)).toEqual(['2026-11-27','2026-11-28']);
       expect(f.reopen().state(id).player.obsession).toBe('复仇');
       f.raw(id, (db) => {
-        expect(upgradeSaveV7(db).schemaVersion).toBe(7);
+        expect(upgradeSaveV7(db).schemaVersion).toBe(9);
         expect(db.all('PRAGMA foreign_key_check')).toEqual([]);
         expect(() => db.run('UPDATE world_clock SET year=year+1')).toThrow('ledger');
       });
@@ -151,9 +156,9 @@ describe('V3 day archive and narrator inputs', () => {
       expectPublic(s);
       expect(e.yearStatus(id).year).toBe(1);
       const today = await e.generateDailySummary(id);
-      e.patchDailySummary(id, s!.id, { title: '旧约', summaryText: '桥头托付青玉簪', priority: 0, pinned: true });
-      e.patchDailySummary(id, today.id, { summaryText: '未寄出的红笺', priority: 100 });
-      const prefs = e.patchContextManagement(id, { maxDailySummaries: 1, dailySummaryBudget: 32 });
+      e.patchDailySummary(id, s!.id, { ...stampFor(e,id,s!.id), title: '旧约', summaryText: '桥头托付青玉簪', priority: 0, pinned: true });
+      e.patchDailySummary(id, today.id, { ...stampFor(e,id,today.id), summaryText: '未寄出的红笺', priority: 100 });
+      const prefs = e.patchContextManagement(id, { ...stampFor(e,id), maxDailySummaries: 1, dailySummaryBudget: 32 });
       expect(prefs.preview.dailySummaries.ids).toEqual([s!.id]);
       const next = await say(e, id);
       const usage = e.inspector(next.turnId)!.contextUsage!.dailySummaries;
@@ -163,11 +168,11 @@ describe('V3 day archive and narrator inputs', () => {
       const prompt = () => JSON.stringify(f.sent.findLast((call) => call.profile === 'narrator')!.messages);
       expect(prompt()).toContain('桥头托付青玉簪');
       expect(prompt()).not.toContain('未寄出的红笺');
-      e.patchDailySummary(id, s!.id, { archived: true });
+      e.patchDailySummary(id, s!.id, { ...stampFor(e,id,s!.id), archived: true });
       await say(e, id);
       expect(prompt()).not.toContain('桥头托付青玉簪');
       expect(prompt()).toContain('未寄出的红笺');
-      e.patchDailySummary(id, today.id, { includedInContext: false });
+      e.patchDailySummary(id, today.id, { ...stampFor(e,id,today.id), includedInContext: false });
       expect(e.contextManagement(id).preview.dailySummaries.usedChars).toBe(0);
       await advance(e, id);
       const reopened = f.reopen();
@@ -185,19 +190,19 @@ describe('V3 day archive and narrator inputs', () => {
       expectPublic(call.messages);
       if (mode === 'fail') throw new Error('offline');
       if (mode === 'late') { ready.resolve(); await hold.promise; }
-      return { ...textResult(''), json: { summaryText: '旧渡留灯。' } };
+      return { ...textResult(''), json: { summaryText: '兰舟给归舟在旧渡留灯。' } };
     } });
     try {
       const id = f.save(), e = f.engine;
       await say(e, id);
       expect((await e.generateDailySummary(id, { mode: 'llm' })).generationMode).toBe('deterministic');
       mode = 'ok';
-      const s = await e.generateDailySummary(id, { mode: 'llm' });
-      expect(s).toMatchObject({ generationMode: 'llm', summaryText: '旧渡留灯。' });
+      const s = await e.generateDailySummary(id, { ...stampFor(e,id,e.listDailySummaries(id)[0]!.id), mode: 'llm' });
+      expect(s).toMatchObject({ generationMode: 'llm', summaryText: '兰舟给归舟在旧渡留灯。' });
       mode = 'late';
-      const pending = e.generateDailySummary(id, { mode: 'llm' });
+      const pending = e.generateDailySummary(id, { ...stampFor(e,id,s.id), mode: 'llm' });
       await ready.promise;
-      e.patchDailySummary(id, s.id, { summaryText: '亲笔记录。' });
+      e.patchDailySummary(id, s.id, { ...stampFor(e,id,s.id), summaryText: '亲笔记录。' });
       hold.resolve();
       expect(await pending).toMatchObject({ summaryText: '亲笔记录。', generationMode: 'manual' });
     } finally { hold.resolve(); f.cleanup(); }
@@ -331,7 +336,7 @@ describe('V3 dual crisis pools', () => {
       e.switchBranch(id, root);
       expect(e.listDailySummaries(id)).toEqual([]);
       expect(e.listDailySummaries(id, { branchId: turn.nodeId })).toEqual([daily]);
-      expect(() => e.patchDailySummary(id, daily.id, { pinned: true })).toThrow();
+      expect(() => e.patchDailySummary(id, daily.id, { ...stampFor(e,id,daily.id), pinned: true })).toThrow();
       expect(e.listCrises(id)).toMatchObject({ active: [], history: [], cooldowns: [] });
       expect(e.listChronicle(id)).toEqual([]);
       expect(e.drawCrisis(id, { poolType: 'periodic', seed: 'branch' }).crisis?.templateId).toBe(crisis.templateId);
@@ -374,21 +379,22 @@ it('serves the complete V3 API over the local HTTP stack and merges public B23 e
     expect((await decoded(await send('/crises'), 'GET /api/saves/:id/crises')).active[0]).toEqual(change);
     const day = await decoded(await send('/daily-summaries', 'POST'), 'POST /api/saves/:id/daily-summaries');
     expect(day.crisisNotes).toHaveLength(2);
-    const again = await decoded(await send('/daily-summaries/generate', 'POST', { realDayKey: day.realDayKey }), 'POST /api/saves/:id/daily-summaries/generate');
+    const again = await decoded(await send('/daily-summaries/generate', 'POST', { ...stampFor(engine,saveId,day.id), realDayKey: day.realDayKey }), 'POST /api/saves/:id/daily-summaries/generate');
     expect(again.id).toBe(day.id);
     const entry = '/daily-summaries/' + day.id;
-    const edited = await decoded(await send(entry, 'PATCH', { title: '雨季', pinned: true, priority: 97 }), 'PATCH /api/saves/:id/daily-summaries/:summaryId');
+    const edited = await decoded(await send(entry, 'PATCH', { ...stampFor(engine,saveId,day.id), title: '雨季', pinned: true, priority: 97 }), 'PATCH /api/saves/:id/daily-summaries/:summaryId');
     expect(DailySummarySchema.parse(edited)).toMatchObject({ pinned: true, title: '雨季', editedByUser: true });
-    await rejected(await send(entry, 'PATCH', { summaryText: '   ' }), 400, 'INVALID_REQUEST');
+    await rejected(await send(entry, 'PATCH', { ...stampFor(engine,saveId,day.id), summaryText: '   ' }), 400, 'INVALID_REQUEST');
     expect(await decoded(await send('/daily-summaries?status=pinned'), 'GET /api/saves/:id/daily-summaries')).toEqual([edited]);
     expectPublic([drawn, change, day, edited]);
-    const manage = await decoded(await send('/context-management', 'PATCH', { dailySummaryBudget: 25, crisisBudget: 0 }), 'PATCH /api/saves/:id/context-management');
+    const manage = await decoded(await send('/context-management', 'PATCH', { ...stampFor(engine,saveId), dailySummaryBudget: 25, crisisBudget: 0 }), 'PATCH /api/saves/:id/context-management');
     expect(manage.preview.dailySummaries.usedChars).toBeLessThanOrEqual(25);
     expect(manage.preview.crises.ids).toEqual([]);
     expect(await decoded(await send('/context-management'), 'GET /api/saves/:id/context-management')).toEqual(manage);
-    await decoded(await send(entry, 'DELETE'), 'DELETE /api/saves/:id/daily-summaries/:summaryId');
+    const deletion = stampFor(engine,saveId,day.id);
+    await decoded(await send(entry, 'DELETE', deletion), 'DELETE /api/saves/:id/daily-summaries/:summaryId');
     expect(engine.listDailySummaries(saveId)).toEqual([]);
-    await rejected(await send(entry, 'DELETE'), 404, 'NOT_FOUND');
+    await rejected(await send(entry, 'DELETE', deletion), 409, 'CONFLICT');
     const accepted = await decoded(await send('/year/advance', 'POST'), 'POST /api/saves/:id/year/advance');
     if ('locked' in accepted) throw new Error();
     expect(await engine.waitForSeasonJob(saveId, accepted.jobId)).toBe('committed');
@@ -406,7 +412,7 @@ it('keeps a manual offline summary local even when model-based extraction is sch
     const count = f.sent.length;
     expect((await e.generateDailySummary(id)).summaryText).toContain('茶盏');
     expect(f.sent).toHaveLength(count);
-    e.patchContextManagement(id, { dailySummariesEnabled: false, autoSummaries: false });
+    e.patchContextManagement(id, { ...stampFor(e,id), dailySummariesEnabled: false, autoSummaries: false });
     expect(e.contextManagement(id).preview.dailySummaries.ids).toEqual([]);
     await advance(e, id);
     expect(e.listDailySummaries(id)).toHaveLength(1);

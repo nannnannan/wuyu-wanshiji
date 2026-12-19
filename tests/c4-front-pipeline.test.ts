@@ -86,7 +86,7 @@ function defaultTape(call: ModelCall): Tape {
 
 function fixture(options: {
   cast?: number; wide?: boolean; extractor?: Extractor; budgetChars?: number;
-  frontPipeline?: { mode?: 'wait_all' | 'soft_deadline'; safetyTimeoutMs?: number; softDeadlineMs?: number };
+  frontPipeline?: { mode?: 'wait_all' | 'soft_deadline'; safetyTimeoutMs?: number; softDeadlineMs?: number; disableTimeout?: boolean };
   tape?: (call: ModelCall, base: Tape) => Tape;
 } = {}) {
   const tmp = tempDirectory();
@@ -107,7 +107,8 @@ function fixture(options: {
   mkdirSync(dir);
   const replay = createCassetteFetch({ dir, mode: 'replay', fetch: network });
   const delay = (ms: number) => ms ? new Promise<void>((resolve) => clock.schedule(resolve, ms)) : Promise.resolve();
-  const router = { ...(options.wide ? { budgetFor: (role: AgentRole) => ({ settings: roleWindowSettings(undefined, role) }) } : {}),
+  const router = { ...(options.wide ? { budgetFor: (role: AgentRole) => ({ settings: roleWindowSettings(undefined, role),
+    ...(role === 'narrator' ? { narratorExcerptTokens: 200_000 } : {}) }) } : {}),
     async call<T>(call: ModelCall<T>, opts?: RouteOptions): Promise<FinalResult<T>> {
     calls.push({ call, at: clock.now() - origin });
     const base = defaultTape(call);
@@ -226,8 +227,8 @@ describe('C4 · fake clock + offline cassette foreground', () => {
     } finally { f.dispose(); }
   });
 
-  it('registers no hard timer at zero and waits for a slow lane to finish on its own', async () => {
-    const f = fixture({ frontPipeline: { safetyTimeoutMs: 0 },
+  it('registers no hard timer on explicit opt-out and waits for a slow lane to finish on its own', async () => {
+    const f = fixture({ frontPipeline: { disableTimeout: true },
       tape: (call, base) => call.role === 'steward.scene' ? { ...base, after: 35_000 } : base });
     const schedule = vi.spyOn(f.clock, 'schedule');
     try {
@@ -300,19 +301,19 @@ describe('C4 · fake clock + offline cassette foreground', () => {
     } finally { f.dispose(); }
   });
 
-  it('sends all 40 relevant picks, only the top three in full, and no item below 0.35 even with room', async () => {
+  it('sends all 40 relevant picks, all requested full entries intact, and no item below 0.35 even with room', async () => {
     const f = fixture({ wide: true });
     try {
       const start = await f.say();
       const text = prompt(narratorCalls(f)[0]!.call);
       const placed = f.engine.inspector(start.turnId)?.candidates ?? [];
-      const fullIds = f.brief(start.userNodeId).lore.filter(({ granularity }) => granularity === 3).slice(0, 3).map(({ id }) => id);
+      const fullIds = f.brief(start.userNodeId).lore.filter(({ granularity }) => granularity === 3).map(({ id }) => id);
       expect(placed.filter(({ placed }) => placed?.slot === 'C' && placed.granularity === 3).map(({ id }) => id).sort()).toEqual(fullIds.sort());
       for (const id of high) {
         if (fullIds.includes(id)) expect(text).toContain(fullExcerpt(id));
         else {
           expect(text).toContain('完整正文开始·' + id + '。');
-          expect(text).not.toContain('完整正文结尾·' + id + '。');
+          expect(text).toContain('完整正文结尾·' + id + '。');
         }
         expect(placed.find((item) => item.id === id)?.placed).toMatchObject({ granularity: fullIds.includes(id) ? 3 : 2, slot: 'C' });
       }

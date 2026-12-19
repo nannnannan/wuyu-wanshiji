@@ -83,7 +83,7 @@ async function* stream(response: Response, signal?: AbortSignal): AsyncGenerator
   yield { type: 'stop', reason: reason ?? 'end' };
 }
 
-export const anthropic: ProviderAdapter = {
+export const anthropic: ProviderAdapter<'anthropic'> = {
   kind: 'anthropic',
   build(call, spec, caps, structure) {
     const wire = wireStructure(call, 'anthropic', caps, structure);
@@ -101,7 +101,8 @@ export const anthropic: ProviderAdapter = {
     }
     const systemBlocks = system.map(encode);
     const body: Obj = {
-      model: spec.model, max_tokens: call.maxOutputTokens, stream: call.stream,
+      // Native /v1/messages requires max_tokens. Use a high fallback only on this wire protocol.
+      model: spec.model, max_tokens: call.maxOutputTokens ?? 64_000, stream: call.stream,
       messages: turns.map(({ role, blocks }) => ({ role, content: blocks.map(encode) })),
       ...(systemBlocks.length ? { system: systemBlocks } : {}),
     };

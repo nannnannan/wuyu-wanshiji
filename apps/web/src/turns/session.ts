@@ -5,6 +5,7 @@ import { TurnCreateResponseSchema } from '@wuyu/shared';
 import { ApiFailure, needsOpening, request } from '../net/index.ts';
 import { activePath, extendTree, getBranch, readSave } from './history.ts';
 import { followTurn, MissingTurn, waitFor } from './stream.ts';
+import { browserIssue } from '../net/index.ts';
 
 type Live = { kind: 'normal' | 'swipe' | 'continue'; turnId: string; userId: string };
 type Receipt = Live | { kind: 'edit'; userId: string };
@@ -42,7 +43,6 @@ const message = (e: unknown) => e instanceof Error ? e.message : '暂时无法�
 
 function validText(value: string) {
   if (!value.trim()) throw new Error('请先写下想说的话。');
-  if (value.length > 32_000) throw new Error('一次最多发送 32,000 字，分几次说吧。');
   return value.trim();
 }
 
@@ -252,6 +252,7 @@ export function createTurnSession(saveId: string) {
     const result = editing ? followEdit(signal, receipt.userId) : live(signal, receipt);
     void result.catch(e => {
       if (signal.aborted) return;
+      browserIssue('STREAM');
       if (e instanceof MissingTurn) forget();
       publish({ error: message(e) });
     }).finally(() => { if (!signal.aborted) finish(); });
@@ -321,12 +322,13 @@ export function createTurnSession(saveId: string) {
       return false;
     }
   }
-  function regenerate(id: string, kind: 'swipe' | 'continue') {
+  function regenerate(id: string, kind: 'swipe' | 'continue', rebuildContext?: boolean) {
     return command(async signal => {
       const node = ownNode(id);
       if (node.role !== 'narrator' || !node.parentId || node.id !== view.tree?.activeHead || node.sealed
         || ownNode(node.parentId).role !== 'user') throw new Error('只能改写当前回合的回复。');
-      const started = await post<TurnStartResponse>(nodeUrl(id) + '/' + kind, signal);
+      const started = await post<TurnStartResponse>(nodeUrl(id) + '/' + kind, signal,
+        rebuildContext === undefined ? undefined : { rebuildContext });
       observe(signal, { kind, turnId: started.turnId, userId: node.parentId });
     });
   }
@@ -389,7 +391,7 @@ export function createTurnSession(saveId: string) {
     subscribe(listener: () => void) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     actions: {
       refresh, loadEarlier, expandBranch, recoverOpening, send, abort, retry, edit, hide, checkpoint,
-      swipe: (nodeId: string) => regenerate(nodeId, 'swipe'),
+      swipe: (nodeId: string, rebuildContext?: boolean) => regenerate(nodeId, 'swipe', rebuildContext),
       continueTurn: (nodeId: string) => regenerate(nodeId, 'continue'),
       select: (nodeId: string) => switchHead(nodeId, true),
       switchBranch: (nodeId: string) => switchHead(nodeId, false),

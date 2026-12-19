@@ -1,5 +1,6 @@
 import { ClusterRulingSchema, RegionDigestSchema, WorldDigestSchema } from '@wuyu/shared';
 import type { RegionDigest, ScopeDirective } from '@wuyu/shared';
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { FullSecretCapability, RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import { approvedClaims, deterministicRuling, foldClaims, realmRank, resolvedClaims, validateRuling } from '../../domain/world/index.ts';
 import type { ClaimArbitration, RankedClaim, SeasonCluster } from '../../domain/world/index.ts';
@@ -11,7 +12,6 @@ import { createHash } from 'node:crypto';
 
 const prepareId = 'L4.prepare';
 export const worldCouncilId = 'L4.world';
-const compact = (value: string, limit: number) => value.length > limit ? value.slice(0, limit - 1) + '…' : value;
 const preparation = (input: SeasonStepContext) => input.priorSteps[prepareId]!;
 function picked(input: SeasonStepContext, plan: ClaimArbitration) {
   const rulings = new Map(Object.values(input.priorSteps).flatMap(({ cluster }) => cluster ? [[cluster.id, {
@@ -53,8 +53,7 @@ export async function runCluster(rt: SeasonRuntime, input: SeasonStepContext, st
   const directives = allDirectives.filter(({ to }) => allowedScopes.has(to)
     && (scope === 'heaven' || !rt.scopes.has(to) || scopeRegion(to, rt.scopes) === scopeRegion(scope, rt.scopes)));
   const answer = await roleCall(rt, input, stepId, 'council.cluster', scope + '/' + id, id,
-    '【冲突簇仲裁】你只裁定本簇。fixed 是既定裁决，不能推翻。choices 中每条都须选择、修改或拒绝。' +
-      '同一 atomicGroup 必须一起通过或一起拒绝。修改不能换操作、主体或资源。交 ClusterRuling JSON。',
+    WORLD_PROMPTS['council.cluster'],
     { entity: new Set(entities), scope: allowedScopes, secret: new Set(inner.map(({ id }) => id)),
       lore: new Set([...loreIds, ...cards.flatMap(({ refs }) => refs.filter(({ kind }) => kind === 'lore').map(({ id }) => id))]) }, [
       ...scopedCards(rt, 'cluster_subject_data_within_scope', loreIds, inner),
@@ -76,7 +75,7 @@ function regionClaims(rt: SeasonRuntime, input: SeasonStepContext, area: string)
     || (claim.issuer === 'heaven' && claimSubjects([claim]).some((id) => placement(rt, id)?.area === area)));
 }
 function confirmations(rows: ReturnType<typeof picked>) {
-  return rows.filter(({ claim, confirmed }) => claim.needsConfirmation && !confirmed).slice(0, 12).map(({ claim }) => {
+  return rows.filter(({ claim, confirmed }) => claim.needsConfirmation && !confirmed).map(({ claim }) => {
     const { op } = claim;
     const subject = claimSubjects([claim])[0] ?? '';
     // This is a short, typed authority request, never an actor's plan or rationale.
@@ -94,14 +93,14 @@ function claimEnvironmentArea(rt: SeasonRuntime, scope: string): string {
   return own?.level === 2 ? own.parent! : scope;
 }
 function regionOutput(scope: string, digest: RegionDigest, requests: ReturnType<typeof confirmations>): SeasonProposal {
-  return { regionDigest: { scope, ...digest, digest: compact(digest.digest.trim() || '本域平稳。', 1500),
-    confirmationRequests: requests, upward: digest.upward.filter(({ to }) => to === 'heaven').slice(0, 6)
-      .map(({ to, text }) => ({ to, text: compact(text, 200) })) } };
+  return { regionDigest: { scope, ...digest, digest: digest.digest.trim() || '本域平稳。',
+    confirmationRequests: requests, upward: digest.upward.filter(({ to }) => to === 'heaven')
+      .map(({ to, text }) => ({ to, text })) } };
 }
 export function fallbackRegion(rt: SeasonRuntime, input: SeasonStepContext, scope: string): SeasonProposal {
   const reports = localReports(rt, input, scope);
   const digest = [reports.find((r) => r.scope === scope)?.digest,
-    ...reports.filter((r) => /^(?:location|faction):/u.test(r.scope)).slice(0, 3).map(({ digest }) => compact(digest, 250)),
+    ...reports.filter((r) => /^(?:location|faction):/u.test(r.scope)).map(({ digest }) => digest),
     '本域记有 ' + reports.length + ' 份作用域报告。'].filter(Boolean).join('\n');
   return regionOutput(scope, { digest, news: [], upward: [] }, confirmations(regionClaims(rt, input, scope)));
 }
@@ -117,8 +116,7 @@ export async function runRegionCouncil(rt: SeasonRuntime, input: SeasonStepConte
     pendingWorldConfirmation: claim.needsConfirmation && !confirmed,
   }));
   const answer = await roleCall(rt, input, stepId, 'council.region', scope, scope,
-    '【域级合议】只汇总本域既定提案、裁决和摘要。给天道的 digest 必须是简短大势，不逐一罗列人物，不复述秘辛。' +
-      '未确认的提案不能当作定稿新闻。交 RegionDigest JSON。', { scope: new Set([scope]) }, [
+    WORLD_PROMPTS['council.region'], { scope: new Set([scope]) }, [
       jsonPart('region_accepted_claim_summaries', accepted, [scopeRef(scope)]),
       jsonPart('region_cluster_rulings', localClusters.map((cluster) => ({
         cluster: cluster.id, accepted: (cluster.ruling ?? rulings.get(cluster.id))?.accepted.filter((id) => claimIds.has(id)) ?? [],
@@ -128,6 +126,10 @@ export async function runRegionCouncil(rt: SeasonRuntime, input: SeasonStepConte
       })), [scopeRef(scope)]),
     ], { type: 'json', name: 'region_digest', schema: RegionDigestSchema });
   const output = RegionDigestSchema.parse(answer.json);
+  // A pasted list of local reports is not a regional digest. Keep it out of the world council's scope.
+  if (/"scope"\s*:\s*"(?:actor|location|faction):[^"\n]+"\s*,\s*"digest"\s*:/u.test(output.digest)) {
+    return fallbackRegion(rt, input, scope);
+  }
   const reportIds = new Set(scopesReports.flatMap(({ scope }) => rt.scopes.get(scope)?.lore_id ? [rt.scopes.get(scope)!.lore_id!] : []));
   return regionOutput(scope, { ...output, news: safeNews(rt, output.news, leakFilter([]), reportIds) }, confirmations(claims));
 }
@@ -137,18 +139,17 @@ export async function runWorldCouncil(rt: SeasonRuntime, input: SeasonStepContex
   const roots = Object.values(input.priorSteps).flatMap(({ regionDigest }) => regionDigest ? [regionDigest] : []);
   const cross = Object.values(input.priorSteps).flatMap(({ cluster }) => cluster ? [{
     id: cluster.id, resolution: cluster.resolution,
-    accepted: cluster.ruling.accepted, rejected: cluster.ruling.rejected.map(({ id, reason }) => ({ id, reason: compact(reason, 160) })),
+    accepted: cluster.ruling.accepted, rejected: cluster.ruling.rejected.map(({ id, reason }) => ({ id, reason })),
     amendedIds: cluster.ruling.amended.map(({ id }) => id),
   }] : []);
   const factIds = ['world', 'heaven', ...rt.lore.scopeMembers('heaven', ['history', 'self']).map(({ lore_id }) => lore_id),
     ...roots.flatMap(({ scope }) => [scope, ...(rt.scopes.get(scope)?.lore_id ? [rt.scopes.get(scope)!.lore_id!] : [])])];
   const answer = await roleCall(rt, input, stepId, 'council.world', 'heaven', 'world',
-    '【总合议】只以域摘要、跨域裁决、事实账本判断跨域一致性。只能否决所见提案，不能自行添加状态操作。' +
-      '对摘要中的待确认改动，如确实同意，在 facts 写 subject=主体ID、predicate=season.confirmed、object=提案ID。交 WorldDigest JSON。',
+    WORLD_PROMPTS['council.world'],
     { scope: new Set(['heaven', ...roots.map(({ scope }) => scope)]) }, [
       ...roots.map(({ scope, digest, upward, confirmationRequests }) => jsonPart('region_digests', {
-        scope, digest: compact(digest, 480), upward,
-        pending: confirmationRequests.map(({ text }) => compact(text, 240)),
+        scope, digest, upward,
+        pending: confirmationRequests.map(({ text }) => text),
       }, [scopeRef(scope)])),
       jsonPart('cross_region_cluster_rulings', cross, [scopeRef('heaven')]),
       jsonPart('fact_ledger', factsFor(rt, factIds), [scopeRef('heaven')]),

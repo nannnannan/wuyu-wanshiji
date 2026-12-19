@@ -3,10 +3,17 @@ import {
   CrisisPatchSchema, CrisisStateSchema, PublicCrisisTemplateSchema, SaveCrisisSchema,
 } from './crises.ts';
 import {
-  ContextManagementSchema, ContextPreferencePatchSchema, DailySummaryGenerateSchema, DailySummaryPatchSchema,
+  ArchiveConflictSchema, RevisionGuardSchema, DailyTargetSchema, ContextManagementSchema, ContextPreferencePatchSchema, DailySummaryGenerateSchema, DailySummaryPatchSchema,
   DailySummaryQuerySchema, DailySummarySchema,
 } from './summaries.ts';
 import { z } from 'zod';
+import { DiagnosticLogSchema } from './diagnostics.ts';
+import { PlayerBookGuardSchema, PlayerBookPatchSchema, PlayerBookSchema } from './player-book.ts';
+import { PackAvailabilitySchema, PackChoiceSchema, PackIdSchema, PromptPackSchema, StoryAppendixSchema } from './prompt-packs.ts';
+import { LensPreviewSchema, LensQuerySchema, LensViewSchema, RoleTextSchema } from './prompt-lens.ts';
+import { CastMemorySchema, MemoryQueueSchema, PresetViewSchema } from './presets.ts';
+import { CodexDetailQuerySchema, CodexDetailSchema, CodexListSchema, CodexQuerySchema } from './codex.ts';
+import { DailyRestoreSchema, DailyVersionSchema, NpcPatchEditSchema, PresetPatchSchema } from './summaries.ts';
 import { AgentFamilySchema, AgentRoleSchema, AgentScopeKindSchema, RoleLaneSchema, RoleSecretSchema } from './agents.ts';
 import {
   BudgetCharsSchema, NonemptyStringSchema as text, NonnegativeIntSchema as count,
@@ -22,18 +29,19 @@ import { RealmVisibilitySchema } from './realm.ts';
 import {
   BindingSourceSchema, BindingUpdateSchema, ChannelRatePolicySchema, ConcurrencySettingsRequestSchema, ConcurrencySettingsResponseSchema,
   ContextSettingsRequestSchema, ContextSettingsResponseSchema, EmbeddingRoleConfigSchema, ProfileBindingSchema, RerankerRoleConfigSchema,
-  RoleRoutingAliasSchema, RoleRoutingPatchRequestSchema, RoleRoutingResetRequestSchema, RoleRoutingTargetPatchRequestSchema,
-  RoleRoutingTargetSchema, RoleSettingsResponseSchema, RoleTuningSchema, ServiceBindingSourceSchema, ServiceTargetSchema,
+  RoleBudgetViewSchema, RoleRoutingAliasSchema, RoleRoutingPatchRequestSchema, RoleRoutingResetRequestSchema, RoleRoutingTargetPatchRequestSchema,
+  RoleRoutingTargetSchema, RoleSettingsResponseSchema, ScribeConfigSchema, RoleTuningSchema, ServiceBindingSourceSchema, ServiceTargetSchema,
 } from './settings.ts';
-import { CharacterDraftSchema, SceneStateSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
+import { CharacterDraftSchema, DynamicLoreDraftSchema, ObsessionPolaritySchema, OverlayFieldSchema, SceneStateSchema, StateSnapshotSchema, WorldClockSchema } from './state.ts';
 import { CategoryCodeSchema, RegionSchema } from './taxonomy.ts';
 
 export const HealthResponseSchema = z.strictObject({
   ok: z.boolean(), loreRevision: WorldRevisionSchema, node: text, sqlite: text,
 });
 export type HealthResponse = z.infer<typeof HealthResponseSchema>;
-export const ProviderKindSchema = z.enum(['openai_compat', 'gemini', 'anthropic']);
+export const ProviderKindSchema = z.enum(['openai_compat', 'gemini', 'anthropic', 'openai_responses']);
 export type ProviderKind = z.infer<typeof ProviderKindSchema>;
+export const supportsEmbedding = (kind: ProviderKind): boolean => kind === 'openai_compat' || kind === 'gemini';
 
 // Endpoints are public configuration, not a place to embed credentials in URLs.
 const publicUrl = z.url({ protocol: /^https?$/ }).refine((value) => {
@@ -87,7 +95,7 @@ export const ModelCapsSchema = z.strictObject({
   topP: z.boolean().optional(),
   exclusiveTempTopP: z.boolean().optional(),
   topK: z.boolean().optional(),
-  maxOutputField: z.enum(['max_tokens', 'max_completion_tokens', 'maxOutputTokens']).optional(),
+  maxOutputField: z.enum(['max_tokens', 'max_completion_tokens', 'maxOutputTokens', 'max_output_tokens']).optional(),
   thinkingStyle: z.enum(['none', 'reasoning_effort', 'thinkingBudget', 'thinkingLevel', 'adaptive']).optional(),
   minCacheTokens: count.optional(),
   jsonMode: z.enum(['schema', 'tools', 'prompt', 'none']).optional(),
@@ -136,12 +144,7 @@ export const RoleRoutingEntrySchema = z.strictObject({
   binding: ProfileBindingSchema.nullable(),
   effective: EffectiveRoleBindingSchema.nullable(),
   tuning: RoleTuningSchema,
-  context: z.strictObject({
-    windowTokens: z.int().positive(),
-    focusTokens: z.int().nonnegative(),
-    maxOutputTokens: z.int().positive(),
-    clampedTo: z.int().nonnegative().optional(),
-  }),
+  context: RoleBudgetViewSchema,
 });
 export type RoleRoutingEntry = z.infer<typeof RoleRoutingEntrySchema>;
 
@@ -169,6 +172,7 @@ export const EffectiveRerankerServiceSchema = z.strictObject({
 export type EffectiveRerankerService = z.infer<typeof EffectiveRerankerServiceSchema>;
 
 export const RoleRoutingResponseSchema = z.strictObject({
+  scribe: ScribeConfigSchema.optional(), defaultModelWindowTokens: z.int().positive().optional(),
   channels: z.array(RoleRoutingChannelSummarySchema),
   defaults: ProfileBindingSchema.nullable(),
   families: z.array(RoleRoutingFamilyEntrySchema),
@@ -196,6 +200,7 @@ export type RoleRoutingValidationResponse = z.infer<typeof RoleRoutingValidation
 
 export const SaveCreateRequestSchema = z.strictObject({
   name: text, mode: SaveModeSchema, character: CharacterDraftSchema,
+  pack: PackChoiceSchema.optional(),
   generateOpening: z.boolean().optional(), openingMode: OpeningModeSchema.optional(),
 });
 export type SaveCreateRequest = z.infer<typeof SaveCreateRequestSchema>;
@@ -210,6 +215,7 @@ export type SaveSummary = z.infer<typeof SaveSummarySchema>;
 export const SaveListResponseSchema = z.array(SaveSummarySchema);
 export type SaveListResponse = z.infer<typeof SaveListResponseSchema>;
 export const YearStatusSchema = YearFlowSchema.extend({
+  lastAdvanceWarnings: z.array(text).optional(),
   mode: SaveModeSchema, year: z.int().positive(), nextYear: z.int().positive(), season: SeasonSchema, seasonIndex: count,
   tz: text, dayBoundaryHour: z.int().min(0).max(23), realDayKey: z.iso.date(), lastAdvanceLocalDay: z.iso.date().nullable(),
   lastAdvanceJobId: text.nullable(), locked: z.boolean(), reason: text.nullable(), nextUnlockAt: TimestampSchema.nullable(),
@@ -230,10 +236,11 @@ export const TreeQuerySchema = z.strictObject({
 });
 export type TreeQuery = z.infer<typeof TreeQuerySchema>;
 export const TreeNodeSchema = z.strictObject({
+  appendix:StoryAppendixSchema.optional(),
   id: text, parentId: text.nullable(), role: z.enum(['user', 'narrator', 'system_note']),
   speaker: text.nullable(), seasonIndex: count, content: z.string(), hidden: z.boolean(),
   edited: z.boolean(), sealed: z.boolean(), createdAt: TimestampSchema,
-  swipeGroup: text.optional(), swipeIndex: count.optional(),
+  swipeGroup: text.optional(), swipeIndex: count.optional(), truncated: z.boolean().optional(),
 });
 export type TreeNode = z.infer<typeof TreeNodeSchema>;
 export const TreeSliceSchema = z.strictObject({
@@ -243,13 +250,15 @@ export type TreeSlice = z.infer<typeof TreeSliceSchema>;
 
 export const TurnCreateRequestSchema = z.strictObject({ headNodeId: text, input: text, arcResponses: z.array(text).optional() });
 export type TurnCreateRequest = z.infer<typeof TurnCreateRequestSchema>;
+export const SwipeRequestSchema = z.strictObject({ rebuildContext: z.boolean().optional() });
+export type SwipeRequest = z.infer<typeof SwipeRequestSchema>;
 export const TurnStartResponseSchema = z.strictObject({ turnId: text });
 export type TurnStartResponse = z.infer<typeof TurnStartResponseSchema>;
 export const TurnCreateResponseSchema = TurnStartResponseSchema.extend({ userNodeId: text });
 export type TurnCreateResponse = z.infer<typeof TurnCreateResponseSchema>;
 export const OkResponseSchema = z.strictObject({ ok: z.literal(true) });
 export type OkResponse = z.infer<typeof OkResponseSchema>;
-export const ApiErrorSchema = z.strictObject({ code: text, message: text, retryable: z.boolean().optional() });
+export const ApiErrorSchema = z.strictObject({ latest: ArchiveConflictSchema.optional(), code: text, message: text, retryable: z.boolean().optional() });
 export type ApiError = z.infer<typeof ApiErrorSchema>;
 
 export const NodeEditRequestSchema = z.strictObject({ text });
@@ -268,6 +277,17 @@ export type BranchSwitchResponse = z.infer<typeof BranchSwitchResponseSchema>;
 export const CheckpointCreateRequestSchema = BranchSwitchRequestSchema.extend({ name: text });
 export type CheckpointCreateRequest = z.infer<typeof CheckpointCreateRequestSchema>;
 
+// Whitelist public counters and enums. Debug snapshots also contain private references, prompts and lane scopes.
+export const PublicReceiptSchema = z.strictObject({
+  nodeId: text, verdict: VerdictSummarySchema.optional(), entriesUsed: count, acceptedWrites: count,
+  history: InspectorSnapshotSchema.shape.history.pick({ rawTurns: true, summariesUsed: true }),
+  budget: z.strictObject({ capacity: count, used: count, unit: z.enum(['chars','tokens']), truncated: count, excluded: count,
+    reasons: z.array(text), legacy: z.boolean() }),
+  contextUsage: InspectorSnapshotSchema.shape.contextUsage,
+  front: z.strictObject({ waitMs: InspectorSnapshotSchema.shape.front.unwrap().shape.waitMs,
+    lanes: z.array(InspectorSnapshotSchema.shape.front.unwrap().shape.lanes.element.pick({ role: true, outcome: true, settledMs: true })) }).optional(),
+});
+export type PublicReceipt = z.infer<typeof PublicReceiptSchema>;
 export const InspectorQuerySchema = z.strictObject({ diff: text.optional() });
 export type InspectorQuery = z.infer<typeof InspectorQuerySchema>;
 export const InspectorResponseSchema = z.union([InspectorSnapshotSchema, InspectorDiffSchema]);
@@ -329,8 +349,10 @@ const globalEvent = <E extends string, D extends z.ZodType>(event: E, data: D) =
   event: z.literal(event), id: SseEventIdSchema.optional(), data,
 });
 export const GlobalStreamEventSchema = z.discriminatedUnion('event', [
-  globalEvent('jade', z.strictObject({ id: text, sender: text, threadId: text, seasonIndex: count, content: text })),
+  globalEvent('summary_updated', z.strictObject({ saveId: text, headNodeId: text })),
+  globalEvent('jade', z.strictObject({ saveId: text.optional(), id: text, sender: text, threadId: text, seasonIndex: count, content: text })),
   globalEvent('job_progress', z.strictObject({
+    warnings: z.array(text).optional(),
     jobId: text, status: z.enum(['pending', 'running', 'awaiting_commit', 'committed', 'failed', 'abandoned']),
     completed: count, total: count,
   })),
@@ -338,6 +360,26 @@ export const GlobalStreamEventSchema = z.discriminatedUnion('event', [
   globalEvent('state_updated', z.strictObject({ saveId: text, headNodeId: text, scene: SceneStateSchema })),
 ]);
 export type GlobalStreamEvent = z.infer<typeof GlobalStreamEventSchema>;
+
+export const PublicDynamicLoreSchema = DynamicLoreDraftSchema.pick({ title: true, category: true, region: true,
+  summary_compact: true, content_core: true, keys: true }).extend({ id: LoreIdSchema, keys: z.array(text) });
+export const DynamicLorePatchSchema = PublicDynamicLoreSchema.omit({ id: true, category: true, region: true })
+  .partial().refine(value => Object.keys(value).length > 0);
+export const PublicOverlayFieldSchema = OverlayFieldSchema.exclude(['persona_shift']);
+export const DynamicLoreListSchema = z.strictObject({
+  player:PlayerBookSchema.optional(),
+  entries: z.array(PublicDynamicLoreSchema), overlays: z.array(z.strictObject({ loreId: LoreIdSchema, title: text,
+    field: PublicOverlayFieldSchema, value: z.string(), sinceSeasonIndex: count })),
+});
+export const LoreScribeRunSchema = z.strictObject({ nodeId: text.optional() });
+export const LoreScribeReceiptSchema = z.strictObject({ taskId: text, nodeId: text });
+export type DynamicLorePatch = z.infer<typeof DynamicLorePatchSchema>;
+export type DynamicLoreList = z.infer<typeof DynamicLoreListSchema>;
+export type PublicDynamicLore = z.infer<typeof PublicDynamicLoreSchema>;
+export const ObsessionUpdateSchema = z.strictObject({
+  obsession: text, polarity: ObsessionPolaritySchema.optional(),
+});
+export type ObsessionUpdate = z.infer<typeof ObsessionUpdateSchema>;
 
 const id = z.strictObject({ id: text });
 const turnId = z.strictObject({ turnId: text });
@@ -347,6 +389,13 @@ const profileId = z.strictObject({ id: ProfileIdSchema });
 // Transport contracts only. A response on an SSE endpoint is one framed event, not a REST array.
 export const API_CONTRACTS = {
   'GET /api/health': { response: HealthResponseSchema },
+  'GET /api/diagnostics': { response: DiagnosticLogSchema },
+  'DELETE /api/diagnostics': { response: OkResponseSchema },
+  'GET /api/preset-packs': { response: PackAvailabilitySchema },
+  'GET /api/preset-packs/:packId': { params:z.strictObject({packId:PackIdSchema}),response:PromptPackSchema },
+  'GET /api/prompt-roles': {response:RoleTextSchema},
+  'GET /api/saves/:id/lens': {params:id,query:LensQuerySchema,response:LensViewSchema},
+  'POST /api/saves/:id/lens/preview': {params:id,body:LensPreviewSchema,response:LensViewSchema},
   'GET /api/settings/channels': { response: ChannelSettingsResponseSchema },
   'PUT /api/settings/channels': { body: ChannelSettingsRequestSchema, response: ChannelSettingsResponseSchema },
   'GET /api/settings/roles': { response: RoleSettingsResponseSchema },
@@ -392,13 +441,15 @@ export const API_CONTRACTS = {
   },
   'POST /api/turns/:turnId/abort': { params: turnId, response: OkResponseSchema },
   'POST /api/turns/:id/retry': { params: id, response: TurnCreateResponseSchema },
-  'POST /api/nodes/:nodeId/swipe': { params: nodeId, response: TurnStartResponseSchema },
+  'POST /api/saves/:id/memory-tasks/:taskId/retry': { params: id.extend({ taskId: text }), response: z.strictObject({ ok: z.literal(true) }) },
+  'POST /api/nodes/:nodeId/swipe': { params: nodeId, body: SwipeRequestSchema, response: TurnStartResponseSchema },
   'POST /api/nodes/:nodeId/select': { params: nodeId, response: OkResponseSchema },
   'POST /api/nodes/:nodeId/continue': { params: nodeId, response: TurnStartResponseSchema },
   'POST /api/nodes/:nodeId/edit': { params: nodeId, body: NodeEditRequestSchema, response: NodeEditResponseSchema },
   'POST /api/nodes/:nodeId/hide': { params: nodeId, body: NodeHideRequestSchema, response: OkResponseSchema },
   'POST /api/saves/:id/branches/switch': { params: id, body: BranchSwitchRequestSchema, response: BranchSwitchResponseSchema },
   'POST /api/saves/:id/checkpoints': { params: id, body: CheckpointCreateRequestSchema, response: OkResponseSchema },
+  'GET /api/nodes/:nodeId/receipt': { params: nodeId, response: PublicReceiptSchema },
   'GET /api/inspector/:turnId': { params: turnId, query: InspectorQuerySchema, response: InspectorResponseSchema },
   'POST /api/lore/search': { body: LoreSearchRequestSchema, response: LoreSearchResponseSchema },
   'GET /api/lore/:id': { params: z.strictObject({ id: LoreIdSchema }), response: LoreGetResponseSchema },
@@ -409,11 +460,28 @@ export const API_CONTRACTS = {
   'POST /api/saves/:id/crises/draw': { params: id, body: CrisisDrawSchema, response: CrisisDrawResultSchema },
   'PATCH /api/saves/:id/crises/config': { params: id, body: CrisisConfigPatchSchema, response: CrisisConfigSchema },
   'PATCH /api/saves/:id/crises/:crisisId': { params: id.extend({ crisisId: text }), body: CrisisPatchSchema, response: SaveCrisisSchema },
+  'GET /api/saves/:id/daily-summary-target': { params: id, query: DailySummaryQuerySchema.pick({ realDayKey: true, gameYear: true }), response: DailyTargetSchema },
   'GET /api/saves/:id/daily-summaries': { params: id, query: DailySummaryQuerySchema, response: z.array(DailySummarySchema) },
   'POST /api/saves/:id/daily-summaries': { params: id, body: DailySummaryGenerateSchema, response: DailySummarySchema },
   'POST /api/saves/:id/daily-summaries/generate': { params: id, body: DailySummaryGenerateSchema, response: DailySummarySchema },
   'PATCH /api/saves/:id/daily-summaries/:summaryId': { params: id.extend({ summaryId: text }), body: DailySummaryPatchSchema, response: DailySummarySchema },
-  'DELETE /api/saves/:id/daily-summaries/:summaryId': { params: id.extend({ summaryId: text }), response: z.strictObject({ ok: z.literal(true) }) },
+  'DELETE /api/saves/:id/daily-summaries/:summaryId': { params: id.extend({ summaryId: text }), body: RevisionGuardSchema, response: z.strictObject({ ok: z.literal(true) }) },
+  'GET /api/saves/:id/presets': { params: id, response: PresetViewSchema },
+  'PATCH /api/saves/:id/presets': { params: id, body: PresetPatchSchema, response: PresetViewSchema },
+  'PUT /api/saves/:id/npc-patches/:npcId': { params: id.extend({ npcId: text }), body: NpcPatchEditSchema, response: PresetViewSchema },
+  'GET /api/saves/:id/cast-memory': { params: id, response: CastMemorySchema },
+  'GET /api/saves/:id/codex': { params: id, query: CodexQuerySchema, response: CodexListSchema },
+  'GET /api/saves/:id/codex/:loreId': { params: id.extend({ loreId: LoreIdSchema }), query: CodexDetailQuerySchema, response: CodexDetailSchema },
+  'GET /api/saves/:id/dynamic-lore': { params: id, response: DynamicLoreListSchema },
+  'POST /api/saves/:id/player-lore/compile': {params:id,body:PlayerBookGuardSchema,response:PlayerBookSchema},
+  'PATCH /api/saves/:id/player-lore': {params:id,body:PlayerBookPatchSchema,response:PlayerBookSchema},
+  'PATCH /api/saves/:id/dynamic-lore/:loreId': { params: id.extend({ loreId: LoreIdSchema }), body: DynamicLorePatchSchema, response: OkResponseSchema },
+  'DELETE /api/saves/:id/dynamic-lore/:loreId': { params: id.extend({ loreId: LoreIdSchema }), response: OkResponseSchema },
+  'POST /api/saves/:id/lore-scribe/run': { params: id, body: LoreScribeRunSchema, response: LoreScribeReceiptSchema },
+  'PATCH /api/saves/:id/obsession': { params: id, body: ObsessionUpdateSchema, response: OkResponseSchema },
+  'GET /api/saves/:id/memory-tasks': { params: id, response: MemoryQueueSchema },
+  'GET /api/saves/:id/daily-summaries/:summaryId/versions': { params: id.extend({ summaryId: text }), response: z.array(DailyVersionSchema) },
+  'POST /api/saves/:id/daily-summaries/:summaryId/restore': { params: id.extend({ summaryId: text }), body: DailyRestoreSchema, response: DailySummarySchema },
   'GET /api/saves/:id/context-management': { params: id, response: ContextManagementSchema },
   'PATCH /api/saves/:id/context-management': { params: id, body: ContextPreferencePatchSchema, response: ContextManagementSchema },
   'GET /api/saves/:id/year/status': { params: id, response: YearStatusSchema },

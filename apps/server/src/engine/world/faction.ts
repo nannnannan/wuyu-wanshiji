@@ -1,3 +1,4 @@
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { SeasonStepContext } from '../contracts/index.ts';
 import { directivesFor, isPerson, jsonPart, macroProposal, namecard, reportParts, scopeRef, scopedCards, unique } from './season-data.ts';
@@ -24,7 +25,7 @@ export function runFaction(rt: SeasonRuntime, input: SeasonStepContext, stepId: 
     .map(({ a, b, stage }) => ({ a, b, stage }));
   const directives = directivesFor(input, scope);
   return macroProposal(rt, input, stepId, 'macro.faction', scope, id,
-    '【势力总管】只处理本势力事务、成员职位和本势力正当的领地归属提案。成员只见表层名片和职位。',
+    WORLD_PROMPTS['macro.faction'],
     { scope: new Set([scope, node.parent!]), lore: new Set([id, ...inner.map(({ id }) => id),
       ...cards.flatMap(({ refs }) => refs.filter((ref) => ref.kind === 'lore').map(({ id }) => id))]),
     secret: new Set(inner.map(({ id }) => id)), entity: members }, [

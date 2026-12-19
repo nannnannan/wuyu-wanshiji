@@ -1,11 +1,11 @@
 import {
   CURATED_STARTER_LOCATIONS, MORTAL_REGIONS, OPENING_RANDOM_POOL, OPENING_REGIONS_META, OpeningHeroineOptionSchema,
   OpeningOptionsResponseSchema, PATH_TENDENCY_OPTIONS, ROLE_POSITION_PRESETS, SAMPLE_OBSESSIONS,
-  resolvePathLabel, resolveRoleLabel,
+  publicPlayerDetail, resolvePathLabel, resolveRoleLabel,
 } from '@wuyu/shared';
 import type {
   CharacterDraft, CuratedStarterLocationSeed, FeaturedOpeningNpc, MortalRegion, OpeningHeroineOption,
-  OpeningOptionsResponse, PathTendency, PublicLoreEntry, RolePosition, StarterLocationOption,
+  OpeningOptionsResponse, PathTendency, PlayerBackground, PublicLoreEntry, RolePosition, StarterLocationOption,
 } from '@wuyu/shared';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { getPublicLore, parsePersona, slicePersonaDynamic, slicePersonaStatic } from '../lore/read/index.ts';
@@ -341,7 +341,7 @@ const KNOWN_MALE_CORE_IDS = new Set([
  * Strict Stage-1 public anti-spoiler / anti-early-intimacy filter.
  * Rejects any clause referencing future romance stages, second-person intimacy, or hidden backface identities.
  */
-const STAGE_SPOILER_HOOK_RE = /你|彼此|心上人|意中人|情敌|吃醋|飞醋|醋意|合葬|新婚|求娶|求偶|道侣|定情|倾心(?![阙阁])|心悦|怀里|被角|内袖|枕边|同睡|双修|偷亲|夫君|娘子|贤婿|护夫|假道侣|共乘|十指相扣|动情|动心|爱上|暗恋|偏宠|春宵|圆房|实为|实则|实乃|殊不知|无人知晓|全然不知|背地|私下|暗中|掉马|伪装|假装|背着|入夜|更深夜|三更换|蒙面|地下赌坊|暗卫|细作|密探|杀手|刺杀|夺舍|反噬|秘案|秘密|秘图|第二阶段|第三阶段|唯独|唯有|只对|只肯|只将|独留|偷偷|偷记|偷描|偷写|偷穿|偷塞|偷留|偷喝|颈窝|耳尖后颈|锁骨|蹭饭|蹭你|死敌|前世|上世|失忆/u;
+export const STAGE_SPOILER_HOOK_RE = /你|彼此|心上人|意中人|情敌|吃醋|飞醋|醋意|合葬|新婚|求娶|求偶|道侣|定情|倾心(?![阙阁])|心悦|怀里|被角|内袖|枕边|同睡|双修|偷亲|夫君|娘子|贤婿|护夫|假道侣|共乘|十指相扣|动情|动心|爱上|暗恋|偏宠|春宵|圆房|实为|实则|实乃|殊不知|无人知晓|全然不知|背地|私下|暗中|掉马|伪装|假装|背着|入夜|更深夜|三更换|蒙面|地下赌坊|暗卫|细作|密探|杀手|刺杀|夺舍|反噬|秘案|秘密|秘图|第二阶段|第三阶段|唯独|唯有|只对|只肯|只将|独留|偷偷|偷记|偷描|偷写|偷穿|偷塞|偷留|偷喝|颈窝|耳尖后颈|锁骨|蹭饭|蹭你|死敌|前世|上世|失忆/u;
 
 const STAGE_SPOILER_DIALOGUE_RE = /心上人|意中人|情敌|吃醋|飞醋|合葬|新婚|求娶|求偶|道侣|定情|怀里|被角|同睡|双修|偷亲|夫君|娘子|贤婿|假道侣|春宵|圆房|第二阶段|第三阶段/u;
 
@@ -873,19 +873,37 @@ function locationSceneSentence(
   };
 }
 
-function roleAndPathParagraph(input: {
+// Only use a short, self-contained detail in local prose. Never turn a free-form backstory
+// or a quoted example of the player's voice into an action or a dialogue segment.
+function openingDetail(raw?: string): string {
+  const value = publicPlayerDetail(raw).split(/[。！？；]/u, 1)[0]?.trim();
+  if (!value || value.length > 80 || [...value].length > 40 || /[「」“”]|^(?:我|你|玩家|主角)/u.test(value)
+    || OPENING_BANNED_PHRASES.some(phrase => value.includes(phrase))) return '';
+  return sanitizeInlineField(value);
+}
+
+function firstDetail(values?: readonly string[]): string {
+  for (const value of values ?? []) {
+    const detail = openingDetail(value);
+    if (detail) return detail;
+  }
+  return '';
+}
+
+function roleAndPathParagraph(input: PlayerBackground & {
   name: string;
   region: MortalRegion;
   locationTitle: string;
   obsession: string;
-  pastLifeRefs: readonly string[];
   rolePosition: RolePosition;
   roleLabel: string;
   pathTendency: PathTendency;
 }): string {
-  const { name, region, locationTitle, obsession, pastLifeRefs, rolePosition, roleLabel, pathTendency } = input;
-  const cleanName = sanitizeInlineField(name);
-  const cleanObsession = sanitizeInlineField(obsession);
+  const { name, region, locationTitle, obsession, persona, rolePosition, roleLabel, pathTendency } = input;
+  const cleanName = sanitizeInlineField(publicPlayerDetail(name) || '旅人');
+  const cleanObsession = sanitizeInlineField(publicPlayerDetail(obsession));
+  const past = firstDetail(input.pastLifeRefs);
+  const talent = firstDetail(input.talents);
 
   const regionSectFlavor: Readonly<Record<MortalRegion, string>> = {
     dongcang: '外山与书院往来最重礼数，袖口新浆的青布衣角还带着晨课松墨香',
@@ -906,7 +924,7 @@ function roleAndPathParagraph(input: {
       roleBeat = `${cleanName}身为炼气初期的残脉守器传人，怀里贴身收着油布细细裹好的旧门遗物。老辈留下的名声早已不显，你循着旧日线索踏入${locationTitle}，只盼在市井烟火里稳稳护住这一脉手艺与故约。`;
       break;
     case 'reincarnated': {
-      const echo = pastLifeRefs.length ? `识海深处偶有「${sanitizeInlineField(pastLifeRefs[0]!)}」的一缕残响掠过` : '前尘往事多已随忘川雾散，唯在踏上石阶时生出一丝温热的熟稔感';
+      const echo = past ? `识海深处偶有「${past}」的一缕残响掠过` : '前尘往事多已随忘川雾散，唯在踏上石阶时生出一丝温热的熟稔感';
       roleBeat = `${cleanName}是重渡人间未久的轮回转世客，此世方入炼气初期。${echo}，如今立在${locationTitle}的晨风里，旧岁因果不急追索，今生步履皆待从头写起。`;
       break;
     }
@@ -928,7 +946,22 @@ function roleAndPathParagraph(input: {
       break;
   }
 
-  return roleBeat + pathBeat;
+  const alias = openingDetail(persona?.alias);
+  const appearance = openingDetail(persona?.appearance);
+  const artifact = openingDetail(persona?.artifact);
+  const aim = openingDetail(persona?.aim);
+  const origin = openingDetail(persona?.origin);
+  const root = openingDetail(persona?.spiritRoot);
+  const detail = alias && alias !== cleanName ? `除了本名，你还惯用「${alias}」这个称呼。`
+    : appearance ? `晨光里，${appearance}。`
+    : artifact ? `一路随身带着的，还有${artifact}。`
+    : aim ? `眼下最要紧的事，是${aim}。`
+    : origin ? `说起你的来处，还得从「${origin}」说起。`
+    : root ? `单看衣着，倒看不出你有「${root}」的资质。` : '';
+  const gift = talent ? `你有「${talent}」的天分。` : '';
+  const echo = past && rolePosition !== 'reincarnated' ? `前尘只余一线回声，依稀是「${past}」。` : '';
+  const remaining = past && rolePosition === 'reincarnated' ? 1 : 2;
+  return roleBeat + [detail, gift, echo].filter(Boolean).slice(0, remaining).join('') + pathBeat;
 }
 
 function publicStageOnePresence(world: ReadonlyDb, locationId: string | null, seed: CuratedStarterLocationSeed): string {
@@ -1055,11 +1088,10 @@ export function buildSuggestedReplies(input: {
   ];
 }
 
-export interface CuratedOpeningInput {
+export interface CuratedOpeningInput extends PlayerBackground {
   readonly name: string;
   readonly originRegion: MortalRegion;
   readonly obsession: string;
-  readonly pastLifeRefs?: readonly string[] | undefined;
   readonly rolePosition?: RolePosition | undefined;
   readonly customRoleLabel?: string | undefined;
   readonly pathTendency?: PathTendency | undefined;
@@ -1082,7 +1114,7 @@ export interface ComposedOpening {
 export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningInput): ComposedOpening {
   const rolePosition: RolePosition = input.rolePosition ?? 'wandering_folk';
   const pathTendency: PathTendency = input.pathTendency ?? 'zhongli';
-  const roleLabel = resolveRoleLabel(rolePosition, input.customRoleLabel);
+  const roleLabel = resolveRoleLabel(rolePosition, publicPlayerDetail(input.customRoleLabel));
   const pathLabel = resolvePathLabel(pathTendency);
   const seed = findCuratedSeed(input.originRegion, input.locationId);
   const entry = input.locationId ? getPublicLore(world, input.locationId) : undefined;
@@ -1098,7 +1130,7 @@ export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningIn
     region: input.originRegion,
     locationTitle,
     obsession: input.obsession,
-    pastLifeRefs: input.pastLifeRefs ?? [],
+    persona: input.persona, talents: input.talents, pastLifeRefs: input.pastLifeRefs,
     rolePosition,
     roleLabel,
     pathTendency,
@@ -1120,7 +1152,7 @@ export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningIn
     rolePosition,
     roleLabel,
     locationTitle,
-    obsession: input.obsession,
+    obsession: publicPlayerDetail(input.obsession),
     heroine: input.heroine,
   });
 

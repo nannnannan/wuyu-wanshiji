@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Archive as Box, Check, ChevronRight, Feather, FilePlus2, Pin, Search, Sparkles, Trash2, VolumeX } from 'lucide-react';
 import type { DailySummary, DailySummaryGenerate, YearStatus } from '@wuyu/shared';
-import { DailySummaryGenerateSchema } from '@wuyu/shared';
+import { DailySummaryGenerateSchema, DEFAULT_NARRATIVE_PRESET, PRESET_LABELS } from '@wuyu/shared';
 import { failureText, seasonNames } from '../ui/index.ts';
-import type { Archive } from './useArchive.ts';
-import { dayChanges, dayForm, exclusion, filterDays, methods, summaryKinds, type DayForm, type SummaryFilter } from './memory.ts';
+import { useArchiveDraft, useRead, type Archive } from './useArchive.ts';
+import { dayChanges, dayForm, exclusion, filterDays, methods, summaryKinds, type SummaryFilter } from './memory.ts';
+import { MarkedText, Versions } from './Versions.tsx';
 import { Empty, Split, type EditGuard } from './Workbench.tsx';
 
 type Props = {archive:Archive;guard:EditGuard;status:YearStatus|undefined};
@@ -13,17 +14,26 @@ const draftKey = 'generate';
 function Generate({archive,guard,status,choose}:Props & {choose:(id:string)=>void}) {
   const {rows,management} = archive.journal.data!;
   const [mode,setMode]=useState(management.preferences.summaryMode);
+  const [granularity,setGranularity]=useState((management.preset ?? DEFAULT_NARRATIVE_PRESET).summary.granularity);
   const [day,setDay]=useState('');
   const [year,setYear]=useState('');
   const [overwrite,setOverwrite]=useState(false);
-  const current=rows.find(s=>s.realDayKey===(day||status?.realDayKey) && s.gameYear===(year ? Number(year) : status?.year));
+  const lookup=useCallback((signal:AbortSignal)=>archive.api.target(day,signal),[archive.api,day]);
+  const target=useRead(day&&!year?archive.key+'/'+day:'',lookup);
+  const gameYear=year?Number(year):day?target.data?.gameYear:status?.year;
+  const realDayKey=day||status?.realDayKey;
+  const current=rows.find(s=>s.realDayKey===realDayKey && s.gameYear===gameYear);
   const manual=current?.editedByUser ?? false;
   const custom=!!(day||year);
   function generate(e:FormEvent) {
     e.preventDefault();
-    const input:DailySummaryGenerate={mode,...(day?{realDayKey:day}:{}),...(year?{gameYear:Number(year)}:{})};
+    if(!gameYear || !realDayKey || target.loading)return;
+    const input:DailySummaryGenerate & {expectedHeadNodeId:string;expectedRevision:number}={
+      mode,granularity,realDayKey,gameYear,expectedHeadNodeId:archive.head,expectedRevision:current?.revision ?? 0,
+      ...(current?{expectedSummaryId:current.id}:{}),
+    };
     if(manual && overwrite && current) {
-      if(!window.confirm('确认用新日录覆盖《'+current.title+'》的手稿？此操作无法撤销。'))return;
+      if(!window.confirm('确认用新日录覆盖《'+current.title+'》的手稿？旧稿会存入最近三版。'))return;
       // Bind a destructive overwrite to the exact day and year the player confirmed, even across 04:00.
       Object.assign(input,{realDayKey:current.realDayKey,gameYear:current.gameYear,overwriteEdited:true});
     }
@@ -31,12 +41,11 @@ function Generate({archive,guard,status,choose}:Props & {choose:(id:string)=>voi
       archive.notify({error:true,text:'请核对现实日期和游戏年份。'});
       return;
     }
-    void archive.run(mode==='llm'?'主笔正在精炼日录':'正在整理日录',async(api,signal)=>{
-      if(current && input.overwriteEdited)await api.checkDay(current,signal);
+    void archive.run(mode==='llm'?'记忆压实正在精炼日录':'正在整理日录',async(api,signal)=>{
       const saved=await api.generate(input,signal);
       if(!signal.aborted){guard.dirty(false);choose(saved.id);}
       return saved.editedByUser?'已保留亲笔修订。':mode==='llm' && saved.generationMode!=='llm'
-        ? '模型未返回可用结果，已保留离线稿。' : '已整理《'+saved.title+'》。';
+        ? saved.refinementReason ?? '本次没有精炼，已保留离线稿。' : '已整理《'+saved.title+'》。';
     });
   }
   return <form className="folio-form" onSubmit={generate}>
@@ -52,6 +61,14 @@ function Generate({archive,guard,status,choose}:Props & {choose:(id:string)=>voi
         </div>
         <p className="folio-note">{mode==='llm'?'先保存离线稿，再调用记忆整理模型，可能产生费用。精炼失败时保留离线稿。':'只整理已有的公开记事，不调用模型。'}</p>
       </fieldset>
+      <fieldset>
+        <legend>本次粒度</legend>
+        <div className="folio-picks">
+          {(['compact','detailed'] as const).map(k=><button type="button" key={k} aria-pressed={granularity===k}
+            onClick={()=>setGranularity(k)}>{PRESET_LABELS.granularity[k]}</button>)}
+        </div>
+        <p className="folio-note">只对本次整理生效。重要账目以原文为准。</p>
+      </fieldset>
       <div className="folio-grid">
         <label>现实日期<input className="field" aria-label="日录日期" type="date" value={day}
           onChange={e=>{setDay(e.target.value);setOverwrite(false);}}/></label>
@@ -59,22 +76,28 @@ function Generate({archive,guard,status,choose}:Props & {choose:(id:string)=>voi
           placeholder={status?'当前 · 第 '+status.year+' 年':'当前年份'} onChange={e=>{setYear(e.target.value);setOverwrite(false);}}/></label>
       </div>
       <p className="folio-note">两项留空，整理存档的今天。只选日期时，取当天最后一段所在的年份。{status && '切日按 '+status.tz+' 每天 '+String(status.dayBoundaryHour).padStart(2,'0')+':00。'}</p>
+      {day&&!year && <p className="folio-note">{target.loading?'正在核对年份…':target.error ??
+        (target.data?'已匹配第 '+target.data.gameYear+' 年。':'')}</p>}
       {manual && <label className="folio-check warning"><input type="checkbox" checked={overwrite} onChange={e=>setOverwrite(e.target.checked)}/>
         已有亲笔修订，允许重新生成并覆盖手稿</label>}
       <div className="folio-buttons">
         {current && <button type="button" className="quiet" onClick={()=>choose(current.id)}>查看原卷</button>}
-        <button type="submit" className="primary" disabled={manual && !overwrite}><Feather size={17}/>{custom?'整理所选日期':'整理今日'}</button>
+        <button type="submit" className="primary" disabled={!gameYear || !realDayKey || target.loading || (manual && !overwrite)}><Feather size={17}/>{custom?'整理所选日期':'整理今日'}</button>
       </div>
     </fieldset>
   </form>;
 }
 
 function Editor({archive,guard,day,afterDelete}:Pick<Props,'archive'|'guard'> & {day:DailySummary;afterDelete:()=>void}) {
-  const [form,setForm]=useState(()=>dayForm(day));
-  const [priority,setPriority]=useState(String(day.priority));
   const original=dayForm(day);
-  const hasChanges=(Object.keys(original) as (keyof DayForm)[]).some(k=>form[k]!==day[k]) || priority!==String(day.priority);
-  useEffect(()=>{guard.dirty(hasChanges);},[hasChanges,guard.dirty]);
+  const local=useArchiveDraft(archive,guard,day.id,day.revision,{...original,priorityText:String(day.priority)});
+  const {draft:form,setDraft:setForm,dirty:hasChanges}=local;
+  const priority=form.priorityText;
+  const match=archive.comparison?.rows.find(s=>s.id===day.id);
+  const remote=match ?? (archive.latest?.summary?.id===day.id?archive.latest.summary:undefined)
+    ?? (local.restored!==undefined && local.restored!==day.revision ? day : undefined);
+  const stamp={expectedRevision:local.version,expectedHeadNodeId:archive.head};
+  const tooLong=[...form.title].length>120;
   const context=archive.journal.data!.management;
   const state=exclusion(day,context.preferences,context.preview.dailySummaries);
   function save(e:FormEvent) {
@@ -82,9 +105,8 @@ function Editor({archive,guard,day,afterDelete}:Pick<Props,'archive'|'guard'> & 
     try {
       const patch=dayChanges(day,{...form,priority:Number(priority)});
       void archive.run('正在保存日录', async(api,signal)=>{
-        await api.checkDay(day,signal);
-        await api.edit(day.id,patch,signal);
-        if(!signal.aborted) guard.dirty(false);
+        await api.edit(day.id,{...patch,...stamp},signal);
+        if(!signal.aborted)local.done();
         return '日录已保存。';
       });
     } catch(error) {archive.notify({text:failureText(error),error:true});}
@@ -92,10 +114,16 @@ function Editor({archive,guard,day,afterDelete}:Pick<Props,'archive'|'guard'> & 
   function remove() {
     if(!window.confirm('删除《'+day.title+'》？继承这篇日录的分支也会失去此卷。对话和修为仍会保留。'))return;
     void archive.run('正在删除日录',async(api,signal)=>{
-      await api.checkDay(day,signal);
-      await api.remove(day.id,signal);
-      if(!signal.aborted){guard.dirty(false);afterDelete();}
+      await api.remove(day.id,stamp,signal);
+      if(!signal.aborted){local.done();afterDelete();}
       return '日录已删除。';
+    });
+  }
+  function pendingAction(action:'merge'|'ignore') {
+    if(action==='ignore' && !window.confirm('保留原手稿并忽略这批新增经历？原始对话仍会保留。'))return;
+    void archive.run('正在处理新增经历',async(api,signal)=>{
+      await api.edit(day.id,{...stamp,pendingAction:action},signal);
+      return action==='merge'?'已追加到手稿末尾。':'已忽略这批经历。';
     });
   }
   const traces = [
@@ -103,34 +131,55 @@ function Editor({archive,guard,day,afterDelete}:Pick<Props,'archive'|'guard'> & 
   ] as const;
   return <form className="folio-form" onSubmit={save}>
     <header className="folio-heading">
-      <small>第 {day.gameYear} 年{seasonNames[day.season]} · {day.realDayKey} · {day.sourceTurnCount} 回</small>
+      <small>第 {day.gameYear} 年{day.seasonKnown===false?'（季节未记）':seasonNames[day.season]} · {day.realDayKey} · {day.sourceTurnCount} 回</small>
       <div className="folio-state"><span>{methods[day.generationMode]}</span><span>{state}</span>
-        {day.pinned && <span>置顶</span>}{hasChanges && <b>尚未保存</b>}</div>
+        <span>第 {local.version} 版</span>{day.pinned && <span>置顶</span>}{hasChanges && <b>尚未保存</b>}</div>
     </header>
+    {local.storageError && hasChanges && <p role="alert" className="warning">浏览器无法暂存，请在关闭前复制或保存。</p>}
+    {day.staleReason && <p role="status" className="warning">{day.staleReason} 本卷暂停带入对话。</p>}
+    {day.refinementReason && <p className="folio-note">{day.refinementReason}</p>}
+    {remote && <section className="source-lines" aria-label="服务端版本">
+      <h4>服务端第 {remote.revision} 版 · {remote.title}</h4><MarkedText text={remote.summaryText}/>
+      <p>优先级 {remote.priority} · {remote.pinned?'已置顶':'未置顶'} · {remote.archived?'已归档':remote.includedInContext?'可取用':'已静音'}</p>
+      {remote.revision!==local.version && <button className="secondary" type="button" onClick={()=>local.accept(remote.revision)}>以此版为底继续编辑</button>}
+    </section>}
+    {archive.comparison && !match && <p className="warning">服务端已无此卷。你仍可复制下方草稿。</p>}
+    {day.pendingAuto && <section className="source-lines">
+      <h4>{day.pendingAuto.sourceTurnCount?'有 '+day.pendingAuto.sourceTurnCount+' 回经历待合并':'有新增记事待合并'}</h4>
+      <MarkedText text={day.pendingAuto.text}/>
+      <div className="folio-buttons">
+        <button type="button" className="quiet" disabled={archive.blocked||hasChanges} onClick={()=>pendingAction('ignore')}>忽略</button>
+        <button type="button" className="secondary" disabled={archive.blocked||hasChanges}
+          onClick={()=>pendingAction('merge')}>追加到手稿</button>
+      </div>
+    </section>}
     <fieldset className="folio-fields" disabled={archive.blocked || archive.journal.loading}>
-      <input className="field day-title" value={form.title} maxLength={120} required aria-label="日录标题"
+      <input className="field day-title" value={form.title} required aria-label="日录标题"
         onChange={e=>setForm({...form,title:e.target.value})}/>
-      <label>日录正文 <small className="folio-count">{form.summaryText.length} / 6000</small>
-        <textarea className="field day-body" aria-label="日录正文" rows={7} value={form.summaryText} required maxLength={6000}
+      <label>日录正文 <small className="folio-count">{[...form.summaryText].length} 字</small>
+        <textarea className="field day-body" aria-label="日录正文" rows={13} value={form.summaryText} required
           onChange={e=>setForm({...form,summaryText:e.target.value})}/></label>
+      <MarkedText text={form.summaryText} onlyCuts/>
+      {tooLong && <p role="alert" className="warning">标题最多 120 字。</p>}
       <div className="folio-markers">
         <label className="folio-check"><input type="checkbox" checked={form.pinned} onChange={e=>setForm({...form,pinned:e.target.checked})}/><Pin size={15}/>置顶</label>
         <label className="folio-check"><input type="checkbox" checked={!form.includedInContext} onChange={e=>setForm({...form,includedInContext:!e.target.checked})}/><VolumeX size={15}/>静音</label>
         <label className="folio-check"><input type="checkbox" checked={form.archived} onChange={e=>setForm({...form,archived:e.target.checked})}/><Box size={15}/>归档</label>
         <label className="folio-priority">优先级<input className="field" type="number" value={priority} min={0} max={100} required
-          onChange={e=>setPriority(e.target.value)}/></label>
+          onChange={e=>setForm({...form,priorityText:e.target.value})}/></label>
       </div>
       <p className="folio-note">静音或归档的日录不会带入新回合。修改此卷也会影响继承它的分支。</p>
       <div className="folio-buttons">
         <button type="button" className="quiet remove-day" onClick={remove}><Trash2 size={16}/>删除</button>
-        {hasChanges && <button type="button" className="quiet" onClick={()=>{setForm(original);setPriority(String(day.priority));}}>还原</button>}
-        <button type="submit" className="primary" disabled={!hasChanges}><Check size={17}/>保存日录</button>
+        {hasChanges && <button type="button" className="quiet" onClick={()=>{setForm({...original,priorityText:String(day.priority)});}}>还原</button>}
+        <button type="submit" className="primary" disabled={!hasChanges || tooLong || (!!remote && remote.revision!==local.version) || (!!archive.comparison&&!match)}><Check size={17}/>保存日录</button>
       </div>
     </fieldset>
+    <Versions archive={archive} day={day} dirty={hasChanges}/>
     {traces.some(([,items])=>items.length>0) && <details className="source-lines">
       <summary>整理依据 · {day.sourceNodeIds.length} 段记录</summary>
       {traces.map(([title,items])=>items.length>0 && <section key={title}><h4>{title}</h4>
-        {items.map((line,i)=><p key={i}>{line}</p>)}</section>)}
+        {items.map((line,i)=><MarkedText key={i} text={line}/>)}</section>)}
     </details>}
   </form>;
 }
@@ -139,7 +188,9 @@ export function Journal({archive,guard,status}:Props) {
   const {rows,management}=archive.journal.data!;
   const [filter,setFilter]=useState<SummaryFilter>('all');
   const [query,setQuery]=useState('');
-  const [selected,setSelected]=useState('');
+  const selectionKey='wuyu.journal.selection.'+JSON.stringify([archive.saveId,archive.head]);
+  const [selected,setSelected]=useState(()=>{try{return sessionStorage.getItem(selectionKey)??'';}catch{return '';}});
+  useEffect(()=>{try{sessionStorage.setItem(selectionKey,selected);}catch{/* Tab storage is optional. */}},[selectionKey,selected]);
   const [limit,setLimit]=useState(50);
   const [detail,show]=useState(!rows.length);
   const matches=useMemo(()=>filterDays(rows,filter,query),[rows,filter,query]);
@@ -147,6 +198,7 @@ export function Journal({archive,guard,status}:Props) {
   function choose(id:string) {
     if(!guard.leave())return;
     archive.notify(undefined);
+    archive.clearComparison();
     setSelected(id);
     show(true);
   }
@@ -170,7 +222,7 @@ export function Journal({archive,guard,status}:Props) {
         : matches.slice(0,limit).map(s=><button key={s.id} aria-pressed={day?.id===s.id} onClick={()=>{if(day?.id!==s.id)choose(s.id);else show(true);}}>
           <small>第 {s.gameYear} 年 · {s.realDayKey}</small>
           <strong>{s.pinned && <Pin size={14}/>}{s.title}</strong>
-          <small>{s.sourceTurnCount} 回 · {exclusion(s,management.preferences,management.preview.dailySummaries)}</small><ChevronRight size={16}/>
+          <small>{s.pendingAuto?'待合并 · ':''}{s.sourceTurnCount} 回 · {exclusion(s,management.preferences,management.preview.dailySummaries)}</small><ChevronRight size={16}/>
         </button>)}
       {matches.length>limit && <button className="quiet" onClick={()=>setLimit(n=>n+50)}>载入更早的日录</button>}
     </div>

@@ -6,6 +6,7 @@ import type { EngineClock, Extractor, SeasonPlugin, StoryEngine } from '../../en
 import { createWorldReranker, createWorldVectorRecall } from '../../engine/gateway/index.ts';
 import { readRouterSettings } from '../../infra/config.ts';
 import { resolveDataDirectory } from '../../infra/paths/index.ts';
+import { createDiagnostics } from '../../infra/diagnostics/index.ts';
 import { CapsStore, ModelRouter } from '../../infra/router/index.ts';
 import type { ModelFetch } from '../../infra/router/index.ts';
 import { createApp } from '../app/index.ts';
@@ -94,6 +95,7 @@ function storyError(error: unknown): ErrorCode | undefined {
 
 export function createRuntime(options: RuntimeOptions = {}) {
   const local = openLocalRuntime(options);
+  const diagnostics = createDiagnostics(local.dataDirectory);
   const { world, dataDirectory, router, heartbeatMs, lifetime, dev, vector, vectorTimeoutMs, reranker, rerankTimeoutMs, events } = local;
   let engine: StoryEngine | undefined;
   let unsubscribe: (() => void) | undefined;
@@ -101,16 +103,16 @@ export function createRuntime(options: RuntimeOptions = {}) {
     if (lifetime.signal.aborted) return;
     lifetime.abort();
     unsubscribe?.();
-    try { engine?.close(); } finally { world.close(); }
+    try { engine?.close(); } finally { diagnostics.close(); world.close(); }
   }
   try {
-    const story = createEngine({ world, dataDirectory, router, heartbeatMs, vector, vectorTimeoutMs, reranker, rerankTimeoutMs,
+    const story = createEngine({ world, dataDirectory, router, heartbeatMs, vector, vectorTimeoutMs, reranker, rerankTimeoutMs, report: diagnostics.record,
       ...(options.clock ? { clock: options.clock } : {}), ...(options.timeZone ? { timeZone: options.timeZone } : {}),
       ...(options.extractor ? { extractor: options.extractor } : {}), ...(options.seasonPlugin ? { seasonPlugin: options.seasonPlugin } : {}),
     });
     engine = story;
     unsubscribe = story.subscribeEvents(events.publish);
-    const app = createApp({ world, dataDirectory, router, signal: lifetime.signal, story, dev, storyError,
+    const app = createApp({ world, dataDirectory, router, signal: lifetime.signal, story, dev, storyError, diagnostics,
       turnStream: createTurnStream(story, lifetime.signal), globalStream: events.stream });
     return { app, engine: story, close };
   } catch (error) {

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { assembleContext } from '../../context/index.ts';
 import { hashContext } from '../../context/inspector/index.ts';
 import { backgroundPart as part, backgroundWindow, loreRef } from '../../context/layout/index.ts';
+import { COMPANION_PROMPTS } from '../../context/profiles/index.ts';
 import { SelfSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { JadeDraft, JadeMessage } from '../../domain/memory/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
@@ -37,9 +38,9 @@ export const CompanionTaskInput = z.strictObject({ npcId: z.string().min(1), thr
 export function createCompanions(ports: CompanionPorts) {
   type Session = { id: number; season: number; seenAt: number };
   const online = new Map<string, Session>();
-  function emit(rows: JadeMessage[]) {
+  function emit(saveId: string, rows: JadeMessage[]) {
     for (const { id, sender, threadId, seasonIndex, content } of rows) {
-      ports.emit({ event: 'jade', data: { id, sender, threadId, seasonIndex, content } });
+      ports.emit({ event: 'jade', data: { saveId, id, sender, threadId, seasonIndex, content } });
     }
     return rows.map(({ id }) => id);
   }
@@ -47,7 +48,7 @@ export function createCompanions(ports: CompanionPorts) {
     const store = ports.store(saveId);
     const row = { id: store.beginPresence(), season: store.state().clock.seasonIndex, seenAt: ports.clock.now() };
     online.set(saveId, row);
-    emit(store.deliver());
+    emit(saveId, store.deliver());
     return row;
   }
   function isOnline(saveId: string) {
@@ -66,14 +67,14 @@ export function createCompanions(ports: CompanionPorts) {
     const store = ports.store(saveId);
     const now = ports.clock.now();
     if (store.state().clock.seasonIndex !== session.season) {
-      const delivered = emit(store.updatePresence(session.id, 0, true));
+      const delivered = emit(saveId, store.updatePresence(session.id, 0, true));
       online.delete(saveId);
       return { delivered, ...(end ? {} : { sessionId: start(saveId).id }) };
     }
     const elapsed = now - session.seenAt;
     const eligible = elapsed >= 0 && elapsed <= maxHeartbeatGapMs ? elapsed : 0;
     session.seenAt = Math.max(now, session.seenAt);
-    const delivered = emit(store.updatePresence(session.id, eligible, end));
+    const delivered = emit(saveId, store.updatePresence(session.id, eligible, end));
     if (end) online.delete(saveId);
     return { delivered, sessionId: session.id };
   }
@@ -94,11 +95,12 @@ export function createCompanions(ports: CompanionPorts) {
     const sharedBonds = bonds.filter(({ a, b }) => (owner(a) && b === 'player') || (owner(b) && a === 'player'));
     const refs = [...sharedBonds.map(({ id }) => 'bond:' + id), ...thread.map(({ id }) => 'jade:' + id)];
     const messages = backgroundWindow('npc_companion', id,
-      '【道友传音】只以本人身份写一封给玩家的自然传音。只用共同经历和本人所在地已经抵达的新闻，不代替玩家作答，不泄露硬密辛。',
+      COMPANION_PROMPTS.npc_companion,
       { entity: new Set([id]), lore: new Set(loreId ? [loreId] : []), secret: new Set(loreId ? [loreId] : []), memory: new Set(refs),
         episodeOwners: new Set([id]), scope: new Set(location ? [location] : []) }, [
         part('actor_full_card', '【本人 ' + id + '】' + actor.name + '\n' + (loreId && card ? deps.lore.publicBody(loreId) ?? '' : '')
           + (inner ? '\n本人里层：\n' + inner.body : ''), [own, ...privateRefs], true),
+        ...(evidence.stage ? [part('shared_experiences', '与玩家的当前关系阶段：' + evidence.stage, [own])] : []),
         ...(memory.episodes ?? []).filter((row) => owner(row.owner)).map(({ text, nodeId }, i) =>
           part('shared_experiences', text, [{ kind: 'episode', id: (nodeId ?? 'episode') + ':' + i, owner: id }])),
         ...sharedBonds.map(({ id, summary }) => part('shared_experiences', summary, [{ kind: 'memory', id: 'bond:' + id }])),
@@ -108,7 +110,7 @@ export function createCompanions(ports: CompanionPorts) {
           (evidence.embargoedNews.has(newsId) ? '本人已知但不能在这封信透露：' : '所在地已到达新闻：') + text,
           location ? [{ kind: 'scope', id: location }] : [])),
       ], deps.cleaner, onViolation);
-    return { req, snap, deps, evidence, messages, leakTerms: inner?.leakTerms ?? [] };
+    return { req, snap, deps, evidence, messages, leakTerms: inner ? [...inner.leakTerms, inner.body] : [] };
   }
   async function assemble(saveId: string, input: CompanionContextRequest): Promise<AssembledContext> {
     const { req, snap, deps, messages } = window(saveId, input);
@@ -134,7 +136,7 @@ export function createCompanions(ports: CompanionPorts) {
     queue(saveId: string, draft: JadeDraft) {
       const store = ports.store(saveId);
       const queued = store.queue(draft);
-      if (isOnline(saveId)) emit(store.deliver());
+      if (isOnline(saveId)) emit(saveId, store.deliver());
       return queued;
     },
     close() { online.clear(); },

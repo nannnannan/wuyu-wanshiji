@@ -105,16 +105,6 @@ export function branchGraph(nodes:TreeNode[], current:TreeNode[]) {
   return {forks,other};
 }
 
-// Node IDs and turn IDs are different. The tree contains no historical turn ID.
-export function readInspections(saveId:string) {
-  try {
-    const rows:unknown=JSON.parse(sessionStorage.getItem('wuyu.inspections.'+saveId) ?? '[]');
-    if(Array.isArray(rows))return new Map<string,string>(rows.filter(pair=>Array.isArray(pair) && pair.length===2
-      && pair.every(v=>typeof v==='string' && v.length>0)).slice(-80));
-  } catch { /* No access to tab storage. */ }
-  return new Map<string,string>();
-}
-
 export function years(path:TreeNode[]) {
   const grouped:{year:number;entries:TreeNode[];sealed:boolean}[]=[];
   for(const chapter of chapters(path)) {

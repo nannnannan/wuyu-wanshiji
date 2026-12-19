@@ -1,4 +1,6 @@
-import { ApiErrorSchema, TreeSliceSchema } from '@wuyu/shared';
+import { type ApiError, ApiErrorSchema, TreeSliceSchema } from '@wuyu/shared';
+import { browserIssue } from './diagnostics.ts';
+export { browserIssue, browserIssues, clearBrowserIssues } from './diagnostics.ts';
 
 // Only a single empty starting node proves another opening is needed.
 export function needsOpening(tree:unknown) {
@@ -13,11 +15,13 @@ export class ApiFailure extends Error {
   readonly status: number;
   readonly code: string;
   readonly retryable: boolean;
+  readonly latest: ApiError['latest'];
 
-  constructor(message: string, code: string, status: number, retryable = false) {
+  constructor(message: string, code: string, status: number, retryable = false, latest?: ApiError['latest']) {
     super(message);
     this.name = 'ApiFailure';
     this.status = status;
+    this.latest = latest;
     this.code = code;
     this.retryable = retryable;
   }
@@ -53,16 +57,19 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   } catch (error) {
     if (signal?.aborted) throw error;
     if (timeout.aborted) {
+      browserIssue('TIMEOUT');
       throw new ApiFailure('等待时间过长，请先刷新查看结果。', 'TIMEOUT', 0, true);
     }
+    browserIssue('NETWORK');
     throw new ApiFailure(offline, 'NETWORK', 0, true);
   }
   if (!reply.ok || data === undefined) {
     const result = ApiErrorSchema.safeParse(data);
     if (result.success) {
       const { message, code, retryable } = result.data;
-      throw new ApiFailure(message, code, reply.status, retryable);
+      throw new ApiFailure(message, code, reply.status, retryable, result.data.latest);
     }
+    browserIssue('NO_RESPONSE');
     throw new ApiFailure(offline, 'NO_RESPONSE', reply.status, true);
   }
   return data as T;

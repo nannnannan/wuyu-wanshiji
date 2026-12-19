@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, Check, ChevronRight, Hourglass, LoaderCircle, Mail, NotebookPen, Wind } from 'lucide-react';
+import { isBlankDay } from '@wuyu/shared';
 import type { StateResponse, WorldClock, YearStatus } from '@wuyu/shared';
 import { Action, Failure, Panel, dateName, hours, seasonName, seasonNames, terms, timeName } from '../ui/index.ts';
 import type { WorldEvents } from '../events/index.ts';
@@ -34,7 +35,8 @@ export function Sundial({clock,small=false}: {clock:WorldClock;small?:boolean}) 
 }
 
 function Passage({from,to,events,archive,navigate}:{from:WorldClock;to:WorldClock;events:WorldEvents;archive:Archive;navigate:Jump}) {
-  const days=archive.journal.data?.rows.filter(row=>row.gameYear===from.year);
+  const days=archive.journal.data?.rows.filter(row=>row.gameYear===from.year && !row.stale && !isBlankDay(row))
+    .sort((a,b)=>b.realDayKey.localeCompare(a.realDayKey));
   const cases=archive.crises.data;
   const changed=cases && [...cases.active,...cases.history].filter(c=>c.events.some(e=>e.gameYear===to.year));
   return <div className="annual-news">
@@ -82,7 +84,7 @@ export function Season({events,state,sandbox,close,locked,navigate,modelReady,se
 }) {
   const {clock}=state;
   const {lock,phase,progress,transition,error,busy}=events;
-  const labels={submitting:'正在送出请求',checking:'正在核对存档',running:'五域推演中',idle:'',locked:'',completed:'',failed:'',uncertain:''};
+  const labels={submitting:'正在核对存档、整理最后一回',checking:'正在核对存档',running:'五域推演中',idle:'',locked:'',completed:'',failed:'',uncertain:''};
   const total=progress?.total ?? 0;
   const checked=phase==='completed' && transition;
   const inDoubt=phase==='uncertain';
@@ -90,6 +92,7 @@ export function Season({events,state,sandbox,close,locked,navigate,modelReady,se
   const held=lock || calendrical.available===false;
   const from=checked ? checked.from : clock;
   const isDial=checked && checked.kind==='dial';
+  const warnings=progress?.warnings ?? (checked && status?.year===checked.to.year ? status.lastAdvanceWarnings : undefined);
   const destination=checked?seasonName(checked.to.seasonIndex):'第 '+(clock.year+1)+' 年';
   useEffect(()=>{if(lock)checkStatus.reload();},[lock,checkStatus.reload]);
   useEffect(()=>{
@@ -112,6 +115,10 @@ export function Season({events,state,sandbox,close,locked,navigate,modelReady,se
         {checked ? <>
           <h4 role="status"><Check/>{isDial?'已拨动沙盒历法':'新岁已至'}</h4>
           {error && <Failure message={error}/>}
+          {!isDial && !!warnings?.length && <div role="status" className="warning">
+            <b>已跨年，部分推演未完成</b>
+            {warnings.map(message=><p key={message}>{message}</p>)}
+          </div>}
           {!isDial && <Passage from={checked.from} to={checked.to} events={events} archive={archive} navigate={navigate}/>}
           <div className="season-actions">
             <button className="secondary" onClick={()=>navigate('chronicle')}>查阅天机录</button>

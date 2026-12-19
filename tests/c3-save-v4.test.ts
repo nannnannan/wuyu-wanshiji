@@ -61,7 +61,7 @@ it('migrates V3 additively, changes only legacy realm fields in live entity rows
     const existingTelemetry = db.get('SELECT * FROM llm_calls');
     const upgraded = upgradeSaveV4(db, later);
     expect(upgraded).toMatchObject({ schemaVersion: 4, mode: 'sandbox', createdAt: stamp, tz: 'UTC' });
-    expect(SAVE_SCHEMA_VERSION).toBe(7);
+    expect(SAVE_SCHEMA_VERSION).toBe(9);
     expect(readDatabaseVersion(db, 'save')).toBe(4);
     expect(db.get('PRAGMA user_version')).toEqual({ user_version: 4 });
     expect(db.all('SELECT * FROM schema_migrations ORDER BY version')).toEqual([1, 2, 3, 4].map((version) =>
@@ -160,7 +160,9 @@ it('opens saves at the current version and only persists model telemetry under t
         turn_id: turn.turnId, profile: 'narrator', role: 'narrator', scope: narratorIdentity?.scope ?? null, task_id: narratorIdentity?.taskId ?? null,
         channel: 'fixture', model: 'offline-model', status: 'ok',
       }]);
-      expect(db.get("SELECT COUNT(*) AS count FROM agent_tasks WHERE kind <> 'front'")?.count).toBe(0);
+      expect(db.all("SELECT kind,role,base_head FROM agent_tasks WHERE kind <> 'front'")).toEqual([
+        {kind:'lore_scribe',role:'lore_scribe',base_head:turn.nodeId},
+      ]);
       expect(db.get("SELECT COUNT(*) AS count FROM llm_calls c JOIN agent_tasks t ON c.task_id = t.id WHERE t.kind = 'front'")?.count).toBeGreaterThan(0);
     });
   } finally { game.cleanup(); }

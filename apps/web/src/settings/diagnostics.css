@@ -1,0 +1,22 @@
+.diagnostic-log .ms-head p{max-width:45em}
+.diagnostic-log .log-toolbar{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap;padding-block:.45rem 1rem;border-bottom:1px solid var(--line)}
+.model-settings .log-toolbar .field{width:auto;min-width:8em}
+.model-settings .log-toolbar label.ms-check{align-self:center}
+.log-toolbar label{display:inline-flex;gap:.4rem;align-items:center}
+.log-toolbar input{accent-color:var(--jade)}
+.log-toolbar .quiet{padding:0 .4rem}
+.diagnostic-log ol{list-style:none;display:block;margin:0;padding:0}
+.diagnostic-log li{display:grid;grid-template-columns:minmax(8.5rem,23%) 1fr auto;align-items:start;gap:.7rem 1rem;padding:1rem .35rem;border-bottom:1px solid var(--line)}
+.diagnostic-log .log-meta{font-size:14px;display:flex;flex-direction:column;gap:.22rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.diagnostic-log h4{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--deep);display:flex;align-items:center;gap:.5em;line-height:1.4}
+.diagnostic-log h4 svg,.log-meta strong{color:var(--gold)}
+.diagnostic-log [data-level=error] :is(h4 svg,strong){color:var(--ms-red)}
+.diagnostic-log li p{margin:.35rem 0}
+.diagnostic-log li small{font-size:13px;color:var(--muted)}
+.diagnostic-log .log-empty{display:grid;place-items:center;gap:.75em;color:var(--muted);padding:clamp(2rem,10dvh,6rem) 0}
+@container model-settings (max-width:620px){
+  .diagnostic-log li{grid-template-columns:minmax(0,1fr) auto;padding-inline:0}
+  .diagnostic-log .log-meta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:.15rem .6rem}
+  .diagnostic-log .log-toolbar{gap:.2rem 1rem}
+  .diagnostic-log li .quiet{padding:.2rem}
+}

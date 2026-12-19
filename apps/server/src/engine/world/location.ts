@@ -1,3 +1,4 @@
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { SeasonStepContext } from '../contracts/index.ts';
 import { directivesFor, isPerson, jsonPart, macroProposal, namecard, newsAt, reportParts, scopeRef, scopedCards, unique } from './season-data.ts';
@@ -21,7 +22,8 @@ export function runLocation(rt: SeasonRuntime, input: SeasonStepContext, stepId:
     .flatMap((id) => rt.scopes.has('location:' + id) ? [{ id, name: rt.lore.get(id)?.title ?? id }] : []);
   const directives = directivesFor(input, scope);
   return macroProposal(rt, input, stepId, 'macro.location', scope, id,
-    '【地点总管】只写这一处风物、市井、已抵达传闻。居民只给表层名片，不替他们决定行动。可提本地 content_note 或本地标记。',
+    WORLD_PROMPTS['macro.location'] +
+      '\n按域级指令与本年已确认事件推演。claims 只列本地待审改动，未决之事不入新闻。directives 只给列明的本地居民。',
     { scope: new Set([scope, node.parent!]), lore: new Set([id, ...inner.map(({ id }) => id), ...neighbors.map(({ id }) => id),
       ...names.flatMap(({ refs }) => refs.filter((ref) => ref.kind === 'lore').map(({ id }) => id))]),
     secret: new Set(inner.map(({ id }) => id)), entity: new Set(residents) }, [

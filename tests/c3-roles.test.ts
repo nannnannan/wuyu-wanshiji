@@ -22,19 +22,14 @@ const offlineCaps = () => new CapsStore({ overrideFile: false });
 it('registers exactly the r3 roles, groups, scope rules, output and focus defaults, with deprecated profiles only as aliases', () => {
   expect(AGENT_FAMILIES).toEqual({
     front: ['intent_gate', 'probe.lore', 'probe.undercurrent', 'probe.memory', 'steward.scene', 'npc_intent', 'tiandao_judge', 'narrator'],
-    memory: ['extractor', 'memory_compactor'], companion: ['npc_companion', 'npc_life'],
+    memory: ['extractor', 'lore_scribe', 'memory_compactor'], companion: ['npc_companion', 'npc_life'],
     world: ['macro.tiandao', 'macro.region', 'macro.location', 'macro.faction', 'actor.npc',
       'council.cluster', 'council.region', 'council.world', 'chronicle.historian'],
   });
   expect(Object.values(AGENT_FAMILIES).flat()).toEqual(AGENT_ROLES);
-  expect(new Set(AGENT_ROLES).size).toBe(21);
+  expect(new Set(AGENT_ROLES).size).toBe(22);
   expect(Object.keys(ROLE_SPECS)).toEqual(AGENT_ROLES);
-  const tokenTable = [
-    [20_000, 320], [300_000, 8_000], [300_000, 8_000], [300_000, 8_000], [150_000, 4_000], [150_000, 2_000],
-    [300_000, 4_000], [200_000, 8_000], [100_000, 4_000], [300_000, 8_000], [150_000, 2_000], [150_000, 2_000],
-    [500_000, 16_000], [400_000, 16_000], [150_000, 8_000], [200_000, 8_000], [150_000, 8_000],
-    [150_000, 8_000], [300_000, 16_000], [400_000, 16_000], [200_000, 16_000],
-  ];
+  const tokenTable = Array.from({ length: 22 }, () => [1_000_000, undefined]);
   expect(AGENT_ROLES.map((role) => {
     const spec = ROLE_SPECS[role];
     expect(AGENT_FAMILIES[spec.family]).toContain(role);
@@ -57,8 +52,9 @@ it('registers exactly the r3 roles, groups, scope rules, output and focus defaul
   expect(roleForProfile('season_director.historian')).toBe('chronicle.historian');
   expect(roleForProfile('workshop_writer')).toBeUndefined();
   expect(BudgetCharsSchema.parse(4_000_000)).toBe(4_000_000);
-  expect(BudgetCharsSchema.safeParse(4_000_001).success).toBe(false);
-  expect(BudgetCharsSchema.safeParse(7_999).success).toBe(false);
+  expect(BudgetCharsSchema.safeParse(4_000_001).success).toBe(true);
+  expect(BudgetCharsSchema.safeParse(7_999).success).toBe(true);
+  expect(BudgetCharsSchema.safeParse(0).success).toBe(false);
 });
 
 it('resolves exactly one chain per role, then family, then defaults, and reports the missing-binding hint', async () => {
@@ -79,7 +75,7 @@ it('resolves exactly one chain per role, then family, then defaults, and reports
   await expect(router.call(call('actor.npc'))).rejects.toMatchObject({ kind: 'param', details: { hint: 'no_model_for_role' } });
 });
 
-it('routes all 21 roles with only one default, emitting role, scope and task ID without resolving keys into the receipt', async () => {
+it('routes all 22 roles with only one default, emitting role, scope and task ID without resolving keys into the receipt', async () => {
   const records: AttemptRecord[] = [];
   const fetch = vi.fn<ModelFetch>(async () => openaiJson('默认模型回答'));
   const router = new ModelRouter({ channels: [{ ...channel('general'), apiKey: 'test-secret-router-only' }],
@@ -88,7 +84,7 @@ it('routes all 21 roles with only one default, emitting role, scope and task ID 
     ...call(role), scope: 'fixture:' + i, taskId: 'task-' + i,
   })));
   expect(results.every(({ target }) => target?.channel === 'general')).toBe(true);
-  expect(fetch).toHaveBeenCalledTimes(21);
+  expect(fetch).toHaveBeenCalledTimes(22);
   expect(records).toEqual(expect.arrayContaining(AGENT_ROLES.map((role, i) =>
     expect.objectContaining({ role, scope: 'fixture:' + i, taskId: 'task-' + i, status: 'ok' }))));
   expect(JSON.stringify({ results, records })).not.toContain('test-secret-router-only');

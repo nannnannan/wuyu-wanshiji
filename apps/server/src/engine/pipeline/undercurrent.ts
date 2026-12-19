@@ -27,12 +27,27 @@ export function readSceneSecrets(world: ReadonlyDb, ctx: FrontContext, candidate
   });
 }
 
-export const lockedTerms = (rows: readonly SecretRecord[]): LeakTerm[] => rows.flatMap(({ id, unlocked, leakTerms }) =>
-  unlocked ? [] : leakTerms.map((term) => ({ loreId: id, term })));
+// Some old cards supply no individual watchwords. An exact copy of a locked body is never a safe hint or memory.
+const protectedTerms = (id: string, record: Pick<SecretRecord,'body'|'leakTerms'> | undefined) =>
+  record ? [...new Set([...record.leakTerms,record.body])].filter(term=>term.trim()).map(term=>({loreId:id,term})) : [];
+export const lockedTerms = (rows: readonly SecretRecord[]): LeakTerm[] => rows.flatMap(row =>
+  row.unlocked ? [] : protectedTerms(row.id,row));
 
 // Replay only reads the vocabulary for the original turn's locked sources. It never calls a lane and never widens the set.
-export const replayTerms = (world: ReadonlyDb, ids: readonly string[]): LeakTerm[] => ids.flatMap((id) =>
-  (full.read(world, id)?.leakTerms ?? []).map((term) => ({ loreId: id, term })));
+export const replayTerms = (world: ReadonlyDb, ids: readonly string[]): LeakTerm[] => ids.flatMap((id) => {
+  const record = full.read(world, id);
+  const terms = protectedTerms(id, record);
+  // Some older entries prefix the entire private sentence with the public name.
+  // Quoting the rest of the sentence still reveals it, even if the name was abbreviated.
+  if (record && !record.leakTerms.length) {
+    const title = world.get('SELECT title FROM lore_entries WHERE id=?', id)?.title;
+    if (typeof title === 'string' && record.body.startsWith(title)) {
+      const rest = record.body.slice(title.length).replace(/^[，：。\s]+/u, '').trim();
+      if ([...rest].length >= 4) terms.push({ loreId: id, term: rest });
+    }
+  }
+  return terms;
+});
 
 export const emptyUndercurrent = (): Undercurrent => ({ hint: null, sourceIds: [], unlockSuggest: [], arcClues: [] });
 

@@ -4,6 +4,8 @@ import type { OpeningOptionsResponse, OpeningHeroineOption as Woman } from '@wuy
 import { portrait, sceneArt } from '../art/index.ts';
 import { Action, Blossom, LandscapeMark, Medallion, Panel, regionName } from '../ui/index.ts';
 import { selectMatches, rotate } from './choices.ts';
+import './encounter.css';
+import './register.css';
 
 interface Props {
   options: OpeningOptionsResponse;

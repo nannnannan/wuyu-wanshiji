@@ -208,16 +208,17 @@ it('records one timed attempt per foreground task even when two saves share a pa
       expect(tasks.map(({ role }) => role).sort()).toEqual([
         'npc_intent', 'npc_intent', 'probe.lore', 'probe.lore', 'probe.lore', 'probe.memory', 'probe.undercurrent', 'steward.scene',
       ]);
-      expect(db.all('SELECT task_id, role, scope, turn_id, status, ttft_ms FROM llm_calls WHERE task_id IS NOT NULL ORDER BY task_id'))
+      expect(db.all("SELECT task_id, role, scope, turn_id, status, ttft_ms FROM llm_calls WHERE task_id IN (SELECT id FROM agent_tasks WHERE kind='front') ORDER BY task_id"))
         .toEqual(tasks.map(({ id, role, scope }) => ({ task_id: id, role, scope, turn_id: turnId, status: 'ok', ttft_ms: expect.any(Number) })));
+      expect(db.get("SELECT count(*) AS n FROM llm_calls WHERE role='lore_scribe' AND turn_id IS NULL")?.n).toBeGreaterThan(0);
       expect(db.all('SELECT DISTINCT turn_id FROM llm_calls WHERE turn_id IS NOT NULL')).toEqual([{ turn_id: turnId }]);
     }, saveId);
   } finally { f.dispose(); }
 });
 
 describe('V2-S1 · D1 adaptive release', () => {
-  it('uses both quorum clocks and never expires critical or scene lanes at the default zero deadlines', () => {
-    const config = FrontPipelineConfigSchema.parse({});
+  it('uses both quorum clocks and never expires critical or scene lanes on explicit opt-out', () => {
+    const config = FrontPipelineConfigSchema.parse({ disableTimeout: true });
     const lore = [{ group: 'lore', settledMs: 400 }, { group: 'lore', settledMs: 4_000 }, { group: 'lore' }] as const;
     expect(adaptiveRelease(config, 6_499, lore)).toMatchObject({ ready: false, nextAt: 6_500 });
     expect(adaptiveRelease(config, 6_500, lore)).toMatchObject({ ready: true, loreOutcome: 'straggler_cutoff' });
@@ -307,7 +308,7 @@ describe('V2-S1 · lore prefix and structured output', () => {
     } finally { f.dispose(); }
   });
 
-  it('keeps the same Z1/Z2 for three real wire calls, caps digest cards, and counts DeepSeek cache reads', async () => {
+  it('keeps the same Z1/Z2 for three real wire calls, keeps full public cards, and counts DeepSeek cache reads', async () => {
     const bundle = makeBundle();
     const sceneA = 'v2.fixed.a', sceneB = 'v2.fixed.b';
     const keyword = 'v2.dynamic.keyword', skip = 'v2.fixed.skip';
@@ -364,11 +365,11 @@ describe('V2-S1 · lore prefix and structured output', () => {
       expect(estimateTokens(rubric!)).toBeGreaterThanOrEqual(1_100);
       expect([...stable!.matchAll(/词条 ([a-z0-9.]+)【/gu)].map((match) => match[1])).toEqual([sceneA, sceneB, skip]);
       for (const card of stable!.split(/\n(?=词条 )/u).slice(1)) {
-        expect([...card].length).toBeGreaterThanOrEqual(150);
-        expect([...card].length).toBeLessThanOrEqual(240);
+        expect(card).toContain('摘要：');
+        if (!card.includes(skip)) expect(card).toContain(longBody);
       }
       expect(stable).not.toContain(keyword);
-      expect(stable).not.toContain('不应出现在摘要末尾的标记');
+      expect(stable).toContain('不应出现在摘要末尾的标记');
       expect(stable).not.toContain('严禁出窗');
       for (const [i, call] of seen.entries()) {
         expect(call.messages[0]).toEqual({ role: 'system', content: system });

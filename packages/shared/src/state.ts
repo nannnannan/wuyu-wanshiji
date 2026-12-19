@@ -4,6 +4,8 @@ import { CategoryCodeSchema, MortalRegionSchema, RegionSchema } from './taxonomy
 import { RealmPhaseSchema, RealmStageSchema, normalizeLegacyRealm, normalizeRealmFields } from './realm.ts';
 import { TreasureGradeSchema, normalizeNatalGrade } from './body.ts';
 import { CustomRoleLabelSchema, PathTendencySchema, RolePositionSchema } from './opening.ts';
+import { PlayerPersonaSchema } from './player-persona.ts';
+import type { PlayerPersona } from './player-persona.ts';
 
 export const EntityIdSchema = text;
 export type EntityId = z.infer<typeof EntityIdSchema>;
@@ -16,6 +18,10 @@ export const MoodStateSchema = z.enum(['澄明', '微澜', '偏执', '化魔', '
 export type MoodState = z.infer<typeof MoodStateSchema>;
 export const ObsessionPolaritySchema = z.enum(['positive', 'neutral', 'negative']);
 export type ObsessionPolarity = z.infer<typeof ObsessionPolaritySchema>;
+export const ObsessionHistoryEntrySchema = z.strictObject({
+  from: text, to: text, polarity: ObsessionPolaritySchema.optional(),
+});
+export type ObsessionHistoryEntry = z.infer<typeof ObsessionHistoryEntrySchema>;
 export const VillainStanceSchema = z.enum(['latent', 'hostile', 'withdrawn']);
 export type VillainStance = z.infer<typeof VillainStanceSchema>;
 // An unrecorded disposition remains unknown. Neither allegiance nor desire implies hostility.
@@ -33,16 +39,22 @@ export const ItemRefSchema = z.preprocess(normalizeNatalGrade, z.strictObject({
 export type ItemRef = z.infer<typeof ItemRefSchema>;
 export const ArtMasterySchema = z.strictObject({ id: text, mastery: z.int().min(1).max(100) });
 export type ArtMastery = z.infer<typeof ArtMasterySchema>;
+function omitEmptyPersona<T extends { persona?: PlayerPersona | undefined }>(value: T): T {
+  if (!value.persona || !Object.keys(value.persona).length) delete value.persona;
+  return value;
+}
 export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(input, 'realm', 'realmPhase', true), z.strictObject({
   ...disposition,
-  realm: RealmStageSchema, realmPhase: RealmPhaseSchema.optional(), obsession: text, mood: MoodStateSchema, lifespanYears: index,
+  realm: RealmStageSchema, realmPhase: RealmPhaseSchema.optional(), obsession: text,
+  obsessionHistory: z.array(ObsessionHistoryEntrySchema).max(10).optional(), mood: MoodStateSchema, lifespanYears: index,
   items: z.array(ItemRefSchema), locationId: text.nullable(), arts: z.array(ArtMasterySchema).optional(),
   region: RegionSchema.optional(), // Lore region for NPCs. Their current position is locationId.
   path: CultivationPathSchema.optional(), moodNote: text.optional(),
   rolePosition: RolePositionSchema.optional(), customRoleLabel: CustomRoleLabelSchema.optional(),
   pathTendency: PathTendencySchema.optional(),
+  persona: PlayerPersonaSchema.optional(), talents: z.array(text).optional(), pastLifeRefs: z.array(text).optional(),
   alive: z.boolean().optional(),
-}));
+}).overwrite(omitEmptyPersona));
 export type EntityState = z.infer<typeof EntityStateSchema>;
 
 export const BondKindSchema = z.enum(['first_meet', 'rescue', 'vow', 'confession', 'daolv_rite', 'parting', 'reunion_promise']);
@@ -111,6 +123,8 @@ const DeltaVariants = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('pact.settle'), id: CommitmentDraftSchema.shape.id, status: CommitmentOutcomeSchema }),
   z.strictObject({ op: z.literal('art.learn'), target: EntityIdSchema, artId: text, mastery: ArtMasterySchema.shape.mastery.optional() }),
   z.strictObject({ op: z.literal('entity.spawn'), draft: DynamicLoreDraftSchema }),
+  z.strictObject({ op: z.literal('lore.create'), loreId: text, draft: DynamicLoreDraftSchema }),
+  z.strictObject({ op: z.literal('lore.delete'), loreId: text }),
   z.strictObject({ op: z.literal('lore.evolve'), loreId: text, patch: dynamicPublicFields.partial() }),
   z.strictObject({ op: z.literal('overlay.set'), loreId: text, field: OverlayFieldSchema, value: z.string() }),
   z.strictObject({ op: z.literal('life.end'), cause: LifeEndCauseSchema, target: EntityIdSchema.optional() }),
@@ -134,7 +148,7 @@ export const DELTA_POLICY = {
   'location.move':  ['extractor','judge','season_sim'],
   'scene.shift':    ['extractor','judge'],
   'mood.shift':     ['judge','season_sim','npc_life'],
-  'obsession.shift': ['extractor','judge','season_sim','npc_life'],
+  'obsession.shift': ['extractor','judge','season_sim','npc_life','system'],
   'relation.step':  ['extractor','judge','season_sim','npc_life'],
   'item.add':       ['extractor','judge','season_sim'],
   'item.remove':    ['extractor','judge','season_sim'],
@@ -145,7 +159,9 @@ export const DELTA_POLICY = {
   'pact.settle':    ['extractor','judge','season_sim'],
   'art.learn':      ['extractor','judge','season_sim'],
   'entity.spawn':   ['judge','season_sim'],
-  'lore.evolve':    ['judge','season_sim'],
+  'lore.create':    ['system'],
+  'lore.delete':    ['system'],
+  'lore.evolve':    ['judge','season_sim','system'],
   'overlay.set':    ['season_sim','system','sandbox','steward','extractor'],
   'life.end':       ['judge','season_sim'],
 } as const satisfies Readonly<Record<DeltaOp['op'], readonly Source[]>>;
@@ -176,7 +192,7 @@ export const SCOPE_POLICY = {
 
 export function mergeKind(op: DeltaOp, stackableItem = false): 'commutative' | 'replace' | 'append' | 'flag' {
   if (op.op === 'flag.set') return 'flag';
-  if (op.op === 'bond.add' || op.op === 'entity.spawn') return 'append';
+  if (op.op === 'bond.add' || op.op === 'entity.spawn' || op.op === 'lore.create') return 'append';
   if (op.op === 'relation.step' || op.op === 'mood.shift' || (op.op === 'item.add' && op.item.natal !== true && stackableItem)) return 'commutative';
   return 'replace';
 }
@@ -192,12 +208,13 @@ export const CharacterDraftSchema = z.strictObject({
   ...disposition,
   name: text, originRegion: MortalRegionSchema, obsession: text,
   pastLifeRefs: z.array(text).default([]), talents: z.array(text).default([]),
+  persona: PlayerPersonaSchema.optional(),
   rolePosition: RolePositionSchema.optional(),
   customRoleLabel: CustomRoleLabelSchema.optional(),
   pathTendency: PathTendencySchema.optional(),
   startingLocationId: text.optional(),
   openingHeroineId: text.optional(),
-});
+}).overwrite(omitEmptyPersona);
 export type CharacterDraft = z.infer<typeof CharacterDraftSchema>;
 
 export const WorldClockSchema = z.strictObject({

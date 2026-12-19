@@ -53,6 +53,7 @@ export const chars = (text: string): number => {
 
 export function clipText(text: string, limit: number): string {
   if (limit <= 0) return '';
+  if (text.length <= limit) return text;
   const prefix: string[] = [];
   for (const char of text) {
     if (prefix.length === limit) return prefix.slice(0, -1).join('') + '…';
@@ -86,8 +87,8 @@ export function scaleBudget(base: BudgetPlan, total = base.total): BudgetPlan {
 type Loans = { BtoC: number; DtoC: number; CtoD: number };
 const sizes = (): SlotSizes => ({ A: 0, B: 0, C: 0, D: 0 });
 
-export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], blocks: readonly BudgetBlock[] = []): BudgetResult {
-  const capacity = scaleBudget(plan);
+export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], blocks: readonly BudgetBlock[] = [], sharedWindow = false): BudgetResult {
+  const capacity = { ...scaleBudget(plan) };
   const ceiling: SlotSizes = { A: plan.A, B: Math.floor(plan.B * 5_500 / 4_000),
     C: Math.floor(plan.C * 6_500 / 4_500), D: Math.floor(plan.D * 6_500 / 4_500) };
   const used = sizes();
@@ -95,6 +96,8 @@ export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], b
   const selected = new Map<string, { placement: Placement; text: string; item: BudgetItem }>();
 
   function loans(u: SlotSizes): Loans | undefined {
+    // In model contexts the four zones share one window. Explicit standalone slot plans retain their accounting.
+    if (sharedWindow) return u.A + u.B + u.C + u.D <= plan.total ? { BtoC: 0, DtoC: 0, CtoD: 0 } : undefined;
     if (slots.some((slot) => u[slot] < 0 || u[slot] > ceiling[slot]) || u.B > capacity.B) return undefined;
     const Cneed = Math.max(0, u.C - capacity.C);
     const Dneed = Math.max(0, u.D - capacity.D);
@@ -131,7 +134,7 @@ export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], b
   for (const block of blocks) {
     if (block.mode !== 'clip') continue;
     let low = 0;
-    let high = Math.min(block.chars, ceiling[block.slot] - used[block.slot]);
+    let high = Math.min(block.chars, (sharedWindow ? plan.total : ceiling[block.slot]) - used[block.slot]);
     while (low < high) {
       const mid = Math.ceil((low + high) / 2);
       if (loans({ ...used, [block.slot]: used[block.slot] + mid })) low = mid;
@@ -168,10 +171,10 @@ export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], b
   const lines: Record<SlotId, string> = { A: '', B: '', C: '', D: '' };
   let count = 0;
   for (const item of items) {
-    if (count === 20) break;
+    if (!sharedWindow && count === 20) break;
     if (selected.has(item.id) || item.slot === 'A' || item.allowIndex === false) continue;
     const names = indexLine[item.slot] ?? [];
-    const name = clipText(item.title.replace(/\s+/gu, ' ').trim(), 48);
+    const name = item.title.replace(/\s+/gu, ' ').trim();
     if (!name || names.includes(name)) continue;
     const add = names.length === 0 ? '另有相关：' + name + '\n' : '、' + name;
     const size = chars(add);
@@ -187,6 +190,15 @@ export function allocateBudget(plan: BudgetPlan, items: readonly BudgetItem[], b
   for (const { item, text } of order) lore[item.slot] += text;
   for (const slot of slots) lore[slot] += lines[slot];
   const { BtoC, DtoC, CtoD } = loans(used)!;
+  if (sharedWindow) {
+    // Shift unused space to zones which actually used it. The receipt still sums to the real window.
+    let free = plan.total - used.A - used.B - used.C - used.D;
+    for (const slot of slots) {
+      const extra = Math.min(free, Math.max(0, capacity[slot] - used[slot]));
+      capacity[slot] = used[slot] + extra;
+      free -= extra;
+    }
+  }
   const borrowC = [BtoC ? 'B→C ' + BtoC : '', DtoC ? 'D→C ' + DtoC : ''].filter(Boolean);
   const budget: InspectorSnapshot['budget'] = {
     total: plan.total,

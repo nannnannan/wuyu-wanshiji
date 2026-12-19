@@ -1,5 +1,5 @@
 import {
-  ChannelSettingsRequestSchema, ChannelWriteSchema, modelId, ProfileBindingSchema, RoleRoutingPatchRequestSchema,
+  ChannelSettingsRequestSchema, ChannelWriteSchema, DEFAULT_MODEL_WINDOW_TOKENS, modelId, ProfileBindingSchema, RoleRoutingPatchRequestSchema, supportsEmbedding,
 } from '@wuyu/shared';
 import type {
   AgentRole, ChannelConfig, ChannelWrite, ProfileBinding, ProviderKind, RoleRoutingChannelSummary,
@@ -8,6 +8,7 @@ import type {
 
 export const providers = {
   openai_compat: { name: 'OpenAI 兼容', url: 'https://api.openai.com/v1' },
+  openai_responses: { name: 'OpenAI Responses', url: 'https://api.openai.com/v1' },
   gemini: { name: 'Gemini 原生', url: 'https://generativelanguage.googleapis.com/v1beta' },
   anthropic: { name: 'Claude 原生', url: 'https://api.anthropic.com/v1' },
 } as const;
@@ -53,7 +54,13 @@ export function buildChannel(form: FormData, original?: Channel): ChannelWrite {
     channel.models = models.map(model => {
       validateModel(model);
       // A listed model may also carry a token limit or the actual embedding dimensions.
-      return original?.models?.find(entry => modelId(entry) === model) ?? model;
+      const previous = original?.models?.find(entry => modelId(entry) === model);
+      const field = 'model-window:' + model;
+      if (!form.has(field)) return previous ?? model;
+      const dimensions = typeof previous === 'object' ? previous.dimensions : undefined;
+      const size = read(field);
+      return !size && dimensions === undefined ? model : { id: model,
+        ...(dimensions === undefined ? {} : { dimensions }), ...(size ? { contextWindowTokens: Number(size) } : {}) };
     });
   }
   for (const field of ['maxConcurrent', 'minConcurrent', 'initialConcurrent', 'rpmLimit', 'minDispatchGapMs'] as const) {
@@ -113,7 +120,46 @@ export function usersOf(id: string, data: Catalog): string[] {
 }
 
 export function serviceChannels(service: ServiceRole, channels: Channel[]) {
-  return channels.filter(c => service === 'embedding' ? c.kind !== 'anthropic' : c.kind === 'openai_compat');
+  return channels.filter(c => service === 'embedding' ? supportsEmbedding(c.kind) : c.kind === 'openai_compat');
+}
+
+export function unlistedModel(target: Pick<ProfileBinding,'channel'|'model'> | null, channels: Channel[]) {
+  const models = channels.find(c => c.id === target?.channel)?.models;
+  return !!(target?.model && models?.length && !models.some(m => modelId(m) === target.model));
+}
+
+// Stage only bindings affected by this edit. Never reset the role's other preferences or unrelated backups.
+export function removedBindings(data: Catalog, original: Channel | undefined, models: string[]) {
+  const removed = new Set(original?.models?.map(modelId).filter(name => !models.includes(name)));
+  const affected = (target: {channel:string; model:string}) => target.channel === original?.id && removed.has(target.model);
+  const names: string[] = [];
+  const patch: RoutePatch = {};
+  function next(binding: ProfileBinding | null, label: string) {
+    if (!binding || ![binding,...binding.fallback].some(affected)) return;
+    names.push(label + '（' + [binding,...binding.fallback].filter(affected).map(t => t.model).join('、') + '）');
+    if (affected(binding)) return null;
+    return { ...binding, fallback: binding.fallback.filter(t => !affected(t)) };
+  }
+  for (const family of data.families) {
+    const binding = next(family.binding, family.nameZh + '组');
+    if (binding !== undefined) (patch.families ??= {})[family.family] = binding;
+  }
+  for (const role of data.roles) {
+    const binding = next(role.binding, role.nameZh);
+    if (binding !== undefined) (patch.roles ??= {})[role.role] = { binding };
+  }
+  return { names, patch, defaultRemoved: !!data.defaults && affected(data.defaults) };
+}
+
+export function validateWindows(data: Catalog, patch: RoutePatch) {
+  for (const role of data.roles) {
+    const change = patch.roles?.[role.role]?.context;
+    if (!change) continue;
+    const window = change.windowTokens === null ? data.defaultModelWindowTokens ?? DEFAULT_MODEL_WINDOW_TOKENS
+      : change.windowTokens ?? role.context.windowTokens;
+    const output = change.maxOutputTokens === undefined ? role.context.maxOutputTokens : change.maxOutputTokens;
+    if (output != null && output >= window) throw new Error(role.nameZh + '的最大输出须小于总窗口，留空则不限。');
+  }
 }
 
 export function checkPatch(patch: RoutePatch): RoutePatch {

@@ -3,12 +3,15 @@ import { createHash } from 'node:crypto';
 import { setImmediate } from 'node:timers/promises';
 import type { GlobalStreamEvent, ReadSnapshot, SeasonAdvanceResponse, Uncertainty } from '@wuyu/shared';
 import { RouterError } from '../../infra/router/index.ts';
-import { EngineError, SeasonGraphSchema, SeasonProposalSchema } from '../contracts/index.ts';
+import { EngineError, SeasonGraphSchema, SeasonProposalSchema, seasonWarnings } from '../contracts/index.ts';
 import type { SeasonGraph, SeasonJob, SeasonJobStatus, SeasonPlugin, SeasonResult, SeasonStep, SeasonStepSpec } from '../contracts/index.ts';
+export { annualEvidence } from './evidence.ts';
 
 type Locked = Extract<SeasonAdvanceResponse, { locked: true }>;
 interface SeasonStore {
-  prepareSeason(saveId: string): Locked | SeasonJob;
+  checkSeason?(): Locked | undefined;
+  pending?(): unknown;
+  prepareSeason(saveId: string, loreRevision?: number): Locked | SeasonJob;
   readJob(jobId: string): SeasonJob | undefined;
   jobStatus(jobId: string, status: Exclude<SeasonJobStatus, 'pending' | 'committed'>): void;
   readPlan?(jobId: string): SeasonGraph | undefined;
@@ -16,7 +19,7 @@ interface SeasonStore {
   readStep(jobId: string, step: string, inputHash?: string): SeasonResult | undefined;
   beginStep(jobId: string, step: string, inputHash: string): void;
   finishStep(jobId: string, step: string, result: SeasonResult | null, graph?: SeasonGraph): void;
-  commitSeason(job: SeasonJob, outputs: readonly SeasonResult[]): Locked | undefined;
+  commitSeason(job: SeasonJob, outputs: readonly SeasonResult[], validateOnly?: boolean): Locked | undefined;
 }
 interface SeasonPorts {
   plugin?: SeasonPlugin;
@@ -24,6 +27,7 @@ interface SeasonPorts {
   store(saveId: string): SeasonStore;
   acquire(saveId: string): () => void;
   flush(saveId: string): Promise<void>;
+  loreRevision?(): number;
   snapshot(saveId: string, head: string): ReadSnapshot;
   emit(event: GlobalStreamEvent): void;
   afterCommit(saveId: string): void;
@@ -101,14 +105,19 @@ export function createSeasons(ports: SeasonPorts) {
     function cleanup() { simulating.delete(saveId); release(); active.delete(saveId); }
     const start = Promise.resolve().then(async () => {
       try {
-        await ports.flush(saveId);
         if (closed) throw new EngineError('engine_closed', '游戏引擎已关闭。', 503);
         const store = ports.store(saveId);
-        const job = store.prepareSeason(saveId);
+        const lock = store.checkSeason?.();
+        if (lock) { cleanup(); return lock; }
+        // Legacy static steps can propose unchecked ledger operations. Validate those
+        // before forcing an early extraction. The world planner has its own adjudicator.
+        const preflight = !plugin?.plan && staticSteps.length > 0 && !!store.pending?.();
+        if (!preflight) await settleReply(saveId, store);
+        const job = store.prepareSeason(saveId, ports.loreRevision?.());
         if ('locked' in job) { cleanup(); return job; }
         simulating.add(saveId);
         const controller = new AbortController();
-        const result = Promise.resolve().then(() => run(saveId, job, store, controller.signal)).finally(() => {
+        const result = Promise.resolve().then(() => run(saveId, job, store, controller.signal, preflight)).finally(() => {
           cleanup();
           jobs.delete(job.id);
           plugin?.closeJob?.(job.id);
@@ -127,7 +136,13 @@ export function createSeasons(ports: SeasonPorts) {
     return start;
   }
 
-  async function run(saveId: string, job: SeasonJob, store: SeasonStore, jobSignal: AbortSignal): Promise<SeasonJobStatus> {
+  async function settleReply(saveId: string, store: SeasonStore) {
+    await ports.flush(saveId);
+    if (closed) throw new EngineError('engine_closed', '游戏引擎已关闭。', 503);
+    if (store.pending?.()) throw new EngineError('pending_extraction', '最后一回还在整理，请稍后再试。', 409, true);
+  }
+
+  async function run(saveId: string, job: SeasonJob, store: SeasonStore, jobSignal: AbortSignal, preflight = false): Promise<SeasonJobStatus> {
     if (closed) return 'abandoned';
     const outputs = new Map<string, SeasonResult>();
     const fingerprints = new Map<string, string>();
@@ -141,7 +156,8 @@ export function createSeasons(ports: SeasonPorts) {
     const base = () => ({ saveId, jobId: job.id, headNodeId: job.head, fromSeason: job.fromSeason,
       snapshot: fixedSnapshot ?? ports.snapshot(saveId, job.head), signal });
     const emit = (status: SeasonJobStatus) => ports.emit({
-      event: 'job_progress', data: { jobId: job.id, status, completed: outputs.size, total: steps.length },
+      event: 'job_progress', data: { jobId: job.id, status, completed: outputs.size, total: steps.length,
+        ...(status === 'committed' ? { warnings: seasonWarnings([...outputs.values()].map(o => o.warning)) } : {}) },
     });
 
     function previousFor(entry: Entry) {
@@ -196,7 +212,9 @@ export function createSeasons(ports: SeasonPorts) {
             stepController.abort();
             return;
           }
-          result = SeasonProposalSchema.parse(fallback);
+          const reason = error instanceof RouterError && error.details.hint === 'context_window_exceeded' ? '输入超窗'
+            : error instanceof Error && error.message === 'season_role_disabled' ? '角色停用' : '未能取得有效回复';
+          result = SeasonProposalSchema.parse({ ...fallback, warning: { source: fallback.warning?.source ?? '年度推演', reason } });
         }
         if (closed) return; // Engine shutdown has already closed its save handle.
         if (signal.aborted) store.finishStep(job.id, step.id, null);
@@ -214,10 +232,10 @@ export function createSeasons(ports: SeasonPorts) {
     try {
       const maxConcurrency = concurrency ?? ports.maxConcurrency?.() ?? 4;
       if (!inRange(maxConcurrency, 1, 1024)) throw graphError('invalid maxConcurrency');
+      fixedSnapshot = ports.snapshot(saveId, job.head);
       if (plugin?.plan) {
         if (!store.readPlan || !store.savePlan || !plugin.run) throw graphError('dynamic plan needs plan storage and an executor');
         graph = store.readPlan(job.id);
-        fixedSnapshot = ports.snapshot(saveId, job.head);
         if (!graph) {
           const planned = await plugin.plan(base());
           if (closed) return 'abandoned';
@@ -267,9 +285,22 @@ export function createSeasons(ports: SeasonPorts) {
       await Promise.all(running.values());
       if (!signal.aborted) {
         store.jobStatus(job.id, 'awaiting_commit');
+        const proposed = steps.map(({ step }) => outputs.get(step.id)!);
+        if (preflight) {
+          if (store.commitSeason(job, proposed, true)) return 'awaiting_commit';
+          // Keep the user operation locked but allow the merger to settle the selected
+          // response. Changed inputs invalidate preflight checkpoints before replay.
+          simulating.delete(saveId);
+          await settleReply(saveId, store);
+          const settled = store.prepareSeason(saveId, ports.loreRevision?.());
+          if ('locked' in settled) return 'awaiting_commit';
+          if (settled.id !== job.id || settled.head !== job.head) throw new Error('season_basis_changed');
+          simulating.add(saveId);
+          // The preflight's checked output remains valid only if the ledger fingerprint is unchanged.
+          if (settled.status !== 'awaiting_commit') return run(saveId, settled, store, jobSignal);
+        }
         emit('awaiting_commit');
-        const lock = store.commitSeason(job, steps.map(({ step }) => outputs.get(step.id)!));
-        if (lock) return 'awaiting_commit';
+        if (store.commitSeason(job, proposed)) return 'awaiting_commit';
         emit('committed');
         try { ports.afterCommit(saveId); } catch { /* The commit already succeeded. Delivery can retry on the next heartbeat. */ }
         return 'committed';

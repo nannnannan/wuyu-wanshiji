@@ -1,0 +1,79 @@
+.persona-tabs{display:flex;flex:none;justify-content:space-between;align-items:center;padding:0 var(--gutter);border-bottom:1px solid var(--line);background:#9a773505}
+.persona-tabs button{position:relative;min-height:46px;padding:.55rem .8rem;color:var(--muted);font:600 17px/1.45 var(--serif);border-bottom:2px solid transparent;letter-spacing:.05em;flex:1;white-space:nowrap}
+.persona-tabs button[data-filled]::after{content:"";position:absolute;top:10px;margin-left:4px;width:5px;height:5px;border-radius:50%;background:var(--cinnabar)}
+.persona-tabs button:hover,.persona-tabs button[aria-pressed=true]{color:var(--deep);background:linear-gradient(transparent,var(--wash));border-color:var(--jade)}
+.persona-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1rem}
+.persona-item{grid-column:1/-1;min-width:0}
+.persona-fields:has(.field-alias){grid-template-columns:1fr .9fr 1.1fr}
+.persona-item:is(.field-alias,.field-gender,.field-age){grid-column:auto}
+.persona-item label{display:flex;justify-content:space-between;align-items:baseline;gap:.3rem;flex-wrap:wrap}
+.persona-item label small{font:13px var(--sans);color:var(--muted);letter-spacing:0;white-space:nowrap}
+.persona-item .field{margin-top:.45rem;width:100%;font:16px/1.65 var(--serif);resize:vertical}
+.persona-suggestions,.persona-turn,.persona-keep,.template-shelf>div,.template-shelf article,.template-shelf button,.opening-packs label span,.persona-resumed,.name-line .roll-life{display:flex;align-items:center;gap:.5rem}
+.persona-suggestions{gap:.45rem .5rem;flex-wrap:wrap;margin-top:.55rem}
+.persona-suggestions button{min-height:34px;padding:.25rem .68rem;color:var(--jade);border:1px solid var(--line);border-radius:3px;font:15px/1.4 var(--serif);background:var(--input-bg)}
+.persona-suggestions button:hover,.persona-suggestions [aria-pressed=true]{background:#e9f1ea;border-color:var(--jade);color:var(--deep)}
+.persona-item.field-gender .persona-suggestions{gap:.24rem}
+.persona-item.field-gender .persona-suggestions button{font-size:14px;padding:.25rem .42rem}
+.form-scroll .name-line .roll-life{border-left:1px solid var(--line);border-radius:0;color:var(--jade);padding:.3rem 0 .3rem .9rem;white-space:nowrap;font:16px/1.4 var(--serif)}
+.persona-resumed,.persona-turn{justify-content:space-between;color:var(--muted);font:14px/1.7 var(--sans)}
+.persona-resumed{margin-bottom:.7rem;background:var(--wash);padding:0 .8rem}
+.persona-turn .secondary,.persona-keep{display:flex;align-items:center;gap:.25rem;font:15px/1.5 var(--serif);flex:none;padding:7px 13px;white-space:nowrap}
+.persona-keep{justify-content:center}
+.opening-packs{border-top:1px solid var(--line);padding-top:1rem}
+.opening-packs label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
+.opening-packs label .field{margin-top:0}
+.persona-review{padding:1.2rem clamp(12px,1.8vw,30px);border:1px solid var(--line);background:linear-gradient(140deg,var(--wash),transparent);overflow-wrap:anywhere}
+.persona-heading{display:flex;align-items:center;gap:1.1rem;margin-bottom:1rem}
+.persona-heading>span{border:1px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px #c2a572;width:3.7rem;height:4.25rem;display:grid;place-items:center;color:var(--cinnabar);font:32px/1 var(--kai);rotate:-4deg;flex:none}
+.persona-heading h3{font:600 25px/1.45 var(--serif);letter-spacing:.08em;color:var(--deep)}
+.persona-heading p{font:15px/1.7 var(--serif);color:var(--muted)}
+.persona-review dl>div{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(5em,22%) minmax(0,1fr);gap:.6rem;padding-block:.7rem;font:16px/1.75 var(--serif)}
+.persona-review dt{color:var(--jade);font-weight:600}
+.persona-review dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.persona-warning{color:var(--cinnabar)}
+.template-shelf{display:grid;gap:1rem;font:15px/1.65 var(--sans);color:var(--muted);overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+.template-shelf h3,.template-shelf h4{font:600 20px/1.6 var(--serif);color:var(--deep)}
+.template-shelf h4{font-size:18px}
+.template-shelf label{display:grid;gap:.6rem}
+.template-shelf>div{flex-wrap:wrap}
+.template-shelf article{padding:1rem 0;border-top:1px solid var(--line)}
+.template-shelf article>div{flex:1;min-width:0}
+.template-shelf button{font-size:15px;gap:.35rem;padding:.45rem .75rem;white-space:nowrap}
+.template-shelf .template-pending{background:var(--wash);padding:.5rem;justify-content:space-between}
+@media (min-width:791px) and (max-width:1220px){
+  .persona-tabs button{padding-inline:.5rem;font-size:16px}
+  .persona-fields:has(.field-alias){grid-template-columns:1fr 1fr}
+  .field-gender .persona-suggestions{position:relative}
+  .persona-item.field-gender{grid-column:1/-1;grid-row:2}
+  .persona-item.field-gender{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:center}
+  .persona-item.field-gender .field,.persona-item.field-gender .persona-suggestions{margin:0}
+  .form-scroll .name-line .roll-life{font-size:15px}
+}
+@media (max-width:790px){
+  .persona-tabs{position:sticky;top:0;z-index:2;background:var(--paper);padding-inline:.55rem;scroll-margin-top:5px}
+  .persona-tabs button{padding-inline:.25rem;font-size:16px;min-height:44px;letter-spacing:0}
+  .persona-fields:has(.field-alias){grid-template-columns:1fr 1fr;gap:.8rem}
+  .persona-item.field-gender{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem .6rem}
+  .persona-item.field-gender label{grid-column:1/-1}
+  .persona-item.field-gender .field,.persona-item.field-gender .persona-suggestions{margin:0}
+  .persona-turn{gap:1rem}
+  .persona-item .field{font-size:16px}
+  .persona-tabs button[data-filled]::after{top:5px;margin-left:0}
+}
+@media(max-width:480px){
+  .persona-tabs{padding-inline:3px}
+  .persona-tabs button{font-size:15px;padding:.55rem .35rem}
+  .scroll-form .name-line{gap:9px}
+  .form-scroll .name-line .roll-life{font-size:14px;gap:.25rem;padding-left:.5rem}
+  .opening-packs label{grid-template-columns:1fr;gap:.45rem}
+  .persona-review dl>div{font-size:15px}
+  .template-shelf button{font-size:14px;padding:.4rem .55rem}
+  .template-shelf article{flex-wrap:wrap}
+  .template-shelf article>div{flex:1 0 100%}
+}
+@media(max-width:355px){
+  .persona-tabs button{font-size:14px;padding-inline:.15rem}
+  .form-scroll .name-line .roll-life svg{display:none}
+  .persona-item label small{font-size:12px}
+}

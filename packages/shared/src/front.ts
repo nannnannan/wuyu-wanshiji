@@ -35,9 +35,11 @@ export const NpcIntentSchema = z.strictObject({
 });
 export type NpcIntent = z.infer<typeof NpcIntentSchema>;
 export const NpcIntentWireSchema = NpcIntentSchema.extend({ npcId: z.string().nullable().optional() });
-/** Routine narrator excerpts only; configured role focus can override it without changing the total model window. */
-export const narratorSoftExcerptTokens = 4_500;
-export const SceneNewsSchema = z.strictObject({ newsId: text, text: z.string() });
+/** Routine narrator excerpts only, independent of the full context window. */
+export const narratorSoftExcerptTokens = 1_000_000;
+export const SceneNewsSchema = z.strictObject({
+  newsId: text, text: z.string(), freshness: z.enum(['new', 'active', 'archive']).optional(),
+});
 export type SceneNews = z.infer<typeof SceneNewsSchema>;
 
 // The frozen brief keeps all accepted turn signals. Window assembly decides their slices and budget.

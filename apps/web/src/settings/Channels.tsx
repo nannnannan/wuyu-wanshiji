@@ -5,7 +5,7 @@ import { modelId } from '@wuyu/shared';
 import type { ChannelProbeResponse, ProviderKind } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 import type { PaneProps } from './Settings.tsx';
-import { buildChannel, mergeChannels, nextId, providers, usersOf } from './logic.ts';
+import { buildChannel, mergeChannels, nextId, providers, removedBindings, usersOf } from './logic.ts';
 import type { Channel } from './logic.ts';
 import { loadCatalog, saveRouting } from './network.ts';
 
@@ -61,6 +61,8 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
   const [kind, setKind] = useState<ProviderKind>(channel?.kind ?? 'openai_compat');
   const [source, setSource] = useState(channel?.credentialSource === 'env_ref' ? 'env' : 'key');
   const [testing, setTesting] = useState(false);
+  const [modelList, setModelList] = useState(channel?.models?.map(modelId).join('\n') ?? '');
+  const impact = removedBindings(data, channel, modelList.split(/[\n,，]/u).map(name => name.trim()));
   const modelListId = useId();
   const references = channel ? usersOf(channel.id, data) : [];
   const defaultHere = data.defaults?.channel === channel?.id && !!channel;
@@ -83,12 +85,15 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
+    const clear = (event.nativeEvent as SubmitEvent).submitter?.getAttribute('name') === 'clear-overrides';
     run('正在保存通道…', async signal => {
       const edited = buildChannel(values, channel);
       const useFirst = values.get('default') === 'on';
       const first = edited.models?.[0];
       if (useFirst && !first) throw new Error('请先填入要设为默认的模型名。');
       const fresh = await loadCatalog(signal);
+      const current = removedBindings(fresh, channel, edited.models?.map(modelId) ?? []);
+      if (JSON.stringify(current) !== JSON.stringify(impact)) throw new Error('模型分派刚有变化，请重新读取后核对受影响的角色。');
       if (useFirst && JSON.stringify(fresh.defaults) !== JSON.stringify(data.defaults)) {
         throw new Error('默认模型已在别处更改，请重新读取后再试。');
       }
@@ -96,18 +101,19 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
       await request('/api/settings/channels', { method: 'PUT', body, signal });
       signal.throwIfAborted();
       form.reset();
-      if (useFirst && first) {
+      if (clear || (useFirst && first)) {
         try {
-          const result = await saveRouting({
-            defaults: { channel: edited.id, model: modelId(first), fallback: data.defaults?.fallback ?? [] },
-          },signal);
+          const patch = clear ? current.patch : {};
+          if (useFirst && first) patch.defaults = { channel: edited.id, model: modelId(first), fallback: data.defaults?.fallback ?? [] };
+          const result = await saveRouting(patch,signal);
           open(edited.id, true);
           saved(result);
-          return '通道已保存。未单独分派的角色会用 ' + modelId(first) + '。';
+          return '通道已保存。' + (clear ? '已清除失效的角色和分组绑定。' : '')
+            + (useFirst && first ? '默认模型为 ' + modelId(first) + '。' : '');
         } catch {
           signal.throwIfAborted();
           await reload(signal,edited.id);
-          throw new Error('通道已保存，默认模型未能确认。请到“角色分派”核对。');
+          throw new Error('通道已保存，模型分派未能确认。请到“角色分派”核对。');
         }
       }
       await reload(signal,edited.id);
@@ -181,7 +187,9 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
             placeholder={channel?.hasCredential ? '留空沿用现有凭据' : source === 'env' ? 'WUYU_API_KEY' : '本地免密服务可留空'} />
         </label>
       </div>
-      <p className="ms-hint">官方根地址为 {providers[kind].url}。{source === 'env'
+      <p className="ms-hint">官方根地址为 {providers[kind].url}。{kind === 'openai_responses'
+        ? '使用 /responses 生成正文和结构化结果。检索服务请另选通道。'
+        : kind === 'openai_compat' ? '使用 /chat/completions 生成正文。' : ''}{source === 'env'
         ? '只填变量名，服务启动时需能读取该变量。' : '密钥会写入本机配置文件，页面不回显旧密钥。'}</p>
       <div>
         <div className="ms-model-heading">
@@ -190,7 +198,21 @@ function ChannelForm({ data, dirty, change, run, saved, navigate, channel, open 
             把首行模型设为全局默认</label>
         </div>
         <textarea className="field" id={modelListId} rows={3} name="models" spellCheck={false} placeholder="每行一个模型名，测试连接时先用首行模型"
-          defaultValue={channel?.models?.map(modelId).join('\n')} />
+          value={modelList} onChange={e => setModelList(e.currentTarget.value)} />
+        {impact.defaultRemoved && <p className="ms-warning" role="alert">全局默认模型已从清单移除。可勾选“把首行模型设为全局默认”一并更新。</p>}
+        {!!impact.names.length && <div className="ms-warning" role="alert">
+          <p>以下分派仍在使用移除或改名的模型。{impact.names.join('、')}</p>
+          <button className="secondary" type="submit" name="clear-overrides">保存并清除覆盖，跟随默认</button>
+          <p>只移除失效的绑定，保留其他参数。直接保存通道会保留原分派。</p>
+        </div>}
+        {!!channel?.models?.length && <details>
+          <summary>登记模型窗口（Token）</summary>
+          <p>登记值只供参考。模型实际窗口较小时，上游可能拒绝长请求。</p>
+          <div className="ms-grid">{channel.models.map(entry => <label key={modelId(entry)}>{modelId(entry)}
+            <input className="field" name={'model-window:' + modelId(entry)} type="number" min={1}
+              defaultValue={typeof entry === 'string' ? '' : entry.contextWindowTokens ?? ''} placeholder="参考值 1,000,000" />
+          </label>)}</div>
+        </details>}
       </div>
       <details>
         <summary>通道请求限制</summary>

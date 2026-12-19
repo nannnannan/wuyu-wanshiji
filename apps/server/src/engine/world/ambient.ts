@@ -2,6 +2,7 @@ import { DeltaOpSchema, ScopeIdSchema } from '@wuyu/shared';
 import type { ContextConfig, DeltaOp, SceneNews, Uncertainty } from '@wuyu/shared';
 import { z } from 'zod';
 import { backgroundPart as part, backgroundWindow, loreRef } from '../../context/layout/index.ts';
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
@@ -56,7 +57,9 @@ export async function runAmbient(input: {
   }))];
   const local = { kind: 'scope', id: scope } as const;
   const messages = backgroundWindow('macro.location', location,
-    '【地点常态总管】只推演这个地点的风物和市井动静。输出可公开的 digest、本地 news，以及仅本地 content_note 或 scope 标记的 proposals。绝不把里层原样投成传闻。',
+    WORLD_PROMPTS['macro.location'] +
+      '\n【地点常态总管】只写当下，不推进年份。只交 JSON，含可公开的 digest、本地 news 和至多 32 项 proposals。' +
+      'news 每条只写 text 与 importance（S、A、B），proposals 直接列本地操作。绝不把里层原样投成传闻。',
     { scope: new Set([scope]), lore: new Set([location, ...secrets.map(({ id }) => id), ...neighbors]),
       secret: new Set(secrets.map(({ id }) => id)), entity: new Set(names.keys()) }, [
       part('location_full_card', '【本地 ' + location + '】' + card.title + '\n' + (lore.publicBody(location) ?? ''), [loreRef(location)], true),

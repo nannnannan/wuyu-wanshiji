@@ -397,3 +397,19 @@ it('observes the new child after a user edit instead of starting another turn', 
   expect(handler.mock.calls.map(([path]) => path)).toEqual(['/api/nodes/u/edit', '/api/saves/A/tree?from=new-u&depth=1']);
   t.close();
 });
+
+it.each([true,false])('sends explicit rebuildContext=%s, retains the original and exposes a truncated candidate',async rebuildContext=>{
+  const {open,tree,handler}=game([root(),user(),answer()]);
+  const t=open();
+  await tick();
+  handler.mockReturnValueOnce(json({turnId:'r'})).mockImplementationOnce(()=>{
+    tree.nodes.push({...node('alt','u'),truncated:true});
+    return done('alt');
+  });
+  expect(await t.swipe('a',rebuildContext)).toBe(true);
+  await tick();
+  expect(JSON.parse(String(handler.mock.calls[0]?.[1].body))).toEqual({rebuildContext});
+  expect(t.view().path.at(-1)?.id).toBe('a');
+  expect(t.view().candidate).toMatchObject({id:'alt',truncated:true});
+  t.close();
+});

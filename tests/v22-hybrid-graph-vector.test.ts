@@ -407,12 +407,12 @@ it('Case 7: embeds only public excerpts, checkpoints batches, and restores uncha
     const publicText = buildPublicEmbeddingText({ ...keeper,
       body_json: { ...keeper.body_json, unlisted: { secret: secretText } },
       keys: [...keeper.keys ?? [], { key: '私用表达式', kind: 'regex' }],
-      content_core: '### 公开片段 `[[ref:WY-V01-COS-999]]` ' + '🪶'.repeat(700),
+      content_core: '### 公开片段 `[[ref:WY-V01-COS-999]]` ' + '🪶'.repeat(1400),
     });
     expect(publicText).toContain('公开片段');
     for (const hidden of [secretText, '私用表达式', '[[ref:', '###']) expect(publicText).not.toContain(hidden);
-    expect([...publicText].length).toBeLessThanOrEqual(1_200);
-    expect([...publicText.split('\n').at(-1)!.slice(3)].length).toBe(600);
+    expect([...publicText].length).toBeGreaterThan(1_200);
+    expect(publicText.split('\n').at(-1)).toBe('正文：公开片段 ' + '🪶'.repeat(1400));
 
     expect(count(cacheFile, 'embedding_cache')).toBe(total);
     embedBatch.mockClear();

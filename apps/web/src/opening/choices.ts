@@ -1,5 +1,5 @@
 import type { CharacterDraft, OpeningHeroineOption, OpeningOptionsResponse, RolePosition, PathTendency, MortalRegion, ObsessionPolarity, VillainStance } from '@wuyu/shared';
-import { CharacterDraftSchema } from '@wuyu/shared';
+import { CharacterDraftSchema, PlayerPersonaSchema, type PlayerPersona } from '@wuyu/shared';
 export { needsOpening } from '../net/index.ts';
 
 export function selectMatches(heroines: OpeningHeroineOption[], filter: string, search: string) {
@@ -46,6 +46,7 @@ export function allot(polarity:ObsessionPolarity, previous = '') {
 }
 
 export type Draft = {
+  persona?:PlayerPersona;
   name: string; obsession: string; role: RolePosition; path: PathTendency; custom: string;
   region: MortalRegion; location: string; gifts: string; past: string;
   polarity?: ObsessionPolarity;
@@ -63,7 +64,9 @@ export function fresh(options: OpeningOptionsResponse, woman: OpeningHeroineOpti
 
 export function describe(draft: Draft, woman: OpeningHeroineOption | null): CharacterDraft {
   const {name, obsession, role, path, custom, region, location, gifts, past} = draft;
+  const persona=PlayerPersonaSchema.parse(draft.persona??{});
   return CharacterDraftSchema.parse({
+    ...(Object.keys(persona).length?{persona}:{}),
     name: name.trim(), obsession: obsession.trim(), rolePosition: role, pathTendency: path,
     ...(draft.polarity ? {obsessionPolarity:draft.polarity} : {}),
     ...(draft.stance ? {villainStance:draft.stance} : {}),

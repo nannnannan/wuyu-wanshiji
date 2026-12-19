@@ -1,7 +1,8 @@
 import { loreRef } from '../../context/layout/index.ts';
+import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { realmRank, visibleNews } from '../../domain/world/index.ts';
 import type { SeasonProposal, SeasonStepContext } from '../contracts/index.ts';
-import { areaOf, finalizedNews, jsonPart, roleCall, scopeRef, scopeRegion, unique } from './season-data.ts';
+import { annualPublic, areaOf, finalizedNews, jsonPart, roleCall, scopeRef, scopeRegion, unique } from './season-data.ts';
 import type { SeasonRuntime } from './season-data.ts';
 
 export const finalSeasonId = 'L4.finalize';
@@ -22,7 +23,8 @@ function chronicleInput(rt: SeasonRuntime, input: SeasonStepContext, scope: stri
     if (scope === 'world') return event.scope === 'heaven' || event.scope === player.area && event.subject !== 'player';
     return event.scope === scope && (scope === player.area || event.subject === 'player');
   });
-  const text = unique([...events.map(({ text }) => text), ...visible.map(({ id }) => observed.get(id)!)]);
+  const text = unique([...events.map(({ text }) => text), ...visible.map(({ id }) => observed.get(id)!),
+    ...annualPublic(rt, scope)]);
   const shownLore = unique(visible.flatMap(({ id, publicText }) => {
     const row = final.news.find((n) => n.id === id);
     return row?.loreId && observed.get(id) === publicText ? [row.loreId] : [];
@@ -35,7 +37,7 @@ function archive(rt: SeasonRuntime, scope: string, text: string): SeasonProposal
   const region = rt.scopes.get(scope);
   const name = region?.lore_id ? rt.lore.get(region.lore_id)?.title : undefined;
   const title = scope === 'world' ? '天下天机录' : scope === 'personal' ? '此身天机录' : (name ?? scope) + '天机录';
-  return { chronicle: [{ scope, title, text: text.trim().slice(0, 4000) || '本年暂无可记的公开异动。' }] };
+  return { chronicle: [{ scope, title, text: text.trim() || '本年暂无可记的公开异动。' }] };
 }
 
 export function fallbackChronicle(rt: SeasonRuntime, input: SeasonStepContext, scope: string): SeasonProposal {
@@ -54,8 +56,7 @@ export async function runChronicle(rt: SeasonRuntime, input: SeasonStepContext, 
       ...(inner ? { unlocked: inner } : {}) }, [loreRef(id), ...(inner ? [loreRef(id, 'unlocked')] : [])], true)];
   });
   const answer = await roleCall(rt, input, stepId, 'chronicle.historian', scope, scope,
-    '【天机录史官】只记这一卷已定稿且玩家可见的表层事件，以及本窗明确标明已解锁的资料。' +
-      '未知之事留白，不虚构裁决，不替玩家代言。只交短卷正文。',
+    WORLD_PROMPTS['chronicle.historian'],
     { scope: new Set([scope]), lore: new Set(shownLore), unlocked }, [
       ...cards,
       jsonPart('scope_final_events_public_projection', text, [scopeRef(scope)]),
@@ -63,5 +64,7 @@ export async function runChronicle(rt: SeasonRuntime, input: SeasonStepContext, 
         [scopeRef(scope)]),
     ], { type: 'text' });
   const clean = rt.ports.cleaner.output(answer.text);
-  return clean.blocked || !clean.text.trim() ? fallbackChronicle(rt, input, scope) : archive(rt, scope, clean.text);
+  return clean.blocked || !clean.text.trim()
+    ? { ...fallbackChronicle(rt, input, scope), warning: { source: '天机录史官', reason: '回复未通过公开检查' } }
+    : archive(rt, scope, clean.text);
 }

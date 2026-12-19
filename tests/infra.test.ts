@@ -85,7 +85,7 @@ describe('local config and workspace paths', () => {
     const ref = 'env:FIXTURE_REFERENCE_ONLY';
     const key = 'FIXTURE_PLAINTEXT_NOT_A_REAL_KEY';
     try {
-      expect(readPublicConfig(temp.path)).toEqual({ channels: [], bindings: {}, budgetChars: 15_000 });
+      expect(readPublicConfig(temp.path)).toEqual({ channels: [], bindings: {}, budgetChars: 1_000_000 });
       const local = {
         channels: [
           { id: 'local', kind: 'openai_compat', baseUrl: 'https://example.test/api', apiKeyRef: ref },

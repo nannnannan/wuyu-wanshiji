@@ -122,6 +122,18 @@ export function bindRoster(read: SeasonRead, roster: Roster) {
   };
 }
 export type SeasonRuntime = ReturnType<typeof bindRoster>;
+/** Scope views include only confirmed public milestones and local events. Private pacts
+ * are supplied separately to the counterparty, not to their region or faction. */
+export function annualPublic(rt: SeasonRuntime, scope: string) {
+  const { annual, crises } = rt.basis;
+  const whole = scope === 'heaven' || scope === 'world' || scope === 'personal';
+  const own = rt.scopes.get(scope);
+  const visits = whole ? annual.public : [...annual.byLocation].flatMap(([id, lines]) =>
+    scope === 'location:' + id || areaOf(rt.scopes, 'location:' + id) === scope ? lines : []);
+  const visible = crises.filter(c => whole || (own?.kind === 'faction' ? !!own.lore_id && c.factionIds.includes(own.lore_id)
+    : !!own && (c.regions.includes(own.region) || c.regions.includes('global'))));
+  return unique([...visits, ...visible.map(c => c.title + '，' + c.publicText)]);
+}
 export function roleCall<T>(rt: SeasonRuntime, input: SeasonStepContext, stepId: string, role: AgentRole, scope: string,
   windowId: string, instruction: string, grants: WindowGrants, parts: Part[], output: ModelCall<T>['output']) {
   const messages = backgroundWindow(role, windowId, instruction, grants, parts, rt.ports.cleaner, input.note);
@@ -250,14 +262,22 @@ export function claimEnvironment(rt: SeasonRuntime, heaven: readonly ScopeDirect
 }
 export const claimSubjects = (claims: readonly Claim[]) => unique(claims.flatMap(({ op }) => claimEntityIds(op)));
 
+export function macroInstruction(instruction: string, scope: string, season: number, receivers: readonly string[]) {
+  return instruction
+    + '\n本次推演跨一整年，四季和节气沿年内流转。'
+    + '\n交 MacroReport JSON，scope 必须是 ' + scope + '，season 为 ' + season
+    + '。只给允许的下游发公开大势、信号与约束，报告、新闻和指令都不复述密辛。可发往：' + receivers.join('、');
+}
+
 export async function macroProposal(rt: SeasonRuntime, input: SeasonStepContext, stepId: string,
   role: 'macro.tiandao' | 'macro.region' | 'macro.location' | 'macro.faction', scope: string, windowId: string,
   instruction: string, grants: WindowGrants, parts: Part[], secrets: readonly Inner[], receivers: readonly string[],
   parents: readonly string[], senders: ReadonlySet<string>) {
-  const result = await roleCall(rt, input, stepId, role, scope, windowId, instruction
-    + '\n本次推演跨一整年，四季和节气沿年内流转。'
-    + '\n交 MacroReport JSON，scope 必须是 ' + scope + '，season 为 ' + input.fromSeason
-    + '。只给允许的下游发公开大势、信号与约束，报告、新闻和指令都不复述密辛。可发往：' + receivers.join('、'),
+  if (role !== 'macro.tiandao') {
+    const events = annualPublic(rt, scope);
+    if (events.length) parts.push(jsonPart('confirmed_annual_events', events, [scopeRef(scope)]));
+  }
+  const result = await roleCall(rt, input, stepId, role, scope, windowId, macroInstruction(instruction, scope, input.fromSeason, receivers),
   grants, parts, { type: 'json', name: 'scope_report', schema: MacroReportSchema });
   const raw = MacroReportSchema.parse(result.json);
   const guard = leakFilter(secrets);

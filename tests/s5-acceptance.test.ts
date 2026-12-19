@@ -102,7 +102,7 @@ it('reads the current projection independently of replay and preserves historica
     await f.clock.elapse(60_000);
     const changed = replay(nodeId);
     expect(changed).toMatchObject({ clock: { shichen: 3 }, player: { locationId: grove }, scene: { npcIds: [] } });
-    expect(changed.relations).toEqual([{ a: npcId, b: 'player', stage: 'acquainted', notes: '一同看灯。' }]);
+    expect(changed.relations).toEqual([{ a: npcId, b: 'player', stage: 'acquainted' }]);
     expect(f.raw(id, (db) => db.get('SELECT affinity_hidden FROM relationships')?.affinity_hidden)).toBe(10);
     expect(e.getState(id)).toEqual(changed);
     expect(e.switchBranch(id, root).state).toEqual(base);

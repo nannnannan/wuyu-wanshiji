@@ -29,10 +29,12 @@ describe('日录与下一轮预算',()=>{
     day('己',{gameYear:2}),day('庚',{gameYear:1,realDayKey:'2026-12-15'}),
   ];
   it('excludes muted and archived rows before applying pin, priority, day, year and count',()=>{
-    const {dailySummaries:s}=previewContext(preferences,days,[]);
+    expect(previewContext(preferences,days,[]).dailySummaries.ids).toEqual(['丙','乙','庚','己','甲']);
+    const capped={...preferences,maxDailySummaries:4};
+    const {dailySummaries:s}=previewContext(capped,days,[]);
     expect(s.ids).toEqual(['丙','乙','庚','己']);
     expect(days[0]!.id).toBe('甲');
-    expect(exclusion(days[0]!,preferences,s)).toBe('超出条数');
+    expect(exclusion(days[0]!,capped,s)).toBe('超出条数');
     expect(filterDays(days,'pinned','').map(r=>r.id)).toEqual(['丙','丁']);
     expect(filterDays(days,'active','第２年').map(r=>r.id)).toEqual(['己']);
     expect(filterDays(days,'muted','江上').map(r=>r.id)).toEqual(['戊']);
@@ -64,7 +66,8 @@ describe('日录与下一轮预算',()=>{
     const first=days[0]!;
     expect(dayChanges(first,{...dayForm(first),priority:0,includedInContext:false})).toEqual({priority:0,includedInContext:false});
     expect(dayChanges(s,{...dayForm(s),title:' 修订 '})).toEqual({title:'修订'});
-    for(const invalid of [{},{priority:-1},{title:' '},{summaryText:'甲'.repeat(6001)}]) {
+    expect(dayChanges(s,{...dayForm(s),summaryText:'甲'.repeat(6001)})).toEqual({summaryText:'甲'.repeat(6001)});
+    for(const invalid of [{},{priority:-1},{title:' '},{summaryText:' '}]) {
       expect(()=>dayChanges(s,{...dayForm(s),...invalid})).toThrow();
     }
   });

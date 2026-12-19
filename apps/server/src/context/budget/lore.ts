@@ -5,7 +5,7 @@ import type { LoreView } from '../../domain/lore/read/index.ts';
 import { inactiveOverlay, isNpc } from '../activate/index.ts';
 import type { ActivationCandidate } from '../activate/index.ts';
 import type { ProfileSpec } from '../profiles/index.ts';
-import { chars, clipText, cutPublic } from './allocator.ts';
+import { chars, cutPublic } from './allocator.ts';
 import type { BudgetItem } from './allocator.ts';
 
 const ordinal = new Map(TAXONOMY.map(({ code, ord }) => [code, ord]));
@@ -29,7 +29,7 @@ export function prepareLore(
   const staticOrder = order(true);
   const dynamicOrder = order(false);
   const printable = new Map(candidates.map(({ id, maxGranularity }) => [id, maxGranularity]));
-  let publicSceneLimit = 900;
+  let publicSceneLimit = sceneBudget;
   const items: BudgetItem[] = [];
   for (const candidate of candidates) {
     const { id, entry } = candidate;
@@ -49,7 +49,7 @@ export function prepareLore(
       : location || candidate.tier === 1 ? 1 : undefined;
     const depth = slot === 'C' ? 1 : 0;
     const template = entry.source === 'master';
-    const title = clipText(render(entry.title, id + ':title', depth, template).replace(/\s+/gu, ' ').trim(), 60)
+    const title = render(entry.title, id + ':title', depth, template).replace(/\s+/gu, ' ').trim()
       || '(无题)';
     const details = view.overlays(id);
     const inactive = inactiveOverlay(details);
@@ -60,12 +60,12 @@ export function prepareLore(
       : '状态覆盖：已覆灭，不得作为仍存续的势力或地点');
     if (cross) note.push('异域名片，不视为在场');
     for (const detail of details) {
-      if (detail.field === 'content_note') note.push(clipText(render(detail.value, id, depth), 100));
-      if (detail.field === 'realm') note.push('以现境界为准：' + clipText(render(detail.value, id, depth), 40));
+      if (detail.field === 'content_note') note.push(render(detail.value, id, depth));
+      if (detail.field === 'realm') note.push('以现境界为准：' + render(detail.value, id, depth));
       if (detail.field === 'location_id' || detail.field === 'faction_id') {
         const target = view.get(detail.value);
         if (target && (printable.get(target.id) ?? 0) >= 2) {
-          note.push((detail.field === 'location_id' ? '现地点：' : '现所属：') + clipText(render(target.title, target.id, depth), 60));
+          note.push((detail.field === 'location_id' ? '现地点：' : '现所属：') + render(target.title, target.id, depth));
         }
       }
     }
@@ -77,7 +77,7 @@ export function prepareLore(
       if (previous !== undefined) return previous;
       let text: string;
       if (grade === 1) {
-        const summary = clipText(render(entry.summary_compact, id + ':card', depth, template), 120);
+        const summary = render(entry.summary_compact, id + ':card', depth, template);
         text = prefix + summary + suffix;
       } else {
         const body = view.publicBody(id);
@@ -85,7 +85,7 @@ export function prepareLore(
         let core = render(body, id + ':core', depth, template);
         const inner = grade === 3 && max === 3 && entry.has_secret ? view.unlockedSecret(id, snap, req.profile) : undefined;
         const secret = inner ? render(inner, id + ':secret', depth, template) : '';
-        if (grade === 2) core = cutPublic(core, Math.max(1, (slot === 'B' ? publicSceneLimit : 900) - chars(prefix) - chars(suffix)));
+        if (grade === 2 && floor === 2 && slot === 'B') core = cutPublic(core, Math.max(1, publicSceneLimit - chars(prefix) - chars(suffix)));
         text = prefix + core + (secret ? '\n已解锁里层：' + secret : '') + suffix;
       }
       cache.set(grade, text);
@@ -100,6 +100,6 @@ export function prepareLore(
   const sceneFloors = items.filter(({ slot, floor }) => slot === 'B' && floor !== undefined);
   const cards = sceneFloors.filter(({ floor }) => floor === 1).reduce((sum, item) => sum + chars(item.render(1)), 0);
   const publicBodies = sceneFloors.filter(({ floor }) => floor === 2).length;
-  if (publicBodies > 0) publicSceneLimit = Math.min(900, Math.max(1, Math.floor((sceneBudget - cards) / publicBodies)));
+  if (publicBodies > 0) publicSceneLimit = Math.max(1, Math.floor((sceneBudget - cards) / publicBodies));
   return { items, reasons };
 }

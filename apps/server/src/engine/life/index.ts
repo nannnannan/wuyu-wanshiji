@@ -2,6 +2,7 @@ import { DeltaOpSchema, LoreIdSchema, MoodStateSchema } from '@wuyu/shared';
 import type { ContextConfig, DeltaOp, Uncertainty } from '@wuyu/shared';
 import { z } from 'zod';
 import { backgroundPart as part, backgroundWindow, loreRef } from '../../context/layout/index.ts';
+import { COMPANION_PROMPTS } from '../../context/profiles/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
 import { SelfSecretCapability } from '../../domain/lore/read/secret.ts';
@@ -30,7 +31,7 @@ export async function tickLife(input: {
   const owner = (value: string) => value === id || value === loreId;
   const cardRefs = loreId && card ? [loreRef(loreId, 'public', id), ...(inner ? [loreRef(loreId, 'secret', id)] : [])] : [];
   const messages = backgroundWindow('npc_life', id,
-    '【人物在线日常】你只写本人这段日常。只提自身心境、涉及本人的一步关系变化或本人名下标记。只知道眼前给出的消息，不替他人决定，不挪人。输出 LifeTick JSON。',
+    COMPANION_PROMPTS.npc_life,
     { entity: new Set([id]), lore: new Set(loreId ? [loreId] : []), secret: new Set(loreId ? [loreId] : []),
       scope: new Set(location ? [location] : []), episodeOwners: new Set([id]) }, [
       part('actor_full_card', '【本人 ' + id + '】' + actor.name + '\n' + (loreId && card ? lore.publicBody(loreId) ?? '' : '')

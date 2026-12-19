@@ -1,7 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 import {
   DEFAULT_CHANNEL_CONCURRENCY, ChannelRatePolicySchema, ModelCapsSchema, modelEmbeddingDimensions, modelId, modelWindowTokens, ParallelLimitSchema, resolveRoleBinding,
-  narratorSoftExcerptTokens, roleForProfile, ROLE_SPECS, roleWindowSettings, upgradeLegacyBindings, usableInputWindow,
+  ScribeConfigSchema, DEFAULT_SAFETY_TIMEOUT_MS, frontTimeouts, narratorExcerpt, roleForProfile, ROLE_SPECS, roleWindowSettings, upgradeLegacyBindings, usableInputWindow,
 } from '@wuyu/shared';
 import type {
   AgentRole, BindingSource, BindingTarget, ChannelProbeResponse, ChannelWrite, ConcurrencyConfig, ContextConfig,
@@ -12,6 +12,7 @@ import { createTokenEstimator } from '../index.ts';
 import { anthropic } from './adapters/anthropic.ts';
 import { gemini } from './adapters/gemini.ts';
 import { openaiCompat } from './adapters/openai-compat.ts';
+import { openaiResponses } from './adapters/openai-responses.ts';
 import { observeScopedAttempt } from './attempt-scope.ts';
 import { CapsStore, requestUsed } from './caps.ts';
 import { createCassetteFetch } from './cassette.ts';
@@ -23,12 +24,12 @@ import type {
   RerankHit, StopReason, StreamEvent, StructuredMode, ToolOutput, Usage, WireRequest, WireStructure,
 } from './types.ts';
 
-const adapters: Record<ProviderKind, ProviderAdapter> = { openai_compat: openaiCompat, gemini, anthropic };
+const adapters: Record<ProviderKind, ProviderAdapter> = { openai_compat: openaiCompat, openai_responses: openaiResponses, gemini, anthropic };
 const isRefused = (reason: StopReason): reason is 'refusal' | 'safety' => reason === 'refusal' || reason === 'safety';
 const publicTarget = ({ channel, kind, model }: ModelSpec): ModelTarget => ({ channel, kind, model });
 const targetKey = (target: ModelTarget) => JSON.stringify([target.channel, target.kind, target.model]);
 type EventSink = (event: StreamEvent) => void;
-type RetryBudget = { transient: number; parameter: boolean };
+type RetryBudget = { transient: number; parameters: Set<string>; max: number };
 type AttemptOptions = { role?: AgentRole; mode?: StructuredMode | undefined; hasPublished?: (() => boolean) | undefined;
   lifecycle?: ModelCall['attemptLifecycle'] };
 type RouterSettings = RoleBindings & {
@@ -37,9 +38,11 @@ type RouterSettings = RoleBindings & {
   context: ContextConfig | undefined;
   roleTuning: RoleTunings;
   perChannelDefault: number;
+  scribeParallel: number;
+  frontTimeout: number;
 };
 const bindingChain = ({ channel, model, fallback }: ProfileBinding): BindingTarget[] => [{ channel, model }, ...fallback];
-const newBudget = (): RetryBudget => ({ transient: 0, parameter: false });
+const newBudget = (max = 2): RetryBudget => ({ transient: 0, parameters: new Set(), max });
 const laneTiers: Partial<Record<AgentRole, number>> = {
   intent_gate: 0, tiandao_judge: 0, narrator: 0, npc_intent: 1, 'steward.scene': 1,
   'probe.undercurrent': 2, 'probe.memory': 2, 'probe.lore': 3,
@@ -65,12 +68,14 @@ export interface RouterOptions {
   roles?: RoleBindings['roles'];
   services?: ServiceRoleConfigs;
   context?: ContextConfig;
+  frontPipeline?: Parameters<typeof frontTimeouts>[0];
   roleTuning?: RoleTunings;
   /** @deprecated Pass the V2 role/family/default settings. */
   bindings?: PublicConfig['bindings'];
   fetch?: ModelFetch;
   caps?: CapsStore;
   concurrency?: number | Partial<ConcurrencyConfig>;
+  scribe?: { maxParallel?: number };
   /** Optional foreground deadline for the start of provider output. */
   firstTokenMs?: number | undefined;
   /** Optional background deadline, including queue time and retries for a target. */
@@ -90,10 +95,11 @@ export interface ModelBudget {
   settings: RoleWindowSettings & { modelWindowTokens?: number };
   estimateInputTokens?: (text: string) => number;
   narratorExcerptTokens?: number;
+  windowAssumed?: boolean;
 }
 type SettingsUpdate = Pick<
   RouterOptions,
-  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'bindings' | 'context' | 'roleTuning' | 'concurrency'
+  'channels' | 'defaults' | 'families' | 'roles' | 'services' | 'bindings' | 'context' | 'frontPipeline' | 'roleTuning' | 'concurrency' | 'scribe'
 >;
 
 function notify<T>(handler: ((value: T) => void | Promise<void>) | undefined, value: T): void {
@@ -116,9 +122,10 @@ function retryAfter(res: Response): number | undefined {
 
 export class ModelRouter {
   #settings: RouterSettings = { channels: new Map(), defaults: null, families: {}, roles: {}, services: {}, context: undefined,
-    roleTuning: {}, perChannelDefault: DEFAULT_CHANNEL_CONCURRENCY };
+    roleTuning: {}, scribeParallel: ScribeConfigSchema.parse({}).maxParallel, perChannelDefault: DEFAULT_CHANNEL_CONCURRENCY, frontTimeout: DEFAULT_SAFETY_TIMEOUT_MS };
   readonly #caps: CapsStore;
   readonly #queue: PriorityQueue;
+  readonly #scribeQueue: PriorityQueue;
   readonly #fetch: ModelFetch;
   readonly #firstTokenMs: number | undefined;
   readonly #totalMs: number | undefined;
@@ -137,6 +144,10 @@ export class ModelRouter {
       const channel = this.#settings.channels.get(id);
       return { ...channel, maxConcurrent: channel?.maxConcurrent ?? this.#settings.perChannelDefault };
     }, { now: this.#now, random: this.#random });
+    // Scribes cannot occupy a foreground slot, even when the ordinary channel has only one.
+    this.#scribeQueue = new PriorityQueue((id) => ({ ...this.#settings.channels.get(id),
+      maxConcurrent: this.#settings.scribeParallel, initialConcurrent: this.#settings.scribeParallel,
+    }), { now: this.#now, random: this.#random });
     this.updateSettings(options);
     this.#caps = options.caps ?? new CapsStore();
     this.#fetch = options.fetch ?? createCassetteFetch();
@@ -150,7 +161,7 @@ export class ModelRouter {
   }
 
   /** Apply persisted settings to future calls without draining or replacing the shared queue. */
-  updateSettings({ channels, defaults, families, roles, services, bindings, context, roleTuning, concurrency }: SettingsUpdate): void {
+  updateSettings({ channels, defaults, families, roles, services, bindings, context, frontPipeline, roleTuning, concurrency, scribe }: SettingsUpdate): void {
     const previous = this.#settings;
     const legacy = bindings && upgradeLegacyBindings(bindings);
     const perChannelDefault = (typeof concurrency === 'number' ? concurrency : concurrency?.perChannelDefault) ?? previous.perChannelDefault;
@@ -166,10 +177,12 @@ export class ModelRouter {
       roles: structuredClone(roles ?? legacy?.roles ?? previous.roles),
       services: services ? structuredClone(services) : previous.services,
       context: context ? structuredClone(context) : previous.context,
+      frontTimeout: frontPipeline ? frontTimeouts(frontPipeline).safety : previous.frontTimeout,
       roleTuning: roleTuning ? structuredClone(roleTuning) : previous.roleTuning,
-      perChannelDefault,
+      perChannelDefault, scribeParallel: scribe?.maxParallel ?? previous.scribeParallel,
     };
     this.#queue.refresh();
+    this.#scribeQueue.refresh();
   }
 
   #orderedServiceChannels(
@@ -330,14 +343,15 @@ export class ModelRouter {
   budgetFor(role: AgentRole): ModelBudget {
     const { context, channels } = this.#settings;
     const settings = roleWindowSettings(context, role);
-    const narratorExcerpt = role === 'narrator'
-      ? { narratorExcerptTokens: context?.roles.narrator?.focusTokens ?? narratorSoftExcerptTokens } : {};
+    const excerpt = role === 'narrator' ? { narratorExcerptTokens: narratorExcerpt(context).tokens } : {};
     const binding = resolveRoleBinding(role, this.#settings)?.binding;
     const channel = binding && channels.get(binding.channel);
-    if (!binding || !channel) return { settings, ...narratorExcerpt };
+    if (!binding || !channel) return { settings, ...excerpt };
     const modelWindow = modelWindowTokens(channel, binding.model);
     const target = { channel: binding.channel, kind: channel.kind, model: binding.model };
-    return { ...narratorExcerpt, settings: { ...settings, ...(modelWindow === undefined ? {} : { modelWindowTokens: modelWindow }) },
+    return { ...excerpt, windowAssumed: modelWindow === undefined,
+      // Channel metadata describes the provider, not an explicit input limit.
+      settings,
       estimateInputTokens: (text) => this.estimateInputTokens(target, text) };
   }
 
@@ -346,15 +360,18 @@ export class ModelRouter {
     if (!role) throw new RouterError('param', { hint: 'no_model_for_role' });
     if (request.deadlineOwner === 'front' && (!request.signal || request.priority !== 0 || request.stream
       || request.output.type !== 'json' || ROLE_SPECS[role].lane !== 'wait')) throw new RouterError('param');
+    if (request.retryMaxAttempts !== undefined && (!Number.isInteger(request.retryMaxAttempts)
+      || request.retryMaxAttempts < 0 || request.retryMaxAttempts > 3)) throw new RouterError('param');
     const settings = this.#settings;
     const tuning = settings.roleTuning[role];
     const roleBudget = roleWindowSettings(settings.context, role);
-    if (!Number.isSafeInteger(request.maxOutputTokens) || request.maxOutputTokens < 1) throw new RouterError('param');
+    if (request.maxOutputTokens !== undefined && (!Number.isSafeInteger(request.maxOutputTokens) || request.maxOutputTokens < 1)) throw new RouterError('param');
     const hasSamplingTuning = tuning?.temperature !== undefined || tuning?.topP !== undefined || tuning?.topK !== undefined;
     const call: ModelCall<T> = {
       ...request,
       role,
-      maxOutputTokens: Math.min(request.maxOutputTokens, roleBudget.maxOutputTokens),
+      maxOutputTokens: request.maxOutputTokens !== undefined && roleBudget.maxOutputTokens !== undefined
+        ? Math.min(request.maxOutputTokens, roleBudget.maxOutputTokens) : request.maxOutputTokens ?? roleBudget.maxOutputTokens,
       ...(hasSamplingTuning
         ? {
             sampling: {
@@ -382,9 +399,7 @@ export class ModelRouter {
       try {
         checkAbort(call.signal);
         const spec = 'kind' in target ? target : this.#spec(target.channel, target.model, settings);
-        const modelWindow = spec.contextWindowTokens ?? modelWindowTokens(settings.channels.get(spec.channel), spec.model)
-          ?? roleBudget.defaultModelWindowTokens;
-        if (this.estimateInputTokens(spec, prompt) > usableInputWindow(Math.min(roleBudget.windowTokens, modelWindow), call.maxOutputTokens)) {
+        if (this.estimateInputTokens(spec, prompt) > usableInputWindow(roleBudget.windowTokens, call.maxOutputTokens)) {
           throw new RouterError('param', { hint: 'context_window_exceeded' });
         }
         const result = await this.#runTarget(call, spec, publish, () => published);
@@ -508,12 +523,12 @@ export class ModelRouter {
     const spec = typeof target === 'string' ? this.#spec(target, options.model) : target;
     const caps = this.#caps.resolve(spec);
     const ping: ModelCall = { role: 'narrator', messages: [{ kind: 'turn', role: 'user', text: '请只回复“通道就绪”。' }],
-      stream: true, maxOutputTokens: 1024, priority: 1, output: { type: 'text' },
+      stream: true, priority: 1, output: { type: 'text' },
       sampling: { temperature: 0.3, topP: 0.8, topK: 16 }, ...(options.signal ? { signal: options.signal } : {}) };
     const started = this.#now();
     const basic = await this.#execute(ping, spec, newBudget(), undefined, undefined, undefined, false);
     if (isRefused(basic.stopReason)) throw new RouterError('refusal');
-    if (!basic.text.trim()) throw new RouterError('parse');
+    if (!basic.text.trim() || (spec.kind === 'openai_responses' && basic.stopReason !== 'end')) throw new RouterError('parse');
     const latencyMs = Math.max(0, this.#now() - started);
 
     const output = { type: 'json', name: 'probe_result', schema: z.object({ ok: z.boolean() }) } as const;
@@ -548,7 +563,7 @@ export class ModelRouter {
       for (let i = 0; i < 2; i++) {
         const result = await this.#execute(cacheCall, spec, newBudget(), undefined, undefined, undefined, false);
         if (isRefused(result.stopReason)) throw new RouterError('refusal');
-        if (!result.text.trim()) throw new RouterError('parse');
+        if (!result.text.trim() || (spec.kind === 'openai_responses' && result.stopReason !== 'end')) throw new RouterError('parse');
         readTokens = result.usage.cacheReadTokens;
         writeTokens = Math.max(writeTokens, result.usage.cacheWriteTokens);
       }
@@ -617,11 +632,14 @@ export class ModelRouter {
   }
 
   async #runTarget<T>(call: ModelCall<T>, spec: ModelSpec, publish?: EventSink, hasPublished?: () => boolean): Promise<FinalResult<T>> {
-    if (call.priority === 0 || this.#totalMs === undefined) return this.#runModes(call, spec, publish, hasPublished);
-    // Background work gets one total budget per target, including delays and structured-output fallback attempts.
+    // The front owns its concurrent lanes. Bound independent preflight calls (including intent_gate)
+    // over the entire target attempt, even if a retry or the dispatch queue has not started yet.
+    const preflight = call.deadlineOwner !== 'front' && !call.stream && ROLE_SPECS[call.role].lane !== 'none';
+    const total = call.priority === 0 ? (preflight ? this.#settings.frontTimeout : 0) : this.#totalMs;
+    if (!total) return this.#runModes(call, spec, publish, hasPublished);
     const deadline = new AbortController();
     const signal = call.signal ? AbortSignal.any([call.signal, deadline.signal]) : deadline.signal;
-    const timer = setTimeout(() => deadline.abort(), this.#totalMs);
+    const timer = setTimeout(() => deadline.abort(), total);
     try { return await this.#runModes({ ...call, signal }, spec, publish, hasPublished); }
     catch (error) {
       if (!call.signal?.aborted && deadline.signal.aborted) {
@@ -633,7 +651,7 @@ export class ModelRouter {
   }
 
   async #runModes<T>(call: ModelCall<T>, spec: ModelSpec, publish?: EventSink, hasPublished?: () => boolean): Promise<FinalResult<T>> {
-    const budget = newBudget();
+    const budget = newBudget(call.retryMaxAttempts);
     if (call.output.type === 'text') {
       const result = await this.#execute(call, spec, budget, undefined, publish, hasPublished, true, (partial) => {
         if (!partial.text && partial.stopReason !== 'length') throw new RouterError('parse');
@@ -641,10 +659,10 @@ export class ModelRouter {
       return result as FinalResult<T>;
     }
     const output = call.output;
-    const modes = structureModes(spec.kind, this.#caps.resolve(spec));
+    const modes = structureModes(spec.kind, this.#caps.resolve(spec), call.structuredModePreference);
     let feedback: string | undefined;
     for (const mode of modes) {
-      for (let pass = 0; pass < (mode === 'prompt' ? 2 : 1); pass++) {
+      for (let pass = 0; pass < (mode === 'prompt' ? 1 + (call.retryMaxAttempts ?? 1) : 1); pass++) {
         const wire = makeStructure(output, mode, pass > 0 ? feedback : undefined);
         try {
           let json!: T;
@@ -658,7 +676,11 @@ export class ModelRouter {
           const failure = safeError(error, 'parse');
           if (failure.kind !== 'parse' && failure.kind !== 'param') throw failure;
           // A prompt retry is for a bad output, not a rejected request.
-          if (mode === 'prompt' && (failure.kind === 'param' || pass > 0)) throw failure;
+          if (mode === 'prompt' && (failure.kind === 'param' || pass >= (call.retryMaxAttempts ?? 1))) throw failure;
+          if (mode === 'prompt' && call.retryMaxAttempts !== undefined) {
+            if (budget.transient >= budget.max) throw failure;
+            budget.transient++;
+          }
           feedback = failure instanceof StructureFailure ? failure.feedback : '未收到完整且合法的 JSON。';
         }
       }
@@ -713,6 +735,8 @@ export class ModelRouter {
         // C4 owns the deadline for its non-streaming lanes, which have no first token before the full JSON.
         if (call.deadlineOwner === 'front') await execute(queueSignal, () => {});
         else await this.#timed(call.priority, queueSignal, execute);
+        if (partial.stopReason === 'aborted') throw new RouterError('aborted');
+        if (spec.kind === 'openai_responses' && call.output.type === 'text') delete partial.toolCalls;
         if (verify && !isRefused(partial.stopReason)) {
           checkAbort(queueSignal);
           const verification = verify(partial);
@@ -723,6 +747,7 @@ export class ModelRouter {
       } catch (error) {
         const failure = safeError(error);
         const { parameter, ...details } = failure.details;
+        if (spec.kind === 'openai_responses') delete partial.toolCalls;
         if (failure.kind === 'refusal') {
           partial.stopReason = details.stopReason ?? 'refusal';
           if (observe) this.#observe(call, spec, partial.usage, 'refused', started, ttftMs);
@@ -771,10 +796,11 @@ export class ModelRouter {
       checkAbort(signal);
       if (lifecycle?.canStart() === false) throw new RouterError('aborted');
       try {
-        return await this.#queue.run(spec.channel, priority, task, signal, {
+        const queue = role === 'extractor' || role === 'lore_scribe' ? this.#scribeQueue : this.#queue;
+        return await queue.run(spec.channel, priority, task, signal, {
           subPriority: role ? laneTiers[role] ?? 0 : 0,
           retryRateLimit: (failure) => {
-            if (failure.kind !== 'retryable' || hasPublished?.() || budget.transient >= 2 || lifecycle?.canStart() === false) return false;
+            if (failure.kind !== 'retryable' || hasPublished?.() || budget.transient >= budget.max || lifecycle?.canStart() === false) return false;
             budget.transient++;
             return true;
           },
@@ -787,10 +813,16 @@ export class ModelRouter {
         if (failure.kind === 'param' && parameter) {
           this.#caps.reject(spec, parameter);
           const rejectedMode = (mode === 'schema' && parameter === 'response_format') || (mode === 'tools' && parameter === 'tools');
-          if (!rejectedMode && !budget.parameter && !hasPublished?.()) { budget.parameter = true; continue; }
+          // Responses gateways may report temperature and top_p in separate 400s.
+          // Only retry a field that was actually present and never replay published prose.
+          const limit=spec.kind==='openai_responses'?Math.max(1,budget.max):1;
+          if (!rejectedMode && budget.parameters.size<limit && !budget.parameters.has(parameter) && !hasPublished?.()) {
+            budget.parameters.add(parameter);
+            continue;
+          }
         }
         if (failure.kind === 'retryable' && !isRateLimited(failure) && !failure.details.timeout && !hasPublished?.()
-          && budget.transient < 2 && lifecycle?.canStart() !== false) {
+          && budget.transient < budget.max && lifecycle?.canStart() !== false) {
           const backoff = 250 * 2 ** budget.transient++ * (0.75 + 0.5 * this.#random());
           try { await abortable(this.#sleep(Math.max(backoff, failure.details.retryAfterMs ?? 0), signal), signal); }
           catch (error) { throw signal?.aborted ? new RouterError('aborted') : safeError(error); }
