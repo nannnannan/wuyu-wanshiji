@@ -159,3 +159,7 @@ pnpm inspect
   - 后端 V2–V2.4 演进：[后端架构V2优化方案](./规划提案/后端架构V2优化方案_并发上下文与长期记忆_CarbonHigh.md) ｜ [V2.2 混合图谱向量](./规划提案/后端架构V2.2_混合图谱与向量召回引擎_CarbonHigh.md) ｜ [V2.3 满血4096与精排](./规划提案/后端架构V2.3_千问满血4096向量与Reranker精排_CarbonHigh.md) ｜ [V2.4 跨品类语义桥](./规划提案/后端架构V2.4_跨品类向量语义桥_CarbonHigh.md)
   - 795 星簇纵切精修总计划：[全库21402条星簇纵切精修总计划_CarbonHigh.md](./规划提案/全库21402条星簇纵切精修总计划_CarbonHigh.md)
 - 版本历史：[CHANGELOG.md](./CHANGELOG.md)
+
+## 许可范围
+
+本仓库中由 nannnannan 享有版权的原创部分采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第三方依赖、字体、外部预设和引用素材保留各自的权利和许可。字体许可见 [字体目录](apps/web/public/fonts/)。
