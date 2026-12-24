@@ -24,10 +24,12 @@ const terms = ['立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立�
   '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至', '小寒', '大寒'];
 const shichen = [...'子丑寅卯辰巳午未申酉戌亥'];
 const polarityLabel = { positive: '正向', neutral: '中性', negative: '负向' } as const;
-function formatObsession(value: Pick<ReadSnapshot['state']['player'], 'obsession' | 'obsessionPolarity' | 'obsessionHistory'>): string {
+const stanceLabel = { latent: '潜伏', hostile: '敌对', withdrawn: '退隐' } as const;
+function formatObsession(value: Pick<ReadSnapshot['state']['player'], 'obsession' | 'obsessionPolarity' | 'obsessionHistory' | 'villainStance'>): string {
   const recent = (value.obsessionHistory ?? []).slice(-3).map(({ from }) => from);
   const meta = [
     value.obsessionPolarity ? polarityLabel[value.obsessionPolarity] : '',
+    value.villainStance ? '反派立场：' + stanceLabel[value.villainStance] : '',
     recent.length ? '曾执：' + recent.join('→') : '',
   ].filter(Boolean);
   return (meta.length ? '当下执念「' : '执念「') + value.obsession + '」' + (meta.length ? '（' + meta.join('；') + '）' : '');
@@ -419,7 +421,7 @@ export function renderLoreAtGranularity(entry: EntryLite, grade: Grade, view: Lo
   return bannerAnd(banner, [namecard, facts, body].filter(Boolean).join('\n') + inner);
 }
 
-const spotlightWords = /[问問]心[劫关關]|[问問]心(?:试炼|試煉)|(?:^|我(?:来|要|想|开始))[问問]心(?:[。！？.!?\s]|$)|\bwenxin\b|表白|告白|[结結]契|[结結]为道[侣侶]|缔结羁绊|\b(?:confession|bonding)\b/iu;
+const spotlightWords = /[问問]心[劫关關]|[问問]心(?:试炼|試煉)|(?:^|我(?:来|要|想|开始))[问問]心(?:[。！？.!?\s]|$)|\bwenxin\b|表白|告白|[结結]契|[结結]为道[侣侶]|缔结羁绊|背叛|[决決]裂|死[斗鬥]|血仇|[夺奪]舍|[杀殺]意|\b(?:confession|bonding|betrayal|duel)\b/iu;
 const debutWords = /初[遇见見](?:首秀|特写|特寫|高光)|首次登场|初次登场|\bfirst[- ]encounter spotlight\b/iu;
 
 function personaSpotlight(ids: readonly string[], primary: string | undefined, cast: ReadonlyMap<string, NpcIntent>,
@@ -457,7 +459,11 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const notes = [...front.uncertainties];
   const note = (value: Uncertainty) => { notes.push(value); };
   const placed = new Map(prefix.stableLore);
-  const present = new Set(sceneActors(visibility, view));
+  const present = new Set([
+    ...sceneActors(visibility, view),
+    ...prefix.actorCards.keys(),
+    ...brief.cast.map(({ npcId }) => npcId).filter((id) => visibility.state.scene.npcIds.includes(id)),
+  ]);
   const clean = (text: string, depth = 0) => cleaner.prompt(text, depth);
   const here = physicalLocation(snap, view);
   const location = here && here.title;
@@ -497,9 +503,13 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
       if (!entry) return [];
       const banner = formatOverlayBanner(id, view);
       const npcState = (moved ? visibility : snap).npcMeta?.[id]?.state;
+      const npcObsessionMeta = [
+        npcState?.obsessionPolarity ? polarityLabel[npcState.obsessionPolarity] : '',
+        npcState?.villainStance ? '反派立场：' + stanceLabel[npcState.villainStance] : '',
+      ].filter(Boolean);
       const npcObsession = npcState?.obsessionHistory?.length
-        ? '现执念「' + npcState.obsession + '」' + (npcState.obsessionPolarity ? '（' + polarityLabel[npcState.obsessionPolarity] + '）' : '')
-        : '';
+        ? '现执念「' + npcState.obsession + '」' + (npcObsessionMeta.length ? '（' + npcObsessionMeta.join('；') + '）' : '')
+        : npcState?.villainStance ? '反派立场：' + stanceLabel[npcState.villainStance] : '';
       const tier = leads.has(id) || full === id ? 2 : pinned.tier ? 1 : 0;
       if (!tier) return [{ projection: 'selected_public_and_unlocked', refs: [entity, loreRef(id)],
         text: bannerAnd(banner, [personaNamecard(entry.title, entry.summary_compact), npcObsession, reaction('')].filter(Boolean).join('\n')) }];

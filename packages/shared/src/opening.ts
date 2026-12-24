@@ -184,21 +184,21 @@ export const ROLE_POSITION_PRESETS: readonly RolePositionPreset[] = [
 export const PATH_TENDENCY_OPTIONS: readonly PathTendencyOption[] = [
   {
     id: 'zheng',
-    nameZh: '正道·炼执成愿',
-    motto: '守诺明心，将一己执念炼作护人之愿',
-    description: '重信诺、守明规，不以修为欺压凡俗，愿在漫长岁月中把心头执念一寸寸磨成清明宏愿。',
+    nameZh: '正道·守戒明心',
+    motto: '立矩护人，难时仍守己约',
+    description: '以门规戒律与本心驾驭执念，讲求诺言与担当；遇亲友犯禁或大局相迫时，须亲手承担取舍之重。',
   },
   {
     id: 'zhongli',
-    nameZh: '中立·自在逍遥',
-    motto: '不拘门户，顺本心看遍四时山水烟火',
-    description: '不慕高台说教，亦不喜无端争狠，重眼前清茶良友与自在步履，正魔皆凭行事论交情。',
+    nameZh: '中立·随心逐道',
+    motto: '不拘门户，利害与心意自决',
+    description: '不附正魔名号，凭技艺、眼力与交易行走五域；既可独善求真，也可在风波起时自行择边。',
   },
   {
     id: 'mo',
-    nameZh: '魔道·燃执破障',
-    motto: '直面真欲，宁燃心火不作违心虚言',
-    description: '五域正魔同源执念，魔道并非滥杀狂徒，而是坦承爱憎、不肯自欺，守住底线与本地宿约的同时绝不向虚伪低头。',
+    nameZh: '魔道·纵执掠道',
+    motto: '弱肉强食，以他人代价成己道果',
+    description: '纵容恶执、贪欲与杀心，夺脉抢机、不择手段；入魔道便须直面正道清剿与同门倾轧的真实血价。',
   },
 ] as const;
 
@@ -219,23 +219,23 @@ export const OPENING_REGIONS_META: Readonly<Record<MortalRegion, {
 }>> = {
   dongcang: {
     nameZh: '东苍',
-    epithet: '诗剑烟水 · 千镜书风',
-    summary: '清溪竹影与千镜湖港交织的文剑之域，十里落剑入城，百炼铁声、书院松墨与画舫茶香并存。',
+    epithet: '诗剑烟水 · 暗峰潜影',
+    summary: '清溪竹影与千镜湖港交织的文剑之域，白虹铸剑与书院墨香之下，亦藏幽月暗峰的阴寒耳目与世家暗斗。',
   },
   xihuang: {
     nameZh: '西荒',
-    epithet: '大漠星火 · 驼铃古酒',
-    summary: '红石绿洲、千灯丹霞与星漠夜市相连的豪迈边域，重共水古礼与袖中摸价，胡杨炭盆常为远客留暖。',
+    epithet: '大漠砾原 · 血税争水',
+    summary: '绿洲驼市、神火炉坊与星漠夜市夹在广漠之间，赤原矿场血税沉重，漠外劫道频仍，一口净水与一盆暖火皆来之不易。',
   },
   nanman: {
     nameZh: '南蛮',
-    epithet: '翠江百药 · 吊脚弦歌',
-    summary: '丹穴药都、千层梯田水巷与吊脚歌城相依的灵秀山川，守采药留根与免诊义约，星蝶微光映照竹桥。',
+    epithet: '翠江百药 · 毒瘴黑帆',
+    summary: '丹穴药都、吊脚歌城与蛊寨水巷依山临水，深林毒瘴凶险，南港外海常有红莲黑帆劫掠商舟，灯火安稳只在守得住的城寨之内。',
   },
   beihai: {
     nameZh: '北海',
-    epithet: '霜华地热 · 寒梅暖炉',
-    summary: '蓝冰温泉长廊、寒梅剑诗古渡与悬崖暖火石屋相守的北境，风雪虽烈，正魔行客围炉共饮不拔剑。',
+    epithet: '霜华暖廊 · 断崖寒阶',
+    summary: '蓝冰温泉廊与寒梅古渡护着北境商旅，城外雪原严寒致命，幽烛断崖上孤星魔宗威压森冷，独行一步踏错便再难回城。',
   },
 };
 
@@ -245,8 +245,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.dongcang.baihong_city',
       title: '白虹城',
       region: 'dongcang',
-      summary: '青冥剑域铸剑名城，北望青霄三十六峰，东街百炼坊铁声不绝，西巷茶寮云驿清宁，守剑玉验辉与十里落剑旧制。',
-      atmosphere: '清溪穿东街石渠而过，淬火水雾混着西巷雨前灵茶清气，往来剑客皆在城外敛芒入鞘，冬春炉畔常飘烤橘微香。',
+      summary: '青冥剑域铸剑名城，北望青霄三十六峰，东街百炼坊铁声不绝，西巷茶寮云驿清宁，入城须验剑玉并守十里落剑规矩。',
+      atmosphere: '清溪穿东街石渠而过，淬火水雾混着西巷雨前灵茶清气，城门巡剑弟子查验腰牌极严，入城方得片刻安歇。',
       recommendedFor: ['sect_disciple', 'legacy_heir', 'wandering_folk'],
       fallbackNpcs: [
         { id: 'npc.dongcang.gu_yanran', title: '顾烟岚', kind: 'npc_core' },
@@ -298,7 +298,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       title: '瑶光天池城',
       region: 'xihuang',
       summary: '瑶光绿洲道中枢名城，依碧蓝天池灵眼与三十六池暗渠筑城，汇袖中摸价驼市、淬体古酒坊与四海云驿总站。',
-      atmosphere: '红石穹顶与胡杨长堤映在碧蓝天池水面，湖岸驼市茶锅翻滚着咸奶茶香，老商客笼袖议价，风里带着清润水气。',
+      atmosphere: '红石穹顶与胡杨长堤映在碧蓝天池水面，湖岸驼市茶锅翻滚着咸奶茶香，护商刀客与老商客笼袖议价，水契与路引查得极紧。',
       recommendedFor: ['sect_disciple', 'wandering_folk', 'custom'],
       fallbackNpcs: [
         { id: 'npc.xihuang.song_zhaoyue', title: '宋昭月', kind: 'npc_core' },
@@ -310,8 +310,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.xihuang.wangxing_zhen_yeshi',
       title: '望星镇与星漠夜市',
       region: 'xihuang',
-      summary: '坠星西极漠东缘青石平顶重镇与琉璃灯夜市，交易天外陨铁与星纹沙漏，长街十丈设公用胡杨炭火盆。',
-      atmosphere: '青石平顶街巷悬起成串防风琉璃灯，十丈一盆胡杨木炭烧得通红，行客与散修围盆烘着麦饼，铁锅沙葱香气扑鼻。',
+      summary: '坠星西极漠东缘青石平顶重镇与琉璃灯夜市，交易天外陨铁、黑市残器与星纹沙漏，夜里风沙骤紧、真假货色混杂。',
+      atmosphere: '青石平顶街巷悬起成串防风琉璃灯，胡杨炭盆映着往来兜帽行客，摊前算珠脆响，出了灯影外便是随时吞人的荒漠夜色。',
       recommendedFor: ['wandering_folk', 'reincarnated', 'custom'],
       fallbackNpcs: [
         { id: 'npc.xihuang.tang_xinyue', title: '唐新月', kind: 'npc_core' },
@@ -323,7 +323,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.xihuang.qiandeng_shiku_shoudengxiang',
       title: '千灯石窟守灯旧巷',
       region: 'xihuang',
-      summary: '千灯丹霞岭万重石龛下的青石旧巷，流传守灯石匠旧事，寒门匠客可免费借宿饮热奶茶、早起替低龛添油。',
+      summary: '千灯丹霞岭万重石龛下的青石旧巷，流传守灯石匠旧事，过路匠客须替低龛添油换一宿遮风石榻。',
       atmosphere: '丹霞红岩绝壁下层叠石龛灯火温黄，枣荫小栈门前飘着焙枣干与热奶茶香，早起添油的木梯轻靠在青石阶旁。',
       recommendedFor: ['legacy_heir', 'reincarnated'],
       fallbackNpcs: [
@@ -335,8 +335,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.xihuang.shenhuo_cheng_bailianfang',
       title: '神火城百炼大炉坊',
       region: 'xihuang',
-      summary: '神火城核心炼器炉区，共立进门卸兵、问炉不问仇铁律，设十二地火炉、留名铁砧与北海冰髓淬池。',
-      atmosphere: '红岩半廊内十二座地火炉暖光映亮石柱，冰髓淬池腾起清白水雾，外廊温茶木桶与烤麦饼棚正敞着迎客。',
+      summary: '神火城核心炼器炉区，坊内凭炉筹排期、严禁私斗扰火，设十二地火炉、留名铁砧与北海冰髓淬池。',
+      atmosphere: '红岩半廊内十二座地火炉热浪扑面，冰髓淬池腾起白雾，重锤与护坊阵铃此起彼伏，违坊规动武者当场扣器逐出。',
       recommendedFor: ['legacy_heir', 'sect_disciple'],
       fallbackNpcs: [
         { id: 'npc.xihuang.lu_danxia', title: '鲁丹霞', kind: 'npc_core' },
@@ -349,8 +349,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.nanman.qingluan_baiyao_city',
       title: '青鸾百药城',
       region: 'nanman',
-      summary: '丹穴药谷谷口药都，青石长街百步一药庐，入城落剑卸兵，正魔凡俗皆享免诊义约与平价药茶。',
-      atmosphere: '清渠绕着晒满百草的竹匾流过青石长街，悬壶总阁前药香清润，早市背篓药农正凭留根木签慢声议价。',
+      summary: '丹穴药谷谷口药都，青石长街百步一药庐，行论龄定价之规，城中护阵禁斗，偏巷义诊棚全凭药师自贴灵草支撑。',
+      atmosphere: '清渠绕着晒满百草的竹匾流过青石长街，悬壶总阁前药香清润，采药人背篓里尚带深林湿泥与毒瘴防雾囊。',
       recommendedFor: ['sect_disciple', 'wandering_folk', 'legacy_heir'],
       fallbackNpcs: [
         { id: 'archetype.nanman.m3_b21_40_03', title: '蒙阿石', kind: 'npc_archetype' },
@@ -362,7 +362,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.nanman.jiuge_song_city',
       title: '九歌歌城',
       region: 'nanman',
-      summary: '九歌灵渊碧潭畔依崖层叠的吊脚云城，彩云百族十部会盟首府，梯田音律水道自鸣五音，以歌会友。',
+      summary: '九歌灵渊碧潭畔依崖层叠的吊脚云城，彩云百族十部会盟首府，梯田音律水道自鸣五音，寨门入夜落锁设防。',
       atmosphere: '依崖架筑的吊脚木楼间悬着银铃与蜡染云锦，崖壁音律水道流泉叮咚成调，花街早摊飘着甜米酒与青香米饭热气。',
       recommendedFor: ['wandering_folk', 'custom', 'reincarnated'],
       fallbackNpcs: [
@@ -374,8 +374,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.nanman.zhixing_gu_village',
       title: '织星灵蛊寨星蝶织丝坊',
       region: 'nanman',
-      summary: '句芒林北麓织星蛊寨核心吊脚木楼织坊，借星蝶微光慢织织梦灵丝，待客以花露清茶，守净手息声之规。',
-      atmosphere: '巨榕翠竹掩映的吊脚长廊悬着温玉素灯，几点淡青星蝶绕着漂丝山泉轻旋，竹案上备着清润的迎客花露茶。',
+      summary: '句芒林北麓织星蛊寨核心吊脚木楼织坊，借星蝶微光慢织织梦灵丝，外客入寨须验毒符并守净手息声之规。',
+      atmosphere: '巨榕翠竹掩映的吊脚长廊悬着温玉素灯，几点淡青星蝶绕着漂丝山泉轻旋，寨门外隐约可见警示毒瘴的红漆木牌。',
       recommendedFor: ['sect_disciple', 'legacy_heir'],
       fallbackNpcs: [
         { id: 'npc.nanman.miao_lingxi', title: '苗灵汐', kind: 'npc_core' },
@@ -386,7 +386,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.nanman.cuijiang_terraced_waterlanes',
       title: '灵渊翠江梯田水巷',
       region: 'nanman',
-      summary: '灵渊翠江中游千层梯田水巷与干栏木楼聚落，竹桥悬铃通户，守采药留根、草木共修礼俗。',
+      summary: '灵渊翠江中游千层梯田水巷与干栏木楼聚落，竹桥悬铃通户，守采药留根之俗，也常备防瘴药烟抵御山林异动。',
       atmosphere: '千层水田映着晨云天光，平底竹筏穿过悬铃竹桥，古榕茶棚下摆着刚蒸熟的草木染饭与新焙露芽青茶。',
       recommendedFor: ['reincarnated', 'wandering_folk', 'custom'],
       fallbackNpcs: [
@@ -400,8 +400,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.shuanghua_hotspring_street',
       title: '霜华不夜城地热温泉长廊',
       region: 'beihai',
-      summary: '霜华不夜城中轴地热温泉主街，蓝冰拱廊嵌暖玉灯四季如春，半数热道让予凡人裘市暖房。',
-      atmosphere: '百丈蓝冰拱廊内暖玉灯柔光融融，暗渠地热温泉漫起轻暖白雾，裘市暖棚与梅崖茶寮飘着现炒青燕麦香。',
+      summary: '霜华不夜城中轴地热温泉主街，蓝冰拱廊嵌暖玉灯抵御极寒，商旅与猎户在此购炭备药、打探雪原险情。',
+      atmosphere: '百丈蓝冰拱廊内暖玉灯柔光融融，暗渠地热温泉漫起白雾，裘市暖棚与梅崖茶寮飘着热汤香气，门外便是刮骨寒风。',
       recommendedFor: ['wandering_folk', 'custom', 'sect_disciple'],
       fallbackNpcs: [
         { id: 'npc.beihai.qi_nuanlu', title: '齐暖炉', kind: 'npc_core' },
@@ -412,8 +412,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.hanmei_ancient_plum_grove',
       title: '寒梅渡古梅林与剑诗渡津',
       region: 'beihai',
-      summary: '玄冰裂谷口三百株傲雪古梅林与石阶渡津，留热雪茶棚、采瓣不折枝梅酿约与临水剑诗刻壁。',
-      atmosphere: '蓝冰峡水畔三百株老梅映雪盛放，不挂门牌的热雪茶棚炉汤微沸，青石渡阶旁停着刚刷好防冻桐油的小渡船。',
+      summary: '玄冰裂谷口三百株傲雪古梅林与石阶渡津，渡口热雪茶棚是入裂谷前最后一处落脚点，往来皆须结伴防风。',
+      atmosphere: '蓝冰峡水畔三百株老梅映雪盛放，渡口热雪茶棚炉汤微沸，青石渡阶旁停着刚刷好防冻桐油的小渡船。',
       recommendedFor: ['sect_disciple', 'reincarnated'],
       fallbackNpcs: [
         { id: 'npc.beihai.ye_xueyin', title: '叶雪吟', kind: 'npc_core' },
@@ -424,8 +424,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.guxing_cliff_warm_inn',
       title: '孤星崖壁暖火避风客栈',
       region: 'beihai',
-      summary: '幽烛断崖星石阶旁背风处敞开的三间厚石暖火屋，免费备足松炭干粮与烧水铁壶，不问正魔凡修。',
-      atmosphere: '黑玄武岩厚石屋外铁铃轻响，屋内松炭地火烧得通红，厚铁水壶咕嘟冒着热气，木架整齐搁着麦饼与冻伤药膏。',
+      summary: '幽烛断崖星石阶旁依崖凿出的三间玄武岩收费客栈，向孤星魔宗缴炭税苟存，避雪须付重价灵石，多嘴打探者难见明晨。',
+      atmosphere: '黑玄武岩厚石屋外风雪呼啸，铁铃冷响，屋内松炭盆只供买过炭筹的客商，柜台后挂着孤星魔宗的寒铁缴税牌。',
       recommendedFor: ['wandering_folk', 'legacy_heir', 'sect_disciple'],
       fallbackNpcs: [
         { id: 'npc.beihai.xiao_mingzhu', title: '萧明烛', kind: 'npc_core' },
@@ -436,8 +436,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.zhaoxin_everwarm_pavilion',
       title: '照心冰窟外不熄暖亭',
       region: 'beihai',
-      summary: '玄冰裂谷深处风口外的无名石砌暖亭，松炭泥炉昼夜不熄、石龛搁泥封温酒坛，正魔共饮一盏而不拔剑。',
-      atmosphere: '三面青灰石弧墙挡住裂谷朔风，亭心粗陶泥炉松炭温融，石壁浅龛排着贴有年份手签的温酒坛与干粮竹篮。',
+      summary: '玄冰裂谷深处风口外的石砌暖亭，由过往探险修士自费添炭维持，入窟夺宝与寻仇者在此短暂避风，各自按剑戒备。',
+      atmosphere: '三面青灰石弧墙勉强挡住裂谷朔风，亭心泥炉火光摇曳，石壁刻着前人留下的冰裂警语与失踪者姓名。',
       recommendedFor: ['legacy_heir', 'reincarnated'],
       fallbackNpcs: [
         { id: 'npc.beihai.gu_hanyi', title: '顾寒衣', kind: 'npc_core' },
@@ -450,18 +450,18 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
 export const SAMPLE_OBSESSIONS: readonly SampleObsession[] = [
   { text: '把欠师门的一封平安信亲手写完寄出', region: 'dongcang', rolePosition: 'sect_disciple', pathTendency: 'zheng' },
   { text: '在千镜水国寻回旧年散落的那半册山水剑谱', region: 'dongcang', rolePosition: 'legacy_heir', pathTendency: 'zhongli' },
-  { text: '踏遍五域茶寮，尝尽四时新焙灵茶与人间风物', region: 'dongcang', rolePosition: 'wandering_folk', pathTendency: 'zhongli' },
-  { text: '替大漠断水古渠重引一脉不断流的活泉', region: 'xihuang', rolePosition: 'sect_disciple', pathTendency: 'zheng' },
-  { text: '守住祖传小炉火种，亲手铸一件不欺本心的随身器', region: 'xihuang', rolePosition: 'legacy_heir', pathTendency: 'mo' },
+  { text: '亲手查清灭门旧案，让当年抽脉分赃的元凶血债血偿', region: 'dongcang', rolePosition: 'wandering_folk', pathTendency: 'mo' },
+  { text: '替大漠断水古渠重引一脉活泉，护住下游三镇性命', region: 'xihuang', rolePosition: 'sect_disciple', pathTendency: 'zheng' },
+  { text: '夺回被大宗吞并的祖传矿脉，把拦路者尽数踩在脚下', region: 'xihuang', rolePosition: 'legacy_heir', pathTendency: 'mo' },
   { text: '在星漠琉璃灯下认出前尘曾共饮三碗酒的故人', region: 'xihuang', rolePosition: 'reincarnated', pathTendency: 'zhongli' },
-  { text: '补全师父未写完的百草留根图谱，不负山林草木', region: 'nanman', rolePosition: 'sect_disciple', pathTendency: 'zheng' },
-  { text: '撑一叶轻筏走遍翠江水巷，听齐彩云十部古老山歌', region: 'nanman', rolePosition: 'wandering_folk', pathTendency: 'zhongli' },
-  { text: '护好怀中最后一缕星蝶旧茧，替故寨续上微光', region: 'nanman', rolePosition: 'legacy_heir', pathTendency: 'zheng' },
-  { text: '在北海极光垂落前，替雪路夜归人多添一炉暖炭', region: 'beihai', rolePosition: 'wandering_folk', pathTendency: 'zheng' },
-  { text: '宁燃心火不折傲骨，在寒海风雪里走出自己的道途', region: 'beihai', rolePosition: 'sect_disciple', pathTendency: 'mo' },
+  { text: '补全师父未写完的百草留根图谱，守住这门救人手艺', region: 'nanman', rolePosition: 'sect_disciple', pathTendency: 'zheng' },
+  { text: '走遍南蛮毒瘴与秘境，亲眼验证上古奇蛊究竟能练到何等境地', region: 'nanman', rolePosition: 'wandering_folk', pathTendency: 'zhongli' },
+  { text: '不惜以毒蛊与血祭开路，也要在弱肉强食的五域抢下长生席位', region: 'nanman', rolePosition: 'legacy_heir', pathTendency: 'mo' },
+  { text: '在北海风雪里守好这条商道，至少让同行的人平安回城', region: 'beihai', rolePosition: 'wandering_folk', pathTendency: 'zheng' },
+  { text: '登上五域绝巅，让从前居高临下定我生死的人跪在阶下听命', region: 'beihai', rolePosition: 'sect_disciple', pathTendency: 'mo' },
   { text: '循着寒梅雪酿的旧香，把隔世未赴的春分之约走完', region: 'beihai', rolePosition: 'reincarnated', pathTendency: 'zhongli' },
-  { text: '靠自己的一双手艺攒够船资，去四海云驿看更远的天地', rolePosition: 'custom', pathTendency: 'zhongli' },
-  { text: '不违真心、不负眼前人，在漫长仙途里留一盏长明灯', pathTendency: 'mo' },
+  { text: '靠自己的一双手艺攒够船资，走到五域尽头看看外海那边有什么', rolePosition: 'custom', pathTendency: 'zhongli' },
+  { text: '为了破境与长生，哪怕夺人根基、借旁人寿数来换也在所不惜', pathTendency: 'mo' },
 ] as const;
 
 export const OPENING_RANDOM_POOL: RandomRollPool = {
@@ -486,9 +486,9 @@ const ROLE_NAME_MAP: Readonly<Record<RolePosition, string>> = {
 };
 
 const PATH_NAME_MAP: Readonly<Record<PathTendency, string>> = {
-  zheng: '正道·炼执成愿',
-  zhongli: '中立·自在逍遥',
-  mo: '魔道·燃执破障',
+  zheng: '正道·守戒明心',
+  zhongli: '中立·随心逐道',
+  mo: '魔道·纵执掠道',
 };
 
 export function resolveRoleLabel(rolePosition?: RolePosition, customRoleLabel?: string): string {

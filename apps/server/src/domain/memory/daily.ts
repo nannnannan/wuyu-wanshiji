@@ -227,6 +227,11 @@ export function summarizeDay(db: DbReader, path: readonly StoryNode[], clock: Wo
   for (const row of changes) {
     coveredDeltaSeq = Number(row.seq);
     const op = DeltaOpSchema.parse(JSON.parse(String(row.payload_json)));
+    if (op.op === 'life.end' && op.target && op.target !== 'player') {
+      ids.add(String(row.node_id));
+      facts.decisions.push(person(op.target) + '殒命。');
+      continue;
+    }
     if ('target' in op && op.target && op.target !== 'player') continue;
     ids.add(String(row.node_id));
     switch (op.op) {
@@ -249,7 +254,7 @@ export function summarizeDay(db: DbReader, path: readonly StoryNode[], clock: Wo
       case 'mood.shift': facts.obsessions.push('心境转为' + op.to + '。'); break;
       case 'relation.step':
         if (op.a === 'player' || op.b === 'player') facts.relations.push('与' + person(op.a === 'player' ? op.b : op.a)
-          + (op.dir > 0 ? '亲近了一分。' : '疏远了一分。'));
+          + (op.dir > 0 ? '亲近了一分。' : op.rupture ? '决裂成敌。' : '疏远了一分。'));
         break;
       case 'bond.add':
         if ([op.bond.a, op.bond.b].includes('player')) facts.relations.push(inline(op.bond.summary));

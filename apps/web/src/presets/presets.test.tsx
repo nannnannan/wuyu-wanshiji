@@ -17,10 +17,10 @@ describe('行文预设',()=>{
     expect(html).not.toMatch(/content_secret|secretHint|moodNote|op\.why|\u2014{2}|OVERVIEW/u);
     expect(html.length).toBeGreaterThan(10);
   });
-  it('renders the 10 independent buttons and previews using the same source as model input',()=>{
+  it('renders the 11 independent buttons and previews using the same source as model input',()=>{
     const html=render('fidelity');
-    expect(html.match(/查看实际提示词/gu)).toHaveLength(10);
-    expect(html.match(/aria-pressed="true"/gu)).toHaveLength(9);
+    expect(html.match(/查看实际提示词/gu)).toHaveLength(11);
+    expect(html.match(/aria-pressed="true"/gu)).toHaveLength(10);
     for (const entry of PRESET_CATALOG.filter(e=>e.category==='fidelity')){
       expect(html).toContain(entry.titleZh);
       expect(html).toContain(entry.preview({...base,modules:{...base.modules,physicalTrace:true}}));

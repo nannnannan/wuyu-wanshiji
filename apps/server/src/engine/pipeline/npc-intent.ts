@@ -73,7 +73,9 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
     ...(snap.memory?.summaries ?? []).flatMap(({ owner, id, level, text, supersededBy }) => level > 1 && supersededBy === null
       && (owner === npcId || owner === ownEntity)
       ? [part('actor_episodes', '本人长期记忆：' + text, [{ kind: 'episode', owner: npcId, id: 'summary:' + id }], true)] : []),
-    ...(self?.state ? [part('actor_full_card', '本人此刻状态：' + JSON.stringify(self.state), [{ kind: 'entity', id: npcId }])] : []),
+    ...(self?.state ? [part('actor_full_card', '本人此刻状态：' + JSON.stringify(self.state)
+      + (self.state.villainStance ? '\n本人反派立场：' + ({ latent: '潜伏', hostile: '敌对', withdrawn: '退隐' } as const)[self.state.villainStance] : ''),
+      [{ kind: 'entity', id: npcId }])] : []),
     ...(snap.memory?.commitments ?? []).filter(({ counterparty }) => counterparty === ownEntity || counterparty === npcId).map((pact) =>
       part('actor_full_card', '本人和玩家的' + commitmentReminder(pact), [{ kind: 'entity', id: npcId }])),
     ...other.map((id) => {
@@ -82,7 +84,9 @@ export async function npcIntent(ctx: FrontContext, lane: LaneCall, world: Readon
       const stage = snap.state.relations.find(({ a, b }) => (a === ownEntity && b === alias) || (b === ownEntity && a === alias))?.stage ?? 'stranger';
       const title = id === 'player' ? snap.playerName ?? '玩家' : entry?.title ?? id;
       const positioning = id === 'player' ? formatPlayerPositioning(snap.state.player) : '';
-      return part('related_public_namecards_and_stages', title + '／关系阶段 ' + stage + positioning + (entry?.summary_compact ? '／' + entry.summary_compact : ''),
+      const stance = id === 'player' && snap.state.player.villainStance
+        ? '／反派立场 ' + ({ latent: '潜伏', hostile: '敌对', withdrawn: '退隐' } as const)[snap.state.player.villainStance] : '';
+      return part('related_public_namecards_and_stages', title + '／关系阶段 ' + stage + positioning + stance + (entry?.summary_compact ? '／' + entry.summary_compact : ''),
         [{ kind: 'entity', id }, ...(entry ? [loreRef(id)] : [])]);
     }),
     ...(snap.memory?.episodes ?? []).flatMap(({ owner, nodeId, text }, i) => owner === npcId || owner === ownEntity

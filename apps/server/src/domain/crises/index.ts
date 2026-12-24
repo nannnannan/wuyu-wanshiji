@@ -94,11 +94,17 @@ export function chooseCrisis(catalog: readonly PublicCrisisTemplate[], state: Cr
   if (randomCheck && rng.next() >= config.irregularProbability) return 'quiet';
   const blocked = new Set([...state.active, ...state.cooldowns].map((item) => item.templateId));
   const { player, scene: { region } } = game;
+  const effectivePath = player.pathTendency === 'zheng' || player.pathTendency === 'mo'
+    ? player.pathTendency
+    : player.path && player.path !== 'undecided' ? player.path : 'undecided';
+  const effectivePolarity = player.obsessionPolarity ?? 'neutral';
   const candidates = catalog.filter((item) => !blocked.has(item.id) && matches(item, { poolType, region, realm: player.realm }))
     .map((item) => {
       const t = item.triggers;
-      const boost = t && (!t.region || t.region === region) && (!t.path || t.path === player.path)
-        && (!t.polarity || t.polarity === player.obsessionPolarity) && (!t.minRealm || realmRank(player.realm) >= realmRank(t.minRealm));
+      const pathMatch = !t?.path || t.path === effectivePath || (t.path === 'yuanrong' && effectivePath === 'undecided');
+      const polarityMatch = !t?.polarity || t.polarity === effectivePolarity;
+      const boost = t && (!t.region || t.region === region) && pathMatch && polarityMatch
+        && (!t.minRealm || realmRank(player.realm) >= realmRank(t.minRealm));
       const weight = item.weight * (item.regions.includes(region) ? 2 : 1) * (boost ? t.multiplier : 1)
         * (item.poolType === 'irregular' ? item.baseProbability : 1);
       return { item, weight };

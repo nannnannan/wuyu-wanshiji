@@ -198,7 +198,7 @@ export function slicePersonaStatic(persona: ParsedPersona, tier: 1 | 2, stage: R
     out.take(persona.base);
     out.take(persona.common);
     out.take(persona.stages[personaPaletteStage(stage) - 1]);
-    const firm = stage === 'estranged' || stage === 'rival';
+    const firm = stage === 'estranged' || stage === 'rival' || stage === 'nemesis';
     addField(firm ? '当前底线（勿越界）' : '底线', 'boundary');
   } else if (persona.kind === 'archetype') {
     if (!addField('身份', 'occupation')) out.take(persona.modules[0]);

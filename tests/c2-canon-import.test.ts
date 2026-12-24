@@ -186,7 +186,7 @@ it('indexes only content_core and feeds an actual narrator window inner prose on
   expect(secretTerms.length).toBeGreaterThan(0);
   for (const term of secretTerms) expect(ftsRows(term), term).toEqual([]);
   const id = 'wy-v01-cos-001';
-  const hidden = '不忍天地未见春风、众生未留名姓便沦入死寂';
+  const hidden = '鸿蒙本源并未生出温情悲悯，唯迸出一股赤裸蛮横的求存冲动';
   const bare = makeSnap(index.revision);
   expect(view).not.toHaveProperty('body');
   expect(view.get(id)).not.toHaveProperty('secret_gate');

@@ -26,7 +26,9 @@ export function staticScene(ctx: FrontContext, rumors: readonly string[]): Scene
   const entry = id ? lore.get(id) : undefined;
   const allowed = entry && publicReferenceAllowed(entry, { profile: 'narrator' }, snap, getProfile('narrator'), lore);
   return { sensory: allowed ? lore.publicBody(entry.id) ?? '' : '', crowd: ctx.evidence.report?.text ?? '',
-    weather: calendarStamp(snap), rumors: [...ctx.evidence.localNews.map(({ text }) => text), ...rumors], offstage: ctx.evidence.report?.offstage ?? [] };
+    weather: calendarStamp(snap),
+    rumors: [...ctx.evidence.localNews.map(({ text }) => text), ...(ctx.evidence.localCrises ?? []), ...rumors],
+    offstage: ctx.evidence.report?.offstage ?? [] };
 }
 
 export async function stewardScene(ctx: FrontContext, lane: LaneCall, rumors: readonly string[]): Promise<SceneAmbience> {
@@ -49,6 +51,7 @@ export async function stewardScene(ctx: FrontContext, lane: LaneCall, rumors: re
       ...ctx.evidence.report.offstage.map((text) => part('offstage_events', '【场外，主角尚不知情】仅入 offstage：' + text, [projection])),
     ] : []),
     ...ctx.evidence.localNews.map(({ text }) => part('location_received_news', '抵达本地的消息：' + text, [projection])),
+    ...(ctx.evidence.localCrises ?? []).map((text) => part('location_received_news', '本域活跃危机警讯：' + text, [projection])),
     ...(rumors.length ? [part('location_drawn_rumors', '本地闲谈（作为未证实的传闻写入 rumors，或融入场景氛围）：\n'
       + rumors.join('\n'), [projection])] : []),
   ], 'scene_ambience', SceneAmbienceSchema);

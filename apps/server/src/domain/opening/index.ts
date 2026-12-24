@@ -51,13 +51,15 @@ export const OPENING_BANNED_PHRASES = [
   '扑入怀中',
 ] as const;
 
+const FALLBACK_INLINE = '求得自己的道果';
+
 export function sanitizeInlineField(raw: string): string {
   let out = raw.replace(/——|--|—/gu, '，').replace(/\s+/gu, ' ').trim();
   for (const phrase of OPENING_BANNED_PHRASES) {
     if (phrase === '——' || phrase === '--') continue;
     if (out.includes(phrase)) out = out.replaceAll(phrase, '');
   }
-  return out.replace(/^[，、；：]+|[，、；：]+$/gu, '').trim() || '寻一处心安之地';
+  return out.replace(/^[，、；：]+|[，、；：]+$/gu, '').trim() || FALLBACK_INLINE;
 }
 
 export function validateOpeningProse(text: string): { ok: boolean; reasons: string[] } {
@@ -72,10 +74,10 @@ export function validateOpeningProse(text: string): { ok: boolean; reasons: stri
 }
 
 const REGION_FALLBACK_ATMOSPHERE: Readonly<Record<MortalRegion, string>> = {
-  dongcang: '清溪水雾漫过青石街阶，茶寮新焙灵茶与松墨清气顺风散开，往来行客皆敛锋慢行。',
+  dongcang: '清溪水雾漫过青石街阶，茶寮新焙灵茶与松墨清气顺风散开，坊市巡卫往来如常。',
   xihuang: '红石街巷洒满清朗晨晖，胡杨炭火盆旁飘着热咸奶茶与烘麦饼的香气，驼铃声由远及近。',
-  nanman: '山岚翠气绕着竹桥与干栏木檐，百草晒匾与山泉清渠相映，早市人声温和松快。',
-  beihai: '暖玉灯映着蓝冰街廊，地热白雾与松炭铁壶的热气驱散寒意，炉畔留着待客温茶。',
+  nanman: '山岚翠气绕着竹桥与干栏木檐，百草晒匾与山泉清渠相映，早市人声渐起。',
+  beihai: '暖玉灯映着蓝冰街廊，地热白雾与松炭铁壶的热气挡住门外严寒，过客各自整顿行装。',
 };
 
 interface CuratedFeaturedHeroineMeta {
@@ -160,9 +162,9 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     alignment: 'mo',
     fallbackLocationId: 'loc.xihuang.wangxing_zhen_yeshi',
     fallbackLocationTitle: '望星镇与星漠夜市',
-    epithet: '星漠算珠 · 夜市少主',
-    publicHook: '胡杨孤灯堡少堡主，发间斜插青铜星磁小钗，右腕戴九粒胡杨木算珠，常在望星镇夜市守着古玩奇石摊拨算听真。',
-    firstLine: '敲音听真，落秤不悔，这块陨铁星纹断了半寸，最多值你六成价。',
+    epithet: '星漠算珠 · 孤灯少主',
+    publicHook: '胡杨孤灯堡少堡主，发间斜插青铜星磁小钗，右腕缠九粒胡杨木算珠，在望星镇夜市盯紧每笔黑市陨铁与过客底细，算账极狠。',
+    firstLine: '敲音听真，落秤不悔。这块陨铁星纹断了半寸，敢拿来糊弄我，连秤砣带手一起留下。',
   },
   {
     id: 'npc.nanman.miao_lingxi',
@@ -172,7 +174,7 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.nanman.zhixing_gu_village',
     fallbackLocationTitle: '织星灵蛊寨星蝶织丝坊',
     epithet: '星蝶栖辫 · 织丝灵女',
-    publicHook: '南蛮织星灵蛊宗年轻传人，乌黑麻花辫梢栖着泛淡青微光的星蝶，常驻星蝶织丝坊慢纺灵丝，以花露清茶迎守规远客。',
+    publicHook: '南蛮织星灵蛊宗年轻传人，乌黑麻花辫梢栖着泛淡青微光的星蝶，常驻星蝶织丝坊慢纺灵丝，外客须守寨规验符方能入内。',
     firstLine: '来来来，喝了这碗花露茶，算你过了寨口第一道规矩，山里的路我替你指。',
   },
   {
@@ -240,8 +242,8 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.dongcang.canglan_immortal_city',
     fallbackLocationTitle: '沧澜仙城',
     epithet: '水榭抚琴 · 听茶阙主',
-    publicHook: '云裳倾心阙当代阙主，穿暗绛云纱宽袖衫，乌发低挽旧乌木挑香匙，常驻沧澜仙城临湖水榭烹茶抚琴，不喜虚浮客套。',
-    firstLine: '千金灵玉放回袖中吧，我这炉炭火只换诚心话，不标市价。',
+    publicHook: '云裳倾心阙当代阙主，穿暗绛云纱宽袖衫，乌发低挽旧乌木挑香匙，常驻沧澜仙城临湖水榭烹茶听风，深谙各派人情债与分寸。',
+    firstLine: '千金灵玉放回袖中吧，我这炉炭火只换诚心话与真筹码，不标市价。',
   },
   {
     id: 'npc.xihuang.luo_ningxue',
@@ -262,8 +264,8 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.nanman.qingluan_baiyao_city',
     fallbackLocationTitle: '免诊碑煎药坪',
     epithet: '青梅佐药 · 义诊医官',
-    publicHook: '药王义诊堂主治女医官，穿束袖月白麻袍系多袋棉围裙，腰挂青釉小梅罐，在免诊碑前煎苦药时总配一枚清甜青梅干。',
-    firstLine: '兵刃先寄存门外木架上，不论正魔宗门，进药王义诊堂一律守卸兵旧规。',
+    publicHook: '药王义诊堂主治女医官，穿束袖月白麻袍系多袋棉围裙，腰挂青釉小梅罐，自贴药资在义诊坪煎苦药，守规严厉而手脚利落。',
+    firstLine: '兵刃先寄存门外木架上，敢在药棚里拔刀搅翻药罐，今儿这伤你就自己扛回去。',
   },
   {
     id: 'npc.beihai.m0_p4_10',
@@ -284,9 +286,9 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     alignment: 'mo',
     fallbackLocationId: 'loc.dongcang.jingshui_tea_roastery',
     fallbackLocationTitle: '镜水茶焙坊',
-    epithet: '墨扇孤月 · 焙坊剑女',
-    publicHook: '东苍幽月魔阁新锐剑女，半支断尾素银簪松挽乌发，穿鸦青窄袖长衫手执墨竹折扇，常倚在镜水茶焙坊廊栏歇脚饮松炭清茶。',
-    firstLine: '扇风吹散了，方才那句没听真切，阁下不如换个清爽话头。',
+    epithet: '墨扇寒刃 · 幽月剑女',
+    publicHook: '东苍幽月魔阁新锐剑女，半支断尾素银簪松挽乌发，穿鸦青窄袖长衫执墨竹折扇，倚在镜水茶焙坊外廊冷眼观人，周身寒意逼人。',
+    firstLine: '扇风吹散了，方才那句没听真切。阁下若没真本事或好价码，就别挡着廊口的风。',
   },
   {
     id: 'npc.xihuang.lu_danxia',
@@ -296,8 +298,8 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.xihuang.shenhuo_cheng_bailianfang',
     fallbackLocationTitle: '神火城百炼大炉坊',
     epithet: '百炼重锤 · 首席铸师',
-    publicHook: '神火城百炼大炉坊首席女铸师，精铁细錾挽高髻，穿赤褐防火麻褂立于地火大炉前听锤辨器，严守进门卸兵、问炉不问仇铁律。',
-    firstLine: '进门卸兵领铜筹，问炉不问仇，你要在老娘炉子前动武，我拿火钳连人带剑一起扔出去！',
+    publicHook: '神火城百炼大炉坊首席女铸师，精铁细錾挽高髻，穿赤褐防火麻褂立于地火大炉前听锤辨器，坊内凭炉筹排期，违规动武者当场扣器逐出。',
+    firstLine: '进门领铜筹、收好你的剑，谁敢在老娘炉子前动武惊火，我拿火钳连人带剑一起扔出去！',
   },
   {
     id: 'npc.nanman.yan_honglian',
@@ -306,9 +308,9 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     alignment: 'mo',
     fallbackLocationId: 'loc.nanman.honglian_red_cliff_tavern',
     fallbackLocationTitle: '红莲无羁谷赤崖酒肆',
-    epithet: '赤崖船契 · 踏浪堂主',
-    publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，在赤崖酒肆豪爽立契护航往来船只。',
-    firstLine: '兵刃先挂门口鹿角架，进了赤崖酒肆不问正魔门第，只问你酒量够不够大。',
+    epithet: '黑帆船契 · 赤崖堂主',
+    publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，坐镇赤崖酒肆抽收海路买路钱，行事凶悍跋扈。',
+    firstLine: '兵刃先挂门口鹿角架，进了赤崖酒肆先亮灵石再谈海路船契，没本事付账就别登我的船。',
   },
   {
     id: 'npc.beihai.xiao_mingzhu',
@@ -317,9 +319,9 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     alignment: 'mo',
     fallbackLocationId: 'loc.beihai.guxing_cliff_warm_inn',
     fallbackLocationTitle: '孤星崖壁暖火避风客栈',
-    epithet: '断崖暖灶 · 孤星执事',
-    publicHook: '孤星魔宗金丹女执事，暗红布带高扎马尾、别弯铁发簪，腰悬冷星铁令与冻疮膏锡盒，掌管幽烛断崖避风暖火客栈规矩。',
-    firstLine: '门楣白灰三条宿约长眼就自己看清，烤暖吃饱赶紧上路，别杵在门口挡着风往屋里灌。',
+    epithet: '冷星铁令 · 孤星执事',
+    publicHook: '孤星魔宗金丹女执事，暗红布带高扎马尾、别弯铁发簪，腰悬冷星铁令与记账寒铁牌，在幽烛断崖收费石屋清点炭税，对欠账外客毫不留情。',
+    firstLine: '门楣规矩与炭税价目长眼就自己看清，付够灵石烤暖赶紧滚蛋，少在这儿多嘴打探。',
   },
 ] as const;
 
@@ -336,6 +338,16 @@ const KNOWN_MALE_CORE_IDS = new Set([
   'npc.nanman.lu_huohao',
   'npc.beihai.qi_nuanlu',
 ]);
+
+/**
+ * Pure-evil / predatory demonic killers must not enter the romantic "初见结缘女主" opening roster
+ * with cozy hospitality framing; they belong in crises, encounters, and hostile faction play.
+ */
+const HOSTILE_VILLAIN_SUMMARY_RE = /伪造黑账|冤狱毁掉|逼迫.*互杀|嗜血屠|活祭|炼魂|抽魂|剥皮|血祭/u;
+function isHostileOpeningVillain(id: string, alignment: PathTendency, summary: string): boolean {
+  if (FEATURED_BY_ID.has(id)) return false;
+  return alignment === 'mo' && (/\.v3_/u.test(id) || HOSTILE_VILLAIN_SUMMARY_RE.test(summary));
+}
 
 /**
  * Strict Stage-1 public anti-spoiler / anti-early-intimacy filter.
@@ -359,7 +371,7 @@ function cleanPublicClauses(raw: unknown, firstSegmentOnly = false): string[] {
     .flatMap((seg) => seg.split(/[。！？]+/u))
     .flatMap((sent) => sent.split(/[，]+/u))
     .map((part) => sanitizeInlineField(part))
-    .filter((part) => [...part].length >= 5 && part !== '寻一处心安之地' && !STAGE_SPOILER_HOOK_RE.test(part));
+    .filter((part) => [...part].length >= 5 && part !== FALLBACK_INLINE && !STAGE_SPOILER_HOOK_RE.test(part));
 }
 
 function deriveStageOneEpithet(summary: string, alignment: PathTendency, locationTitle: string): string {
@@ -410,21 +422,24 @@ function stripDialogueBrackets(raw: string): string {
     .trim();
 }
 
-function deriveStageOneFirstLine(contentCore: string, voiceFallback?: unknown): string {
+function deriveStageOneFirstLine(contentCore: string, alignment: PathTendency, voiceFallback?: unknown): string {
   const persona = parsePersona('npc_core', contentCore);
+  const cueRe = alignment === 'mo'
+    ? /规矩|价|灵石|少废话|滚|让开|拿|算|秤|账|令|船|税|冷|剑|刀|莫挡|何事|来意/u
+    : /茶|请|坐|客|道友|阁下|规矩|歇|慢|莫急|来|喝|火|暖|风|雪|路|渡|摊|坊|门/u;
   if (persona.kind === 'core') {
     const candidates = persona.facets[0]?.dialogue
       .map((span) => stripDialogueBrackets(contentCore.slice(span.start, span.end)))
       .map((line) => sanitizeInlineField(line))
       .filter((line) =>
         [...line].length >= 4
-        && line !== '寻一处心安之地'
+        && line !== FALLBACK_INLINE
         && !/^[….。，、？！嗯啊哦唔]+$/u.test(line)
         && !STAGE_SPOILER_DIALOGUE_RE.test(line)) ?? [];
     const scored = candidates
       .map((line, idx) => {
         let score = 0;
-        if (/茶|请|坐|客|道友|阁下|规矩|歇|慢|莫急|来|喝|火|暖|风|雪|路|渡|摊|坊|门/u.test(line)) score += 3;
+        if (cueRe.test(line)) score += 3;
         const len = [...line].length;
         if (len >= 10 && len <= 48) score += 2;
         return { line, score, idx };
@@ -436,12 +451,14 @@ function deriveStageOneFirstLine(contentCore: string, voiceFallback?: unknown): 
     for (const item of voiceFallback) {
       if (typeof item !== 'string') continue;
       const clean = sanitizeInlineField(stripDialogueBrackets(item));
-      if ([...clean].length >= 3 && clean !== '寻一处心安之地' && !STAGE_SPOILER_DIALOGUE_RE.test(clean)) {
+      if ([...clean].length >= 3 && clean !== FALLBACK_INLINE && !STAGE_SPOILER_DIALOGUE_RE.test(clean)) {
         return clean;
       }
     }
   }
-  return '初来此地风尘未歇，不如先在檐下喝口热茶再走。';
+  return alignment === 'mo'
+    ? '站住，来人先报来意与价码，没正事别挡路。'
+    : '初来此地风尘未歇，不如先在檐下喝口热茶再走。';
 }
 
 function legacyDefaultLocation(world: ReadonlyDb, region: MortalRegion): string | null {
@@ -541,7 +558,7 @@ function projectDbHeroineRow(
     : deriveStageOnePublicHook(row.summary_compact, row.appearance, resolvedLoc.locationTitle);
   const firstLine = featuredEntry
     ? sanitizeInlineField(stripDialogueBrackets(featuredEntry.meta.firstLine))
-    : deriveStageOneFirstLine(row.content_core, row.voice);
+    : deriveStageOneFirstLine(row.content_core, alignment, row.voice);
 
   const heroine = OpeningHeroineOptionSchema.parse({
     id: row.id,
@@ -560,7 +577,7 @@ function projectDbHeroineRow(
 
 /**
  * Resolves and validates a chosen openingHeroineId against world_master.db.
- * Strictly reads public columns only; returns undefined if nonexistent, non-canon, non-mortal, realm-gated, or male/spirit.
+ * Strictly reads public columns only; returns undefined if nonexistent, non-canon, non-mortal, realm-gated, pure-evil villain, or male/spirit.
  */
 export function resolveOpeningHeroine(world: ReadonlyDb, heroineId: string): ResolvedHeroinePlacement | undefined {
   const entry = getPublicLore(world, heroineId);
@@ -571,6 +588,8 @@ export function resolveOpeningHeroine(world: ReadonlyDb, heroineId: string): Res
   if (gender === 'male' || gender === 'spirit' || (gender === undefined && KNOWN_MALE_CORE_IDS.has(entry.id))) {
     return undefined;
   }
+  const alignment = normalizeAlignment(entry.alignment);
+  if (isHostileOpeningVillain(entry.id, alignment, entry.summary_compact)) return undefined;
   return projectDbHeroineRow(world, {
     id: entry.id,
     title: entry.title,
@@ -589,9 +608,16 @@ export function resolveOpeningHeroine(world: ReadonlyDb, heroineId: string): Res
  * Never reads lore_secrets, Stage 2/3, Facet 2/3, tenderness, arc, or uniquenessTag.
  */
 export function buildHeroineStageOnePromptSlice(world: ReadonlyDb, heroine: OpeningHeroineOption): string {
+  const demonicTone = heroine.alignment === 'mo'
+    ? '阵营分寸：此人为魔道人物，初见须保持冷硬、审视、重利害或威压感，严禁写成温顺客套的茶馆老板娘，也绝不编造苦衷。'
+    : '';
   const entry = getPublicLore(world, heroine.id);
   if (!entry || entry.category !== 'npc_core') {
-    return `【初见结缘女主（严格限制在第一阶段·初识陌生分寸）】${heroine.title}（${heroine.epithet}）：${heroine.publicHook}\n初见口风参考：「${heroine.firstLine}」`;
+    return [
+      `【初见结缘女主（严格限制在第一阶段·初识陌生分寸）】${heroine.title}（${heroine.epithet}）：${heroine.publicHook}`,
+      demonicTone,
+      `初见口风参考：「${heroine.firstLine}」`,
+    ].filter(Boolean).join('\n');
   }
   const persona = parsePersona('npc_core', entry.content_core);
   const staticSlice = slicePersonaStatic(persona, 2, 'stranger', {
@@ -605,6 +631,7 @@ export function buildHeroineStageOnePromptSlice(world: ReadonlyDb, heroine: Open
     `【初见结缘女主（必须在场并开口说第一句话，严格限制在第一阶段·初识陌生分寸，严禁提前亲昵或泄露隐秘）】`,
     `姓名：${heroine.title}（${heroine.epithet}）`,
     `常驻初见印象：${heroine.publicHook}`,
+    demonicTone,
     sanitizeInlineField(staticSlice.text),
     dynamicSlice.text ? sanitizeInlineField(dynamicSlice.text) : `口风参考：「${heroine.firstLine}」`,
   ].filter(Boolean).join('\n');
@@ -644,6 +671,8 @@ function buildHeroineCatalog(world: ReadonlyDb): OpeningHeroineOption[] {
   for (const row of rows) {
     if (typeof row.id !== 'string' || typeof row.title !== 'string' || typeof row.region !== 'string') continue;
     if (!(MORTAL_REGIONS as readonly string[]).includes(row.region)) continue;
+    const summaryCompact = String(row.summary_compact ?? '');
+    if (isHostileOpeningVillain(row.id, normalizeAlignment(row.alignment), summaryCompact)) continue;
     const entry = getPublicLore(world, row.id);
     const voice = entry && entry.category === 'npc_core' ? entry.body_json.voice : undefined;
     const { heroine } = projectDbHeroineRow(world, {
@@ -652,7 +681,7 @@ function buildHeroineCatalog(world: ReadonlyDb): OpeningHeroineOption[] {
       region: row.region as MortalRegion,
       alignment: row.alignment,
       location_id: typeof row.location_id === 'string' ? row.location_id : null,
-      summary_compact: String(row.summary_compact ?? ''),
+      summary_compact: summaryCompact,
       content_core: String(row.content_core ?? ''),
       appearance: row.appearance,
       voice,
@@ -936,13 +965,13 @@ function roleAndPathParagraph(input: PlayerBackground & {
   let pathBeat: string;
   switch (pathTendency) {
     case 'zheng':
-      pathBeat = `你心向正道，信奉守诺明心、炼执成愿，行事不欺弱小，把「${cleanObsession}」这桩心念端端正正放在胸口，愿凭日积月累的修行一步步兑现。`;
+      pathBeat = `你心向正道，信守戒律与诺言，把「${cleanObsession}」端端正正记在心头，也明白规矩与情理相冲时总须亲手担下取舍。`;
       break;
     case 'zhongli':
-      pathBeat = `你素来中立自在，不拘门户高下，亦不喜无端争胜，只将「${cleanObsession}」记在心间，顺着四时山水与人间茶饭慢慢寻路。`;
+      pathBeat = `你暂不附任何正魔门户，不迷信空洞名号，只将「${cleanObsession}」记在心间，顺着利害、手艺与眼力自行择路。`;
       break;
     case 'mo':
-      pathBeat = `你道心偏属魔道真性，深知五域正魔皆以执念为源，宁燃心火破障也不肯作违心虚言；入乡仍守此地落剑息争的宿约，只把「${cleanObsession}」攥得滚烫分明。`;
+      pathBeat = `你踏入魔道，深信修仙本是争命夺机，为成「${cleanObsession}」敢向旁人索取代价，也时刻提防明枪暗箭与同道反噬。`;
       break;
   }
 
@@ -991,14 +1020,14 @@ function publicStageOnePresence(world: ReadonlyDb, locationId: string | null, se
   const fallback = seed.fallbackNpcs[0];
   return fallback
     ? `不远处，常驻此地的${sanitizeInlineField(fallback.title)}正低头打理晨间庶务，往来行客各自安稳歇脚。`
-    : '不远处，早起的街坊与过路行客正各自打理晨间庶务，茶香与人声都显得安稳从容。';
+    : '不远处，早起的街坊与过路行客正各自打理晨间庶务，街巷人声渐次热闹起来。';
 }
 
 const REGION_INVITATION_CLOSING: Readonly<Record<MortalRegion, string>> = {
   dongcang: '檐下空着一方干净木案，新茶热气袅袅，你随时可以上前搭话问讯，或先在街巷间缓步看看。',
   xihuang: '炭盆与茶席旁尚留着空位，风铃轻响，你尽可先讨一碗热茶歇脚，再向身旁人开口打听。',
   nanman: '竹檐下清茶已备，水声与风铃清脆入耳，你想先向近处行客问路，或是独自走走都正相宜。',
-  beihai: '炉畔热汤微沸，暖意融融，你大可先烘暖指尖，再决定要与谁搭第一句话。',
+  beihai: '炉畔热汤微沸，暖意挡住门外风雪，你大可先烘暖指尖，再决定要与谁搭第一句话。',
 };
 
 function heroinePresenceAndGreetingParagraphs(input: {
@@ -1007,34 +1036,51 @@ function heroinePresenceAndGreetingParagraphs(input: {
   rolePosition: RolePosition;
 }): [string, string] {
   const { heroine, region, rolePosition } = input;
+  const demonic = heroine.alignment === 'mo';
   const regionDetail: Readonly<Record<MortalRegion, string>> = {
     dongcang: '晨光落在青石檐角与案头器物间，周遭茶烟清缓，自有一番不染躁气的日常风度。',
     xihuang: '微暖晨晖映着檐下风物与炉畔烟火，行止干脆利落，透出边城特有的爽朗气度。',
     nanman: '山岚与清渠水声在廊外轻缓流转，草木清气萦绕周身，神色从容而自有章法。',
     beihai: '廊下暖意隔开了外头的峭冽寒风，炉火微光映在衣袂间，静定之中自见分寸。',
   };
-  const presenceParagraph = `循着近处的动静望去，${heroine.title}就在前方不远处。${heroine.publicHook}${regionDetail[region]}`;
+  const presenceTail = demonic
+    ? '周遭过客见她神色冷峻，皆自觉避开半步，无人敢随意凑近。'
+    : regionDetail[region];
+  const presenceParagraph = `循着近处的动静望去，${heroine.title}就在前方不远处。${heroine.publicHook}${presenceTail}`;
 
   let noticeBeat: string;
   switch (rolePosition) {
     case 'sect_disciple':
-      noticeBeat = `许是留意到你袖口新浆的门人衣角与初来办差的生疏步履，${heroine.title}略一停手，抬眸向你这边看来`;
+      noticeBeat = demonic
+        ? `瞥见你袖口新浆的门人衣角，${heroine.title}停下手头动作，冷眼向你这边看来`
+        : `许是留意到你袖口新浆的门人衣角与初来办差的生疏步履，${heroine.title}略一停手，抬眸向你这边看来`;
       break;
     case 'wandering_folk':
-      noticeBeat = `察觉到你卸下行路风尘在廊边驻足打量，${heroine.title}停下手头活计，抬眼朝你望来`;
+      noticeBeat = demonic
+        ? `察觉到你在近处驻足打量，${heroine.title}抬眼扫过你的行囊与修为，开口道`
+        : `察觉到你卸下行路风尘在廊边驻足打量，${heroine.title}停下手头活计，抬眼朝你望来`;
       break;
     case 'legacy_heir':
-      noticeBeat = `留意到你妥帖护着怀中旧物、循着线索寻访至此的陌生面孔，${heroine.title}目光微驻，朝你开口道`;
+      noticeBeat = demonic
+        ? `目光掠过你护在怀里的旧物，${heroine.title}神色未动，先一步开口道`
+        : `留意到你妥帖护着怀中旧物、循着线索寻访至此的陌生面孔，${heroine.title}目光微驻，朝你开口道`;
       break;
     case 'reincarnated':
-      noticeBeat = `你在石阶前驻足片刻的静默引得${heroine.title}抬眸一瞥，她神色平和，向你开口道`;
+      noticeBeat = demonic
+        ? `见你在石阶前静立片刻，${heroine.title}眉梢微挑，径直向你开口道`
+        : `你在石阶前驻足片刻的静默引得${heroine.title}抬眸一瞥，她神色平和，向你开口道`;
       break;
     case 'custom':
-      noticeBeat = `见你带着随身行囊与一身风尘初抵此间驻足，${heroine.title}略一抬眼，随口向你搭话道`;
+      noticeBeat = demonic
+        ? `见你一身风尘初抵此间，${heroine.title}略一抬眼，语气清冷地开口道`
+        : `见你带着随身行囊与一身风尘初抵此间驻足，${heroine.title}略一抬眼，随口向你搭话道`;
       break;
   }
-  const verb = noticeBeat.endsWith('道') ? '：' : '，随口搭话道：';
-  const greetingParagraph = `${noticeBeat}${verb}「${heroine.firstLine}」话音落下，四周风声与烟火气依旧温缓，她并未急着追问你的底细，正留出从容余地等你接下这初见的第一句话。`;
+  const verb = noticeBeat.endsWith('道') ? '：' : demonic ? '，冷声道：' : '，随口搭话道：';
+  const closingTail = demonic
+    ? '话音落下，她目光在你腰间与袖口略一停驻，话里带着几分审视与毫不掩饰的冷硬分寸，正等着看你如何应声。'
+    : '话音落下，四周风声与市井人声依旧如常，她并未急着追问你的底细，正留出从容余地等你接下这初见的第一句话。';
+  const greetingParagraph = `${noticeBeat}${verb}「${heroine.firstLine}」${closingTail}`;
   return [presenceParagraph, greetingParagraph];
 }
 
@@ -1054,26 +1100,41 @@ export function buildSuggestedReplies(input: {
 
   if (input.heroine) {
     const heroineName = sanitizeInlineField(input.heroine.title);
+    const demonic = input.heroine.alignment === 'mo';
     let firstReply: string;
     switch (input.rolePosition) {
       case 'sect_disciple':
-        firstReply = `${heroineName}道友有礼，我是奉师门小差初来${cleanLoc}的弟子，不知此间有哪些规矩要先留意？`;
+        firstReply = demonic
+          ? `${heroineName}道友，我奉差事路过${cleanLoc}，只问清此间规矩与价码，办完事便走。`
+          : `${heroineName}道友有礼，我是奉师门小差初来${cleanLoc}的弟子，不知此间有哪些规矩要先留意？`;
         break;
       case 'wandering_folk':
-        firstReply = `${heroineName}道友有礼，我是一介行路散修，刚到${cleanLoc}歇脚，不知近处哪里的茶饭风物最值得看看？`;
+        firstReply = demonic
+          ? `一介行路散修，初到${cleanLoc}落脚，规矩我认，想向${heroineName}道友打听桩实价买卖。`
+          : `${heroineName}道友有礼，我是一介行路散修，刚到${cleanLoc}歇脚，不知近处哪里的茶饭风物最值得看看？`;
         break;
       case 'legacy_heir':
-        firstReply = `${heroineName}道友有礼，我循着长辈留下的旧线索寻到${cleanLoc}，初来乍到，想向道友打听些本地旧闻。`;
+        firstReply = demonic
+          ? `我为查一桩旧门线索而来${cleanLoc}，${heroineName}道友若是消息灵通，开个价便是。`
+          : `${heroineName}道友有礼，我循着长辈留下的旧线索寻到${cleanLoc}，初来乍到，想向道友打听些本地旧闻。`;
         break;
       case 'reincarnated':
-        firstReply = `${heroineName}道友有礼，初至${cleanLoc}便觉风物亲切，借檐下歇口气，不知今日坊间可有什么新鲜事？`;
+        firstReply = demonic
+          ? `初至${cleanLoc}，不过借此地歇脚打探近况，${heroineName}道友不必多心，灵石照付。`
+          : `${heroineName}道友有礼，初至${cleanLoc}便觉风物亲切，借檐下歇口气，不知今日坊间可有什么新鲜事？`;
         break;
       case 'custom':
-        firstReply = `${heroineName}道友有礼，我平日做些${cleanRole}的营生，刚落脚${cleanLoc}，特来请教本地规矩。`;
+        firstReply = demonic
+          ? `我做${cleanRole}营生，刚落脚${cleanLoc}，按本地规矩办事，不坏${heroineName}道友的场子。`
+          : `${heroineName}道友有礼，我平日做些${cleanRole}的营生，刚落脚${cleanLoc}，特来请教本地规矩。`;
         break;
     }
-    const secondReply = `多谢${heroineName}提醒，我先把随身行囊安顿妥当；看道友正在忙手头庶务，可有我能搭把手的地方？`;
-    const thirdReply = `实不相瞒，我此行心里一直记挂着「${shortObsession}」，不知在${cleanLoc}可有机会寻到些门路？`;
+    const secondReply = demonic
+      ? `规矩与价码我都听清了，${heroineName}不必多虑，我只谈正事，绝不多管闲事。`
+      : `多谢${heroineName}提醒，我先把随身行囊安顿妥当；看道友正在忙手头庶务，可有我能搭把手的地方？`;
+    const thirdReply = demonic
+      ? `我此行冲着「${shortObsession}」而来，若${heroineName}手里有${cleanLoc}的门路，筹码好商量。`
+      : `实不相瞒，我此行心里一直记挂着「${shortObsession}」，不知在${cleanLoc}可有机会寻到些门路？`;
     return [
       sanitizeInlineField(firstReply),
       sanitizeInlineField(secondReply),

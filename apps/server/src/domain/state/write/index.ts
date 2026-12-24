@@ -137,7 +137,9 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
     if (provenance.kind === 'judge') {
       const { intent, dice } = provenance.verdict;
       if (intent === 'duel' && dice?.won === false) {
-        requireWrite(op.op !== 'item.add' && op.op !== 'bond.add', 'dice_does_not_allow_reward');
+        const rewardBond = op.op === 'bond.add'
+          && op.bond.kind !== 'betrayal' && op.bond.kind !== 'blood_feud' && op.bond.kind !== 'cost';
+        requireWrite(op.op !== 'item.add' && !rewardBond, 'dice_does_not_allow_reward');
       }
     }
     if (provenance.kind === 'extractor') {
@@ -188,6 +190,10 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       case 'obsession.shift': case 'realm.set': case 'mood.shift': getEntity(op.target); break;
       case 'relation.step': {
         requireWrite(op.a !== op.b, 'relation_to_self');
+        if (op.rupture) {
+          requireWrite(op.dir === -1, 'rupture_requires_negative');
+          requireWrite(source === 'judge' || source === 'season_sim' || source === 'sandbox', 'rupture_source_forbidden');
+        }
         const a = getEntity(op.a);
         const b = getEntity(op.b);
         if (source === 'extractor') {
@@ -293,7 +299,9 @@ export function appendDeltas(opts: BatchOptions, proposals: unknown): StoredDelt
       }
       case 'life.end':
         if (op.target && op.target !== 'player') {
-          requireWrite(hierarchy && getEntity(op.target).state.alive !== false, 'npc_life_end_forbidden');
+          const judgeLethal = provenance.kind === 'judge'
+            && (provenance.verdict.intent === 'duel' || provenance.verdict.intent === 'karma');
+          requireWrite((hierarchy || judgeLethal) && getEntity(op.target).state.alive !== false, 'npc_life_end_forbidden');
         } else requireWrite(!state.life.end, 'life_already_ended');
         break;
       case 'flag.set':
@@ -409,9 +417,19 @@ export function materializeAcceptedDeltas(db: StateDb, state: ReplayState, delta
   for (const { op, seq, resolved } of deltas) {
     for (const { id } of resolved) ids.add(id);
     if ('target' in op && op.target !== undefined) ids.add(op.target);
-    if (op.op === 'scene.shift' || (op.op === 'location.move' && op.target === 'player')) sceneSeqs.add(seq);
+    if (op.op === 'scene.shift' || (op.op === 'location.move' && op.target === 'player')
+      || (op.op === 'life.end' && op.target !== undefined && op.target !== 'player')) sceneSeqs.add(seq);
     if (op.op === 'time.advance') writeClock(db, state);
-    if (op.op === 'life.end' && (!op.target || op.target === 'player')) writeLife(db, state);
+    if (op.op === 'life.end') {
+      if (!op.target || op.target === 'player') writeLife(db, state);
+      else {
+        const loreId = entity(state, op.target)?.loreId;
+        const row = loreId ? state.overlays.find((o) => o.loreId === loreId && o.field === 'alive') : undefined;
+        if (row) db.run(`INSERT INTO world_overlay VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(lore_id, field) DO UPDATE SET
+          value=excluded.value, since_season_index=excluded.since_season_index, source=excluded.source, delta_seq=excluded.delta_seq`,
+        row.loreId, row.field, row.value, row.sinceSeasonIndex, row.source, row.deltaSeq);
+      }
+    }
     if (op.op === 'flag.set') db.run('INSERT INTO state_flags VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json',
       op.key, JSON.stringify(state.flags[op.key]));
     if (op.op === 'overlay.set') {
@@ -419,6 +437,12 @@ export function materializeAcceptedDeltas(db: StateDb, state: ReplayState, delta
       db.run(`INSERT INTO world_overlay VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(lore_id, field) DO UPDATE SET
         value=excluded.value, since_season_index=excluded.since_season_index, source=excluded.source, delta_seq=excluded.delta_seq`,
       row.loreId, row.field, row.value, row.sinceSeasonIndex, row.source, row.deltaSeq);
+      if (op.field === 'alive') {
+        for (const actor of state.entities) {
+          if (actor.id !== 'player' && (actor.id === op.loreId || actor.loreId === op.loreId)) ids.add(actor.id);
+        }
+        sceneSeqs.add(seq);
+      }
     }
     if (op.op === 'relation.step') {
       const [a, b] = orderedPair(op.a, op.b);

@@ -570,6 +570,8 @@ export function createEngine(options: EngineOptions = {}) {
       const preset = writer.preset();
       const playerPage=writer.playerPage();
       const background = playerPage?playerBookPrompt(playerPage):formatPublicPlayerPersona(character);
+      const polarityLabel = { positive: '正向', neutral: '中性', negative: '负向' } as const;
+      const stanceLabel = { latent: '潜伏', hostile: '敌对', withdrawn: '退隐' } as const;
       const messages: CanonicalMessage[] = [
         {
           kind: 'system',
@@ -577,9 +579,11 @@ export function createEngine(options: EngineOptions = {}) {
           text: [
             z1Core, ROLE_PROMPTS.narrator, presetPrefix({ preset }),
             heroine
-              ? `【入世初见女主开场主笔职责】撰写玩家踏入五域并与「${heroine.title}」初见的第一幕互动开场白。必须自然展现玩家抵达「${curated.locationTitle}」、看见${heroine.title}的日常状态，并让${heroine.title}先向玩家说出一句符合初识分寸的纯对话台词（按 @人物ID「对白」 标注，说话时的动作另写）。`
+              ? heroine.alignment === 'mo'
+                ? `【入世初见魔道人物开场主笔职责】撰写玩家踏入五域并与魔道人物「${heroine.title}」初见的第一幕互动开场白。须展现「${curated.locationTitle}」的实景与戒备气氛，让${heroine.title}按魔道冷硬审视的分寸先说出一句纯对话台词（按 @人物ID「对白」 标注，说话时的动作另写），严禁软化洗白。`
+                : `【入世初见女主开场主笔职责】撰写玩家踏入五域并与「${heroine.title}」初见的第一幕互动开场白。必须自然展现玩家抵达「${curated.locationTitle}」、看见${heroine.title}的当下状态，并让${heroine.title}先向玩家说出一句符合初识分寸的纯对话台词（按 @人物ID「对白」 标注，说话时的动作另写）。`
               : '【入世开场主笔职责】撰写玩家踏入五域的第一幕开场白。',
-            '按初识的分寸写，只用公开材料。别串到日后关系，别替主角决定。用白描，不用破折号。', presetTail({ preset }),
+            '按初识的分寸写，只用公开材料。别串到日后关系，别替主角决定，不给反派或魔道编造苦衷。用白描，不用破折号。', presetTail({ preset }),
           ].join('\n'),
         },
         { kind: 'system', zone: 'Z2', text: sceneLines.join('\n') },
@@ -592,11 +596,15 @@ export function createEngine(options: EngineOptions = {}) {
             `入世定位：${curated.roleLabel}`,
             `道途倾向：${curated.pathLabel}`,
             `出身地域与落脚点：${regionName} · ${curated.locationTitle}`,
-            `随身执念：${sanitizeInlineField(publicPlayerDetail(character.obsession))}`,
+            `随身执念：${sanitizeInlineField(publicPlayerDetail(character.obsession))}`
+              + (character.obsessionPolarity ? `（${polarityLabel[character.obsessionPolarity]}）` : ''),
+            ...(character.villainStance ? [`反派立场：${stanceLabel[character.villainStance]}`] : []),
             ...(background ? [background, '只取一两处与眼前情景相合的细节，不逐项复述。'] : []),
-            ...(heroine ? [`初见在场女主：${heroine.title}（${heroine.epithet}）`] : []),
+            ...(heroine ? [`初见在场人物：${heroine.title}（${heroine.epithet}）`] : []),
             heroine
-              ? `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位、随身执念，以及「${heroine.title}」在场主动开口的第一句问候。`
+              ? heroine.alignment === 'mo'
+                ? `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位、随身执念，以及「${heroine.title}」在场冷峻开口的第一句话。`
+                : `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位、随身执念，以及「${heroine.title}」在场主动开口的第一句问候。`
               : `请直接输出开场正文，自然融入地点「${curated.locationTitle}」、角色定位与随身执念。`,
           ].join('\n'),
         },

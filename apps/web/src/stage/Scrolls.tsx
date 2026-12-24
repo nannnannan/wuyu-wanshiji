@@ -109,7 +109,7 @@ export function Character({options,state,name,close,calibrate,members=[],saveId,
         </details>}
       <dl className="key-lines">
         <dt>入世道途</dt><dd>{player.pathTendency ? resolvePathLabel(player.pathTendency) : '尚未记录'}</dd>
-        <dt>当下道途</dt><dd>{({mo:'魔道',zheng:'正道',yuanrong:'圆融',undecided:'未定'} as const)[player.path ?? 'undecided']}</dd>
+        <dt>当下道途</dt><dd>{({mo:'魔道',zheng:'正道',yuanrong:'无拘',undecided:'未定'} as const)[player.path ?? 'undecided']}</dd>
         <dt>反派立场</dt><dd>{player.villainStance?stanceTitle[player.villainStance]:'尚未记录'}</dd>
         <dt>寿元</dt><dd>{typeof realm?.lifespan==='string'?realm.lifespan:player.lifespanYears+' 年'}</dd>
         <dt>历法</dt><dd>{dateName(clock)} · {timeName(clock)} · 本季第 {clock.dayInSeason} 日</dd>

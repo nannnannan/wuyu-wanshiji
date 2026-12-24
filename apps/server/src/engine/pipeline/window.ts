@@ -18,6 +18,7 @@ export type WindowReceipt = Pick<FrontLaneReceipt, 'stableHash' | 'cacheReadRati
 export interface FrontEvidence {
   news: SceneNews[];
   localNews: SceneNews[];
+  localCrises?: string[];
   jade: { ref: string; sender: string; text: string }[];
   report?: { text: string; offstage: string[] };
   actorPlans: ReadonlyMap<string, string>;

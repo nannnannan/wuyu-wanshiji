@@ -7,7 +7,7 @@ const bounded = (max: number) => z.string().refine(v => [...v].length <= max && 
 const limit = (min: number, max: number, initial: number) => z.int().min(min).max(max).default(initial);
 const enabled = () => z.boolean().default(true);
 export const PresetModulesSchema = z.strictObject({
-  antiSycophancy: enabled(), noCheapUplift: enabled(), knowledgeBoundary: enabled(),
+  antiSycophancy: enabled(), noCheapUplift: enabled(), realStakes: enabled(), knowledgeBoundary: enabled(),
   noAppearanceRepeat: enabled(), humanContradiction: enabled(), factEnding: enabled(),
   antiRepetition: enabled(), timeGapAnchor: enabled(), npcMicroAction: enabled(), physicalTrace: z.boolean().default(false),
 });
@@ -126,7 +126,8 @@ const style = {
   hardcore_qiudao:'用短句写清力道、损耗与所得。', jianghu_zhaoying:'称呼随辈分来往，话里带本行的门道。',
 };
 const tone = {
-  wuyu_native:'保留各地风土与人情。', daily_warm:'从寻常照拂里见暖意。', worldly_cool:'留心人情往来中的分寸和代价。',
+  wuyu_native:'保留各地风土与险恶实势，日常烟火与生死代价并立。', daily_warm:'从寻常照拂里见暖意，不抹去世道原有的险处。',
+  worldly_cool:'留心人情往来中的分寸、利益和代价。',
   dark_suspense:'用眼前的不合常理处蓄疑，不添阴谋。', wonder_omen:'借光色声息写出已见异象的奇绝。',
 };
 type Zone = 'BP1' | 'Z4' | 'Z5' | 'background';
@@ -152,6 +153,7 @@ export const PRESET_CATALOG = [
   entry('customRule','style','行文补充',DATA_BOUNDARY,'BP1','空', c => preference('rule',c.customRule)),
   fidelity('antiSycophancy','众生等视','好意和敌意都要有来由。','换个人来，待遇可会相同？偏爱与敌意须有前事，反派依本性与实力行事，不临阵让步。'),
   fidelity('noCheapUplift','拒廉价升华','失意可落地，温情也能止于小事。','让阴谋、恶意与悲剧落到实处，不强洗旧恶。寻常温情不必拔高。'),
+  fidelity('realStakes','真代价与反洗白','冲突与败局可留不可逆伤损，反派不必配苦衷。','斗法、探险与背叛可落定重伤、失物、破约、反目或殒命，不凭空兜底团圆；魔道与反派依贪欲、傲慢与算计行事，绝不强行编造苦衷或临时悔悟。'),
   fidelity('knowledgeBoundary','知情有界','亲见与听说分开写，传闻可能失真。','人物只知亲历、亲见与已送达的消息。未出口的念头不可见，外象不等于内情，传闻会走样，人也会看错。'),
   fidelity('noAppearanceRepeat','外貌有时','已有印象，无须每回重描。','初见、变装或动作牵涉时才带出相貌。'),
   fidelity('humanContradiction','活人底色','人有私务和偏心，失态后也会找补。','人各有私务、偏见与双重标准，未必总选上策。失态越界既成事实，再写找补、嘴硬或反扑。'),

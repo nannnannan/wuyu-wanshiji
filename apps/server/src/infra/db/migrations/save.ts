@@ -219,6 +219,52 @@ export function upgradeSaveV8(db: Db, at = new Date().toISOString()): SaveMetada
   });
 }
 
+function ensureV4Stakes(db: Db) {
+  const relSql = String(db.get("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name = 'relationships'")?.sql ?? '');
+  if (relSql && !relSql.includes("'nemesis'")) {
+    db.exec(`
+      CREATE TABLE relationships_v4 (
+        a               TEXT NOT NULL,
+        b               TEXT NOT NULL,
+        stage           TEXT NOT NULL CHECK (stage IN
+                        ('stranger','acquainted','friendly','confidant','jiaoxin','xindong','qingxin','daolv','estranged','rival','nemesis')),
+        affinity_hidden INTEGER NOT NULL DEFAULT 0 CHECK (affinity_hidden BETWEEN -100 AND 100),
+        notes           TEXT NOT NULL DEFAULT '',
+        updated_seq     INTEGER,
+        PRIMARY KEY (a, b),
+        CHECK (a < b)
+      ) STRICT;
+      INSERT INTO relationships_v4 SELECT a, b, stage, affinity_hidden, notes, updated_seq FROM relationships;
+      DROP TABLE relationships;
+      ALTER TABLE relationships_v4 RENAME TO relationships;
+    `);
+  }
+  const bondSql = String(db.get("SELECT sql FROM sqlite_schema WHERE type = 'table' AND name = 'immutable_bonds'")?.sql ?? '');
+  if (bondSql && !bondSql.includes("'blood_feud'")) {
+    db.exec(`
+      CREATE TABLE immutable_bonds_v4 (
+        id           INTEGER PRIMARY KEY,
+        a            TEXT NOT NULL,
+        b            TEXT NOT NULL,
+        kind         TEXT NOT NULL CHECK (kind IN
+                     ('first_meet','rescue','vow','confession','daolv_rite','parting','reunion_promise','betrayal','blood_feud','cost')),
+        summary      TEXT NOT NULL CHECK (length(summary) <= 150),
+        season_index INTEGER NOT NULL,
+        life_no      INTEGER NOT NULL,
+        source_node  TEXT,
+        sealed       INTEGER NOT NULL DEFAULT 0 CHECK (sealed IN (0,1))
+      ) STRICT;
+      INSERT INTO immutable_bonds_v4 SELECT id, a, b, kind, summary, season_index, life_no, source_node, sealed FROM immutable_bonds;
+      DROP TABLE immutable_bonds;
+      ALTER TABLE immutable_bonds_v4 RENAME TO immutable_bonds;
+      CREATE TRIGGER bonds_sealed_no_delete BEFORE DELETE ON immutable_bonds
+        WHEN OLD.sealed = 1 BEGIN SELECT RAISE(ABORT, 'sealed bond cannot be deleted'); END;
+      CREATE TRIGGER bonds_sealed_no_update BEFORE UPDATE ON immutable_bonds
+        WHEN OLD.sealed = 1 BEGIN SELECT RAISE(ABORT, 'sealed bond cannot be changed'); END;
+    `);
+  }
+}
+
 export function upgradeSaveV9(db: Db, at = new Date().toISOString()): SaveMetadata {
   at = TimestampSchema.parse(at);
   return db.transaction(() => {
@@ -231,6 +277,7 @@ export function upgradeSaveV9(db: Db, at = new Date().toISOString()): SaveMetada
       db.run("UPDATE save_meta SET value = '9' WHERE key = 'schema_version'");
       db.exec('PRAGMA user_version = 9');
     }
+    ensureV4Stakes(db);
     return saveMetadata(db);
   });
 }

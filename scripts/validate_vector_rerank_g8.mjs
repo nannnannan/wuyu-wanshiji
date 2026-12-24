@@ -18,8 +18,7 @@ const CONTAINER_RELS = new Set(['located_in', 'member_of', 'belongs_to', 'factio
 const CONTAINER_CATEGORIES = new Set(['location_city', 'sect_force', 'canon_geo', 'canon_fac']);
 const SUMMARY_CLICHE_RE = /历史悠久|修士云集|交易繁荣|底蕴深厚|人才辈出/u;
 const MAX_FINDINGS = 50;
-const RERANK_CORE_CHARS = 220;
-const RERANK_DOC_CHARS = 420;
+const FEATURE_WARN_CHARS = 400;
 const NODE_WARN_BY_MILESTONE = { M1: 60, M2: 65, M3: 110, M4: 160 };
 
 export const M1_TOP10_HUBS = Object.freeze([
@@ -38,9 +37,10 @@ export const M1_TOP10_HUBS = Object.freeze([
 const round = (value) => (Number.isFinite(value) ? Math.round(value * 10000) / 10000 : null);
 const charLen = (text) => [...text].length;
 
-function cleanProse(text, maxChars = 240) {
+function cleanProse(text, maxChars = Infinity) {
   if (typeof text !== 'string') return '';
   const cleaned = text.replace(/`?\[\[ref:[^\]\n]+\]\]`?/gu, '').replace(/[*#`]/gu, '').replace(/\s+/gu, ' ').trim();
+  if (!Number.isFinite(maxChars)) return cleaned;
   const chars = [...cleaned];
   return chars.length <= maxChars ? cleaned : chars.slice(0, maxChars).join('');
 }
@@ -201,7 +201,7 @@ function extractLineBetween(doc, startMarker, nextMarker) {
   return end >= 0 ? doc.slice(from, end) : doc.slice(from);
 }
 
-/** G8.1: 420-char rerank window check (100% co-sourced with rerank.ts via buildPublicEmbeddingText). */
+/** G8.1: Public embedding/rerank text integrity check (100% co-sourced with V3.3 uncapped rerank.ts via buildPublicEmbeddingText). */
 export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatches) {
   const errors = [];
   const warnings = [];
@@ -212,10 +212,11 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
   let totalCoreChars = 0;
   let minCoreChars = Infinity;
 
-  let summarySqueezedCount = 0;
-  let b20TagTruncatedCount = 0;
-  let b22PortalsTruncatedCount = 0;
+  let summaryMissingCount = 0;
+  let b20TagMissingCount = 0;
+  let b22PortalsMissingCount = 0;
   let aliasOver45Count = 0;
+  let featureOver400Count = 0;
   let coreUnder80Count = 0;
   let summaryClicheCount = 0;
 
@@ -236,7 +237,8 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
       const isLegacyM1 = effectiveMilestone === 'M1' || origin.milestone === 'M1';
       if (origin.milestone !== 'M1') newShardEntries++;
 
-      const rawText = buildPublicEmbeddingText({
+      // Co-sourced with V3.3 apps/server/src/domain/lore/read/rerank.ts (no 420-char truncation cap).
+      const doc = buildPublicEmbeddingText({
         id: entry.id,
         category: entry.category,
         title: entry.title,
@@ -245,14 +247,14 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
         content_core: entry.content_core ?? '',
         body_json: entry.body_json ?? {},
         keys: Array.isArray(entry.keys) ? entry.keys : [],
-      }, { maxCoreChars: RERANK_CORE_CHARS, maxTotalChars: RERANK_DOC_CHARS });
-      const doc = rawText.slice(0, RERANK_DOC_CHARS).replace(/[\uD800-\uDBFF]$/u, '');
+      });
 
       const aliasText = extractLineBetween(doc, '\n别名：', '\n特征：') ?? '';
       const featureText = extractLineBetween(doc, '\n特征：', '\n摘要：') ?? '';
+      const summaryText = extractLineBetween(doc, '\n摘要：', '\n正文：') ?? '';
       const hasSummary = doc.includes('\n摘要：');
       const coreIndex = doc.indexOf('\n正文：');
-      const hasFullSummary = hasSummary && coreIndex >= 0;
+      const hasFullSummary = hasSummary && coreIndex >= 0 && charLen(summaryText.trim()) > 0;
       const coreChars = coreIndex >= 0 ? charLen(doc.slice(coreIndex + 4)) : 0;
       const aliasChars = charLen(aliasText);
       const featureChars = charLen(featureText);
@@ -263,7 +265,7 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
       if (coreChars < minCoreChars) minCoreChars = coreChars;
 
       if (!hasFullSummary) {
-        summarySqueezedCount++;
+        summaryMissingCount++;
         pushCritical(isLegacyM1, {
           check: 'summary_squeezed_out', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
         });
@@ -273,29 +275,29 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
         const rawTag = entry.body_json?.uniquenessTag;
         const hasTag = typeof rawTag === 'string' && rawTag.trim().length > 0;
         if (hasTag) {
-          const cleanedTag = cleanProse(rawTag, 240);
+          const cleanedTag = cleanProse(rawTag);
           if (!cleanedTag || !featureText.includes(cleanedTag)) {
-            b20TagTruncatedCount++;
+            b20TagMissingCount++;
             pushCritical(isLegacyM1, {
-              check: 'b20_uniqueness_truncated', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
+              check: 'b20_uniqueness_present', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
             });
           }
         } else if (entry.body_json?.gender === 'female') {
-          b20TagTruncatedCount++;
+          b20TagMissingCount++;
           pushCritical(isLegacyM1, {
-            check: 'b20_uniqueness_truncated', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
+            check: 'b20_uniqueness_present', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
           });
         }
       }
 
       if (code === 'B22') {
         const rawPortals = Array.isArray(entry.body_json?.portals) ? entry.body_json.portals.slice(0, 2) : [];
-        const cleanedPortals = rawPortals.map((p) => cleanProse(p, 240)).filter(Boolean);
+        const cleanedPortals = rawPortals.map((p) => cleanProse(p)).filter(Boolean);
         if (cleanedPortals.length === 0 || cleanedPortals.length < rawPortals.length
           || cleanedPortals.some((portal) => !featureText.includes(portal))) {
-          b22PortalsTruncatedCount++;
+          b22PortalsMissingCount++;
           pushCritical(isLegacyM1, {
-            check: 'b22_portals_truncated', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
+            check: 'b22_portals_present', batch: code, shard: origin.shardFile, milestone: origin.milestone, id: entry.id,
           });
         }
       }
@@ -305,6 +307,14 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
         warnings.push({
           severity: 'warn', check: 'alias_over_45', batch: code, shard: origin.shardFile,
           milestone: origin.milestone, id: entry.id, aliasChars, limit: 45,
+        });
+      }
+
+      if (featureChars > FEATURE_WARN_CHARS) {
+        featureOver400Count++;
+        warnings.push({
+          severity: 'warn', check: 'feature_over_400', batch: code, shard: origin.shardFile,
+          milestone: origin.milestone, id: entry.id, featureChars, limit: FEATURE_WARN_CHARS,
         });
       }
 
@@ -334,10 +344,11 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
     avgFeatureChars: round(checkedEntries ? totalFeatureChars / checkedEntries : 0),
     avgCoreAliveChars: round(checkedEntries ? totalCoreChars / checkedEntries : 0),
     minCoreAliveChars: checkedEntries ? minCoreChars : 0,
-    summarySqueezedOut: summarySqueezedCount,
-    b20UniquenessTruncated: b20TagTruncatedCount,
-    b22PortalsTruncated: b22PortalsTruncatedCount,
+    summarySqueezedOut: summaryMissingCount,
+    b20UniquenessMissing: b20TagMissingCount,
+    b22PortalsMissing: b22PortalsMissingCount,
     aliasOver45: aliasOver45Count,
+    featureOver400: featureOver400Count,
     coreUnder80: coreUnder80Count,
     summaryCliche: summaryClicheCount,
   });

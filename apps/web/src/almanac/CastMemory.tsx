@@ -6,7 +6,7 @@ import { useArchiveDraft, useRead, type Archive } from './useArchive.ts';
 
 export const relationship:Record<RelationStage,string>={
   stranger:'陌路',acquainted:'初识',friendly:'相熟',confidant:'知己',jiaoxin:'交心',
-  xindong:'心动',qingxin:'倾心',daolv:'道侣',estranged:'疏远',rival:'对手',
+  xindong:'心动',qingxin:'倾心',daolv:'道侣',estranged:'疏远',rival:'对手',nemesis:'死敌',
 };
 const stage=(m:CastMember)=>m.stage?relationship[m.stage]:'尚未记载';
 const title=(m:CastMember)=>m.name+' · '+stage(m);

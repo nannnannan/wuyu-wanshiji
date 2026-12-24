@@ -4,6 +4,24 @@
 
 ---
 
+## [0.4.0-m1] - 2026-12-24（V4.0 世界观底层重构与核心引擎对齐 · Milestone 1）
+
+### 核心世界观与创作规范重构（V4.0 契约）
+- 重修 [总设计案.md](./总设计案.md)、[AGENTS.md](./AGENTS.md)、[内容创作与词条写作规范.md](./规划提案/内容创作与词条写作规范.md) 及全部 `13` 册正典（[世界观正典/00_](./世界观正典/00_世界观文本总创作计划书.md)–[12_](./世界观正典/12_附册_五域专有名词、纪元与战力一致性总典.md)，`148,826` 字 / `262` 条目）。
+- 根治四大结构性缺陷：彻底剥离“人者情欲也（中性执念）”与“天道大衡（跨纪元因果平衡）”；废除反派“苦衷/嘴硬心软/保税源”式洗白；重建正/魔/中立三大阵营制度与功法对立；取消前六境温和缓退安全网、秘境安全公园与天庭地府保姆兜底。
+- 新增 `scripts/check_v4_quality.mjs`（`pnpm run lore:quality`）自动化质检门禁，并修复 `scripts/validate_vector_rerank_g8.mjs` `G8.1` 校验路径。
+
+### 引擎、提示词、开局与 UI 真实代价升级
+- 关系阶梯引入 `nemesis` 死敌阶段，`relation.step` 支持 `rupture` 断交暴跌至仇敌；死斗/业果 `life.end` 与 `world_overlay('alive','false')` 双向同步并刷新在场成员。
+- `judge` 败北判定允许记录 `betrayal` / `blood_feud` / `cost` 不可撤销印记，开局与预设新增魔道分叉、`realStakes` 档位与 `tests/v4-engine-stakes.test.ts` 回归验证。
+- 重写 [z1-core.md](./content/z1-core.md) 与 [pace-table.json](./content/pace-table.json)，与 V4 无保姆天道、真实创伤与魔道规则对齐。
+
+### 词条库 M1 合入与双危机池重构
+- 合入 `1,763` 条改写词条（涵盖 `B01`–`B24` 共 `304` 分片）与 `72` 条定期/不定期双危机池（`content/crisis-pools/`），清理 `85` 处 Gate-4 泄漏词与 `1` 处 Gate-6 秘密词重叠，更新 `content/canon-mapping.json` 禁用词典。
+- 验证基线：`validate_canon.mjs` PASS；`lore:merge --check` `24/24` PASS；`lore:index --check` PASS（`21,514` 条）；`lore:validate --all --milestone M4`（G1–G6）`ok: true`；`G7` `0` 违规；`G8 --skip-vectors` `ok: true`；`typecheck` / `lint:deps` / `build:web` PASS；`check_v4_quality` 在 `B01–B19`、`B21–B24`、`canon`、`crises`、`z1` 均已 `0` err（余 `B20` M3/M4 `173` err 于 Wave-4 PR #4 清零）；Vitest `99/100` 套件（`1,149` 用例）通过，`tests/v2-s4-long-memory-v5.test.ts:629` 云端 4-vCPU 实测 `p95=10.589ms`（阈值 `<8ms`，未篡改阈值）。
+
+---
+
 ## [v0.2.3-dev] - 2026-12-19（V3.3 · 本地未发布）
 
 - 新增「提示词透镜」，按模块展示主笔输入、实际通道用量、下回预览与分工底稿。分支、隐藏、改写和暗线有单独的显示边界。

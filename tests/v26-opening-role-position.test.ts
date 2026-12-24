@@ -218,7 +218,7 @@ describe('v26 Opening & Player Role-Positioning System', () => {
 
       expect(options.pathTendencies.map((p) => p.id)).toEqual(['zheng', 'zhongli', 'mo']);
       expect(options.pathTendencies.map((p) => p.nameZh)).toEqual([
-        '正道·炼执成愿', '中立·自在逍遥', '魔道·燃执破障',
+        '正道·守戒明心', '中立·随心逐道', '魔道·纵执掠道',
       ]);
 
       expect(options.regions.map((r) => r.id)).toEqual(['dongcang', 'xihuang', 'nanman', 'beihai']);
@@ -346,7 +346,7 @@ describe('v26 Opening & Player Role-Positioning System', () => {
       expect(opening.rolePosition).toBe('custom');
       expect(opening.roleLabel).toBe('星漠辨砂匠人');
       expect(opening.pathTendency).toBe('mo');
-      expect(opening.pathLabel).toBe('魔道·燃执破障');
+      expect(opening.pathLabel).toBe('魔道·纵执掠道');
       expect(opening.locationId).toBe('loc.xihuang.yaoguang_tianchi_cheng');
       expect(opening.locationTitle).toBe('瑶光天池城');
       assertCleanOpeningText(opening.content);
@@ -387,12 +387,12 @@ describe('v26 Opening & Player Role-Positioning System', () => {
 
       // Narrator sees both the opening message in history AND "我"的定位 in state!
       expect(narratorPrompt).toContain('星漠辨砂匠人');
-      expect(narratorPrompt).toContain('魔道·燃执破障');
+      expect(narratorPrompt).toContain('魔道·纵执掠道');
       expect(narratorPrompt).toContain('瑶光天池城');
 
       // Judge sees "我"的定位 in both Z2 summary and player JSON!
       expect(judgePrompt).toContain('星漠辨砂匠人');
-      expect(judgePrompt).toContain('魔道·燃执破障');
+      expect(judgePrompt).toContain('魔道·纵执掠道');
 
       // Steward and in-scene NPC intent also see "我"的定位 and never see secrets!
       expect(stewardPrompt).toContain('星漠辨砂匠人');
