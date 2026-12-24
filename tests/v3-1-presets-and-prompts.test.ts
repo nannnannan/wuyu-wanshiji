@@ -30,7 +30,7 @@ describe('V3.1 · save contract',()=>{
       modules:{physicalTrace:false},summary:{granularity:'compact',offstageSliceEnabled:false,structuredSceneBeat:true,
         preserveRecentFloors:4,autoCompactInterval:8,memoryPerCharMin:4,memoryPerCharMax:8,entryCooldownRounds:1},
       generation:{swipeMode:'reuse_frozen',retryMaxAttempts:1,truncationHint:true,structuredModePreference:'auto'}});
-    expect(Object.values(defaults.modules).filter(Boolean)).toHaveLength(9);
+    expect(Object.values(defaults.modules).filter(Boolean)).toHaveLength(10);
     expect(PRESET_CATALOG.filter(e=>e.category==='fidelity').map(e=>e.id).sort()).toEqual(Object.keys(defaults.modules).sort());
     expect(Object.keys(API_CONTRACTS)).toHaveLength(82);
     for(const plan of Object.values(PRESET_PLANS))expect(preset(plan)).toEqual(plan);
@@ -64,7 +64,8 @@ describe('V3.1 · save contract',()=>{
     }finally{db.close();}
   });
   it('covers all 22 routable roles in one table and preserves the original monument and output vocabulary',()=>{
-    expect(createHash('sha256').update(z1.replaceAll('\r\n','\n')).digest('hex')).toBe('45e0f5536eb3fe45f8dd52ddba03621f803d56520807ac351d5775563886cf75');
+    expect(createHash('sha256').update(z1.replaceAll('\r\n','\n')).digest('hex')).toBe('065a953304dee5ce112dec239efb5f07c20c0729841368c55df7edbe4d1cd796');
+    expect(z1).toContain('天之公，在于不私一人。道之情，在于不遗一人。自此，人间自有公道。');
     expect(AGENT_ROLES).toHaveLength(22);
     expect(Object.keys(ROLE_PROMPTS)).toEqual([...AGENT_ROLES]);
     for(const role of AGENT_ROLES) {

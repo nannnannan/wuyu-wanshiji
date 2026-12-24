@@ -174,7 +174,7 @@ export const debugPage = String.raw`<!doctype html>
             </div>
             <div class="row" style="width:100%">
               <label style="flex:0 1 145px">我的姓名<input id="name" required maxlength="80" value="归舟"></label>
-              <label style="flex:1 1 260px">随身执念<input id="obsession" required maxlength="160" value="踏遍五域茶寮，尝尽四时新焙灵茶与人间风物"></label>
+              <label style="flex:1 1 260px">随身执念<input id="obsession" required maxlength="160" value="走到五域尽头，看清这方天地与众生道途的真相"></label>
               <button type="button" class="accent" id="randomRoll">天机一签</button>
               <button type="submit" class="primary" id="newSave">踏入五域</button>
             </div>
@@ -194,9 +194,9 @@ export const debugPage = String.raw`<!doctype html>
               </label>
               <label>道途倾向
                 <select id="pathTendency">
-                  <option value="zheng">正道·炼执成愿</option>
-                  <option value="zhongli" selected>中立·自在逍遥</option>
-                  <option value="mo">魔道·燃执破障</option>
+                  <option value="zheng">正道·守戒明心</option>
+                  <option value="zhongli" selected>中立·随心逐道</option>
+                  <option value="mo">魔道·纵执掠道</option>
                 </select>
               </label>
               <label>起始地域
@@ -298,9 +298,9 @@ const roleLabels = {
   custom:'自在行客',
 };
 const pathLabels = {
-  zheng:'正道·炼执成愿',
-  zhongli:'中立·自在逍遥',
-  mo:'魔道·燃执破障',
+  zheng:'正道·守戒明心',
+  zhongli:'中立·随心逐道',
+  mo:'魔道·纵执掠道',
 };
 const channel = (node, op) => '/api/nodes/' + url(node) + '/' + op;
 

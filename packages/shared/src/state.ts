@@ -11,7 +11,7 @@ export const EntityIdSchema = text;
 export type EntityId = z.infer<typeof EntityIdSchema>;
 export const RelationStageSchema = z.enum([
   'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin',
-  'xindong', 'qingxin', 'daolv', 'estranged', 'rival',
+  'xindong', 'qingxin', 'daolv', 'estranged', 'rival', 'nemesis',
 ]);
 export type RelationStage = z.infer<typeof RelationStageSchema>;
 export const MoodStateSchema = z.enum(['澄明', '微澜', '偏执', '化魔', '圆融']);
@@ -57,7 +57,10 @@ export const EntityStateSchema = z.preprocess((input) => normalizeRealmFields(in
 }).overwrite(omitEmptyPersona));
 export type EntityState = z.infer<typeof EntityStateSchema>;
 
-export const BondKindSchema = z.enum(['first_meet', 'rescue', 'vow', 'confession', 'daolv_rite', 'parting', 'reunion_promise']);
+export const BondKindSchema = z.enum([
+  'first_meet', 'rescue', 'vow', 'confession', 'daolv_rite', 'parting', 'reunion_promise',
+  'betrayal', 'blood_feud', 'cost',
+]);
 export type BondKind = z.infer<typeof BondKindSchema>;
 export const BondDraftSchema = z.strictObject({
   a: EntityIdSchema, b: EntityIdSchema, kind: BondKindSchema,
@@ -113,7 +116,8 @@ const DeltaVariants = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('mood.shift'), target: EntityIdSchema, to: MoodStateSchema, why: text }),
   z.strictObject({ op: z.literal('obsession.shift'), target: EntityIdSchema, to: text,
     polarity: ObsessionPolaritySchema.optional(), villainStance: VillainStanceSchema.optional(), why: text }),
-  z.strictObject({ op: z.literal('relation.step'), a: EntityIdSchema, b: EntityIdSchema, dir: z.literal([1, -1]), why: text }),
+  z.strictObject({ op: z.literal('relation.step'), a: EntityIdSchema, b: EntityIdSchema, dir: z.literal([1, -1]),
+    rupture: z.boolean().optional(), why: text }),
   z.strictObject({ op: z.literal('item.add'), target: EntityIdSchema, item: ItemRefSchema, provenance: text }),
   z.strictObject({ op: z.literal('item.remove'), target: EntityIdSchema, itemId: text, why: text }),
   z.strictObject({ op: z.literal('realm.set'), target: EntityIdSchema, to: RealmStageSchema, phase: RealmPhaseSchema.optional() }),

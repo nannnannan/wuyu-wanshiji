@@ -96,7 +96,7 @@ export function baselineForReplay(db: DbReader, blob: unknown): ReplayState {
 
 export const entity = (state: ReplayState, id: string) => state.entities.find((row) => row.id === id);
 export const orderedPair = (a: string, b: string): [string, string] => a < b ? [a, b] : [b, a];
-const relationLadder = ['rival', 'estranged', 'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv'] as const;
+const relationLadder = ['nemesis', 'rival', 'estranged', 'stranger', 'acquainted', 'friendly', 'confidant', 'jiaoxin', 'xindong', 'qingxin', 'daolv'] as const;
 export const stepRelationStage = (stage: RelationStage, amount: number): RelationStage =>
   relationLadder[Math.max(0, Math.min(relationLadder.length - 1, relationLadder.indexOf(stage) + amount))]!;
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
@@ -184,8 +184,13 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
         row = { a, b, stage: 'stranger', affinity: 0, notes: '', updatedSeq: null };
         state.relations.push(row);
       }
-      row.stage = stepRelationStage(row.stage, op.dir);
-      row.affinity = Math.max(-100, Math.min(100, row.affinity + op.dir * 10));
+      if (op.dir === -1 && op.rupture) {
+        row.stage = row.stage === 'rival' || row.stage === 'nemesis' ? 'nemesis' : 'rival';
+        row.affinity = Math.max(-100, Math.min(row.affinity - 40, -60));
+      } else {
+        row.stage = stepRelationStage(row.stage, op.dir);
+        row.affinity = Math.max(-100, Math.min(100, row.affinity + op.dir * 10));
+      }
       row.notes = op.why;
       row.updatedSeq = seq;
       break;
@@ -266,11 +271,33 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
         source: source === 'extractor' || source === 'steward' || source === 'sandbox' ? source : 'season_sim' };
       if (index < 0) state.overlays.push(row);
       else state.overlays[index] = row;
+      if (op.field === 'alive') {
+        const alive = op.value === '1' || op.value === 'true';
+        for (const actor of state.entities) {
+          if (actor.id === 'player' || (actor.id !== op.loreId && actor.loreId !== op.loreId)) continue;
+          actor.state.alive = alive;
+          actor.updatedSeq = seq;
+          actor.updatedAt = createdAt;
+          if (!alive) depart(actor.id);
+        }
+      }
       break;
     }
     case 'life.end':
-      if (op.target && op.target !== 'player') { target(op.target).alive = false; depart(op.target); }
-      else state.life.end = { cause: op.cause, seasonIndex: state.clock.seasonIndex };
+      if (op.target && op.target !== 'player') {
+        target(op.target).alive = false;
+        depart(op.target);
+        const loreId = entity(state, op.target)?.loreId;
+        if (loreId) {
+          const index = state.overlays.findIndex((row) => row.loreId === loreId && row.field === 'alive');
+          const row: ReplayState['overlays'][number] = {
+            loreId, field: 'alive', value: 'false', sinceSeasonIndex: state.clock.seasonIndex, deltaSeq: seq,
+            source: source === 'judge' || source === 'sandbox' ? source : 'season_sim',
+          };
+          if (index < 0) state.overlays.push(row);
+          else state.overlays[index] = row;
+        }
+      } else state.life.end = { cause: op.cause, seasonIndex: state.clock.seasonIndex };
       break;
   }
 }

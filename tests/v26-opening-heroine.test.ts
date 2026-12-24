@@ -416,11 +416,15 @@ describe('v26.1 Beginner-Friendly Heroine-First Opening System', () => {
         const firstNonFeaturedIdx = liveOptions.heroines.findIndex((h) => !h.featured);
         expect(firstNonFeaturedIdx).toBe(featured.length);
 
-        // Male NPCs are never exposed as heroines
+        // Male NPCs and pure-evil v3_ villains are never exposed in the romantic opening heroine roster
         expect(liveOptions.heroines.some((h) => h.id === 'npc.dongcang.hua_xichao')).toBe(false);
         expect(liveOptions.heroines.some((h) => h.id === 'npc.nanman.shen_baicao')).toBe(false);
         expect(liveOptions.heroines.some((h) => h.id === 'npc.beihai.qi_nuanlu')).toBe(false);
         expect(resolveOpeningHeroine(liveDb, 'npc.dongcang.hua_xichao')).toBeUndefined();
+        expect(liveOptions.heroines.some((h) => h.id === 'npc.dongcang.v3_yu_panguan')).toBe(false);
+        expect(liveOptions.heroines.some((h) => h.id === 'npc.nanman.v3_li_gudi')).toBe(false);
+        expect(resolveOpeningHeroine(liveDb, 'npc.dongcang.v3_yu_panguan')).toBeUndefined();
+        expect(resolveOpeningHeroine(liveDb, 'npc.nanman.v3_li_gudi')).toBeUndefined();
 
         for (const [idx, heroine] of liveOptions.heroines.entries()) {
           expect([...heroine.epithet].length).toBeGreaterThanOrEqual(4);

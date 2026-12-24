@@ -119,11 +119,16 @@ export async function rule(input: RulingBasis & {
       const stable = context.messages.find((item) => item.kind === 'system' && item.zone === 'Z1');
       const stableHash = stable ? { Z1: hashText(stable.text) } : undefined;
       if (stableHash) lane?.onWindow({ stableHash });
+      const activeCrises = (snap.memory?.managed?.entries ?? [])
+        .filter(({ slot }) => slot === 'crises')
+        .map(({ text }) => text.trim())
+        .filter(Boolean);
       const result = await router.call({ role, scope, ...(lane ? { taskId: lane.taskId, deadlineOwner: 'front' as const } : {}), stream: false, signal, priority,
         maxOutputTokens: context.inspector.context?.maxOutputTokens,
         messages: [...(blocks.some(({ projection }) => projection === 'ruling_state_and_ledger') ? context.messages : []),
           { kind: 'injection', depth: 0, label: 'tail', text: '分诊：' + intent + '。' + instructions
             + (paceGate ? '\n问心引文可参考「' + paceGate + '」。' : '')
+            + (activeCrises.length ? '\n当前活跃危机态势：\n' + activeCrises.join('\n') : '')
             + '\n' + blocks.map(({ text }) => text).filter(Boolean).join('\n') }],
         output: { type: 'json', name: 'tiandao_ruling', schema: RulingProposalSchema } });
       if (stableHash) lane?.onWindow({ stableHash, ...(result.usage.inputTokens ? {
@@ -148,7 +153,9 @@ export async function rule(input: RulingBasis & {
   ruling = { ...proposal, deltas, reason: safe(proposal.reason) || '依照公开经历记录。',
     guidance: safe(proposal.guidance) || '接续已经发生的事。' };
   if (intent === 'duel' && dice && !dice.won) {
-    ruling = gentle('斗法落败。', '写出失去先手的经过和后果，给双方留出回应的余地。', 'reject');
+    ruling = ruling.verdict === 'reject'
+      ? { ...ruling, verdict: 'reject', guidance: '代码骰固定为斗法落败。' + ruling.guidance }
+      : gentle('斗法落败。', '写出落败的经过与真实后果，给双方留出回应的余地。', 'reject');
   } else if (intent === 'duel' && dice?.won) {
     // Prose may express style and consequences, but winning or losing is not a model decision.
     ruling = { ...(ruling.verdict === 'allow' ? ruling : { ...ruling, deltas: [] }),

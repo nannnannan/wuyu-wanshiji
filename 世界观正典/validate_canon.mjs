@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const CANON_PLAN_FILE = '00_世界观文本总创作计划书.md';
-const CANON_PLAN_SHA256 = 'a2f2cc2f8312d9ef5e5ff8760e720693799975e17b227403e4b521f6a9064e1a';
+const CANON_PLAN_SHA256 = 'b21faa33713144dddff59ea34f592141c6cfd6b42ea5f4c4a4761200df258e39';
 const INDEX_FILE = 'canon_index.json';
 const SCHEMA_VERSION = '1.0.0';
 

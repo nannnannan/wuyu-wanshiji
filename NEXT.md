@@ -1,6 +1,21 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-19　V3.3（v0.2.3-dev）接在工作区 V3.2 之上。当前仍为本地未提交状态，Git 基线为 V3.0 `b1dde6f`。本轮保留了之前未提交的源码、测试与文档。世界库 V3、存档 V9，未新增第三方依赖。驾驶员验收仍为 pending。
+> 2026-12-24　V4.0 Milestone 1（世界观底盘重构与核心词条/引擎对齐）在 `feat/v4-world-reconstruction` 完成提交验证并准备合入 `main`（PR #3；上游基线为 PR #2 `87c9670`）。世界库核心与双危机池已落地 V4 契约，Wave-4 魔道尾盘清零与 4,096 维向量全库建库在后续 PR #4 继续推进。驾驶员验收状态：`driver-accepted: pending`。
+
+## V4.0 Milestone 1 已交付与验证事实（2026-12-24）
+
+- **13 册世界观正典 V4.0 封版**（`世界观正典/00_`–`12_.md`）：共 `148,826` 字、`262` 条目 / `262` 槽位；`node 世界观正典/validate_canon.mjs --json` 实测 `ok: true`（`0` err / `0` warn），`node scripts/check_v4_quality.mjs --canon --strict --fail-on-warn` 实测 `0` err / `0` warn。彻底确立“执念中性无善恶、天道大衡非凡界保姆、反派绝无苦衷洗白、正魔尖锐对立、冲突与日常温情各有沉重代价”。
+- **V4 引擎、开局与核心文案重构**（`apps/`、`packages/`、`content/z1-core.md`、`content/pace-table.json`、`tests/v4-engine-stakes.test.ts`）：新增关系最高敌对阶梯 `nemesis`、死斗/业果双端生死同步（`life.end` ↔ `world_overlay('alive','false')`）、败北背叛/血仇记录（`betrayal`/`blood_feud`/`cost`）、真实代价预设 `realStakes` 与魔道分叉开局；`pnpm run typecheck`、`pnpm run lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）与 `pnpm build:web`（`1,955` 模块、`7.35s`）全部通过，`check_v4_quality --z1 --strict` 为 `0` err / `0` warn。
+- **M1 词条与双危机池合入与全门禁复验**：合入 `1,763` 条目变更（涉及 `B01`–`B24` 共 `304` 个分片）及 `72` 条双危机池（`content/crisis-pools/` `periodic.json` / `irregular.json`），同步补齐关系说明与 G4/G6 泄漏词清理。
+  - `pnpm lore:merge --batch B01..B24 --check`：`24/24` 通过；`pnpm lore:index --check`：`ok: true`（`21,514` 条、`262/262` 槽位绑定）。
+  - `pnpm lore:validate --all --milestone M4 --json`（G1–G6）：**`ok: true`（`0` error）**；`validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`ok: true`（`0` 违规）**；`validate_vector_rerank_g8.mjs --all --milestone M4 --skip-vectors --strict`：**`ok: true`**（G8.1 `0` err / `41` warn，G8.2 跳过待全量 4,096 维嵌入，G8.3 `0` err / `0` warn）。
+  - `check_v4_quality.mjs --all --strict`（M1 基线）：`B01–B19`、`B21–B24`、`canon`、`crises`、`z1` 均已清零（`0` err）；仅剩未轮到精修的 `B20` M3/M4 分片 `173` 个 error（`111` 处 `ch4` 标题漂移 + 少量 `Q2`/`Q4`/`ch3`）排入 Wave-4 彻底清零。
+- **Vitest 全量单工实测与云端边界（100 套件 / 1,159 用例）**：
+  - 在 `TMPDIR=/dev/shm pnpm test --maxWorkers=1` 下跑完 `100` 个测试文件：`99/100` 文件全部通过（`1,149` 通过、`9` 门控跳过）。
+  - 唯一未通过用例：`tests/v2-s4-long-memory-v5.test.ts:629` 在当前 4 vCPU 共享云端容器上 `3,000` 回合快照 `p95 = 10.589 ms`（`p50 = 7.712 ms`）高于 `< 8 ms` 阈值（同条探针负载 `1,072 < 6,000 tokens` 及全部 13 个功能测试通过；未放宽阈值，需在本地物理机复跑该微基准）。
+- **Wave-4（PR #4 待完成边界）**：完成剩余 `B20` / `B21` 魔道角色精修、配套 `lore_relations[].note` 温情残余补丁与 `B20` 全部 `173` 处残留清零；执行真实 4,096 维 `Qwen/Qwen3-Embedding-8B` 全库向量化、重筑 `world_master.db` 星簇图谱桥梁并跑通完整 G8.2 余弦碰撞校验；保留真实付费 LLM 对局与本地真机验收待驾驶员最终拍板。
+
+---
 
 ## V3.3 当前接手点
 
