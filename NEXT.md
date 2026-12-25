@@ -1,8 +1,26 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-24　V4.0 Milestone 1（世界观底盘重构与核心词条/引擎对齐）在 `feat/v4-world-reconstruction` 完成提交验证并准备合入 `main`（PR #3；上游基线为 PR #2 `87c9670`）。世界库核心与双危机池已落地 V4 契约，Wave-4 魔道尾盘清零与 4,096 维向量全库建库在后续 PR #4 继续推进。驾驶员验收状态：`driver-accepted: pending`。
+> 2026-12-25　**V4.0 Wave-4（全库魔道清零、残余清理与全量 4,096 维向量/G8.2 闭环）** 在 `feat/v4-wave4-zero-out` 完成全部改造与全门禁复验，准备经 PR #4 合入 `main`（上游基线为 PR #3）。全部离线规则、图谱、4,096 维语义撞车检查及构建已收官；真实付费 LLM 对局、终端实机交互及本地物理机微基准待驾驶员亲自验收（`driver-accepted: pending`）。
 
-## V4.0 Milestone 1 已交付与验证事实（2026-12-24）
+## V4.0 Wave-4 全库终验闭环与待驾驶员核验边界（2026-12-25）
+
+- **全库 24 批词条、关系与档案事实彻底清零**：合入 Wave-4 `617` 条改写词条（含 `B20` `173/173` 与 `B21` `540/540` 全量魔道角色、非魔 V1 `嘴硬心软/护短/正魔互` 清理、非角色 `Q4b/Q2.ai_soft` 清理与 `G8.2` 碰撞词条 `rumor.beihai.m2_rum_206` 改写）及 `994` 条关系说明 / 档案事实 / `B20` 章节标题补丁。
+  - `node scripts/check_v4_quality.mjs --all --strict` 实测（`21,338` 条）：**`0` error、`0` 非长度警告**（`Q1–Q5` 均归零，仅保留 `121` 条 `B21` `long_core` 非阻断长度提示）。
+  - `node 世界观正典/validate_canon.mjs --json`：`ok: true`（`12/12` 册、`148,826` 字、`262/262` 槽位、`0` err / `0` warn）。
+- **真实 4,096 维全库向量化、星簇桥梁与 G1–G8 全通**：
+  - `pnpm world:build` ＋ `pnpm world:embed -- --channel siliconflow --model Qwen/Qwen3-Embedding-8B --dim 4096 --no-send-dim` 实测完成 **`21,514 / 21,514`（`remainingPending: 0`）** 全库 `4,096` 维真实嵌入，并重建 **`32,135` 条**跨类星簇语义桥梁。
+  - `pnpm lore:merge --batch B01..B24 --check` `24/24` 通过；`pnpm lore:index --check` `ok: true`（`21,514` 条、`262/262` 槽位）；`pnpm lore:validate --all --milestone M4`（G1–G6）`ok: true`（`0` err）；`validate_m1_graph_g7.mjs --all --milestone M4 --strict` PASS（`75,432` 条关系、`0` 违规）；**完整全库 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`** **`ok: true`（`G8.1` `0` err、`G8.2` 全库 `13,917,203` 对 `4,096` 维余弦对比 `0` err / `b20FemaleMaxCosine=0.7834` / `rumorMaxCosine=0.88`、`G8.3` `0` err / `0` warn）**。
+- **工程构建与 Vitest 100 套件单工全测**：
+  - `pnpm run typecheck`、`pnpm run lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）、`pnpm build:web`（`1,955` 模块、`7.29s`）全通。
+  - `TMPDIR=/dev/shm pnpm test --maxWorkers=1`（分 3 批覆盖全仓 `100` 测试文件 / `1,159` 用例）：**`99/100` 文件全部通过（`1,149` 通过、`9` 门控跳过）**；唯一未过仍为 `tests/v2-s4-long-memory-v5.test.ts:629` 在云端 4 vCPU 共享容器上 `3,000` 回合快照 `p95 = 9.319 ms` 高于 `< 8 ms` 阈值（未篡改阈值）。
+- **未代签 / 待驾驶员实机验证项**：
+  1. 真实付费 LLM API 驱动的多回合开局、魔道分叉、死斗因果与长线记忆实机叙事手感抽检；
+  2. 本地浏览器 / 手机端界面实机交互走查；
+  3. 本地物理机复跑 `tests/v2-s4-long-memory-v5.test.ts:629`（`driver-accepted: pending`）。
+
+---
+
+## V4.0 Milestone 1 已交付与验证事实（2026-12-24 · PR #3 已合入 `main`）
 
 - **13 册世界观正典 V4.0 封版**（`世界观正典/00_`–`12_.md`）：共 `148,826` 字、`262` 条目 / `262` 槽位；`node 世界观正典/validate_canon.mjs --json` 实测 `ok: true`（`0` err / `0` warn），`node scripts/check_v4_quality.mjs --canon --strict --fail-on-warn` 实测 `0` err / `0` warn。彻底确立“执念中性无善恶、天道大衡非凡界保姆、反派绝无苦衷洗白、正魔尖锐对立、冲突与日常温情各有沉重代价”。
 - **V4 引擎、开局与核心文案重构**（`apps/`、`packages/`、`content/z1-core.md`、`content/pace-table.json`、`tests/v4-engine-stakes.test.ts`）：新增关系最高敌对阶梯 `nemesis`、死斗/业果双端生死同步（`life.end` ↔ `world_overlay('alive','false')`）、败北背叛/血仇记录（`betrayal`/`blood_feud`/`cost`）、真实代价预设 `realStakes` 与魔道分叉开局；`pnpm run typecheck`、`pnpm run lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）与 `pnpm build:web`（`1,955` 模块、`7.35s`）全部通过，`check_v4_quality --z1 --strict` 为 `0` err / `0` warn。
