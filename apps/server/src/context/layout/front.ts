@@ -408,6 +408,8 @@ function summarizeCategoryBody(category: CategoryCode, fields: Readonly<Record<s
   return digest.join('；');
 }
 
+const largeGrade3Cache: { title: string; body: string; out: string }[] = [];
+
 export function renderLoreAtGranularity(entry: EntryLite, grade: Grade, view: LoreView, secret?: string, secretOnly = false): string {
   const { id, title, summary_compact: summary } = entry;
   const banner = formatOverlayBanner(id, view);
@@ -416,7 +418,19 @@ export function renderLoreAtGranularity(entry: EntryLite, grade: Grade, view: Lo
   if (secretOnly) return bannerAnd(banner, secret ? heading + inner : '');
   if (grade === 1) return bannerAnd(banner, heading + summary + inner);
   const body = view.publicBody(id) ?? '';
-  if (grade === 3) return bannerAnd(banner, heading + '\n' + body + inner);
+  if (grade === 3) {
+    if (!banner && !inner && body.length >= 4096) {
+      for (let i = 0; i < largeGrade3Cache.length; i++) {
+        const hit = largeGrade3Cache[i]!;
+        if (hit.title === title && hit.body === body) return hit.out;
+      }
+      const out = heading + '\n' + body;
+      if (largeGrade3Cache.length >= 8) largeGrade3Cache.shift();
+      largeGrade3Cache.push({ title, body, out });
+      return out;
+    }
+    return bannerAnd(banner, heading + '\n' + body + inner);
+  }
   const namecard = heading + summary;
   const facts = summarizeCategoryBody(entry.category, view.publicBodyFields(id));
   return bannerAnd(banner, [namecard, facts, body].filter(Boolean).join('\n') + inner);

@@ -57,8 +57,8 @@ function Detail({entry,trail,visit,back}:{entry:CodexDetail;trail:string[];visit
   </article>;
 }
 
-export function Codex({saveId,head,initialTab='seen',initialArcCatalog}:{
-  saveId:string; head:string; initialTab?:CodexTab|undefined; initialArcCatalog?:StoryArcCatalog|undefined;
+export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialArcId}:{
+  saveId:string; head:string; initialTab?:CodexTab|undefined; initialArcCatalog?:StoryArcCatalog|undefined; initialArcId?:string|undefined;
 }){
   const [tab,setTab]=useState<CodexTab>(initialTab);
   const [query,setQuery]=useState<Query>({...initial,scope:initialTab==='all'?'all':'seen'});
@@ -160,7 +160,7 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog}:{
     </div>
   );
   if(tab==='arcs'){
-    return <StoryArcsView saveId={saveId} headerSwitch={switchBar} initialCatalog={initialArcCatalog} onOpenLore={openFromArc}/>;
+    return <StoryArcsView saveId={saveId} headerSwitch={switchBar} initialCatalog={initialArcCatalog} initialArcId={initialArcId} onOpenLore={openFromArc}/>;
   }
   const categoryCounts=new Map(list?.categories.map(row=>[String(row.category),row.count]));
   const regionCounts=new Map(list?.regions.map(row=>[String(row.region),row.count]));

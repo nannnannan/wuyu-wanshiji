@@ -1,7 +1,7 @@
 import { gunzipSync } from 'node:zlib';
 import {
   AssembledContextSchema, formatPlayerPositioning, formatPublicPlayerPersona, LensUsageSchema, LensViewSchema,
-  NarratorBriefSchema, playerBookPrompt, RENDER_BOUNDARY,
+  NarratorBriefSchema, playerBookPrompt, realmVisibility, RENDER_BOUNDARY,
   type ActiveStorySpine, type AssembledContext, type CanonicalMessage, type LensArcSource, type LensBlock,
   type LensPreview, type LensStoryTrace, type LensView, type PackOrigin,
 } from '@wuyu/shared';
@@ -183,9 +183,10 @@ function translateReason(reason:string|undefined):string|undefined{
   if(!reason)return undefined;
   return dropReasons[reason]??reason;
 }
-function publicArcTitle(id:string,view:LoreView,safety:LoreSafety):string|undefined{
+function publicArcTitle(id:string,view:LoreView,safety:LoreSafety,maxVisibility?:number):string|undefined{
   const entry=view.get(id);
   if(!entry||entry.status!=='canon')return undefined;
+  if(maxVisibility!==undefined&&entry.realm_visibility>maxVisibility)return undefined;
   if(entry.profiles!=='*'&&!entry.profiles.split(',').includes('narrator'))return undefined;
   if(safety.guard.hits(entry.title).length)return undefined;
   return entry.title;
@@ -311,11 +312,12 @@ export function createLens(
       if(previewTrace){
         const resolved=previewTrace(id,input);
         const safeSpines=sanitizeBriefSpines(resolved.spines,currentSafety.guard.strip);
+        const playerVisCap=realmVisibility(player.realm)+1;
         const arcSources:LensArcSource[]=[];
         const seen=new Set<string>();
         for(const refId of resolved.arcSourceIds){
           if(seen.has(refId))continue;
-          const title=publicArcTitle(refId,view,currentSafety);
+          const title=publicArcTitle(refId,view,currentSafety,playerVisCap);
           if(!title)continue;
           seen.add(refId);
           arcSources.push({id:refId,title,placed:false,reason:'预览阶段将在落笔时按预算入窗'});

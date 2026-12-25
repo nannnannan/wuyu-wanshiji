@@ -49,8 +49,21 @@ export function compileTextCleaning(rules: unknown) {
     }
     return text;
   };
+  const largePromptCache: [string, number, string][] = [];
   return {
-    prompt: (text: string, value: number) => run(text, 'prompt', value),
+    prompt: (text: string, value: number) => {
+      if (text.length >= 4096) {
+        for (let i = 0; i < largePromptCache.length; i++) {
+          const hit = largePromptCache[i]!;
+          if (hit[0] === text && hit[1] === value) return hit[2];
+        }
+        const out = run(text, 'prompt', value);
+        if (largePromptCache.length >= 8) largePromptCache.shift();
+        largePromptCache.push([text, value, out]);
+        return out;
+      }
+      return run(text, 'prompt', value);
+    },
     promptStable: (text: string, fromDepth: number) => {
       if (cutoffs.every((point) => point <= fromDepth)) return true;
       const baseline = run(text, 'prompt', fromDepth);

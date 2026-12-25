@@ -4,6 +4,19 @@
 
 ---
 
+## [0.5.0-m3] - 2026-12-25（V5.0 Milestone 3：`G8.1` 字面 0/0、`G7.3` 双 100%、实库四幕 E2E 与防假跃迁修复、山河舆图↔因果主线联动 · PR #7）
+
+### 全库共情/劝善/热词终极清扫、`G8.1` 零警与 `G7.3` 双满贯
+- 合入 Wave-6 `286` 条词条（重铸 `B10` 照心镜共情度化/劝善、`B09` 天庭微服劝善、`B20` 崔忘川及全库二次元/安全公园残留，精炼全库 `31` 条 `G8.1 feature_over_400` 核心人物特征文本至 `<= 397` 字）及 `REL-NEXUS-10.json`（`85` 条 G2 合规因果边，总关系达 **`78,494`** 条）。
+- 全门禁实测：`validate_canon` / `G1–G6` / **`G8.1`** / **`G8.3`** / **`C1–C6`** / **`check_v4_quality --all --strict --fail-on-warn`** 全部达成字面 **`0` error / `0` warning**；**`G7.3` `seedCoverage=1.0000`（`1,600/1,600`）与 `branchCoverage=1.0000`（`1,890/1,890`）双满贯**；增量 4,096 维嵌入 `21,514/21,514`（`31,919` 条星簇桥梁）与完整 `G8.2`（`13,917,203` 对）`0` err `PASS`。
+
+### 实库四幕 E2E 闭环、防假跃迁加固、舆图联动与 `C4` 23.8ms 提速
+- 新增 `tests/v5-story-arc-e2e.test.ts` 验证真实 `arcs.json` 与生产词条四幕单调推进、分支回退与零密层泄漏；发现并修复 `active_arc` 伏笔词条经 `turn_activations` 回流引发下一轮假跃迁的问题（`actSignalIds` 分支隔离 + `preview` `realm_visibility` 门限过滤）。
+- 打通 `Atlas.tsx` → `Stage.tsx` → `Codex.tsx` → `StoryArcs.tsx` 地域因果主线卡片与直跳 SVG 因果星图联动（`@wuyu/web` `21/21` 文件 / `145/145` 用例全绿）。
+- 1M 字符窗口总装新增大串引用缓存与 `256KB` 流式规范哈希：`[C4 window]` 压降至 **`p50=22.384ms / p95=23.801ms < 50ms`**，`[V2-S4 indexed snapshot]` **`p50=4.239ms / p95=6.450ms < 8ms`**，`[V2-S2 parser]` **`cold p95=0.192ms`**；`typecheck` / `@wuyu/web typecheck` / `lint:deps` / `build:web` 全通。
+
+---
+
 ## [0.5.0-m2] - 2026-12-25（V5.0 Milestone 2：全门禁字面零错零警、全库 `deg >= 2` 因果图谱、H1–H6 减负、PromptLens `storyTrace` 与因果星图 · PR #6）
 
 ### 全库深扫重铸与全门禁字面 0 Error / 0 Warning

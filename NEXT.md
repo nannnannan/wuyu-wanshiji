@@ -1,8 +1,21 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.0 Milestone 2（Wave-2/3/4/4.9 全库深度清零、全门禁字面零错零警、全库 `deg >= 2` 因果图谱、H1–H6 引擎减负、PromptLens `storyTrace` 与区域因果星图 · PR #6）** 已在 `feat/v5-wave2-deep-continuity` 完工并准备经 PR #6 合并入 `main`（上游基线为 PR #5 `3cfb647`）。后续将在新分支持续推进 Wave-3 端到端多幕连贯性实测演练（实库四幕推进压测）、五域舆图-因果主线联动与 `G8.1` 长度/语义打磨。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.0 Milestone 3（`G8.1` 字面 `0/0`、`G7.3` 铺垫/分叉双 100%、全库残余共情/劝善/二次元热词清零、实库四幕端到端演练＋防假跃迁修复、山河舆图↔因果主线联动与 `C4` 1M 窗口 `23.8ms` · PR #7）** 已在 `feat/v5-wave3-masterwork` 完工并准备经 PR #7 合入 `main`（上游基线为 PR #6 `c13fd85`）。后续将在 `feat/v5-wave4-chronicle` 继续推进 `G8.2` 高余弦近邻差异化与五域互动年鉴/图谱深化。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.0 Milestone 2 全门禁字面零错零警与引擎/星图升级交付事实（2026-12-25 · PR #6）
+## V5.0 Milestone 3 全域 `G8.1` 零警、`G7.3` 双满贯与四幕实库闭环交付事实（2026-12-25 · PR #7）
+
+- **全库最后一批共情/劝善/热词清扫 ＋ `G8.1` 零警 ＋ `G7.3` 双 100% 满贯**：
+  - 合入 Wave-6 **`286` 条**精修词条（覆盖 `B01–B24` 中 `21` 批），彻底重铸 `B10` 照心镜共情度化/劝善（`zhaoxin_mirror_empathy_protocol`、`qingchen_tea_zhaoxin_ladder`、`night_watch_envoy_mandate`、`repentant_wayfarer_leaf_sweeping_yard`）、`B09` 天庭微服劝善（`plainclothes_envoy_redline_protocol`、`plainclothes_case_chronicle`）、`B20` 崔忘川共情度化与全库 `傲娇/反差萌/软萌/萌娃/摸鱼/干饭/社恐/社牛/握手言和/冰释前嫌/化干戈为玉帛/绝不伤人/零风险/平安无事` 残留，并将全库全部 `31` 条 `G8.1 feature_over_400` 核心人物特征文本精炼压至 `<= 397` 字（完整保留纯血六组件与 `uniquenessTag`）。
+  - 合入 **`REL-NEXUS-10.json`（`85` 条 G2 合规因果边）**：补齐最后 `6` 条 `B24 --seeds_event--> B22` 与 `37` 条 `B22 --branches_to--> B22|B08|B24` 及 `42` 条 `B23 --ripples_to--> B08` 跨幕天象-秘境因果桥，总关系升至 **`78,494`** 条，实现 **`G7.3` `seedCoverage = 1.0000`（`1,600/1,600`）与 `branchCoverage = 1.0000`（`1,890/1,890`）双 100% 满贯**。
+  - **全门禁实测**：`validate_canon` `0` err / `0` warn；`G1–G6` `0` err / `0` warn；`G7` `PASS`（`0` 孤岛、`0` `deg <= 1`、`seedCoverage=1`、`branchCoverage=1`）；**`G8.1` `0` err / `0` warn（`featureOver400=0`）**；`G8.2`（`21,514/21,514` 4,096 维增量嵌入 `embeddedViaApi=250`、`31,919` 条星簇桥梁、`13,917,203` 对余弦比对）**`0` err `PASS`**；`G8.3` `0` err / `0` warn；`C1–C6` `0` err / `0` warn；`check_v4_quality --all --strict --fail-on-warn` `scanned=21338, 0 err / 0 warn -> PASS`。
+- **实库四幕端到端演练、引擎防假跃迁修复、山河舆图↔因果主线联动与 `C4` 再提速**：
+  - 新增 `tests/v5-story-arc-e2e.test.ts`：载入生产 `arcs.json`、`crisis-pools` 与东苍主线 `arc.dongcang.01_darkpeak_canal_and_silk` 真实词条闭环，验通 `Act 1 → 中立回合稳守 Act 1 → Act 2 → 真实危机 Act 3 → 余波 Act 4 → 切支回退复原`，并在演练中发现与修复了 `active_arc` 伏笔词条经 `turn_activations` 回流触发下一轮假跃迁的真实引擎漏洞（在 `story-arcs/index.ts`、`front.ts`、`engine/index.ts` 拆出分支作用域 `actSignalIds`，同时为 `preview` 补齐 `realm_visibility` 门限过滤）。
+  - 打通「山河舆图 ↔ 因果主线」联动（`apps/web/src/atlas/{Atlas.tsx,catalog.ts,atlas.css}`、`apps/web/src/codex/{Codex.tsx,StoryArcs.tsx}`、`apps/web/src/stage/Stage.tsx`）：在舆图地域详情展示该域因果主线与活档「当前入局 · 第X幕」徽章，一键直跳图鉴因果主线详情并展开 `StoryArcGraph` SVG 星图。
+  - 1M 字符总装热路径引入大串引用缓存与 `256KB` `encodeInto` 流式哈希（未放宽阈值）：实测 `[C4 window]` **`p50=22.384ms / p95=23.801ms < 50ms`**，`[V2-S4 indexed snapshot]` **`p50=4.239ms / p95=6.450ms < 8ms`**，`[V2-S2 parser]` **`cold p95=0.192ms < 0.200ms`**；`typecheck` / `@wuyu/web typecheck` / `lint:deps` / `build:web`（`8.19s`）/ `@wuyu/web` `21/21`（`145/145` 用例）/ 全仓 `103` 套件（`102/103` 混跑 + `v2-s2-persona-context` 单跑 `18/18`）全绿。
+
+---
+
+## V5.0 Milestone 2 全门禁字面零错零警与引擎/星图升级交付事实（2026-12-25 · PR #6 已合入 `main` `c13fd85`）
 
 - **全库 24 批深扫重铸（累计精修 `2,133` 条词条 ＋ `1,419` 项关系补丁 ＋ `122` 条 `canon_facts` 补丁 ＋ `26` 组旧标题全库横扫）**：
   - **Wave-2/3（`1,046` 条）**：清零 `B21` 全部 `118` 条 `long_core` 与 `486` 条魔道/卫星人物词条、`B22` `173` 条奇遇与伏笔、`B20` `16` 条第四章双向互引、`B01–B19/B23` `108` 条深扫词条、`B24` `101` 条魔道传闻、`46` 条关键 `keys` 同步，补齐 `357` 条残余温情关系注记与 `515` 条 G2 合规枢纽边；

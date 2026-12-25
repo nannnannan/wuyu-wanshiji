@@ -273,6 +273,20 @@
 .wy-atlas-crises button:hover,.wy-atlas-crises b {color:var(--cinnabar)}
 .wy-atlas-crises b {white-space:nowrap;font-size:14px}
 .wy-atlas-crises span {flex:1}
+.wy-atlas-arcs {border-left:2px solid var(--jade);padding:7px 12px;margin:.9rem 0;background:color-mix(in srgb,var(--jade) 5%,transparent)}
+.wy-atlas-arcs h4 {display:flex;gap:8px;align-items:center;color:var(--jade);font-weight:700;letter-spacing:.06em;margin:0 0 4px}
+.wy-atlas-arc-item {display:flex;width:100%;align-items:center;gap:8px;text-align:left;padding:7px 4px;line-height:1.5;border-top:1px solid var(--line)}
+.wy-atlas-arc-item:first-of-type {border-top:0}
+.wy-atlas-arc-item > div {flex:1;min-width:0;display:grid;gap:2px}
+.wy-atlas-arc-item > svg {color:var(--gold);flex:none}
+button.wy-atlas-arc-item:is(:hover,:focus-visible) {background:#b4bb8b20}
+button.wy-atlas-arc-item:is(:hover,:focus-visible) .wy-atlas-arc-title {color:var(--jade)}
+.wy-atlas-arc-meta {display:flex;align-items:center;gap:8px;font:12px/1.4 var(--sans);color:var(--muted)}
+.wy-atlas-arc-meta b {color:var(--gold);font-weight:600}
+.wy-atlas-arc-meta b.live {color:var(--cinnabar)}
+.wy-atlas-arc-meta em {margin-left:auto;font-style:normal}
+.wy-atlas-arc-title {font:600 15px/1.45 var(--serif);color:var(--deep)}
+.wy-atlas-arc-item small {font:13px/1.55 var(--sans);color:var(--muted);display:block}
 .wy-atlas-scene {
   aspect-ratio: 2.65;
   background-size: cover;

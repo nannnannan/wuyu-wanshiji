@@ -78,6 +78,8 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
   const preset=useRead(saveId,archive.api.presets);
   const profileCast=useRead(overlay==='profile'?archive.key:'',archive.api.cast);
   const [patchFocus,setPatchFocus]=useState('');
+  const [codexTab,setCodexTab]=useState<'seen'|'all'|'arcs'>('seen');
+  const [arcFocus,setArcFocus]=useState('');
   useEffect(()=>{
     const refresh=(event:Event)=>{
       if((event as CustomEvent<{saveId:string}>).detail.saveId===saveId)preset.reload();
@@ -174,10 +176,14 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
     if(overlay==='presets')preset.reload();
     setOverlay(null);
   };
-  function navigate(destination:Overlay,caseId='') {
+  function navigate(destination:Overlay,caseId='',navOptions?:{codexTab?:'seen'|'all'|'arcs'}) {
     if(overlay==='season' && !events.busy && events.phase!=='uncertain')events.clearResult();
     if(destination==='presets')setPatchFocus(caseId);
     if(destination==='lens')setInspect(caseId);
+    if(destination==='codex'){
+      setCodexTab(navOptions?.codexTab ?? 'seen');
+      setArcFocus(navOptions?.codexTab==='arcs' ? caseId : '');
+    }
     if(overlay==='presets')preset.reload();
     if(destination==='crises'){setIncident(caseId);archive.crises.reload();}
     setOverlay(destination);
@@ -281,7 +287,8 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
         <button type="button" onClick={setting}><SlidersHorizontal size={20}/>模型设置与报错日志<ChevronRight size={17}/></button></div>
     </Panel>}
     {overlay==='codex'&&<Panel title="五域图鉴" width={1190} icon={<LibraryBig/>} close={close} kind="edge-panel codex-panel">
-      <Suspense fallback={<Busy>展卷</Busy>}><Codex saveId={saveId} head={archive.head}/></Suspense>
+      <Suspense fallback={<Busy>展卷</Busy>}><Codex key={codexTab+':'+arcFocus} saveId={saveId} head={archive.head}
+        initialTab={codexTab} initialArcId={arcFocus||undefined}/></Suspense>
     </Panel>}
     {overlay==='lens'&&<Panel title="提示词透镜" width={1150} icon={<ScanText/>} close={close} kind="edge-panel lens-panel">
       <Suspense fallback={<Busy>核对主笔消息</Busy>}><PromptLens saveId={saveId} path={turns.path} head={archive.head}
@@ -294,8 +301,9 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
       studio={()=>navigate('studio')} settings={setting}/>}
     {viewingArchive && <Almanac key={overlay} settings={setting} presets={()=>navigate('presets')} initial={overlay} archive={archive} status={status} close={close} instance={incident}/>}
     {overlay==='atlas' && <Panel title="五域舆图" icon={<MapIcon/>} kind="edge-panel" close={close} width={1180}>
-      <Suspense fallback={<Busy>展开舆图</Busy>}><Atlas options={options} scene={scene} realm={player.realm}
-        activeCrises={active} inspectCrisis={id=>navigate('crises',id)}/></Suspense>
+      <Suspense fallback={<Busy>展开舆图</Busy>}><Atlas options={options} scene={scene} realm={player.realm} saveId={saveId}
+        activeCrises={active} inspectCrisis={id=>navigate('crises',id)}
+        inspectArc={arcId=>navigate('codex',arcId,{codexTab:'arcs'})}/></Suspense>
     </Panel>}
     {overlay==='type' && <ReadingOptions settings={reading} close={close}/>}
   </main>;

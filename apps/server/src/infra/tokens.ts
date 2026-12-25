@@ -53,10 +53,24 @@ function estimateRaw(text: string): number {
   return counts.han + (counts.latin + counts.whitespace) / 4 + counts.other;
 }
 
+const largeCodePointCache: [string, number][] = [];
+
 export function countCodePoints(text: string): number {
-  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) return text.length;
-  let count = 0;
-  for (const _char of text) count++;
+  if (text.length >= 4096) {
+    for (let i = 0; i < largeCodePointCache.length; i++) {
+      if (largeCodePointCache[i]![0] === text) return largeCodePointCache[i]![1];
+    }
+  }
+  let count: number;
+  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) count = text.length;
+  else {
+    count = 0;
+    for (const _char of text) count++;
+  }
+  if (text.length >= 4096) {
+    if (largeCodePointCache.length >= 8) largeCodePointCache.shift();
+    largeCodePointCache.push([text, count]);
+  }
   return count;
 }
 
