@@ -1,8 +1,20 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.0 Milestone 3（`G8.1` 字面 `0/0`、`G7.3` 铺垫/分叉双 100%、全库残余共情/劝善/二次元热词清零、实库四幕端到端演练＋防假跃迁修复、山河舆图↔因果主线联动与 `C4` 1M 窗口 `23.8ms` · PR #7）** 已在 `feat/v5-wave3-masterwork` 完工并准备经 PR #7 合入 `main`（上游基线为 PR #6 `c13fd85`）。后续将在 `feat/v5-wave4-chronicle` 继续推进 `G8.2` 高余弦近邻差异化与五域互动年鉴/图谱深化。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.0 Milestone 4（`G8.2` 遗留高余弦 `m1LegacyDowngraded: 7 → 0` 与告警腰斩 `87 → 42`、全库现代/元叙事热词 `131` 条清零、五域 30 线全局星图 `StoryArcPanorama` 与全六域实库 7 用例四幕回归矩阵 · PR #8）** 已在 `feat/v5-wave4-chronicle` 完工并准备经 PR #8 合入 `main`（上游基线为 PR #7 `d601267`）。后续将在 `feat/v5-wave5-absolute-zero` 冲击剩余 `42` 对 `B24` 同域近邻清零（力争连 `1,391.7` 万对 4,096 维 `G8.2` 都达成字面 `0` 警告！）与世界观全景互动年鉴。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.0 Milestone 3 全域 `G8.1` 零警、`G7.3` 双满贯与四幕实库闭环交付事实（2026-12-25 · PR #7）
+## V5.0 Milestone 4 `G8.2` 近邻解耦、五域 30 线全景星图与全六域四幕矩阵交付事实（2026-12-25 · PR #8）
+
+- **Wave-7 深度语义差异化与现代热词清零（`180` 条精修词条 ＋ 7 组标题/别名清扫）**：
+  - 针对 `G8.2` 全库 1,391.7 万对 4,096 维余弦扫描检出的全部 `50` 对高余弦近邻（`2` 对 `B15` 功法、`5` 对 `B22` 同地奇遇、`8` 对 `B07` 同城地标、`35` 对 `B24` 同域传闻）逐对重构叙事切口、具体器物与利益冲突，同步清除全库最后 `131` 条现代/元叙事出戏词（`人设/圣母/加班/吐槽/真香/离谱/绷不住/安利/海王`）。
+  - **4,096 维全库增量嵌入与完整 `G8` 实测**：`pnpm world:build`（`warnings: []`）＋ `Qwen/Qwen3-Embedding-8B --dim 4096 --no-send-dim` 增量新算 `174` 条达成 **`21,514/21,514`（`remainingPending: 0`，`31,894` 条星簇向量桥梁）**；完整 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict` 实测：**`G8.1` `0` err / `0` warn**、**`G8.3` `0` err / `0` warn**、**`G8.2` `0` err** 且关键指标全线突破——**`m1LegacyDowngraded: 7 → 0`**、**`globalMaxCosine: 0.8996 → 0.8800`**、**`b22SameSlotMaxCosine: 0.8519 → 0.8049`**、`b07_same_city_cos_warn: 8 → 0`、总告警自 `87` 锐减至 **`42`**（全为 `B24` 同域柔提示）；其余 **`validate_canon` / `G1–G6` / `G7`（`78,494` 关系、`seedCoverage=1`、`branchCoverage=1`）/ `C1–C6` / `check_v4_quality --all --strict --fail-on-warn`** 全部维持字面 **`0` err / `0` warn**！
+- **五域 30 线全景因果星图 `StoryArcPanorama.tsx` 与全六域实库 7 用例四幕回归矩阵**：
+  - 新增零外部依赖内联 SVG 组件 `apps/web/src/codex/StoryArcPanorama.tsx` 并接入 `StoryArcs.tsx`（顶部「清单详情」↔「五域星图总览」视图切换）：将全部 **30 条四幕故事主干弧** 按六域星簇排布、以贝塞尔细弧绘制全部 `crossArcLinks` 跨线因果、活档主线自带脉冲光晕与「第 X 幕」徽章，支持键盘/悬浮高亮邻接跨线与点击星点直跳详情。
+  - 扩展 `tests/v5-story-arc-e2e.test.ts` 至 **全六域 7 条完整生产语料 E2E 用例**（覆盖东苍、西荒、南蛮、北海、中天、跨疆 6 条真实主线四幕递进与真实危机高潮 ＋ 同档并发双线无串味与切支回退复原），**`7/7` 全绿（`14.0s`）**。
+  - **工程构建与性能复核**：`pnpm run typecheck`、`pnpm --filter @wuyu/web typecheck`、`pnpm run lint:deps`、`WUYU_ISOLATED_BUILD=1 pnpm build:web`（`8.20s`）、`@wuyu/web` 单测（`21/21` 文件 · `145/145` 用例 · `0` 警告）全绿；`[V2-S4 indexed snapshot]` **`p50=4.199ms / p95=5.005ms < 8ms`**、`[C4 window]` **`p50=22.798ms / p95=27.368ms < 50ms`**、`[V2-S2 parser]` **`cold p95=0.178ms < 0.200ms`**。
+
+---
+
+## V5.0 Milestone 3 全域 `G8.1` 零警、`G7.3` 双满贯与四幕实库闭环交付事实（2026-12-25 · PR #7 已合入 `main` `d601267`）
 
 - **全库最后一批共情/劝善/热词清扫 ＋ `G8.1` 零警 ＋ `G7.3` 双 100% 满贯**：
   - 合入 Wave-6 **`286` 条**精修词条（覆盖 `B01–B24` 中 `21` 批），彻底重铸 `B10` 照心镜共情度化/劝善（`zhaoxin_mirror_empathy_protocol`、`qingchen_tea_zhaoxin_ladder`、`night_watch_envoy_mandate`、`repentant_wayfarer_leaf_sweeping_yard`）、`B09` 天庭微服劝善（`plainclothes_envoy_redline_protocol`、`plainclothes_case_chronicle`）、`B20` 崔忘川共情度化与全库 `傲娇/反差萌/软萌/萌娃/摸鱼/干饭/社恐/社牛/握手言和/冰释前嫌/化干戈为玉帛/绝不伤人/零风险/平安无事` 残留，并将全库全部 `31` 条 `G8.1 feature_over_400` 核心人物特征文本精炼压至 `<= 397` 字（完整保留纯血六组件与 `uniquenessTag`）。

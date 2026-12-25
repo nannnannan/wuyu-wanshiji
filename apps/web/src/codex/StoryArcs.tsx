@@ -5,6 +5,7 @@ import {
   Compass,
   Flame,
   GitBranch,
+  ListFilter,
   MapPin,
   Search,
   Sparkles,
@@ -36,6 +37,7 @@ import {
   type StoryArcFilter,
 } from './story-arcs.ts';
 import { StoryArcGraph } from './StoryArcGraph.tsx';
+import { StoryArcPanorama } from './StoryArcPanorama.tsx';
 
 const INITIAL_FILTER: StoryArcFilter = { q: '', region: '', scope: '', onlyActive: false };
 
@@ -236,12 +238,14 @@ export function StoryArcsView({
   headerSwitch,
   initialCatalog,
   initialArcId,
+  initialViewMode = 'list',
   onOpenLore,
 }: {
   saveId?: string | undefined;
   headerSwitch: ReactNode;
   initialCatalog?: StoryArcCatalog | undefined;
   initialArcId?: string | undefined;
+  initialViewMode?: 'list' | 'panorama' | undefined;
   onOpenLore?: ((loreId: string) => void) | undefined;
 }) {
   const [catalog, setCatalog] = useState<StoryArcCatalog | undefined>(initialCatalog);
@@ -251,6 +255,7 @@ export function StoryArcsView({
   const [selectedId, setSelectedId] = useState<string>(
     initialArcId ?? initialCatalog?.activeSpines?.[0]?.arcId ?? initialCatalog?.arcs[0]?.id ?? '',
   );
+  const [viewMode, setViewMode] = useState<'list' | 'panorama'>(initialArcId ? 'list' : initialViewMode);
   const [reading, setReading] = useState(!!initialArcId);
   const [loading, setLoading] = useState(!initialCatalog);
   const [error, setError] = useState('');
@@ -260,6 +265,7 @@ export function StoryArcsView({
   useEffect(() => {
     if (!initialArcId) return;
     setSelectedId(initialArcId);
+    setViewMode('list');
     setReading(true);
   }, [initialArcId]);
 
@@ -327,8 +333,21 @@ export function StoryArcsView({
 
   function selectArc(id: string) {
     setSelectedId(id);
+    setViewMode('list');
     setReading(true);
     pane.current?.scrollTo(0, 0);
+  }
+
+  if (viewMode === 'panorama' && arcs.length > 0) {
+    return (
+      <StoryArcPanorama
+        arcs={arcs}
+        activeSpines={activeSpines}
+        headerSwitch={headerSwitch}
+        onSwitchToList={() => setViewMode('list')}
+        onSelectArc={selectArc}
+      />
+    );
   }
 
   return (
@@ -336,6 +355,19 @@ export function StoryArcsView({
       <section className="codex-index" aria-label="因果主线目录">
         <div className="codex-tools">
           {headerSwitch}
+          <div className="arc-view-switch" role="group" aria-label="因果主线视图">
+            <button type="button" aria-pressed="true" onClick={() => setViewMode('list')}>
+              <ListFilter size={15} />清单详情
+            </button>
+            <button
+              type="button"
+              aria-pressed="false"
+              disabled={!arcs.length}
+              onClick={() => setViewMode('panorama')}
+            >
+              <Compass size={15} />五域星图总览
+            </button>
+          </div>
           {activeSpines.length > 0 && (
             <div className="arc-live-tabs" role="group" aria-label="按入局状态筛选">
               <button
