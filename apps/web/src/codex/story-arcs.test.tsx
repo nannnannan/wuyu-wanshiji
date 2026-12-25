@@ -371,14 +371,57 @@ describe('Web Codex 因果主线', () => {
     expect(lensHtml).not.toContain('——');
   });
 
-  it('renders compiled production content/story-arcs/arcs.json cleanly with zero em-dashes', () => {
+  it('renders compiled production content/story-arcs/arcs.json cleanly in both list and 30-arc panorama views with zero em-dashes', () => {
     const raw = JSON.parse(readFileSync(new URL('../../../../content/story-arcs/arcs.json', import.meta.url), 'utf8')) as unknown;
     const catalog = StoryArcCatalogSchema.parse(raw);
-    expect(catalog.arcs.length).toBeGreaterThanOrEqual(30);
-    const html = renderToStaticMarkup(
-      <Codex saveId="prod-check" head="root" initialTab="arcs" initialArcCatalog={catalog} />,
+    expect(catalog.arcs.length).toBe(30);
+    const liveCatalog: StoryArcCatalog = {
+      ...catalog,
+      activeSpines: [
+        {
+          arcId: catalog.arcs[0]!.id,
+          title: catalog.arcs[0]!.title,
+          scope: catalog.arcs[0]!.scope,
+          regions: catalog.arcs[0]!.regions,
+          currentStage: 3,
+          currentPhase: 'climax',
+          currentActTitle: catalog.arcs[0]!.acts[2]!.title,
+          currentActSummary: catalog.arcs[0]!.acts[2]!.summary,
+          stakes: catalog.arcs[0]!.stakes,
+          matchedBy: ['region:' + catalog.arcs[0]!.regions[0]],
+        },
+      ],
+    };
+
+    const listHtml = renderToStaticMarkup(
+      <Codex saveId="prod-check" head="root" initialTab="arcs" initialArcCatalog={liveCatalog} />,
     );
-    expect(html).toContain('30 / 30 条主线');
-    expect(html).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+    expect(listHtml).toContain('30 / 30 条主线');
+    expect(listHtml).toContain('五域星图总览');
+    expect(listHtml).toContain('清单详情');
+    expect(listHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+
+    const panoHtml = renderToStaticMarkup(
+      <StoryArcsView
+        saveId="prod-check"
+        headerSwitch={<div />}
+        initialCatalog={liveCatalog}
+        initialViewMode="panorama"
+      />,
+    );
+    expect(panoHtml).toContain('data-panorama="true"');
+    expect(panoHtml).toContain('viewBox="0 0 900 576"');
+    expect(panoHtml).toContain('五域三十线因果星盘：共 30 条主线');
+    expect(panoHtml).toContain('北海寒靛');
+    expect(panoHtml).toContain('东苍青碧');
+    expect(panoHtml).toContain('西荒炽金');
+    expect(panoHtml).toContain('南蛮丹朱');
+    expect(panoHtml).toContain('中天玄玉');
+    expect(panoHtml).toContain('跨疆星环');
+    expect(panoHtml).toContain('arc-pano-pulse');
+    expect(panoHtml).toContain('第3幕');
+    expect(panoHtml.match(/class="arc-pano-star/g)?.length).toBe(30);
+    expect(panoHtml.match(/class="arc-pano-edge/g)?.length).toBeGreaterThanOrEqual(25);
+    expect(panoHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
   });
 });

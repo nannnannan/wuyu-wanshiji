@@ -140,3 +140,57 @@
   .arc-graph-panel summary{flex-wrap:wrap}
   .arc-graph-panel summary span{margin-left:0;width:100%}
 }
+.arc-view-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.arc-view-switch button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:3px;font:500 13px/1.3 var(--sans);color:var(--muted);background:var(--paper)}
+.arc-view-switch button[aria-pressed=true]{color:var(--deep);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper));font-weight:600}
+.arc-view-switch button:disabled{opacity:.45;cursor:default}
+.arc-panorama-shell{display:flex;flex-direction:column;grid-template-columns:none}
+.arc-panorama-header{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .9rem;padding:.75rem 1.1rem;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--wash) 55%,var(--paper))}
+.arc-panorama-header .codex-switch{margin:0}
+.arc-panorama-header .arc-view-switch{width:auto;min-width:230px}
+.arc-cluster-pills{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.arc-cluster-pills button{min-height:32px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font:12px/1.4 var(--sans);color:var(--muted);background:var(--paper)}
+.arc-cluster-pills button[aria-pressed=true]{color:var(--jade);border-color:var(--jade);background:color-mix(in srgb,var(--jade) 10%,var(--paper));font-weight:600}
+.arc-panorama-stage{flex:1;min-height:0;overflow:auto;padding:.75rem 1.1rem 1rem;display:flex;flex-direction:column;gap:.55rem}
+.arc-panorama-readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem;padding:.45rem .8rem;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--wash) 55%,var(--paper));font:13px/1.55 var(--sans);color:var(--muted)}
+.arc-panorama-readout strong{font:600 15px/1.4 var(--serif);color:var(--deep)}
+.arc-panorama-svg{display:block;width:100%;height:auto;max-height:560px;overflow:visible;margin-inline:auto;font-family:var(--sans)}
+.arc-pano-ring{fill:none;stroke:color-mix(in srgb,var(--gold) 35%,transparent);stroke-dasharray:5 5;stroke-width:1.2}
+.arc-pano-ring.inner{stroke:color-mix(in srgb,var(--line) 85%,transparent);stroke-dasharray:3 4}
+.arc-pano-halo{transition:opacity .2s ease}
+.arc-pano-halo.dimmed{opacity:.25}
+.arc-pano-halo ellipse{fill:color-mix(in srgb,var(--wash) 45%,transparent);stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+.arc-pano-halo text,.arc-pano-cross-caption{text-anchor:middle;font:600 13px/1 var(--serif);letter-spacing:.12em;fill:var(--muted)}
+.arc-pano-halo.cluster-dongcang ellipse{stroke:color-mix(in srgb,var(--jade) 42%,transparent);fill:color-mix(in srgb,var(--jade) 5%,transparent)}
+.arc-pano-halo.cluster-xihuang ellipse{stroke:color-mix(in srgb,var(--gold) 45%,transparent);fill:color-mix(in srgb,var(--gold) 5%,transparent)}
+.arc-pano-halo.cluster-nanman ellipse{stroke:color-mix(in srgb,var(--cinnabar) 40%,transparent);fill:color-mix(in srgb,var(--cinnabar) 4%,transparent)}
+.arc-pano-halo.cluster-beihai ellipse{stroke:color-mix(in srgb,#4a7a96 42%,transparent);fill:color-mix(in srgb,#4a7a96 5%,transparent)}
+.arc-pano-halo.cluster-zhongtian ellipse{stroke:color-mix(in srgb,var(--deep) 36%,transparent);fill:color-mix(in srgb,var(--paper) 60%,transparent)}
+.arc-pano-edge{fill:none;stroke:color-mix(in srgb,var(--gold) 36%,transparent);stroke-width:1.25;transition:opacity .18s ease,stroke-width .18s ease}
+.arc-pano-edge.hot{stroke:var(--cinnabar);stroke-width:2.1}
+.arc-pano-edge.dimmed{opacity:.14}
+.arc-pano-star{cursor:pointer;transition:opacity .18s ease}
+.arc-pano-star:focus-visible{outline:none}
+.arc-pano-star.dimmed{opacity:.24}
+.arc-pano-core{fill:var(--paper);stroke-width:2.2;transition:r .18s ease,fill .18s ease}
+.arc-pano-star.cluster-dongcang .arc-pano-core{stroke:var(--jade)}
+.arc-pano-star.cluster-xihuang .arc-pano-core{stroke:var(--gold)}
+.arc-pano-star.cluster-nanman .arc-pano-core{stroke:var(--cinnabar)}
+.arc-pano-star.cluster-beihai .arc-pano-core{stroke:#4a7a96}
+.arc-pano-star.cluster-zhongtian .arc-pano-core{stroke:var(--deep)}
+.arc-pano-star.cluster-cross .arc-pano-core{stroke:var(--gold);fill:color-mix(in srgb,var(--gold) 18%,var(--paper))}
+.arc-pano-star.live .arc-pano-core{fill:var(--cinnabar);stroke:var(--paper)}
+.arc-pano-star.focused .arc-pano-core,.arc-pano-star:hover .arc-pano-core{fill:var(--gold);stroke:var(--deep)}
+.arc-pano-pulse{fill:color-mix(in srgb,var(--cinnabar) 16%,transparent);stroke:var(--cinnabar);stroke-width:1.2;animation:arc-pulse 2.4s ease-in-out infinite}
+@keyframes arc-pulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.22);opacity:.28}}
+.arc-pano-label{text-anchor:middle;font:500 12px/1.2 var(--serif);fill:var(--ink);pointer-events:none}
+.arc-pano-star.live .arc-pano-label,.arc-pano-star.focused .arc-pano-label{font-weight:700;fill:var(--deep)}
+.arc-pano-badge rect{fill:var(--cinnabar)}
+.arc-pano-badge text{text-anchor:middle;font:600 10px/1 var(--sans);fill:#fffaf0}
+@media (prefers-reduced-motion:reduce){.arc-pano-pulse{animation:none}}
+@media (max-width:760px){
+  .arc-panorama-header{padding:.6rem .75rem}
+  .arc-panorama-header .arc-view-switch{width:100%}
+  .arc-cluster-pills{margin-left:0}
+  .arc-panorama-stage{padding:.55rem .65rem}
+}
