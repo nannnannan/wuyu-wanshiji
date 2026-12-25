@@ -1,13 +1,14 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { ArrowLeft, BookOpen, BookUser, ChevronRight, Dices, Leaf, MapPin, RefreshCw, Sparkles, Check } from 'lucide-react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
+import { ArrowLeft, BookOpen, BookUser, Check, ChevronRight, Compass, Dices, Leaf, MapPin, RefreshCw, Sparkles } from 'lucide-react';
 import { PACKS, PackChoiceSchema, type PackId } from '@wuyu/shared';
 import type {
   OpeningHeroineOption, OpeningMode, OpeningOptionsResponse, SaveCreateRequest, SaveCreateResponse, SaveMode, SaveOpeningResponse,
+  StoryArc, StoryArcCatalog,
 } from '@wuyu/shared';
 import { portrait, sceneArt } from '../art/index.ts';
 import { Action, Failure, failureText, regionName, remember } from '../ui/index.ts';
 import { request } from '../net/index.ts';
-import { allot, describe, fresh, inclinations, needsOpening, rollName, sample, type Draft } from './choices.ts';
+import { allot, describe, fresh, inclinations, needsOpening, readRegionStoryPreview, rollName, sample, sanitizeOpeningArcText, selectOpeningArcPreview, type Draft } from './choices.ts';
 import { applyTemplate, inputError, keepDraft, pendingDraft, sections, type Chapter } from './personas.ts';
 import { PackSelector, PersonaFields, ReviewPersona, TemplateShelf } from './PersonaEditor.tsx';
 import './creation.css';
@@ -22,6 +23,7 @@ interface Props {
   settings: () => void;
   onBusy: (v:boolean) => void;
   busy: boolean;
+  initialArcCatalog?: StoryArcCatalog | undefined;
 }
 
 const pathNotes = {
@@ -30,7 +32,7 @@ const pathNotes = {
   mo:'夺人机缘，以他人的代价换自己的修为。你愿走到哪一步？',
 };
 
-export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: Props) {
+export function Creation({woman,options,ready,enter,back,settings,busy,onBusy,initialArcCatalog}: Props) {
   const [resumed,markResumed]=useState(()=>pendingDraft(options,woman));
   const [draft, setDraft] = useState<Draft>(() => resumed??fresh(options,woman));
   const [section,setSection]=useState<Chapter>('identity');
@@ -52,6 +54,7 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
   const [saved,setSaved] = useState('');
   const [written,setWritten] = useState(!!resumed);
   const [failedArt,setFailedArt] = useState('');
+  const [arcCache, setArcCache] = useState<Partial<Record<string, StoryArc[]>>>({});
   const inFlight = useRef<AbortController | null>(null);
   useLayoutEffect(()=>()=>inFlight.current?.abort(),[]);
   const region = options.regions.find(r => r.id === draft.region)!;
@@ -60,6 +63,21 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
   const path = options.pathTendencies.find(p => p.id === draft.path)!;
   const painting = woman && portrait(woman.id);
   const bg = painting && painting.src!==failedArt ? painting.src : sceneArt(draft.location,draft.region);
+  const regionArcs = useMemo(
+    () => initialArcCatalog ? selectOpeningArcPreview(initialArcCatalog, draft.region, 3) : (arcCache[draft.region] ?? []),
+    [initialArcCatalog, arcCache, draft.region],
+  );
+
+  useEffect(() => {
+    if (initialArcCatalog || arcCache[draft.region]) return;
+    const ctrl = new AbortController();
+    void readRegionStoryPreview(draft.region, ctrl.signal, 3).then((rows) => {
+      if (!ctrl.signal.aborted) setArcCache((prev) => ({ ...prev, [draft.region]: rows }));
+    }).catch(() => {
+      // Offline preview gracefully omits regional story currents without blocking creation.
+    });
+    return () => ctrl.abort();
+  }, [arcCache, draft.region, initialArcCatalog]);
 
   function update(patch: Partial<Draft>) {
     const changed={...draft,...patch};
@@ -193,6 +211,28 @@ export function Creation({woman,options,ready,enter,back,settings,busy,onBusy}: 
               </select>
             </label>
           </div>}
+          {regionArcs.length > 0 && <aside className="creation-arcs" aria-label={`${regionName(draft.region)}因果风向`}>
+            <div className="creation-arcs-head">
+              <strong><Compass size={15}/>{regionName(draft.region)} · 酝酿中的因果风向</strong>
+              <small>公开江湖风声 · 开局可循线入局</small>
+            </div>
+            <ul className="creation-arcs-list">
+              {regionArcs.map((arc) => {
+                const hook = sanitizeOpeningArcText(arc.acts[0]?.triggerHint || arc.premise);
+                const snippet = [...hook].length > 42 ? [...hook].slice(0, 42).join('') + '…' : hook;
+                return (
+                  <li key={arc.id} className="creation-arc-card">
+                    <div className="creation-arc-top">
+                      <span>{arc.tone}</span>
+                      <em>{arc.relatedCrisisIds.length} 场危机</em>
+                    </div>
+                    <b>{arc.title}</b>
+                    <small>{snippet}</small>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>}
           <fieldset className="vow">
             <legend>问心 <span>你为何修仙？</span></legend>
             <div className="choice-set inclinations">

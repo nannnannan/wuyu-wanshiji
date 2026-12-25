@@ -1,11 +1,13 @@
 import { z } from 'zod';
 import { LoreIdSchema, MacroReportSchema, ScopeIdSchema, ScopeSchema } from '@wuyu/shared';
-import type { AgentRole, Claim, ContextConfig, ContextFact, MacroReport, NewsDraft, Scope, ScopeDirective, ScopeReport,
-  SceneNews, TreasureGrade } from '@wuyu/shared';
+import type { ActiveStorySpine, AgentRole, Claim, ContextConfig, ContextFact, MacroReport, NewsDraft, Scope, ScopeDirective,
+  ScopeReport, SceneNews, StoryArcPhase, TreasureGrade } from '@wuyu/shared';
 import { backgroundPart, backgroundWindow, loreRef } from '../../context/layout/index.ts';
 import type { WindowGrants, WindowRef } from '../../context/layout/index.ts';
 import type { Cleaner } from '../../context/render/index.ts';
 import type { EntryLite, LoreView, SaveLore } from '../../domain/lore/read/index.ts';
+import { resolveActiveStorySpines, sanitizePublicStoryText } from '../../domain/story-arcs/index.ts';
+import type { StoryArcIndex } from '../../domain/story-arcs/index.ts';
 import type { StoredEntity } from '../../domain/state/read/index.ts';
 import { claimEntityIds, realmRank, resourceKeys } from '../../domain/world/index.ts';
 import type { ClaimEnvironment, News } from '../../domain/world/index.ts';
@@ -36,6 +38,7 @@ export interface WorldSeasonPorts {
   npc(id: string, stamp: string): StoredEntity | undefined;
   item(id: string): ItemRule | undefined;
   place(id: string): boolean;
+  storyArcs?: () => StoryArcIndex;
   config(): { context: ContextConfig; world: { actorTierFloor: Tier; regionScopes?: string[] | undefined };
     roleTuning?: Partial<Record<AgentRole, { enabled?: boolean | undefined }>> };
   model(saveId: string): ModelClient;
@@ -74,6 +77,188 @@ export function leakFilter(rows: readonly Inner[]) {
   return { tainted, text: (value: string, fallback: string) => tainted(value) ? fallback : value };
 }
 export type LeakFilter = ReturnType<typeof leakFilter>;
+
+const STORY_PHASE_ZH: Record<StoryArcPhase, string> = {
+  rumor: '风起初兆',
+  escalation: '局势激化',
+  climax: '劫难高潮',
+  aftermath: '余波清算',
+};
+const SECRET_MARKER_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?|<\|(?:system|assistant)[^>]*\|?>)/giu;
+
+function cleanArcLine(cleaner: Cleaner, value: string): string {
+  return sanitizePublicStoryText(cleaner.prompt(value, 0))
+    .replace(SECRET_MARKER_RE, '')
+    .replace(/\u2014+/gu, '，')
+    .trim();
+}
+
+export function compactPublicSpine(spine: ActiveStorySpine) {
+  return {
+    arcId: spine.arcId,
+    title: spine.title,
+    scope: spine.scope,
+    regions: spine.regions,
+    stage: spine.currentStage,
+    phase: STORY_PHASE_ZH[spine.currentPhase],
+    actTitle: spine.currentActTitle,
+    summary: spine.currentActSummary,
+    ...(spine.nextActTitle ? { nextActTitle: spine.nextActTitle } : {}),
+    ...(spine.nextActHint ? { nextActHint: spine.nextActHint } : {}),
+    stakes: spine.stakes,
+  };
+}
+
+export function safePublicSpines(spines: readonly ActiveStorySpine[], guard?: LeakFilter): ActiveStorySpine[] {
+  return spines.filter((spine) => !guard?.tainted([spine.title, spine.currentActTitle, spine.currentActSummary, spine.nextActTitle, spine.nextActHint, spine.stakes]));
+}
+
+export function annualStorySpines(
+  rt: SeasonRuntime,
+  scope: string,
+  maxSpines = 3,
+  requireContentHit = false,
+): { spines: ActiveStorySpine[]; boostEntryIds: string[]; formatLines: string[] } {
+  const index = rt.ports.storyArcs?.();
+  if (!index || index.byId.size === 0) return { spines: [], boostEntryIds: [], formatLines: [] };
+
+  const own = rt.scopes.get(scope);
+  const whole = scope === 'heaven' || scope === 'world' || scope === 'personal';
+  const region = whole ? rt.snapshot.state.scene.region : own?.region ?? rt.snapshot.state.scene.region;
+  const activeCrisisIds = rt.basis.crises
+    .filter((c) => whole || (own?.kind === 'faction' ? !!own.lore_id && c.factionIds.includes(own.lore_id)
+      : !!own && (c.regions.includes(own.region) || c.regions.includes('global'))))
+    .map((c) => c.templateId);
+  const activeFortuneRefs = rt.basis.arcs
+    .filter((a) => a.status === 'active' || a.status === 'noticed')
+    .map((a) => a.sourceRef);
+
+  const actorIds = unique(
+    own?.kind === 'faction'
+      ? [...(rt.factionMembers.get(scope) ?? [])].flatMap((id) => {
+          const loreId = rt.placements.get(id)?.loreId;
+          return loreId ? [id, loreId] : [id];
+        })
+      : [
+          ...(whole ? rt.snapshot.state.scene.npcIds : []),
+          ...rt.roster.actors
+            .filter((a) => (whole || a.area === scope) && (a.tier === 'S' || a.tier === 'A'))
+            .flatMap((a) => (a.loreId ? [a.id, a.loreId] : [a.id])),
+        ],
+  );
+
+  const factionIds = unique(
+    own?.kind === 'faction' && own.lore_id
+      ? [own.lore_id]
+      : [...rt.basis.crisisFactions, ...(whole && rt.snapshot.playerFactionId ? [rt.snapshot.playerFactionId] : [])],
+  );
+
+  const hooks = (rt.snapshot.memory?.hooks ?? []).flatMap((h) => h.relatedIds);
+  const commitments = (rt.snapshot.memory?.commitments ?? [])
+    .filter((c) => c.status === 'open')
+    .flatMap((c) => (c.locationId ? [c.counterparty, c.locationId] : [c.counterparty]));
+  const userScanned = whole
+    ? (rt.snapshot.path ?? [])
+        .filter((n) => n.role === 'user' && n.contentCanon)
+        .slice(-16)
+        .flatMap((n) => rt.lore.scan(n.contentCanon).flatMap((hit) => {
+          const e = rt.lore.get(hit.id);
+          return e?.status === 'canon' && (e.profiles === '*' || e.profiles.split(',').includes('narrator')) ? [hit.id] : [];
+        }))
+    : [];
+  const scopeOwn = own?.lore_id ? [own.lore_id] : [];
+  const actSignalIds = unique([
+    ...(whole && rt.snapshot.state.scene.locationId ? [rt.snapshot.state.scene.locationId] : []),
+    ...scopeOwn,
+    ...hooks,
+    ...commitments,
+    ...userScanned,
+  ]);
+  const recentLoreIds = unique([
+    ...actSignalIds,
+    ...(whole ? (rt.snapshot.turnActivations ?? []).slice(-24).map((t) => t.loreId) : []),
+  ]);
+
+  const resolved = resolveActiveStorySpines(index, {
+    region,
+    activeCrisisIds,
+    activeFortuneRefs,
+    actorIds,
+    recentLoreIds,
+    actSignalIds,
+    factionIds,
+    maxSpines,
+  });
+
+  const filtered = resolved.spines.filter((spine) => {
+    if (requireContentHit && !spine.matchedBy.some((m) => !m.startsWith('region:'))) return false;
+    if (own?.kind === 'region' && !spine.regions.includes(own.region as typeof spine.regions[number])) return false;
+    return true;
+  }).map((spine) => ({
+    ...spine,
+    title: cleanArcLine(rt.ports.cleaner, spine.title),
+    currentActTitle: cleanArcLine(rt.ports.cleaner, spine.currentActTitle),
+    currentActSummary: cleanArcLine(rt.ports.cleaner, spine.currentActSummary),
+    ...(spine.nextActTitle ? { nextActTitle: cleanArcLine(rt.ports.cleaner, spine.nextActTitle) } : {}),
+    ...(spine.nextActHint ? { nextActHint: cleanArcLine(rt.ports.cleaner, spine.nextActHint) } : {}),
+    stakes: cleanArcLine(rt.ports.cleaner, spine.stakes),
+  }));
+
+  const formatLines = filtered.map((s) =>
+    `因果主线《${s.title}》（第${s.currentStage}幕·${STORY_PHASE_ZH[s.currentPhase]}｜${s.currentActTitle}）：${s.currentActSummary}`);
+
+  return {
+    spines: filtered,
+    boostEntryIds: resolved.boostEntryIds,
+    formatLines,
+  };
+}
+
+export function activeArcRosterAnchors(read: SeasonRead): { actorIds: Set<string>; factionIds: Set<string> } {
+  const index = read.ports.storyArcs?.();
+  if (!index || index.byId.size === 0) return { actorIds: new Set(), factionIds: new Set() };
+  const activeCrisisIds = read.basis.crises.map((c) => c.templateId);
+  const activeFortuneRefs = read.basis.arcs
+    .filter((a) => a.status === 'active' || a.status === 'noticed')
+    .map((a) => a.sourceRef);
+  const hooks = (read.snapshot.memory?.hooks ?? []).flatMap((h) => h.relatedIds);
+  const commitments = (read.snapshot.memory?.commitments ?? [])
+    .filter((c) => c.status === 'open')
+    .flatMap((c) => (c.locationId ? [c.counterparty, c.locationId] : [c.counterparty]));
+  const userScanned = (read.snapshot.path ?? [])
+    .filter((n) => n.role === 'user' && n.contentCanon)
+    .slice(-16)
+    .flatMap((n) => read.lore.scan(n.contentCanon).flatMap((hit) => {
+      const e = read.lore.get(hit.id);
+      return e?.status === 'canon' && (e.profiles === '*' || e.profiles.split(',').includes('narrator')) ? [hit.id] : [];
+    }));
+  const actSignalIds = unique([
+    ...(read.snapshot.state.scene.locationId ? [read.snapshot.state.scene.locationId] : []),
+    ...hooks,
+    ...commitments,
+    ...userScanned,
+  ]);
+  const resolved = resolveActiveStorySpines(index, {
+    region: read.snapshot.state.scene.region,
+    activeCrisisIds,
+    activeFortuneRefs,
+    actorIds: read.snapshot.state.scene.npcIds,
+    recentLoreIds: unique([...actSignalIds, ...(read.snapshot.turnActivations ?? []).slice(-24).map((t) => t.loreId)]),
+    actSignalIds,
+    factionIds: [...read.basis.crisisFactions],
+    maxSpines: 3,
+  });
+  const actorIds = new Set<string>();
+  const factionIds = new Set<string>();
+  for (const spine of resolved.spines) {
+    if (!spine.matchedBy.some((m) => !m.startsWith('region:'))) continue;
+    const arc = index.byId.get(spine.arcId);
+    if (!arc) continue;
+    for (const id of arc.keyNpcIds) actorIds.add(id);
+    for (const id of arc.factionIds) factionIds.add(id);
+  }
+  return { actorIds, factionIds };
+}
 
 export function readSeason(ports: WorldSeasonPorts, input: SeasonPlanContext) {
   const basis = ports.basis(input.saveId, input.headNodeId);

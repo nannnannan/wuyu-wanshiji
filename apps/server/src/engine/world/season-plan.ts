@@ -10,7 +10,7 @@ import { fallbackCluster, fallbackRegion, finalizeSeason, runCluster, runRegionC
 import { runFaction } from './faction.ts';
 import { runLocation } from './location.ts';
 import { runRegion } from './region.ts';
-import { areaOf, bindRoster, claimEnvironment, emptyReport, quietActor, readSeason, RosterSchema, scopeRegion, tiers, unique } from './season-data.ts';
+import { activeArcRosterAnchors, areaOf, bindRoster, claimEnvironment, emptyReport, quietActor, readSeason, RosterSchema, scopeRegion, tiers, unique } from './season-data.ts';
 import type { ActorRow, Roster, SeasonRead, SeasonRuntime, Tier, WorldSeasonPorts } from './season-data.ts';
 import { runTiandao } from './tiandao.ts';
 
@@ -106,6 +106,7 @@ function scanRoster(read: SeasonRead, input: SeasonPlanContext): { roster: Roste
   }
   const playerRow = placementFor(player);
   const floor = tiers.indexOf(read.config.world.actorTierFloor);
+  const arcAnchors = activeArcRosterAnchors(read);
   const actors: Roster['actors'] = [];
   for (const entity of [...people.values()].sort((a, b) => a.id.localeCompare(b.id))) {
     if (entity.id === 'player' || entity.state.alive === false || !ActorScopeIdSchema.safeParse('actor:' + entity.id).success) continue;
@@ -115,13 +116,15 @@ function scanRoster(read: SeasonRead, input: SeasonPlanContext): { roster: Roste
     const stage = relationship.get(entity.id) ?? relationship.get(entity.loreId ?? '');
     const importance = entity.loreId ? read.lore.get(entity.loreId)?.importance : undefined;
     const linked = read.basis.crisisActors.has(entity.id) || (!!entity.loreId && read.basis.crisisActors.has(entity.loreId));
+    const arcLinked = arcAnchors.actorIds.has(entity.id) || (!!entity.loreId && arcAnchors.actorIds.has(entity.loreId));
     const tier: Tier = linked ? 'S' : flag?.tier ?? (stage === 'daolv' || stage === 'qingxin' ? 'S'
-      : entities.get(entity.id)?.activeCircle || importance === 'S' || importance === 'A' ? 'A' : stage || involved.has(entity.id) ? 'B' : 'C');
+      : entities.get(entity.id)?.activeCircle || importance === 'S' || importance === 'A' || arcLinked ? 'A' : stage || involved.has(entity.id) ? 'B' : 'C');
     activity.push({ id: entity.id, kind: 'actor', tier, score: flag?.score ?? 3 - tiers.indexOf(tier) });
     actors.push({ ...row, tier, active: tiers.indexOf(tier) <= floor });
   }
   const hot = new Set(useOwn(playerRow));
   for (const faction of read.basis.crisisFactions) hot.add('faction:' + faction);
+  for (const faction of arcAnchors.factionIds) hot.add('faction:' + faction);
   for (const actor of actors) if (actor.tier === 'S' || actor.tier === 'A') useOwn(actor).forEach((scope) => hot.add(scope));
   for (const { originScope, loreId, ...news } of read.basis.news.rows) {
     const locations = unique([...(loreId ? ['location:' + loreId] : []), originScope]);

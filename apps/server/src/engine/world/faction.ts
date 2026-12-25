@@ -1,7 +1,8 @@
 import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { SeasonStepContext } from '../contracts/index.ts';
-import { directivesFor, isPerson, jsonPart, macroProposal, namecard, reportParts, scopeRef, scopedCards, unique } from './season-data.ts';
+import { annualStorySpines, compactPublicSpine, directivesFor, isPerson, jsonPart, leakFilter,
+  macroProposal, namecard, reportParts, safePublicSpines, scopeRef, scopedCards, unique } from './season-data.ts';
 import type { SeasonRuntime } from './season-data.ts';
 
 export function runFaction(rt: SeasonRuntime, input: SeasonStepContext, stepId: string, scope: string) {
@@ -23,6 +24,7 @@ export function runFaction(rt: SeasonRuntime, input: SeasonStepContext, stepId: 
   const offices = Object.entries(rt.basis.state.flags).filter(([key]) => key.startsWith('faction.' + id + '.office.'));
   const relationships = rt.basis.state.relations.filter(({ a, b }) => members.has(a) && members.has(b))
     .map(({ a, b, stage }) => ({ a, b, stage }));
+  const factionSpines = safePublicSpines(annualStorySpines(rt, scope, 2).spines, leakFilter(inner));
   const directives = directivesFor(input, scope);
   return macroProposal(rt, input, stepId, 'macro.faction', scope, id,
     WORLD_PROMPTS['macro.faction'],
@@ -35,5 +37,6 @@ export function runFaction(rt: SeasonRuntime, input: SeasonStepContext, stepId: 
       ...cards.map(({ value, refs }) => jsonPart('member_public_namecards_and_offices', value, refs)),
       jsonPart('member_public_namecards_and_offices', offices, [scopeRef(scope)]),
       jsonPart('faction_relationships', relationships, [scopeRef(scope)]),
+      ...(factionSpines.length ? [jsonPart('confirmed_annual_events', { kind: 'faction_story_spines', spines: factionSpines.map(compactPublicSpine) }, [scopeRef(scope)])] : []),
     ], inner, nonPlayerMembers.map((id) => 'actor:' + id), [node.parent!], new Set(nonPlayerMembers));
 }

@@ -30,22 +30,64 @@ const laterPalette = /第三阶段|(?:倾心|心悦)之人|心上人|倾心人|�
 const middlePalette = /第二阶段|(?:已经|早已)熟稔|熟稔之[后後]/u;
 const stageOf = (word: string | undefined) => numbers[word as keyof typeof numbers] as Tier | undefined;
 const dialogue = /^[「『“].+[」』”]$/u;
+const chapterHeadingRe = /^【([一二三四])\s*[·・]\s*[^】]+】$/u;
+const detailHeadingRe = /^(?:基本信息|外貌特征|特征外貌|背景设定|关系设定)[：:]?$/u;
+const supplementHeadingRe = /^(?:面与面之间的)?(过渡|渗透)[：:]?$/u;
+const topicAboutRe = /^(关于[^：:]+)[：:]/u;
+const topicSummaryRe = /^(?:性格调色盘)?总结(?:[：:]|$)/u;
+const commonHeadingRe = /^(?:跨阶段[^：:]*|(?:底色|通用)衍生一)(?:[：:]|$)/u;
+const facetPartRe = /^(触发条件|能量状态|语料|身体行为模式|功能)(?:[（(：:]|$)/u;
+const transitionRowRe = /^第([一二三])面(?:\s*→\s*|转向?|到)第([一二三])面/u;
+const leakageRowRe = /^第([一二三])面(?:运行)?中第([一二三])面/u;
+const archetypeHeadingRe = /^【([^】]+)】$/u;
+const leadingPrefixRe = /^(?:[-*]\s+|#{1,6}\s+)/u;
+const topicPunctRe = /[\p{P}\p{Z}\s]/gu;
+
+function cleanLabel(trimmedStart: string): string {
+  if (!trimmedStart) return '';
+  let s = trimmedStart;
+  const c0 = s.charCodeAt(0);
+  if (c0 === 45 || c0 === 42 || c0 === 35) { // '-', '*', '#'
+    if (c0 === 35 || (s.length > 1 && (s.charCodeAt(1) === 32 || s.charCodeAt(1) === 9))) {
+      s = s.replace(leadingPrefixRe, '');
+    }
+    if (s.length >= 4 && s.charCodeAt(0) === 42 && s.charCodeAt(1) === 42
+      && s.charCodeAt(s.length - 1) === 42 && s.charCodeAt(s.length - 2) === 42) {
+      s = s.slice(2, -2);
+    }
+  }
+  return s;
+}
+
+function isSpace(c: number): boolean {
+  return c <= 32 || c === 0x3000 || c === 0x00a0 || c === 0xfeff;
+}
 
 function linesOf(text: string): Line[] {
-  let offset = 0;
-  return text.split('\n').map((raw) => {
-    const start = offset;
-    offset += raw.length + 1;
-    const line = raw.trimEnd();
-    return { start, end: start + line.length,
-      label: line.trimStart().replace(/^(?:[-*]\s+|#{1,6}\s+)/u, '').replace(/^\*\*(.*)\*\*$/u, '$1') };
-  });
+  const result: Line[] = [];
+  const len = text.length;
+  let start = 0;
+  while (start <= len) {
+    const nl = text.indexOf('\n', start);
+    const rawEnd = nl < 0 ? len : nl;
+    let end = rawEnd;
+    while (end > start && isSpace(text.charCodeAt(end - 1))) end--;
+    let lead = start;
+    while (lead < end && isSpace(text.charCodeAt(lead))) lead++;
+    const trimmed = lead === end ? '' : text.slice(lead, end);
+    result.push({ start, end, label: cleanLabel(trimmed) });
+    if (nl < 0) break;
+    start = nl + 1;
+  }
+  return result;
 }
 
 function markers<T>(lines: readonly Line[], first: number, last: number, match: (label: string) => T | undefined): Marker<T>[] {
   const result: Marker<T>[] = [];
   for (let at = first; at < last; at++) {
-    const key = match(lines[at]!.label);
+    const label = lines[at]!.label;
+    if (!label) continue;
+    const key = match(label);
     if (key !== undefined) result.push({ at, key });
   }
   return result;
@@ -57,46 +99,70 @@ function span(lines: readonly Line[], first: number, last: number): Span {
 }
 
 const ordered = (rows: readonly Marker<number>[], count: number) => rows.length === count && rows.every(({ key }, i) => key === i + 1);
-const normalizeTopic = (value: string) => value.normalize('NFKC').replace(/[\p{P}\p{Z}\s]/gu, '').replace(/^关于/u, '');
+const normalizeTopic = (value: string) => {
+  const cleaned = value.normalize('NFKC').replace(topicPunctRe, '');
+  return cleaned.startsWith('关于') ? cleaned.slice(2) : cleaned;
+};
 
 function parseCore(whole: string, lines: readonly Line[]): ParsedPersona | undefined {
   const chapters = markers(lines, 0, lines.length, (label) => {
-    const number = /^【([一二三四])\s*[·・]\s*[^】]+】$/u.exec(label)?.[1];
+    if (label.charCodeAt(0) !== 0x3010) return undefined; // '【'
+    const number = chapterHeadingRe.exec(label)?.[1];
     return number ? numbers[number as keyof typeof numbers] : undefined;
   });
   if (!ordered(chapters, 4)) return;
-  const [one, two, three, four] = chapters.map(({ at }) => at) as [number, number, number, number];
-  const details = markers(lines, one + 1, two, (label) => /^(?:基本信息|外貌特征|特征外貌|背景设定|关系设定)[：:]?$/u.test(label) ? label : undefined);
-  const look = details.findIndex(({ key }) => /外貌/u.test(key));
-  const stages = markers(lines, two + 1, three, (label) => stageOf(stageHeading.exec(label)?.[1]));
-  const faces = markers(lines, three + 1, four, (label) => stageOf(facetHeading.exec(label)?.[1]));
+  const one = chapters[0]!.at, two = chapters[1]!.at, three = chapters[2]!.at, four = chapters[3]!.at;
+  const details = markers(lines, one + 1, two, (label) =>
+    label.length <= 6 && detailHeadingRe.test(label) ? label : undefined);
+  const look = details.findIndex(({ key }) => key.includes('外貌'));
+  const stages = markers(lines, two + 1, three, (label) =>
+    label.charCodeAt(0) === 0x7b2c ? stageOf(stageHeading.exec(label)?.[1]) : undefined); // '第'
+  const faces = markers(lines, three + 1, four, (label) =>
+    label.charCodeAt(0) === 0x7b2c ? stageOf(facetHeading.exec(label)?.[1]) : undefined);
   const supplements = markers(lines, three + 1, four, (label) =>
-    /^(?:面与面之间的)?(过渡|渗透)[：:]?$/u.exec(label)?.[1]);
-  const topics = markers(lines, four + 1, lines.length, (label) =>
-    /^(关于[^：:]+)[：:]/u.exec(label)?.[1] ?? (/^(?:性格调色盘)?总结(?:[：:]|$)/u.test(label) ? '' : undefined));
+    label.length <= 10 ? supplementHeadingRe.exec(label)?.[1] : undefined);
+  const topics = markers(lines, four + 1, lines.length, (label) => {
+    const c0 = label.charCodeAt(0);
+    if (c0 === 0x5173) return topicAboutRe.exec(label)?.[1]; // '关'
+    if (c0 === 0x603b || c0 === 0x6027) return topicSummaryRe.test(label) ? '' : undefined; // '总', '性'
+    return undefined;
+  });
   if (look < 0 || !ordered(stages, 3) || !ordered(faces, 3) || !supplements.length || !topics.some(({ key }) => key)) return;
 
   const firstStage = stages[0]!.at;
   const common = markers(lines, two + 1, firstStage, (label) =>
-    /^(?:跨阶段[^：:]*|(?:底色|通用)衍生一)(?:[：:]|$)/u.test(label) ? true : undefined)[0]?.at ?? firstStage;
+    commonHeadingRe.test(label) ? true : undefined)[0]?.at ?? firstStage;
   const facets = faces.map(({ at }, i): Facet => {
     const until = faces[i + 1]?.at ?? supplements[0]!.at;
-    const parts = markers(lines, at + 1, until, (label) => /^(触发条件|能量状态|语料|身体行为模式|功能)(?:[（(：:]|$)/u.exec(label)?.[1]);
+    const parts = markers(lines, at + 1, until, (label) => facetPartRe.exec(label)?.[1]);
     const byKey = new Map(parts.map(({ key, at: start }, j) => [key, span(lines, start, parts[j + 1]?.at ?? until)]));
     const speech = parts.findIndex(({ key }) => key === '语料');
-    const speechLines = speech < 0 ? [] : lines.slice(parts[speech]!.at + 1, parts[speech + 1]?.at ?? until);
+    const speechDialogue: Span[] = [];
+    if (speech >= 0) {
+      const sStart = parts[speech]!.at + 1;
+      const sEnd = parts[speech + 1]?.at ?? until;
+      for (let k = sStart; k < sEnd; k++) {
+        const line = lines[k]!;
+        const c0 = line.label.charCodeAt(0);
+        if ((c0 === 0x300c || c0 === 0x300e || c0 === 0x201c) && dialogue.test(line.label)) {
+          speechDialogue.push(line);
+        }
+      }
+    }
     return { heading: span(lines, at, at + 1), trigger: byKey.get('触发条件'), energy: byKey.get('能量状态'),
-      body: byKey.get('身体行为模式'), purpose: byKey.get('功能'), dialogue: speechLines.filter(({ label }) => dialogue.test(label)) };
+      body: byKey.get('身体行为模式'), purpose: byKey.get('功能'), dialogue: speechDialogue };
   });
   const transitions: Bridge[] = [];
   const leakage: Bridge[] = [];
-  for (const [i, group] of supplements.entries()) {
+  for (let i = 0; i < supplements.length; i++) {
+    const group = supplements[i]!;
     const isTransition = group.key === '过渡';
     const until = supplements[i + 1]?.at ?? four;
-    const rows = markers(lines, group.at + 1, until, (label) => (isTransition
-      ? /^第([一二三])面(?:\s*→\s*|转向?|到)第([一二三])面/u
-      : /^第([一二三])面(?:运行)?中第([一二三])面/u).exec(label) ?? undefined);
-    for (const [j, { at, key }] of rows.entries()) {
+    const rowRe = isTransition ? transitionRowRe : leakageRowRe;
+    const rows = markers(lines, group.at + 1, until, (label) =>
+      label.charCodeAt(0) === 0x7b2c ? (rowRe.exec(label) ?? undefined) : undefined);
+    for (let j = 0; j < rows.length; j++) {
+      const { at, key } = rows[j]!;
       const from = stageOf(key[1]), to = stageOf(key[2]);
       if (from && to) (isTransition ? transitions : leakage).push({ from, to, span: span(lines, at, rows[j + 1]?.at ?? until) });
     }
@@ -126,7 +192,8 @@ export function parsePersona(category: CategoryCode, whole: string): ParsedPerso
   if (category === 'npc_archetype') {
     const lines = linesOf(whole);
     const modules = markers(lines, 0, lines.length, (label) => {
-      const index = moduleNames.indexOf(/^【([^】]+)】$/u.exec(label)?.[1] ?? '');
+      if (label.charCodeAt(0) !== 0x3010) return undefined;
+      const index = moduleNames.indexOf(archetypeHeadingRe.exec(label)?.[1] ?? '');
       return index < 0 ? undefined : index + 1;
     });
     if (ordered(modules, 5)) parsed = { kind: 'archetype', whole,

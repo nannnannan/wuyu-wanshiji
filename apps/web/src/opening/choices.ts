@@ -1,5 +1,18 @@
-import type { CharacterDraft, OpeningHeroineOption, OpeningOptionsResponse, RolePosition, PathTendency, MortalRegion, ObsessionPolarity, VillainStance } from '@wuyu/shared';
-import { CharacterDraftSchema, PlayerPersonaSchema, type PlayerPersona } from '@wuyu/shared';
+import type {
+  CharacterDraft,
+  MortalRegion,
+  ObsessionPolarity,
+  OpeningHeroineOption,
+  OpeningOptionsResponse,
+  PathTendency,
+  Region,
+  RolePosition,
+  StoryArc,
+  StoryArcCatalog,
+  VillainStance,
+} from '@wuyu/shared';
+import { CharacterDraftSchema, PlayerPersonaSchema, StoryArcCatalogSchema, type PlayerPersona } from '@wuyu/shared';
+import { request } from '../net/index.ts';
 export { needsOpening } from '../net/index.ts';
 
 export function selectMatches(heroines: OpeningHeroineOption[], filter: string, search: string) {
@@ -76,4 +89,30 @@ export function describe(draft: Draft, woman: OpeningHeroineOption | null): Char
     talents: gifts.split(/[，,、\n]/u).map(s => s.trim()).filter(Boolean),
     pastLifeRefs: past.trim() ? [past.trim()] : [],
   });
+}
+
+const SECRET_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?)/giu;
+
+export function sanitizeOpeningArcText(text: string): string {
+  return text.replace(/\u2014+/gu, '，').replace(SECRET_RE, '').replace(/\s+/gu, ' ').trim();
+}
+
+export function selectOpeningArcPreview(catalog: StoryArcCatalog, region: MortalRegion | Region, max = 3): StoryArc[] {
+  return catalog.arcs
+    .filter((arc) => arc.regions.includes(region))
+    .sort((a, b) => (a.scope === 'regional' ? 0 : 1) - (b.scope === 'regional' ? 0 : 1))
+    .slice(0, max)
+    .map((arc) => ({
+      ...arc,
+      title: sanitizeOpeningArcText(arc.title),
+      tone: sanitizeOpeningArcText(arc.tone),
+      premise: sanitizeOpeningArcText(arc.premise),
+      stakes: sanitizeOpeningArcText(arc.stakes),
+    }));
+}
+
+export async function readRegionStoryPreview(region: MortalRegion | Region, signal: AbortSignal, max = 3): Promise<StoryArc[]> {
+  const data = await request<unknown>('/api/story-arcs?' + new URLSearchParams({ region }).toString(), { signal });
+  const parsed = StoryArcCatalogSchema.parse(data);
+  return selectOpeningArcPreview(parsed, region, max);
 }

@@ -1,7 +1,8 @@
 import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { RegionSecretCapability } from '../../domain/lore/read/secret.ts';
 import type { SeasonStepContext } from '../contracts/index.ts';
-import { areaOf, directivesFor, isPerson, jsonPart, macroProposal, newsAt, reportParts, scopeRef, scopedCards, unique } from './season-data.ts';
+import { annualStorySpines, areaOf, compactPublicSpine, directivesFor, isPerson, jsonPart, leakFilter,
+  macroProposal, newsAt, reportParts, safePublicSpines, scopeRef, scopedCards, unique } from './season-data.ts';
 import type { SeasonRuntime } from './season-data.ts';
 
 export function runRegion(rt: SeasonRuntime, input: SeasonStepContext, stepId: string, id: string) {
@@ -23,6 +24,7 @@ export function runRegion(rt: SeasonRuntime, input: SeasonStepContext, stepId: s
     const secret = rt.lore.get(id)?.has_secret ? cap.read(rt.ports.world, id) : undefined;
     return secret ? [{ id, ...secret }] : [];
   });
+  const regionSpines = safePublicSpines(annualStorySpines(rt, id, 2).spines, leakFilter(inner));
   const directives = directivesFor(input, id);
   return macroProposal(rt, input, stepId, 'macro.region', id, id,
     WORLD_PROMPTS['macro.region'],
@@ -32,5 +34,6 @@ export function runRegion(rt: SeasonRuntime, input: SeasonStepContext, stepId: s
       ...reportParts(rt, id, 'last_region_report'),
       jsonPart('region_received_news', newsAt(rt, id), [scopeRef(id)]),
       jsonPart('region_overlays', allowed.flatMap((loreId) => rt.lore.overlays(loreId)), [scopeRef(id)]),
+      ...(regionSpines.length ? [jsonPart('confirmed_annual_events', { kind: 'region_story_spines', spines: regionSpines.map(compactPublicSpine) }, [scopeRef(id)])] : []),
     ], inner, receivers, ['heaven'], new Set(rt.roster.actors.filter(({ area }) => area === id).map(({ id }) => id)));
 }

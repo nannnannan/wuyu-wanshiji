@@ -9,9 +9,9 @@ type MemoryTab = keyof typeof memoryTabs;
 type CrisisTab = keyof typeof crisisTabs;
 type Target = {template?:string;instance?:string};
 
-export function Almanac({initial,archive,status,close,instance,presets,settings}:{
+export function Almanac({initial,archive,status,close,instance,presets,settings,openArc}:{
   initial:'days'|'studio'|'crises'|'lore'; archive:Archive;status:YearStatus|undefined;close:()=>void;
-  instance:string;presets:()=>void;settings:()=>void;
+  instance:string;presets:()=>void;settings:()=>void;openArc?:((arcId?:string)=>void)|undefined;
 }) {
   const guard=useGuard(archive.markDirty);
   const [memory,setMemory]=useState<MemoryTab>(initial==='lore'?'lore':initial==='studio'?'studio':'days');
@@ -38,7 +38,7 @@ export function Almanac({initial,archive,status,close,instance,presets,settings}
         : crisis==='config'?<Draw guard={guard} archive={archive} open={id=>go('active',{instance:id})}/>
         : <Cases {...cases} key={crisis} history={crisis==='history'}/>
         : !data?<ReadNotice source={archive.journal}/> :
-          memory==='days'?<Journal archive={archive} guard={guard} status={status}/>:
+          memory==='days'?<Journal archive={archive} guard={guard} status={status} openArc={openArc}/>:
           memory==='cast'?<CastMemory archive={archive} guard={guard}/>:
           memory==='lore'?<DynamicLore archive={archive} guard={guard} focusPlayer={initial==='lore'} tasks={()=>{if(guard.leave())setMemory('tasks');}}/>:
           memory==='tasks'?<TaskQueue archive={archive} settings={settings}/>:

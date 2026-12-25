@@ -1,0 +1,381 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+const USAGE = [
+  'Usage: pnpm lore:health [--quick | --full] [--json] [--help]',
+  '  --quick           Run all fast gates (Canon, G1-G6, G7, G8.1+G8.3 --skip-vectors, C1-C6, V4 Quality) [default]',
+  '  --full            Run full G8 including 4096-dim SQLite vector scan (G8.2)',
+  '  --json            Print structured JSON scoreboard',
+  '  --help, -h        Show help',
+].join('\n');
+
+export function parseHealthArgs(argv) {
+  const opts = {
+    full: false,
+    json: false,
+    help: false,
+    rootDir: ROOT_DIR,
+    packRoot: null,
+    canonRoot: null,
+    arcsFile: null,
+    crisesDir: null,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === '--') continue;
+    if (arg === '--quick') opts.full = false;
+    else if (arg === '--full') opts.full = true;
+    else if (arg === '--json') opts.json = true;
+    else if (arg === '--help' || arg === '-h') opts.help = true;
+    else if (arg === '--root' && argv[i + 1]) opts.rootDir = resolve(process.cwd(), argv[++i]);
+    else if (arg.startsWith('--root=')) opts.rootDir = resolve(process.cwd(), arg.slice(7));
+    else if (arg === '--pack-root' && argv[i + 1]) opts.packRoot = resolve(process.cwd(), argv[++i]);
+    else if (arg.startsWith('--pack-root=')) opts.packRoot = resolve(process.cwd(), arg.slice(12));
+    else if (arg === '--canon-root' && argv[i + 1]) opts.canonRoot = resolve(process.cwd(), argv[++i]);
+    else if (arg.startsWith('--canon-root=')) opts.canonRoot = resolve(process.cwd(), arg.slice(13));
+    else if (arg === '--arcs' && argv[i + 1]) opts.arcsFile = resolve(process.cwd(), argv[++i]);
+    else if (arg.startsWith('--arcs=')) opts.arcsFile = resolve(process.cwd(), arg.slice(7));
+    else if (arg === '--crises-dir' && argv[i + 1]) opts.crisesDir = resolve(process.cwd(), argv[++i]);
+    else if (arg.startsWith('--crises-dir=')) opts.crisesDir = resolve(process.cwd(), arg.slice(13));
+    else throw new Error('Unknown argument: ' + arg);
+  }
+  return opts;
+}
+
+function readJson(file) {
+  return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/u, ''));
+}
+
+export function collectCorpusHealth(paths = {}) {
+  const rootDir = paths.rootDir ?? ROOT_DIR;
+  const packRoot = paths.packRoot ?? join(rootDir, 'content', 'lore-packs');
+  const canonRoot = paths.canonRoot ?? join(rootDir, '世界观正典');
+  const arcsFile = paths.arcsFile ?? join(rootDir, 'content', 'story-arcs', 'arcs.json');
+  const crisesDir = paths.crisesDir ?? join(rootDir, 'content', 'crisis-pools');
+
+  const canonIndexPath = join(canonRoot, 'canon_index.json');
+  const canonIndex = existsSync(canonIndexPath) ? readJson(canonIndexPath) : null;
+  const canonEntries = Number(canonIndex?.total_stats?.total_entries ?? canonIndex?.entries?.length ?? 0);
+  const canonComplete = Boolean(canonIndex?.complete);
+
+  const dirs = existsSync(packRoot)
+    ? readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort()
+    : [];
+
+  let packEntries = 0;
+  let relations = 0;
+  let shortUnder230Count = 0;
+  const shortUnder230ByBatch = {};
+  const b08Ids = new Set();
+  const b08WithB22 = new Set();
+  const batchByEntryId = new Map();
+  const allRelations = [];
+
+  for (const dir of dirs) {
+    const bundlePath = join(packRoot, dir, 'bundle.json');
+    if (!existsSync(bundlePath)) continue;
+    const bundle = readJson(bundlePath);
+    const code = dir.slice(0, 3);
+    for (const entry of bundle.entries ?? []) {
+      packEntries++;
+      batchByEntryId.set(entry.id, code);
+      if (code === 'B08') b08Ids.add(entry.id);
+      if ([...(entry.content_core ?? '')].length < 230) {
+        shortUnder230Count++;
+        shortUnder230ByBatch[code] = (shortUnder230ByBatch[code] ?? 0) + 1;
+      }
+    }
+    for (const rel of bundle.lore_relations ?? []) {
+      relations++;
+      allRelations.push(rel);
+    }
+  }
+
+  for (const rel of allRelations) {
+    const srcBatch = batchByEntryId.get(rel.src);
+    const dstBatch = batchByEntryId.get(rel.dst);
+    if (srcBatch === 'B08' && dstBatch === 'B22') b08WithB22.add(rel.src);
+    if (dstBatch === 'B08' && srcBatch === 'B22') b08WithB22.add(rel.dst);
+  }
+  const b08NoB22Count = [...b08Ids].filter((id) => !b08WithB22.has(id)).length;
+
+  const arcsData = existsSync(arcsFile) ? readJson(arcsFile) : { arcs: [] };
+  const arcs = arcsData.arcs ?? [];
+  const arcRegions = new Set();
+  const coveredCrises = new Set();
+  let storyArcActCount = 0;
+  for (const arc of arcs) {
+    storyArcActCount += (arc.acts ?? []).length;
+    for (const region of arc.regions ?? []) arcRegions.add(region);
+    for (const cid of arc.relatedCrisisIds ?? []) coveredCrises.add(cid);
+  }
+
+  const periodic = existsSync(join(crisesDir, 'periodic.json')) ? readJson(join(crisesDir, 'periodic.json')) : [];
+  const irregular = existsSync(join(crisesDir, 'irregular.json')) ? readJson(join(crisesDir, 'irregular.json')) : [];
+  const allCrises = [...periodic, ...irregular];
+  const crisisCount = allCrises.length;
+  const crisisAttributedCount = allCrises.filter((c) => coveredCrises.has(c.id)).length;
+
+  return {
+    canonEntries,
+    canonComplete,
+    packEntries,
+    relations,
+    shortUnder230Count,
+    shortUnder230ByBatch,
+    b08Total: b08Ids.size,
+    b08NoB22Count,
+    storyArcCount: arcs.length,
+    storyArcActCount,
+    storyArcRegions: [...arcRegions].sort(),
+    crisisCount,
+    crisisAttributedCount,
+    crisisAttributionRate: crisisCount ? Number((crisisAttributedCount / crisisCount).toFixed(4)) : 1,
+  };
+}
+
+export function buildGatePlan(options = {}) {
+  const rootDir = options.rootDir ?? ROOT_DIR;
+  const packRoot = options.packRoot ?? join(rootDir, 'content', 'lore-packs');
+  const canonRoot = options.canonRoot ?? join(rootDir, '世界观正典');
+  const full = Boolean(options.full);
+  const worldDbPath = join(rootDir, 'data', 'world_master.db');
+  const hasWorldDb = existsSync(worldDbPath);
+
+  const gates = [
+    hasWorldDb
+      ? {
+          id: 'canon',
+          label: 'Canon Index Sync',
+          script: join(rootDir, 'apps', 'server', 'src', 'cli', 'canon-import.ts'),
+          args: ['import', '--dry-run'],
+        }
+      : {
+          id: 'canon',
+          label: 'Canon Index File',
+          script: null,
+          args: [],
+        },
+    {
+      id: 'g1_g6',
+      label: 'Lore Packs G1-G6',
+      script: join(rootDir, 'apps', 'server', 'src', 'cli', 'lore-packs.ts'),
+      args: ['validate', '--all', '--json'],
+    },
+    {
+      id: 'g7',
+      label: 'M1-M4 Graph Integrity G7',
+      script: join(rootDir, 'scripts', 'validate_m1_graph_g7.mjs'),
+      args: ['--all', '--strict', '--json', '--pack-root', packRoot],
+    },
+    {
+      id: 'g8',
+      label: full ? 'Vector & Hub Quality G8 (full)' : 'Vector & Hub Quality G8 (quick)',
+      script: join(rootDir, 'scripts', 'validate_vector_rerank_g8.mjs'),
+      args: ['--pack-root', packRoot, '--strict', '--json', ...(full ? [] : ['--skip-vectors'])],
+    },
+    {
+      id: 'c1_c6',
+      label: 'Story Continuity C1-C6',
+      script: join(rootDir, 'scripts', 'check_story_continuity.mjs'),
+      args: ['--strict', '--json'],
+    },
+    {
+      id: 'v4_quality',
+      label: 'V4 Quality & Hygiene',
+      script: join(rootDir, 'scripts', 'check_v4_quality.mjs'),
+      args: ['--all', '--canon', '--crises', '--z1', '--strict', '--fail-on-warn', '--json', '--canon-root', canonRoot],
+    },
+  ];
+  return gates;
+}
+
+function summarizeGatePayload(id, raw) {
+  if (id === 'canon') {
+    const ok = Number(raw.entries ?? 0) >= 262 && Number(raw.added ?? 0) === 0
+      && Number(raw.changed ?? 0) === 0 && Number(raw.removed ?? 0) === 0;
+    return {
+      ok,
+      errors: ok ? 0 : 1,
+      warns: 0,
+      details: { entries: raw.entries, unchanged: raw.unchanged, changed: raw.changed, dryRun: raw.dryRun },
+    };
+  }
+  if (id === 'g1_g6') {
+    const gates = Array.isArray(raw.gates) ? raw.gates : [];
+    const failed = gates.filter((g) => !g.ok).length;
+    return {
+      ok: Boolean(raw.ok) && failed === 0,
+      errors: failed,
+      warns: 0,
+      details: { gatesPassed: gates.length - failed, totalGates: gates.length },
+    };
+  }
+  if (id === 'g7') {
+    const gates = Array.isArray(raw.gates) ? raw.gates : [];
+    const failed = gates.filter((g) => !g.ok).length;
+    const g72 = gates.find((g) => g.id === 'G7.2');
+    const g73 = gates.find((g) => g.id === 'G7.3');
+    return {
+      ok: Boolean(raw.ok) && failed === 0,
+      errors: failed,
+      warns: 0,
+      details: {
+        seedCoverage: g73?.metrics?.seedCoverage ?? null,
+        branchCoverage: g73?.metrics?.branchCoverage ?? null,
+        islands: g72?.metrics?.islands ?? null,
+        averageDegree: g72?.metrics?.averageDegree ?? null,
+      },
+    };
+  }
+  if (id === 'g8') {
+    const gates = Array.isArray(raw.gates) ? raw.gates : [];
+    const errors = gates.reduce((sum, g) => sum + Number(g.errorCount ?? g.errors?.length ?? (g.ok ? 0 : 1)), 0);
+    const warns = gates.reduce((sum, g) => sum + Number(g.warningCount ?? g.warns?.length ?? 0), 0);
+    return {
+      ok: Boolean(raw.ok) && errors === 0 && warns === 0,
+      errors,
+      warns,
+      details: Object.fromEntries(gates.map((g, idx) => [g.id ?? g.gate ?? `G8.${idx + 1}`, { ok: g.ok, skipped: g.skipped ?? false }])),
+    };
+  }
+  if (id === 'c1_c6') {
+    const errors = Number(raw.totalErrors ?? 0);
+    const warns = Number(raw.totalWarns ?? 0);
+    return {
+      ok: Boolean(raw.ok) && errors === 0 && warns === 0,
+      errors,
+      warns,
+      details: raw.summary ?? {},
+    };
+  }
+  if (id === 'v4_quality') {
+    const errors = Number(raw.summary?.errorCount ?? 0);
+    const warns = Number(raw.summary?.warnCount ?? 0);
+    return {
+      ok: Boolean(raw.ok) && errors === 0 && warns === 0,
+      errors,
+      warns,
+      details: { scanned: raw.summary?.totalScanned ?? 0 },
+    };
+  }
+  return { ok: Boolean(raw.ok), errors: raw.ok ? 0 : 1, warns: 0, details: {} };
+}
+
+export function evaluateHealthReport(gateResults, corpus, mode) {
+  const totalErrors = gateResults.reduce(
+    (n, g) => n + (g.errors ?? 0) + (!g.ok && !(g.errors > 0) && !(g.warns > 0) ? 1 : 0),
+    0,
+  );
+  const totalWarns = gateResults.reduce((n, g) => n + (g.warns ?? 0), 0);
+  const ok = gateResults.every((g) => g.ok) && totalErrors === 0 && totalWarns === 0;
+  return {
+    ok,
+    mode,
+    totalErrors,
+    totalWarns,
+    gates: gateResults,
+    corpus,
+  };
+}
+
+export function runWorldHealthCheck(options = {}) {
+  const started = performance.now();
+  const rootDir = options.rootDir ?? ROOT_DIR;
+  const full = Boolean(options.full);
+  const corpus = collectCorpusHealth(options);
+  const plan = buildGatePlan(options);
+  const gateResults = [];
+
+  for (const item of plan) {
+    const t0 = performance.now();
+    if (item.script === null) {
+      const ok = corpus.canonComplete && corpus.canonEntries >= 262;
+      gateResults.push({
+        id: item.id,
+        label: item.label,
+        ok,
+        errors: ok ? 0 : 1,
+        warns: 0,
+        ms: Math.round(performance.now() - t0),
+        details: { dbSynced: false, entries: corpus.canonEntries, complete: corpus.canonComplete },
+      });
+      continue;
+    }
+    try {
+      const stdout = execFileSync(
+        process.execPath,
+        ['--disable-warning=ExperimentalWarning', item.script, ...item.args],
+        { cwd: rootDir, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
+      );
+      const parsed = JSON.parse(stdout.trim());
+      const summary = summarizeGatePayload(item.id, parsed);
+      gateResults.push({
+        id: item.id,
+        label: item.label,
+        ...summary,
+        ms: Math.round(performance.now() - t0),
+      });
+    } catch (err) {
+      const out = err && typeof err === 'object' && 'stdout' in err ? String(err.stdout || '').trim() : '';
+      let parsedSummary;
+      if (out.startsWith('{')) {
+        try { parsedSummary = summarizeGatePayload(item.id, JSON.parse(out)); } catch { /* fall through */ }
+      }
+      gateResults.push({
+        id: item.id,
+        label: item.label,
+        ok: false,
+        errors: Math.max(1, parsedSummary?.errors ?? 1),
+        warns: parsedSummary?.warns ?? 0,
+        ms: Math.round(performance.now() - t0),
+        details: parsedSummary?.details ?? { error: err instanceof Error ? err.message : String(err) },
+      });
+    }
+  }
+
+  return {
+    ...evaluateHealthReport(gateResults, corpus, full ? 'full' : 'quick'),
+    elapsedMs: Math.round(performance.now() - started),
+  };
+}
+
+function formatTextReport(report) {
+  const lines = [
+    `《五域万世纪》八大门禁总检 · mode=${report.mode} · ${report.ok ? 'PASS' : 'FAIL'} (${report.elapsedMs} ms)`,
+    `errors=${report.totalErrors} warns=${report.totalWarns}`,
+    '',
+    'Gates:',
+    ...report.gates.map((g) => `  [${g.ok ? 'PASS' : 'FAIL'}] ${g.label} (${g.id}) err=${g.errors} warn=${g.warns} ${g.ms}ms`),
+    '',
+    'Corpus Metrics:',
+    `  Canon: ${report.corpus.canonEntries} entries (complete=${report.corpus.canonComplete})`,
+    `  Lore Packs: ${report.corpus.packEntries} entries · ${report.corpus.relations} relations`,
+    `  Short <230 chars: ${report.corpus.shortUnder230Count} entries`,
+    `  B08 without B22 link: ${report.corpus.b08NoB22Count} / ${report.corpus.b08Total}`,
+    `  Story Arcs: ${report.corpus.storyArcCount} arcs (${report.corpus.storyArcActCount} acts, regions=${report.corpus.storyArcRegions.join(',')})`,
+    `  Crisis Attribution: ${report.corpus.crisisAttributedCount} / ${report.corpus.crisisCount} (${report.corpus.crisisAttributionRate})`,
+  ];
+  return lines.join('\n') + '\n';
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let opts;
+  try {
+    opts = parseHealthArgs(process.argv.slice(2));
+  } catch (err) {
+    process.stderr.write('world_health_check: ' + (err instanceof Error ? err.message : String(err)) + '\n' + USAGE + '\n');
+    process.exit(2);
+  }
+  if (opts.help) {
+    process.stdout.write(USAGE + '\n');
+    process.exit(0);
+  }
+  const report = runWorldHealthCheck(opts);
+  process.stdout.write(opts.json ? JSON.stringify(report, null, 2) + '\n' : formatTextReport(report));
+  if (!report.ok) process.exit(1);
+}

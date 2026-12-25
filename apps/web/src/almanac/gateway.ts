@@ -2,9 +2,12 @@ import {
   API_CONTRACTS, CastMemorySchema, DynamicLoreListSchema, DynamicLorePatchSchema, LoreScribeReceiptSchema, DailyRestoreSchema, MemoryQueueSchema, NpcPatchEditSchema, PresetPatchSchema, PresetViewSchema,
   ContextManagementSchema, ContextPreferencePatchSchema, CrisisConfigPatchSchema, CrisisConfigSchema,
   CrisisDrawResultSchema, CrisisDrawSchema, CrisisPatchSchema, CrisisStateSchema, DailySummaryGenerateSchema,
-  DailyTargetSchema, RevisionGuardSchema, DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema, YearStatusSchema,
+  DailyTargetSchema, RevisionGuardSchema, DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema, StoryArcCatalogSchema, YearStatusSchema,
 } from '@wuyu/shared';
-import type { DynamicLorePatch, DailyRestore, PresetPatch, ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummaryGenerate, DailySummaryPatch, RevisionGuard } from '@wuyu/shared';
+import type {
+  DynamicLorePatch, DailyRestore, PresetPatch, ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch,
+  DailySummaryGenerate, DailySummaryPatch, RevisionGuard, StoryArcCatalog, StoryArcPhase,
+} from '@wuyu/shared';
 import { request, type RequestOptions } from '../net/index.ts';
 import { PlayerBookGuardSchema, PlayerBookPatchSchema, PlayerBookSchema, type PlayerBookGuard, type PlayerBookPatch } from '@wuyu/shared';
 
@@ -22,6 +25,75 @@ const validated = <T,>(schema:Schema<T>,body:T) => parse(schema,body,'填写的�
 
 export const readCatalog = (signal:AbortSignal) =>
   read('/api/crises/catalog',API_CONTRACTS['GET /api/crises/catalog'].response,{signal});
+
+const ALMANAC_PHASE_ZH: Record<StoryArcPhase, string> = {
+  rumor: '风起初兆',
+  escalation: '局势激化',
+  climax: '劫难高潮',
+  aftermath: '余波清算',
+};
+const SECRET_TAG_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?)/giu;
+
+export function sanitizeAlmanacArcText(text: string): string {
+  return text.replace(/\u2014+/gu, '，').replace(SECRET_TAG_RE, '').replace(/\s+/gu, ' ').trim();
+}
+
+export interface AlmanacStorySpineView {
+  arcId: string;
+  title: string;
+  currentStage: number;
+  totalActs: number;
+  currentPhase: StoryArcPhase;
+  phaseLabel: string;
+  currentActTitle: string;
+  currentActSummary: string;
+  stakes: string;
+  nextActTitle?: string;
+  nextActHint?: string;
+  matchedCount: number;
+  matchedLabels: string[];
+  crisisCount: number;
+}
+
+const MATCH_PREFIX_ZH: [string, string][] = [
+  ['crisis:', '关联危机'],
+  ['actor:', '在场人物'],
+  ['fortune:', '机缘线索'],
+  ['entry:', '卷宗触发'],
+  ['region:', '地域风波'],
+  ['cross_arc:', '跨线呼应'],
+];
+
+export function summarizeAlmanacStorySpines(catalog?: StoryArcCatalog): AlmanacStorySpineView[] {
+  if (!catalog?.activeSpines?.length) return [];
+  const byId = new Map(catalog.arcs.map((a) => [a.id, a]));
+  return catalog.activeSpines.map((spine) => {
+    const arc = byId.get(spine.arcId);
+    const matchedLabels = [...new Set(spine.matchedBy.map((tag) => {
+      const found = MATCH_PREFIX_ZH.find(([prefix]) => tag.startsWith(prefix));
+      return found ? found[1] : '因果线索';
+    }))];
+    return {
+      arcId: spine.arcId,
+      title: sanitizeAlmanacArcText(spine.title),
+      currentStage: spine.currentStage,
+      totalActs: arc?.acts.length ?? 4,
+      currentPhase: spine.currentPhase,
+      phaseLabel: ALMANAC_PHASE_ZH[spine.currentPhase],
+      currentActTitle: sanitizeAlmanacArcText(spine.currentActTitle),
+      currentActSummary: sanitizeAlmanacArcText(spine.currentActSummary),
+      stakes: sanitizeAlmanacArcText(spine.stakes),
+      ...(spine.nextActTitle ? { nextActTitle: sanitizeAlmanacArcText(spine.nextActTitle) } : {}),
+      ...(spine.nextActHint ? { nextActHint: sanitizeAlmanacArcText(spine.nextActHint) } : {}),
+      matchedCount: spine.matchedBy.length,
+      matchedLabels,
+      crisisCount: arc?.relatedCrisisIds.length ?? 0,
+    };
+  });
+}
+
+export const readAlmanacStoryArcs = (saveId: string, signal: AbortSignal) =>
+  read('/api/story-arcs?' + new URLSearchParams({ saveId }).toString(), StoryArcCatalogSchema, { signal });
 
 export function archiveApi(saveId:string) {
   const base='/api/saves/'+encodeURIComponent(saveId);

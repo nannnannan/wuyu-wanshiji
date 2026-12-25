@@ -2,7 +2,7 @@ import { loreRef } from '../../context/layout/index.ts';
 import { WORLD_PROMPTS } from '../../context/profiles/index.ts';
 import { realmRank, visibleNews } from '../../domain/world/index.ts';
 import type { SeasonProposal, SeasonStepContext } from '../contracts/index.ts';
-import { annualPublic, areaOf, finalizedNews, jsonPart, roleCall, scopeRef, scopeRegion, unique } from './season-data.ts';
+import { annualPublic, annualStorySpines, areaOf, finalizedNews, jsonPart, roleCall, scopeRef, scopeRegion, unique } from './season-data.ts';
 import type { SeasonRuntime } from './season-data.ts';
 
 export const finalSeasonId = 'L4.finalize';
@@ -23,8 +23,13 @@ function chronicleInput(rt: SeasonRuntime, input: SeasonStepContext, scope: stri
     if (scope === 'world') return event.scope === 'heaven' || event.scope === player.area && event.subject !== 'player';
     return event.scope === scope && (scope === player.area || event.subject === 'player');
   });
-  const text = unique([...events.map(({ text }) => text), ...visible.map(({ id }) => observed.get(id)!),
-    ...annualPublic(rt, scope)]);
+  const spines = annualStorySpines(rt, scope, scope === 'world' ? 3 : 2, true);
+  const text = unique([
+    ...events.map(({ text }) => text),
+    ...visible.map(({ id }) => observed.get(id)!),
+    ...annualPublic(rt, scope),
+    ...spines.formatLines,
+  ]);
   const shownLore = unique(visible.flatMap(({ id, publicText }) => {
     const row = final.news.find((n) => n.id === id);
     return row?.loreId && observed.get(id) === publicText ? [row.loreId] : [];
