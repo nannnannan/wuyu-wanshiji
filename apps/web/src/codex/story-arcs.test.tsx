@@ -4,11 +4,13 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   StoryArcCatalogSchema,
+  type LensView,
   type PublicCrisisTemplate,
   type StoryArcCatalog,
 } from '@wuyu/shared';
 import { Codex } from './Codex.tsx';
 import { StoryArcDetail, StoryArcsView } from './StoryArcs.tsx';
+import { LensBody } from '../lens/index.ts';
 import {
   STORY_ARC_REGIONS,
   filterStoryArcs,
@@ -308,16 +310,55 @@ describe('Web Codex 因果主线', () => {
     );
     expect(detailHtml).toContain('白旗下的空粮船 · 定期');
     expect(detailHtml).toContain('祁逐影');
+    expect(detailHtml).toContain('区域因果星图');
+    expect(detailHtml).toContain('viewBox="0 0 640 310"');
+    expect(detailHtml).toContain('外海磁石暗潮与盐匣');
     expect(detailHtml).not.toMatch(/——|secretHint|content_secret/u);
 
     const viewHtml = renderToStaticMarkup(
       <StoryArcsView headerSwitch={<div />} initialCatalog={{ schemaVersion: 1, updatedAt: '', arcs: [] }} />,
     );
     expect(viewHtml).toContain('尚未编制因果主线目录');
+
+    const lensView: LensView = {
+      mode: 'recorded',
+      kind: 'normal',
+      headNodeId: 'a1',
+      blocks: [
+        { group: 'lore', role: 'system', title: '当前因果主线与势局脉络', chars: 24, text: '【当前因果主线与势局脉络】\n白旗空船。' },
+      ],
+      notice: [],
+      storyTrace: {
+        spines: [
+          {
+            arcId: 'arc.dongcang.01_grain_debt',
+            title: '白旗空船与青莲血契',
+            scope: 'regional',
+            regions: ['dongcang'],
+            currentStage: 3,
+            currentPhase: 'climax',
+            currentActTitle: '第三幕：闸口焚契',
+            currentActSummary: '封闸断粮。',
+            stakes: '春荒断炊。',
+            matchedBy: ['crisis:p-dongcang-white-flags', 'actor:npc.dongcang.qi_zhuying'],
+          },
+        ],
+        arcSources: [
+          { id: 'npc.dongcang.qi_zhuying', title: '祁逐影', placed: true, slot: 'C', granularity: 3 },
+          { id: 'sect.dongcang.youyue', title: '幽月暗峰', placed: false, reason: '窗口预算已满' },
+        ],
+      },
+    };
+    const lensHtml = renderToStaticMarkup(<LensBody view={lensView} />);
+    expect(lensHtml).toContain('因果主线与激活追踪');
+    expect(lensHtml).toContain('白旗空船与青莲血契');
+    expect(lensHtml).toContain('已入窗 · C槽 · 正文');
+    expect(lensHtml).toContain('未入窗 · 窗口预算已满');
+    expect(lensHtml).not.toContain('——');
   });
 
   it('renders compiled production content/story-arcs/arcs.json cleanly with zero em-dashes', () => {
-    const raw = JSON.parse(readFileSync(join(process.cwd(), 'content', 'story-arcs', 'arcs.json'), 'utf8')) as unknown;
+    const raw = JSON.parse(readFileSync(new URL('../../../../content/story-arcs/arcs.json', import.meta.url), 'utf8')) as unknown;
     const catalog = StoryArcCatalogSchema.parse(raw);
     expect(catalog.arcs.length).toBeGreaterThanOrEqual(30);
     const html = renderToStaticMarkup(

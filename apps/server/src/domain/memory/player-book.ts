@@ -1,17 +1,28 @@
 import { z } from 'zod';
 import { PLAYER_BOOK_ID, PlayerEventSchema, PlayerFactSchema, PlayerQuoteSchema, type PlayerBook } from '@wuyu/shared';
-import type { DbReader } from '../../infra/db/read/index.ts';
+import type { DbReader, ReadonlyStatement } from '../../infra/db/read/index.ts';
 
 export const PlayerPageSchema=z.strictObject({
   version:z.literal(1), revision:z.int().nonnegative(), facts:z.array(PlayerFactSchema),
   supplement:z.string().max(1000),highlights:z.array(PlayerQuoteSchema).max(6),events:z.array(PlayerEventSchema),
 });
+const pageStmtCache = new WeakMap<DbReader, ReadonlyStatement>();
+const pageParseCache = new WeakMap<DbReader, { raw: string; title: string; summary: string; content: string; page: z.infer<typeof PlayerPageSchema> }>();
 export function readPlayerPage(db:DbReader){
-  const row=db.get('SELECT title,summary_compact,content_core,body_json FROM dynamic_lore WHERE id=?',PLAYER_BOOK_ID);
+  let stmt = pageStmtCache.get(db);
+  if (!stmt) { stmt = db.prepare('SELECT title,summary_compact,content_core,body_json FROM dynamic_lore WHERE id=?'); pageStmtCache.set(db, stmt); }
+  const row=stmt.get(PLAYER_BOOK_ID);
   if(!row)return;
-  const page=PlayerPageSchema.safeParse(JSON.parse(String(row.body_json)));
+  const raw = String(row.body_json);
+  const title = String(row.title), summary = String(row.summary_compact), content = String(row.content_core);
+  const cached = pageParseCache.get(db);
+  if (cached && cached.raw === raw && cached.title === title && cached.summary === summary && cached.content === content) {
+    return { title: cached.title, summary: cached.summary, content: cached.content, page: cached.page };
+  }
+  const page=PlayerPageSchema.safeParse(JSON.parse(raw));
   if(!page.success)return;
-  return {title:String(row.title),summary:String(row.summary_compact),content:String(row.content_core),page:page.data};
+  pageParseCache.set(db, { raw, title, summary, content, page: page.data });
+  return {title,summary,content,page:page.data};
 }
 type PlayerPath=readonly {id:string;parentId:string|null;hidden:boolean;contentRevision?:number;taint:string|null}[];
 export function playerWorldbook(db:DbReader,path:PlayerPath,enabled:boolean,automatic:boolean):PlayerBook|undefined {

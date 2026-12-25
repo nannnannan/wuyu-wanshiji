@@ -46,10 +46,16 @@ export type ReplayState = z.infer<typeof ReplayStateSchema>;
 export type StoredDelta = {
   seq: number; nodeId: string; userNodeId: string; source: Source; op: DeltaOp; createdAt: string; resolved: StoredEntity[];
 };
+const deltaSeqStmts = new WeakMap<DbReader, ReturnType<DbReader['prepare']>>();
 export function lastDeltaSeq(db: DbReader): number {
   // Sandbox pruning must not let an old read set mistake a reused sequence for the same write.
-  return Number(db.get(`SELECT max((SELECT coalesce(max(seq), 0) FROM state_deltas),
-    coalesce((SELECT CAST(value AS INTEGER) FROM save_meta WHERE key = 'delta_seq_highwater'), 0)) AS seq`)!.seq);
+  let stmt = deltaSeqStmts.get(db);
+  if (!stmt) {
+    stmt = db.prepare(`SELECT max((SELECT coalesce(max(seq), 0) FROM state_deltas),
+      coalesce((SELECT CAST(value AS INTEGER) FROM save_meta WHERE key = 'delta_seq_highwater'), 0)) AS seq`);
+    deltaSeqStmts.set(db, stmt);
+  }
+  return Number(stmt.get()!.seq);
 }
 const blobLimit = 32 * 1024 * 1024;
 export function packState(state: ReplayState): Uint8Array {
@@ -84,13 +90,37 @@ function readPlayerLife(db: DbReader, entities: SceneRows['entities'], lifeNo?: 
 
 // Replays mutate their state. Cache only the last validated baseline per connection, never the
 // branch or its applied deltas. Comparing the bytes also covers a replaced sandbox baseline.
-const lastBaseline = new WeakMap<DbReader, { bytes: Buffer; json: string }>();
+const lastBaseline = new WeakMap<DbReader, { bytes: Buffer; state: ReplayState }>();
+function cloneReplayState(src: ReplayState): ReplayState {
+  return {
+    clock: { ...src.clock },
+    entities: src.entities.map((e) => ({
+      ...e,
+      state: {
+        ...e.state,
+        items: e.state.items.map((item) => ({ ...item })),
+        ...(e.state.arts ? { arts: e.state.arts.map((art) => ({ ...art })) } : {}),
+        ...(e.state.talents ? { talents: e.state.talents.slice() } : {}),
+        ...(e.state.pastLifeRefs ? { pastLifeRefs: e.state.pastLifeRefs.slice() } : {}),
+        ...(e.state.obsessionHistory ? { obsessionHistory: e.state.obsessionHistory.map((h) => ({ ...h })) } : {}),
+      },
+    })),
+    relations: src.relations.map((r) => ({ ...r })),
+    overlays: src.overlays.slice(),
+    dynamic: src.dynamic.slice(),
+    bonds: src.bonds.map((b) => ({ ...b })),
+    flags: { ...src.flags },
+    ...(src.commitments ? { commitments: src.commitments.map((c) => ({ ...c })) } : {}),
+    ...(src.scene ? { scene: { ...src.scene, presentNpcIds: src.scene.presentNpcIds.slice(), companions: src.scene.companions.slice() } } : {}),
+    life: { ...src.life, end: src.life.end ? { ...src.life.end } : null },
+  };
+}
 export function baselineForReplay(db: DbReader, blob: unknown): ReplayState {
   const prior = lastBaseline.get(db);
-  if (prior && blob instanceof Uint8Array && prior.bytes.equals(blob)) return JSON.parse(prior.json) as ReplayState;
+  if (prior && blob instanceof Uint8Array && prior.bytes.equals(blob)) return cloneReplayState(prior.state);
   const state = unpackState(blob);
   readPlayerLife(db, state.entities, state.life.no);
-  lastBaseline.set(db, { bytes: Buffer.from(blob as Uint8Array), json: JSON.stringify(state) });
+  lastBaseline.set(db, { bytes: Buffer.from(blob as Uint8Array), state: cloneReplayState(state) });
   return state;
 }
 
@@ -256,10 +286,12 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
       state.overlays = state.overlays.filter(row => row.loreId !== op.loreId);
       break;
     case 'lore.evolve': {
-      const row = state.dynamic.find(({ id }) => id === op.loreId);
-      if (!row) throw new Error('Evolution delta refers to unknown dynamic lore');
-      Object.assign(row, op.patch, { updatedNode: nodeId });
-      if (op.patch.keys) row.keys = op.patch.keys.filter((key) => [...key].length >= 2);
+      const idx = state.dynamic.findIndex(({ id }) => id === op.loreId);
+      if (idx < 0) throw new Error('Evolution delta refers to unknown dynamic lore');
+      const row = state.dynamic[idx]!;
+      const next = Object.assign({ ...row }, op.patch, { updatedNode: nodeId });
+      if (op.patch.keys) next.keys = op.patch.keys.filter((key) => [...key].length >= 2);
+      state.dynamic[idx] = next;
       const actor = entity(state, op.loreId);
       if (op.patch.title && actor?.kind === 'dynamic') actor.name = op.patch.title;
       break;
@@ -302,37 +334,51 @@ export function applyDelta(state: ReplayState, delta: StoredDelta): void {
   }
 }
 
+const stateStmts = new WeakMap<DbReader, Map<string, ReturnType<DbReader['prepare']>>>();
+function stateStmt(db: DbReader, sql: string) {
+  let cache = stateStmts.get(db);
+  if (!cache) { cache = new Map(); stateStmts.set(db, cache); }
+  let stmt = cache.get(sql);
+  if (!stmt) { stmt = db.prepare(sql); cache.set(sql, stmt); }
+  return stmt;
+}
+
 export function replayState(db: DbReader, head: string, path: readonly StoryNode[] = readTreePath(db, head)) {
   if (path.at(-1)?.id !== head) throw new Error('Replay path does not end at the requested head');
   // Baselines are large blobs. Find the branch's most recent baseline by key before
   // loading it. Copying every past compressed save into Node scales with the whole game.
-  const bases = new Set(db.all('SELECT committed_head FROM season_baselines UNION ALL SELECT committed_head FROM sandbox_baselines')
-    .map(({ committed_head }) => committed_head));
+  const bases = new Set(stateStmt(db, 'SELECT committed_head FROM season_baselines UNION ALL SELECT committed_head FROM sandbox_baselines')
+    .all().map(({ committed_head }) => committed_head));
   const start = path.findLastIndex(({ id }) => bases.has(id));
   if (start < 0) throw new Error('Save has no season baseline for this path');
   const baseId = path[start]!.id;
-  const state = baselineForReplay(db, db.get(`SELECT snapshot_gz FROM season_baselines WHERE committed_head = ?1
-    UNION ALL SELECT snapshot_gz FROM sandbox_baselines WHERE committed_head = ?1 LIMIT 1`, baseId)?.snapshot_gz);
+  const state = baselineForReplay(db, stateStmt(db, `SELECT snapshot_gz FROM season_baselines WHERE committed_head = ?1
+    UNION ALL SELECT snapshot_gz FROM sandbox_baselines WHERE committed_head = ?1 LIMIT 1`).get(baseId)?.snapshot_gz);
   // A new baseline is itself a playable head. Online effects can arrive there before its first turn.
   const sameEpoch = path.slice(start);
-  const nodes = new Map(sameEpoch.map((node) => [node.id, node]));
-  const deltas: StoredDelta[] = db.all(`SELECT d.seq, d.node_id, coalesce(m.source, d.source) AS source, d.op, d.payload_json, d.resolved_json, d.created_at
-    FROM state_deltas d LEFT JOIN state_delta_merge_sources m ON m.seq = d.seq
-    WHERE d.season_index = ? AND d.node_id IN (SELECT value FROM json_each(?)) ORDER BY d.seq`,
-  state.clock.seasonIndex, JSON.stringify(sameEpoch.map(({ id }) => id))).map((row) => {
-    const node = nodes.get(String(row.node_id))!;
-    const payload = DeltaOpSchema.parse(JSON.parse(String(row.payload_json)));
-    if (payload.op !== row.op) throw new Error('State delta operation does not match its payload');
-    return {
-      seq: Number(row.seq), nodeId: node.id, userNodeId: node.role === 'narrator' ? node.parentId ?? node.id : node.id,
-      source: SourceSchema.parse(row.source), op: payload, createdAt: String(row.created_at),
-      resolved: row.resolved_json === null ? [] : z.array(Entity).parse(JSON.parse(String(row.resolved_json))),
-    };
-  });
-  for (const delta of deltas) applyDelta(state, delta);
+  let deltas: StoredDelta[] = [];
+  if (stateStmt(db, 'SELECT 1 FROM state_deltas WHERE season_index = ? LIMIT 1').get(state.clock.seasonIndex)) {
+    const nodes = new Map(sameEpoch.map((node) => [node.id, node]));
+    deltas = stateStmt(db, `SELECT d.seq, d.node_id, coalesce(m.source, d.source) AS source, d.op, d.payload_json, d.resolved_json, d.created_at
+      FROM state_deltas d LEFT JOIN state_delta_merge_sources m ON m.seq = d.seq
+      WHERE d.season_index = ? AND d.node_id IN (SELECT value FROM json_each(?)) ORDER BY d.seq`).all(
+    state.clock.seasonIndex, JSON.stringify(sameEpoch.map(({ id }) => id))).map((row) => {
+      const node = nodes.get(String(row.node_id))!;
+      const payload = DeltaOpSchema.parse(JSON.parse(String(row.payload_json)));
+      if (payload.op !== row.op) throw new Error('State delta operation does not match its payload');
+      return {
+        seq: Number(row.seq), nodeId: node.id, userNodeId: node.role === 'narrator' ? node.parentId ?? node.id : node.id,
+        source: SourceSchema.parse(row.source), op: payload, createdAt: String(row.created_at),
+        resolved: row.resolved_json === null ? [] : z.array(Entity).parse(JSON.parse(String(row.resolved_json))),
+      };
+    });
+    for (const delta of deltas) applyDelta(state, delta);
+  }
   // Sealing is deliberately not rolled back when rereading a historical path.
-  const sealed = new Set(db.all('SELECT id FROM immutable_bonds WHERE sealed = 1').map(({ id }) => Number(id)));
-  for (const bond of state.bonds) if (sealed.has(bond.id)) bond.sealed = true;
+  if (state.bonds.length) {
+    const sealed = new Set(stateStmt(db, 'SELECT id FROM immutable_bonds WHERE sealed = 1').all().map(({ id }) => Number(id)));
+    for (const bond of state.bonds) if (sealed.has(bond.id)) bond.sealed = true;
+  }
   return { baseId, state, path, deltas };
 }
 
@@ -343,7 +389,7 @@ type PublicStateRows = Pick<ReplayState, 'clock'> & SceneRows & {
 };
 
 export function readWorldClock(db: DbReader) {
-  const row = db.get('SELECT * FROM world_clock WHERE id = 1');
+  const row = stateStmt(db, 'SELECT * FROM world_clock WHERE id = 1').get();
   if (!row) throw new Error('Save clock is missing');
   return {
     clock: WorldClockSchema.parse({
@@ -376,7 +422,7 @@ export function readMaterializedState(db: DbReader, locationRegion: LocationRegi
   });
 }
 
-export function publicState(state: PublicStateRows, locationRegion: LocationRegion): StateSnapshot {
+export function publicState(state: PublicStateRows, locationRegion: LocationRegion, validate = true): StateSnapshot {
   const player = state.entities.find(({ id }) => id === 'player')?.state;
   if (!player) throw new Error('Save has no player state');
   const locationId = player.locationId;
@@ -385,13 +431,21 @@ export function publicState(state: PublicStateRows, locationRegion: LocationRegi
   const presentRows = state.entities.filter(({ id }) => present.has(id));
   const npcIds = presentRows.map(({ id, loreId }) => loreId ?? id).sort(compare);
   const { moodNote: _internal, ...visiblePlayer } = player;
-  return StateSnapshotSchema.parse({ clock: { ...state.clock, ...YEAR_FLOW }, player: visiblePlayer,
-    scene: { locationId, npcIds, region: (locationId ? locationRegion(locationId) : undefined) ?? state.life.originRegion,
+  if (visiblePlayer.persona && !Object.keys(visiblePlayer.persona).length) delete visiblePlayer.persona;
+  const snap: StateSnapshot = {
+    clock: { ...state.clock, ...YEAR_FLOW },
+    player: visiblePlayer,
+    scene: {
+      locationId,
+      npcIds,
+      region: (locationId ? locationRegion(locationId) : undefined) ?? state.life.originRegion,
       ...(state.scene?.subLocation !== undefined ? { subLocation: state.scene.subLocation } : {}),
-      ...(companionIds ? { companions: presentRows.filter(({ id }) => companionIds.has(id)).map(({ id, loreId }) => loreId ?? id).sort(compare) } : {}) },
+      ...(companionIds ? { companions: presentRows.filter(({ id }) => companionIds.has(id)).map(({ id, loreId }) => loreId ?? id).sort(compare) } : {}),
+    },
     relations: [...state.relations].sort((x, y) => compare(x.a, y.a) || compare(x.b, y.b))
       .map(({ a, b, stage }) => ({ a, b, stage })),
-  });
+  };
+  return validate ? StateSnapshotSchema.parse(snap) : snap;
 }
 
 export function stateLore(state: ReplayState): SaveLore {

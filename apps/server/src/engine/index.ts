@@ -159,7 +159,68 @@ export function createEngine(options: EngineOptions = {}) {
     if (isolated.has(id)) throw new EngineError('save_uninitialized','存档无法读取或升级。',422);
     return openReadonlyDb(filename(id));
   };
-  const lens=createLens(readSave,master,loreSafety,z1Core,()=>currentBudget('narrator'));
+  function resolveSaveStoryContext(saveId: string, previewInput = '') {
+    const writer = store(saveId);
+    const { snap, lore } = writer.snapshot();
+    const actorIds = [...new Set([
+      ...snap.state.scene.npcIds,
+      ...snap.state.scene.npcIds.map((id) => snap.npcMeta?.[id]?.entityId ?? id),
+    ])];
+    const evidence = writer.frontEvidence(snap, actorIds);
+    const activeCrisisItems = evidence.activeCrises ?? [];
+    const activeCrisisIds = [...new Set([
+      ...(snap.activeEventIds ?? []),
+      ...activeCrisisItems.map(({ templateId }) => templateId),
+    ])];
+    const catalogById = new Map(crisisCatalog().map((item) => [item.id, item]));
+    const activeCrisisRefs = [
+      ...activeCrisisItems.flatMap(({ villainNpcIds, factionIds }) => [...villainNpcIds, ...factionIds]),
+      ...activeCrisisIds.flatMap((id) => {
+        const template = catalogById.get(id);
+        return template ? [...template.villainNpcIds, ...template.factionIds] : [];
+      }),
+    ];
+    const activeFortuneRefs = (evidence.fortune ?? [])
+      .filter(({ status }) => status === 'active')
+      .map(({ sourceRef }) => sourceRef);
+    const view = refreshLore().view(lore);
+    const inputMatchedIds = previewInput.trim()
+      ? view.scan(previewInput).flatMap(({ id }) => {
+          const entry = view.get(id);
+          return entry && entry.status === 'canon' && (entry.profiles === '*' || entry.profiles.split(',').includes('narrator')) ? [id] : [];
+        })
+      : [];
+    const recentLoreIds = [...new Set([
+      ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
+      ...('playerFactionId' in snap && typeof snap.playerFactionId === 'string' ? [snap.playerFactionId] : []),
+      ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
+      ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
+      ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
+        .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
+      ...inputMatchedIds,
+    ])];
+    const index = storyArcState().index;
+    const { spines, boostEntryIds } = resolveActiveStorySpines(index, {
+      region: snap.state.scene.region,
+      activeCrisisIds,
+      activeFortuneRefs,
+      actorIds,
+      recentLoreIds,
+    });
+    const arcSourceIds = [...new Set([...activeFortuneRefs, ...activeCrisisRefs, ...boostEntryIds])];
+    if (!spines.length) return { spines: [] as ActiveStorySpine[], arcSourceIds };
+    const fullSnap = { ...snap, loreRevision: view.revision };
+    const lockedRefIds = [...new Set(spines.flatMap(({ arcId }) => {
+      const arc = index.byId.get(arcId);
+      return arc ? [...arc.keyNpcIds, ...arc.factionIds, ...(arc.secretRealmIds ?? []), ...arc.acts.flatMap((act) => act.entryIds)] : [];
+    }))].filter((id) => {
+      const entry = view.get(id);
+      return entry?.has_secret && entry.status === 'canon' && !view.secretUnlocked(id, fullSnap, 'narrator');
+    });
+    const guard = replayLeakGuard(world, lockedRefIds);
+    return { spines: sanitizeBriefSpines(spines, guard.strip), arcSourceIds };
+  }
+  const lens=createLens(readSave,master,loreSafety,z1Core,()=>currentBudget('narrator'),resolveSaveStoryContext);
   const codex = createCodexReader(readSave, master, view => {
     const safety = loreSafety();
     return {
@@ -794,7 +855,7 @@ export function createEngine(options: EngineOptions = {}) {
     const rerankerService = router.serviceSettings?.().reranker;
     const vectorTimeoutMs = typeof options.vectorTimeoutMs === 'function' ? options.vectorTimeoutMs() : options.vectorTimeoutMs;
     const rerankTimeoutMs = typeof options.rerankTimeoutMs === 'function' ? options.rerankTimeoutMs() : options.rerankTimeoutMs;
-    return { lore: refreshLore().view(saveLore), cleaner, z1Core, profileTemplates: profiles, measure,
+    return { lore: refreshLore().view(saveLore), cleaner, z1Core, profileTemplates: profiles, measure, trustedSnapshot: true,
       ...(modelBudget ? { modelBudget } : {}),
       ...(context || rerankerService || vectorTimeoutMs !== undefined || rerankTimeoutMs !== undefined ? { activation: {
         ...(context ? activationTuning(context) : {}),
@@ -883,8 +944,9 @@ export function createEngine(options: EngineOptions = {}) {
     }
   }
   const turns = createTurns({ store, clock, cleaner, measure, acquire, report:options.report, extract: extractSelected, sceneChanged: (id) => tasks.wake(id),
-    capture:(saveId,id,frame)=>lens.remember(saveId,id,{messages:frame.messages,pack:frame.pack,
-      stateBodyEnd:frame.stateBodyEnd,budget:frame.inspector.budget}),
+    capture:(saveId,id,frame,storySpines)=>lens.remember(saveId,id,{messages:frame.messages,pack:frame.pack,
+      stateBodyEnd:frame.stateBodyEnd,budget:frame.inspector.budget,candidates:frame.inspector.candidates,
+      ...(storySpines?.length?{storySpines}:{})}),
     track: (saveId, turnId, userId) => { turnOwners.set(turnId, saveId); nodeOwners.set(userId, saveId); },
     trackNode: (saveId, nodeId) => { nodeOwners.set(nodeId, saveId); },
     prepare, model, seed: turnSeed, classify: classifyIntent, attemptGate, dice: rollGate,
@@ -1243,50 +1305,7 @@ export function createEngine(options: EngineOptions = {}) {
         && (!checked.scope || arc.scope === checked.scope));
       return structuredClone({ ...catalog, arcs });
     },
-    activeStorySpines(saveId: string): ActiveStorySpine[] {
-      const writer = store(saveId);
-      const { snap, lore } = writer.snapshot();
-      const actorIds = [...new Set([
-        ...snap.state.scene.npcIds,
-        ...snap.state.scene.npcIds.map((id) => snap.npcMeta?.[id]?.entityId ?? id),
-      ])];
-      const evidence = writer.frontEvidence(snap, actorIds);
-      const activeCrisisIds = [...new Set([
-        ...(snap.activeEventIds ?? []),
-        ...(evidence.activeCrises ?? []).map(({ templateId }) => templateId),
-      ])];
-      const activeFortuneRefs = (evidence.fortune ?? [])
-        .filter(({ status }) => status === 'active')
-        .map(({ sourceRef }) => sourceRef);
-      const recentLoreIds = [...new Set([
-        ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
-        ...('playerFactionId' in snap && typeof snap.playerFactionId === 'string' ? [snap.playerFactionId] : []),
-        ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
-        ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
-        ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
-          .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
-      ])];
-      const index = storyArcState().index;
-      const { spines } = resolveActiveStorySpines(index, {
-        region: snap.state.scene.region,
-        activeCrisisIds,
-        activeFortuneRefs,
-        actorIds,
-        recentLoreIds,
-      });
-      if (!spines.length) return [];
-      const view = refreshLore().view(lore);
-      const fullSnap = { ...snap, loreRevision: view.revision };
-      const lockedRefIds = [...new Set(spines.flatMap(({ arcId }) => {
-        const arc = index.byId.get(arcId);
-        return arc ? [...arc.keyNpcIds, ...arc.factionIds, ...(arc.secretRealmIds ?? []), ...arc.acts.flatMap((act) => act.entryIds)] : [];
-      }))].filter((id) => {
-        const entry = view.get(id);
-        return entry?.has_secret && entry.status === 'canon' && !view.secretUnlocked(id, fullSnap, 'narrator');
-      });
-      const guard = replayLeakGuard(world, lockedRefIds);
-      return sanitizeBriefSpines(spines, guard.strip);
-    },
+    activeStorySpines: (saveId: string): ActiveStorySpine[] => resolveSaveStoryContext(saveId).spines,
     listCrises: (id: string) => store(id).crises(),
     drawCrisis: (id: string, body: CrisisDraw) => exclusive(id, () => store(id).drawCrisis(body)),
     patchCrisis: (id: string, key: string, patch: CrisisPatch) => exclusive(id, () => store(id).patchCrisis(key, patch)),

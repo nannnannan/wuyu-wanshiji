@@ -52,6 +52,7 @@ export function compileTextCleaning(rules: unknown) {
   return {
     prompt: (text: string, value: number) => run(text, 'prompt', value),
     promptStable: (text: string, fromDepth: number) => {
+      if (cutoffs.every((point) => point <= fromDepth)) return true;
       const baseline = run(text, 'prompt', fromDepth);
       return cutoffs.every((point) => point <= fromDepth || run(text, 'prompt', point) === baseline);
     },

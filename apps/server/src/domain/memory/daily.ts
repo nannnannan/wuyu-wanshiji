@@ -2,23 +2,41 @@ import {
   OFFSTAGE_LABEL, activeSummary, previewEntries, rankDays, ContextPreferencesSchema, DailySummarySchema, DEFAULT_CONTEXT_PREFERENCES, DeltaOpSchema, realmLabel, yearAtSeason,
 } from '@wuyu/shared';
 import type { SummaryGranularity, ContextPreferences, DailySummary, DailySummaryQuery, ManagedContext, SaveCrisis, SummaryLine, WorldClock } from '@wuyu/shared';
-import type { DbReader, DbRow } from '../../infra/db/read/index.ts';
+import type { DbReader, DbRow, ReadonlyStatement } from '../../infra/db/read/index.ts';
 import type { StoryNode } from '../tree/index.ts';
 
 import { safeMemoryLine } from './archive.ts';
 import { ineligibleMemoryNodes, isMemoryEligibleNode } from './eligibility.ts';
 export { activeSummary };
 
+const dailyStmts = new WeakMap<DbReader, Map<string, ReadonlyStatement>>();
+function dailyStmt(db: DbReader, sql: string): ReadonlyStatement {
+  let cache = dailyStmts.get(db);
+  if (!cache) { cache = new Map(); dailyStmts.set(db, cache); }
+  let s = cache.get(sql);
+  if (!s) { s = db.prepare(sql); cache.set(sql, s); }
+  return s;
+}
+
+const prefCache = new WeakMap<DbReader, Map<string, { raw: string; value: ContextPreferences }>>();
+
 export function preferences(db: DbReader, saveId: string): ContextPreferences {
-  const row = db.get('SELECT preferences_json FROM context_preferences WHERE save_id=?', saveId);
+  const row = dailyStmt(db, 'SELECT preferences_json FROM context_preferences WHERE save_id=?').get(saveId);
   if (!row) return { ...DEFAULT_CONTEXT_PREFERENCES };
-  const { windowPolicy, ...stored } = JSON.parse(String(row.preferences_json));
-  const prefs = ContextPreferencesSchema.parse(stored);
+  const raw = String(row.preferences_json);
+  let bySave = prefCache.get(db);
+  if (!bySave) { bySave = new Map(); prefCache.set(db, bySave); }
+  const cached = bySave.get(saveId);
+  if (cached && cached.raw === raw) return { ...cached.value };
+  const { windowPolicy, ...stored } = JSON.parse(raw);
+  const parsed = ContextPreferencesSchema.parse(stored);
   // Old saves serialized these defaults along with unrelated preset changes. Keep explicit choices on subsequent writes.
-  if (windowPolicy === undefined && prefs.dailySummaryBudget === 1200 && prefs.maxDailySummaries === 4
-    && [400, 480].includes(prefs.crisisBudget)) return { ...DEFAULT_CONTEXT_PREFERENCES,
-      dailySummariesEnabled: prefs.dailySummariesEnabled, autoSummaries: prefs.autoSummaries, summaryMode: prefs.summaryMode };
-  return prefs;
+  const prefs = windowPolicy === undefined && parsed.dailySummaryBudget === 1200 && parsed.maxDailySummaries === 4
+    && [400, 480].includes(parsed.crisisBudget)
+    ? { ...DEFAULT_CONTEXT_PREFERENCES, dailySummariesEnabled: parsed.dailySummariesEnabled, autoSummaries: parsed.autoSummaries, summaryMode: parsed.summaryMode }
+    : parsed;
+  bySave.set(saveId, { raw, value: prefs });
+  return { ...prefs };
 }
 export function summaryFromRow(r: DbRow): DailySummary {
   return DailySummarySchema.parse({
@@ -36,9 +54,9 @@ export function summaryFromRow(r: DbRow): DailySummary {
   });
 }
 
-function byBranch(rows: DbRow[], path: readonly StoryNode[]) {
+function byBranch(rows: DbRow[], path: readonly StoryNode[], existingPositions?: ReadonlyMap<string, number>) {
   if (!rows.length) return [];
-  const positions = new Map(path.map((node, i) => [node.id, i]));
+  const positions = existingPositions ?? new Map(path.map((node, i) => [node.id, i]));
   const latest = new Map<string, DbRow>();
   for (const r of rows) {
     const index = positions.get(String(r.branch_id));
@@ -50,21 +68,24 @@ function byBranch(rows: DbRow[], path: readonly StoryNode[]) {
   return [...latest.values()].filter((r) => !r.deleted);
 }
 
-export function summaryLines(db: DbReader, saveId: string, path: readonly StoryNode[], prefs: ContextPreferences): SummaryLine[] {
+export function summaryLines(db: DbReader, saveId: string, path: readonly StoryNode[], prefs: ContextPreferences,
+  positions?: ReadonlyMap<string, number>): SummaryLine[] {
   if (!prefs.dailySummariesEnabled || !prefs.maxDailySummaries || !prefs.dailySummaryBudget) return [];
   // Resolve branch tombstones before applying visibility or ranking. Only load the selected bodies.
-  const rows = db.all(`SELECT id,branch_id,real_day_key,game_year,deleted,archived,pinned,included_in_context,priority,updated_at,stale
-    FROM daily_summaries WHERE save_id=?`, saveId);
+  const rows = dailyStmt(db, `SELECT id,branch_id,real_day_key,game_year,deleted,archived,pinned,included_in_context,priority,updated_at,stale
+    FROM daily_summaries WHERE save_id=?`).all(saveId);
   if (!rows.length) return [];
-  const ranked = byBranch(rows, path).filter(r => !r.archived && r.included_in_context && !r.stale)
+  const ranked = byBranch(rows, path, positions).filter(r => !r.archived && r.included_in_context && !r.stale)
     .map(r => ({ id: String(r.id), pinned: !!r.pinned, priority: Number(r.priority), realDayKey: String(r.real_day_key),
       gameYear: Number(r.game_year), updatedAt: String(r.updated_at) })).sort(rankDays);
+  if (!ranked.length) return [];
   const selected: SummaryLine[] = [];
   const hidden = new Set(path.filter(n => n.hidden).map(n => n.id));
+  const detailStmt = dailyStmt(db, `SELECT title,summary_text,content_revision,source_fingerprint,edited_by_user,source_node_ids_json
+    FROM daily_summaries WHERE id=?`);
   for (const candidate of ranked) {
     // Large evidence and pending manuscripts belong in the archive, not the prompt hot path.
-    const row = db.get(`SELECT title,summary_text,content_revision,source_fingerprint,edited_by_user,source_node_ids_json
-      FROM daily_summaries WHERE id=?`, candidate.id)!;
+    const row = detailStmt.get(candidate.id)!;
     const day: SummaryLine = { ...candidate, archived: false, includedInContext: true,
       title: String(row.title), summaryText: String(row.summary_text), editedByUser: !!row.edited_by_user,
       contentRevision: Number(row.content_revision), sourceFingerprint: String(row.source_fingerprint),

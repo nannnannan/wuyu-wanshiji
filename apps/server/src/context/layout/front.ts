@@ -553,14 +553,32 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     }, { onViolation: note });
     return checked?.text ? clean(checked.text, 1) : '';
   };
-  const stateFor = (full: string | undefined, lean = false, spineChars = lean ? 220 : 420) => injection('state', clean([stateText.trimEnd(), background,
-    '【本轮导演简报】', moved ? '地点已有裁定移转。以下氛围与人物意图属于移转前场景，不让原地人物自动跟随。' : '',
-    brief.ambience ? '此地此景：' + JSON.stringify({ ...brief.ambience, rumors: undefined, offstage: undefined }) : '',
-    brief.verdict?.guidance ? '天道接梗：' + brief.verdict.guidance : '',
-    ...actorText(full,lean),
-    ...brief.arcClues.map(({ clue }) => '未明线索：' + clue),
-    storySpineBlock(spineChars),
-  ].filter(Boolean).join('\n'), 1));
+  const actorCache = new Map<string, readonly string[]>();
+  const baseStateCache = new Map<string, string>();
+  const baseStateFor = (full: string | undefined, lean = false): string => {
+    const key = (full ?? '') + '|' + Number(lean);
+    const hit = baseStateCache.get(key);
+    if (hit !== undefined) return hit;
+    let actors = actorCache.get(key);
+    if (!actors) {
+      actors = actorText(full, lean);
+      actorCache.set(key, actors);
+    }
+    const base = [stateText.trimEnd(), background,
+      '【本轮导演简报】', moved ? '地点已有裁定移转。以下氛围与人物意图属于移转前场景，不让原地人物自动跟随。' : '',
+      brief.ambience ? '此地此景：' + JSON.stringify({ ...brief.ambience, rumors: undefined, offstage: undefined }) : '',
+      brief.verdict?.guidance ? '天道接梗：' + brief.verdict.guidance : '',
+      ...actors,
+      ...brief.arcClues.map(({ clue }) => '未明线索：' + clue),
+    ].filter(Boolean).join('\n');
+    baseStateCache.set(key, base);
+    return base;
+  };
+  const stateFor = (full: string | undefined, lean = false, spineChars = lean ? 220 : 420) => {
+    const base = baseStateFor(full, lean);
+    const spine = storySpineBlock(spineChars);
+    return injection('state', clean(spine ? base + '\n' + spine : base, 1));
+  };
   const config = snap.preset ?? DEFAULT_NARRATIVE_PRESET;
   const tailFor = (preset: typeof config) => clean('【尾置指令】\n' + presetTail({preset}));
   const tail = injection('tail',tailFor(config));
@@ -588,18 +606,31 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     }
   }
   type TurnLine = Extract<CanonicalMessage, { kind: 'turn' }>;
+  type TurnDraft = { lines: TurnLine[]; cost: number; anchor: boolean };
   const history: TurnLine[][] = [];
   const costOf = (lines: TurnLine[]) => lines.reduce((sum, item) => sum + estimate(item.text), 0);
-  let depth = 0;
-  const drafts = turns.toReversed().map((turn, offset) => {
+  const depthBefore = new Array<number>(turns.length);
+  for (let offset = 0, acc = 0; offset < turns.length; offset++) {
+    depthBefore[offset] = acc;
+    acc += turns[turns.length - 1 - offset]!.nodes.length;
+  }
+  const draftCache = new Array<TurnDraft | undefined>(turns.length);
+  const getDraft = (offset: number): TurnDraft => {
+    const existing = draftCache[offset];
+    if (existing) return existing;
+    const turnIdx = turns.length - 1 - offset;
+    const turn = turns[turnIdx]!;
+    const baseDepth = depthBefore[offset]!;
     const lines = turn.nodes.map((node, index): TurnLine => {
-      const distance = depth + turn.nodes.length - index;
+      const distance = baseDepth + turn.nodes.length - index;
       return { kind: 'turn', role: node.role === 'user' ? 'user' : 'assistant', nodeId: node.id, text: clean(node.contentCanon, distance) };
     });
-    depth += lines.length;
-    return { lines, cost: costOf(lines), anchor: turns.length - 1 - offset === stableEnd };
-  });
-  const floorCost = drafts.slice(0, floor).reduce((sum, draft) => sum + draft.cost, 0);
+    const built: TurnDraft = { lines, cost: costOf(lines), anchor: turnIdx === stableEnd };
+    draftCache[offset] = built;
+    return built;
+  };
+  let floorCost = 0;
+  for (let i = 0; i < Math.min(floor, turns.length); i++) floorCost += getDraft(i).cost;
   const fixedFor = (state: CanonicalMessage) => prefix.Z1.text + prefix.Z2.text + state.text + tail.text + (hint?.text ?? '');
   let leanApplied = false;
   let activeSpineCap = 420;
@@ -678,11 +709,12 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const firstPoint = [...original][0] ?? '';
   const room = Math.max(0, limit - estimate(actualFixed + firstPoint));
   let reserve = 0;
-  for (const draft of drafts.slice(0,floor)) {
+  for (let i = 0; i < Math.min(floor, turns.length); i++) {
+    const draft = getDraft(i);
     if (reserve + draft.cost > room) break;
     reserve += draft.cost;
   }
-  const latest = drafts[0];
+  const latest = turns.length > 0 ? getDraft(0) : undefined;
   if (!reserve && latest) {
     const question = estimate(latest.lines.find(line => line.role==='user')?.text ?? '');
     reserve = Math.min(latest.cost,question + 160,room);
@@ -708,8 +740,8 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   const historyLimit = Math.max(reserve, limit - spent - (required - reserve));
   let historyCost = 0;
   function takeHistory(end: number) {
-    while (!historyClipped && history.length < Math.min(end, drafts.length)) {
-      const { lines, cost, anchor } = drafts[history.length]!;
+    while (!historyClipped && history.length < Math.min(end, turns.length)) {
+      const { lines, cost, anchor } = getDraft(history.length);
       if (historyCost + cost > historyLimit) {
         if (!history.length) {
           const pair = lastExchange(lines, limit - spent, estimate);
@@ -727,7 +759,7 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
       spent += cost;
     }
   }
-  takeHistory(drafts.length);
+  takeHistory(turns.length);
   history.reverse();
   // Pay the model for the entire data fence. The player's quota counts only the enclosed material.
   const stateBodyEnd=state.text.length;

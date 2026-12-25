@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   ActiveStorySpineSchema,
   CrisisTemplateSchema,
+  LensViewSchema,
   NarratorBriefSchema,
   StoryArcActSchema,
   StoryArcCatalogSchema,
@@ -12,6 +13,7 @@ import {
 } from '../packages/shared/src/index.ts';
 import { WORKSPACE_ROOT } from '../apps/server/src/infra/paths/index.ts';
 import type { NarratorBrief, StoryArcCatalog } from '../packages/shared/src/index.ts';
+import { projectLens } from '../apps/server/src/engine/prompt-lens.ts';
 import { createApp } from '../apps/server/src/api/index.ts';
 import { activate } from '../apps/server/src/context/activate/index.ts';
 import { assembleFrontLayout, frontScenePrefix } from '../apps/server/src/context/layout/index.ts';
@@ -692,11 +694,55 @@ describe('V5.0 · Story-Arc Spine & Causal Continuity Engine', () => {
         expect(narratorCall.text).not.toContain(lockedSecretBody);
         expect(narratorCall.text).not.toContain('secretHint');
         expect(narratorCall.text).not.toContain('——');
+
+        // Verify PromptLens (recorded + preview) exposes public spine and storyTrace without leaking private cues
+        const narratorHead = engine.getSave(saveId).activeHead!;
+        const lensView = LensViewSchema.parse(engine.promptLens(saveId, narratorHead));
+        const spineBlock = lensView.blocks.find((b) => b.title === '当前因果主线与势局脉络');
+        expect(spineBlock?.group).toBe('lore');
+        expect(spineBlock?.text).toContain('《白旗空船与青莲血契》');
+        expect(lensView.blocks.some((b) => b.title === '本轮导演简报' && b.group === 'protected' && b.text === undefined)).toBe(true);
+        expect(lensView.storyTrace?.spines).toHaveLength(1);
+        expect(lensView.storyTrace?.spines[0]).toMatchObject({ arcId: 'arc.dongcang.01_grain_debt', currentPhase: 'climax' });
+        expect(lensView.storyTrace?.arcSources.map((s) => s.id)).toEqual(
+          expect.arrayContaining(['npc.dongcang.qi_zhuying', 'sect.dongcang.youyue_darkpeak_oath_court']),
+        );
+        expect(JSON.stringify(lensView)).not.toContain(secretWatchword);
+        expect(JSON.stringify(lensView)).not.toContain(lockedSecretBody);
+        expect(lensView.blocks.filter((b) => b.text).map((b) => b.text).join('\n')).not.toMatch(/在场人物意图|未明线索/u);
+
+        const previewView = LensViewSchema.parse(engine.previewLens(saveId, { input: '查看运河埠。' }));
+        expect(previewView.storyTrace?.spines[0]?.arcId).toBe('arc.dongcang.01_grain_debt');
+        expect(previewView.storyTrace?.arcSources.some((s) => s.id === 'npc.dongcang.qi_zhuying')).toBe(true);
+        expect(JSON.stringify(previewView)).not.toContain(secretWatchword);
+
+        const httpLens = await app.request('/api/saves/' + encodeURIComponent(saveId) + '/lens?nodeId=' + encodeURIComponent(narratorHead));
+        expect(httpLens.status).toBe(200);
+        expect(LensViewSchema.parse(await httpLens.json())).toEqual(lensView);
+
+        // Verify persisted frozen mode after reopening engine preserves exact blocks and storyTrace
+        engine.close();
+        const reopened = createEngine({
+          dataDirectory: tmp.path,
+          worldFile,
+          clock,
+          timeZone: 'Asia/Shanghai',
+          storyArcs: poisonedCatalog,
+          router,
+        });
+        try {
+          const frozenLens = LensViewSchema.parse(reopened.promptLens(saveId, narratorHead));
+          expect(frozenLens.mode).toBe('frozen');
+          expect(frozenLens.blocks).toEqual(lensView.blocks);
+          expect(frozenLens.storyTrace).toEqual(lensView.storyTrace);
+        } finally {
+          reopened.close();
+        }
       } finally {
         worldRead.close();
       }
     } finally {
-      engine.close();
+      try { engine.close(); } catch { /* already closed above */ }
       tmp.cleanup();
     }
   });
@@ -875,6 +921,33 @@ describe('V5.0 · Story-Arc Spine & Causal Continuity Engine', () => {
     } finally {
       tmp.cleanup();
     }
+  });
+
+  it('projectLens exposes clean public story-spine block while preserving total chars and masking watchword leaks', () => {
+    const cleanSpine = '【当前因果主线与势局脉络】\n- 《白旗空船与青莲血契》（第3幕·劫难高潮）：运河封闸逼租。';
+    const state = '当前状态\n【本轮导演简报】\n在场人物意图：暗中试探。\n未明线索：南港契纸。\n' + cleanSpine;
+    const messages = [
+      { kind: 'system' as const, zone: 'Z1' as const, text: '总纲' },
+      { kind: 'injection' as const, label: 'state' as const, depth: 1 as const, text: state + '\n回忆：旧船。' },
+      { kind: 'turn' as const, role: 'user' as const, nodeId: 'u1', text: '去渡口。' },
+    ];
+    const safety = { guard: createLeakGuard([{ loreId: 'sec', term: '秘藏血契真名' }]) };
+    const blocks = projectLens({ messages, stateBodyEnd: state.length }, new Set(['u1']), 'u1', safety);
+    expect(blocks.reduce((n, b) => n + b.chars, 0)).toBe(messages.reduce((n, m) => n + [...m.text].length, 0));
+    expect(blocks.find((b) => b.title === '当前因果主线与势局脉络')?.text).toBe(cleanSpine);
+    expect(blocks.find((b) => b.title === '本轮导演简报')?.group).toBe('protected');
+    expect(JSON.stringify(blocks)).not.toMatch(/暗中试探|南港契纸/u);
+
+    // Fail-closed if a secret watchword appears in the spine section
+    const leakedState = '当前状态\n【本轮导演简报】\n在场人物意图：试探。\n【当前因果主线与势局脉络】\n含秘藏血契真名。';
+    const maskedBlocks = projectLens(
+      { messages: [{ kind: 'injection', label: 'state', depth: 1, text: leakedState }], stateBodyEnd: leakedState.length },
+      new Set(),
+      undefined,
+      safety,
+    );
+    expect(maskedBlocks.some((b) => b.title === '当前因果主线与势局脉络')).toBe(false);
+    expect(JSON.stringify(maskedBlocks)).not.toContain('秘藏血契真名');
   });
 });
 

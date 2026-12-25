@@ -9,20 +9,55 @@ export interface TextCounts {
   other: number;
 }
 
+const largeCountCache: [string, TextCounts][] = [];
+
 export function countText(text: string): TextCounts {
-  const counts = { han: 0, latin: 0, whitespace: 0, other: 0 };
-  for (const char of text) {
-    if (han.test(char)) counts.han++;
-    else if (latin.test(char)) counts.latin++;
-    else if (whitespace.test(char)) counts.whitespace++;
-    else counts.other++;
+  if (text.length >= 4096) {
+    for (let i = 0; i < largeCountCache.length; i++) {
+      if (largeCountCache[i]![0] === text) return { ...largeCountCache[i]![1] };
+    }
   }
-  return counts;
+  let h = 0, l = 0, w = 0, o = 0;
+  const len = text.length;
+  for (let i = 0; i < len; i++) {
+    const c = text.charCodeAt(i);
+    if (c >= 0x4E00 && c <= 0x9FFF) { h++; continue; }
+    if (c < 128) {
+      if ((c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57)) l++;
+      else if (c === 32 || (c >= 9 && c <= 13)) w++;
+      else o++;
+      continue;
+    }
+    if (c >= 0x3400 && c <= 0x4DBF) { h++; continue; }
+    let ch: string;
+    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < len) {
+      const c2 = text.charCodeAt(i + 1);
+      if (c2 >= 0xDC00 && c2 <= 0xDFFF) { ch = text.slice(i, i + 2); i++; }
+      else ch = text[i]!;
+    } else ch = text[i]!;
+    if (han.test(ch)) h++;
+    else if (latin.test(ch)) l++;
+    else if (whitespace.test(ch)) w++;
+    else o++;
+  }
+  const res = { han: h, latin: l, whitespace: w, other: o };
+  if (len >= 4096) {
+    if (largeCountCache.length >= 8) largeCountCache.shift();
+    largeCountCache.push([text, res]);
+  }
+  return { ...res };
 }
 
 function estimateRaw(text: string): number {
   const counts = countText(text);
   return counts.han + (counts.latin + counts.whitespace) / 4 + counts.other;
+}
+
+export function countCodePoints(text: string): number {
+  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) return text.length;
+  let count = 0;
+  for (const _char of text) count++;
+  return count;
 }
 
 export function estimateTokens(text: string, factor = 1): number {

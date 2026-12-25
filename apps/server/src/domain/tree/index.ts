@@ -1,6 +1,15 @@
 import { TreeNodeSchema } from '@wuyu/shared';
 import type { PathNode, TreeNode, TreeQuery, TreeSlice, TurnActivation } from '@wuyu/shared';
-import type { DbReader, DbRow } from '../../infra/db/read/index.ts';
+import type { DbReader, DbRow, ReadonlyStatement } from '../../infra/db/read/index.ts';
+
+const treeStmts = new WeakMap<DbReader, Map<string, ReadonlyStatement>>();
+function treeStmt(db: DbReader, sql: string): ReadonlyStatement {
+  let cache = treeStmts.get(db);
+  if (!cache) { cache = new Map(); treeStmts.set(db, cache); }
+  let stmt = cache.get(sql);
+  if (!stmt) { stmt = db.prepare(sql); cache.set(sql, stmt); }
+  return stmt;
+}
 
 export interface StoryNode extends TreeNode {
   contentRaw: string;
@@ -21,7 +30,7 @@ const baseColumns = `n.id, n.parent_id AS parentId, n.role, n.speaker, n.season_
   n.day_in_season AS dayInSeason, n.shichen`;
 const modern = new WeakSet<DbReader>();
 function columns(db: DbReader) {
-  const version = modern.has(db) ? 9 : Number(db.get('PRAGMA user_version')?.user_version);
+  const version = modern.has(db) ? 9 : Number(treeStmt(db, 'PRAGMA user_version').get()?.user_version);
   if (version < 8) return baseColumns + ', NULL AS sceneSeason, 1 AS contentRevision, NULL AS businessDay';
   const v8 = baseColumns + ', n.scene_season AS sceneSeason, n.content_revision AS contentRevision, n.business_day AS businessDay';
   if (version < 9) return v8;
@@ -46,12 +55,12 @@ function mapNode(row: DbRow): StoryNode {
 }
 
 export function readNode(db: DbReader, id: string): StoryNode | undefined {
-  const row = db.get('SELECT ' + columns(db) + " FROM nodes n WHERE n.id = ? AND n.taint IS NOT 'sandbox_retired'", id);
+  const row = treeStmt(db, 'SELECT ' + columns(db) + " FROM nodes n WHERE n.id = ? AND n.taint IS NOT 'sandbox_retired'").get(id);
   return row ? mapNode(row) : undefined;
 }
 
 export function activeHead(db: DbReader): string | null {
-  const id = db.get('SELECT node_id FROM heads WHERE is_active = 1')?.node_id;
+  const id = treeStmt(db, 'SELECT node_id FROM heads WHERE is_active = 1').get()?.node_id;
   return typeof id === 'string' ? id : null;
 }
 
@@ -98,11 +107,18 @@ export function promptPath(path: readonly StoryNode[], currentUserNodeId?: strin
 
 export function readActivations(db: DbReader, path: readonly StoryNode[]): TurnActivation[] {
   if (path.length === 0) return [];
-  const ids = JSON.stringify(path.filter(({ role }) => role === 'narrator').map(({ id }) => id));
-  return db.all(`SELECT r.user_node, r.output_node, a.lore_id, a.granularity, n.season_index
-    FROM turn_activations a JOIN turn_runs r ON r.id = a.turn_id JOIN nodes n ON n.id = r.output_node
-    WHERE r.status = 'done' AND r.output_node IN (SELECT value FROM json_each(?))
-    ORDER BY a.lore_id, r.user_node, r.output_node`, ids).map((row) => ({
+  const narratorIds = path.filter(({ role }) => role === 'narrator').map(({ id }) => id);
+  if (narratorIds.length === 0) return [];
+  const rows = narratorIds.length === 1
+    ? treeStmt(db, `SELECT r.user_node, r.output_node, a.lore_id, a.granularity, n.season_index
+        FROM turn_activations a JOIN turn_runs r ON r.id = a.turn_id JOIN nodes n ON n.id = r.output_node
+        WHERE r.status = 'done' AND r.output_node = ?
+        ORDER BY a.lore_id, r.user_node, r.output_node`).all(narratorIds[0]!)
+    : treeStmt(db, `SELECT r.user_node, r.output_node, a.lore_id, a.granularity, n.season_index
+        FROM turn_activations a JOIN turn_runs r ON r.id = a.turn_id JOIN nodes n ON n.id = r.output_node
+        WHERE r.status = 'done' AND r.output_node IN (SELECT value FROM json_each(?))
+        ORDER BY a.lore_id, r.user_node, r.output_node`).all(JSON.stringify(narratorIds));
+  return rows.map((row) => ({
     userNodeId: String(row.user_node), outputNodeId: String(row.output_node), loreId: String(row.lore_id),
     granularity: Number(row.granularity) as TurnActivation['granularity'], seasonIndex: Number(row.season_index),
   }));

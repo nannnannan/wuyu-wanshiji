@@ -8,12 +8,19 @@ export function activePath(snap: ReadSnapshot): readonly PathNode[] {
       summary: null, seasonIndex: snap.state.clock.seasonIndex,
     }] : []);
   }
-  if (snap.path.length && snap.path.at(-1)?.id !== snap.headNodeId) throw new Error('Snapshot path does not end at the requested head');
-  if (new Set(snap.path.map(({ id }) => id)).size !== snap.path.length) throw new Error('Snapshot path has duplicate nodes');
-  if (!snap.currentUserNodeId) return snap.path;
-  const current = snap.path.findIndex(({ id }) => id === snap.currentUserNodeId);
-  if (snap.path[current]?.role !== 'user') throw new Error('Current user node is not on the snapshot path');
-  return snap.path.slice(0, current);
+  const nodes = snap.path;
+  if (nodes.length && nodes.at(-1)?.id !== snap.headNodeId) throw new Error('Snapshot path does not end at the requested head');
+  const seen = new Set<string>();
+  let current = -1;
+  for (let i = 0; i < nodes.length; i++) {
+    const id = nodes[i]!.id;
+    if (seen.has(id)) throw new Error('Snapshot path has duplicate nodes');
+    seen.add(id);
+    if (snap.currentUserNodeId && id === snap.currentUserNodeId) current = i;
+  }
+  if (!snap.currentUserNodeId) return nodes;
+  if (nodes[current]?.role !== 'user') throw new Error('Current user node is not on the snapshot path');
+  return nodes.slice(0, current);
 }
 
 export const currentInput = (req: ContextRequest, snap: ReadSnapshot): string => req.input
@@ -41,21 +48,30 @@ export interface TimingRecord {
 }
 
 export function activeTiming(snap: ReadSnapshot, path: readonly PathNode[]) {
-  const outputNodes = new Map(path.map((node, i) => [node.id, { node, i }]));
+  const nodeIndices = new Map<string, number>();
   let completed = 0;
   const userTurns = new Map<string, number>();
-  for (const node of path) if (node.role === 'user') userTurns.set(node.id, ++completed);
+  for (let i = 0; i < path.length; i++) {
+    const node = path[i]!;
+    nodeIndices.set(node.id, i);
+    if (node.role === 'user') userTurns.set(node.id, ++completed);
+  }
   const byId = new Map<string, Map<number, Placed>>();
-  for (const item of snap.turnActivations ?? []) {
-    const turn = userTurns.get(item.userNodeId);
-    const output = outputNodes.get(item.outputNodeId);
-    if (item.granularity === 0 || turn === undefined || !output || output.node.role !== 'narrator' ||
-      output.i <= (outputNodes.get(item.userNodeId)?.i ?? Infinity)) continue;
-    if (!byId.has(item.loreId)) byId.set(item.loreId, new Map());
-    const records = byId.get(item.loreId)!;
-    const prior = records.get(turn);
-    if (!prior || item.seasonIndex > prior.season || (item.seasonIndex === prior.season && item.granularity > prior.granularity)) {
-      records.set(turn, { season: item.seasonIndex, granularity: item.granularity });
+  const activations = snap.turnActivations;
+  if (activations?.length) {
+    for (let i = 0; i < activations.length; i++) {
+      const item = activations[i]!;
+      if (item.granularity === 0) continue;
+      const turn = userTurns.get(item.userNodeId);
+      const outputIndex = nodeIndices.get(item.outputNodeId);
+      if (turn === undefined || outputIndex === undefined || path[outputIndex]!.role !== 'narrator'
+        || outputIndex <= (nodeIndices.get(item.userNodeId) ?? Infinity)) continue;
+      let records = byId.get(item.loreId);
+      if (!records) byId.set(item.loreId, records = new Map());
+      const prior = records.get(turn);
+      if (!prior || item.seasonIndex > prior.season || (item.seasonIndex === prior.season && item.granularity > prior.granularity)) {
+        records.set(turn, { season: item.seasonIndex, granularity: item.granularity });
+      }
     }
   }
   const current = completed + 1;

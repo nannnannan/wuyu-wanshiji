@@ -18,7 +18,7 @@ import { activeSignals, readCrises } from '../domain/crises/index.ts';
 import type { DailyEvidence } from '../domain/memory/index.ts';
 import { deliveredLetters, narrativePreset, npcPatches, readCastMemory, versionsForDay, activeSummary, managedEntries, preferences, summarizeDay, summaryLines, visibleSummaries } from '../domain/memory/index.ts';
 import { configureCrises, crisisActions, keepVersion, editSummary, refineSummary, saveSummary, setPreferences } from '../domain/state/write/index.ts';
-import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, TurnActivation, Uncertainty, WorldClock } from '@wuyu/shared';
+import type { AgentRole, ArcVisibility, AssembledContext, CharacterDraft, DeltaOp, InspectorSnapshot, NarratorBrief, PathNode, ReadSnapshot, SaveMode, Source, StateSnapshot, TreeQuery, TurnActivation, Uncertainty, WorldClock } from '@wuyu/shared';
 import { phrasesForFts } from '../context/activate/index.ts';
 import { addUncertainty, gzipInspector, hashText, readInspector } from '../context/inspector/index.ts';
 import type { Segment } from '../context/render/index.ts';
@@ -429,6 +429,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (!current) throw new Error('Save has no active head');
     return current;
   }
+  let pathPrefixVersion = 0;
   function pathFor(nodeId: string): readonly StoryNode[] {
     // In normal play almost the whole path is immutable during a turn. Walk only the new
     // suffix, but never publish an uncommitted path or reuse cached content after an edit.
@@ -459,6 +460,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     return nodes;
   }
   function cachePath(nodes: readonly StoryNode[]) {
+    pathPrefixVersion++;
     cachedPath = { nodes, positions: new Map(nodes.map(({ id }, i) => [id, i])) };
   }
   function pathActivations(path: readonly StoryNode[]): TurnActivation[] {
@@ -467,12 +469,26 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
     if (extendsPrefix && previous.length === path.length) return previous.rows.slice();
     const added = readActivations(db, extendsPrefix ? path.slice(previous.length) : path);
     const cmp = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
-    const rows = extendsPrefix ? previous.rows.concat(added).sort((a, b) => cmp(a.loreId, b.loreId)
-      || cmp(a.userNodeId, b.userNodeId) || cmp(a.outputNodeId, b.outputNodeId)) : added;
+    const compareRow = (a: TurnActivation, b: TurnActivation) => cmp(a.loreId, b.loreId)
+      || cmp(a.userNodeId, b.userNodeId) || cmp(a.outputNodeId, b.outputNodeId);
+    let rows: TurnActivation[];
+    let fresh = false;
+    if (!extendsPrefix) { rows = added; fresh = true; }
+    else if (added.length === 0) rows = previous.rows;
+    else {
+      rows = new Array<TurnActivation>(previous.rows.length + added.length);
+      fresh = true;
+      let i = 0, j = 0, k = 0;
+      while (i < previous.rows.length && j < added.length) {
+        rows[k++] = compareRow(previous.rows[i]!, added[j]!) <= 0 ? previous.rows[i++]! : added[j++]!;
+      }
+      while (i < previous.rows.length) rows[k++] = previous.rows[i++]!;
+      while (j < added.length) rows[k++] = added[j++]!;
+    }
     // A completed run's output and activations are frozen. Retain the prefix and seek just
     // newly accepted replies on the next turn. A sibling path can't reuse the wrong suffix.
     if (!db.isTransaction) activationCache = { head: path.at(-1)!.id, length: path.length, rows };
-    return rows.slice();
+    return fresh ? rows : rows.slice();
   }
   function replay(nodeId = head()) {
     return replayState(db, nodeId, pathFor(nodeId));
@@ -518,7 +534,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   }
   function branchPublicState(replayed: ReplayState) {
     return publicState(replayed, (loc) => replayed.dynamic.find(({ id, category }) => id === loc && isPlaceCategory(category))?.region
-      ?? catalog.locationRegion(loc));
+      ?? catalog.locationRegion(loc), false);
   }
   function publicGameState(nodeId?: string): StateSnapshot {
     const game = state(nodeId);
@@ -589,9 +605,26 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   const legacyCasts = new Map<string, string[]>();
   const needsLegacyCast = !!db.get(`SELECT 1 FROM nodes n JOIN turn_briefs b ON n.parent_id=b.user_node
     WHERE n.role='narrator' AND n.present_npcs_json IS NULL LIMIT 1`);
+  let cachedFloors: { version: number; length: number; userNodeId?: string; floors: PathNode[] } | undefined;
   function visiblePath(path: readonly StoryNode[], userNodeId?:string) {
+    if (!needsLegacyCast && cachedFloors && cachedFloors.version === pathPrefixVersion && cachedFloors.length <= path.length
+      && cachedPath?.nodes === path && cachedFloors.length >= 4) {
+      const prevLen = cachedFloors.length;
+      const oldUserIdx = cachedFloors.userNodeId ? cachedPath.positions.get(cachedFloors.userNodeId) ?? prevLen : prevLen;
+      const newUserIdx = userNodeId ? cachedPath.positions.get(userNodeId) ?? prevLen : prevLen;
+      const recomputeFrom = Math.max(0, Math.min(prevLen - 2, oldUserIdx, newUserIdx));
+      const tail = promptPath(path.slice(recomputeFrom), userNodeId);
+      const floors = cachedFloors.floors.slice(0, recomputeFrom).concat(tail);
+      if (!db.isTransaction) cachedFloors = { version: pathPrefixVersion, length: path.length, ...(userNodeId ? { userNodeId } : {}), floors };
+      return floors;
+    }
     const floors=promptPath(path,userNodeId);
-    if (!needsLegacyCast) return floors;
+    if (!needsLegacyCast) {
+      if (!db.isTransaction && cachedPath?.nodes === path) {
+        cachedFloors = { version: pathPrefixVersion, length: path.length, ...(userNodeId ? { userNodeId } : {}), floors };
+      }
+      return floors;
+    }
     return floors.map((floor,index) => {
       const parent=path[index-1];
       if (floor.role!=='narrator' || floor.presentNpcIds || parent?.role!=='user' || parent.hidden) return floor;
@@ -610,7 +643,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
   }
   function visibleBonds(branch: ReplayState, path: readonly StoryNode[]) {
     const bonds = stateBonds(branch);
-    if (!bonds.length) return bonds;
+    if (!bonds.length || bonds.every(b => !b.sourceNode)) return bonds;
     const hidden = new Set(path.filter(n => n.hidden).map(n => n.id));
     return bonds.filter(b => !b.sourceNode || !hidden.has(b.sourceNode));
   }
@@ -628,11 +661,26 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       return playerPage()!;
     });
   }
-  function snapshot(nodeId = head(), userNodeId?: string, turnId?: string, options?: { npcId: string; threadId: string; input?: string | undefined }) {
-    const branch = replay(nodeId);
+  const spoilerCheck = db.prepare("SELECT 1 FROM nodes WHERE taint = 'spoiler_risk' LIMIT 1");
+  const lastAdvanceDayCheck = db.prepare('SELECT last_advance_local_day FROM world_clock WHERE id = 1');
+  const recentFtsCache = new Map<string, string[]>();
+  const recentPhrases = (text: string) => {
+    let hit = recentFtsCache.get(text);
+    if (!hit) {
+      hit = phrasesForFts(text).slice(0, 3);
+      if (recentFtsCache.size >= 64) recentFtsCache.clear();
+      recentFtsCache.set(text, hit);
+    }
+    return hit;
+  };
+  function snapshot(nodeId?: string, userNodeId?: string, turnId?: string, options?: { npcId: string; threadId: string; input?: string | undefined }) {
+    const currentHead = head();
+    const targetNodeId = nodeId ?? currentHead;
+    const branch = replay(targetNodeId);
     const { state: replayed, path } = branch;
     const game = branchPublicState(replayed);
-    game.clock.lastAdvanceLocalDay = readClock().clock.lastAdvanceLocalDay;
+    const lastDay = lastAdvanceDayCheck.get()?.last_advance_local_day;
+    game.clock.lastAdvanceLocalDay = typeof lastDay === 'string' ? lastDay : null;
     const player = entity(replayed, 'player')!;
     const page=options?undefined:playerWorldbook(db,path,false,false);
     // Legacy inline fields also feed the judge, NPC namecards and macros. Only change
@@ -645,31 +693,37 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       shift.to = publicPlayerDetail(shift.to) || '未详';
     }
     const verdict = userNodeId ? readVerdict(db, userNodeId) : undefined;
-    const active = nodeId === head();
+    const active = targetNodeId === currentHead;
+    const currentSeq = active ? lastSeq() : 0;
     const npcMeta = Object.fromEntries(replayed.entities.filter(({ id }) => id !== 'player').map((row) => [
       row.loreId ?? row.id, { entityId: row.id, state: row.state },
     ]));
-    const prompt = visiblePath(path, userNodeId).map((floor, i) => path[i]?.taint === 'spoiler_risk' && floor.role === 'narrator'
-      ? { ...floor, contentCanon: acceptedText(floor.id), summary: null } : floor);
+    const visible = visiblePath(path, userNodeId);
+    const hasSpoiler = !!spoilerCheck.get();
+    const prompt = hasSpoiler
+      ? visible.map((floor, i) => path[i]?.taint === 'spoiler_risk' && floor.role === 'narrator'
+        ? { ...floor, contentCanon: acceptedText(floor.id), summary: null } : floor)
+      : visible;
     const recent: string[] = [];
     for (let i = prompt.length - 1; i >= 0 && recent.length < 6; i--) {
       if (prompt[i]!.role !== 'system_note' && prompt[i]!.id !== userNodeId) recent.push(prompt[i]!.contentCanon);
     }
     const input = options?.input ?? (userNodeId ? prompt.findLast(({ id }) => id === userNodeId)?.contentCanon : undefined);
     const terms = [...new Set([...phrasesForFts(input ?? '').slice(0, 10),
-      ...recent.flatMap((floor) => phrasesForFts(floor).slice(0, 3))])].slice(0, 16);
+      ...recent.flatMap(recentPhrases)])].slice(0, 16);
     const actorIds = (options ? [options.npcId] : game.scene.npcIds).flatMap((id) => [id, npcMeta[id]?.entityId ?? id]);
     const signals = activeSignals(db, path);
     const prefs = preferences(db, saveId);
     const preset = narrativePreset(db, saveId);
-    const memory = readMemory(db, cachedPath?.nodes === path ? cachedPath.positions : path, game.clock.seasonIndex,
+    const positions = cachedPath?.nodes === path ? cachedPath.positions : undefined;
+    const memory = readMemory(db, positions ?? path, game.clock.seasonIndex,
       { locationId: options ? npcMeta[options.npcId]?.state.locationId ?? null : game.scene.locationId,
       actorIds, actorRecall:actorRecall((options ? [options.npcId] : game.scene.npcIds).map(id => [id,npcMeta[id]?.entityId ?? id]), preset), terms: input?.trim().length === 2 ? [input.trim(), ...terms] : terms,
       entityMatches: input ? memoryAliases?.(input) ?? [] : [],
       ...(active ? {} : { commitments: replayed.commitments ?? [] }) });
     return {
       snap: {
-        headNodeId: nodeId, loreRevision: meta.worldMasterRevision, state: game, messages: [], flags: replayed.flags,
+        headNodeId: targetNodeId, loreRevision: meta.worldMasterRevision, state: game, messages: [], flags: replayed.flags,
         path: prompt, ...(userNodeId ? { currentUserNodeId: userNodeId } : {}),
         turnActivations: pathActivations(path), playerName: publicPlayerDetail(player.name) || '旅人',
         ...(page?{playerBook:PlayerBookContextSchema.parse({content:page.content,summary:page.summary,
@@ -677,14 +731,14 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
         activeEventIds: signals.map((item) => item.templateId),
         npcMeta, preset, npcPatches: npcPatches(db, saveId, actorIds),
         memory: { ...memory, bonds: visibleBonds(replayed, path),
-          managed: managedEntries(prefs, summaryLines(db, saveId, path, prefs), signals),
+          managed: managedEntries(prefs, summaryLines(db, saveId, path, prefs, positions), signals),
           ...(options ? { thread: jadeThread(db, options.threadId, options.npcId, game.clock.seasonIndex, new Set(path.filter(n => !n.hidden).map(n => n.id))) } : {}) },
         ...(verdict ? { verdict: { intent: verdict.intent, verdict: verdict.ruling.verdict, id: verdict.id, guidance: verdict.ruling.guidance } } : {}),
         ...(turnId ? { turnId } : {}),
       },
       lore: {
         ...stateLore(replayed),
-        ...(active ? { search: loreSearchAt(nodeId, lastSeq()), vectors: loreVectorsAt(nodeId, lastSeq()) } : {}),
+        ...(active ? { search: loreSearchAt(targetNodeId, currentSeq), vectors: loreVectorsAt(targetNodeId, currentSeq) } : {}),
       }, lifeNo: replayed.life.no,
     };
   }

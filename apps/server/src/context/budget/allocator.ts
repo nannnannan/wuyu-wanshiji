@@ -44,10 +44,23 @@ export class BudgetFloorError extends Error {
   }
 }
 
+const largeCharsCache: [string, number][] = [];
 export const chars = (text: string): number => {
-  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) return text.length;
-  let count = 0;
-  for (const _char of text) count++;
+  if (text.length >= 4096) {
+    for (let i = 0; i < largeCharsCache.length; i++) {
+      if (largeCharsCache[i]![0] === text) return largeCharsCache[i]![1];
+    }
+  }
+  let count: number;
+  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) count = text.length;
+  else {
+    count = 0;
+    for (const _char of text) count++;
+  }
+  if (text.length >= 4096) {
+    if (largeCharsCache.length >= 8) largeCharsCache.shift();
+    largeCharsCache.push([text, count]);
+  }
   return count;
 };
 

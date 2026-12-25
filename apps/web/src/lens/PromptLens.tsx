@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChevronDown, ClipboardCopy, EyeOff, Feather, RefreshCw, Search, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ClipboardCopy, Compass, EyeOff, Feather, RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import { LENS_GROUPS, LensViewSchema, PACK_ROLES, PACKS, ROLE_SPECS, RoleTextSchema, type AgentRole,
-  type LensBlock, type LensGroup, type LensView, type TreeNode } from '@wuyu/shared';
+  type Granularity, type LensBlock, type LensGroup, type LensStoryTrace, type LensView, type StoryArcPhase, type TreeNode } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 import { Busy, Failure } from '../ui/index.ts';
 import './lens.css';
@@ -9,6 +9,12 @@ import './lens.css';
 const fmt=(n:number)=>n.toLocaleString('zh-CN');
 const modes={preview:'当前预览',recorded:'本次装配',frozen:'存档原稿',local:'本地开场',unavailable:'无原稿'};
 const kinds={preview:'未发送',opening:'开场',normal:'落笔',swipe:'换稿',continue:'续写',after_edit:'改写'};
+const phaseNames:Record<StoryArcPhase,string>={rumor:'风起初兆',escalation:'局势激化',climax:'劫难高潮',aftermath:'余波清算'};
+const matchNames:Record<string,string>={
+  crisis:'关联危机',fortune:'机缘线索',npc:'在场人物',actor:'在场人物',lore:'近期词条',
+  region:'地域势局',hook:'未结伏笔',pact:'未结契约',cross_arc:'跨线呼应',
+};
+const granularityNames:Record<Granularity,string>={0:'未入',1:'名片',2:'简卡',3:'正文'};
 const colors:Record<LensGroup,string>={rules:'#315d56',pack:'#a77432',player:'#217f76',scene:'#50798d',lore:'#956044',history:'#67885f',
   state:'#8f6083',input:'#a14232',ending:'#4f5a8c',protected:'#7a746b'};
 type Selection=LensGroup|'all';
@@ -25,6 +31,45 @@ function Highlight({text,search}:{text:string;search:string}){
   const first=text.toLowerCase().indexOf(search.toLowerCase());
   if(!search||first<0)return <>{text}</>;
   return <>{text.slice(0,first)}<mark>{text.slice(first,first+search.length)}</mark>{text.slice(first+search.length)}</>;
+}
+function formatMatchTag(token:string):string{
+  const prefix=token.split(':')[0]??token;
+  return matchNames[prefix]??token;
+}
+function StoryTracePanel({trace}:{trace:LensStoryTrace}){
+  if(!trace.spines.length&&!trace.arcSources.length)return null;
+  const placedCount=trace.arcSources.filter(s=>s.placed).length;
+  return <details className="lens-story-trace" open>
+    <summary>
+      <Compass size={15}/>
+      <strong>因果主线与激活追踪</strong>
+      <span>主线 {trace.spines.length} 条 · 牵引词条 {placedCount}/{trace.arcSources.length} 入窗</span>
+      <ChevronDown size={16}/>
+    </summary>
+    <div className="lens-trace-body">
+      {trace.spines.length>0&&<ul className="lens-trace-spines">
+        {trace.spines.map(spine=><li key={spine.arcId}>
+          <div className="lens-trace-head">
+            <strong>{spine.title}</strong>
+            <span className="lens-trace-stage">第 {spine.currentStage} 幕 · {phaseNames[spine.currentPhase]}</span>
+          </div>
+          <p className="lens-trace-act">{spine.currentActTitle}</p>
+          {spine.matchedBy.length>0&&<div className="lens-trace-tags">
+            {[...new Set(spine.matchedBy.map(formatMatchTag))].map(label=><span key={label}>{label}</span>)}
+          </div>}
+        </li>)}
+      </ul>}
+      {trace.arcSources.length>0&&<div className="lens-trace-sources" aria-label="主线牵引词条入窗情况">
+        {trace.arcSources.map(src=><span key={src.id} className={src.placed?'lens-trace-chip placed':'lens-trace-chip'}
+          title={src.id}>
+          <b>{src.title}</b>
+          <i>{src.placed
+            ?`已入窗 · ${src.slot ?? 'C'}槽${src.granularity!==undefined?' · '+granularityNames[src.granularity]:''}`
+            :`未入窗 · ${src.reason ?? '未选中'}`}</i>
+        </span>)}
+      </div>}
+    </div>
+  </details>;
 }
 function Block({block:b,ordinal,search,initial,copy}:{block:LensBlock;ordinal:number;search:string;initial:boolean;copy:(value:string)=>void}){
   const [open,setOpen]=useState(initial);
@@ -60,7 +105,7 @@ export function LensBody({view}:{view:LensView}){
     catch {setNotice('复制失败，可选中文字手动复制。');}
   };
   function select(key:Selection){setGroup(key);setAll(null);more(60);setNotice('');}
-  const {usage,pack}=view;
+  const {usage,pack,storyTrace}=view;
   return <div className="lens-layout">
     <aside className="lens-outline">
       <div className="lens-figure">
@@ -102,6 +147,7 @@ export function LensBody({view}:{view:LensView}){
           <b>{PACKS[pack.id].title}</b> 启用 {pack.enabled} 项，{pack.variables.length} 项赋值或留空，{pack.omitted.length} 项略过。
           {!!pack.unresolved.length&&<p>未展开 {pack.unresolved.join('、')}</p>}
         </div>}
+        {storyTrace&&<StoryTracePanel trace={storyTrace}/>}
         {view.notice.map(n=><p className="lens-note" key={n}>{n}</p>)}
         <ol key={String(all)}>{shown.slice(0,limit).map(({block,ordinal},i)=><Block block={block} key={ordinal} ordinal={ordinal}
           search={q} initial={all??(i===0||block.group==='input')} copy={copy}/>)}</ol>
