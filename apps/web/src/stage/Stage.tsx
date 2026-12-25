@@ -299,7 +299,7 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
       modelReady={modelReady} settings={setting}/>}
     {overlay==='presets' && <Presets archive={archive} close={close} focus={patchFocus}
       studio={()=>navigate('studio')} settings={setting}/>}
-    {viewingArchive && <Almanac key={overlay} settings={setting} presets={()=>navigate('presets')} initial={overlay} archive={archive} status={status} close={close} instance={incident}/>}
+    {viewingArchive && <Almanac key={overlay} settings={setting} presets={()=>navigate('presets')} initial={overlay} archive={archive} status={status} close={close} instance={incident} openArc={arcId=>navigate('codex',arcId??'',{codexTab:'arcs'})}/>}
     {overlay==='atlas' && <Panel title="五域舆图" icon={<MapIcon/>} kind="edge-panel" close={close} width={1180}>
       <Suspense fallback={<Busy>展开舆图</Busy>}><Atlas options={options} scene={scene} realm={player.realm} saveId={saveId}
         activeCrises={active} inspectCrisis={id=>navigate('crises',id)}

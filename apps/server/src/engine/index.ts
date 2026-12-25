@@ -1103,6 +1103,7 @@ export function createEngine(options: EngineOptions = {}) {
   }
   const seasonPlugin = options.seasonPlugin ?? createWorldSeason({
     world, cleaner, npc, item: catalog.itemGrade, place: (id) => !!catalog.locationRegion(id),
+    storyArcs: () => storyArcState().index,
     basis: (id, head) => store(id).seasonBasis(head), lore: (overlays) => refreshLore().view(overlays),
     config: () => readLocalConfig(data), model: (id) => model(id, null),
   });

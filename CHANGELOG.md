@@ -4,6 +4,19 @@
 
 ---
 
+## [0.5.1] - 2026-12-25（V5.1 活世界深度升级：跨年推演贯通 30 线、入世帖与年鉴联动、`pnpm lore:health` 总检 CLI、`B09/B10` 全量脱柔、`540/540` 秘境 100% 挂钩奇遇 · PR #10）
+
+### 活世界引擎、玩家端因果联动、总检 CLI 与冷解析提速
+- 跨年后台推演（`apps/server/src/engine/world/{season-data,season-plan,tiandao,region,faction,chronicle}.ts`、`engine/index.ts`、`world-prompts.ts`）接入只读 `storyArcs` 端口，使年度天道、域内/宗门推演、核心人物热表与史官编年卷宗沿 30 条公开主干弧连续演进（零密层、零 `——`、零迁移、82 键 `API_CONTRACTS` 不变），新增实库回归 `tests/v5-annual-story-arcs.test.ts`。
+- 入世帖（`apps/web/src/opening/{choices,Creation}.*`）新增「选域因果风向」预览卡，年鉴日录（`apps/web/src/almanac/{gateway,Journal}.*`、`stage/{Almanac,Stage}.tsx`）新增「活档因果主线进程」与直跳星图详情。
+- 新增统一八大门禁总检 CLI `scripts/world_health_check.mjs`（`pnpm lore:health [--quick|--full] [--json]`）与 `tests/v5-world-health.test.ts`；优化 `apps/server/src/domain/lore/read/persona-slicer.ts` 冷解析热路径，`[V2-S2 parser] cold n=664` 压降至 **`p95=0.120ms < 0.200ms`**。
+
+### Wave-9 `B09/B10` 全量冷峻重铸、`540/540` 秘境满贯与八大门禁持续 `0/0`
+- 合入 `278` 条 Wave-9 精修词条（`B09`×120、`B10`×152、`B03/B20`×6 重合摘要清洗 ＋ 10 组改名 `34` 处横扫）与 `REL-NEXUS-11/12`（`285` 条 G2 边，总关系达 **`78,779`** 条），实现 **`540/540` `B08` 秘境 100% 挂钩可游玩 `B22` 奇遇（`b08NoB22: 83 → 0`）**。
+- 增量 4,096 维嵌入（`embeddedViaApi=277`、`21,514/21,514`、`31,875` 条星簇桥梁）与八大门禁全测再度保持字面 **`0 Error / 0 Warning`**（含 `13,917,203` 对 4,096 维 `G8.2` `0/0`）；`typecheck` / `@wuyu/web typecheck` / `lint:deps` / `build:web`（`7.28s`）/ `chronicle:export`（`475 KB`）/ `@wuyu/web` `21/21`（`147/147` 用例）/ 服务端核心套件全绿。
+
+---
+
 ## [0.5.0-m5] - 2026-12-25（V5.0 Milestone 5：全库八大门禁含 1,391.7 万对 `G8.2` 达成字面 `0/0` 绝对大满贯、V5 因果年鉴导出器与摘录复制 · PR #9）
 
 ### 全库八大门禁绝对零错零警大满贯

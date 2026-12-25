@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { Archive as Box, Check, ChevronRight, Feather, FilePlus2, Pin, Search, Sparkles, Trash2, VolumeX } from 'lucide-react';
-import type { DailySummary, DailySummaryGenerate, YearStatus } from '@wuyu/shared';
+import { Archive as Box, Check, ChevronRight, Compass, Feather, FilePlus2, Pin, Search, Sparkles, Trash2, VolumeX } from 'lucide-react';
+import type { DailySummary, DailySummaryGenerate, StoryArcCatalog, YearStatus } from '@wuyu/shared';
 import { DailySummaryGenerateSchema, DEFAULT_NARRATIVE_PRESET, PRESET_LABELS } from '@wuyu/shared';
 import { failureText, seasonNames } from '../ui/index.ts';
+import { readAlmanacStoryArcs, summarizeAlmanacStorySpines } from './gateway.ts';
 import { useArchiveDraft, useRead, type Archive } from './useArchive.ts';
 import { dayChanges, dayForm, exclusion, filterDays, methods, summaryKinds, type SummaryFilter } from './memory.ts';
 import { MarkedText, Versions } from './Versions.tsx';
 import { Empty, Split, type EditGuard } from './Workbench.tsx';
 
-type Props = {archive:Archive;guard:EditGuard;status:YearStatus|undefined};
+type Props = {
+  archive: Archive;
+  guard: EditGuard;
+  status: YearStatus | undefined;
+  openArc?: ((arcId?: string) => void) | undefined;
+  initialArcCatalog?: StoryArcCatalog | undefined;
+};
 const draftKey = 'generate';
 
 function Generate({archive,guard,status,choose}:Props & {choose:(id:string)=>void}) {
@@ -184,7 +191,7 @@ function Editor({archive,guard,day,afterDelete}:Pick<Props,'archive'|'guard'> & 
   </form>;
 }
 
-export function Journal({archive,guard,status}:Props) {
+export function Journal({archive,guard,status,openArc,initialArcCatalog}:Props) {
   const {rows,management}=archive.journal.data!;
   const [filter,setFilter]=useState<SummaryFilter>('all');
   const [query,setQuery]=useState('');
@@ -193,6 +200,17 @@ export function Journal({archive,guard,status}:Props) {
   useEffect(()=>{try{sessionStorage.setItem(selectionKey,selected);}catch{/* Tab storage is optional. */}},[selectionKey,selected]);
   const [limit,setLimit]=useState(50);
   const [detail,show]=useState(!rows.length);
+  const [arcCatalog,setArcCatalog]=useState<StoryArcCatalog|undefined>(initialArcCatalog);
+  useEffect(() => {
+    if (initialArcCatalog) { setArcCatalog(initialArcCatalog); return; }
+    if (!archive.saveId) { setArcCatalog(undefined); return; }
+    const ctrl = new AbortController();
+    void readAlmanacStoryArcs(archive.saveId, ctrl.signal)
+      .then((catalog) => { if (!ctrl.signal.aborted) setArcCatalog(catalog); })
+      .catch(() => { /* Offline or unavailable archive gracefully shows empty story-arc panel. */ });
+    return () => ctrl.abort();
+  }, [archive.head, archive.saveId, initialArcCatalog]);
+  const activeSpines = useMemo(() => summarizeAlmanacStorySpines(arcCatalog), [arcCatalog]);
   const matches=useMemo(()=>filterDays(rows,filter,query),[rows,filter,query]);
   const day=selected===draftKey?undefined:matches.find(s=>s.id===selected) ?? matches[0];
   function choose(id:string) {
@@ -227,6 +245,44 @@ export function Journal({archive,guard,status}:Props) {
       {matches.length>limit && <button className="quiet" onClick={()=>setLimit(n=>n+50)}>载入更早的日录</button>}
     </div>
   </>}>
+    <details className="journal-arcs" open={activeSpines.length > 0 || undefined}>
+      <summary>
+        <span><Compass size={16}/>活档因果主线进程</span>
+        <em>{activeSpines.length ? `${activeSpines.length} 条入局` : '暂无入局'}</em>
+      </summary>
+      {activeSpines.length === 0 ? (
+        <div className="journal-arcs-empty">
+          <p className="folio-note">当前分支暂无已入局的活跃主线。游历五域、打听传闻或卷入危机后，此处将同步录下推演幕次。</p>
+          {openArc && (
+            <button type="button" className="quiet" onClick={() => openArc()}>
+              前往五域图鉴 · 因果主线<ChevronRight size={14}/>
+            </button>
+          )}
+        </div>
+      ) : (
+        <ul className="journal-arcs-list">
+          {activeSpines.map((item) => (
+            <li key={item.arcId} className="journal-arc-item">
+              <div className="journal-arc-head">
+                <strong>{item.title}</strong>
+                <span className="journal-arc-stage">第 {item.currentStage}/{item.totalActs} 幕 · {item.phaseLabel}</span>
+              </div>
+              <p className="journal-arc-act">{item.currentActTitle}：{item.currentActSummary}</p>
+              <p className="journal-arc-tension">势局代价：{item.stakes}</p>
+              <div className="journal-arc-foot">
+                <span className="journal-arc-nodes">已历因果节点 {item.matchedCount} 处{item.crisisCount ? ` · 含 ${item.crisisCount} 场关联危机` : ''}</span>
+                {item.matchedLabels.map((label) => <span key={label} className="journal-arc-tag">{label}</span>)}
+                {openArc && (
+                  <button type="button" className="quiet journal-arc-jump" onClick={() => openArc(item.arcId)}>
+                    查看星图与四幕详情<ChevronRight size={14}/>
+                  </button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </details>
     {day ? <Editor key={JSON.stringify([day.id,day.revision,filter,query])} archive={archive} guard={guard} day={day} afterDelete={()=>{setSelected('');show(false);}}/>
       : <Generate archive={archive} guard={guard} status={status} choose={created}/>}
   </Split>;

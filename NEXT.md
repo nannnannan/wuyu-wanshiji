@@ -1,8 +1,26 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.0 Milestone 5（史诗级大满贯：全库八大门禁含 `1,391.7` 万对 4,096 维 `G8.2` 全面达成字面 `0 Error / 0 Warning` ＋ 《五域万世纪》V5.0 因果年鉴静态 HTML 导出器 `pnpm chronicle:export` ＋ 图鉴态势快筛与 Markdown 因果摘录复制 · PR #9）** 已在 `feat/v5-wave5-absolute-zero` 完工并准备经 PR #9 合入 `main`（上游基线为 PR #8 `8ac6ebc`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.1 活世界深度升级（跨年推演贯通 30 条故事主干弧 ＋ 入世帖选域因果风向 ＋ 年鉴活档主线进程 ＋ 统一八大门禁总检 `pnpm lore:health` ＋ `B09/B10` Wave-9 全量 `278` 条冷峻重铸 ＋ `REL-NEXUS-11/12` `285` 条边实现 `540/540` 秘境 100% 挂钩奇遇 ＋ 冷解析 `persona-slicer` 提速至 `p95=0.120ms` · PR #10）** 已在 `feat/v5-wave6-living-world` 完工并准备经 PR #10 合入 `main`（上游基线为 PR #9 `a37a2e1`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.0 Milestone 5 八大门禁字面 `0/0` 绝对大满贯与因果年鉴导出交付事实（2026-12-25 · PR #9）
+## V5.1 活世界深度升级交付事实（2026-12-25 · PR #10）
+
+- **跨年活世界推演接入 30 条故事主干弧 ＋ 玩家端两处因果联动 ＋ `pnpm lore:health` 统一总检 CLI**：
+  - **跨年后台演进贯通**：在 `apps/server/src/engine/world/{season-data.ts,season-plan.ts,tiandao.ts,region.ts,faction.ts,chronicle.ts}`、`apps/server/src/engine/index.ts` 与 `apps/server/src/context/profiles/world-prompts.ts` 接入只读 `storyArcs` 端口，将活档当前活跃与本域故事主干弧的纯公开态势（严守零密层、零 `——`、零迁移、维持 82 键 `API_CONTRACTS`）贯通至年度天道、域内/宗门后台演进、核心人物/宗门热表调度与史官编年卷宗；新增实库回归 `tests/v5-annual-story-arcs.test.ts`（`1/1 PASS`）。
+  - **入世帖「选域因果风向」预览**：在 `apps/web/src/opening/{choices.ts,Creation.tsx,creation.css,choices.test.ts}` 复用只读 `GET /api/story-arcs?region=`，玩家切换出身五域时即时展示 2–3 张该域酝酿中的公开因果主线风向卡（支持暗夜/窄屏与离线降级）。
+  - **年鉴「活档因果主线进程」联动**：在 `apps/web/src/almanac/{gateway.ts,Journal.tsx,workbench.css,batch1-panels.test.tsx}` 与 `apps/web/src/stage/{Almanac.tsx,Stage.tsx}` 嵌入可折叠活档主线进程卡（当前幕次、危机与已历因果节点，一键直跳「五域图鉴 · 因果主线」星图详情）。
+  - **统一八大门禁总检 CLI**：新增 `scripts/world_health_check.mjs`（`pnpm lore:health [--quick|--full] [--json]`）与 `tests/v5-world-health.test.ts`（`2/2 PASS`），一键串联全部门禁并统计 `<230` 字短条、`B08` 无 `B22` 秘境、30 弧与 `72/72` 危机归属。
+  - **冷人设解析热路径优化**：在 `apps/server/src/domain/lore/read/persona-slicer.ts` 提升正则至模块常量并补齐首字符快路与全角空白处理（零语义变动、未改测试阈值），`[V2-S2 parser] cold n=664` 自 `0.236ms` 压降至 **`p95=0.120ms < 0.200ms`**（`18/18 PASS`）。
+- **Wave-9 `B09/B10` 深度脱柔重铸（`278` 条 ＋ 10 组改名 `34` 处横扫）＋ `REL-NEXUS-11/12`（`285` 条边）达成 `540/540` 秘境 100% 挂钩奇遇**：
+  - 全量重铸 `120` 条 `B09` 天庭词条、`152` 条 `B10` 地府词条与 `6` 条 `B03/B20` 重合摘要清洗（清除最后一批天庭微服热茶/地府暖炕摇篮护送残余并扩充 `B09/B10` 全部 `<230` 字短条至 `>= 265` 字，将全库 `<230` 字短条自 `143` 压降至 `96` 条）；
+  - 合入 `REL-NEXUS-11/12`（`285` 条 G2 合规边，总关系达 **`78,779`** 条），彻底清零全部 **`83` 个 `b08NoB22` 缺口（`540/540` 秘境 100% 挂钩可游玩 `B22` 奇遇！）** 并补织 `42` 条 `B08 ↔ B20` ＋ `160` 条 `B23 ↔ B20` 宏观劫潮核心人物桥。
+- **全套八大门禁再度维持字面 `0 Error / 0 Warning` 大满贯 ＋ 工程构建与全套单测实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 增量 4,096 维 SiliconFlow `Qwen/Qwen3-Embedding-8B`（`embeddedViaApi=277`、`21,514/21,514`、`31,875` 条星簇向量桥梁）；
+  - `pnpm lore:health -- --quick --json`（`Canon 0/0`、`G1–G6 0/0`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0`、`b08NoB22Count=0`）＋ **完整 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`（`G8.2` `13,917,203` 对 4,096 维余弦对比 `0` err / `0` warn，`globalMaxCosine=0.88`、`b20FemaleMaxCosine=0.7828`、`b22SameSlotMaxCosine=0.8049`、`m1LegacyDowngraded=0`）** 全部字面 **`0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,764` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web`（`7.28s`）/ `pnpm chronicle:export`（`475 KB`）/ `@wuyu/web` **`21/21` 文件 · `147/147` 用例（`0` React 警告）**/ 服务端核心回归（`v5-world-health` 2/2、`v5-annual-story-arcs` 1/1、`v5-story-arc-e2e` 7/7、`v5-story-continuity` 9/9、`v5-chronicle-export` 1/1、`c6-season-hierarchy` 15/15、`v3-year-summary-crisis` 14/14、`c4-front-pipeline` 23/23、`v2-s4-long-memory-v5` 14/14 `p95=4.795ms`、`v2-s2-persona-context` 18/18 `cold p95=0.120ms`、`v33-persona` 10/10）全绿。
+
+---
+
+## V5.0 Milestone 5 八大门禁字面 `0/0` 绝对大满贯与因果年鉴导出交付事实（2026-12-25 · PR #9 已合入 `main` `a37a2e1`）
 
 - **全库最后 `42` 对 `B24` 高余弦传闻彻底解耦（`40` 条 Wave-8 重铸 ＋ `3` 条近重名标题改写与 `7` 处引用横扫）**：
   - 针对 PR #8 后仅余的 `42` 对 `B24` 同域 `G8.2` 柔提示（`(0.84, 0.88]`），逐对彻底重构讲古人身份、物证器物与利益冲突，并对最后 `3` 组近重名标题（`rumor.dongcang.m4_b24_03_14`、`rumor.nanman.m4_b24_20_04`、`rumor.zhongtian.m4_b24_31_07`）更名并全库横扫。
