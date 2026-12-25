@@ -69,7 +69,9 @@ export function collectCorpusHealth(paths = {}) {
   let packEntries = 0;
   let relations = 0;
   let shortUnder230Count = 0;
+  let shortUnder260Count = 0;
   const shortUnder230ByBatch = {};
+  const shortUnder260ByBatch = {};
   const b08Ids = new Set();
   const b08WithB22 = new Set();
   const b23Ids = new Set();
@@ -89,9 +91,14 @@ export function collectCorpusHealth(paths = {}) {
       batchByEntryId.set(entry.id, code);
       if (code === 'B08') b08Ids.add(entry.id);
       if (code === 'B23') b23Ids.add(entry.id);
-      if ([...(entry.content_core ?? '')].length < 230) {
+      const coreLen = [...(entry.content_core ?? '')].length;
+      if (coreLen < 230) {
         shortUnder230Count++;
         shortUnder230ByBatch[code] = (shortUnder230ByBatch[code] ?? 0) + 1;
+      }
+      if (coreLen < 260) {
+        shortUnder260Count++;
+        shortUnder260ByBatch[code] = (shortUnder260ByBatch[code] ?? 0) + 1;
       }
     }
     for (const rel of bundle.lore_relations ?? []) {
@@ -123,11 +130,16 @@ export function collectCorpusHealth(paths = {}) {
 
   let lowDegCoreCount = 0;
   const lowDegCoreByBatch = {};
+  let degLe2TotalCount = 0;
+  const degLe2ByBatch = {};
   for (const [id, code] of batchByEntryId.entries()) {
-    if (!CORE_THICK_BATCHES.has(code)) continue;
     if ((degree.get(id) ?? 0) <= 2) {
-      lowDegCoreCount++;
-      lowDegCoreByBatch[code] = (lowDegCoreByBatch[code] ?? 0) + 1;
+      degLe2TotalCount++;
+      degLe2ByBatch[code] = (degLe2ByBatch[code] ?? 0) + 1;
+      if (CORE_THICK_BATCHES.has(code)) {
+        lowDegCoreCount++;
+        lowDegCoreByBatch[code] = (lowDegCoreByBatch[code] ?? 0) + 1;
+      }
     }
   }
 
@@ -155,6 +167,8 @@ export function collectCorpusHealth(paths = {}) {
     relations,
     shortUnder230Count,
     shortUnder230ByBatch,
+    shortUnder260Count,
+    shortUnder260ByBatch,
     b08Total: b08Ids.size,
     b08WithB22Count,
     b08NoB22Count,
@@ -163,6 +177,8 @@ export function collectCorpusHealth(paths = {}) {
     b23NoB20Count,
     lowDegCoreCount,
     lowDegCoreByBatch,
+    degLe2TotalCount,
+    degLe2ByBatch,
     storyArcCount: arcs.length,
     storyArcActCount,
     storyArcRegions: [...arcRegions].sort(),
@@ -390,9 +406,11 @@ function formatTextReport(report) {
     `  Canon: ${report.corpus.canonEntries} entries (complete=${report.corpus.canonComplete})`,
     `  Lore Packs: ${report.corpus.packEntries} entries · ${report.corpus.relations} relations`,
     `  Short <230 chars: ${report.corpus.shortUnder230Count} entries`,
+    `  Short <260 chars: ${report.corpus.shortUnder260Count} entries`,
     `  B08 without B22 link: ${report.corpus.b08NoB22Count} / ${report.corpus.b08Total}`,
     `  B23 without B20 link: ${report.corpus.b23NoB20Count} / ${report.corpus.b23Total}`,
     `  Low-degree core (B01/02/04/06/09/10/24 deg<=2): ${report.corpus.lowDegCoreCount}`,
+    `  All-batch deg<=2 total: ${report.corpus.degLe2TotalCount}`,
     `  Story Arcs: ${report.corpus.storyArcCount} arcs (${report.corpus.storyArcActCount} acts, regions=${report.corpus.storyArcRegions.join(',')})`,
     `  Crisis Attribution: ${report.corpus.crisisAttributedCount} / ${report.corpus.crisisCount} (${report.corpus.crisisAttributionRate})`,
   ];

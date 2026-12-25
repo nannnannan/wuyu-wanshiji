@@ -130,6 +130,16 @@ export function collectStoryArcAnchorIds(arcs: readonly StoryArc[]): string[] {
   return [...new Set(arcs.flatMap((a) => [...a.keyNpcIds, ...a.factionIds, ...(a.secretRealmIds ?? [])]))];
 }
 
+export function findLinkedStoryArcsForLore(arcs: readonly StoryArc[], loreId: string): StoryArc[] {
+  if (!loreId) return [];
+  return arcs.filter((arc) =>
+    arc.keyNpcIds.includes(loreId)
+    || arc.factionIds.includes(loreId)
+    || (arc.secretRealmIds?.includes(loreId) ?? false)
+    || arc.acts.some((act) => act.entryIds.includes(loreId)),
+  );
+}
+
 export function filterStoryArcs(
   arcs: readonly StoryArc[],
   filter: StoryArcFilter,

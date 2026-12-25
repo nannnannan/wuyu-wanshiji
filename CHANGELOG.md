@@ -4,6 +4,17 @@
 
 ---
 
+## [0.5.3] - 2026-12-25（V5.3 全库 `>= 260` 字底线、`79,648` 边与 `19/24` 批 `deg >= 3`、开局首幕暗流铺垫与典籍双向跳链 · PR #12）
+
+### Wave-11 全库 `>= 260` 字底线、软化清零与 `79,648` 边厚图谱
+- 合入 Wave-11 `171` 条词条（扩写全库最后 `70` 条 `<260` 字短条、清零 `101/101` 常规批次软化表达与 `8` 项 `keys`）及 `REL-NEXUS-15/16`（`495` 条 G2 边，总关系达 **`79,648`** 条）。
+- 达成全库 **`shortUnder260Count = 0`**（`minCoreAliveChars = 261`）与 **`19/24` 批次 100% `deg >= 3`**；增量 4,096 维嵌入（`embeddedViaApi=171`，`21,514/21,514`，`31,745` 条星簇桥梁）与八大门禁（含 `13,917,203` 对 `G8.2`）连续四连冠保持字面 **`0 Error / 0 Warning`**。
+
+### 开局首幕本域暗流铺垫、典籍词条↔主线双向跳链与 `lore:health` 全厚化追踪
+- `apps/server/src/domain/opening/index.ts` 与 `engine/index.ts` 新增 `buildOpeningStoryArcPromptSlice`，为第 0 回合开局注入出身地域第 1 幕纯公开引子/风闻（零后幕剧透、零密层、零 `——`）并新增 `tests/v5-opening-story-arc.test.ts`；`apps/web/src/codex/{story-arcs.ts,Codex.tsx,codex.css}` 新增词条详情「关联因果主线」直跳印章；`scripts/world_health_check.mjs` 补齐 `shortUnder260Count` 与 `degLe2TotalCount` 追踪；全套前后端编译与测试全绿。
+
+---
+
 ## [0.5.2] - 2026-12-25（V5.2 全库零短条、零微服保姆、`400/400` 劫潮锚定核心人物、七大基础批 `deg >= 3` 与图鉴/年鉴交互升级 · PR #11）
 
 ### 全库零短条、零微服保姆旧称与 `79,153` 边厚图谱
