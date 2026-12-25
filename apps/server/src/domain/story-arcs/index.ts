@@ -114,6 +114,7 @@ export interface StoryArcQuery {
   activeFortuneRefs?: readonly string[];
   actorIds?: readonly string[];
   recentLoreIds?: readonly string[];
+  actSignalIds?: readonly string[];
   factionIds?: readonly string[];
   maxSpines?: number;
   maxBoostIds?: number;
@@ -303,8 +304,11 @@ export function resolveActiveStorySpines(index: StoryArcIndex, query: StoryArcQu
       || (a.arc.id < b.arc.id ? -1 : a.arc.id > b.arc.id ? 1 : 0))
     .slice(0, maxSpines);
 
+  const actSignalSet = query.actSignalIds !== undefined
+    ? new Set([...actorSet, ...fortuneSet, ...query.actSignalIds])
+    : directSignalSet;
   const resolved = ordered.map((item) => {
-    const { currentAct, nextAct } = inferCurrentAct(item.arc, item.crisisHits, directSignalSet);
+    const { currentAct, nextAct } = inferCurrentAct(item.arc, item.crisisHits, actSignalSet);
     const title = sanitizePublicStoryText(item.arc.title) || item.arc.id;
     const currentActTitle = sanitizePublicStoryText(currentAct.title) || ('第' + currentAct.stage + '幕');
     const currentActSummary = sanitizePublicStoryText(currentAct.summary) || sanitizePublicStoryText(item.arc.premise);

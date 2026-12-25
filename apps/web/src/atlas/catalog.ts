@@ -1,7 +1,7 @@
-import { LoreIdSchema, nextRealmStage, realmVisibility } from '@wuyu/shared';
+import { LoreIdSchema, nextRealmStage, realmVisibility, StoryArcCatalogSchema } from '@wuyu/shared';
 import type {
-  CategoryCode, LoreGetResponse, LoreSearchRequest, LoreSearchResponse, OpeningOptionsResponse,
-  RealmStage, RealmVisibility, Region, StarterLocationOption,
+  ActiveStorySpine, CategoryCode, LoreGetResponse, LoreSearchRequest, LoreSearchResponse, OpeningOptionsResponse,
+  RealmStage, RealmVisibility, Region, StarterLocationOption, StoryArc, StoryArcCatalog,
 } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 
@@ -118,4 +118,27 @@ export async function searchEntries(query: string, cap: RealmVisibility, signal:
     }
   }
   return { entries, partial };
+}
+
+export interface RegionStoryArcItem {
+  arc: StoryArc;
+  spine?: ActiveStorySpine | undefined;
+}
+
+export async function readAtlasStoryArcs(signal: AbortSignal, saveId?: string): Promise<StoryArcCatalog> {
+  const path = saveId
+    ? '/api/story-arcs?' + new URLSearchParams({ saveId }).toString()
+    : '/api/story-arcs';
+  const data = await request<unknown>(path, { signal });
+  return StoryArcCatalogSchema.parse(data);
+}
+
+export function regionStoryArcs(catalog: StoryArcCatalog | undefined, regionId: MapRegion): RegionStoryArcItem[] {
+  if (!catalog?.arcs.length) return [];
+  const spineById = new Map((catalog.activeSpines ?? []).map((spine, idx) => [spine.arcId, { spine, idx }]));
+  return catalog.arcs
+    .filter((arc) => arc.regions.includes(regionId))
+    .map((arc, order) => ({ arc, spine: spineById.get(arc.id)?.spine, rank: spineById.get(arc.id)?.idx ?? Number.MAX_SAFE_INTEGER, order }))
+    .sort((a, b) => a.rank - b.rank || (a.arc.scope === 'regional' ? 0 : 1) - (b.arc.scope === 'regional' ? 0 : 1) || a.order - b.order)
+    .map(({ arc, spine }) => (spine ? { arc, spine } : { arc }));
 }

@@ -1,5 +1,6 @@
 import type { Granularity, InspectorSnapshot, Placement, SlotId } from '@wuyu/shared';
 import { compareText } from '../../domain/lore/read/index.ts';
+import { countCodePoints } from '../../infra/index.ts';
 
 const slots = ['A', 'B', 'C', 'D'] as const;
 export type SlotSizes = Record<SlotId, number>;
@@ -44,25 +45,7 @@ export class BudgetFloorError extends Error {
   }
 }
 
-const largeCharsCache: [string, number][] = [];
-export const chars = (text: string): number => {
-  if (text.length >= 4096) {
-    for (let i = 0; i < largeCharsCache.length; i++) {
-      if (largeCharsCache[i]![0] === text) return largeCharsCache[i]![1];
-    }
-  }
-  let count: number;
-  if (!/[\uD800-\uDBFF][\uDC00-\uDFFF]/.test(text)) count = text.length;
-  else {
-    count = 0;
-    for (const _char of text) count++;
-  }
-  if (text.length >= 4096) {
-    if (largeCharsCache.length >= 8) largeCharsCache.shift();
-    largeCharsCache.push([text, count]);
-  }
-  return count;
-};
+export const chars = countCodePoints;
 
 export function clipText(text: string, limit: number): string {
   if (limit <= 0) return '';

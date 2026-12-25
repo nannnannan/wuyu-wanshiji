@@ -1,6 +1,16 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { CURATED_STARTER_LOCATIONS, MORTAL_REGIONS, OPENING_REGIONS_META, LoreSearchRequestSchema } from '@wuyu/shared';
-import { atlasCatalog, atlasVisibility, readEntry, searchEntries } from './catalog.ts';
+import {
+  CURATED_STARTER_LOCATIONS,
+  LoreSearchRequestSchema,
+  MORTAL_REGIONS,
+  OPENING_REGIONS_META,
+  type OpeningOptionsResponse,
+  type StoryArcCatalog,
+} from '@wuyu/shared';
+import { Atlas } from './Atlas.tsx';
+import { atlasCatalog, atlasVisibility, readAtlasStoryArcs, readEntry, regionStoryArcs, searchEntries } from './catalog.ts';
 
 const signal = new AbortController().signal;
 const hit = (id: string, category = 'location_city') => ({ id, category, source: 'master' });
@@ -107,5 +117,111 @@ describe('五域舆图', () => {
     vi.stubGlobal('fetch', fetch);
     await expect(searchEntries('白虹', 1, controller.signal, new Set())).rejects.toMatchObject({ name: 'AbortError' });
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('filters, ranks, fetches, and renders region causal story arcs inside Atlas without em-dashes', async () => {
+    const sampleCatalog: StoryArcCatalog = {
+      schemaVersion: 1,
+      updatedAt: '2026-12-25',
+      arcs: [
+        {
+          id: 'arc.dongcang.02_frost_corridor',
+          title: '霜廊催契与潭影试剑',
+          scope: 'regional',
+          regions: ['dongcang'],
+          tone: '暗契压境',
+          premise: '幽月暗峰沿霜廊逼索旧契，镜水闸门暗藏换印图谋。',
+          stakes: '若契纸落入魔阁之手，东苍水运税权尽失。',
+          relatedCrisisIds: ['p-dongcang-white-flags'],
+          keyNpcIds: ['npc.dongcang.lu_xingchen'],
+          factionIds: ['sect.dongcang.youyue_darkpeak_oath_court'],
+          acts: [
+            { stage: 1, phase: 'rumor', title: '第一幕：夜茶问诺', summary: '霜廊灯火未歇。', entryIds: [] },
+            { stage: 2, phase: 'escalation', title: '第二幕：潭影试剑', summary: '寒潭冰裂剑响。', entryIds: [] },
+          ],
+        },
+        {
+          id: 'arc.global.01_cross',
+          title: '东苍盐道与北海暗潮',
+          scope: 'cross_domain',
+          regions: ['dongcang', 'beihai'],
+          tone: '跨域风波',
+          premise: '两域盐船暗潮互涌，牵动水路防线。',
+          stakes: '南北盐运受阻。',
+          relatedCrisisIds: [],
+          keyNpcIds: [],
+          factionIds: [],
+          acts: [{ stage: 1, phase: 'rumor', title: '第一幕：盐潮起风', summary: '暗潮涌动。', entryIds: [] }],
+        },
+        {
+          id: 'arc.xihuang.01_kiln',
+          title: '神火城十三炉灰劫',
+          scope: 'regional',
+          regions: ['xihuang'],
+          tone: '魔器脱困',
+          premise: '西荒废炉余烬暗燃。',
+          stakes: '沙海商路焚毁。',
+          relatedCrisisIds: [],
+          keyNpcIds: [],
+          factionIds: [],
+          acts: [{ stage: 1, phase: 'rumor', title: '第一幕：灰炉余烟', summary: '铜锤自热。', entryIds: [] }],
+        },
+      ],
+      activeSpines: [
+        {
+          arcId: 'arc.global.01_cross',
+          title: '东苍盐道与北海暗潮',
+          scope: 'cross_domain',
+          regions: ['dongcang', 'beihai'],
+          currentStage: 3,
+          currentPhase: 'climax',
+          currentActTitle: '第三幕：锁航逼账',
+          currentActSummary: '暗礁锁航。',
+          stakes: '南北盐运受阻。',
+          matchedBy: ['region:dongcang'],
+        },
+      ],
+    };
+
+    const sorted = regionStoryArcs(sampleCatalog, 'dongcang');
+    expect(sorted.map((item) => item.arc.id)).toEqual(['arc.global.01_cross', 'arc.dongcang.02_frost_corridor']);
+    expect(sorted[0]!.spine?.currentStage).toBe(3);
+
+    const fetchMock = vi.fn(async () => Response.json(sampleCatalog));
+    vi.stubGlobal('fetch', fetchMock);
+    const fetched = await readAtlasStoryArcs(signal, 'save_demo');
+    expect(fetchMock).toHaveBeenCalledWith('/api/story-arcs?saveId=save_demo', expect.any(Object));
+    expect(fetched.arcs).toHaveLength(3);
+
+    const regions = MORTAL_REGIONS.map(id => ({
+      id, ...OPENING_REGIONS_META[id],
+      defaultLocationId: CURATED_STARTER_LOCATIONS[id][0]!.id,
+      locations: CURATED_STARTER_LOCATIONS[id].map(place => ({
+        ...place, recommendedFor: [...place.recommendedFor], featuredNpcs: [...place.fallbackNpcs], verifiedInWorld: true,
+      })),
+    }));
+    const options: OpeningOptionsResponse = {
+      regions,
+      heroines: [],
+      talents: [],
+      pastLifeOptions: [],
+      defaultCharacter: { name: '归舟', originRegion: 'dongcang', obsession: '护渡', pastLifeRefs: [], talents: [] },
+    } as unknown as OpeningOptionsResponse;
+
+    const html = renderToStaticMarkup(
+      createElement(Atlas, {
+        options,
+        saveId: 'save_demo',
+        scene: { locationId: CURATED_STARTER_LOCATIONS.dongcang[0]!.id, region: 'dongcang', npcIds: [] },
+        initialArcCatalog: sampleCatalog,
+        inspectArc: () => {},
+      }),
+    );
+    expect(html).toContain('此域因果主线 · 2');
+    expect(html).toContain('当前入局 · 第 3 幕');
+    expect(html).toContain('东苍盐道与北海暗潮');
+    expect(html).toContain('霜廊催契与潭影试剑');
+    expect(html).not.toContain('神火城十三炉灰劫');
+    expect(html).not.toContain('——');
   });
 });

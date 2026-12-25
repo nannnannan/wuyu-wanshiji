@@ -124,21 +124,30 @@ export async function runFront(input: FrontInput) {
     }),
   ];
   const narratorProfile = getProfile('narrator');
-  const inputMatchedIds = ctx.input.trim()
-    ? deps.lore.scan(ctx.input).flatMap(({ id }) => {
+  const scanAllowed = (text: string) => text.trim()
+    ? deps.lore.scan(text).flatMap(({ id }) => {
         const entry = deps.lore.get(id);
         return entry && publicReferenceAllowed(entry, { profile: 'narrator' }, snap, narratorProfile, deps.lore) ? [id] : [];
       })
     : [];
-  const recentLoreIds = [...new Set([
+  const inputMatchedIds = scanAllowed(ctx.input);
+  const pathUserMatchedIds = activePath(snap)
+    .filter((node) => node.role === 'user' && node.id !== snap.currentUserNodeId && node.contentCanon)
+    .slice(-16)
+    .flatMap((node) => scanAllowed(node.contentCanon));
+  const actSignalIds = [...new Set([
     ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
     ...(snap.playerFactionId ? [snap.playerFactionId] : []),
-    ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
     ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
     ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
       .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
     ...(req.focus?.entryIds ?? []),
+    ...pathUserMatchedIds,
     ...inputMatchedIds,
+  ])];
+  const recentLoreIds = [...new Set([
+    ...actSignalIds,
+    ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
   ])];
   const storyActorIds = [...new Set([
     ...actors,
@@ -151,6 +160,7 @@ export async function runFront(input: FrontInput) {
     activeFortuneRefs,
     actorIds: storyActorIds,
     recentLoreIds,
+    actSignalIds,
   });
   const activeArcSourceRefs = [...new Set([
     ...activeFortuneRefs,

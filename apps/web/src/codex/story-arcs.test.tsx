@@ -273,6 +273,20 @@ describe('Web Codex 因果主线', () => {
     expect(html).toContain('返回主线目录');
     expect(html).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
 
+    const jumpedHtml = renderToStaticMarkup(
+      <Codex
+        saveId="demo"
+        head="root"
+        initialTab="arcs"
+        initialArcCatalog={sampleCatalog}
+        initialArcId={sampleCatalog.arcs[1]!.id}
+      />,
+    );
+    expect(jumpedHtml).toContain('data-reading="true"');
+    expect(jumpedHtml).toContain('外海磁石暗潮与盐匣');
+    expect(jumpedHtml).toContain(sampleCatalog.arcs[1]!.premise);
+    expect(jumpedHtml).toContain('区域因果星图');
+
     const crises = new Map<string, PublicCrisisTemplate>([
       [
         'p-dongcang-white-flags',

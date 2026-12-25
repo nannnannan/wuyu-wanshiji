@@ -184,20 +184,31 @@ export function createEngine(options: EngineOptions = {}) {
       .filter(({ status }) => status === 'active')
       .map(({ sourceRef }) => sourceRef);
     const view = refreshLore().view(lore);
-    const inputMatchedIds = previewInput.trim()
-      ? view.scan(previewInput).flatMap(({ id }) => {
+    const playerVisCap = realmVisibility(snap.state.player.realm) + 1;
+    const scanAllowed = (text: string) => text.trim()
+      ? view.scan(text).flatMap(({ id }) => {
           const entry = view.get(id);
-          return entry && entry.status === 'canon' && (entry.profiles === '*' || entry.profiles.split(',').includes('narrator')) ? [id] : [];
+          return entry && entry.status === 'canon' && entry.realm_visibility <= playerVisCap
+            && (entry.profiles === '*' || entry.profiles.split(',').includes('narrator')) ? [id] : [];
         })
       : [];
-    const recentLoreIds = [...new Set([
+    const inputMatchedIds = scanAllowed(previewInput);
+    const pathUserMatchedIds = snap.path
+      .filter((node) => node.role === 'user' && node.contentCanon)
+      .slice(-16)
+      .flatMap((node) => scanAllowed(node.contentCanon));
+    const actSignalIds = [...new Set([
       ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
       ...('playerFactionId' in snap && typeof snap.playerFactionId === 'string' ? [snap.playerFactionId] : []),
-      ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
       ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
       ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
         .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
+      ...pathUserMatchedIds,
       ...inputMatchedIds,
+    ])];
+    const recentLoreIds = [...new Set([
+      ...actSignalIds,
+      ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
     ])];
     const index = storyArcState().index;
     const { spines, boostEntryIds } = resolveActiveStorySpines(index, {
@@ -206,6 +217,7 @@ export function createEngine(options: EngineOptions = {}) {
       activeFortuneRefs,
       actorIds,
       recentLoreIds,
+      actSignalIds,
     });
     const arcSourceIds = [...new Set([...activeFortuneRefs, ...activeCrisisRefs, ...boostEntryIds])];
     if (!spines.length) return { spines: [] as ActiveStorySpine[], arcSourceIds };

@@ -235,11 +235,13 @@ export function StoryArcsView({
   saveId,
   headerSwitch,
   initialCatalog,
+  initialArcId,
   onOpenLore,
 }: {
   saveId?: string | undefined;
   headerSwitch: ReactNode;
   initialCatalog?: StoryArcCatalog | undefined;
+  initialArcId?: string | undefined;
   onOpenLore?: ((loreId: string) => void) | undefined;
 }) {
   const [catalog, setCatalog] = useState<StoryArcCatalog | undefined>(initialCatalog);
@@ -247,13 +249,19 @@ export function StoryArcsView({
   const [loreTitles, setLoreTitles] = useState<ReadonlyMap<string, ResolvedLoreRef>>(new Map());
   const [filter, setFilter] = useState<StoryArcFilter>(INITIAL_FILTER);
   const [selectedId, setSelectedId] = useState<string>(
-    initialCatalog?.activeSpines?.[0]?.arcId ?? initialCatalog?.arcs[0]?.id ?? '',
+    initialArcId ?? initialCatalog?.activeSpines?.[0]?.arcId ?? initialCatalog?.arcs[0]?.id ?? '',
   );
-  const [reading, setReading] = useState(false);
+  const [reading, setReading] = useState(!!initialArcId);
   const [loading, setLoading] = useState(!initialCatalog);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
   const pane = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!initialArcId) return;
+    setSelectedId(initialArcId);
+    setReading(true);
+  }, [initialArcId]);
 
   useEffect(() => {
     if (initialCatalog) return;
@@ -267,6 +275,12 @@ export function StoryArcsView({
       if (ctrl.signal.aborted) return;
       setCatalog(loaded);
       setCrises(crisisMap);
+      const requested = initialArcId && loaded.arcs.some((a) => a.id === initialArcId) ? initialArcId : '';
+      if (requested) {
+        setSelectedId(requested);
+        setReading(true);
+        return;
+      }
       const preferredId = loaded.activeSpines?.[0]?.arcId ?? loaded.arcs[0]?.id ?? '';
       if (preferredId && !loaded.arcs.some((a) => a.id === selectedId)) {
         setSelectedId(preferredId);
@@ -279,7 +293,7 @@ export function StoryArcsView({
       if (!ctrl.signal.aborted) setLoading(false);
     });
     return () => ctrl.abort();
-  }, [attempt, initialCatalog, saveId]);
+  }, [attempt, initialArcId, initialCatalog, saveId]);
 
   const arcs = catalog?.arcs ?? [];
   const activeSpines = catalog?.activeSpines ?? [];

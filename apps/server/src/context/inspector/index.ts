@@ -41,15 +41,41 @@ function canonicalJson(value: unknown): string {
   return JSON.stringify(sortValue(value));
 }
 
+const utf8Encoder = new TextEncoder();
+const utf8Scratch = new Uint8Array(256 * 1024);
+
+const largeUtf8Cache: [string, Buffer][] = [];
+
 function writeCanonical(hash: ReturnType<typeof createHash>, value: unknown): void {
   if (value === null || typeof value !== 'object') {
-    if (typeof value === 'string' && value.length > 8192 && !/[\x00-\x1f"\\\uD800-\uDFFF]/.test(value)) {
-      hash.update('"');
-      for (let off = 0; off < value.length; off += 32_768) {
-        hash.update(value.slice(off, off + 32_768), 'utf8');
+    if (typeof value === 'string' && value.length >= 8192) {
+      for (let i = 0; i < largeUtf8Cache.length; i++) {
+        if (largeUtf8Cache[i]![0] === value) {
+          hash.update('"');
+          hash.update(largeUtf8Cache[i]![1]);
+          hash.update('"');
+          return;
+        }
       }
-      hash.update('"');
-      return;
+      if (!/[\x00-\x1f"\\\uD800-\uDFFF]/.test(value)) {
+        if (value.length <= 2_500_000) {
+          const utf8 = Buffer.from(value, 'utf8');
+          if (largeUtf8Cache.length >= 4) largeUtf8Cache.shift();
+          largeUtf8Cache.push([value, utf8]);
+          hash.update('"');
+          hash.update(utf8);
+          hash.update('"');
+          return;
+        }
+        hash.update('"');
+        for (let off = 0; off < value.length; off += 65_536) {
+          const slice = value.length <= 65_536 && off === 0 ? value : value.slice(off, off + 65_536);
+          const { written } = utf8Encoder.encodeInto(slice, utf8Scratch);
+          hash.update(utf8Scratch.subarray(0, written));
+        }
+        hash.update('"');
+        return;
+      }
     }
     const json = JSON.stringify(value);
     if (json.length <= 32_768) { hash.update(json, 'utf8'); return; }
