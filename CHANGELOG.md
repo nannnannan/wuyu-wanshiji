@@ -4,6 +4,18 @@
 
 ---
 
+## [0.5.0-m5] - 2026-12-25（V5.0 Milestone 5：全库八大门禁含 1,391.7 万对 `G8.2` 达成字面 `0/0` 绝对大满贯、V5 因果年鉴导出器与摘录复制 · PR #9）
+
+### 全库八大门禁绝对零错零警大满贯
+- 彻底解耦全库最后 `42` 对 `B24` 同域 `G8.2` 高余弦传闻（`40` 条 Wave-8 重铸 ＋ `3` 组近重名标题更名与全库横扫）。
+- 全量 4,096 维嵌入（`21,514/21,514`，`31,888` 条星簇桥梁）与八大门禁实测：**`validate_canon` / `G1–G6` / `G7`（`78,494` 关系、`0` 孤岛、`0` `deg<=1`、`seedCoverage=1`、`branchCoverage=1`）/ `G8.1` / `G8.2`（`13,917,203` 对 4,096 维余弦对比 `0` err / `0` warn！）/ `G8.3` / `C1–C6` / `check_v4_quality --all --strict --fail-on-warn` 全部达成字面 `0` error / `0` warning**。
+
+### V5.0 因果年鉴静态 HTML 导出器与图鉴快筛/摘录复制
+- 新增零依赖 `scripts/export_v5_chronicle.mjs`（`pnpm chronicle:export`）与 `tests/v5-chronicle-export.test.ts`，导出全公开层自包含《五域万世纪》V5.0 因果年鉴 HTML（含 30 线六域星图、72 场危机与 12 卷正典概览，零密层、零 `——`）。
+- 为 `apps/web/src/codex/StoryArcs.tsx` 新增「全部 / 当前入局 / 含定期危机 / 含不定期危机」快捷态势胶囊与「复制因果摘录（Markdown）」按钮（`formatStoryArcChronicleMarkdown`）；`typecheck` / `@wuyu/web typecheck` / `lint:deps` / `build:web`（`7.32s`）/ `@wuyu/web` `21/21`（`145/145` 用例）/ 后端核心回归（`v5-chronicle-export`、`v5-story-arc-e2e` 7/7、`c4` `p95=22.169ms`、`v2-s4` `p95=6.868ms`、`v2-s2` `cold p95=0.168ms`）全绿。
+
+---
+
 ## [0.5.0-m4] - 2026-12-25（V5.0 Milestone 4：`G8.2` 遗留高余弦清零与告警腰斩、30 线全局星图 `StoryArcPanorama` 与全六域四幕矩阵 · PR #8）
 
 ### Wave-7 语义近邻解耦与现代热词清零（`180` 条词条）
