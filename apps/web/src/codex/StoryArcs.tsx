@@ -35,6 +35,7 @@ import {
   type ResolvedLoreRef,
   type StoryArcFilter,
 } from './story-arcs.ts';
+import { StoryArcGraph } from './StoryArcGraph.tsx';
 
 const INITIAL_FILTER: StoryArcFilter = { q: '', region: '', scope: '', onlyActive: false };
 
@@ -169,6 +170,15 @@ export function StoryArcDetail({
 
         <section className="arc-anchors" aria-label="关联危机与核心人物势力">
           <h4><Compass size={17} />势局关联与伏笔</h4>
+          <StoryArcGraph
+            arc={arc}
+            allArcs={allArcs}
+            activeSpine={activeSpine}
+            crises={crises}
+            loreTitles={loreTitles}
+            onSelectArc={onSelectArc}
+            onOpenLore={onOpenLore}
+          />
           <div className="arc-anchor-grid">
             {arc.relatedCrisisIds.length > 0 && (
               <div className="arc-anchor-group">

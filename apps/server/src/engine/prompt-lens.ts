@@ -1,26 +1,28 @@
 import { gunzipSync } from 'node:zlib';
 import {
   AssembledContextSchema, formatPlayerPositioning, formatPublicPlayerPersona, LensUsageSchema, LensViewSchema,
-  type AssembledContext, type CanonicalMessage, type LensBlock, type LensPreview,
-  type LensView, type PackOrigin,
+  NarratorBriefSchema, playerBookPrompt, RENDER_BOUNDARY,
+  type ActiveStorySpine, type AssembledContext, type CanonicalMessage, type LensArcSource, type LensBlock,
+  type LensPreview, type LensStoryTrace, type LensView, type PackOrigin,
 } from '@wuyu/shared';
 import { chars, clampBudget } from '../context/budget/index.ts';
 import { calendarStamp } from '../context/layout/index.ts';
 import { compilePack, fitPack, generationForPack, presetPrefix, presetTail, readPack, weavePack } from '../context/presets/index.ts';
 import { ROLE_PROMPTS } from '../context/profiles/index.ts';
 import type { LoreView } from '../domain/lore/read/index.ts';
-import { narrativePreset,playerWorldbook } from '../domain/memory/index.ts';
-import { playerBookPrompt, RENDER_BOUNDARY } from '@wuyu/shared';
+import { narrativePreset, playerWorldbook } from '../domain/memory/index.ts';
 import { readMaterializedState } from '../domain/state/read/index.ts';
 import { activeHead } from '../domain/tree/index.ts';
 import { readDatabaseVersion, type ReadonlyDb } from '../infra/db/read/index.ts';
 import type { ModelBudget, Usage } from '../infra/router/index.ts';
 import { EngineError } from './contracts/index.ts';
-import type { LeakGuard } from './pipeline/index.ts';
+import { sanitizeBriefSpines, type LeakGuard } from './pipeline/index.ts';
 type LoreSafety={guard:LeakGuard};
 
 type Frame=Pick<AssembledContext,'messages'|'pack'|'stateBodyEnd'> & {
   budget?:AssembledContext['inspector']['budget'];usage?:Usage; hiddenHint?:number;
+  candidates?:readonly AssembledContext['inspector']['candidates'][number][];
+  storySpines?:readonly ActiveStorySpine[];
 };
 const labels:Record<PackOrigin['type'],string>={
   module:'预设指令',newChat:'新对话标记',continue:'续写提示',persona:'玩家人设',scene:'本轮情境',
@@ -84,7 +86,7 @@ export function projectLens(frame:Frame,visible:Set<string>,current:string|undef
       add({...base,group:live?'input':'history',role:item.role,title:live?'玩家输入':item.role==='user'?'玩家旧话':'主笔前文'});
     }else if(item.label==='state'){
       // Only return the state before the director, and the public memory after its exact boundary.
-      // On earlier snapshots without the boundary, the rest of the state is never guessed.
+      // Expose only the strictly public story-spine tail if present, keeping npc_intent and clues masked.
       const start=text.indexOf('【本轮导演简报】');
       if(start<0){
         if(current)blocks.push(hidden('旧版状态',base.chars,'旧版未标出公开部分。'));
@@ -94,7 +96,16 @@ export function projectLens(frame:Frame,visible:Set<string>,current:string|undef
       const end=Math.max(start,Math.min(text.length,frame.stateBodyEnd??text.length));
       const before=text.slice(0,start), after=text.slice(end);
       if(before)add({...base,title:'当前状态',group:'state',text:before,chars:chars(before)});
-      blocks.push(hidden('本轮导演简报',chars(text.slice(start,end)),'含人物意图和未明线索。'));
+      const directorSlice=text.slice(start,end);
+      const spineOffset=directorSlice.indexOf('【当前因果主线与势局脉络】');
+      const spineSlice=spineOffset>=0?directorSlice.slice(spineOffset):'';
+      if(spineSlice&&!privateLabel.test(spineSlice)&&!safety.guard.hits(spineSlice).length){
+        const maskedDirector=directorSlice.slice(0,spineOffset);
+        if(maskedDirector)blocks.push(hidden('本轮导演简报',chars(maskedDirector),'含人物意图和未明线索。'));
+        add({...base,group:'lore',title:'当前因果主线与势局脉络',text:spineSlice,chars:chars(spineSlice)});
+      }else{
+        blocks.push(hidden('本轮导演简报',chars(directorSlice),'含人物意图和未明线索。'));
+      }
       if(after&&!blockedHistory)add({...base,title:'校准、日录与回忆',group:'state',text:after,chars:chars(after)});
       else if(after)blocks.push(hidden('记忆片段',chars(after),'历史部分已变化。'));
     }else if(item.label==='hint'){
@@ -142,14 +153,21 @@ function pathTo(db:ReadonlyDb,head:string):Row[]{
   return path;
 }
 function stored(db:ReadonlyDb,turnId:string,userNode:string,expected:string):Frame|undefined{
-  const changed=db.get('SELECT context_gz FROM rebuilt_turn_contexts WHERE turn_id=?',turnId)?.context_gz;
-  const bytes=changed??db.get('SELECT assembled_gz FROM turn_contexts WHERE user_node=?',userNode)?.assembled_gz;
+  const rebuilt=db.get('SELECT context_gz, brief_gz FROM rebuilt_turn_contexts WHERE turn_id=?',turnId);
+  const bytes=rebuilt?.context_gz??db.get('SELECT assembled_gz FROM turn_contexts WHERE user_node=?',userNode)?.assembled_gz;
   if(!(bytes instanceof Uint8Array))return;
   const value=AssembledContextSchema.parse(JSON.parse(gunzipSync(bytes,{maxOutputLength:32*1024*1024}).toString('utf8')));
   if(value.contextHash!==expected)return;
   const budget=value.inspector.budget;
   const gap=budget.A[0]+budget.B[0]+budget.C[0]+budget.D[0]-value.messages.reduce((n,m)=>n+chars(m.text),0);
-  return {messages:value.messages,budget,pack:value.pack,stateBodyEnd:value.stateBodyEnd,...(gap>0?{hiddenHint:gap}:{})};
+  const briefBytes=rebuilt?.brief_gz??db.get('SELECT brief_gz FROM turn_briefs WHERE user_node=?',userNode)?.brief_gz;
+  let storySpines:ActiveStorySpine[]|undefined;
+  if(briefBytes instanceof Uint8Array){
+    const parsed=NarratorBriefSchema.safeParse(JSON.parse(gunzipSync(briefBytes,{maxOutputLength:8*1024*1024}).toString('utf8')));
+    if(parsed.success&&parsed.data.storySpines?.length)storySpines=parsed.data.storySpines;
+  }
+  return {messages:value.messages,budget,pack:value.pack,stateBodyEnd:value.stateBodyEnd,
+    candidates:value.inspector.candidates,...(storySpines?{storySpines}:{}),...(gap>0?{hiddenHint:gap}:{})};
 }
 const summary=(frame:Frame)=>{
   const {budget,pack}=frame;
@@ -157,7 +175,52 @@ const summary=(frame:Frame)=>{
     excluded:budget.excluded,truncated:budget.truncated}:{}),...(pack?{pack}:{}),...(frame.usage?{usage:frame.usage}:{})};
 };
 
-export function createLens(open:(id:string)=>ReadonlyDb,master:()=>LoreView,safety:()=>LoreSafety,z1Core:string,budget:()=>ModelBudget){
+const dropReasons:Record<string,string>={
+  budget_full:'窗口预算已满',below_threshold:'相关性未达入窗阈值',gate_blocked:'门禁未放行',
+  duplicate:'同源词条已占位',not_selected:'本轮未选中入窗',
+};
+function translateReason(reason:string|undefined):string|undefined{
+  if(!reason)return undefined;
+  return dropReasons[reason]??reason;
+}
+function publicArcTitle(id:string,view:LoreView,safety:LoreSafety):string|undefined{
+  const entry=view.get(id);
+  if(!entry||entry.status!=='canon')return undefined;
+  if(entry.profiles!=='*'&&!entry.profiles.split(',').includes('narrator'))return undefined;
+  if(safety.guard.hits(entry.title).length)return undefined;
+  return entry.title;
+}
+function buildStoryTrace(
+  spines:readonly ActiveStorySpine[]|undefined,
+  candidates:Frame['candidates'],
+  view:LoreView,
+  safety:LoreSafety,
+):LensStoryTrace|undefined{
+  const safeSpines=spines?.length?sanitizeBriefSpines(spines,safety.guard.strip):[];
+  const arcSources:LensArcSource[]=[];
+  const seen=new Set<string>();
+  for(const candidate of candidates??[]){
+    if(seen.has(candidate.id)||!candidate.hits?.some(h=>h.channel==='bound'&&h.detail==='active_arc'))continue;
+    const title=publicArcTitle(candidate.id,view,safety);
+    if(!title)continue;
+    seen.add(candidate.id);
+    arcSources.push({
+      id:candidate.id,title,placed:!!candidate.placed,
+      ...(candidate.placed?{slot:candidate.placed.slot,granularity:candidate.placed.granularity}
+        :{reason:translateReason(candidate.reason)??'本轮未选中入窗'}),
+    });
+  }
+  return safeSpines.length||arcSources.length?{spines:safeSpines,arcSources}:undefined;
+}
+
+export function createLens(
+  open:(id:string)=>ReadonlyDb,
+  master:()=>LoreView,
+  safety:()=>LoreSafety,
+  z1Core:string,
+  budget:()=>ModelBudget,
+  previewTrace?:(id:string,input:string)=>{spines:readonly ActiveStorySpine[];arcSourceIds:readonly string[]},
+){
   // The disk source is the game's own frozen request. Retain a bounded session view for
   // continuations/openings which have no separate frozen context. Never cache a hint body.
   const recent=new Map<string,{frame:Frame;size:number}>();
@@ -203,8 +266,11 @@ export function createLens(open:(id:string)=>ReadonlyDb,master:()=>LoreView,safe
       if(!frame)return {...base,mode:'unavailable',blocks:[],notice:[kind==='opening'?'没有保存这一幕的模型请求。本地开场无需模型。':'该回合未保留可核对的提示词。']};
       if(!frame.messages.length)return {...base,mode:'local',blocks:[],notice:['本地开场直接使用游戏素材，没有向模型发送提示词。']};
       const usage=LensUsageSchema.safeParse(row?.usage_json?JSON.parse(String(row.usage_json)):frame.usage);
-      const blocks=projectLens(frame,visible,userId,safety());
+      const currentSafety=safety();
+      const blocks=projectLens(frame,visible,userId,currentSafety);
+      const storyTrace=buildStoryTrace(frame.storySpines,frame.candidates,master(),currentSafety);
       return LensViewSchema.parse({...base,mode:live?'recorded':'frozen',blocks,...summary(frame),...(usage.success?{usage:usage.data}:{}),
+        ...(storyTrace?{storyTrace}:{}),
         notice:['主笔交给通道的消息。各协议可能合并连续消息或调整角色。',...(frame.pack?.omitted.length?['部分模块因窗口不足或依赖脚本未送入。']:[])]});
     } finally{db.close();}
   }
@@ -239,9 +305,25 @@ export function createLens(open:(id:string)=>ReadonlyDb,master:()=>LoreView,safe
       const size=(xs:CanonicalMessage[])=>estimate(xs.map(m=>m.text).join(''));
       if(pack)fitPack(pack,Math.max(0,capacity-size(base)));
       const messages=pack?weavePack(pack,{root,scene:placeCard,current,state:status,past:[],lore:[],tail:[tail]}):base;
-      const blocks=projectLens({messages},new Set(),undefined,safety());
+      const currentSafety=safety();
+      const blocks=projectLens({messages},new Set(),undefined,currentSafety);
+      let storyTrace:LensStoryTrace|undefined;
+      if(previewTrace){
+        const resolved=previewTrace(id,input);
+        const safeSpines=sanitizeBriefSpines(resolved.spines,currentSafety.guard.strip);
+        const arcSources:LensArcSource[]=[];
+        const seen=new Set<string>();
+        for(const refId of resolved.arcSourceIds){
+          if(seen.has(refId))continue;
+          const title=publicArcTitle(refId,view,currentSafety);
+          if(!title)continue;
+          seen.add(refId);
+          arcSources.push({id:refId,title,placed:false,reason:'预览阶段将在落笔时按预算入窗'});
+        }
+        if(safeSpines.length||arcSources.length)storyTrace={spines:safeSpines,arcSources};
+      }
       return LensViewSchema.parse({mode:'preview',kind:'preview',headNodeId:head,blocks,capacity,used:size(messages),
-        unit:tokenCost?'tokens':'chars',pack:pack?.report,
+        unit:tokenCost?'tokens':'chars',pack:pack?.report,...(storyTrace?{storyTrace}:{}),
         notice:['预览只用当前场景、人设和草稿。历史、当回检索与导演简报在落笔时加入。随机宏用固定样例。',
           ...(config.pack&&!pack?['预设原件缺失，当前沿用五域方案。']:[])]});
     }finally{db.close();}

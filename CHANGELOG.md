@@ -4,6 +4,20 @@
 
 ---
 
+## [0.5.0-m2] - 2026-12-25（V5.0 Milestone 2：全门禁字面零错零警、全库 `deg >= 2` 因果图谱、H1–H6 减负、PromptLens `storyTrace` 与因果星图 · PR #6）
+
+### 全库深扫重铸与全门禁字面 0 Error / 0 Warning
+- 累计合入 `2,133` 条精修词条（Wave-2/3 `1,046` 条、Wave-4 `CANONFIX/GEOV/CRAFTV` `922` 条、Wave-4.9 零警收官 `165` 条）、`1,419` 项关系补丁（`357` 条注记修复 ＋ `1,046` 条 G2 合规因果枢纽边）、`122` 条 `canon_facts` 补丁及 `26` 组改名全库横扫；同步修订 `世界观正典/01_`、`03_` 并重建 `canon_index.json`，对齐 `content/crisis-pools/` 三处 P1 设定。
+- 全库 `24` 批 `21,252` 条词条达成字面 **`0` 孤岛且 `0` 个 `deg <= 1` 单叶节点**（总关系 `78,409` 条）；彻底废除残余 `收孤寮`/`孤星避风客栈`/`大雪融路义举`/`正魔合演`/`正魔并炉`/`B08` 秘境温泉安全公园与出戏热词。
+- 全门禁实测：`validate_canon.mjs` **`0` err / `0` warn**；`G1–G6` **`0` err / `0` warn**；`G7` **`PASS`**；`C1–C6`（`check_story_continuity.mjs --strict`）**`ok: true`（`0` err / `0` warn）**；`check_v4_quality.mjs --all --strict --fail-on-warn` **`scanned=21338, 0 err / 0 warn -> PASS`**；增量 `4,096` 维 `Qwen/Qwen3-Embedding-8B` 完成 **`21,514/21,514`（`remainingPending: 0`，`31,925` 条星簇向量桥梁）**；完整 `G8`（`13,917,203` 对 4,096 维余弦对比）**`0` err `PASS`**。
+
+### 引擎性能跃迁、PromptLens `storyTrace` 与 `StoryArcGraph`
+- 落地 H1–H6 上下文与记忆热路径减负（未改测试阈值、维持 V9 零迁移与 82 键 `API_CONTRACTS`）：3,000 回合记忆快照压降至 **`p50=4.547ms / p95=6.812ms < 8ms`**（单跑 `p95=4.925ms`），1M 字符总装单跑 **`p50=26.974ms / p95=43.140ms < 50ms`**。
+- 新增 PromptLens `storyTrace`（`packages/shared/src/prompt-lens.ts`、`apps/server/src/engine/prompt-lens.ts`、`apps/web/src/lens/PromptLens.tsx`），覆及 `recorded`/`frozen`/`preview` 三态并严格守恒遮蔽边界；新增零依赖内联 SVG 区域因果星图 `apps/web/src/codex/StoryArcGraph.tsx`。
+- 构建与单测：`typecheck` / `@wuyu/web typecheck` / `lint:deps`（`351` 模块 / `1,755` 依赖 / `0` 违规） / `build:web`（`1,959` 模块）全通；`@wuyu/web` `21/21` 文件（`144/144` 用例）全绿；root `tests/*.test.ts` 全部 `81` 套件单工覆盖通过（Wave 1 `c4-front-pipeline:621` 因 GC 抖动 `50.032ms`，紧接单工复测 `43.140ms` 全绿）。
+
+---
+
 ## [0.5.0-m1] - 2026-12-25（V5.0 故事连贯性、30 条四幕故事主干弧与因果引擎重构 · PR #5）
 
 ### 故事主干弧体系与运行期因果引擎

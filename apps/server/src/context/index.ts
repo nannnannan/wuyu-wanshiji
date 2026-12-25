@@ -31,6 +31,8 @@ export interface ContextDeps {
   };
   /** Optional observational clock for Inspector. Never affects layout, scoring or hash. */
   readonly measure?: () => number;
+  /** Internal fast-path when snapshot was already materialized & typed in-process on the same turn. */
+  readonly trustedSnapshot?: boolean;
 }
 
 function allocateFocusedContext(
@@ -106,7 +108,7 @@ export async function assembleContext(req: ContextRequest, snap: ReadSnapshot, d
   const finish = timings.start('total');
   const request = timings.run('normalize', () => ContextRequestSchema.parse(req));
   const profile = getProfile(request.profile, request.subProfile);
-  const snapshot = timings.run('snapshot', () => ReadSnapshotSchema.parse(snap));
+  const snapshot = timings.run('snapshot', () => deps.trustedSnapshot ? snap : ReadSnapshotSchema.parse(snap));
   const path = activePath(snapshot);
   const input = currentInput(request, snapshot);
 

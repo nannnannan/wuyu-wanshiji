@@ -1,8 +1,30 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.0 故事连贯性与因果主线全库重构（Milestone 1 · PR #5）** 在 `feat/v4-story-continuity` 完成全部工程与语料改造，准备经 PR #5 合入 `main`（上游基线为 PR #4 `ef4bffb`）。随后将在新分支持续推进 Wave-2/3 深度精修（`B21` `long_core` 清零至字面 `0 warn`、`B20` 第四章双向互引与全库口碑深度清扫、PromptLens 主线追踪 + 区域星图 + 上下文 P95 减负）。真实付费 LLM 对局、真机交互与本地物理机微基准仍保留待驾驶员亲自验收（`driver-accepted: pending`）。
+> 2026-12-25　**V5.0 Milestone 2（Wave-2/3/4/4.9 全库深度清零、全门禁字面零错零警、全库 `deg >= 2` 因果图谱、H1–H6 引擎减负、PromptLens `storyTrace` 与区域因果星图 · PR #6）** 已在 `feat/v5-wave2-deep-continuity` 完工并准备经 PR #6 合并入 `main`（上游基线为 PR #5 `3cfb647`）。后续将在新分支持续推进 Wave-3 端到端多幕连贯性实测演练（实库四幕推进压测）、五域舆图-因果主线联动与 `G8.1` 长度/语义打磨。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.0 Milestone 1 故事连贯性与因果主线交付事实（2026-12-25 · PR #5）
+## V5.0 Milestone 2 全门禁字面零错零警与引擎/星图升级交付事实（2026-12-25 · PR #6）
+
+- **全库 24 批深扫重铸（累计精修 `2,133` 条词条 ＋ `1,419` 项关系补丁 ＋ `122` 条 `canon_facts` 补丁 ＋ `26` 组旧标题全库横扫）**：
+  - **Wave-2/3（`1,046` 条）**：清零 `B21` 全部 `118` 条 `long_core` 与 `486` 条魔道/卫星人物词条、`B22` `173` 条奇遇与伏笔、`B20` `16` 条第四章双向互引、`B01–B19/B23` `108` 条深扫词条、`B24` `101` 条魔道传闻、`46` 条关键 `keys` 同步，补齐 `357` 条残余温情关系注记与 `515` 条 G2 合规枢纽边；
+  - **Wave-4（`922` 条 ＋ `531` 条终极收口边 ＋ 正典/危机 P1 对齐）**：`CANONFIX-01..21`（`123` 条，降格柳霁衡为地仙万情研习仙官、修正 `27` 条 `B02` 地仙/天仙 `lifespanYears: null`、修正秦镇北 `faction_id: wy-v09-fac-005`、清扫 `B10` 阴司生前苦衷听证与残留 `云梦药泽`/热词）、`GEOV-01..50`（`480` 条 `B03/B07/B12/B13/B14` 深洗）、`CRAFTV-01..35`（`319` 条 `B15–B19` 深洗）、`REL-NEXUS-06..09`（`531` 条 G2 合规边，使全库 `24` 批 `21,252` 条词条达成字面 **`0` 个孤岛且 `0` 个 `deg <= 1` 单叶节点**，总关系达 **`78,409`** 条），同步修正 `世界观正典/01_`、`03_` 并以 `--build-index` 重建 `canon_index.json`，对齐 `content/crisis-pools/{periodic,irregular}.json` 三处 P1 细节；
+  - **Wave-4.9 零警收官（`165` 条 ＋ 12 组改名 `378` 处横扫）**：彻底废除残余 `收孤寮`（重铸为 `寒崖铁槛童役棚`）、`孤星崖壁暖火避风客栈`（改为 `孤星崖壁收费石屋`）、`大雪融路义举`、`正魔合演/正魔并炉/把酒言欢/面冷心热/刀子嘴`、`B08` 9 条秘境温泉安全公园残留与全部 `63` 条 `C1` `proseDrifts` 警告。
+- **全套内容与图谱门禁历史性「字面零错零警」实测**：
+  - `node 世界观正典/validate_canon.mjs --json`：**`ok: true`（`0` err / `0` warn，12/12 卷，148,858 字，262/262 槽位）**；
+  - `pnpm lore:merge --batch B01..B24 --sync-meta` `24/24` PASS ＋ `pnpm lore:index` `ok: true`（`21,514` 条、`262/262` 槽位）；
+  - `pnpm lore:validate --all --milestone M4 --json`（**G1–G6**）：**`ok: true`（`0` err / `0` warn）**；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`（**G7**）：**`PASS`**（`21,252` 条、`78,409` 条关系、`0` 孤岛、`averageDegree=7.3361`、`seedCoverage=0.9963`、`branchCoverage=0.9804`）；
+  - `node scripts/check_story_continuity.mjs --strict`（**C1–C6**）：**`ok: true`（`0` err / `0` warn，`proseDrifts: 0`，`B22` 铺垫率与后续链双 100%）**；
+  - `node scripts/check_v4_quality.mjs --all --strict --fail-on-warn`：**`scanned=21338, errors=0, warns=0 -> PASS`**（`Q1–Q6` 全部 `0` err / `0` warn）；
+  - `pnpm world:build`（`warnings: []`）＋ 增量 `4,096` 维 SiliconFlow `Qwen/Qwen3-Embedding-8B`（`--no-send-dim`）：新算 `2,106` 条、沿用 `19,408` 条，实现 **`21,514 / 21,514`（`remainingPending: 0`）** 并重筑 **`31,925` 条**跨类星簇向量桥梁；**完整 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`** **`PASS`（`G8.1` `0` err / `31` warn、`G8.2` `13,917,203` 对 4,096 维余弦对比 `0` err / `b20FemaleMaxCosine=0.7834`、`G8.3` `0` err / `0` warn / `maxNodeDegree=77`）**。
+- **引擎 H1–H6 性能跃迁、PromptLens `storyTrace` 与 `StoryArcGraph` 纯 SVG 因果星图**：
+  - **上下文与记忆热路径减负（未修改任何测试阈值，零语义删减，零迁移，维持 82 键 `API_CONTRACTS`）**：合并 SQL 表检与三层锚点 `UNION ALL`、FTS5 `OR` 预检快路、`WeakMap` 预编译语句、写时复制 `baselineForReplay`、BMP/ASCII `countText` 快路与 32KB 流式 `hashContext`；云端 4-vCPU 实测 `3,000` 回合记忆快照 **`p50=4.547ms / p95=6.812ms < 8ms`**（单跑 `p95=4.925ms`），1M 字符总装单跑 **`p50=26.974ms / p95=43.140ms < 50ms`**（28 文件混跑曾因 GC 抖动录得 `50.032ms`，紧接单工复测 `43.140ms` 全绿）。
+  - **PromptLens `storyTrace`**：扩展 `packages/shared/src/prompt-lens.ts` 与 `apps/server/src/engine/prompt-lens.ts`，覆盖 `recorded`/`frozen`/`preview` 三态，在 `projectLens` 精确透出公开层 `【当前因果主线与势局脉络】` 并严格保持 `在场人物意图`/`未明线索` 遮蔽与字符数 100% 守恒；前端 `apps/web/src/lens/PromptLens.tsx` 新增可折叠新中式卡片「因果主线与激活追踪」。
+  - **`StoryArcGraph` 区域因果星图**：新增零外部依赖内联 SVG 组件 `apps/web/src/codex/StoryArcGraph.tsx`，在「五域图鉴 · 因果主线」直观呈现中心主线、朱砂危机节点、赤金虚线跨线跳转与青碧图鉴锚点。
+- **全仓构建与测试实测**：`pnpm run typecheck`、`pnpm --filter @wuyu/web typecheck`、`pnpm run lint:deps`（`351` 模块 / `1,755` 依赖 / `0` 违规）、`WUYU_ISOLATED_BUILD=1 pnpm build:web`（`1,959` 模块、`7.80s`）全通；`@wuyu/web` 单工测试 **`21/21` 文件 · `144/144` 用例全绿（0 React 警告）**；root `tests/*.test.ts` 三波单工实测覆盖全部 **`81` 文件**（Wave 2 `28/28` / `484` 过、Wave 3 `25/25` / `255` 过 `9` 跳过、Wave 1 `27/28` 仅 `c4-front-pipeline:621` `50.032ms` GC 抖动，紧接单跑 `c4-front-pipeline` `23/23` `p95=43.140ms` 全绿；含 `v5-story-continuity.test.ts` `9/9` 与 `v2-s4-long-memory-v5.test.ts` `14/14`）。
+
+---
+
+## V5.0 Milestone 1 故事连贯性与因果主线交付事实（2026-12-25 · PR #5 已合入 `main` `3cfb647`）
 
 - **30 条四幕区域/跨疆故事主干弧与因果图谱贯通**：
   - 新建纯公开层故事主干弧注册表 [content/story-arcs/arcs.json](./content/story-arcs/arcs.json)：共 **30 条四幕主干弧**（东苍/西荒/南蛮/北海/中天各 5 条 + 五域跨疆 5 条），**100% 覆盖全部 `72/72` 定期与不定期危机池**（反派与势力覆盖缺口双归零），并补织 **`369` 条主干弧 CSR 图谱脊梁边**（`30/30` 弧第 1→2→3→4 幕相邻承转全贯通）。

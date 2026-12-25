@@ -1,19 +1,45 @@
 import { DailyVersionSchema, NarrativePresetConfigSchema, NpcPatchSchema } from '@wuyu/shared';
 import type { CastMember, DailySummary, PathNode, StateSnapshot } from '@wuyu/shared';
 import { meetingGap } from '../clock/index.ts';
-import type { DbReader } from '../../infra/db/read/index.ts';
+import type { DbReader, ReadonlyStatement } from '../../infra/db/read/index.ts';
 import { memoryVisibility } from './eligibility.ts';
 
+const archiveStmts = new WeakMap<DbReader, Map<string, ReadonlyStatement>>();
+function archiveStmt(db: DbReader, sql: string): ReadonlyStatement {
+  let cache = archiveStmts.get(db);
+  if (!cache) { cache = new Map(); archiveStmts.set(db, cache); }
+  let stmt = cache.get(sql);
+  if (!stmt) { stmt = db.prepare(sql); cache.set(sql, stmt); }
+  return stmt;
+}
+
+const presetCache = new WeakMap<DbReader, Map<string, { raw: string; value: ReturnType<typeof NarrativePresetConfigSchema.parse> }>>();
+
 export function narrativePreset(db: DbReader, saveId: string) {
-  const data = db.get('SELECT narrative_preset_json FROM context_preferences WHERE save_id=?', saveId);
-  return NarrativePresetConfigSchema.parse(data ? JSON.parse(String(data.narrative_preset_json)) : {});
+  const data = archiveStmt(db, 'SELECT narrative_preset_json FROM context_preferences WHERE save_id=?').get(saveId);
+  const raw = data ? String(data.narrative_preset_json) : '';
+  let bySave = presetCache.get(db);
+  if (!bySave) { bySave = new Map(); presetCache.set(db, bySave); }
+  const cached = bySave.get(saveId);
+  if (cached && cached.raw === raw) {
+    return {
+      ...cached.value,
+      modules: { ...cached.value.modules },
+      summary: { ...cached.value.summary },
+      generation: { ...cached.value.generation },
+    };
+  }
+  const value = NarrativePresetConfigSchema.parse(raw ? JSON.parse(raw) : {});
+  bySave.set(saveId, { raw, value });
+  return value;
 }
 
 export function npcPatches(db: DbReader, saveId: string, ids?: readonly string[]) {
   if (ids && !ids.length) return [];
-  return db.all(`SELECT npc_id AS npcId,note,updated_at AS updatedAt FROM npc_patches
-    WHERE save_id=? AND (?2 IS NULL OR npc_id IN (SELECT value FROM json_each(?2))) ORDER BY npc_id`,
-  saveId, ids ? JSON.stringify(ids) : null).map(row => NpcPatchSchema.parse(row));
+  if (!archiveStmt(db, 'SELECT 1 FROM npc_patches WHERE save_id=? LIMIT 1').get(saveId)) return [];
+  return archiveStmt(db, `SELECT npc_id AS npcId,note,updated_at AS updatedAt FROM npc_patches
+    WHERE save_id=? AND (?2 IS NULL OR npc_id IN (SELECT value FROM json_each(?2))) ORDER BY npc_id`)
+    .all(saveId, ids ? JSON.stringify(ids) : null).map(row => NpcPatchSchema.parse(row));
 }
 
 export function versionsForDay(db: DbReader, day: DailySummary, path: readonly { id:string; hidden:boolean }[]) {

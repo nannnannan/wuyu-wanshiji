@@ -100,11 +100,13 @@ export function readOpenCommitments(db: DbReader, actors: readonly string[], sea
         || (a.dueSeason ?? Infinity) - (b.dueSeason ?? Infinity) || a.openedSeason - b.openedSeason || byText(a.id, b.id))
       .slice(0, commitmentLimit);
   }
+  if (!statement(db, "SELECT 1 FROM commitments WHERE status = 'open' LIMIT 1").get()) return [];
+  const actorJson = JSON.stringify(actors);
   return statement(db, `SELECT id, counterparty, kind, summary, status, opened_season AS openedSeason, due_season AS dueSeason,
     location_id AS locationId, source_node AS sourceNode, updated_seq AS updatedSeq FROM commitments
     WHERE status = 'open' AND (counterparty IN (SELECT value FROM json_each(?1)) OR due_season <= ?2)
     ORDER BY (counterparty IN (SELECT value FROM json_each(?1))) DESC, due_season IS NULL, due_season, opened_season, id LIMIT ?3`).all(
-  JSON.stringify(actors), season + 1, commitmentLimit).map((row) => CommitmentSchema.parse(row));
+  actorJson, season + 1, commitmentLimit).map((row) => CommitmentSchema.parse(row));
 }
 
 const kinds = ['summary', 'episode', 'fact', 'hook'] as const;
@@ -155,14 +157,41 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
   }
   const pools = { summary: new Map<string, number>(), episode: new Map<string, number>(), fact: new Map<string, number>(), hook: new Map<string, number>() };
   const accumulate = (kind: DocKind, id: string, score: number) => pools[kind].set(id, (pools[kind].get(id) ?? 0) + score);
+  const flags = statement(db, `SELECT
+    EXISTS(SELECT 1 FROM memory_summaries) AS s,
+    EXISTS(SELECT 1 FROM memory_episodes) AS e,
+    EXISTS(SELECT 1 FROM memory_facts) AS f,
+    EXISTS(SELECT 1 FROM memory_hooks) AS h,
+    EXISTS(SELECT 1 FROM memory_entities WHERE doc_kind='summary') AS es,
+    EXISTS(SELECT 1 FROM memory_entities WHERE doc_kind='episode') AS ee,
+    EXISTS(SELECT 1 FROM memory_entities WHERE doc_kind='fact') AS ef,
+    EXISTS(SELECT 1 FROM memory_entities WHERE doc_kind='hook') AS eh,
+    EXISTS(SELECT 1 FROM memory_fact_retractions) AS r,
+    EXISTS(SELECT 1 FROM chronicle) AS c,
+    EXISTS(SELECT 1 FROM commitments WHERE status='open') AS o`).get()!;
+  const hasAny: Record<DocKind, boolean> = {
+    summary: !!flags.s,
+    episode: !!flags.e,
+    fact: !!flags.f,
+    hook: !!flags.h,
+  };
+  const hasEntity: Record<DocKind, boolean> = {
+    summary: !!flags.es,
+    episode: !!flags.ee,
+    fact: !!flags.ef,
+    hook: !!flags.eh,
+  };
   const indexed = statement(db, `SELECT doc_id FROM memory_entities WHERE entity_id = ? AND doc_kind = ? AND season_index <= ?
     ORDER BY season_index DESC, rowid DESC LIMIT ${entityLimit} OFFSET ?`);
   const seeks = new Map<DocKind, [string, number, DbRow[]][]>();
+  const zeroEpisodeEntities = new Set<string>();
   for (const kind of kinds) {
+    if (!hasAny[kind] || !hasEntity[kind]) continue;
     const wanted = owners && (kind === 'summary' || kind === 'episode') ? new Map([...owners].map((id) => [id, 3]))
       : kind === 'summary' ? new Map([...focus, ['world', 1]]) : focus;
     for (const [id, weight] of wanted) {
       const hits = indexed.all(id, kind, season, 0);
+      if (kind === 'episode' && hits.length === 0) zeroEpisodeEntities.add(id);
       if (hits.length === entityLimit) {
         const list = seeks.get(kind) ?? [];
         list.push([id, weight, hits]);
@@ -171,6 +200,7 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
       for (const { doc_id } of hits) accumulate(kind, String(doc_id), weight);
     }
   }
+  const hasRetractions = hasAny.fact && !!flags.r;
   // Quotas preserve different kinds of evidence within Top-24, plus a separate open-hook lane.
   const fetchRows = (kind: DocKind, ids: readonly string[]): DbRow[] => {
     if (!ids.length) return [];
@@ -188,10 +218,12 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
       WHERE d.id IN (${inIds}) AND d.season_index <= ?`
       + (kind === 'fact' ? ' AND retracted = 0' : '')).all(JSON.stringify(ids), season);
     if (kind === 'fact' && rows.length) {
-      const withdrawn = new Set(statement(db, `SELECT fact_id, by_node_id, superseded_by_fact_id FROM memory_fact_retractions
-        WHERE fact_id IN (SELECT value FROM json_each(?))`).all(JSON.stringify(rows.map(({ id }) => id)))
-        .filter(({ by_node_id, superseded_by_fact_id }) => validSource('fact:' + superseded_by_fact_id, by_node_id)).map(({ fact_id }) => fact_id));
-      return rows.filter(({ id, nodeId }) => validSource('fact:' + id, nodeId) && !withdrawn.has(id!));
+      const withdrawn = hasRetractions
+        ? new Set(statement(db, `SELECT fact_id, by_node_id, superseded_by_fact_id FROM memory_fact_retractions
+          WHERE fact_id IN (SELECT value FROM json_each(?))`).all(JSON.stringify(rows.map(({ id }) => id)))
+          .filter(({ by_node_id, superseded_by_fact_id }) => validSource('fact:' + superseded_by_fact_id, by_node_id)).map(({ fact_id }) => fact_id))
+        : undefined;
+      return rows.filter(({ id, nodeId }) => validSource('fact:' + id, nodeId) && (!withdrawn || !withdrawn.has(id!)));
     }
     if (kind === 'summary') return rows.filter(activeSummary);
     if (kind === 'episode') return rows.filter(({ id, nodeId, owner }) => (!owners || owners.has(String(owner))) && validSource('episode:' + id, nodeId));
@@ -213,25 +245,62 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
   // Repeated trigrams in the same phrase often share a page of hits.
   const checked = new Map<string, boolean>();
   const fts = statement(db, 'SELECT rowid, doc_ref FROM memory_fts WHERE memory_fts MATCH ? AND rowid < ? ORDER BY rowid DESC LIMIT ?');
-  for (const term of literalTrigramTerms(query.terms ?? [], 16)) {
-    let remaining = perTermLimit, before = Number.MAX_SAFE_INTEGER;
-    for (let size = perTermLimit; remaining; size = 128) {
-      const hits = fts.all(literalFtsQuery([term]), before, size);
-      const refs = hits.map(({ doc_ref }) => String(doc_ref));
+  const ftsPreflight = statement(db, 'SELECT rowid, doc_ref, text FROM memory_fts WHERE memory_fts MATCH ? ORDER BY rowid DESC LIMIT 32');
+  const ftsTerms = literalTrigramTerms(query.terms ?? [], 16);
+  if (ftsTerms.length && (hasAny.summary || hasAny.episode || hasAny.fact || hasAny.hook)) {
+    const probe = ftsTerms.length > 1 ? ftsPreflight.all(literalFtsQuery(ftsTerms)) : undefined;
+    if (probe && probe.length === 0) {
+      // Zero documents match any FTS term in this query.
+    } else if (probe && probe.length < 32) {
+      const refs = probe.map(({ doc_ref }) => String(doc_ref));
       for (const kind of kinds) {
+        if (!hasAny[kind]) continue;
         const prefix = kind + ':';
         const ids = refs.filter((ref) => ref.startsWith(prefix) && !checked.has(ref)).map((ref) => ref.slice(prefix.length));
         if (!ids.length) continue;
         for (const id of ids) checked.set(prefix + id, false);
         for (const row of fetchRows(kind, ids)) checked.set(prefix + row.id, true);
       }
-      for (const ref of refs) if (checked.get(ref)) {
-        const split = ref.indexOf(':');
-        accumulate(ref.slice(0, split) as DocKind, ref.slice(split + 1), 5);
-        if (!--remaining) break;
+      const lowerTexts = probe.map((row) => String(row.text).toLowerCase());
+      for (const term of ftsTerms) {
+        const needle = term.toLowerCase();
+        let remaining = perTermLimit;
+        for (let idx = 0; idx < refs.length; idx++) {
+          const ref = refs[idx]!;
+          if (!checked.get(ref) || !lowerTexts[idx]!.includes(needle)) continue;
+          const split = ref.indexOf(':');
+          accumulate(ref.slice(0, split) as DocKind, ref.slice(split + 1), 5);
+          if (!--remaining) break;
+        }
       }
-      if (hits.length < size) break;
-      before = Number(hits.at(-1)!.rowid);
+    } else {
+      const orderedTerms = [...ftsTerms].sort((a, b) => a.length - b.length);
+      const emptySubstrings: string[] = [];
+      for (const term of orderedTerms) {
+        if (emptySubstrings.some((sub) => term.includes(sub))) continue;
+        let remaining = perTermLimit, before = Number.MAX_SAFE_INTEGER, matchedAny = false;
+        for (let size = perTermLimit; remaining; size = 128) {
+          const hits = fts.all(literalFtsQuery([term]), before, size);
+          if (hits.length) matchedAny = true;
+          const refs = hits.map(({ doc_ref }) => String(doc_ref));
+          for (const kind of kinds) {
+            if (!hasAny[kind]) continue;
+            const prefix = kind + ':';
+            const ids = refs.filter((ref) => ref.startsWith(prefix) && !checked.has(ref)).map((ref) => ref.slice(prefix.length));
+            if (!ids.length) continue;
+            for (const id of ids) checked.set(prefix + id, false);
+            for (const row of fetchRows(kind, ids)) checked.set(prefix + row.id, true);
+          }
+          for (const ref of refs) if (checked.get(ref)) {
+            const split = ref.indexOf(':');
+            accumulate(ref.slice(0, split) as DocKind, ref.slice(split + 1), 5);
+            if (!--remaining) break;
+          }
+          if (hits.length < size) break;
+          before = Number(hits.at(-1)!.rowid);
+        }
+        if (!matchedAny) emptySubstrings.push(term);
+      }
     }
   }
   const select = (kind: DocKind, limit: number) => {
@@ -285,10 +354,12 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
       FROM memory_entities i CROSS JOIN memory_episodes d ON d.id=CAST(i.doc_id AS INTEGER)
       WHERE i.entity_id=? AND i.doc_kind='episode' AND d.owner=i.entity_id AND i.season_index<=?
       ORDER BY i.season_index DESC,i.rowid DESC LIMIT 24 OFFSET ?`);
+    const ownCheck = statement(db, `SELECT 1 FROM memory_entities WHERE entity_id=? AND doc_kind='episode' AND season_index<=? LIMIT 1`);
     for (const [index,group] of groups.entries()) {
       if (group.length >= recall.min) continue;
       for (const owner of new Set(recall.groups[index]!)) {
         if (owners && !owners.has(owner)) continue;
+        if (zeroEpisodeEntities.has(owner) || !ownCheck.get(owner, season)) continue;
         for (let offset = 0; group.length < recall.min; offset += entityLimit) {
           const candidates = own.all(owner,season,offset);
           for (const row of candidates) {
@@ -319,37 +390,78 @@ export function readMemory(db: DbReader, path: MemoryPath, season: number,
     return hits.map(({ id }) => byId.get(id)!);
   };
 
-  const selectedSummaries = select('summary', 8);
+  const selectedSummaries = hasAny.summary ? select('summary', 8) : [];
   // Keep a recent world anchor at each level even if a search focuses on one era or one NPC.
-  const anchor = statement(db, `SELECT d.id, ${summaryBounds} FROM memory_summaries d
-    WHERE d.owner = 'world' AND d.level = ? AND d.season_index <= ? ORDER BY d.season_index DESC, d.id DESC LIMIT 8`);
-  for (const level of owners && !owners.has('world') ? [] : [1, 2, 3]) {
-    const recent = anchor.all(level, season);
-    const hit = recent.find(activeSummary) ?? (recent.length < 8 ? undefined
-      : statement(db, `WITH path(id) AS MATERIALIZED (SELECT value FROM json_each(?))
-        SELECT d.id, ${summaryBounds} FROM memory_summaries d WHERE d.owner = 'world' AND d.level = ? AND d.season_index <= ? ${pathConstraints.summary}
-        ORDER BY d.season_index DESC, d.id DESC`).all(pathParam(), level, season).find(activeSummary));
-    if (hit && !selectedSummaries.some(({ id }) => id === hit.id)) selectedSummaries.push(hit);
+  if (hasAny.summary && (!owners || owners.has('world'))) {
+    const anchorAll = statement(db, `SELECT id, fromNode, toNode, level, owner FROM (
+        SELECT d.id, ${summaryBounds}, d.season_index AS s FROM memory_summaries d
+        WHERE d.owner = 'world' AND d.level = 1 AND d.season_index <= ?1 ORDER BY d.season_index DESC, d.id DESC LIMIT 8
+      ) UNION ALL SELECT id, fromNode, toNode, level, owner FROM (
+        SELECT d.id, ${summaryBounds}, d.season_index AS s FROM memory_summaries d
+        WHERE d.owner = 'world' AND d.level = 2 AND d.season_index <= ?1 ORDER BY d.season_index DESC, d.id DESC LIMIT 8
+      ) UNION ALL SELECT id, fromNode, toNode, level, owner FROM (
+        SELECT d.id, ${summaryBounds}, d.season_index AS s FROM memory_summaries d
+        WHERE d.owner = 'world' AND d.level = 3 AND d.season_index <= ?1 ORDER BY d.season_index DESC, d.id DESC LIMIT 8
+      )`).all(season);
+    for (const level of [1, 2, 3] as const) {
+      const recent = anchorAll.filter((r) => Number(r.level) === level);
+      const hit = recent.find(activeSummary) ?? (recent.length < 8 ? undefined
+        : statement(db, `WITH path(id) AS MATERIALIZED (SELECT value FROM json_each(?))
+          SELECT d.id, ${summaryBounds} FROM memory_summaries d WHERE d.owner = 'world' AND d.level = ? AND d.season_index <= ? ${pathConstraints.summary}
+          ORDER BY d.season_index DESC, d.id DESC`).all(pathParam(), level, season).find(activeSummary));
+      if (hit && !selectedSummaries.some(({ id }) => id === hit.id)) selectedSummaries.push(hit);
+    }
   }
-  const summaries = documents('summary', selectedSummaries, summaryColumns).map((row) => MemorySummarySchema.parse(row));
-  const facts = documents('fact', select('fact', 6), 'id, subject, predicate, object, node_id AS nodeId').map((row) => ContextFactSchema.parse(row));
-  const episodes = documents('episode', select('episode', 10), 'id, owner, text, node_id AS nodeId, season_index AS seasonIndex')
-    .map((row) => MemoryEpisodeSchema.parse(row));
-  const selectedHooks = select('hook', 6);
-  const hooks = documents('hook', selectedHooks, 'id, title, summary, origin_node AS originNode, season_index AS seasonIndex, related_ids_json')
-    .map(({ related_ids_json, ...row }, i) => MemoryHookSchema.parse({ ...row, status: selectedHooks[i]!.status,
-      summary: selectedHooks[i]!.note || row.summary, relatedIds: JSON.parse(String(related_ids_json)) }));
+  const summaries = documents('summary', selectedSummaries, summaryColumns).map((row) => ({
+    id: Number(row.id),
+    level: Number(row.level) as 1 | 2 | 3,
+    owner: String(row.owner),
+    fromNode: row.fromNode === null ? null : String(row.fromNode),
+    toNode: row.toNode === null ? null : String(row.toNode),
+    seasonIndex: Number(row.seasonIndex),
+    text: String(row.text),
+    supersededBy: row.supersededBy === null ? null : Number(row.supersededBy),
+  }));
+  const facts = hasAny.fact
+    ? documents('fact', select('fact', 6), 'id, subject, predicate, object, node_id AS nodeId').map((row) => ({
+      id: Number(row.id),
+      subject: String(row.subject),
+      predicate: String(row.predicate),
+      object: String(row.object),
+      nodeId: row.nodeId === null ? null : String(row.nodeId),
+    }))
+    : [];
+  const episodes = hasAny.episode
+    ? documents('episode', select('episode', 10), 'id, owner, text, node_id AS nodeId, season_index AS seasonIndex')
+      .map((row) => ({
+        id: Number(row.id),
+        owner: String(row.owner),
+        text: String(row.text),
+        nodeId: row.nodeId === null ? null : String(row.nodeId),
+        seasonIndex: Number(row.seasonIndex),
+      }))
+    : [];
+  const selectedHooks = hasAny.hook ? select('hook', 6) : [];
+  const hooks = selectedHooks.length
+    ? documents('hook', selectedHooks, 'id, title, summary, origin_node AS originNode, season_index AS seasonIndex, related_ids_json')
+      .map(({ related_ids_json, ...row }, i) => MemoryHookSchema.parse({ ...row, status: selectedHooks[i]!.status,
+        summary: selectedHooks[i]!.note || row.summary, relatedIds: JSON.parse(String(related_ids_json)) }))
+    : [];
   // Reuse the already indexed branch for the last year's records. Serializing thousands of
   // node IDs on every turn costs more than this lookup, even when there are no chronicles.
-  const chronicle = statement(db, `SELECT scope, season_index AS seasonIndex, text, close_node_id FROM chronicle
-    WHERE season_index = coalesce((SELECT from_season_index FROM clock_ledger WHERE kind='season_advance'
-      AND to_season_index=? ORDER BY seq DESC LIMIT 1), ?)
-    AND NOT EXISTS (SELECT 1 FROM crisis_events e WHERE e.chronicle_id=chronicle.id) ORDER BY id`).all(season, season - 1)
-    .filter(row => onPath(row.close_node_id))
-    .flatMap(({ scope, seasonIndex, text }) => {
-      const region = RegionSchema.safeParse(scope === 'world' ? 'global' : String(scope).replace(/^region:/u, ''));
-      return region.success ? [{ region: region.data, seasonIndex: Number(seasonIndex), text: String(text) }] : [];
-    });
-  return { summaries, facts, episodes, chronicle, hooks, commitments: readOpenCommitments(db, query.actorIds ?? [], season, query.commitments)
-    .filter(pact => onPath(pact.sourceNode)) };
+  const chronicle = flags.c
+    ? statement(db, `SELECT scope, season_index AS seasonIndex, text, close_node_id FROM chronicle
+      WHERE season_index = coalesce((SELECT from_season_index FROM clock_ledger WHERE kind='season_advance'
+        AND to_season_index=? ORDER BY seq DESC LIMIT 1), ?)
+      AND NOT EXISTS (SELECT 1 FROM crisis_events e WHERE e.chronicle_id=chronicle.id) ORDER BY id`).all(season, season - 1)
+      .filter(row => onPath(row.close_node_id))
+      .flatMap(({ scope, seasonIndex, text }) => {
+        const region = RegionSchema.safeParse(scope === 'world' ? 'global' : String(scope).replace(/^region:/u, ''));
+        return region.success ? [{ region: region.data, seasonIndex: Number(seasonIndex), text: String(text) }] : [];
+      })
+    : [];
+  const commitments = (query.commitments || flags.o)
+    ? readOpenCommitments(db, query.actorIds ?? [], season, query.commitments).filter(pact => onPath(pact.sourceNode))
+    : [];
+  return { summaries, facts, episodes, chronicle, hooks, commitments };
 }

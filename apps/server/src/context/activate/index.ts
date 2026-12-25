@@ -564,7 +564,7 @@ export async function activate(
   });
   timings.run('keyword', () => {
     if (!hasChannel('keyword')) return;
-    for (const matched of keywordMatches(view, buffer, local)) {
+    for (const matched of keywordMatches(view, normalized, local, true)) {
       const entry = view.get(matched.id)!;
       const weak = matched.generic && !matchesPrimaryTitle(entry, normalized);
       const row = add(matched.id, 'keyword', matched.raw, matched.detail,

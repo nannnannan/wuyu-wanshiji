@@ -8,7 +8,7 @@ import type {
   ProfileBinding, ProfileId, ProviderKind, PublicConfig, RoleBindings, RoleTunings, RoleWindowSettings, ServiceRoleConfigs,
 } from '@wuyu/shared';
 import { z } from 'zod';
-import { createTokenEstimator } from '../index.ts';
+import { countCodePoints, createTokenEstimator } from '../index.ts';
 import { anthropic } from './adapters/anthropic.ts';
 import { gemini } from './adapters/gemini.ts';
 import { openaiCompat } from './adapters/openai-compat.ts';
@@ -330,9 +330,7 @@ export class ModelRouter {
   estimateInputTokens(target: ModelTarget, text: string): number {
     const key = targetKey(target);
     if (this.#estimator.hasObservation(key)) return this.#estimator.estimate(key, text);
-    let chars = 0;
-    for (const _char of text) chars++;
-    return chars;
+    return countCodePoints(text);
   }
 
   /** Binding targets only, with no resolved credentials. */

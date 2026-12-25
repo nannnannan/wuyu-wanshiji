@@ -1,5 +1,5 @@
 import type {
-  AssembledContext, InspectorSnapshot, Intent, NarratorBrief, NodeEditResponse, ProfileId, ReadSnapshot, TurnCreateResponse, TurnStartResponse, Uncertainty,
+  ActiveStorySpine, AssembledContext, InspectorSnapshot, Intent, NarratorBrief, NodeEditResponse, ProfileId, ReadSnapshot, TurnCreateResponse, TurnStartResponse, Uncertainty,
 } from '@wuyu/shared';
 import { addUncertainty } from '../context/inspector/index.ts';
 import { BudgetFloorError } from '../context/budget/index.ts';
@@ -55,7 +55,7 @@ type ProseInput = {
 type RulingBasis = { intent: Intent; gate: AttemptGate | null; dice: FrozenDice | null };
 type FrontInput = Omit<Parameters<typeof runFront>[0], 'world' | 'context' | 'config' | 'clock'>;
 interface TurnPorts {
-  capture?:(saveId:string,turnId:string,context:AssembledContext)=>void;
+  capture?:(saveId:string,turnId:string,context:AssembledContext,storySpines?:readonly ActiveStorySpine[])=>void;
   report?: ((event:DiagnosticInput)=>void) | undefined;
   clock: EngineClock; cleaner: Cleaner; measure: () => number;
   store(saveId: string): TurnStore;
@@ -284,7 +284,7 @@ export function createTurns(ports: TurnPorts) {
       if (writeNote) writer.writeSummary(run.id, writeNote);
       if (signal.aborted) { complete(abortedProse); return; }
       const guard = front?.guard ?? (brief ? ports.leakGuard(writer.guardLoreIds(run.userNodeId)) : undefined);
-      ports.capture?.(saveId,run.id,context);
+      ports.capture?.(saveId,run.id,context,brief?.storySpines);
       const output = await ports.narrate({ router: routed, assembled: context, cleaner, signal, measure: ports.measure,
         onToken: (delta) => emit(saveId, run.id, { event: 'token', data: { delta } }),
         ...(guard ? { guard, onSpoiler: (refs) => { try { writer.markSpoiler(run.id, refs); } catch { /* Inspector must not stop prose. */ } } } : {}),

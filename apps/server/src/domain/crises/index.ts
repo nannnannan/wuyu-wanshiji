@@ -125,9 +125,13 @@ function jsonStrings(value: unknown): string[] {
   }
 }
 
+const crisisCheckStmt = new WeakMap<DbReader, ReturnType<DbReader['prepare']>>();
+
 // Context only needs the last on-path signal and response, not template stages or closed histories.
 export function activeSignals(db: DbReader, path: readonly { id: string }[]) {
-  if (!db.get('SELECT 1 FROM crisis_events LIMIT 1')) return [];
+  let check = crisisCheckStmt.get(db);
+  if (!check) { check = db.prepare('SELECT 1 FROM crisis_events LIMIT 1'); crisisCheckStmt.set(db, check); }
+  if (!check.get()) return [];
   const rows = db.all(`WITH visible AS (
       SELECT seq,crisis_id,stage,public_text,response FROM crisis_events
       WHERE node_id IN (SELECT value FROM json_each(?))

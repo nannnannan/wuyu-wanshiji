@@ -32,9 +32,14 @@ export function matchesSecondary(entry: EntryLite, buffer: readonly ScanSegment[
 export interface KeywordEvidence { id: string; raw: number; primary: boolean; generic: boolean; detail: string }
 const noPreference = new Set<string>();
 
-export function keywordMatches(view: LoreView, segments: readonly ScanSegment[], preferred: ReadonlySet<string> = noPreference): KeywordEvidence[] {
+export function keywordMatches(
+  view: LoreView,
+  segments: readonly ScanSegment[],
+  preferred: ReadonlySet<string> = noPreference,
+  alreadyNormalized = false,
+): KeywordEvidence[] {
   const byId = new Map<string, Map<string, { match: KeyMatch; segment: ScanSegment; weight: number }>>();
-  const normalized = segments.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
+  const normalized = alreadyNormalized ? segments : segments.map((segment) => ({ ...segment, text: normalizeKey(segment.text) }));
   const scope = { preferred, commonLimit: 16 };
   for (const [i, segment] of normalized.entries()) {
     for (const match of view.scan(segment.text, scope)) {

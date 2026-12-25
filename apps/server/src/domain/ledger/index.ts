@@ -3,7 +3,9 @@ import {
   DeltaOpSchema, IntentSchema, LEGACY_REALM_STAGES, TimestampSchema, UnlockSuggestionSchema, VerdictValueSchema, nextRealmStep, normalizeLegacyRealmWithPhase,
 } from '@wuyu/shared';
 import type { RealmStep } from '@wuyu/shared';
-import type { DbReader } from '../../infra/db/read/index.ts';
+import type { DbReader, ReadonlyStatement } from '../../infra/db/read/index.ts';
+
+const verdictStmts = new WeakMap<DbReader, ReadonlyStatement>();
 
 export const AttemptKindSchema = z.enum(['breakthrough', 'wenxin', 'duel', 'fortune']);
 export const AttemptOutcomeSchema = z.enum(['success', 'fail', 'deferred']);
@@ -47,7 +49,9 @@ export const FrozenVerdictSchema = z.strictObject({
 });
 export type FrozenVerdict = z.infer<typeof FrozenVerdictSchema>;
 export function readVerdict(db: DbReader, userNodeId: string): FrozenVerdict | undefined {
-  const row = db.get('SELECT * FROM verdicts WHERE user_node = ?', userNodeId);
+  let stmt = verdictStmts.get(db);
+  if (!stmt) { stmt = db.prepare('SELECT * FROM verdicts WHERE user_node = ?'); verdictStmts.set(db, stmt); }
+  const row = stmt.get(userNodeId);
   if (!row) return undefined;
   const dice: unknown = JSON.parse(String(row.dice_json));
   return FrozenVerdictSchema.parse({ id: row.id, userNodeId, intent: row.intent, model: row.model, createdAt: row.created_at,

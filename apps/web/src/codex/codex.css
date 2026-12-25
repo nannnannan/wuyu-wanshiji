@@ -109,3 +109,34 @@
   .codex-index footer{padding-block:0}
 }
 @media (prefers-reduced-motion:reduce){.codex-results>button{transition:none}}
+.arc-graph-panel{margin-top:.85rem;border:1px solid var(--line);border-radius:4px;background:color-mix(in srgb,var(--wash) 45%,var(--paper))}
+.arc-graph-panel summary{display:flex;align-items:center;gap:.45rem;padding:.55rem .85rem;cursor:pointer;list-style:none;font:600 14px/1.5 var(--sans);color:var(--deep)}
+.arc-graph-panel summary::-webkit-details-marker{display:none}
+.arc-graph-panel summary span{margin-left:auto;font-weight:400;font-size:13px;color:var(--muted)}
+.arc-graph-wrap{padding:.5rem .75rem .75rem;border-top:1px dashed var(--line)}
+.arc-graph-svg{display:block;width:100%;height:auto;max-height:330px;overflow:visible;font-family:var(--sans)}
+.arc-graph-orbit{fill:none;stroke:var(--line);stroke-dasharray:4 4;stroke-width:1.2}
+.arc-graph-edge{stroke:var(--line);stroke-width:1.35}
+.arc-graph-edge.crisis{stroke:color-mix(in srgb,var(--cinnabar) 52%,transparent)}
+.arc-graph-edge.cross{stroke:color-mix(in srgb,var(--gold) 65%,transparent);stroke-dasharray:5 3}
+.arc-graph-edge.lore{stroke:color-mix(in srgb,var(--jade) 50%,transparent)}
+.arc-graph-hub rect{fill:var(--paper);stroke:var(--gold);stroke-width:2}
+.arc-graph-hub.live rect{stroke:var(--cinnabar);fill:color-mix(in srgb,var(--cinnabar) 7%,var(--paper))}
+.arc-graph-node rect{fill:var(--paper);stroke:var(--line);stroke-width:1.3}
+.arc-graph-node.crisis rect{stroke:color-mix(in srgb,var(--cinnabar) 55%,transparent);fill:color-mix(in srgb,var(--cinnabar) 6%,var(--paper))}
+.arc-graph-node.cross rect{stroke:color-mix(in srgb,var(--gold) 65%,transparent);fill:color-mix(in srgb,var(--gold) 7%,var(--paper))}
+.arc-graph-node.lore rect{stroke:color-mix(in srgb,var(--jade) 55%,transparent)}
+.arc-graph-node.interactive{cursor:pointer}
+.arc-graph-node.interactive:hover rect,.arc-graph-node.interactive:focus-visible rect{stroke-width:2;fill:var(--wash)}
+.arc-graph-node.interactive:focus-visible{outline:none}
+.arc-graph-title{text-anchor:middle;font:600 13px/1.2 var(--serif);fill:var(--deep)}
+.arc-graph-sub{text-anchor:middle;font:11px/1.2 var(--sans);fill:var(--muted)}
+.arc-graph-node.crisis .arc-graph-sub{fill:var(--cinnabar)}
+.arc-graph-legend{list-style:none;margin:.55rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .7rem;font:12px/1.5 var(--sans);color:var(--muted)}
+.arc-graph-legend li{display:inline-flex;align-items:center;gap:.3rem}
+.arc-graph-legend b{color:var(--ink);font-weight:500}
+.arc-graph-legend button.quiet{padding:0 .2rem;min-height:0;font-size:12px;color:var(--jade);text-decoration:underline;text-underline-offset:2px}
+@media (max-width:600px){
+  .arc-graph-panel summary{flex-wrap:wrap}
+  .arc-graph-panel summary span{margin-left:0;width:100%}
+}

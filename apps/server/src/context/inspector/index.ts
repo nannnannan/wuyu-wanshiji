@@ -7,15 +7,105 @@ import { compareText } from '../../domain/lore/read/index.ts';
 export { Timings } from './timing.ts';
 export { deriveUncertainties } from './uncertainty.ts';
 
+const sortedKeyCache = new Map<string, readonly string[]>();
+
+function sortValue(value: unknown): unknown {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(sortValue);
+  const record = value as Record<string, unknown>;
+  const rawKeys = Object.keys(record);
+  if (rawKeys.length <= 1) {
+    if (rawKeys.length === 0) return value;
+    const k = rawKeys[0]!;
+    const v = record[k];
+    const sv = sortValue(v);
+    return sv === v ? value : { [k]: sv };
+  }
+  const sig = rawKeys.join('\0');
+  let sorted = sortedKeyCache.get(sig);
+  if (!sorted) {
+    sorted = [...rawKeys].sort(compareText);
+    if (sortedKeyCache.size >= 512) sortedKeyCache.clear();
+    sortedKeyCache.set(sig, sorted);
+  }
+  const out: Record<string, unknown> = {};
+  for (let i = 0; i < sorted.length; i++) {
+    const k = sorted[i]!;
+    const v = record[k];
+    if (v !== undefined) out[k] = sortValue(v);
+  }
+  return out;
+}
+
 function canonicalJson(value: unknown): string {
-  return JSON.stringify(value, (_key: string, next: unknown) => {
-    if (next === null || typeof next !== 'object' || Array.isArray(next)) return next;
-    return Object.fromEntries(Object.entries(next).sort(([a], [b]) => compareText(a, b)));
-  });
+  return JSON.stringify(sortValue(value));
+}
+
+function writeCanonical(hash: ReturnType<typeof createHash>, value: unknown): void {
+  if (value === null || typeof value !== 'object') {
+    if (typeof value === 'string' && value.length > 8192 && !/[\x00-\x1f"\\\uD800-\uDFFF]/.test(value)) {
+      hash.update('"');
+      for (let off = 0; off < value.length; off += 32_768) {
+        hash.update(value.slice(off, off + 32_768), 'utf8');
+      }
+      hash.update('"');
+      return;
+    }
+    const json = JSON.stringify(value);
+    if (json.length <= 32_768) { hash.update(json, 'utf8'); return; }
+    for (let off = 0; off < json.length;) {
+      let end = Math.min(json.length, off + 32_768);
+      if (end < json.length) {
+        const code = json.charCodeAt(end - 1);
+        if (code >= 0xD800 && code <= 0xDBFF) end--;
+      }
+      hash.update(json.slice(off, end), 'utf8');
+      off = end;
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    hash.update('[');
+    for (let i = 0; i < value.length; i++) {
+      if (i > 0) hash.update(',');
+      writeCanonical(hash, value[i]);
+    }
+    hash.update(']');
+    return;
+  }
+  const record = value as Record<string, unknown>;
+  const rawKeys = Object.keys(record);
+  let keys: readonly string[];
+  if (rawKeys.length <= 1) {
+    keys = rawKeys;
+  } else {
+    const sig = rawKeys.join('\0');
+    let sorted = sortedKeyCache.get(sig);
+    if (!sorted) {
+      sorted = [...rawKeys].sort(compareText);
+      if (sortedKeyCache.size >= 512) sortedKeyCache.clear();
+      sortedKeyCache.set(sig, sorted);
+    }
+    keys = sorted;
+  }
+  hash.update('{');
+  let first = true;
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i]!;
+    const v = record[k];
+    if (v === undefined) continue;
+    if (!first) hash.update(',');
+    first = false;
+    hash.update(JSON.stringify(k) + ':', 'utf8');
+    writeCanonical(hash, v);
+  }
+  hash.update('}');
 }
 
 export function hashContext(messages: readonly CanonicalMessage[]): string {
-  return 'sha256:' + createHash('sha256').update(canonicalJson(messages), 'utf8').digest('hex');
+  const hash = createHash('sha256');
+  writeCanonical(hash, messages);
+  return 'sha256:' + hash.digest('hex');
 }
 
 export function hashText(text: string): string {
