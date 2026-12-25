@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { createDiagnostics, type Diagnostics } from '../../infra/diagnostics/index.ts';
-import type { DiagnosticInput } from '@wuyu/shared';
+import { StoryArcCatalogQuerySchema, StoryArcCatalogSchema, type DiagnosticInput } from '@wuyu/shared';
 import type { StoryEngine } from '../../engine/index.ts';
 import { debugPage } from '../debug/index.ts';
 import { ApiFault, apiError, errorResponse, jsonRoute, localOnly, readInputs } from '../http/index.ts';
@@ -14,7 +14,7 @@ export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'createOpening' | 'li
   | 'dynamicLore' | 'editDynamicLore' | 'deleteDynamicLore' | 'runLoreScribe' | 'updateObsession' | 'compilePlayerBook' | 'updatePlayerBook'
   | 'presets' | 'patchPresets' | 'castMemory' | 'memoryTasks' | 'dailyVersions' | 'restoreDaily' | 'promptLens' | 'previewLens'
   | 'codex' | 'codexDetail'
-  | 'retryMemory' | 'patchContextManagement' | 'crisisCatalog' | 'listCrises' | 'drawCrisis' | 'patchCrisisConfig' | 'patchCrisis'>;
+  | 'retryMemory' | 'patchContextManagement' | 'crisisCatalog' | 'storyArcCatalog' | 'activeStorySpines' | 'listCrises' | 'drawCrisis' | 'patchCrisisConfig' | 'patchCrisis'>;
 
 type AppOptions = Parameters<typeof createLocalRoutes>[0] & {
   diagnostics?: Diagnostics;
@@ -127,6 +127,22 @@ export function createApp(options: AppOptions) {
     })
     .get('/api/crises/catalog', jsonRoute('GET /api/crises/catalog',
       ({ query }) => story.crisisCatalog(query)))
+    .get('/api/story-arcs', (c) => {
+      const params = new URL(c.req.url).searchParams;
+      const fields = Object.fromEntries(params);
+      if ([...params].length !== Object.keys(fields).length) throw new ApiFault('INVALID_REQUEST');
+      const parsed = StoryArcCatalogQuerySchema.safeParse(fields);
+      if (!parsed.success) throw new ApiFault('INVALID_REQUEST');
+      const catalog = story.storyArcCatalog({
+        ...(parsed.data.region ? { region: parsed.data.region } : {}),
+        ...(parsed.data.scope ? { scope: parsed.data.scope } : {}),
+      });
+      const activeSpines = parsed.data.saveId ? story.activeStorySpines(parsed.data.saveId) : undefined;
+      return c.json(StoryArcCatalogSchema.parse({
+        ...catalog,
+        ...(activeSpines === undefined ? {} : { activeSpines }),
+      }));
+    })
     .get('/api/saves/:id/crises', jsonRoute('GET /api/saves/:id/crises',
       ({ params }) => story.listCrises(params.id)))
     .post('/api/saves/:id/crises/draw', jsonRoute('POST /api/saves/:id/crises/draw',

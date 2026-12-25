@@ -1,8 +1,24 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V4.0 Wave-4（全库魔道清零、残余清理与全量 4,096 维向量/G8.2 闭环）** 在 `feat/v4-wave4-zero-out` 完成全部改造与全门禁复验，准备经 PR #4 合入 `main`（上游基线为 PR #3）。全部离线规则、图谱、4,096 维语义撞车检查及构建已收官；真实付费 LLM 对局、终端实机交互及本地物理机微基准待驾驶员亲自验收（`driver-accepted: pending`）。
+> 2026-12-25　**V5.0 故事连贯性与因果主线全库重构（Milestone 1 · PR #5）** 在 `feat/v4-story-continuity` 完成全部工程与语料改造，准备经 PR #5 合入 `main`（上游基线为 PR #4 `ef4bffb`）。随后将在新分支持续推进 Wave-2/3 深度精修（`B21` `long_core` 清零至字面 `0 warn`、`B20` 第四章双向互引与全库口碑深度清扫、PromptLens 主线追踪 + 区域星图 + 上下文 P95 减负）。真实付费 LLM 对局、真机交互与本地物理机微基准仍保留待驾驶员亲自验收（`driver-accepted: pending`）。
 
-## V4.0 Wave-4 全库终验闭环与待驾驶员核验边界（2026-12-25）
+## V5.0 Milestone 1 故事连贯性与因果主线交付事实（2026-12-25 · PR #5）
+
+- **30 条四幕区域/跨疆故事主干弧与因果图谱贯通**：
+  - 新建纯公开层故事主干弧注册表 [content/story-arcs/arcs.json](./content/story-arcs/arcs.json)：共 **30 条四幕主干弧**（东苍/西荒/南蛮/北海/中天各 5 条 + 五域跨疆 5 条），**100% 覆盖全部 `72/72` 定期与不定期危机池**（反派与势力覆盖缺口双归零），并补织 **`369` 条主干弧 CSR 图谱脊梁边**（`30/30` 弧第 1→2→3→4 幕相邻承转全贯通）。
+  - 全库因果与一致性重构：合入 **`594` 条精修词条**（覆盖 `B01–B24` 全 24 批，根除角色-卫星割裂、`46` 处人物-宗门阵营倒挂、`33` 条 V1 教条旧标题及全库 `84` 处旧名引用、以及 `149` 条深层隐性「前六境缓退/双使兜底/正魔互济/同炉煮雪」残留）、**`2,653` 项关系图谱操作**（清空 `C2` 全部 `1,162` 处病边、补织六域 `1,578` 条 `B24→B22→B22→B23` 因果链 + `369` 条主干弧边 + `15` 条战力穿帮边，总关系达 `77,363` 条）与 **`27` 条 `canon_facts` 补丁**；将 `B22` 奇遇传闻铺垫率（`0.582 → 1.000`，`1,890/1,890`）与后续链率（`0.583 → 1.000`，`1,890/1,890`）双双拉满至 **100%**，`B22→B23` 宏观升级链由 `27` 增至 **`265`**。
+  - 新增永久连贯性门禁 [scripts/check_story_continuity.mjs](./scripts/check_story_continuity.mjs)（`pnpm lore:continuity`，`C1–C6` 六维校验）：总错误由基线 `1,442` 项彻底清零至 **`0 error（ok=true）`**（`C2/C3/C4/C5/C6` 全 0 错误；`C1` 仅留 `48` 条非阻断关联词条提示）。
+- **故事主干弧运行期引擎、开局修复与 Web UI「因果主线」页**：
+  - 共享契约与引擎：新增 `packages/shared/src/story-arcs.ts` 与 `apps/server/src/domain/story-arcs/index.ts`；在 `engine/pipeline/front.ts` 将活跃危机反派/势力与命中主干弧的当前/下幕锚点合并汇入 `activate(..., { activeArcSourceRefs })`，并在 `context/layout/front.ts` 的 Z4 导演简报注入纯公开层 `【当前因果主线与势局脉络】`（含密层剥离与紧窗逐级退让，零数据库迁移、不改 82 键 `API_CONTRACTS`）；新增只读 `GET /api/story-arcs`（支持 `?region=&scope=&saveId=` 活档当前入局态）；修复 `apps/server/src/domain/opening/index.ts` 中 `npc.nanman.yan_honglian` 与 `npc.nanman.bai_zhixian` 两处地点 ID 错配并补强高危魔修过滤。
+  - 前端新页面：在「五域图鉴」（`apps/web/src/codex/StoryArcs.tsx` / `Codex.tsx` / `codex.css`）新增新中式只读「因果主线」标签页，支持七域/格局/全文筛选、四幕时间轴、真实代价与跨线跳转，以及当前存档「当前入局 · 第X幕」置顶高亮。
+- **全门禁、4,096 维增量嵌入与全仓单工测试实测**：
+  - `pnpm lore:merge --batch B01..B24` `24/24` PASS；`pnpm lore:index` `ok: true`（`21,514` 条、`262/262` 槽位）；`pnpm lore:validate --all --milestone M4`（**G1–G6**）：**`ok: true`（`0` err）**；`validate_m1_graph_g7.mjs --all --milestone M4 --strict`（**G7**）：**`PASS`**（`77,363` 条关系、`0` 孤岛、`seedCoverage=0.9963`、`branchCoverage=0.9799`）；`check_story_continuity.mjs --strict`（**C1–C6**）：**`ok: true`（`0` err）**；`check_v4_quality.mjs --all --strict`：**`0` err**（`Q1–Q5` 全 0 err/warn，余 `118` 条 `B21` `long_core` 排入 PR #6 清零）。
+  - `pnpm world:build` ＋ 增量 `4,096` 维 SiliconFlow `Qwen/Qwen3-Embedding-8B`（`--no-send-dim`）：完成 **`21,514 / 21,514`（`remainingPending: 0`）** 全库嵌入并重建 **`32,044` 条**跨类星簇向量桥梁；**完整 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`** **`ok: true`（`G8.1` `0` err、`G8.2` `13,917,203` 对 4,096 维余弦对比 `0` err / `b20FemaleMaxCosine=0.7834`、`G8.3` `0` err / `0` warn / `maxNodeDegree=77`）**。
+  - 工程与测试：`pnpm run typecheck`、`pnpm --filter @wuyu/web typecheck`、`pnpm run lint:deps`（`347` 模块 / `1,735` 依赖 / `0` 违规）、`WUYU_ISOLATED_BUILD=1 pnpm build:web` 全通；`@wuyu/web` 全套前端单测（含新增 `story-arcs.test.tsx`）全绿；全仓 `tests/*.test.ts` 单工实测 **81/83 套件全过**（含新增 `v5-story-continuity.test.ts` 8/8、`v26-opening-heroine.test.ts` 4/4、`v26-opening-role-position.test.ts` 6/6、`lp-compose.test.ts` 6/6、`v33-persona.test.ts` 10/10），仅 2 条既有云端 4-vCPU 并发负载下的微基准超阈值（`v2-s4-long-memory-v5.test.ts:629` `14.08ms` vs `<8ms`、`c4-front-pipeline.test.ts:621` `63.71ms` vs `<50ms`，均未放宽阈值，已规划于 PR #6 落地上下文懒清洗与校验快路径专项减负）。
+
+---
+
+## V4.0 Wave-4 全库终验闭环与待驾驶员核验边界（2026-12-25 · PR #4 已合入 `main`）
 
 - **全库 24 批词条、关系与档案事实彻底清零**：合入 Wave-4 `617` 条改写词条（含 `B20` `173/173` 与 `B21` `540/540` 全量魔道角色、非魔 V1 `嘴硬心软/护短/正魔互` 清理、非角色 `Q4b/Q2.ai_soft` 清理与 `G8.2` 碰撞词条 `rumor.beihai.m2_rum_206` 改写）及 `994` 条关系说明 / 档案事实 / `B20` 章节标题补丁。
   - `node scripts/check_v4_quality.mjs --all --strict` 实测（`21,338` 条）：**`0` error、`0` 非长度警告**（`Q1–Q5` 均归零，仅保留 `121` 条 `B21` `long_core` 非阻断长度提示）。

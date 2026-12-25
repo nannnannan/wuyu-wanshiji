@@ -4,14 +4,14 @@ import { z } from 'zod';
 import {
   OFFSTAGE_LABEL, CrisisCatalogQuerySchema, CheckpointCreateRequestSchema, isPlaceCategory, OPENING_REGIONS_META, PLACE_CATEGORIES, ROLE_SPECS, roleForProfile,
   SaveCreateRequestSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema, SaveSummarySchema, SandboxDialRequestSchema,
-  formatPublicPlayerPersona, publicPlayerDetail,
+  StoryArcCatalogQuerySchema, formatPublicPlayerPersona, publicPlayerDetail,
   narratorExcerpt, roleWindowSettings, realmVisibility, TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type {
   AgentRole, DynamicLorePatch, ObsessionUpdate, ContextPreferencePatch, CrisisCatalogQuery, CrisisConfigPatch, CrisisDraw, CrisisPatch, RevisionGuard, DailySummaryGenerate,
   DailySummaryPatch, DailySummaryQuery, DailyRestore, PresetPatch, SwipeRequest, PublicCrisisTemplate,
-  CanonicalMessage, ContextRequest, OpeningMode, OpeningOptionsResponse, ProfileId, SaveCreateRequest, SaveCreateResponse,
-  SaveOpeningRequest, SaveOpeningResponse, TreeQuery, TurnCreateRequest,
+  ActiveStorySpine, CanonicalMessage, ContextRequest, OpeningMode, OpeningOptionsResponse, ProfileId, SaveCreateRequest, SaveCreateResponse,
+  SaveOpeningRequest, SaveOpeningResponse, StoryArcCatalog, StoryArcCatalogQuery, TreeQuery, TurnCreateRequest,
 } from '@wuyu/shared';
 import type { DailyEvidence } from '../domain/memory/index.ts';
 import type { DiagnosticInput } from '@wuyu/shared';
@@ -34,6 +34,8 @@ import {
 } from '../domain/opening/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
+import { buildStoryArcIndex, loadStoryArcCatalog, resolveActiveStorySpines } from '../domain/story-arcs/index.ts';
+import type { StoryArcIndex } from '../domain/story-arcs/index.ts';
 import { readLocalConfig } from '../infra/config.ts';
 import { openReadonlyDb, openWorldMasterReadonly, readLoreRevision, SAVE_SCHEMA_VERSION } from '../infra/db/read/index.ts';
 import type { ReadonlyDb } from '../infra/db/read/index.ts';
@@ -56,7 +58,7 @@ import { compilePlayerBook, manualPatch, publicLoreList, runScribe } from './lor
 import { playerBookPrompt, PlayerBookGuardSchema, PlayerBookPatchSchema, type PlayerBookGuard, type PlayerBookPatch } from '@wuyu/shared';
 import type { LoreSafety } from './lore-scribe.ts';
 import { assembleNarrator, continuationContext, narrate } from './narrator/index.ts';
-import { replayLeakGuard, runFront } from './pipeline/index.ts';
+import { replayLeakGuard, runFront, sanitizeBriefSpines } from './pipeline/index.ts';
 import { createSeasons } from './season/index.ts';
 import { callTask, createTaskScheduler, inputHash, taskEnabled } from './tasks/index.ts';
 import type { TaskProduct } from './tasks/index.ts';
@@ -99,6 +101,8 @@ export interface EngineOptions {
   extractionDelayMs?: number;
   seasonPlugin?: SeasonPlugin;
   heartbeatMs?: number;
+  storyArcs?: StoryArcCatalog;
+  storyArcContentRoot?: string;
 }
 
 const content = (name: string): string => readFileSync(join(WORKSPACE_ROOT, 'content', name), 'utf8').replace(/^\uFEFF/u, '');
@@ -284,6 +288,16 @@ export function createEngine(options: EngineOptions = {}) {
       crisisCache = { revision, rows };
     }
     return crisisCache.rows;
+  }
+  let storyArcCache: { revision: number; catalog: StoryArcCatalog; index: StoryArcIndex } | undefined;
+  function storyArcState() {
+    const revision = refreshLore().revision;
+    if (storyArcCache?.revision !== revision) {
+      const catalog = options.storyArcs
+        ?? loadStoryArcCatalog(options.storyArcContentRoot ?? join(WORKSPACE_ROOT, 'content'));
+      storyArcCache = { revision, catalog, index: buildStoryArcIndex(catalog) };
+    }
+    return storyArcCache;
   }
   async function refineDaily(saveId: string, taskId: string, summaryId: string, facts: DailyEvidence, locks: string[]) {
     const role = 'memory_compactor';
@@ -877,7 +891,12 @@ export function createEngine(options: EngineOptions = {}) {
     rule: (input) => rule({ ...input, pace, world }), fallbackRule: fallbackRuling,
     front(input) {
       const { context, frontPipeline: config } = readLocalConfig(data);
-      return runFront({ ...input, world, clock, context, config, signal: AbortSignal.any([input.signal, lifetime.signal]) });
+      return runFront({
+        ...input, world, clock, context, config,
+        storyArcIndex: storyArcState().index,
+        crisisCatalog: crisisCatalog(),
+        signal: AbortSignal.any([input.signal, lifetime.signal]),
+      });
     },
     leakGuard: (ids) => replayLeakGuard(world, ids),
     assemble: assembleNarrator, continueContext: continuationContext, narrate, rejected: deltaWriteRejection, publish: events.publish,
@@ -1215,6 +1234,58 @@ export function createEngine(options: EngineOptions = {}) {
     crisisCatalog(query: CrisisCatalogQuery = {}) {
       const checked = CrisisCatalogQuerySchema.parse(query);
       return structuredClone(crisisCatalog().filter((item) => matches(item, checked)));
+    },
+    storyArcCatalog(query: StoryArcCatalogQuery = {}) {
+      const checked = StoryArcCatalogQuerySchema.parse(query);
+      const { catalog } = storyArcState();
+      const arcs = catalog.arcs.filter((arc) =>
+        (!checked.region || arc.regions.includes('global') || arc.regions.includes(checked.region))
+        && (!checked.scope || arc.scope === checked.scope));
+      return structuredClone({ ...catalog, arcs });
+    },
+    activeStorySpines(saveId: string): ActiveStorySpine[] {
+      const writer = store(saveId);
+      const { snap, lore } = writer.snapshot();
+      const actorIds = [...new Set([
+        ...snap.state.scene.npcIds,
+        ...snap.state.scene.npcIds.map((id) => snap.npcMeta?.[id]?.entityId ?? id),
+      ])];
+      const evidence = writer.frontEvidence(snap, actorIds);
+      const activeCrisisIds = [...new Set([
+        ...(snap.activeEventIds ?? []),
+        ...(evidence.activeCrises ?? []).map(({ templateId }) => templateId),
+      ])];
+      const activeFortuneRefs = (evidence.fortune ?? [])
+        .filter(({ status }) => status === 'active')
+        .map(({ sourceRef }) => sourceRef);
+      const recentLoreIds = [...new Set([
+        ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
+        ...('playerFactionId' in snap && typeof snap.playerFactionId === 'string' ? [snap.playerFactionId] : []),
+        ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
+        ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
+        ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
+          .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
+      ])];
+      const index = storyArcState().index;
+      const { spines } = resolveActiveStorySpines(index, {
+        region: snap.state.scene.region,
+        activeCrisisIds,
+        activeFortuneRefs,
+        actorIds,
+        recentLoreIds,
+      });
+      if (!spines.length) return [];
+      const view = refreshLore().view(lore);
+      const fullSnap = { ...snap, loreRevision: view.revision };
+      const lockedRefIds = [...new Set(spines.flatMap(({ arcId }) => {
+        const arc = index.byId.get(arcId);
+        return arc ? [...arc.keyNpcIds, ...arc.factionIds, ...(arc.secretRealmIds ?? []), ...arc.acts.flatMap((act) => act.entryIds)] : [];
+      }))].filter((id) => {
+        const entry = view.get(id);
+        return entry?.has_secret && entry.status === 'canon' && !view.secretUnlocked(id, fullSnap, 'narrator');
+      });
+      const guard = replayLeakGuard(world, lockedRefIds);
+      return sanitizeBriefSpines(spines, guard.strip);
     },
     listCrises: (id: string) => store(id).crises(),
     drawCrisis: (id: string, body: CrisisDraw) => exclusive(id, () => store(id).drawCrisis(body)),

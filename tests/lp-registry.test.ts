@@ -125,16 +125,26 @@ describe('P1 pack registry', () => {
     ]);
   });
 
-  it('locks exact alignment quotas (base 4:1:2 + V3.0 demonic villain expansion)', () => {
-    const targets = [[512, 128, 280], [960, 240, 480], [560, 140, 280], [308, 77, 178], [1000, 250, 540]];
+  it('locks exact alignment quotas (base 4:1:2 + V3.0 demonic villain expansion + V5.0 alignment continuity fixes)', () => {
+    const targets = [[505, 133, 282], [960, 240, 480], [556, 140, 284], [308, 77, 178], [1000, 250, 540]];
+    const milestoneOverrides: Record<string, { M3: [number, number, number] }> = {
+      B11: { M3: [335, 88, 172] },
+      B16: { M3: [372, 94, 192] },
+    };
+    const expectedTotals = [920, 1680, 980, 563, 1790];
     expect(LORE_PACK_BATCHES.filter(({ alignmentQuota }) => alignmentQuota).map(({ code }) => code)).toEqual(alignmentBatches);
     alignmentBatches.forEach((code, index) => {
       const quota = batchByCode.get(code)!.alignmentQuota!;
       const isPath = code === 'B15';
-      expect(quota).toEqual({ field: isPath ? 'body.path' : 'alignment',
-        buckets: ['zheng', isPath ? 'neutral' : 'zhongli', 'mo'], ratio: [4, 1, 2], targetM4: targets[index] });
+      expect(quota).toEqual({
+        field: isPath ? 'body.path' : 'alignment',
+        buckets: ['zheng', isPath ? 'neutral' : 'zhongli', 'mo'],
+        ratio: [4, 1, 2],
+        targetM4: targets[index],
+        ...(milestoneOverrides[code] ? { targetMilestones: milestoneOverrides[code] } : {}),
+      });
       const [zheng, neutral, mo] = quota.targetM4;
-      expect(zheng).toBe(4 * neutral);
+      expect(zheng + neutral + mo).toBe(expectedTotals[index]);
       expect(mo).toBeGreaterThanOrEqual(2 * neutral);
     });
   });

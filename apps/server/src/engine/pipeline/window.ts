@@ -19,6 +19,12 @@ export interface FrontEvidence {
   news: SceneNews[];
   localNews: SceneNews[];
   localCrises?: string[];
+  activeCrises?: readonly {
+    templateId: string;
+    regions: readonly string[];
+    villainNpcIds: readonly string[];
+    factionIds: readonly string[];
+  }[];
   jade: { ref: string; sender: string; text: string }[];
   report?: { text: string; offstage: string[] };
   actorPlans: ReadonlyMap<string, string>;

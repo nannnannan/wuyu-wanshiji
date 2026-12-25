@@ -261,12 +261,13 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     title: '白芷仙',
     region: 'nanman',
     alignment: 'zhongli',
-    fallbackLocationId: 'loc.nanman.qingluan_baiyao_city',
+    fallbackLocationId: 'loc.nanman.baicao_free_clinic_square',
     fallbackLocationTitle: '免诊碑煎药坪',
     epithet: '青梅佐药 · 义诊医官',
     publicHook: '药王义诊堂主治女医官，穿束袖月白麻袍系多袋棉围裙，腰挂青釉小梅罐，自贴药资在义诊坪煎苦药，守规严厉而手脚利落。',
     firstLine: '兵刃先寄存门外木架上，敢在药棚里拔刀搅翻药罐，今儿这伤你就自己扛回去。',
   },
+  // Round 4 cont.
   {
     id: 'npc.beihai.m0_p4_10',
     title: '慕容镇关',
@@ -306,7 +307,7 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     title: '颜红莲',
     region: 'nanman',
     alignment: 'mo',
-    fallbackLocationId: 'loc.nanman.honglian_red_cliff_tavern',
+    fallbackLocationId: 'loc.nanman.honglian_redcliff_tavern',
     fallbackLocationTitle: '红莲无羁谷赤崖酒肆',
     epithet: '黑帆船契 · 赤崖堂主',
     publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，坐镇赤崖酒肆抽收海路买路钱，行事凶悍跋扈。',
@@ -343,7 +344,7 @@ const KNOWN_MALE_CORE_IDS = new Set([
  * Pure-evil / predatory demonic killers must not enter the romantic "初见结缘女主" opening roster
  * with cozy hospitality framing; they belong in crises, encounters, and hostile faction play.
  */
-const HOSTILE_VILLAIN_SUMMARY_RE = /伪造黑账|冤狱毁掉|逼迫.*互杀|嗜血屠|活祭|炼魂|抽魂|剥皮|血祭/u;
+const HOSTILE_VILLAIN_SUMMARY_RE = /伪造黑账|冤狱毁掉|逼迫.*互杀|嗜血|嗜杀|活祭|炼魂|抽魂|剥皮|血祭|灭口|屠[队舱城门村族]|割喉|抹喉|锁喉|绞杀|截杀|追杀|诱杀|伏杀|反杀|潜杀|坑杀|决杀|设杀|手刃|杀[戮人手客局账伐]|死士|死契|弑师|弑长|毒杀|试毒|试药|活口|断骨沉江|逼签|强征血税|血契|血税|血债|血局|勒索|敲诈|摸尸|踩尸|算计生杀|生杀|吞魂|噬灵|剁碎/u;
 function isHostileOpeningVillain(id: string, alignment: PathTendency, summary: string): boolean {
   if (FEATURED_BY_ID.has(id)) return false;
   return alignment === 'mo' && (/\.v3_/u.test(id) || HOSTILE_VILLAIN_SUMMARY_RE.test(summary));

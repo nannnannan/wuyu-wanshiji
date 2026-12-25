@@ -1,14 +1,17 @@
 import { frontTimeouts, ROLE_SPECS } from '@wuyu/shared';
-import type { ContextConfig, FrontPipelineConfigSchema, InspectorSnapshot, Intent, LorePick, NpcIntent, Recall, SceneAmbience,
+import type { ContextConfig, FrontPipelineConfigSchema, InspectorSnapshot, Intent, LorePick, NpcIntent, PublicCrisisTemplate, Recall, SceneAmbience,
   Undercurrent, Uncertainty, UnlockSuggestion } from '@wuyu/shared';
 import type { z } from 'zod';
-import { activate, activationTuning, activePath, currentInput } from '../../context/activate/index.ts';
+import { activate, activationTuning, activePath, currentInput, publicReferenceAllowed } from '../../context/activate/index.ts';
 import { chooseResponder, frontScenePrefix, sceneActors } from '../../context/layout/index.ts';
 import { getProfile } from '../../context/profiles/index.ts';
+import { buildStoryArcIndex, resolveActiveStorySpines } from '../../domain/story-arcs/index.ts';
+import type { StoryArcIndex } from '../../domain/story-arcs/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { schedule } from '../contracts/index.ts';
 import type { EngineClock, ModelClient, PreparedContext, VerdictDraft } from '../contracts/index.ts';
 import { defaultIntent, npcIntent } from './npc-intent.ts';
+import { sanitizeBriefSpines } from './brief.ts';
 import { fallbackLore, probeLore, sceneLorePool, shardLore } from './probe-lore.ts';
 import type { LoreShard } from './probe-lore.ts';
 import { emptyRecall, fallbackRecall, probeMemory } from './probe-memory.ts';
@@ -22,6 +25,7 @@ import type { FrontContext, FrontEvidence, FrontLaneReceipt, LaneCall, LaneRole,
 type Config = z.output<typeof FrontPipelineConfigSchema>;
 export type FrontLane = { role: LaneRole; id: string; scope: string; label: string };
 type PlanLane = FrontLane & { shard?: LoreShard };
+const EMPTY_STORY_ARC_INDEX = buildStoryArcIndex({ schemaVersion: 1, updatedAt: '', arcs: [] });
 
 /** One topic, location or person per window. Never batch actors to save calls. All roles start in the same turn of the event loop. */
 export function planFrontLanes(shards: readonly LoreShard[], actors: readonly string[], sceneId: string,
@@ -83,6 +87,8 @@ export interface JudgeLane extends LaneCall {
 interface FrontInput {
   userNodeId: string; intent: Intent; prepared: PreparedContext; world: ReadonlyDb; context: ContextConfig; config: Config;
   clock: EngineClock; signal: AbortSignal; router: ModelClient; tasks: FrontTaskStore;
+  storyArcIndex?: StoryArcIndex;
+  crisisCatalog?: readonly PublicCrisisTemplate[];
   evidence(actors: readonly string[]): FrontEvidence;
   reuseVerdict?: boolean;
   judge(lane: JudgeLane): Promise<VerdictDraft>;
@@ -99,12 +105,65 @@ export async function runFront(input: FrontInput) {
   const notes: Uncertainty[] = [...ctx.evidence.notes ?? []];
   const onViolation = (note: Uncertainty) => { notes.push(note); };
   const prefix = frontScenePrefix(snap, deps, actors, onViolation);
+
+  const storyIndex = input.storyArcIndex ?? EMPTY_STORY_ARC_INDEX;
+  const activeFortuneRefs = (ctx.evidence.fortune ?? [])
+    .filter(({ status }) => status === 'active')
+    .map(({ sourceRef }) => sourceRef);
+  const activeCrisisItems = ctx.evidence.activeCrises ?? [];
+  const activeCrisisIds = [...new Set([
+    ...(snap.activeEventIds ?? []),
+    ...activeCrisisItems.map(({ templateId }) => templateId),
+  ])];
+  const catalogById = new Map((input.crisisCatalog ?? []).map((item) => [item.id, item]));
+  const activeCrisisRefs = [
+    ...activeCrisisItems.flatMap(({ villainNpcIds, factionIds }) => [...villainNpcIds, ...factionIds]),
+    ...activeCrisisIds.flatMap((id) => {
+      const template = catalogById.get(id);
+      return template ? [...template.villainNpcIds, ...template.factionIds] : [];
+    }),
+  ];
+  const narratorProfile = getProfile('narrator');
+  const inputMatchedIds = ctx.input.trim()
+    ? deps.lore.scan(ctx.input).flatMap(({ id }) => {
+        const entry = deps.lore.get(id);
+        return entry && publicReferenceAllowed(entry, { profile: 'narrator' }, snap, narratorProfile, deps.lore) ? [id] : [];
+      })
+    : [];
+  const recentLoreIds = [...new Set([
+    ...(snap.state.scene.locationId ? [snap.state.scene.locationId] : []),
+    ...(snap.playerFactionId ? [snap.playerFactionId] : []),
+    ...(snap.turnActivations ?? []).slice(-24).map(({ loreId }) => loreId),
+    ...(snap.memory?.hooks ?? []).flatMap(({ relatedIds }) => relatedIds),
+    ...(snap.memory?.commitments ?? []).filter(({ status }) => status === 'open')
+      .flatMap(({ counterparty, locationId }) => locationId ? [counterparty, locationId] : [counterparty]),
+    ...(req.focus?.entryIds ?? []),
+    ...inputMatchedIds,
+  ])];
+  const storyActorIds = [...new Set([
+    ...actors,
+    ...actors.map((id) => snap.npcMeta?.[id]?.entityId ?? id),
+    ...snap.state.scene.npcIds,
+  ])];
+  const storyResolution = resolveActiveStorySpines(storyIndex, {
+    region: snap.state.scene.region,
+    activeCrisisIds,
+    activeFortuneRefs,
+    actorIds: storyActorIds,
+    recentLoreIds,
+  });
+  const activeArcSourceRefs = [...new Set([
+    ...activeFortuneRefs,
+    ...activeCrisisRefs,
+    ...storyResolution.boostEntryIds,
+  ])];
+
   const activation = await activate(req, snap, deps.lore, {
     ...activationTuning(config), ...deps.activation,
     ...(deps.vector ? { vector: deps.vector } : {}),
     ...(deps.reranker ? { reranker: deps.reranker } : {}),
     ...(deps.frozenRerank ? { frozenRerank: deps.frozenRerank } : {}),
-    activeArcSourceRefs: (ctx.evidence.fortune ?? []).filter(({ status }) => status === 'active').map(({ sourceRef }) => sourceRef),
+    activeArcSourceRefs,
     sceneEntered: ctx.evidence.sceneEntered ?? false,
   });
   const rumors = drawnSceneRumors(ctx, activation);
@@ -115,6 +174,20 @@ export async function runFront(input: FrontInput) {
   const terms = lockedTerms(records);
   const lockedLoreIds = [...new Set(terms.map(({ loreId }) => loreId))];
   const guard = createLeakGuard(terms);
+  const spineRefIds = storyResolution.spines.length
+    ? [...new Set([
+        ...pinned,
+        ...pool.map(({ id }) => id),
+        ...storyResolution.boostEntryIds,
+        ...storyResolution.spines.flatMap(({ arcId }) => {
+          const arc = storyIndex.byId.get(arcId);
+          return arc ? [...arc.keyNpcIds, ...arc.factionIds, ...(arc.secretRealmIds ?? []), ...arc.acts.flatMap((act) => act.entryIds)] : [];
+        }),
+      ])]
+    : [];
+  const spineGuard = spineRefIds.length
+    ? createLeakGuard([...terms, ...lockedTerms(readSceneSecrets(world, ctx, spineRefIds))])
+    : guard;
   const sceneId = snap.state.scene.locationId ?? snap.state.scene.region;
   const plans = planFrontLanes(shardLore(pool, config.loreShards), actors, sceneId, input.userNodeId, input.intent)
     .filter(lane => !input.reuseVerdict || lane.role !== 'tiandao_judge');
@@ -288,7 +361,11 @@ export async function runFront(input: FrontInput) {
     case 'probe.memory': choices.memory = value.output; break;
     case 'probe.undercurrent': choices.undercurrent = value.output; break;
   }
+  const safeStorySpines = storyResolution.spines.length
+    ? sanitizeBriefSpines(storyResolution.spines, spineGuard.strip)
+    : [];
   return {
-    ...choices, prefix, activation, guard, front, notes: [...notes], news: ctx.evidence.news, degraded,
+    ...choices, prefix, activation, guard, spineGuard, storySpines: safeStorySpines,
+    front, notes: [...notes], news: ctx.evidence.news, degraded,
   };
 }

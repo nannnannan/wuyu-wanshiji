@@ -1,7 +1,7 @@
 import type { WorldClock, OpeningOptionsResponse, SceneState } from '@wuyu/shared';
 
 const regions: Record<string, string> = {
-  dongcang: '东苍', xihuang: '西荒', nanman: '南蛮', beihai: '北海', zhongtian: '中天', global: '五域',
+  dongcang: '东苍', xihuang: '西荒', nanman: '南蛮', beihai: '北海', zhongtian: '中天', waihai: '外海', global: '五域',
 };
 
 export const regionName = (region: string) => regions[region] ?? '五域';

@@ -1667,7 +1667,7 @@
       "category": "npc_core",
       "region": "xihuang",
       "location_id": "loc.xihuang.m0_p2_31_site",
-      "faction_id": "sect.xihuang.m0_p2_31_sect",
+      "faction_id": null,
       "alignment": "mo",
       "importance": "A",
       "activation": "keyword",
@@ -1700,9 +1700,6 @@
       "bind_json": {
         "locations": [
           "loc.xihuang.m0_p2_31_site"
-        ],
-        "factions": [
-          "sect.xihuang.m0_p2_31_sect"
         ]
       },
       "match_json": {
@@ -1721,7 +1718,7 @@
       "version": 1,
       "schema_version": 1,
       "batch_id": "B20_npc_core",
-      "updated_at": "2026-12-14T16:00:00Z",
+      "updated_at": "2026-12-25T11:00:00Z",
       "keys": [
         {
           "key": "段烈阳",
@@ -2992,9 +2989,9 @@
     {
       "src": "npc.xihuang.m0w3_yin_qingfeng",
       "dst": "npc.xihuang.m0_p2_30",
-      "rel": "sworn",
+      "rel": "hinges_on",
       "weight": 0.95,
-      "note": "殷清风为殷燃命生死故交，替她守着杏花酒坛与半块旧秤砣"
+      "note": "黑市因果秤房老掌柜殷清风握死旧日命债账簿，迫使殷燃命在拍卖寿元气运间受其掣肘"
     },
     {
       "src": "npc.xihuang.m0w3_duan_lieyang",
@@ -3020,9 +3017,9 @@
     {
       "src": "npc.xihuang.m0w3_duan_lieyang",
       "dst": "npc.xihuang.m0_p2_31",
-      "rel": "sworn",
+      "rel": "hinges_on",
       "weight": 0.95,
-      "note": "段烈阳为段灼华结义兄长，曾舍左目护她并专挑最烈妖马相赠"
+      "note": "血驯四阶妖马的独眼马王段烈阳虽照拂桀骜少女段灼华，却借黑市妖马利害死锁义脉牵制"
     },
     {
       "src": "npc.xihuang.m0w3_he_tiechui",
@@ -3281,392 +3278,385 @@
       "dst": "npc.xihuang.m0_p2_29",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "飞钱总行紫檀算盘器灵邹算珠与宗门破产清盘女官严清账在资产估值公堂上寸利必争"
     },
     {
       "src": "npc.xihuang.m0_p2_28",
       "dst": "npc.xihuang.m0_p2_31",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "极度财迷的算盘器灵邹算珠替桀骜少女段灼华估价禁地奇石时，常因挥霍做派互杠算价"
     },
     {
       "src": "npc.xihuang.m0_p2_29",
       "dst": "npc.xihuang.m0_p2_30",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "宗门清盘女官严清账与拍卖寿元的殷燃命在明暗两道各守等价交换铁律，彼此存有敬重"
     },
     {
       "src": "npc.xihuang.m0_p2_29",
       "dst": "npc.xihuang.m0_p2_32",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "死守等价交换的清盘女官严清账敬重护器宗师贺淬霜熬干心火锻剑之孤勇，免收重炉押金"
     },
     {
       "src": "npc.xihuang.m0_p2_30",
       "dst": "npc.xihuang.m0_p2_33",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "黑市拍卖女司殷燃命受因果反噬重创时，常委托赎铸女铁匠贺淬霜之友侯星锻重封残炉"
     },
     {
       "src": "npc.xihuang.m0_p2_31",
       "dst": "npc.xihuang.m0_p2_32",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "仅剩三年寿元的桀骜少女段灼华挥霍重金求剑，与孤僻铸剑女宗师贺淬霜因惜兵本心相契"
     },
     {
       "src": "npc.xihuang.m0_p2_31",
       "dst": "npc.xihuang.m0_p2_34",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "爱骑烈马闯禁地的段灼华常拿踩塌古库搜来的奇珍，找市井女侠盗曲野棠鉴宝黑店折现"
     },
     {
       "src": "npc.xihuang.m0_p2_32",
       "dst": "npc.xihuang.m0_p2_33",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "极度护器的孤僻女剑痴贺淬霜与万里追兵赎铸的侯星锻一冷一闷，切磋铸火互寄边料"
     },
     {
       "src": "npc.xihuang.m0_p2_32",
       "dst": "npc.xihuang.m0_p2_35",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "固执守炉的女剑痴宗师贺淬霜每每看着一碰阵盘就冒烟的逃婚姬高玉鞍闯进山门又哭笑不得"
     },
     {
       "src": "npc.xihuang.m0_p2_33",
       "dst": "npc.xihuang.m0_p2_34",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "赎铸女铁匠侯星锻万里追回七柄凶兵净化，途中屡借市井女侠盗曲野棠黑店耳目寻觅兵踪"
     },
     {
       "src": "npc.xihuang.m0_p2_33",
       "dst": "npc.xihuang.m0_p2_36",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "社恐赎铸女铁匠侯星锻怕生不敢对视，偏逢明艳张扬的跑马帮少主马逐野堵门拉比轻功"
     },
     {
       "src": "npc.xihuang.m0_p2_34",
       "dst": "npc.xihuang.m0_p2_35",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "专宰恶霸的市井侠盗曲野棠极合拍逃婚姬高玉鞍，专拉她去恶霸宅院踩塌地砖找暗库"
     },
     {
       "src": "npc.xihuang.m0_p2_34",
       "dst": "npc.xihuang.m0_p2_37",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "市井侠盗曲野棠替暗保十城百姓的无名女谍冯暗雪遮掩眼线，戏台巷尾互通恶霸黑账"
     },
     {
       "src": "npc.xihuang.m0_p2_35",
       "dst": "npc.xihuang.m0_p2_36",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "逃婚砸进人怀的西荒大小姐高玉鞍与跑马帮少主马逐野结伴闯荡，一惹阵盘冒烟一骑马兜底"
     },
     {
       "src": "npc.xihuang.m0_p2_35",
       "dst": "npc.xihuang.m0_p2_38",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "逃婚打包至宝的高玉鞍与蛰伏复国登基的铁血女君任衔玉惺惺相惜，彼此守住私密退路"
     },
     {
       "src": "npc.xihuang.m0_p2_36",
       "dst": "npc.xihuang.m0_p2_37",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "豪爽直率的跑马帮少主马逐野起初最厌戏台遭骂的泼辣女谍冯暗雪，针锋试探后才渐识忠骨"
     },
     {
       "src": "npc.xihuang.m0_p2_36",
       "dst": "npc.xihuang.m0_p2_39",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "马逐野执掌跑马帮替矿奴女尊董破石押送赤晶矿脉急契，西荒商路上互信托付贵重灵矿"
     },
     {
       "src": "npc.xihuang.m0_p2_37",
       "dst": "npc.xihuang.m0_p2_38",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "无名女谍冯暗雪自愿背负头号奸佞骂名毁去功劳簿，替登基女君任衔玉执掌十城暗谍司"
     },
     {
       "src": "npc.xihuang.m0_p2_37",
       "dst": "npc.xihuang.m0_p2_40",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "背锅潜伏十城的无名女谍冯暗雪常托商队过赤沙界碑，敬重守关三百年的石界碑灵孔镇疆"
     },
     {
       "src": "npc.xihuang.m0_p2_38",
       "dst": "npc.xihuang.m0_p2_39",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "同从绝境杀出血路的铁血女君任衔玉与矿奴出身女尊董破石互为朝野支柱，政见一致"
     },
     {
       "src": "npc.xihuang.m0_p2_38",
       "dst": "npc.xihuang.m0_p2_41",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "统御江山的铁血女君任衔玉调动重兵布防，常与独守三百暗阵的太古杀阵器灵赵绝阵争控防线"
     },
     {
       "src": "npc.xihuang.m0_p2_39",
       "dst": "npc.xihuang.m0_p2_40",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "靠矿奴血路杀进议事厅的女尊董破石与守关三百年石碑灵孔镇疆共守西荒矿界免遭外侵"
     },
     {
       "src": "npc.xihuang.m0_p2_39",
       "dst": "npc.xihuang.m0_p2_42",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
-    },
-    {
-      "src": "npc.xihuang.m0_p2_40",
-      "dst": "npc.xihuang.m0_p2_41",
-      "rel": "rival",
-      "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "底层杀出的冷峻女尊董破石偶遇志学凡人新娘的退役凶兵少女白绣锋，暗惊其太古杀气"
     },
     {
       "src": "npc.xihuang.m0_p2_41",
       "dst": "npc.xihuang.m0_p2_44",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "怕凡间鬼故事的杀阵器灵赵绝阵遇上背负百道残魂石匣的无名女阴神焦断香，反而破胆相助"
     },
     {
       "src": "npc.xihuang.m0_p2_42",
       "dst": "npc.xihuang.m0w3_zou_yinxuan",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "学当新娘总劈裂菜板的凶兵少女白绣锋常向压库阁老账房邹银轩讨教精打细算守家之道"
     },
     {
       "src": "npc.xihuang.m0_p2_43",
       "dst": "npc.xihuang.m0_p2_44",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "贴黄符单手扛鼎的古朝女僵董镇玉同情背负亡宗残魂的女阴神焦断香，雪夜常并肩守祠"
     },
     {
       "src": "npc.xihuang.m0_p2_43",
       "dst": "npc.xihuang.m0w3_yan_shouyi",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "天真扛鼎的古朝女僵董镇玉最怕冷硬如铁的清盘司老监正严守义盘查户籍旧律，见面就躲"
     },
     {
       "src": "npc.xihuang.m0_p2_44",
       "dst": "npc.xihuang.m0w3_zou_yinxuan",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "穷酸无名女阴神焦断香守着漏雨土祠不谙世俗银钱，撞上抠门计较分毫的老账房邹银轩便斗嘴"
     },
     {
       "src": "npc.xihuang.m0_p2_44",
       "dst": "npc.xihuang.m0w3_yin_qingfeng",
-      "rel": "sworn",
+      "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "背负亡宗残魂的女阴神焦断香死护同门残魂，痛恨黑市执因果秤榨取魂寿的恶商殷清风"
     },
     {
       "src": "npc.xihuang.m0w3_zou_yinxuan",
       "dst": "npc.xihuang.m0w3_yan_shouyi",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "压库阁百年老账房邹银轩与清盘司退任老监正严守义乃四十年棋友，退任后对弈不涉公私"
     },
     {
       "src": "npc.xihuang.m0w3_zou_yinxuan",
       "dst": "npc.xihuang.m0w3_duan_lieyang",
-      "rel": "sworn",
+      "rel": "hinges_on",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "飞钱总行老账房邹银轩握着西荒押库灵石账本，与贩兽黑市马王段烈阳按契冷漠交割"
     },
     {
       "src": "npc.xihuang.m0w3_yan_shouyi",
       "dst": "npc.xihuang.m0w3_yin_qingfeng",
-      "rel": "sworn",
+      "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "退任老监正严守义铁面秉公憎恶黑市逼债，一生严盯执玄铁因果秤榨取阳寿的恶商殷清风"
     },
     {
       "src": "npc.xihuang.m0w3_yan_shouyi",
       "dst": "npc.xihuang.m0w3_he_tiechui",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "清盘司退任老监正严守义当年曾替天工神剑炉老铁匠贺铁锤查清劣矿黑案，结下过命交情"
     },
     {
       "src": "npc.xihuang.m0w3_yin_qingfeng",
       "dst": "npc.xihuang.m0w3_duan_lieyang",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "赤沙马王段烈阳拿凶兽骨髓与战马向黑市老掌柜殷清风押秤交易，换回火毒猛药与黑金"
     },
     {
       "src": "npc.xihuang.m0w3_yin_qingfeng",
       "dst": "npc.xihuang.m0w3_hou_minglu",
-      "rel": "sworn",
+      "rel": "hinges_on",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "万里追兵封煞的老铸师侯明炉暗查凶兵下落时，不得不周旋利用黑市因果秤房掌柜殷清风"
     },
     {
       "src": "npc.xihuang.m0w3_duan_lieyang",
       "dst": "npc.xihuang.m0w3_he_tiechui",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "天工神剑炉敦厚老铁匠贺铁锤痛恨赤沙马王段烈阳血驯虐兽，严禁魔道马贩跨进剑炉院门"
     },
     {
       "src": "npc.xihuang.m0w3_duan_lieyang",
       "dst": "npc.xihuang.m0w3_qu_laoqian",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "赤沙驯马场独眼马王段烈阳视市井反千老赌徒曲老千为滑头老狐狸，赌场交锋各不相让"
     },
     {
       "src": "npc.xihuang.m0w3_he_tiechui",
       "dst": "npc.xihuang.m0w3_hou_minglu",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "老打铁匠贺铁锤敬佩老铸师侯明炉辨兵封煞手稳心细，每逢路过总多塞两块沉铁精料相助"
     },
     {
       "src": "npc.xihuang.m0w3_he_tiechui",
       "dst": "npc.xihuang.m0w3_gao_tianqi",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "天工神剑炉老铁匠贺铁锤与阵道老学究高天启同守匠心古礼，偶聚炉旁闲话师门小辈趣事"
     },
     {
       "src": "npc.xihuang.m0w3_hou_minglu",
       "dst": "npc.xihuang.m0w3_qu_laoqian",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "千里追寻魔兵的老铸师侯明炉多次凭市井老赌徒曲老千一句点破凶兵去向，对其暗怀敬重"
     },
     {
       "src": "npc.xihuang.m0w3_hou_minglu",
       "dst": "npc.xihuang.m0w3_ma_zhengxi",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "追兵封煞的老铸师侯明炉奔走西荒沙道时常宿边城老驿站，与敞亮老驿长马征西互托口信"
     },
     {
       "src": "npc.xihuang.m0w3_qu_laoqian",
       "dst": "npc.xihuang.m0w3_gao_tianqi",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "满肚子江湖反千绝活的曲老千与严谨阵道老学究高天启一俗一雅，常在西荒集市斗嘴论道"
     },
     {
       "src": "npc.xihuang.m0w3_qu_laoqian",
       "dst": "npc.xihuang.m0w3_feng_shuyuan",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "市井老赌徒曲老千暗助十城暗线抄书客冯书远传递密信，借赌坊三教九流掩护书肆行踪"
     },
     {
       "src": "npc.xihuang.m0w3_gao_tianqi",
       "dst": "npc.xihuang.m0w3_ma_zhengxi",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "严谨古板的阵道老学究高天启看不惯边城老驿长马征西大咧咧作风，见面总互呛半盏茶"
     },
     {
       "src": "npc.xihuang.m0w3_gao_tianqi",
       "dst": "npc.xihuang.m0w3_ren_cangshan",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "阵道老学究高天启与潜伏故宫看守旧库的铁剑老统领任苍山同守旧朝礼制，暗中互相通气"
     },
     {
       "src": "npc.xihuang.m0w3_ma_zhengxi",
       "dst": "npc.xihuang.m0w3_feng_shuyuan",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "边城老驿长马征西管束往来马站驿卒，默契掩护十城暗线抄书客冯书远背负骂名传递密信"
     },
     {
       "src": "npc.xihuang.m0w3_ma_zhengxi",
       "dst": "npc.xihuang.m0w3_dong_tiejun",
       "rel": "rival",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "边城老驿长马征西与玄铁矿山老把头董铁军为矿车压坏驿道修路出银吵得不可开交"
     },
     {
       "src": "npc.xihuang.m0w3_feng_shuyuan",
       "dst": "npc.xihuang.m0w3_ren_cangshan",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "西荒暗线抄书客冯书远与故国老统领任苍山分居明暗两线，十二年来协同守护铁血女君登基"
     },
     {
       "src": "npc.xihuang.m0w3_feng_shuyuan",
       "dst": "npc.xihuang.m0w3_kong_shibei",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "暗线抄书客冯书远每逢搜罗到古界碑残卷拓本，必亲送石窟交与枯守三百年的大儒孔石碑"
     },
     {
       "src": "npc.xihuang.m0w3_ren_cangshan",
       "dst": "npc.xihuang.m0w3_dong_tiejun",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "故国禁军老统领任苍山与玄铁矿山老把头董铁军同属铁骨忠义汉子，暗中协防边境军械"
     },
     {
       "src": "npc.xihuang.m0w3_ren_cangshan",
       "dst": "npc.xihuang.m0_p2_28",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "看守旧库的故国老统领任苍山严密防贼，与嗜财守库的紫檀算盘器灵邹算珠共同盯死账目库房"
     },
     {
       "src": "npc.xihuang.m0w3_dong_tiejun",
       "dst": "npc.xihuang.m0w3_kong_shibei",
       "rel": "rival",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "玄铁矿山老把头董铁军嫌枯守石窟的大儒孔石碑酸腐守旧，一个护矿一个拓碑拌嘴半生"
     },
     {
       "src": "npc.xihuang.m0w3_dong_tiejun",
       "dst": "npc.xihuang.m0_p2_29",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "玄铁矿山老把头董铁军宁亏自己不克扣矿工，极佩服冷血清盘官严清账肯替寒酸宗门保火种"
     },
     {
       "src": "npc.xihuang.m0w3_kong_shibei",
       "dst": "npc.xihuang.m0_p2_28",
       "rel": "sworn",
       "weight": 0.72,
-      "note": "同域同行故交或道争渊源"
+      "note": "枯守石窟三百年的化神大儒孔石碑曾为财迷算盘灵邹算珠题字校典，偶相论古账得失"
     },
     {
       "src": "npc.xihuang.m0w3_kong_shibei",
       "dst": "npc.xihuang.m0_p2_30",
       "rel": "sworn",
       "weight": 0.68,
-      "note": "五域同代声名相望"
+      "note": "枯守界碑的隐居大儒孔石碑洞悉因果反噬之痛，偶以古籍清心诀替黑市女司殷燃命镇定心脉"
     }
   ],
   "canon_facts": []
