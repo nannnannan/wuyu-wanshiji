@@ -35,6 +35,13 @@ describe('V5.0 · Chronicle Static HTML Exporter', () => {
       expect(html.endsWith('</html>\n')).toBe(true);
       expect(html).toContain('五域万世纪 · V5.0 因果年鉴');
       expect(html).toContain('viewBox="0 0 900 576"');
+      expect(html).toContain('B08 秘境挂钩奇遇覆盖率');
+      expect(html).toContain('B23 劫潮锚定核心人物覆盖率');
+      expect(html).toContain('总因果关系边');
+      expect(html).toContain('短词条计数');
+      expect(html).toContain('data-region="waihai"');
+      expect(html).toContain('data-pool="irregular"');
+      expect(html).not.toMatch(/https?:\/\//i);
       expect(html).not.toContain('——');
 
       const arcs = JSON.parse(readFileSync(join(WORKSPACE_ROOT, 'content', 'story-arcs', 'arcs.json'), 'utf8')) as {

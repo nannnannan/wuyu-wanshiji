@@ -29,6 +29,7 @@ import {
   STORY_ARC_PHASE_LABELS,
   STORY_ARC_REGIONS,
   STORY_ARC_SCOPE_LABELS,
+  collectStoryArcAnchorIds,
   filterStoryArcs,
   formatStoryArcChronicleMarkdown,
   readStoryArcCatalog,
@@ -36,6 +37,7 @@ import {
   resolvePublicLoreTitles,
   storyArcRegionName,
   storyArcStamp,
+  summarizeStoryArcProgress,
   type ResolvedLoreRef,
   type StoryArcFilter,
 } from './story-arcs.ts';
@@ -265,6 +267,8 @@ export function StoryArcsView({
   saveId,
   headerSwitch,
   initialCatalog,
+  initialCrises,
+  initialLoreTitles,
   initialArcId,
   initialViewMode = 'list',
   onOpenLore,
@@ -272,13 +276,15 @@ export function StoryArcsView({
   saveId?: string | undefined;
   headerSwitch: ReactNode;
   initialCatalog?: StoryArcCatalog | undefined;
+  initialCrises?: ReadonlyMap<string, PublicCrisisTemplate> | undefined;
+  initialLoreTitles?: ReadonlyMap<string, ResolvedLoreRef> | undefined;
   initialArcId?: string | undefined;
   initialViewMode?: 'list' | 'panorama' | undefined;
   onOpenLore?: ((loreId: string) => void) | undefined;
 }) {
   const [catalog, setCatalog] = useState<StoryArcCatalog | undefined>(initialCatalog);
-  const [crises, setCrises] = useState<ReadonlyMap<string, PublicCrisisTemplate>>(new Map());
-  const [loreTitles, setLoreTitles] = useState<ReadonlyMap<string, ResolvedLoreRef>>(new Map());
+  const [crises, setCrises] = useState<ReadonlyMap<string, PublicCrisisTemplate>>(() => initialCrises ?? new Map());
+  const [loreTitles, setLoreTitles] = useState<ReadonlyMap<string, ResolvedLoreRef>>(() => initialLoreTitles ?? new Map());
   const [filter, setFilter] = useState<StoryArcFilter>(INITIAL_FILTER);
   const [selectedId, setSelectedId] = useState<string>(
     initialArcId ?? initialCatalog?.activeSpines?.[0]?.arcId ?? initialCatalog?.arcs[0]?.id ?? '',
@@ -335,11 +341,28 @@ export function StoryArcsView({
     () => new Map(activeSpines.map((spine) => [spine.arcId, spine])),
     [activeSpines],
   );
+  const progress = useMemo(
+    () => summarizeStoryArcProgress(arcs, activeSpines, crises),
+    [arcs, activeSpines, crises],
+  );
   const filtered = useMemo(
-    () => filterStoryArcs(arcs, filter, activeSpines, crises),
-    [arcs, filter, activeSpines, crises],
+    () => filterStoryArcs(arcs, filter, activeSpines, crises, loreTitles),
+    [arcs, filter, activeSpines, crises, loreTitles],
   );
   const selected = filtered.find((arc) => arc.id === selectedId) ?? filtered[0];
+
+  useEffect(() => {
+    if (initialCatalog || !arcs.length) return;
+    const missing = collectStoryArcAnchorIds(arcs).filter((id) => !loreTitles.has(id));
+    if (!missing.length) return;
+    const ctrl = new AbortController();
+    void resolvePublicLoreTitles(missing, ctrl.signal).then((titles) => {
+      if (!ctrl.signal.aborted && titles.size) {
+        setLoreTitles((prev) => new Map([...prev, ...titles]));
+      }
+    });
+    return () => ctrl.abort();
+  }, [arcs, initialCatalog]);
 
   useEffect(() => {
     if (!selected) return;
@@ -348,11 +371,11 @@ export function StoryArcsView({
       ...selected.factionIds,
       ...(selected.secretRealmIds ?? []),
       ...selected.acts.flatMap((act) => act.entryIds),
-    ];
+    ].filter((id) => !loreTitles.has(id));
     if (!ids.length) return;
     const ctrl = new AbortController();
     void resolvePublicLoreTitles(ids, ctrl.signal).then((titles) => {
-      if (!ctrl.signal.aborted) {
+      if (!ctrl.signal.aborted && titles.size) {
         setLoreTitles((prev) => new Map([...prev, ...titles]));
       }
     });
@@ -371,6 +394,7 @@ export function StoryArcsView({
       <StoryArcPanorama
         arcs={arcs}
         activeSpines={activeSpines}
+        progress={progress}
         headerSwitch={headerSwitch}
         onSwitchToList={() => setViewMode('list')}
         onSelectArc={selectArc}
@@ -383,6 +407,24 @@ export function StoryArcsView({
       <section className="codex-index" aria-label="因果主线目录">
         <div className="codex-tools">
           {headerSwitch}
+          {arcs.length > 0 && (
+            <div className="arc-progress-bar" aria-label="全档因果进度总览">
+              <div className="arc-progress-metrics">
+                <span>入局 <b>{progress.activeArcCount}</b>/{progress.totalArcs}</span>
+                <span>推演 <b>{progress.advancedStages}</b> 幕{progress.maxStage > 0 ? `（最高第${progress.maxStage}幕）` : ''}</span>
+                <span>危机 <b>{progress.activeCrisisCount}</b>/{progress.totalCrisisCount}</span>
+              </div>
+              {progress.hottestArcId && (
+                <button
+                  type="button"
+                  className="quiet arc-hot-jump"
+                  onClick={() => selectArc(progress.hottestArcId!)}
+                >
+                  聚焦最热 · {progress.hottestArcTitle}
+                </button>
+              )}
+            </div>
+          )}
           <div className="arc-view-switch" role="group" aria-label="因果主线视图">
             <button type="button" aria-pressed="true" onClick={() => setViewMode('list')}>
               <ListFilter size={15} />清单详情
@@ -433,7 +475,7 @@ export function StoryArcsView({
             <input
               className="field"
               aria-label="搜索因果主线"
-              placeholder="搜主线名、风骨或幕次"
+              placeholder="搜主线、人物、宗门、危机或钩子"
               value={filter.q}
               maxLength={120}
               onChange={(e) => setFilter((prev) => ({ ...prev, q: e.target.value }))}
@@ -482,13 +524,15 @@ export function StoryArcsView({
             <div className="codex-blank">
               <GitBranch />
               <p>{arcs.length ? '当前筛选下没有相符的因果主线。' : '尚未编制因果主线目录。'}</p>
-              {(filter.q || filter.region || filter.scope || filter.onlyActive) && (
+              {(filter.q || filter.region || filter.scope || filter.onlyActive || filter.crisisType) && (
                 <button type="button" className="quiet" onClick={() => setFilter(INITIAL_FILTER)}>清除筛选</button>
               )}
             </div>
           ) : (
             filtered.map((arc) => {
               const live = activeMap.get(arc.id);
+              const anchorLabels = [...arc.keyNpcIds.slice(0, 2), ...arc.factionIds.slice(0, 1)]
+                .map((id) => loreTitles.get(id)?.title ?? fallbackIdLabel(id));
               return (
                 <button
                   type="button"
@@ -501,6 +545,11 @@ export function StoryArcsView({
                   <span>
                     <strong>{arc.title}</strong>
                     <small>{arc.regions.map(storyArcRegionName).join(' · ')} · {arc.tone}</small>
+                    {(anchorLabels.length > 0 || arc.relatedCrisisIds.length > 0) && (
+                      <small className="arc-card-anchors">
+                        {[...anchorLabels, arc.relatedCrisisIds.length ? `${arc.relatedCrisisIds.length} 场危机` : ''].filter(Boolean).join(' · ')}
+                      </small>
+                    )}
                     {live && <span className="arc-live-badge">当前入局 · 第 {live.currentStage} 幕</span>}
                   </span>
                   <i>{arc.acts.length} 幕</i>
