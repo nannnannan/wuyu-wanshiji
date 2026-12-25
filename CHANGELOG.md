@@ -4,6 +4,19 @@
 
 ---
 
+## [0.4.0-w4] - 2026-12-25（Wave-4 全库魔道清零、残余清理与 4,096 维向量 G8.2 闭环）
+
+### 全库词条、关系图谱与档案事实 V4 终极对齐
+- 完成全部 `B20`（`173/173`）与 `B21`（`540/540`）魔道核心/原型角色 V4 重写合入（本波累计合入 `617` 条改写词条与 `994` 条关系/档案事实/章节标题补丁），彻底清空全库残留的“嘴硬心软/刀子嘴豆腐心/护短/正魔互敬同席/反差侠气/日常热汤甜点”。
+- 针对全库首次 4,096 维 G8.2 撞车扫描检出的唯一越界对（`rumor.beihai.m2_rum_182` 与 `m2_rum_206` 余弦 `0.8893`），重构 `rumor.beihai.m2_rum_206` 为熏书矿脂与封箱封缄盘剥传闻，彻底消除高余弦冲突（`rumorMaxCosine: 0.88`）。
+- 全库质检：`scripts/check_v4_quality.mjs --all --strict`（`21,338` 条）实现 **`0` error、`0` `Q1–Q5` 警告**（仅 `121` 条 `B21` 非阻断 `long_core` 长度提示）。
+
+### 4,096 维全库嵌入、星簇重筑与全门禁复验
+- 通过 SiliconFlow `Qwen/Qwen3-Embedding-8B`（`4096` 维 `--no-send-dim`）完成全库 **`21,514 / 21,514`（`remainingPending: 0`）** 真实向量化，并重筑 **`32,135` 条**跨类星簇语义桥梁。
+- 全门禁实测：`validate_canon.mjs` `ok: true`；`lore:merge --check` `24/24` PASS；`lore:index --check` `ok: true`（`21,514` 条 / `262` 槽位）；`lore:validate --all --milestone M4`（G1–G6）`ok: true`；`G7`（`75,432` 条关系）`0` 违规；**完整 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`** **`ok: true`（`13,917,203` 对 4,096 维余弦比对 `0` error，`b20FemaleMaxCosine=0.7834`）**；`typecheck` / `lint:deps` / `build:web` 全通；Vitest `99/100` 套件（`1,149` 通过、`9` 跳过，`tests/v2-s4-long-memory-v5.test.ts:629` 云端 4 vCPU `p95=9.319ms` 高于 `<8ms` 阈值）。
+
+---
+
 ## [0.4.0-m1] - 2026-12-24（V4.0 世界观底层重构与核心引擎对齐 · Milestone 1）
 
 ### 核心世界观与创作规范重构（V4.0 契约）
