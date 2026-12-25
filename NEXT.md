@@ -1,8 +1,27 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.2 全库零短条、零微服保姆、100% 劫潮锚定与交互升级（Wave-10 `170` 条清零全库全部 `<230` 字短条与微服保姆旧称 ＋ `REL-NEXUS-13/14` `374` 条边达成 `400/400` `B23` 劫潮 100% 锚定核心人物及七大基础批 `deg >= 3` ＋ 图鉴全档因果进度条/人物宗门反查 ＋ 交互式年鉴导出 ＋ `lore:health` 全指标 · PR #11）** 已在 `feat/v5-wave7-zero-stubs` 完工并准备经 PR #11 合入 `main`（上游基线为 PR #10 `b89e06e`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.3 全库 `>= 260` 字饱满底线、`19/24` 批 `deg >= 3`、开局首幕暗流铺垫与典籍双向跳链（Wave-11 `171` 条实现全 `21,252` 条 100% 达 `>= 260` 字并清零 `101/101` 常规软化残留 ＋ `REL-NEXUS-15/16` `495` 条边使总关系达 `79,648` 条、`19/24` 批达 `deg >= 3` ＋ 第 0 回合开局首幕本域暗流注入 ＋ 典籍词条↔因果主线双向直跳 · PR #12）** 已在 `feat/v5-wave8-full-density` 完工并准备经 PR #12 合入 `main`（上游基线为 PR #11 `4e1383c`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.2 全库零短条、零微服保姆、100% 劫潮锚定与交互升级交付事实（2026-12-25 · PR #11）
+## V5.3 全库 `>= 260` 字底线、`79,648` 边与开局暗流/典籍双向跳链交付事实（2026-12-25 · PR #12）
+
+- **Wave-11 全库 `>= 260` 字底线达成与 `101/101` 软化残留清零（`171` 条 ＋ `8` 项 `keys` 扫改）**：
+  - 全量扩写全库最后 `70` 条 `<260` 字词条（`B03/B09/B10/B11/B12/B15/B16/B18/B22/B23/B24`），**全库 `21,252` 条词条达成字面 `0` 条 `<260` 字（`shortUnder260Count: 70 → 0`，`minCoreAliveChars: 231 → 261`）**；
+  - 彻底清扫 `101/101` 常规批次软化描写（`慈悲兜底`/`保底行市`/`法外开恩`/`从轻发落`/`网开一面`/`劝和`/`轻飘飘`/`皆大欢喜`，含重铸 `secret.xihuang.m3_b08_03_14` 与 `formation.nanman.m4_b18_15_09` 两处安全公园/轻飘飘弹回残留）。
+- **Wave-6 图谱加厚（`REL-NEXUS-15/16` 共 `495` 条 G2 合规因果边，总关系达 `79,648` 条）**：
+  - 彻底清零 `B05`（5）、`B18`（129）、`B19`（164）与 `B17`（197）全部 `495` 个 `deg <= 2` 薄节点，使全库 **`19 / 24` 批次达 100% `deg >= 3`**，同时保持 `c1MoDrift = 0`、`maxNodeDegree = 77`、`maxContainerDegree = 65`。
+- **开局首幕本域因果暗流铺垫、典籍双向跳链与 `pnpm lore:health` 全厚化追踪**：
+  - `apps/server/src/domain/opening/index.ts` 与 `apps/server/src/engine/index.ts` 新增 `buildOpeningStoryArcPromptSlice`，在 `createOpening` LLM 模式经 `replayLeakGuard` 核验后注入出身地域前 1–2 条主干弧的 **第 1 幕纯公开引子/风闻**（零后幕剧透、零密层、零 `——`），保留 `curated` 本地开局确定性并新增 `tests/v5-opening-story-arc.test.ts`（`2/2 PASS`）。
+  - `apps/web/src/codex/{story-arcs.ts,Codex.tsx,codex.css,story-arcs.test.tsx}` 新增 `findLinkedStoryArcsForLore` 与词条详情「关联因果主线」印章条，支持一键从任意人物/宗门/秘境/奇遇直跳对应主干弧。
+  - `scripts/world_health_check.mjs` 补齐 `shortUnder260Count` 与 `degLe2TotalCount / degLe2ByBatch` 全量指标并更新 `tests/v5-world-health.test.ts`。
+- **全套八大门禁四连冠保持字面 `0 Error / 0 Warning` ＋ 工程与测试实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`embeddedViaApi=171`，`21,514/21,514`，`31,745` 条星簇桥梁）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`Canon 0/0`、`G1–G6 0/0`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0`，`shortUnder230Count=0`、`shortUnder260Count=0`、`b08NoB22Count=0`、`b23NoB20Count=0`、`lowDegCoreCount=0`）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对，`globalMaxCosine=0.88`、`b20FemaleMaxCosine=0.7828`、`b22SameSlotMaxCosine=0.8049`、`m1LegacyDowngraded=0`）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,765` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web`（`7.21s`）/ `pnpm chronicle:export`（`527 KB`）/ `@wuyu/web` **`21/21` 文件 · `147/147` 用例（`0` 警告）**/ 服务端核心 12 套件全绿。
+
+---
+
+## V5.2 全库零短条、零微服保姆、100% 劫潮锚定与交互升级交付事实（2026-12-25 · PR #11 已合入 `main` `4e1383c`）
 
 - **Wave-10 全库短条清零与微服保姆旧称终极清扫（`170` 条 ＋ `18` 组标题/别名 `93` 处全库横扫）**：
   - 全量扩写全库最后 `96` 条 `<230` 字短条（`B11`×1 ＋ `B24`×95），**全库 `21,252` 条词条达成字面 `0` 条 `<230` 字短条（`shortUnder230Count: 96 → 0`，`minCoreAliveChars: 198 → 231`）**；

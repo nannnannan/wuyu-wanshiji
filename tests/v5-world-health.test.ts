@@ -59,11 +59,14 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         packEntries: number;
         relations: number;
         shortUnder230Count: number;
+        shortUnder260Count: number;
         b08Total: number;
         b08NoB22Count: number;
         b23Total: number;
         b23NoB20Count: number;
         lowDegCoreCount: number;
+        degLe2TotalCount: number;
+        degLe2ByBatch: Record<string, number>;
         storyArcCount: number;
         storyArcActCount: number;
         crisisCount: number;
@@ -90,17 +93,21 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.corpus.crisisAttributedCount).toBe(72);
     expect(data.corpus.crisisAttributionRate).toBe(1);
     expect(typeof data.corpus.shortUnder230Count).toBe('number');
+    expect(typeof data.corpus.shortUnder260Count).toBe('number');
+    expect(data.corpus.shortUnder260Count).toBeGreaterThanOrEqual(data.corpus.shortUnder230Count);
     expect(typeof data.corpus.b08NoB22Count).toBe('number');
     expect(data.corpus.b23Total).toBeGreaterThan(200);
     expect(typeof data.corpus.b23NoB20Count).toBe('number');
     expect(typeof data.corpus.lowDegCoreCount).toBe('number');
+    expect(typeof data.corpus.degLe2TotalCount).toBe('number');
+    expect(typeof data.corpus.degLe2ByBatch).toBe('object');
 
     expect(data.passEval).toMatchObject({ ok: true, totalErrors: 0, totalWarns: 0 });
     expect(data.failWarn).toMatchObject({ ok: false, totalErrors: 0, totalWarns: 2 });
     expect(data.failErr).toMatchObject({ ok: false, totalErrors: 1, totalWarns: 0 });
   });
 
-  it('accurately counts short <230 entries, unlinked B08/B23 entries, and low-degree core nodes on a synthetic fixture', () => {
+  it('accurately counts short <230/<260 entries, unlinked B08/B23 entries, and low-degree total/core nodes on a synthetic fixture', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'wuyu-health-'));
     try {
       const packRoot = join(tmp, 'lore-packs');
@@ -171,22 +178,28 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       );
       const parsed = JSON.parse(out.trim()) as {
         shortUnder230Count: number;
+        shortUnder260Count: number;
         b08Total: number;
         b08NoB22Count: number;
         b23Total: number;
         b23NoB20Count: number;
         lowDegCoreCount: number;
+        degLe2TotalCount: number;
+        degLe2ByBatch: Record<string, number>;
         crisisAttributedCount: number;
         crisisCount: number;
         crisisAttributionRate: number;
       };
       expect(parsed).toMatchObject({
         shortUnder230Count: 1,
+        shortUnder260Count: 2,
         b08Total: 2,
         b08NoB22Count: 1,
         b23Total: 2,
         b23NoB20Count: 1,
         lowDegCoreCount: 1,
+        degLe2TotalCount: 7,
+        degLe2ByBatch: { B01: 1, B08: 2, B20: 1, B22: 1, B23: 2 },
         crisisAttributedCount: 1,
         crisisCount: 2,
         crisisAttributionRate: 0.5,

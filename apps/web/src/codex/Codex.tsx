@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, CornerDownRight, MapPin, Search, X } from 'lucide-react';
-import { CodexDetailSchema, CodexListSchema, TAXONOMY, RegionSchema, type CodexScope,
-  type CodexCard, type CodexDetail, type CodexList, type StoryArcCatalog } from '@wuyu/shared';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, CornerDownRight, GitBranch, MapPin, Search, X } from 'lucide-react';
+import { CodexDetailSchema, CodexListSchema, TAXONOMY, RegionSchema, type ActiveStorySpine, type CodexScope,
+  type CodexCard, type CodexDetail, type CodexList, type StoryArc, type StoryArcCatalog } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 import { Busy, Failure, regionName } from '../ui/index.ts';
 import { portrait, sceneArt } from '../art/index.ts';
+import { findLinkedStoryArcsForLore, readStoryArcCatalog, storyArcRegionName, storyArcStamp } from './story-arcs.ts';
 import { StoryArcsView } from './StoryArcs.tsx';
 import './codex.css';
 
@@ -26,7 +27,10 @@ const groupMark=(item:CodexCard)=>({
   spirit_beast:'灵',treasure_artifact:'器',herb_flora:'草',pill_medicine:'丹',event_adventure:'缘',rumor_lore:'闻',
 } as Record<string,string>)[item.category]??labels.get(item.category)?.slice(0,1)??'志';
 
-function Detail({entry,trail,visit,back}:{entry:CodexDetail;trail:string[];visit:(id:string)=>void;back:()=>void}){
+export function Detail({entry,trail,visit,back,linkedArcs=[],activeSpines,onOpenArc}:{
+  entry:CodexDetail;trail:string[];visit:(id:string)=>void;back:()=>void;
+  linkedArcs?:readonly StoryArc[];activeSpines?:ReadonlyMap<string,ActiveStorySpine>;onOpenArc?:((arcId:string)=>void)|undefined;
+}){
   const face=portrait(entry.id);
   const [broken,setBroken]=useState(false);
   const related=entry.related.filter(it=>it.id!==entry.id);
@@ -48,6 +52,22 @@ function Detail({entry,trail,visit,back}:{entry:CodexDetail;trail:string[];visit
       {entry.content!==entry.title&&<div className="codex-body">{entry.content.split(/\n+/u).map((line,i)=>
         <p key={i}>{line}</p>)}</div>}
       {entry.content===entry.title&&<p>目前只知道这个名字。</p>}
+      {!!linkedArcs.length&&onOpenArc&&<section className="codex-arc-links" aria-label="关联因果主线">
+        <h4><GitBranch size={15}/>关联因果主线</h4>
+        <div className="codex-arc-stamps">
+          {linkedArcs.map(arc=>{
+            const live=activeSpines?.get(arc.id);
+            return <button type="button" key={arc.id} className="codex-arc-stamp" onClick={()=>onOpenArc(arc.id)}>
+              <span className="codex-stamp">{storyArcStamp(arc)}</span>
+              <span>
+                <strong>{arc.title}</strong>
+                <small>{arc.regions.map(storyArcRegionName).join(' · ')}{live?` · 当前第 ${live.currentStage} 幕`:''}</small>
+              </span>
+              <ChevronRight size={14}/>
+            </button>;
+          })}
+        </div>
+      </section>}
       {!!related.length&&<section className="codex-links"><h4>循迹查阅</h4>
         {related.map(item=><button type="button" key={item.id} onClick={()=>visit(item.id)}>
           <CornerDownRight size={15}/><span>{item.title}</span><ChevronRight size={14}/>
@@ -61,6 +81,8 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialAr
   saveId:string; head:string; initialTab?:CodexTab|undefined; initialArcCatalog?:StoryArcCatalog|undefined; initialArcId?:string|undefined;
 }){
   const [tab,setTab]=useState<CodexTab>(initialTab);
+  const [arcFocus,setArcFocus]=useState<string|undefined>(initialArcId);
+  const [arcCatalog,setArcCatalog]=useState<StoryArcCatalog|undefined>(initialArcCatalog);
   const [query,setQuery]=useState<Query>({...initial,scope:initialTab==='all'?'all':'seen'});
   const [search,setSearch]=useState('');
   const [list,setList]=useState<CodexList>();
@@ -78,6 +100,20 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialAr
   const key=queryString(query);
   const chosen=trail.at(-1);
   const pages=list?Math.max(1,Math.ceil(list.total/list.pageSize)):1;
+  useEffect(()=>{ setArcFocus(initialArcId); },[initialArcId]);
+  useEffect(()=>{
+    if(initialArcCatalog){ setArcCatalog(initialArcCatalog); return; }
+    if(tab==='arcs') return;
+    const ctrl=new AbortController();
+    void readStoryArcCatalog(ctrl.signal,saveId).then(loaded=>{
+      if(!ctrl.signal.aborted)setArcCatalog(loaded);
+    }).catch(()=>{ /* Optional arc linkage omits gracefully when offline. */ });
+    return ()=>ctrl.abort();
+  },[head,initialArcCatalog,saveId,tab]);
+  const activeSpinesById=useMemo(
+    ()=>new Map((arcCatalog?.activeSpines??[]).map(s=>[s.arcId,s])),
+    [arcCatalog?.activeSpines],
+  );
   function filter(next:Partial<Query>){
     setQuery(q=>({...q,page:1,...next}));
     setReading(false);
@@ -103,6 +139,10 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialAr
     setQuery({...initial,scope:'all'});
     setTrail([loreId]);
     setReading(true);
+  }
+  function openArcFromLore(arcId:string){
+    setArcFocus(arcId);
+    setTab('arcs');
   }
   useEffect(()=>{
     if(tab==='arcs')return;
@@ -155,12 +195,12 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialAr
       </button>)}
       <button type="button" role="tab" aria-selected={tab==='arcs'} aria-pressed={tab==='arcs'}
         onClick={()=>switchTab('arcs')}>
-        因果主线 <span>{initialArcCatalog?number(initialArcCatalog.arcs.length):'势'}</span>
+        因果主线 <span>{arcCatalog?number(arcCatalog.arcs.length):'势'}</span>
       </button>
     </div>
   );
   if(tab==='arcs'){
-    return <StoryArcsView saveId={saveId} headerSwitch={switchBar} initialCatalog={initialArcCatalog} initialArcId={initialArcId} onOpenLore={openFromArc}/>;
+    return <StoryArcsView saveId={saveId} headerSwitch={switchBar} initialCatalog={arcCatalog} initialArcId={arcFocus} onOpenLore={openFromArc}/>;
   }
   const categoryCounts=new Map(list?.categories.map(row=>[String(row.category),row.count]));
   const regionCounts=new Map(list?.regions.map(row=>[String(row.region),row.count]));
@@ -212,6 +252,8 @@ export function Codex({saveId,head,initialTab='seen',initialArcCatalog,initialAr
     <div className="codex-right" ref={pane}>
       {detailError?<div className="codex-blank"><p role="alert">{detailError}</p><button className="secondary" onClick={()=>{back();setAttempt(n=>n+1);}}>返回目录并重读</button></div>:
         visible?<Detail key={visible.id} entry={visible} trail={trail} back={back}
+          linkedArcs={findLinkedStoryArcsForLore(arcCatalog?.arcs??[],visible.id)}
+          activeSpines={activeSpinesById} onOpenArc={openArcFromLore}
           visit={id=>setTrail(t=>[...t.slice(-39),id])}/>:chosen||loading?<Busy>展卷</Busy>:
           <div className="codex-blank"><BookOpen size={38}/><p>查阅过的条目不会改变人物的知情范围。</p></div>}
     </div>

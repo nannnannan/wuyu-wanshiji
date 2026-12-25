@@ -29,8 +29,8 @@ import type { LoreReranker, RerankOutcome, SaveLore, VectorRecall } from '../dom
 import { MemoryDraftSchema, safeMemoryLine } from '../domain/memory/index.ts';
 import type { JadeDraft } from '../domain/memory/index.ts';
 import {
-  buildHeroineStageOnePromptSlice, buildOpeningOptions, composeCuratedOpening, resolveOpeningHeroine,
-  resolveStartingLocationId, sanitizeInlineField,
+  buildHeroineStageOnePromptSlice, buildOpeningOptions, buildOpeningStoryArcPromptSlice, composeCuratedOpening,
+  resolveOpeningHeroine, resolveStartingLocationId, sanitizeInlineField,
 } from '../domain/opening/index.ts';
 import { readPace, summarizePace } from '../domain/state/read/index.ts';
 import type { Pace, StoredEntity } from '../domain/state/read/index.ts';
@@ -643,10 +643,13 @@ export function createEngine(options: EngineOptions = {}) {
         ...residents.map(({ id }) => id),
       ];
       const guard = guardIds.length ? replayLeakGuard(world, guardIds) : undefined;
+      const rawOpeningArcSlice = buildOpeningStoryArcPromptSlice(storyArcState().catalog, character.originRegion, { locationId });
+      const openingArcSlice = rawOpeningArcSlice && !guard?.hits(rawOpeningArcSlice).length ? rawOpeningArcSlice : '';
       const regionName = OPENING_REGIONS_META[character.originRegion].nameZh;
       const sceneLines = [
         `【起始地域】${regionName}（${OPENING_REGIONS_META[character.originRegion].epithet}）`,
         `【起始地点】${curated.locationTitle}` + (locationLore ? `\n公开简介：${sanitizeInlineField(locationLore.summary_compact)}` : ''),
+        ...(openingArcSlice ? [openingArcSlice] : []),
         ...(heroine ? [buildHeroineStageOnePromptSlice(world, heroine)] : residents.map((npc) => {
           const publicRole = npc.category === 'npc_archetype' && typeof npc.body_json.occupation === 'string'
             ? sanitizeInlineField(npc.body_json.occupation)

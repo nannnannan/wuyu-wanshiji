@@ -8,12 +8,13 @@ import {
   type PublicCrisisTemplate,
   type StoryArcCatalog,
 } from '@wuyu/shared';
-import { Codex } from './Codex.tsx';
+import { Codex, Detail } from './Codex.tsx';
 import { StoryArcDetail, StoryArcsView } from './StoryArcs.tsx';
 import { LensBody } from '../lens/index.ts';
 import {
   STORY_ARC_REGIONS,
   filterStoryArcs,
+  findLinkedStoryArcsForLore,
   formatStoryArcChronicleMarkdown,
   readStoryArcCatalog,
   readStoryCrisisMap,
@@ -501,5 +502,35 @@ describe('Web Codex 因果主线', () => {
     expect(richHtml).toContain('祁逐影');
     expect(richHtml).toContain('幽月暗峰誓盟阁');
     expect(richHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+
+    const linkedForNpc = findLinkedStoryArcsForLore(catalog.arcs, 'npc.dongcang.qi_zhuying');
+    expect(linkedForNpc.length).toBeGreaterThanOrEqual(1);
+    const activeMap = new Map(liveCatalog.activeSpines!.map((s) => [s.arcId, s]));
+    const detailStampHtml = renderToStaticMarkup(
+      <Detail
+        entry={{
+          id: 'npc.dongcang.qi_zhuying',
+          title: '祁逐影',
+          category: 'npc_archetype',
+          region: 'dongcang',
+          source: 'master',
+          seen: true,
+          seenReasons: ['初见'],
+          summary: '幽月暗峰水鬼头目。',
+          content: '祁逐影常驻东苍画舫。',
+          related: [],
+          headNodeId: 'root',
+        }}
+        trail={['npc.dongcang.qi_zhuying']}
+        visit={() => {}}
+        back={() => {}}
+        linkedArcs={linkedForNpc}
+        activeSpines={activeMap}
+        onOpenArc={() => {}}
+      />,
+    );
+    expect(detailStampHtml).toContain('关联因果主线');
+    expect(detailStampHtml).toContain(linkedForNpc[0]!.title);
+    expect(detailStampHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
   });
 });

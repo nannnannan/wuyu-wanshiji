@@ -6,6 +6,7 @@ import {
 import type {
   CharacterDraft, CuratedStarterLocationSeed, FeaturedOpeningNpc, MortalRegion, OpeningHeroineOption,
   OpeningOptionsResponse, PathTendency, PlayerBackground, PublicLoreEntry, RolePosition, StarterLocationOption,
+  StoryArcCatalog,
 } from '@wuyu/shared';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { getPublicLore, parsePersona, slicePersonaDynamic, slicePersonaStatic } from '../lore/read/index.ts';
@@ -1229,4 +1230,57 @@ export function composeCuratedOpening(world: ReadonlyDb, input: CuratedOpeningIn
     heroineTitle: input.heroine?.title ?? null,
     suggestedReplies,
   };
+}
+
+const OPENING_ARC_SECRET_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?|<\|(?:system|assistant)[^>]*\|?>)/giu;
+const OPENING_ARC_SPOILER_RE = /(?:第二阶段|第三阶段|实为|实则|实乃|暗中|私下|背地|细作|密探|掉马|伪装|假装)/gu;
+
+function cleanOpeningArcSnippet(text: string): string {
+  let out = sanitizeInlineField(text)
+    .replace(/\u2014+/gu, '，')
+    .replace(/\u2014|--/gu, '')
+    .replace(OPENING_ARC_SECRET_RE, '')
+    .replace(OPENING_ARC_SPOILER_RE, '坊间')
+    .replace(/\s+/gu, ' ')
+    .trim();
+  for (const banned of OPENING_BANNED_PHRASES) {
+    if (banned && out.includes(banned)) out = out.split(banned).join('');
+  }
+  return out.trim();
+}
+
+export function buildOpeningStoryArcPromptSlice(
+  catalog: StoryArcCatalog,
+  region: MortalRegion,
+  options: { locationId?: string | null; maxArcs?: number } = {},
+): string {
+  if (!catalog.arcs.length) return '';
+  const maxArcs = Math.max(1, Math.min(options.maxArcs ?? 2, 3));
+  const loc = options.locationId ?? '';
+  const ranked = catalog.arcs
+    .filter((arc) => arc.regions.includes(region))
+    .map((arc, idx) => {
+      const act1 = arc.acts.find((a) => a.stage === 1) ?? arc.acts[0];
+      const locHit = loc && act1?.entryIds.includes(loc) ? 1 : 0;
+      const regionalScore = arc.scope === 'regional' ? 2 : 0;
+      return { arc, act1, score: regionalScore + locHit, idx };
+    })
+    .sort((a, b) => b.score - a.score || a.idx - b.idx)
+    .slice(0, maxArcs);
+
+  const lines: string[] = [];
+  for (const { arc, act1 } of ranked) {
+    const title = cleanOpeningArcSnippet(arc.title);
+    const tone = cleanOpeningArcSnippet(arc.tone);
+    const rawHint = act1?.triggerHint || act1?.summary || arc.premise;
+    const hint = cleanOpeningArcSnippet(rawHint);
+    if (!title || !hint) continue;
+    const clipped = [...hint].length > 72 ? [...hint].slice(0, 72).join('') + '。' : hint;
+    lines.push(`- 《${title}》（${tone}）：${clipped}`);
+  }
+  if (!lines.length) return '';
+  return [
+    '【本域初起江湖风声（仅可作第1幕纯公开背景暗流点缀，严禁剧透后幕与人物隐秘）】',
+    ...lines,
+  ].join('\n');
 }
