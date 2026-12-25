@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
+  Check,
   ChevronRight,
   Compass,
+  Copy,
   Flame,
   GitBranch,
   ListFilter,
@@ -28,6 +30,7 @@ import {
   STORY_ARC_REGIONS,
   STORY_ARC_SCOPE_LABELS,
   filterStoryArcs,
+  formatStoryArcChronicleMarkdown,
   readStoryArcCatalog,
   readStoryCrisisMap,
   resolvePublicLoreTitles,
@@ -39,7 +42,7 @@ import {
 import { StoryArcGraph } from './StoryArcGraph.tsx';
 import { StoryArcPanorama } from './StoryArcPanorama.tsx';
 
-const INITIAL_FILTER: StoryArcFilter = { q: '', region: '', scope: '', onlyActive: false };
+const INITIAL_FILTER: StoryArcFilter = { q: '', region: '', scope: '', onlyActive: false, crisisType: '' };
 
 function fallbackIdLabel(id: string): string {
   return id.split('.').at(-1)?.replaceAll('_', ' ') || id;
@@ -68,11 +71,29 @@ export function StoryArcDetail({
 }) {
   const [broken, setBroken] = useState(false);
   const [expandAll, setExpandAll] = useState(false);
+  const [copied, setCopied] = useState(false);
   const sortedActs = useMemo(() => [...arc.acts].sort((a, b) => a.stage - b.stage), [arc.acts]);
   const primaryRegion = arc.regions.find((r) => r !== 'global' && r !== 'waihai') ?? arc.regions[0] ?? 'global';
   const art = sceneArt(null, primaryRegion);
   const arcMap = useMemo(() => new Map(allArcs.map((item) => [item.id, item])), [allArcs]);
   const linkedArcs = (arc.crossArcLinks ?? []).map((id) => arcMap.get(id)).filter((item): item is StoryArc => !!item);
+
+  useEffect(() => { setBroken(false); setExpandAll(false); setCopied(false); }, [arc.id]);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copyChronicle() {
+    const md = formatStoryArcChronicleMarkdown(arc, activeSpine, { crises, loreTitles });
+    try {
+      await navigator.clipboard?.writeText(md);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   const renderLoreChip = (id: string) => {
     const resolved = loreTitles.get(id);
@@ -120,6 +141,13 @@ export function StoryArcDetail({
               <span>公开推演脉络 · 查阅不会变更当前剧情</span>
             </>
           )}
+          <button
+            type="button"
+            className={'quiet arc-copy-btn' + (copied ? ' copied' : '')}
+            onClick={() => void copyChronicle()}
+          >
+            {copied ? <><Check size={14} />已复制摘录</> : <><Copy size={14} />复制因果摘录</>}
+          </button>
         </div>
 
         <p className="codex-lead">{arc.premise}</p>
@@ -308,8 +336,8 @@ export function StoryArcsView({
     [activeSpines],
   );
   const filtered = useMemo(
-    () => filterStoryArcs(arcs, filter, activeSpines),
-    [arcs, filter, activeSpines],
+    () => filterStoryArcs(arcs, filter, activeSpines, crises),
+    [arcs, filter, activeSpines, crises],
   );
   const selected = filtered.find((arc) => arc.id === selectedId) ?? filtered[0];
 
@@ -368,24 +396,38 @@ export function StoryArcsView({
               <Compass size={15} />五域星图总览
             </button>
           </div>
-          {activeSpines.length > 0 && (
-            <div className="arc-live-tabs" role="group" aria-label="按入局状态筛选">
-              <button
-                type="button"
-                aria-pressed={!filter.onlyActive}
-                onClick={() => setFilter((prev) => ({ ...prev, onlyActive: false }))}
-              >
-                全部主线 ({arcs.length})
-              </button>
+          <div className="arc-quick-pills" role="group" aria-label="快捷态势筛选">
+            <button
+              type="button"
+              aria-pressed={!filter.onlyActive && !filter.crisisType}
+              onClick={() => setFilter((prev) => ({ ...prev, onlyActive: false, crisisType: '' }))}
+            >
+              全部主线 ({arcs.length})
+            </button>
+            {activeSpines.length > 0 && (
               <button
                 type="button"
                 aria-pressed={!!filter.onlyActive}
-                onClick={() => setFilter((prev) => ({ ...prev, onlyActive: true }))}
+                onClick={() => setFilter((prev) => ({ ...prev, onlyActive: !prev.onlyActive }))}
               >
                 当前入局 ({activeSpines.length})
               </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              aria-pressed={filter.crisisType === 'periodic'}
+              onClick={() => setFilter((prev) => ({ ...prev, crisisType: prev.crisisType === 'periodic' ? '' : 'periodic' }))}
+            >
+              含定期危机
+            </button>
+            <button
+              type="button"
+              aria-pressed={filter.crisisType === 'irregular'}
+              onClick={() => setFilter((prev) => ({ ...prev, crisisType: prev.crisisType === 'irregular' ? '' : 'irregular' }))}
+            >
+              含不定期危机
+            </button>
+          </div>
           <div className="codex-search">
             <Search size={17} />
             <input

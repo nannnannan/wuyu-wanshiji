@@ -34,6 +34,17 @@ export interface StoryArcFilter {
   region: StoryArcRegion | '';
   scope: StoryArcScope | '';
   onlyActive?: boolean;
+  crisisType?: '' | 'periodic' | 'irregular';
+}
+
+const SECRET_MARKER_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?|<\|(?:system|assistant)[^>]*\|?>)/giu;
+
+export function sanitizePublicExcerpt(value: string): string {
+  return value
+    .replace(/\u2014+/gu, '，')
+    .replace(SECRET_MARKER_RE, '')
+    .replace(/\s+/gu, ' ')
+    .trim();
 }
 
 export function storyArcRegionName(region: StoryArcRegion): string {
@@ -54,10 +65,23 @@ export function storyArcStamp(arc: StoryArc): string {
   } as const)[primary] ?? '脉';
 }
 
+export function matchesCrisisType(
+  arc: StoryArc,
+  crisisType: '' | 'periodic' | 'irregular' | undefined,
+  crises?: ReadonlyMap<string, PublicCrisisTemplate>,
+): boolean {
+  if (!crisisType) return true;
+  return arc.relatedCrisisIds.some((id) => {
+    const resolved = crises?.get(id)?.poolType ?? (id.startsWith('p-') ? 'periodic' : id.startsWith('i-') ? 'irregular' : undefined);
+    return resolved === crisisType;
+  });
+}
+
 export function filterStoryArcs(
   arcs: readonly StoryArc[],
   filter: StoryArcFilter,
   activeSpines: readonly ActiveStorySpine[] = [],
+  crises?: ReadonlyMap<string, PublicCrisisTemplate>,
 ): StoryArc[] {
   const needle = filter.q.trim().toLowerCase();
   const rankById = new Map(activeSpines.map((spine, idx) => [spine.arcId, idx]));
@@ -65,6 +89,7 @@ export function filterStoryArcs(
     if (filter.onlyActive && !rankById.has(arc.id)) return false;
     if (filter.region && !arc.regions.includes(filter.region)) return false;
     if (filter.scope && arc.scope !== filter.scope) return false;
+    if (filter.crisisType && !matchesCrisisType(arc, filter.crisisType, crises)) return false;
     if (!needle) return true;
     const haystack = [
       arc.title,
@@ -80,6 +105,63 @@ export function filterStoryArcs(
     .map((arc, index) => ({ arc, index, rank: rankById.get(arc.id) ?? Number.MAX_SAFE_INTEGER }))
     .sort((a, b) => a.rank - b.rank || a.index - b.index)
     .map(({ arc }) => arc);
+}
+
+export function formatStoryArcChronicleMarkdown(
+  arc: StoryArc,
+  activeState?: ActiveStorySpine,
+  options?: {
+    crises?: ReadonlyMap<string, PublicCrisisTemplate>;
+    loreTitles?: ReadonlyMap<string, ResolvedLoreRef>;
+  },
+): string {
+  const clean = sanitizePublicExcerpt;
+  const lines: string[] = [
+    `# 《${clean(arc.title)}》`,
+    '',
+    `> 格局：${STORY_ARC_SCOPE_LABELS[arc.scope]} ｜ 地域：${arc.regions.map(storyArcRegionName).join(' · ')} ｜ 基调：${clean(arc.tone)}`,
+    '',
+  ];
+  if (activeState) {
+    lines.push(`- **当前入局**：第 ${activeState.currentStage} 幕 · ${STORY_ARC_PHASE_LABELS[activeState.currentPhase]}（${clean(activeState.currentActTitle)}）`);
+    if (activeState.nextActTitle) {
+      lines.push(`- **后续动向**：${clean(activeState.nextActTitle)}${activeState.nextActHint ? `（${clean(activeState.nextActHint)}）` : ''}`);
+    }
+  }
+  lines.push(`- **主线缘起**：${clean(arc.premise)}`);
+  lines.push(`- **势局代价**：${clean(arc.stakes)}`);
+  lines.push('', '## 四幕因果脉络');
+
+  const sortedActs = [...arc.acts].sort((a, b) => a.stage - b.stage);
+  for (const act of sortedActs) {
+    const marker = activeState?.currentStage === act.stage ? '（当前所处）' : '';
+    lines.push('', `### 第 ${act.stage} 幕 · ${STORY_ARC_PHASE_LABELS[act.phase]}｜${clean(act.title)}${marker}`);
+    lines.push(clean(act.summary));
+    if (act.triggerHint) lines.push(`- 触发机缘：${clean(act.triggerHint)}`);
+    const resolvedEntries = act.entryIds
+      .map((id) => options?.loreTitles?.get(id)?.title)
+      .filter((title): title is string => !!title)
+      .map(clean);
+    if (resolvedEntries.length) {
+      lines.push(`- 已见卷宗：${resolvedEntries.join('、')}`);
+    }
+  }
+
+  if (arc.relatedCrisisIds.length) {
+    lines.push('', '## 关联危机');
+    for (const crisisId of arc.relatedCrisisIds) {
+      const crisis = options?.crises?.get(crisisId);
+      if (crisis) {
+        const kind = crisis.poolType === 'periodic' ? '定期劫数' : '不定期变局';
+        lines.push(`- ${clean(crisis.title)}（${kind}）`);
+      } else {
+        const fallback = crisisId.startsWith('p-') ? '定期劫数' : crisisId.startsWith('i-') ? '不定期变局' : '关联危机';
+        lines.push(`- ${clean(crisisId)}（${fallback}）`);
+      }
+    }
+  }
+
+  return lines.join('\n').replace(/\u2014+/gu, '，');
 }
 
 export async function readStoryArcCatalog(signal?: AbortSignal, saveId?: string): Promise<StoryArcCatalog> {

@@ -1,8 +1,29 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.0 Milestone 4（`G8.2` 遗留高余弦 `m1LegacyDowngraded: 7 → 0` 与告警腰斩 `87 → 42`、全库现代/元叙事热词 `131` 条清零、五域 30 线全局星图 `StoryArcPanorama` 与全六域实库 7 用例四幕回归矩阵 · PR #8）** 已在 `feat/v5-wave4-chronicle` 完工并准备经 PR #8 合入 `main`（上游基线为 PR #7 `d601267`）。后续将在 `feat/v5-wave5-absolute-zero` 冲击剩余 `42` 对 `B24` 同域近邻清零（力争连 `1,391.7` 万对 4,096 维 `G8.2` 都达成字面 `0` 警告！）与世界观全景互动年鉴。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.0 Milestone 5（史诗级大满贯：全库八大门禁含 `1,391.7` 万对 4,096 维 `G8.2` 全面达成字面 `0 Error / 0 Warning` ＋ 《五域万世纪》V5.0 因果年鉴静态 HTML 导出器 `pnpm chronicle:export` ＋ 图鉴态势快筛与 Markdown 因果摘录复制 · PR #9）** 已在 `feat/v5-wave5-absolute-zero` 完工并准备经 PR #9 合入 `main`（上游基线为 PR #8 `8ac6ebc`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.0 Milestone 4 `G8.2` 近邻解耦、五域 30 线全景星图与全六域四幕矩阵交付事实（2026-12-25 · PR #8）
+## V5.0 Milestone 5 八大门禁字面 `0/0` 绝对大满贯与因果年鉴导出交付事实（2026-12-25 · PR #9）
+
+- **全库最后 `42` 对 `B24` 高余弦传闻彻底解耦（`40` 条 Wave-8 重铸 ＋ `3` 条近重名标题改写与 `7` 处引用横扫）**：
+  - 针对 PR #8 后仅余的 `42` 对 `B24` 同域 `G8.2` 柔提示（`(0.84, 0.88]`），逐对彻底重构讲古人身份、物证器物与利益冲突，并对最后 `3` 组近重名标题（`rumor.dongcang.m4_b24_03_14`、`rumor.nanman.m4_b24_20_04`、`rumor.zhongtian.m4_b24_31_07`）更名并全库横扫。
+  - **史诗级全门禁字面 `0 Error / 0 Warning` 实测**：
+    1. `node 世界观正典/validate_canon.mjs --json`：**`ok: true`（`0` err / `0` warn，12/12 卷，148,858 字，262/262 槽位）**
+    2. `pnpm lore:validate --all --milestone M4`（**G1–G6**）：**`ok: true`（`0` err / `0` warn）**
+    3. `validate_m1_graph_g7.mjs --all --milestone M4 --strict`（**G7**）：**`PASS`**（`21,252` 条、`78,494` 关系、`0` 孤岛、`0` `deg <= 1`、`seedCoverage=1.0000`、`branchCoverage=1.0000`）
+    4. `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`（**G8.1 / G8.2 / G8.3**，基于 4,096 维 `Qwen/Qwen3-Embedding-8B` 全库 `21,514/21,514` 真实嵌入与 `31,888` 条星簇向量桥梁）：
+       - **`G8.1`**：**`0` err / `0` warn**（`featureOver400=0`）
+       - **`G8.2`**：**`0` err / `0` warn**（**`13,917,203` 对 4,096 维余弦对比零错误零警告**，`globalMaxCosine=0.88`、`b20FemaleMaxCosine=0.7828`、`b22SameSlotMaxCosine=0.8049`、`m1LegacyDowngraded=0`）
+       - **`G8.3`**：**`0` err / `0` warn**（`maxNodeDegree=77`、`maxContainerDegree=65`）
+    5. `check_story_continuity.mjs --strict`（**C1–C6**）：**`ok: true`（`0` err / `0` warn，`30/30` 弧、`72/72` 危机、`proseDrifts=0`）**
+    6. `check_v4_quality.mjs --all --strict --fail-on-warn`：**`scanned=21338, 0 err / 0 warn -> PASS`**（`Q1–Q6` 全 `0/0`）
+- **V5.0 因果年鉴静态导出器与「五域图鉴 · 因果主线」态势快筛/摘录复制**：
+  - 新增零依赖 CLI [scripts/export_v5_chronicle.mjs](./scripts/export_v5_chronicle.mjs)（`pnpm chronicle:export`，默认导出至已忽略的 `out/v5/chronicle.html`，实测 `465 KB`，内含全部 `30` 条四幕主线、`72` 场危机、`12` 卷正典概览、宣纸/墨笺双主题与六域交互星图，严守公开层零密典泄漏与零 `——`）及回归单测 [tests/v5-chronicle-export.test.ts](./tests/v5-chronicle-export.test.ts)。
+  - 在 `apps/web/src/codex/{story-arcs.ts,StoryArcs.tsx,codex.css}` 新增「全部主线 / 当前入局 / 含定期危机 / 含不定期危机」快捷态势胶囊与纯函数 `formatStoryArcChronicleMarkdown` 驱动的「复制因果摘录」按钮（零密层、零 `——`）。
+  - **构建与测试实测**：`typecheck` / `@wuyu/web typecheck` / `lint:deps` / `build:web`（`7.32s`）/ `@wuyu/web` `21/21`（`145/145` 用例、`0` 警告）/ `v5-chronicle-export` / `v5-story-arc-e2e`（`7/7`）/ `v5-story-continuity`（`9/9`）/ `c4-front-pipeline`（`p95=22.169ms`）/ `v2-s4-long-memory-v5`（`p95=6.868ms`）/ `v2-s2-persona-context`（`cold p95=0.168ms`）全绿。
+
+---
+
+## V5.0 Milestone 4 `G8.2` 近邻解耦、五域 30 线全景星图与全六域四幕矩阵交付事实（2026-12-25 · PR #8 已合入 `main` `8ac6ebc`）
 
 - **Wave-7 深度语义差异化与现代热词清零（`180` 条精修词条 ＋ 7 组标题/别名清扫）**：
   - 针对 `G8.2` 全库 1,391.7 万对 4,096 维余弦扫描检出的全部 `50` 对高余弦近邻（`2` 对 `B15` 功法、`5` 对 `B22` 同地奇遇、`8` 对 `B07` 同城地标、`35` 对 `B24` 同域传闻）逐对重构叙事切口、具体器物与利益冲突，同步清除全库最后 `131` 条现代/元叙事出戏词（`人设/圣母/加班/吐槽/真香/离谱/绷不住/安利/海王`）。

@@ -14,6 +14,7 @@ import { LensBody } from '../lens/index.ts';
 import {
   STORY_ARC_REGIONS,
   filterStoryArcs,
+  formatStoryArcChronicleMarkdown,
   readStoryArcCatalog,
   readStoryCrisisMap,
   resolvePublicLoreTitles,
@@ -423,5 +424,26 @@ describe('Web Codex 因果主线', () => {
     expect(panoHtml.match(/class="arc-pano-star/g)?.length).toBe(30);
     expect(panoHtml.match(/class="arc-pano-edge/g)?.length).toBeGreaterThanOrEqual(25);
     expect(panoHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+
+    expect(listHtml).toContain('含定期危机');
+    expect(listHtml).toContain('含不定期危机');
+    expect(listHtml).toContain('复制因果摘录');
+
+    const withIrregular = catalog.arcs.filter((a) => a.relatedCrisisIds.some((id) => id.startsWith('i-')));
+    expect(filterStoryArcs(catalog.arcs, { q: '', region: '', scope: '', crisisType: 'irregular' })).toEqual(withIrregular);
+    const withPeriodic = catalog.arcs.filter((a) => a.relatedCrisisIds.some((id) => id.startsWith('p-')));
+    expect(filterStoryArcs(catalog.arcs, { q: '', region: '', scope: '', crisisType: 'periodic' })).toEqual(withPeriodic);
+
+    const poisonedArc = {
+      ...catalog.arcs[0]!,
+      premise: catalog.arcs[0]!.premise + '——secretHint:绝密',
+      stakes: catalog.arcs[0]!.stakes + ' content_secret affinity_hidden',
+    };
+    const md = formatStoryArcChronicleMarkdown(poisonedArc, liveCatalog.activeSpines![0]);
+    expect(md).toContain(`# 《${catalog.arcs[0]!.title}》`);
+    expect(md).toContain('当前入局');
+    expect(md).toContain('## 四幕因果脉络');
+    expect(md).toContain('## 关联危机');
+    expect(md).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
   });
 });
