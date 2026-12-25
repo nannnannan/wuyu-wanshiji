@@ -4,6 +4,20 @@
 
 ---
 
+## [0.5.0-m1] - 2026-12-25（V5.0 故事连贯性、30 条四幕故事主干弧与因果引擎重构 · PR #5）
+
+### 故事主干弧体系与运行期因果引擎
+- 新建 [content/story-arcs/arcs.json](./content/story-arcs/arcs.json)：编纂 **30 条四幕区域/跨疆故事主干弧**（六域各 5 条 + 五域跨疆 5 条），100% 绑定全部 `72/72` 定期与不定期危机池，并补织 `369` 条主干弧相邻幕次 CSR 脊梁边（`30/30` 弧全贯通）。
+- 新增共享契约 `packages/shared/src/story-arcs.ts` 与运行期主线解析引擎 `apps/server/src/domain/story-arcs/index.ts`；在 `front.ts` 将活跃危机反派/势力及命中主干弧的当前/下幕锚点汇入 `activate(..., { activeArcSourceRefs })`，并在 Z4 导演简报注入纯公开层 `【当前因果主线与势局脉络】`（含密层剥离与紧窗退让，维持 V9 零迁移与 82 键 `API_CONTRACTS` 不变）。
+- 新增只读 `GET /api/story-arcs`（支持 `?region=&scope=&saveId=` 返回活档当前入局主线态），并在前端「五域图鉴」（`apps/web/src/codex/StoryArcs.tsx`）新增新中式「因果主线」标签页与「当前入局 · 第X幕」置顶高亮。
+- 修复 `apps/server/src/domain/opening/index.ts` 中 `npc.nanman.yan_honglian` 与 `npc.nanman.bai_zhixian` 两处地点 ID 错配并补强高危魔修过滤；新增 `tests/v5-story-continuity.test.ts` 与 `apps/web/src/codex/story-arcs.test.tsx`。
+
+### 全库连贯性门禁（C1–C6）与 21,514 词条 / 77,363 关系闭环
+- 新增永久质检脚本 [scripts/check_story_continuity.mjs](./scripts/check_story_continuity.mjs)（`pnpm lore:continuity`），全面合入 `594` 条连续性精修词条、`2,653` 项关系操作（清空 `C2` 全部 `1,162` 处非法正魔温情动词/冲突边/空注记/空壳模板，新增 `1,578` 条六域 `B24→B22→B22→B23` 因果链 + `369` 条主干弧边 + `15` 条战力穿帮边）、`27` 条 `canon_facts` 补丁及 `33` 条 V1 教条旧标题全库引用清扫；同步记录 `B11`/`B16` 阵营勘误精确配额（`packages/shared/src/lore-packs.ts` 与 `g5-registry.ts`）。
+- 全门禁与 4,096 维增量嵌入实测：`C1–C6` 由 `1,442` 错误清零至 **`0 error（ok=true）`**（`B22` 铺垫率与后续链双达 `100.0%`，`B22→B23` 升级链增至 `265`）；`G1–G6` `ok: true`；`G7`（`77,363` 关系）`PASS`；`check_v4_quality` `0` err；`world:embed` 增量完成 `21,514/21,514`（`32,044` 条星簇桥梁）且完整 `G8`（`13,917,203` 对 4,096 维余弦对比）`0` err `PASS`；`typecheck` / `lint:deps` / `build:web` / `@wuyu/web` 单测全通；root Vitest `81/83` 套件通过（2 项云端 4-vCPU 并发负载下微基准留待 PR #6 专项减负优化，未放宽阈值）。
+
+---
+
 ## [0.4.0-w4] - 2026-12-25（Wave-4 全库魔道清零、残余清理与 4,096 维向量 G8.2 闭环）
 
 ### 全库词条、关系图谱与档案事实 V4 终极对齐

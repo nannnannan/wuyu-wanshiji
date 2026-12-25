@@ -115,6 +115,16 @@ export function chooseCrisis(catalog: readonly PublicCrisisTemplate[], state: Cr
   return candidates.at(-1)!.item;
 }
 
+function jsonStrings(value: unknown): string[] {
+  if (typeof value !== 'string') return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 // Context only needs the last on-path signal and response, not template stages or closed histories.
 export function activeSignals(db: DbReader, path: readonly { id: string }[]) {
   if (!db.get('SELECT 1 FROM crisis_events LIMIT 1')) return [];
@@ -123,10 +133,17 @@ export function activeSignals(db: DbReader, path: readonly { id: string }[]) {
       WHERE node_id IN (SELECT value FROM json_each(?))
     ), latest AS (SELECT crisis_id,max(seq) AS last,max(seq) FILTER(WHERE response IS NOT NULL) AS reply
       FROM visible GROUP BY crisis_id)
-    SELECT s.id,s.template_id,json_extract(s.template_json,'$.title') AS title,e.public_text,r.response
+    SELECT s.id,s.template_id,json_extract(s.template_json,'$.title') AS title,
+      json_extract(s.template_json,'$.regions') AS regions,
+      json_extract(s.template_json,'$.villainNpcIds') AS villainNpcIds,
+      json_extract(s.template_json,'$.factionIds') AS factionIds,
+      e.public_text,r.response
       FROM latest JOIN save_crises s ON s.id=latest.crisis_id JOIN crisis_events e ON e.seq=latest.last
       LEFT JOIN crisis_events r ON r.seq=latest.reply
       WHERE e.stage NOT IN ('resolved','subsided') ORDER BY s.rowid DESC`, JSON.stringify(path.map((n) => n.id)));
-  return rows.map((r) => ({ id: String(r.id), templateId: String(r.template_id), title: String(r.title),
-    publicText: String(r.public_text), response: r.response as string | null }));
+  return rows.map((r) => ({
+    id: String(r.id), templateId: String(r.template_id), title: String(r.title),
+    regions: jsonStrings(r.regions), villainNpcIds: jsonStrings(r.villainNpcIds), factionIds: jsonStrings(r.factionNpcIds),
+    publicText: String(r.public_text), response: r.response as string | null,
+  }));
 }

@@ -20,6 +20,7 @@ vi.mock('node:fs', async importOriginal => {
     if (file.endsWith('/content/price-table.json')) return '{"unit":"test","anchors":[]}';
     if (file.endsWith('/content/region-graph.json')) return '{"neighbors":{}}';
     if (/\/content\/crisis-pools\/(?:periodic|irregular)\.json$/u.test(file)) return '[]';
+    if (file.endsWith('/content/story-arcs/arcs.json')) return '{"schemaVersion":1,"updatedAt":"","arcs":[]}';
     if (/\/(?:content|data|assets|local-presets|素材|世界观正典)\//u.test(file)) throw new Error('Unexpected non-fixture read');
     return fs.readFileSync(...args);
   } };

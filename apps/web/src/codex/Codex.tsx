@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, ChevronLeft, ChevronRight, CornerDownRight, MapPin, Search, X } from 'lucide-react';
 import { CodexDetailSchema, CodexListSchema, TAXONOMY, RegionSchema, type CodexScope,
-  type CodexCard, type CodexDetail, type CodexList } from '@wuyu/shared';
+  type CodexCard, type CodexDetail, type CodexList, type StoryArcCatalog } from '@wuyu/shared';
 import { request } from '../net/index.ts';
 import { Busy, Failure, regionName } from '../ui/index.ts';
 import { portrait, sceneArt } from '../art/index.ts';
+import { StoryArcsView } from './StoryArcs.tsx';
 import './codex.css';
 
 const labels=new Map(TAXONOMY.map(t=>[t.code,t.nameZh]));
 const number=(n:number)=>n.toLocaleString('zh-CN');
 const region=(code:string)=>code==='global'?'五域通识':regionName(code);
+type CodexTab = CodexScope | 'arcs';
 type Query={scope:CodexScope; q:string; category:string; region:string; page:number};
 const initial:Query={scope:'seen',q:'',category:'',region:'',page:1};
 export function queryString({scope,q,region,category,page}:Query){
@@ -55,8 +57,11 @@ function Detail({entry,trail,visit,back}:{entry:CodexDetail;trail:string[];visit
   </article>;
 }
 
-export function Codex({saveId,head}:{saveId:string;head:string}){
-  const [query,setQuery]=useState<Query>(initial);
+export function Codex({saveId,head,initialTab='seen',initialArcCatalog}:{
+  saveId:string; head:string; initialTab?:CodexTab|undefined; initialArcCatalog?:StoryArcCatalog|undefined;
+}){
+  const [tab,setTab]=useState<CodexTab>(initialTab);
+  const [query,setQuery]=useState<Query>({...initial,scope:initialTab==='all'?'all':'seen'});
   const [search,setSearch]=useState('');
   const [list,setList]=useState<CodexList>();
   const [trail,setTrail]=useState<string[]>([]);
@@ -65,9 +70,10 @@ export function Codex({saveId,head}:{saveId:string;head:string}){
   const [detailError,setDetailError]=useState('');
   const [attempt,setAttempt]=useState(0);
   const [reading,setReading]=useState(false);
-  const [loading,setLoading]=useState(true);
+  const [loading,setLoading]=useState(initialTab!=='arcs');
   const pane=useRef<HTMLDivElement>(null);
   const selection=useRef<HTMLButtonElement>(null);
+  const pendingOpen=useRef<string>('');
   const base='/api/saves/'+encodeURIComponent(saveId)+'/codex';
   const key=queryString(query);
   const chosen=trail.at(-1);
@@ -84,29 +90,52 @@ export function Codex({saveId,head}:{saveId:string;head:string}){
     if(trail.length>1)setTrail(t=>t.slice(0,-1));
     else {setReading(false);requestAnimationFrame(()=>selection.current?.focus());}
   }
+  function switchTab(next:CodexTab){
+    setTab(next);
+    if(next!=='arcs' && next!==query.scope){
+      filter({scope:next,region:'',category:''});
+    }
+  }
+  function openFromArc(loreId:string){
+    pendingOpen.current=loreId;
+    setTab('all');
+    setSearch('');
+    setQuery({...initial,scope:'all'});
+    setTrail([loreId]);
+    setReading(true);
+  }
   useEffect(()=>{
+    if(tab==='arcs')return;
     if(search.trim()===query.q)return;
     const timer=setTimeout(()=>filter({q:search.trim()}),220);
     return ()=>clearTimeout(timer);
-  },[query.q,search]);
+  },[query.q,search,tab]);
   useEffect(()=>{
+    if(tab==='arcs')return;
     const {signal,abort}=newController();
-    setLoading(true);setError('');setDetailError('');setTrail([]);setReading(false);
+    const keepTarget=pendingOpen.current;
+    pendingOpen.current='';
+    setLoading(true);setError('');setDetailError('');
+    if(!keepTarget){setTrail([]);setReading(false);}
     void request<unknown>(base+'?'+key,{signal}).then(data=>{
       if(signal.aborted)return;
       const next=CodexListSchema.parse(data);
       if(next.headNodeId!==head)throw new Error('head');
       if(!next.items.length&&next.page>1){setQuery(q=>({...q,page:1}));return;}
       setList(next);
-      const first=next.items[0];
-      if(first)setTrail([first.id]);
+      if(keepTarget){setTrail([keepTarget]);setReading(true);}
+      else{
+        const first=next.items[0];
+        if(first)setTrail([first.id]);
+      }
     }).catch(e=>{
       if(signal.aborted)return;
       setList(undefined);setError(e instanceof Error&&e.message==='head'?'故事已经翻页，请关闭图鉴后重开。':'图鉴目录暂时读不到。');
     }).finally(()=>{if(!signal.aborted)setLoading(false);});
     return abort;
-  },[base,key,attempt,head]);
+  },[base,key,attempt,head,tab]);
   useEffect(()=>{
+    if(tab==='arcs')return;
     setDetail(undefined);setDetailError('');
     if(!chosen)return;
     const {signal,abort}=newController();
@@ -117,19 +146,29 @@ export function Codex({saveId,head}:{saveId:string;head:string}){
       setDetail(value);pane.current?.scrollTo(0,0);
     }).catch(()=>{if(!signal.aborted)setDetailError('当前分支暂时读不到这条记录。');});
     return abort;
-  },[base,chosen,head,query.scope]);
+  },[base,chosen,head,query.scope,tab]);
+  const switchBar=(
+    <div className="codex-switch" role="tablist" aria-label="图鉴视角">
+      {(['seen','all'] as const).map(scope=><button key={scope} type="button" role="tab" aria-selected={tab===scope} aria-pressed={tab===scope}
+        onClick={()=>switchTab(scope)}>
+        {scope==='seen'?'本局见闻':'公开全书'} <span>{list?number(scope==='seen'?list.seenCount:list.publicCount):'…'}</span>
+      </button>)}
+      <button type="button" role="tab" aria-selected={tab==='arcs'} aria-pressed={tab==='arcs'}
+        onClick={()=>switchTab('arcs')}>
+        因果主线 <span>{initialArcCatalog?number(initialArcCatalog.arcs.length):'势'}</span>
+      </button>
+    </div>
+  );
+  if(tab==='arcs'){
+    return <StoryArcsView saveId={saveId} headerSwitch={switchBar} initialCatalog={initialArcCatalog} onOpenLore={openFromArc}/>;
+  }
   const categoryCounts=new Map(list?.categories.map(row=>[String(row.category),row.count]));
   const regionCounts=new Map(list?.regions.map(row=>[String(row.region),row.count]));
   const visible=detail&&detail.id===chosen&&detail.headNodeId===head?detail:undefined;
   return <div className="world-book" data-reading={reading}>
     <section className="codex-index" aria-label="图鉴目录">
       <div className="codex-tools">
-        <div className="codex-switch">
-          {(['seen','all'] as const).map(scope=><button key={scope} type="button" aria-pressed={query.scope===scope}
-            onClick={()=>{if(scope!==query.scope)filter({scope,region:'',category:''});}}>
-            {scope==='seen'?'本局见闻':'公开全书'} <span>{list?number(scope==='seen'?list.seenCount:list.publicCount):'…'}</span>
-          </button>)}
-        </div>
+        {switchBar}
         <div className="codex-search"><Search size={17}/><input className="field" aria-label="搜索图鉴" placeholder="查名称或简介"
           value={search} maxLength={120} onChange={e=>setSearch(e.target.value)}/>
           {search&&<button type="button" className="quiet" aria-label="清空搜索" onClick={()=>{setSearch('');filter({q:''});}}><X size={16}/></button>}
@@ -150,7 +189,7 @@ export function Codex({saveId,head}:{saveId:string;head:string}){
       <div className="codex-results" aria-busy={loading} key={key}>
         {error?<Failure message={error} retry={()=>setAttempt(n=>n+1)}/>:loading?<Busy>翻开图鉴</Busy>:!list?.items.length?
           <div className="codex-blank"><BookOpen/><p>{query.scope==='seen'&&!query.q?'此处还没有本局见闻。':'没有找到相符的条目。'}</p>
-            {query.scope==='seen'&&<button className="secondary" onClick={()=>filter({scope:'all'})}>查公开全书</button>}
+            {query.scope==='seen'&&<button className="secondary" onClick={()=>switchTab('all')}>查公开全书</button>}
             {(query.q||query.region||query.category)&&<button className="quiet" onClick={clear}>清除筛选</button>}</div>:
           list.items.map(row=><button type="button" key={row.id} aria-pressed={chosen===row.id}
             ref={row.id===trail[0]?selection:undefined} onClick={()=>{setReading(true);setTrail([row.id]);}}>

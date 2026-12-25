@@ -6,6 +6,7 @@ import { compareText, expandPersona, parsePersona, personaNamecard, relationStag
   slicePersonaStatic } from '../../domain/lore/read/index.ts';
 import type { EntryLite, LoreView, PersonaSlice } from '../../domain/lore/read/index.ts';
 import { commitmentReminder } from '../../domain/memory/index.ts';
+import { formatStorySpinePrompt, sanitizePublicStoryText } from '../../domain/story-arcs/index.ts';
 import type { ContextDeps } from '../index.ts';
 import { activePath, currentInput, inactiveOverlay, isCanon, isNpc, publicReferenceAllowed, realmName } from '../activate/index.ts';
 import type { ActivationResult } from '../activate/index.ts';
@@ -535,12 +536,30 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   // The director material stays in the Z4 state injection, before Z5's playable input and short tail.
   const hereNow = new Set([...present].filter(id => snap.state.scene.npcIds.includes(id)));
   const anchors = actorAnchors(snap,hereNow).map(text => '\n' + clean(text,1));
-  const stateFor = (full: string | undefined, lean = false) => injection('state', clean([stateText.trimEnd(), background,
+  const storySpineBlock = (maxChars: number): string => {
+    if (!brief.storySpines?.length || maxChars <= 0) return '';
+    const formatted = formatStorySpinePrompt(brief.storySpines, maxChars);
+    if (!formatted) return '';
+    const sanitized = formatted.split('\n').map((line) => sanitizePublicStoryText(line)).filter(Boolean).join('\n');
+    if (!sanitized) return '';
+    const [checked] = assertPurity({
+      role: 'narrator',
+      scope: { kind: 'scene', id: prefix.scope },
+      grants: {
+        lore: new Set([...prefix.stableLore.keys(), ...activation.ranked.map(({ id }) => id)]),
+        entity: present,
+      },
+      parts: [{ projection: 'turn_brief_including_hint', refs: [], text: sanitized }],
+    }, { onViolation: note });
+    return checked?.text ? clean(checked.text, 1) : '';
+  };
+  const stateFor = (full: string | undefined, lean = false, spineChars = lean ? 220 : 420) => injection('state', clean([stateText.trimEnd(), background,
     '【本轮导演简报】', moved ? '地点已有裁定移转。以下氛围与人物意图属于移转前场景，不让原地人物自动跟随。' : '',
     brief.ambience ? '此地此景：' + JSON.stringify({ ...brief.ambience, rumors: undefined, offstage: undefined }) : '',
     brief.verdict?.guidance ? '天道接梗：' + brief.verdict.guidance : '',
     ...actorText(full,lean),
     ...brief.arcClues.map(({ clue }) => '未明线索：' + clue),
+    storySpineBlock(spineChars),
   ].filter(Boolean).join('\n'), 1));
   const config = snap.preset ?? DEFAULT_NARRATIVE_PRESET;
   const tailFor = (preset: typeof config) => clean('【尾置指令】\n' + presetTail({preset}));
@@ -582,20 +601,37 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
   });
   const floorCost = drafts.slice(0, floor).reduce((sum, draft) => sum + draft.cost, 0);
   const fixedFor = (state: CanonicalMessage) => prefix.Z1.text + prefix.Z2.text + state.text + tail.text + (hint?.text ?? '');
-  let state = stateFor(spotlight);
+  let leanApplied = false;
+  let activeSpineCap = 420;
+  let state = stateFor(spotlight, leanApplied, activeSpineCap);
   let fixed = fixedFor(state);
   if (spotlight && estimate(fixed + original) + floorCost > limit) {
     note({ code: 'focus_clamped', detail: '当前模型窗口放不下人物全文，保留当轮人设切片。', refs: [spotlight] });
-    state = stateFor(undefined);
+    state = stateFor(undefined, leanApplied, activeSpineCap);
     fixed = fixedFor(state);
   }
   if (present.size && estimate(fixed + original) + floorCost > limit) {
     // Keep the fixed cast slice and the present beat. Optional gesture/voice examples give way to the latest exchanges.
-    const lean = stateFor(undefined,true);
+    const lean = stateFor(undefined, true, 220);
     if (estimate(lean.text) < estimate(state.text)) {
+      leanApplied = true;
+      activeSpineCap = 220;
       state = lean;
       fixed = fixedFor(state);
       note({ code:'focus_clamped', detail:'窗口较小，在场人物沿用常驻人设和本轮动作，略去补充示例。' });
+    }
+  }
+  if (brief.storySpines?.length && estimate(fixed + original) + floorCost > limit) {
+    for (const cap of [200, 100, 0]) {
+      if (cap >= activeSpineCap) continue;
+      const trimmed = stateFor(undefined, leanApplied, cap);
+      if (estimate(trimmed.text) < estimate(state.text)) {
+        state = trimmed;
+        fixed = fixedFor(state);
+        activeSpineCap = cap;
+        note({ code: 'focus_clamped', detail: cap > 0 ? '窗口紧张，已精简因果主线提示。' : '窗口紧张，本轮略去因果主线提示。' });
+      }
+      if (estimate(fixed + original) + floorCost <= limit) break;
     }
   }
   let root=prefix.Z1;
@@ -610,9 +646,24 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
     fixed=root.text+decorated+fixed.slice(prefix.Z1.text.length);
   }
   if(pack)fitPack(pack,Math.max(0,limit-estimate(fixed+original)-Math.min(floorCost,256)));
-  const imported=pack?.steps.flatMap(step=>'message' in step?[step.message]:[])??[];
-  const actualFixed = fixed + imported.map(m=>m.text).join('');
-  const fixedCost = estimate(actualFixed);
+  let imported=pack?.steps.flatMap(step=>'message' in step?[step.message]:[])??[];
+  let actualFixed = fixed + imported.map(m=>m.text).join('');
+  let fixedCost = estimate(actualFixed);
+  if (brief.storySpines?.length && activeSpineCap > 0 && fixedCost + estimate(original) > limit) {
+    for (const cap of [200, 100, 0]) {
+      if (cap >= activeSpineCap) continue;
+      const trimmed = stateFor(undefined, leanApplied, cap);
+      if (estimate(trimmed.text) < estimate(state.text)) {
+        state = trimmed;
+        fixed = (pack && prefix.worldOffset ? root.text + world!.text + fixedFor(state).slice(prefix.Z1.text.length) : fixedFor(state));
+        activeSpineCap = cap;
+        actualFixed = fixed + imported.map(m => m.text).join('');
+        fixedCost = estimate(actualFixed);
+        note({ code: 'focus_clamped', detail: cap > 0 ? '窗口紧张，已精简因果主线提示。' : '窗口紧张，本轮略去因果主线提示。' });
+      }
+      if (fixedCost + estimate(original) <= limit) break;
+    }
+  }
   // An explicit char limit may be smaller than the prefix built by the preceding lanes.
   // Try complete public namecards before refusing a window that cannot even hold the required state.
   if (fixedCost + estimate(original) > limit && fixedCost > 0 && [...prefix.stableLore.values()].some(row => row.granularity > 1)) {

@@ -2176,10 +2176,14 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const plan = latestReport('actor:' + (snap.npcMeta?.[actor]?.entityId ?? actor), season, path);
       return plan?.intent ? [[actor, plan.intent] as const] : [];
     }));
+    const activeCrises = activeSignals(db, floors).map(({ templateId, regions, villainNpcIds, factionIds }) => ({
+      templateId, regions, villainNpcIds, factionIds,
+    }));
     const localCrises = readCrises(db, saveId, floors.map(({ id }) => id), snap.state.clock.year).active
       .filter((item) => item.regions.some((r) => r === 'global' || r === region))
       .map((item) => '【危机·' + item.title + '】' + item.publicText);
-    return { news, localNews, ...(localCrises.length ? { localCrises } : {}), jade, actorPlans, sceneEntered,
+    return { news, localNews, ...(localCrises.length ? { localCrises } : {}),
+      ...(activeCrises.length ? { activeCrises } : {}), jade, actorPlans, sceneEntered,
       fortune: readArcs(db, season).filter(({ status }) => status !== 'resolved' && status !== 'dormant'),
       notes: db.all(`SELECT notes_json, base_head FROM agent_tasks WHERE kind = 'background' AND notes_json IS NOT NULL
         ORDER BY updated_at DESC, rowid DESC LIMIT 20`).flatMap(({ notes_json, base_head }) =>

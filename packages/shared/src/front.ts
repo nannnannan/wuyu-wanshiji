@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { NonemptyStringSchema as text, NonnegativeIntSchema as count } from './common.ts';
 import { LoreIdSchema } from './lore.ts';
 import { VerdictValueSchema } from './messages.ts';
+import { ActiveStorySpineSchema } from './story-arcs.ts';
 import { GranularitySchema } from './taxonomy.ts';
 
 export const LorePickSchema = z.strictObject({
@@ -49,5 +50,6 @@ export const NarratorBriefSchema = z.strictObject({
   lore: z.array(LorePickSchema), cast: z.array(NpcIntentSchema), ambience: SceneAmbienceSchema.nullable(),
   recall: z.array(callback), hint: z.string().nullable(), news: z.array(SceneNewsSchema),
   arcClues: z.array(arcClue), degraded: z.array(z.string()),
+  storySpines: z.array(ActiveStorySpineSchema).optional(),
 });
 export type NarratorBrief = z.infer<typeof NarratorBriefSchema>;
