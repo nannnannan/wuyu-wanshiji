@@ -20,6 +20,7 @@ import {
   resolvePublicLoreTitles,
   storyArcRegionName,
   storyArcStamp,
+  summarizeStoryArcProgress,
 } from './story-arcs.ts';
 
 const sampleCatalog: StoryArcCatalog = {
@@ -445,5 +446,60 @@ describe('Web Codex 因果主线', () => {
     expect(md).toContain('## 四幕因果脉络');
     expect(md).toContain('## 关联危机');
     expect(md).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+
+    const loreMap = new Map([
+      ['npc.dongcang.qi_zhuying', { id: 'npc.dongcang.qi_zhuying', title: '祁逐影' }],
+      ['sect.dongcang.youyue_darkpeak_oath_court', { id: 'sect.dongcang.youyue_darkpeak_oath_court', title: '幽月暗峰誓盟阁' }],
+    ]);
+    const crisisMap = new Map<string, PublicCrisisTemplate>([
+      [
+        'p-dongcang-white-flags',
+        {
+          id: 'p-dongcang-white-flags',
+          poolType: 'periodic',
+          title: '白旗下的空粮船',
+          category: '春汛夺粮',
+          regions: ['dongcang'],
+          minRealm: 'lianqi',
+          maxRealm: 'zhenxian',
+          weight: 12,
+          cooldownYears: 3,
+          villainNpcIds: ['npc.dongcang.qi_zhuying'],
+          factionIds: ['sect.dongcang.youyue_darkpeak_oath_court'],
+          omen: '雾起空船。',
+          eruption: '夺粮封闸。',
+          escalation: '血租逼契。',
+          resolutionHooks: ['烧契。'],
+        },
+      ],
+    ]);
+    expect(filterStoryArcs(catalog.arcs, { q: '祁逐影', region: '', scope: '' }, [], crisisMap, loreMap).length).toBeGreaterThanOrEqual(1);
+    expect(filterStoryArcs(catalog.arcs, { q: '幽月暗峰誓盟阁', region: '', scope: '' }, [], crisisMap, loreMap).length).toBeGreaterThanOrEqual(1);
+    expect(filterStoryArcs(catalog.arcs, { q: '白旗下的空粮船', region: '', scope: '' }, [], crisisMap, loreMap).length).toBeGreaterThanOrEqual(1);
+
+    const progress = summarizeStoryArcProgress(catalog.arcs, liveCatalog.activeSpines, crisisMap);
+    expect(progress).toMatchObject({
+      totalArcs: 30,
+      activeArcCount: 1,
+      advancedStages: 3,
+      maxStage: 3,
+      hottestArcId: catalog.arcs[0]!.id,
+    });
+    expect(progress.activeCrisisCount).toBeGreaterThanOrEqual(1);
+
+    const richHtml = renderToStaticMarkup(
+      <StoryArcsView
+        saveId="prod-check"
+        headerSwitch={<div />}
+        initialCatalog={liveCatalog}
+        initialCrises={crisisMap}
+        initialLoreTitles={loreMap}
+      />,
+    );
+    expect(richHtml).toContain('全档因果进度总览');
+    expect(richHtml).toContain('聚焦最热');
+    expect(richHtml).toContain('祁逐影');
+    expect(richHtml).toContain('幽月暗峰誓盟阁');
+    expect(richHtml).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
   });
 });

@@ -61,6 +61,9 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         shortUnder230Count: number;
         b08Total: number;
         b08NoB22Count: number;
+        b23Total: number;
+        b23NoB20Count: number;
+        lowDegCoreCount: number;
         storyArcCount: number;
         storyArcActCount: number;
         crisisCount: number;
@@ -88,20 +91,26 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.corpus.crisisAttributionRate).toBe(1);
     expect(typeof data.corpus.shortUnder230Count).toBe('number');
     expect(typeof data.corpus.b08NoB22Count).toBe('number');
+    expect(data.corpus.b23Total).toBeGreaterThan(200);
+    expect(typeof data.corpus.b23NoB20Count).toBe('number');
+    expect(typeof data.corpus.lowDegCoreCount).toBe('number');
 
     expect(data.passEval).toMatchObject({ ok: true, totalErrors: 0, totalWarns: 0 });
     expect(data.failWarn).toMatchObject({ ok: false, totalErrors: 0, totalWarns: 2 });
     expect(data.failErr).toMatchObject({ ok: false, totalErrors: 1, totalWarns: 0 });
   });
 
-  it('accurately counts short <230 entries and unlinked B08 entries on a deterministic synthetic fixture', () => {
+  it('accurately counts short <230 entries, unlinked B08/B23 entries, and low-degree core nodes on a synthetic fixture', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'wuyu-health-'));
     try {
       const packRoot = join(tmp, 'lore-packs');
       const canonRoot = join(tmp, 'canon');
       const crisesDir = join(tmp, 'crises');
+      mkdirSync(join(packRoot, 'B01_origins'), { recursive: true });
       mkdirSync(join(packRoot, 'B08_secret_realms'), { recursive: true });
+      mkdirSync(join(packRoot, 'B20_npc_core'), { recursive: true });
       mkdirSync(join(packRoot, 'B22_event_adventure'), { recursive: true });
+      mkdirSync(join(packRoot, 'B23_event_tianmo'), { recursive: true });
       mkdirSync(canonRoot, { recursive: true });
       mkdirSync(crisesDir, { recursive: true });
 
@@ -111,6 +120,14 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       }));
       writeFileSync(join(crisesDir, 'periodic.json'), JSON.stringify([{ id: 'p-1' }, { id: 'p-2' }]));
       writeFileSync(join(crisesDir, 'irregular.json'), JSON.stringify([]));
+      writeFileSync(join(packRoot, 'B01_origins', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'origin.a', content_core: '厚'.repeat(260) }, { id: 'origin.b', content_core: '厚'.repeat(260) }],
+        lore_relations: [
+          { src: 'origin.a', dst: 'realm.a', rel: 'echo' },
+          { src: 'origin.a', dst: 'adv.a', rel: 'echo' },
+          { src: 'origin.a', dst: 'npc.a', rel: 'echo' },
+        ],
+      }));
       writeFileSync(join(packRoot, 'B08_secret_realms', 'bundle.json'), JSON.stringify({
         entries: [
           { id: 'realm.a', content_core: '字'.repeat(250) },
@@ -118,9 +135,20 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         ],
         lore_relations: [{ src: 'realm.a', dst: 'adv.a', rel: 'anchors' }],
       }));
+      writeFileSync(join(packRoot, 'B20_npc_core', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'npc.a', content_core: '人'.repeat(300) }],
+        lore_relations: [],
+      }));
       writeFileSync(join(packRoot, 'B22_event_adventure', 'bundle.json'), JSON.stringify({
         entries: [{ id: 'adv.a', content_core: '长'.repeat(260) }],
         lore_relations: [],
+      }));
+      writeFileSync(join(packRoot, 'B23_event_tianmo', 'bundle.json'), JSON.stringify({
+        entries: [
+          { id: 'macro.a', content_core: '潮'.repeat(260) },
+          { id: 'macro.b', content_core: '潮'.repeat(260) },
+        ],
+        lore_relations: [{ src: 'macro.a', dst: 'npc.a', rel: 'hinges_on' }],
       }));
 
       const out = execFileSync(
@@ -145,6 +173,9 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         shortUnder230Count: number;
         b08Total: number;
         b08NoB22Count: number;
+        b23Total: number;
+        b23NoB20Count: number;
+        lowDegCoreCount: number;
         crisisAttributedCount: number;
         crisisCount: number;
         crisisAttributionRate: number;
@@ -153,6 +184,9 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         shortUnder230Count: 1,
         b08Total: 2,
         b08NoB22Count: 1,
+        b23Total: 2,
+        b23NoB20Count: 1,
+        lowDegCoreCount: 1,
         crisisAttributedCount: 1,
         crisisCount: 2,
         crisisAttributionRate: 0.5,

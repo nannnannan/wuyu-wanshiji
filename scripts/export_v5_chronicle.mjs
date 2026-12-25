@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { collectCorpusHealth } from './world_health_check.mjs';
 
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SECRET_MARKER_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?|<\|(?:system|assistant)[^>]*\|?>)/giu;
@@ -172,6 +173,7 @@ export function exportChronicle(options = {}) {
   const irregularRaw = readJson(join(rootDir, 'content', 'crisis-pools', 'irregular.json'));
   const slotProgress = readJson(join(rootDir, 'content', 'lore-packs', '_index', 'slot-progress.json'));
   const titleRegistry = readJson(join(rootDir, 'content', 'lore-packs', '_index', 'title-registry.json'));
+  const corpus = collectCorpusHealth({ rootDir });
 
   const titleById = new Map();
   for (const [id, title] of Object.entries(titleRegistry.titles ?? {})) {
@@ -227,9 +229,13 @@ export function exportChronicle(options = {}) {
     words: Number(v.word_count ?? 0),
   }));
 
-  const lorePackCount = Object.keys(titleRegistry.ids ?? {}).length;
+  const lorePackCount = corpus.packEntries || Object.keys(titleRegistry.ids ?? {}).length;
   const totalCanonEntries = Number(canonIndex.total_stats?.total_entries ?? (canonIndex.entries ?? []).length);
   const totalCanonWords = Number(canonIndex.total_stats?.total_word_count ?? 0);
+  const totalAllEntries = totalCanonEntries + lorePackCount;
+  const totalRelations = corpus.relations;
+  const b08CoveragePct = corpus.b08Total ? ((corpus.b08WithB22Count / corpus.b08Total) * 100).toFixed(1) : '100.0';
+  const b23CoveragePct = corpus.b23Total ? ((corpus.b23WithB20Count / corpus.b23Total) * 100).toFixed(1) : '100.0';
   const boundSlots = Number(slotProgress.bound ?? 0);
   const totalSlots = Number(slotProgress.total ?? 0);
   const updatedAt = cleanPublic(arcCatalog.updatedAt || canonIndex.generated_at?.slice(0, 10) || '2026-12-25');
@@ -239,6 +245,7 @@ export function exportChronicle(options = {}) {
   const arcCardsHtml = publicArcs.map((arc) => {
     const crisisPoolFlags = new Set(arc.relatedCrisisIds.map((id) => crisisMap.get(id)?.poolType ?? (id.startsWith('p-') ? 'periodic' : id.startsWith('i-') ? 'irregular' : '')).filter(Boolean));
     const regionTags = arc.regions.map((r) => REGION_ZH[r] ?? r).join(' · ');
+    const crisisTitles = arc.relatedCrisisIds.map((cid) => crisisMap.get(cid)?.title ?? '').filter(Boolean);
     const crisisChips = arc.relatedCrisisIds.map((cid) => {
       const c = crisisMap.get(cid);
       const label = c ? `${c.title}（${c.poolType === 'periodic' ? '定期' : '不定期'}）` : cid;
@@ -254,7 +261,18 @@ export function exportChronicle(options = {}) {
       const linked = publicArcs.find((x) => x.id === lid);
       return linked ? `<a class="chip link" href="#arc-${escapeHtml(lid)}">${escapeHtml(linked.title)}</a>` : '';
     }).join('');
-    return `<article id="arc-${escapeHtml(arc.id)}" class="card arc-card" data-regions="${escapeHtml(arc.regions.join(','))}" data-scope="${escapeHtml(arc.scope)}" data-pools="${escapeHtml([...crisisPoolFlags].join(','))}" data-search="${escapeHtml((arc.title + ' ' + arc.tone + ' ' + arc.premise + ' ' + arc.stakes).toLowerCase())}">
+    const searchBlob = [
+      arc.title,
+      arc.tone,
+      arc.premise,
+      arc.stakes,
+      regionTags,
+      ...crisisTitles,
+      ...arc.keyNpcs.map((x) => x.title),
+      ...arc.factions.map((x) => x.title),
+      ...arc.acts.flatMap((a) => [a.title, a.summary, a.triggerHint ?? '']),
+    ].join(' ').toLowerCase();
+    return `<article id="arc-${escapeHtml(arc.id)}" class="card arc-card" data-regions="${escapeHtml(arc.regions.join(','))}" data-scope="${escapeHtml(arc.scope)}" data-pools="${escapeHtml([...crisisPoolFlags].join(','))}" data-search="${escapeHtml(searchBlob)}">
       <div class="card-meta"><span>${escapeHtml(regionTags)}</span><span>${escapeHtml(SCOPE_ZH[arc.scope])}</span><span class="tone">${escapeHtml(arc.tone)}</span></div>
       <h3>${escapeHtml(arc.title)}</h3>
       <p class="premise">${escapeHtml(arc.premise)}</p>
@@ -269,7 +287,7 @@ export function exportChronicle(options = {}) {
   const crisisCardsHtml = publicCrises.map((c) => {
     const regionTags = c.regions.map((r) => REGION_ZH[r] ?? r).join(' · ');
     const hooksHtml = c.resolutionHooks.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
-    return `<article id="crisis-${escapeHtml(c.id)}" class="card crisis-card" data-regions="${escapeHtml(c.regions.join(','))}" data-pool="${escapeHtml(c.poolType)}" data-search="${escapeHtml((c.title + ' ' + c.category + ' ' + c.omen + ' ' + c.eruption + ' ' + c.escalation).toLowerCase())}">
+    return `<article id="crisis-${escapeHtml(c.id)}" class="card crisis-card" data-regions="${escapeHtml(c.regions.join(','))}" data-pool="${escapeHtml(c.poolType)}" data-search="${escapeHtml((c.title + ' ' + c.category + ' ' + regionTags + ' ' + c.omen + ' ' + c.eruption + ' ' + c.escalation).toLowerCase())}">
       <div class="card-meta"><span class="pool-tag ${escapeHtml(c.poolType)}">${c.poolType === 'periodic' ? '定期劫数' : '不定期变局'}</span><span>${escapeHtml(regionTags)}</span><span>${escapeHtml(c.category)}</span><span>${escapeHtml(REALM_ZH[c.minRealm] ?? c.minRealm)}至${escapeHtml(REALM_ZH[c.maxRealm] ?? c.maxRealm)}</span></div>
       <h3>${escapeHtml(c.title)}</h3>
       <p><strong>初兆：</strong>${escapeHtml(c.omen)}</p>
@@ -288,6 +306,13 @@ export function exportChronicle(options = {}) {
     crisisCount: publicCrises.length,
     totalCanonEntries,
     lorePackCount,
+    totalEntries: totalAllEntries,
+    relations: totalRelations,
+    b08Total: corpus.b08Total,
+    b08WithB22Count: corpus.b08WithB22Count,
+    b23Total: corpus.b23Total,
+    b23WithB20Count: corpus.b23WithB20Count,
+    shortUnder230Count: corpus.shortUnder230Count,
   });
 
   const html = `<!doctype html>
@@ -307,9 +332,9 @@ a{color:inherit;text-decoration:none}
 .masthead h1{margin:0;font-size:clamp(26px,4vw,36px);letter-spacing:.12em;color:var(--deep)}
 .masthead p{margin:4px 0 0;color:var(--muted);font:14px/1.5 sans-serif}
 .theme-btn{border:1px solid var(--line);background:var(--wash);color:var(--deep);padding:7px 14px;border-radius:4px;cursor:pointer;font:13px sans-serif}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:22px}
 .stat{padding:12px 14px;border:1px solid var(--line);background:var(--wash);border-radius:4px}
-.stat b{display:block;font-size:22px;color:var(--cinnabar)}
+.stat b{display:block;font-size:21px;color:var(--cinnabar)}
 .stat span{font:13px/1.4 sans-serif;color:var(--muted)}
 .panel{border:1px solid var(--line);background:color-mix(in srgb,var(--wash) 52%,var(--paper));border-radius:4px;padding:16px;margin-bottom:24px}
 .panel h2{margin:0 0 10px;font-size:19px;color:var(--deep);letter-spacing:.08em}
@@ -369,11 +394,13 @@ th{color:var(--muted)}
     <button type="button" class="theme-btn" id="theme-toggle">切换夜间墨笺</button>
   </header>
 
-  <section class="stats" aria-label="卷宗总览">
-    <div class="stat"><b>${publicArcs.length} 条</b><span>四幕因果主干主线</span></div>
-    <div class="stat"><b>${publicCrises.length} 场</b><span>定期劫数与不定期变局</span></div>
-    <div class="stat"><b>${totalCanonEntries} 篇</b><span>十二卷正典（${totalCanonWords.toLocaleString('en-US')} 字）</span></div>
-    <div class="stat"><b>${lorePackCount.toLocaleString('en-US')} 条</b><span>二十四批公开词条（槽位 ${boundSlots}/${totalSlots}）</span></div>
+  <section class="stats" aria-label="卷宗与全库统计">
+    <div class="stat"><b>${totalAllEntries.toLocaleString('en-US')} 条</b><span>全库总词条（正典 ${totalCanonEntries} 篇 · ${totalCanonWords.toLocaleString('en-US')} 字 · 扩展 ${lorePackCount.toLocaleString('en-US')} 条 · 槽位 ${boundSlots}/${totalSlots}）</span></div>
+    <div class="stat"><b>${totalRelations.toLocaleString('en-US')} 条</b><span>总因果关系边（含全批互联图谱）</span></div>
+    <div class="stat"><b>${b08CoveragePct}%</b><span>B08 秘境挂钩奇遇覆盖率（${corpus.b08WithB22Count}/${corpus.b08Total}）</span></div>
+    <div class="stat"><b>${b23CoveragePct}%</b><span>B23 劫潮锚定核心人物覆盖率（${corpus.b23WithB20Count}/${corpus.b23Total}）</span></div>
+    <div class="stat"><b>${corpus.shortUnder230Count} 条</b><span>&lt;230 字短词条计数</span></div>
+    <div class="stat"><b>${publicArcs.length} 条 · ${publicCrises.length} 场</b><span>四幕因果主干主线与危机池</span></div>
   </section>
 
   <section class="panel" aria-label="五域三十线因果星图">

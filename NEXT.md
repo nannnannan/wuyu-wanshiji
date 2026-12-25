@@ -1,8 +1,27 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.1 活世界深度升级（跨年推演贯通 30 条故事主干弧 ＋ 入世帖选域因果风向 ＋ 年鉴活档主线进程 ＋ 统一八大门禁总检 `pnpm lore:health` ＋ `B09/B10` Wave-9 全量 `278` 条冷峻重铸 ＋ `REL-NEXUS-11/12` `285` 条边实现 `540/540` 秘境 100% 挂钩奇遇 ＋ 冷解析 `persona-slicer` 提速至 `p95=0.120ms` · PR #10）** 已在 `feat/v5-wave6-living-world` 完工并准备经 PR #10 合入 `main`（上游基线为 PR #9 `a37a2e1`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-25　**V5.2 全库零短条、零微服保姆、100% 劫潮锚定与交互升级（Wave-10 `170` 条清零全库全部 `<230` 字短条与微服保姆旧称 ＋ `REL-NEXUS-13/14` `374` 条边达成 `400/400` `B23` 劫潮 100% 锚定核心人物及七大基础批 `deg >= 3` ＋ 图鉴全档因果进度条/人物宗门反查 ＋ 交互式年鉴导出 ＋ `lore:health` 全指标 · PR #11）** 已在 `feat/v5-wave7-zero-stubs` 完工并准备经 PR #11 合入 `main`（上游基线为 PR #10 `b89e06e`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.1 活世界深度升级交付事实（2026-12-25 · PR #10）
+## V5.2 全库零短条、零微服保姆、100% 劫潮锚定与交互升级交付事实（2026-12-25 · PR #11）
+
+- **Wave-10 全库短条清零与微服保姆旧称终极清扫（`170` 条 ＋ `18` 组标题/别名 `93` 处全库横扫）**：
+  - 全量扩写全库最后 `96` 条 `<230` 字短条（`B11`×1 ＋ `B24`×95），**全库 `21,252` 条词条达成字面 `0` 条 `<230` 字短条（`shortUnder230Count: 96 → 0`，`minCoreAliveChars: 198 → 231`）**；
+  - 全量清扫全库残留的「巡天微服使 / 微服下山 / 微服兜底 / 地府慈悲法度 / 温厚底色 / 照心镜共情度化」旧称与软化描写（`B01/B02/B03/B07/B09/B10/B11/B12–B24`），统一归正为冷峻 **`太微巡天缉界使` / `潜察暗使`** 与冷酷因果验罪实录（含彻底重铸 `loc.zhongtian.youming_zhaoxin_mirror_lake` 与 `underworld.zhongtian.m4_b10_05_08`）。
+- **Wave-5 图谱满贯（`REL-NEXUS-13/14` 共 `374` 条 G2 合规因果边，总关系达 `79,153` 条）**：
+  - 彻底清零最后 `154` 个无 `B20` 锚定的 `B23` 宏观劫潮，实现 **`400/400` `B23` 劫潮 100% 挂钩核心人物（`b23NoB20Count: 154 → 0`）**；
+  - 将 `B01/B02/B04/B06/B09/B10/B24` 全七大基础/传闻批次最后 `220` 个 `deg <= 2` 薄节点全部抬升至 `deg >= 3`（`lowDegCoreCount: 220 → 0`），同时严守 **`maxNodeDegree = 77`、`maxContainerDegree = 65`**。
+- **前端图鉴反查、交互式年鉴 HTML 导出与 `pnpm lore:health` 全指标**：
+  - `apps/web/src/codex/{story-arcs.ts,StoryArcs.tsx,StoryArcPanorama.tsx,codex.css,story-arcs.test.tsx}` 新增「全档因果进度总览条」（入局弧数、推进幕次、危机计数与一键「聚焦最热」）及按核心人物名/宗门势力名/秘境名/危机名即时反查主线。
+  - `scripts/export_v5_chronicle.mjs` 升级导出的自包含 `out/v5/chronicle.html`（`527 KB`）：内置零依赖实时搜索框、七域/双危机池交互筛选栏与全库实时健康计分卡；`scripts/world_health_check.mjs` 补齐 `b23Total`/`b23NoB20Count`/`lowDegCoreCount` 全量追踪并更新单测。
+- **全套八大门禁连续维持字面 `0 Error / 0 Warning` 大满贯 ＋ 工程与测试实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`embeddedViaApi=203`，`21,514/21,514`，`31,805` 条星簇向量桥梁）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`Canon 0/0`、`G1–G6 0/0`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0`，`shortUnder230Count=0`、`b08NoB22Count=0`、`b23NoB20Count=0`、`lowDegCoreCount=0`、`crisisAttributionRate=1`）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对，`globalMaxCosine=0.88`、`b20FemaleMaxCosine=0.7828`、`b22SameSlotMaxCosine=0.8049`、`m1LegacyDowngraded=0`）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,764` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web`（`7.15s`）/ `pnpm chronicle:export`（`527 KB`）/ `@wuyu/web` **`21/21` 文件 · `147/147` 用例（`0` 警告）**/ 服务端核心回归套件全绿。
+
+---
+
+## V5.1 活世界深度升级交付事实（2026-12-25 · PR #10 已合入 `main` `b89e06e`）
 
 - **跨年活世界推演接入 30 条故事主干弧 ＋ 玩家端两处因果联动 ＋ `pnpm lore:health` 统一总检 CLI**：
   - **跨年后台演进贯通**：在 `apps/server/src/engine/world/{season-data.ts,season-plan.ts,tiandao.ts,region.ts,faction.ts,chronicle.ts}`、`apps/server/src/engine/index.ts` 与 `apps/server/src/context/profiles/world-prompts.ts` 接入只读 `storyArcs` 端口，将活档当前活跃与本域故事主干弧的纯公开态势（严守零密层、零 `——`、零迁移、维持 82 键 `API_CONTRACTS`）贯通至年度天道、域内/宗门后台演进、核心人物/宗门热表调度与史官编年卷宗；新增实库回归 `tests/v5-annual-story-arcs.test.ts`（`1/1 PASS`）。

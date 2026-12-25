@@ -77,11 +77,65 @@ export function matchesCrisisType(
   });
 }
 
+export interface StoryArcCatalogProgress {
+  totalArcs: number;
+  activeArcCount: number;
+  advancedStages: number;
+  maxStage: number;
+  totalCrisisCount: number;
+  activeCrisisCount: number;
+  hottestArcId?: string | undefined;
+  hottestArcTitle?: string | undefined;
+}
+
+export function summarizeStoryArcProgress(
+  arcs: readonly StoryArc[],
+  activeSpines: readonly ActiveStorySpine[] = [],
+  crises?: ReadonlyMap<string, PublicCrisisTemplate>,
+): StoryArcCatalogProgress {
+  const byId = new Map(arcs.map((a) => [a.id, a]));
+  const totalCrisisIds = new Set(arcs.flatMap((a) => a.relatedCrisisIds));
+  const activeCrisisIds = new Set<string>();
+  let advancedStages = 0;
+  let maxStage = 0;
+  let hottest: ActiveStorySpine | undefined;
+
+  for (const spine of activeSpines) {
+    advancedStages += spine.currentStage;
+    if (spine.currentStage > maxStage) {
+      maxStage = spine.currentStage;
+      hottest = spine;
+    } else if (!hottest) {
+      hottest = spine;
+    }
+    const arc = byId.get(spine.arcId);
+    for (const cid of arc?.relatedCrisisIds ?? []) activeCrisisIds.add(cid);
+    for (const m of spine.matchedBy) {
+      if (m.startsWith('crisis:')) activeCrisisIds.add(m.slice(7));
+    }
+  }
+
+  return {
+    totalArcs: arcs.length,
+    activeArcCount: activeSpines.length,
+    advancedStages,
+    maxStage,
+    totalCrisisCount: Math.max(totalCrisisIds.size, crises?.size ?? 0),
+    activeCrisisCount: activeCrisisIds.size,
+    ...(hottest ? { hottestArcId: hottest.arcId, hottestArcTitle: sanitizePublicExcerpt(hottest.title) } : {}),
+  };
+}
+
+export function collectStoryArcAnchorIds(arcs: readonly StoryArc[]): string[] {
+  return [...new Set(arcs.flatMap((a) => [...a.keyNpcIds, ...a.factionIds, ...(a.secretRealmIds ?? [])]))];
+}
+
 export function filterStoryArcs(
   arcs: readonly StoryArc[],
   filter: StoryArcFilter,
   activeSpines: readonly ActiveStorySpine[] = [],
   crises?: ReadonlyMap<string, PublicCrisisTemplate>,
+  loreTitles?: ReadonlyMap<string, ResolvedLoreRef>,
 ): StoryArc[] {
   const needle = filter.q.trim().toLowerCase();
   const rankById = new Map(activeSpines.map((spine, idx) => [spine.arcId, idx]));
@@ -91,11 +145,34 @@ export function filterStoryArcs(
     if (filter.scope && arc.scope !== filter.scope) return false;
     if (filter.crisisType && !matchesCrisisType(arc, filter.crisisType, crises)) return false;
     if (!needle) return true;
+    const anchorNames = [
+      ...arc.keyNpcIds,
+      ...arc.factionIds,
+      ...(arc.secretRealmIds ?? []),
+    ].flatMap((id) => {
+      const title = loreTitles?.get(id)?.title;
+      return title ? [id, title] : [id];
+    });
+    const crisisNames = arc.relatedCrisisIds.flatMap((cid) => {
+      const c = crises?.get(cid);
+      return c ? [cid, c.title, c.category] : [cid];
+    });
+    const actEntryTitles = arc.acts.flatMap((act) =>
+      act.entryIds.flatMap((eid) => {
+        const title = loreTitles?.get(eid)?.title;
+        return title ? [eid, title] : [eid];
+      }),
+    );
     const haystack = [
       arc.title,
       arc.tone,
       arc.premise,
       arc.stakes,
+      ...arc.regions,
+      ...arc.regions.map(storyArcRegionName),
+      ...anchorNames,
+      ...crisisNames,
+      ...actEntryTitles,
       ...arc.acts.flatMap((act) => [act.title, act.summary, act.triggerHint ?? '']),
     ].join('\n').toLowerCase();
     return haystack.includes(needle);

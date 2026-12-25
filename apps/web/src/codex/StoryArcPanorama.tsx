@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Compass, ListFilter } from 'lucide-react';
 import type { ActiveStorySpine, StoryArc, StoryArcPhase } from '@wuyu/shared';
-import { storyArcRegionName } from './story-arcs.ts';
+import { storyArcRegionName, type StoryArcCatalogProgress } from './story-arcs.ts';
 
 type ClusterKey = 'beihai' | 'dongcang' | 'xihuang' | 'nanman' | 'zhongtian' | 'cross';
 
@@ -172,12 +172,14 @@ function buildCurve(from: PositionedArc, to: PositionedArc): string {
 export function StoryArcPanorama({
   arcs,
   activeSpines,
+  progress,
   headerSwitch,
   onSwitchToList,
   onSelectArc,
 }: {
   arcs: readonly StoryArc[];
   activeSpines: readonly ActiveStorySpine[];
+  progress?: StoryArcCatalogProgress | undefined;
   headerSwitch: ReactNode;
   onSwitchToList: () => void;
   onSelectArc: (arcId: string) => void;
@@ -298,6 +300,24 @@ export function StoryArcPanorama({
       </div>
 
       <div className="arc-panorama-stage">
+        {progress && (
+          <div className="arc-progress-bar panorama" aria-label="全档因果进度总览">
+            <div className="arc-progress-metrics">
+              <span>入局 <b>{progress.activeArcCount}</b>/{progress.totalArcs}</span>
+              <span>推演 <b>{progress.advancedStages}</b> 幕{progress.maxStage > 0 ? `（最高第${progress.maxStage}幕）` : ''}</span>
+              <span>危机 <b>{progress.activeCrisisCount}</b>/{progress.totalCrisisCount}</span>
+            </div>
+            {progress.hottestArcId && (
+              <button
+                type="button"
+                className="quiet arc-hot-jump"
+                onClick={() => onSelectArc(progress.hottestArcId!)}
+              >
+                聚焦最热 · {progress.hottestArcTitle}
+              </button>
+            )}
+          </div>
+        )}
         <div className="arc-panorama-readout" aria-live="polite">
           {activeNode ? (
             <>
