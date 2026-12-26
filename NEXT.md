@@ -1,8 +1,26 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-25　**V5.3 全库 `>= 260` 字饱满底线、`19/24` 批 `deg >= 3`、开局首幕暗流铺垫与典籍双向跳链（Wave-11 `171` 条实现全 `21,252` 条 100% 达 `>= 260` 字并清零 `101/101` 常规软化残留 ＋ `REL-NEXUS-15/16` `495` 条边使总关系达 `79,648` 条、`19/24` 批达 `deg >= 3` ＋ 第 0 回合开局首幕本域暗流注入 ＋ 典籍词条↔因果主线双向直跳 · PR #12）** 已在 `feat/v5-wave8-full-density` 完工并准备经 PR #12 合入 `main`（上游基线为 PR #11 `4e1383c`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-26　**V5.4 史诗级全库 `24/24` 批次 100% `deg >= 3`（`80,923` 边）、`580/580` 去甜腻与全生命周期活世界闭环（Wave-12/13 `580` 条全清 24 批甜腻/廉价免费/安全公园残留 ＋ `REL-NEXUS-17..20` `1,275` 条边达成全库 `21,252/21,252` 词条 100% `deg >= 3`、`degLe2TotalCount = 0` ＋ 年鉴危机面板↔主线直跳 ＋ `v5-living-world-e2e` 四阶段全生命周期 E2E · PR #13）** 已在 `feat/v5-wave9-24of24-thick` 完工并准备经 PR #13 合入 `main`（上游基线为 PR #12 `2fd46ee`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.3 全库 `>= 260` 字底线、`79,648` 边与开局暗流/典籍双向跳链交付事实（2026-12-25 · PR #12）
+## V5.4 全库 `24/24` 批次 `deg >= 3`、`80,923` 边与活世界全闭环交付事实（2026-12-26 · PR #13）
+
+- **Wave-12/13 全库非人物 24 批甜腻/廉价免费/安全公园彻底清零（`580` 条 ＋ `24` 组改名 `130` 处全库横扫 ＋ `B18` `0.8802` 精确解耦）**：
+  - 合入 `385` 条核心批（`B01–B11/B15/B18/B22–B24`）与 `195` 条扩展批（`B12/B13/B14/B16/B17/B19`）重铸词条，将全部「廉价免费/不收分文/笑眯眯/笑盈盈/暖心暖胃/一派祥和/绝不伤人/不伤筋骨」彻底转为工本价、以工抵资、药性毒副与真实试炼损伤（含重铸 `白石云阶七星试炼塔`、`建木试炼林`、`映波剑坪`、`素雪白玉浮岛药圃`、`司牧署护鹿冰脉敕` 等关键场景）；
+  - 针对 1,391.7 万对 `G8.2` 扫描检出的 `formation.nanman.m4_b18_14_03` vs `fogcliff_roast_bamboo_dry_array`（`0.8802`）单对擦边碰撞完成重构更名（`九歌崖口分风烟道挡岚阵`）并全库扫清引用。
+- **Wave-7/8 史诗级图谱满贯（`REL-NEXUS-17..20` 共 `1,275` 条 G2 合规因果边，总关系跃破 `80,923` 条）**：
+  - 彻底清零最后五批（`B12` 229、`B14` 216、`B16` 187、`B13` 321、`B15` 322）全部 `deg <= 2` 薄节点 → **全库 `24 / 24` 批次、`21,252 / 21,252` 词条 100% 达成 `deg >= 3`（`degLe2TotalCount: 1,292 → 0`，`averageDegree = 7.5727`，`islands = 0`，`maxNodeDegree = 77`，`maxContainerDegree = 65`）**！
+- **年鉴「危机面板 ↔ 故事主干弧」直跳、年鉴全满贯徽章与全生命周期 `v5-living-world-e2e`**：
+  - `apps/web/src/almanac/{Crisis.tsx,crisis.ts,workbench.css,v3-1-panels.test.tsx}` 与 `stage/Almanac.tsx` 打通 72 场危机归属主干弧印章与直跳图鉴因果主线；`scripts/export_v5_chronicle.mjs` 顶部计分卡实显 `24/24 deg >= 3` 与 `>= 260 字底线`（`527 KB`）；
+  - 新增 `tests/v5-living-world-e2e.test.ts` 以生产实库完整串联 **开局首幕暗流（`createOpening`） → 回合推进与分支回退（`runFront` + `switchBranch`） → 抽签危机推演与岁末跨年（`advanceYear`） → 第 2 年跨年延续**，全链路 0 密层泄漏、0 `——`。
+- **全套八大门禁五连冠字面 `0 Error / 0 Warning` ＋ 工程与测试实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`21,514/21,514`，`31,557` 条星簇桥梁）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`Canon 0/0`、`G1–G6 0/0`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0`，`shortUnder230Count=0`、`shortUnder260Count=0`、`b08NoB22Count=0`、`b23NoB20Count=0`、`lowDegCoreCount=0`、`degLe2TotalCount=0`）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对，`globalMaxCosine=0.88`、`b20FemaleMaxCosine=0.7828`、`b22SameSlotMaxCosine=0.8049`、`m1LegacyDowngraded=0`）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,768` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web`（`7.41s`）/ `pnpm chronicle:export`（`527 KB`）/ `@wuyu/web` **`21/21` 文件 · `148/148` 用例（`0` 警告）**/ 服务端核心 10 套件全绿。
+
+---
+
+## V5.3 全库 `>= 260` 字底线、`79,648` 边与开局暗流/典籍双向跳链交付事实（2026-12-25 · PR #12 已合入 `main` `2fd46ee`）
 
 - **Wave-11 全库 `>= 260` 字底线达成与 `101/101` 软化残留清零（`171` 条 ＋ `8` 项 `keys` 扫改）**：
   - 全量扩写全库最后 `70` 条 `<260` 字词条（`B03/B09/B10/B11/B12/B15/B16/B18/B22/B23/B24`），**全库 `21,252` 条词条达成字面 `0` 条 `<260` 字（`shortUnder260Count: 70 → 0`，`minCoreAliveChars: 231 → 261`）**；

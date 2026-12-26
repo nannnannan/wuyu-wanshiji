@@ -134,3 +134,106 @@ it('validates dynamic lore, fences hidden metadata and uses the active save for 
   ]);
   await expect(api.dynamicLore(signal)).rejects.toThrow('读到的资料与当前版本不符');
 });
+
+it('renders story-arc attribution badges and jump controls on Crisis Cases and Catalog without em-dashes or secrets', async () => {
+  const { Cases, Catalog } = await import('./Crisis.tsx');
+  const { findArcsForCrisis } = await import('./crisis.ts');
+  const arcCatalog = {
+    schemaVersion: 1 as const,
+    updatedAt: '2026-12-25',
+    arcs: [
+      {
+        id: 'arc.dongcang.01_test',
+        title: '幽月暗峰白旗夺魂与魂绫血路——secretHint:绝密',
+        scope: 'regional' as const,
+        regions: ['dongcang' as const],
+        tone: '魔道血劫',
+        premise: '白旗空船现渡口。',
+        stakes: '航道停摆。',
+        relatedCrisisIds: ['p-dongcang-white-flags'],
+        keyNpcIds: [],
+        factionIds: [],
+        acts: [
+          { stage: 1, phase: 'rumor' as const, title: '第一幕', summary: '风起。', entryIds: [] },
+          { stage: 2, phase: 'escalation' as const, title: '第二幕', summary: '激化。', entryIds: [] },
+          { stage: 3, phase: 'climax' as const, title: '第三幕', summary: '爆发。', entryIds: [] },
+          { stage: 4, phase: 'aftermath' as const, title: '第四幕', summary: '余波。', entryIds: [] },
+        ],
+      },
+    ],
+    activeSpines: [
+      {
+        arcId: 'arc.dongcang.01_test',
+        title: '幽月暗峰白旗夺魂与魂绫血路',
+        scope: 'regional' as const,
+        regions: ['dongcang' as const],
+        currentStage: 3,
+        currentPhase: 'climax' as const,
+        currentActTitle: '第三幕：借月夺舍',
+        currentActSummary: '白旗连发。',
+        stakes: '航道停摆。',
+        matchedBy: ['crisis:p-dongcang-white-flags'],
+      },
+    ],
+  };
+
+  const links = findArcsForCrisis(arcCatalog, 'p-dongcang-white-flags');
+  expect(links).toHaveLength(1);
+  expect(links[0]!.title).not.toContain('——');
+  expect(links[0]!.title).not.toContain('secretHint');
+  expect(links[0]!.currentStage).toBe(3);
+
+  const tpl = {
+    id: 'p-dongcang-white-flags',
+    poolType: 'periodic' as const,
+    title: '白旗下的空粮船',
+    category: '春汛夺粮',
+    regions: ['dongcang' as const],
+    minRealm: 'lianqi' as const,
+    maxRealm: 'zhenxian' as const,
+    weight: 10,
+    cooldownYears: 3,
+    villainNpcIds: [],
+    factionIds: [],
+    omen: '雾起空船。',
+    eruption: '夺粮封闸。',
+    escalation: '血租逼契。',
+    resolutionHooks: ['烧契。'],
+  };
+  const crisisArchive: Archive = {
+    ...archive,
+    catalog: { ...blank, data: [tpl] },
+    crises: {
+      ...blank,
+      data: {
+        active: [{
+          id: 'c-1',
+          templateId: 'p-dongcang-white-flags',
+          poolType: 'periodic',
+          title: '白旗下的空粮船',
+          category: '春汛夺粮',
+          regions: ['dongcang'],
+          stage: 'erupted',
+          publicText: '白旗空船顺流而下。',
+          startYear: 2,
+          events: [{ stage: 'erupted', gameYear: 2, realDayKey: '2026-12-25', text: '白旗空船顺流而下。', response: null, createdAt: time }],
+        }],
+        history: [],
+        cooldowns: [],
+        config: { periodicEnabled: true, irregularEnabled: true, irregularProbability: 0.25, maxActivePeriodic: 2, maxActiveIrregular: 1 },
+      },
+    },
+  };
+
+  const casesHtml = renderToStaticMarkup(
+    <Cases archive={crisisArchive} guard={guard} target={{}} go={noop} openArc={noop} initialArcCatalog={arcCatalog} history={false} />,
+  );
+  const catalogHtml = renderToStaticMarkup(
+    <Catalog archive={crisisArchive} guard={guard} target={{ template: 'p-dongcang-white-flags' }} go={noop} openArc={noop} initialArcCatalog={arcCatalog} />,
+  );
+  for (const html of [casesHtml, catalogHtml]) {
+    expect(html).toContain('归属因果主线：《幽月暗峰白旗夺魂与魂绫血路');
+    expect(html).toContain('当前第 3/4 幕');
+    expect(html).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
+  }
+});
