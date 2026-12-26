@@ -102,6 +102,7 @@ export function archiveApi(saveId:string) {
   return {
     detail:(signal:AbortSignal)=>read(base,SaveDetailSchema,{signal}),
     status:(signal:AbortSignal)=>read(base+'/year/status',YearStatusSchema,{signal}),
+    storyArcs:(signal:AbortSignal)=>readAlmanacStoryArcs(saveId,signal),
     crises:(signal:AbortSignal)=>read(crises,CrisisStateSchema,{signal}),
     context:(signal:AbortSignal)=>read(context,ContextManagementSchema,{signal}),
     target:(realDayKey:string,signal:AbortSignal)=>read(base+'/daily-summary-target?'+new URLSearchParams({realDayKey}),DailyTargetSchema,{signal}),

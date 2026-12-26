@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { PLAYER_PERSONA_FIELDS } from '@wuyu/shared';
-import { NotebookPen, Waves, BookMarked, BookOpenText, Eye, Mail, MailOpen, ScrollText, Sprout, Trash2 } from 'lucide-react';
+import { NotebookPen, Waves, BookMarked, BookOpenText, ChevronRight, Eye, GitBranch, Mail, MailOpen, ScrollText, Sprout, Trash2 } from 'lucide-react';
 import { PublicReceiptSchema, ROLE_SPECS, REALM_LADDER, realmLabel, resolvePathLabel, resolveRoleLabel } from '@wuyu/shared';
-import type { CastMember, ObsessionPolarity, PublicReceipt, OpeningOptionsResponse, StateResponse } from '@wuyu/shared';
+import type { CastMember, ObsessionPolarity, PublicReceipt, OpeningOptionsResponse, StateResponse, StoryArcCatalog } from '@wuyu/shared';
 import { Busy, Failure, Medallion, Panel, dateName, failureText, localTime, placeName, regionName, seasonName, timeName } from '../ui/index.ts';
 import type { Turns } from '../turns/index.ts';
 import type { WorldEvents } from '../events/index.ts';
 import { request } from '../net/index.ts';
-import { MarkedText, ReadNotice, relationship as bonds, stages, type Archive } from '../almanac/index.ts';
+import { MarkedText, ReadNotice, relationship as bonds, stages, summarizeAlmanacStorySpines, useRead, type Archive } from '../almanac/index.ts';
 import { years, speaker, verdictLabel } from './reading.ts';
 import { polarityTitle, stanceTitle } from './calendar.ts';
 
@@ -137,19 +137,30 @@ export function Character({options,state,name,close,calibrate,members=[],saveId,
   </Panel>;
 }
 
-export function Chronicle({turns,close,follow,archive,navigate}: {
+export function Chronicle({turns,close,follow,archive,navigate,openArc,initialStoryArcs,initialPage=0}: {
   turns:Turns;close:()=>void;follow:(text:string,id:string)=>void;archive:Archive;
   navigate:(page:'days'|'studio'|'crises')=>void;
+  openArc?:((arcId?:string)=>void)|undefined;
+  initialStoryArcs?:StoryArcCatalog|undefined;
+  initialPage?:0|1|2|undefined;
 }) {
-  const [page,setPage]=useState(0);
+  const [page,setPage]=useState<0|1|2>(initialPage);
+  const arcsRead=useRead(
+    initialStoryArcs || !archive.api?.storyArcs ? '' : archive.key,
+    (signal)=>archive.api.storyArcs(signal),
+  );
+  const storySpines=summarizeAlmanacStorySpines(initialStoryArcs ?? arcsRead.data);
   const arcs=turns.state?.fortuneArcs ?? [];
   const volumes=years(turns.path);
   const crisis=archive.crises.data;
   const cases=crisis?[...crisis.active,...crisis.history]:[];
   return <Panel title="天机录" icon={<ScrollText/>} close={close} width={860}>
     <div className="branch-tabs">
-      <button className="quiet" aria-pressed={!page} onClick={()=>setPage(0)}><BookOpenText size={17}/>年度编年</button>
+      <button className="quiet" aria-pressed={page===0} onClick={()=>setPage(0)}><BookOpenText size={17}/>年度编年</button>
       <button className="quiet" aria-pressed={page===1} onClick={()=>setPage(1)}><BookMarked size={17}/>机缘线索</button>
+      <button className="quiet" aria-pressed={page===2} onClick={()=>setPage(2)}>
+        <GitBranch size={17}/>因果主线{storySpines.length>0 && <small> ({storySpines.length})</small>}
+      </button>
       <button className="quiet" onClick={()=>navigate('days')}><NotebookPen size={17}/>每日总结</button>
       <button className="quiet" onClick={()=>navigate('crises')}><Waves size={17}/>危机态势</button>
     </div>
@@ -174,13 +185,34 @@ export function Chronicle({turns,close,follow,archive,navigate}: {
       })}
       {turns.error && <Failure message={turns.error}/>}
       {turns.path[0]?.parentId && <button className="secondary" disabled={turns.busy} onClick={()=>void turns.loadEarlier()}>载入更早的对话</button>}
-    </div> : <div className="chronicle">
+    </div> : page===1 ? <div className="chronicle">
       {!arcs.length && <p className="muted">还没有察觉机缘线索。</p>}
       {arcs.map(a=><div className="clue" key={a.id}>
         {a.clues.map((c,i)=><p key={i}>{c}</p>)}
         {a.status && <p>{({latent:'未显',noticed:'已察觉',active:'正追寻',dormant:'暂歇',resolved:'了结'})[a.status]}</p>}
         {!!a.clues[0] && a.status!=='resolved' && <button className="secondary" onClick={()=>follow(a.clues[0]!,a.id)}>带入对话</button>}
       </div>)}
+    </div> : <div className="chronicle chronicle-arcs">
+      {arcsRead.error && <ReadNotice source={arcsRead}/>}
+      {!initialStoryArcs && arcsRead.loading && !storySpines.length ? <Busy>推演主线</Busy> :
+        !storySpines.length ? <div className="chronicle-arcs-empty">
+          <p className="muted">当前分支尚未踏入任何因果主线。在五域探查传闻、追索机缘或应对危机后，此处将记下对应幕次。</p>
+          {openArc && <button type="button" className="secondary" onClick={()=>openArc()}>浏览五域图鉴 · 因果主线<ChevronRight size={15}/></button>}
+        </div> :
+          <ul className="chronicle-arc-list">
+            {storySpines.map((item)=><li key={item.arcId} className="chronicle-arc-card">
+              <div className="chronicle-arc-top">
+                <strong>{item.title}</strong>
+                <span>第 {item.currentStage}/{item.totalActs} 幕 · {item.phaseLabel}</span>
+              </div>
+              <p>{item.currentActTitle}：{item.currentActSummary}</p>
+              <small className="chronicle-arc-stakes">代价警示：{item.stakes}</small>
+              <div className="chronicle-arc-foot">
+                <small>因果节点 {item.matchedCount} 处{item.crisisCount ? ` · 含 ${item.crisisCount} 场危机` : ''}</small>
+                {openArc && <button type="button" className="quiet" onClick={()=>openArc(item.arcId)}>查看全貌<ChevronRight size={14}/></button>}
+              </div>
+            </li>)}
+          </ul>}
     </div>}
   </Panel>;
 }

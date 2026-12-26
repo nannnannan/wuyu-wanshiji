@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowLeft, ChevronRight, Compass, MapPin, Search, Wind, X } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Compass, GitBranch, MapPin, Search, Wind, X } from 'lucide-react';
 import type { OpeningOptionsResponse, RealmStage, RealmVisibility, SaveCrisis, SceneState, StoryArcCatalog } from '@wuyu/shared';
 import { affects, stages } from '../almanac/index.ts';
 import { portrait, sceneArt } from '../art/index.ts';
 import { placeName, regionName } from '../ui/index.ts';
 import { AtlasMap } from './AtlasMap.tsx';
-import { atlasCatalog, atlasVisibility, readAtlasStoryArcs, readEntry, regionStoryArcs, searchEntries } from './catalog.ts';
+import { atlasCatalog, atlasVisibility, entryStoryArcs, readAtlasStoryArcs, readEntry, regionStoryArcs, searchEntries } from './catalog.ts';
 import type { AtlasEntry, MapRegion } from './catalog.ts';
 import './atlas.css';
 
@@ -19,6 +19,7 @@ interface AtlasProps {
   inspectCrisis?: (id:string)=>void;
   inspectArc?: ((arcId: string) => void) | undefined;
   initialArcCatalog?: StoryArcCatalog | undefined;
+  initialEntryId?: string | undefined;
 }
 
 interface SearchResult {
@@ -27,8 +28,13 @@ interface SearchResult {
   warning?: string;
 }
 
-function Detail({ entry, cap, here, onBack }: {
-  entry: AtlasEntry; cap: RealmVisibility; here: boolean; onBack: () => void;
+function Detail({ entry, cap, here, onBack, arcCatalog, inspectArc }: {
+  entry: AtlasEntry;
+  cap: RealmVisibility;
+  here: boolean;
+  onBack: () => void;
+  arcCatalog?: StoryArcCatalog | undefined;
+  inspectArc?: ((arcId: string) => void) | undefined;
 }) {
   const [extra, setExtra] = useState<AtlasEntry>();
   const [error, setError] = useState('');
@@ -51,6 +57,7 @@ function Detail({ entry, cap, here, onBack }: {
   }, [entry, attempt, cap]);
   const place = extra ?? entry;
   const art = entry.quote ? portrait(entry.id) : null;
+  const linkedArcs = useMemo(() => entryStoryArcs(arcCatalog, entry.id), [arcCatalog, entry.id]);
   return (
     <article className="wy-atlas-page wy-atlas-detail">
       <div className="wy-atlas-crumb">
@@ -71,17 +78,52 @@ function Detail({ entry, cap, here, onBack }: {
       {Boolean(place.landmarks?.length) && <p><b>胜迹</b>{place.landmarks?.join('、')}</p>}
       {place.hospitality && <p><b>风俗</b>{place.hospitality}</p>}
       {Boolean(entry.names?.length) && <p><b>可遇之人</b>{entry.names?.join('、')}</p>}
+      {linkedArcs.length > 0 && (
+        <section className="wy-atlas-entry-arcs" aria-label="关联因果主线">
+          <h4><GitBranch size={15} />关联因果主线 · {linkedArcs.length}</h4>
+          <div className="wy-atlas-entry-arc-list">
+            {linkedArcs.map(({ arc, spine }) => {
+              const badge = spine
+                ? `当前入局 · 第 ${spine.currentStage}/${arc.acts.length} 幕`
+                : `${arc.acts.length} 幕 · ${arc.relatedCrisisIds.length} 危机`;
+              return inspectArc ? (
+                <button key={arc.id} type="button" className="wy-atlas-arc-item" onClick={() => inspectArc(arc.id)}>
+                  <div>
+                    <div className="wy-atlas-arc-meta">
+                      <b className={spine ? 'live' : undefined}>{badge}</b>
+                      <em>{arc.tone}</em>
+                    </div>
+                    <span className="wy-atlas-arc-title">{arc.title}</span>
+                  </div>
+                  <ChevronRight size={15} />
+                </button>
+              ) : (
+                <div key={arc.id} className="wy-atlas-arc-item static">
+                  <div>
+                    <div className="wy-atlas-arc-meta">
+                      <b className={spine ? 'live' : undefined}>{badge}</b>
+                      <em>{arc.tone}</em>
+                    </div>
+                    <span className="wy-atlas-arc-title">{arc.title}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </article>
   );
 }
 
-export function Atlas({ options, scene, realm = 'lianqi', saveId, activeCrises, inspectCrisis, inspectArc, initialArcCatalog }: AtlasProps) {
+export function Atlas({ options, scene, realm = 'lianqi', saveId, activeCrises, inspectCrisis, inspectArc, initialArcCatalog, initialEntryId }: AtlasProps) {
   const cap = atlasVisibility(realm);
   const { places, people, regions } = useMemo(() => atlasCatalog(options), [options]);
   const here = scene?.region === 'global' ? undefined : scene?.region;
   const [active, setActive] = useState<MapRegion>(here ?? 'dongcang');
   const [painting, setPainting] = useState(false);
-  const [entry, setEntry] = useState<AtlasEntry>();
+  const [entry, setEntry] = useState<AtlasEntry | undefined>(() =>
+    initialEntryId ? [...places, ...people].find((item) => item.id === initialEntryId) : undefined);
   const [input, setInput] = useState('');
   const [hint, setHint] = useState('');
   const [search, setSearch] = useState('');
@@ -247,7 +289,7 @@ export function Atlas({ options, scene, realm = 'lianqi', saveId, activeCrises, 
             </li>
           ))}</ul>
         </div>
-        {entry && <Detail key={entry.id} entry={entry} cap={cap} here={entry.id === scene?.locationId} onBack={back} />}
+        {entry && <Detail key={entry.id} entry={entry} cap={cap} here={entry.id === scene?.locationId} onBack={back} arcCatalog={arcCatalog} inspectArc={inspectArc} />}
       </section>
     </div>
   );

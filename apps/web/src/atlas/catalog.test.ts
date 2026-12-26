@@ -10,7 +10,7 @@ import {
   type StoryArcCatalog,
 } from '@wuyu/shared';
 import { Atlas } from './Atlas.tsx';
-import { atlasCatalog, atlasVisibility, readAtlasStoryArcs, readEntry, regionStoryArcs, searchEntries } from './catalog.ts';
+import { atlasCatalog, atlasVisibility, entryStoryArcs, readAtlasStoryArcs, readEntry, regionStoryArcs, searchEntries } from './catalog.ts';
 
 const signal = new AbortController().signal;
 const hit = (id: string, category = 'location_city') => ({ id, category, source: 'master' });
@@ -223,5 +223,46 @@ describe('五域舆图', () => {
     expect(html).toContain('霜廊催契与潭影试剑');
     expect(html).not.toContain('神火城十三炉灰劫');
     expect(html).not.toContain('——');
+
+    const richCatalog: StoryArcCatalog = {
+      ...sampleCatalog,
+      arcs: [
+        {
+          ...sampleCatalog.arcs[0]!,
+          acts: [{ stage: 1, phase: 'rumor', title: '第一幕：白虹风起', summary: '风声暗动。', entryIds: [CURATED_STARTER_LOCATIONS.dongcang[0]!.id] }],
+        },
+        sampleCatalog.arcs[1]!,
+        sampleCatalog.arcs[2]!,
+      ],
+    };
+    const linked = entryStoryArcs(richCatalog, CURATED_STARTER_LOCATIONS.dongcang[0]!.id);
+    expect(linked.map((x) => x.arc.id)).toEqual(['arc.dongcang.02_frost_corridor']);
+    expect(entryStoryArcs(richCatalog, 'loc.unknown.none')).toEqual([]);
+
+    const detailHtml = renderToStaticMarkup(
+      createElement(Atlas, {
+        options,
+        saveId: 'save_demo',
+        scene: { locationId: CURATED_STARTER_LOCATIONS.dongcang[0]!.id, region: 'dongcang', npcIds: [] },
+        initialArcCatalog: richCatalog,
+        initialEntryId: CURATED_STARTER_LOCATIONS.dongcang[0]!.id,
+        inspectArc: () => {},
+      }),
+    );
+    expect(detailHtml).toContain('关联因果主线 · 1');
+    expect(detailHtml).toContain('霜廊催契与潭影试剑');
+    expect(detailHtml).not.toContain('——');
+
+    const unlinkedDetailHtml = renderToStaticMarkup(
+      createElement(Atlas, {
+        options,
+        saveId: 'save_demo',
+        scene: { locationId: CURATED_STARTER_LOCATIONS.xihuang[0]!.id, region: 'xihuang', npcIds: [] },
+        initialArcCatalog: richCatalog,
+        initialEntryId: CURATED_STARTER_LOCATIONS.xihuang[0]!.id,
+        inspectArc: () => {},
+      }),
+    );
+    expect(unlinkedDetailHtml).not.toContain('关联因果主线');
   });
 });

@@ -276,7 +276,7 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
       members={profileCast.data?.headNodeId===archive.head?profileCast.data.members:[]} calibrate={id=>navigate('presets',id)}
       playerBook={()=>navigate('lore')}/>}
     {overlay==='inbox' && <Inbox options={options} close={close} events={events}/>}
-    {overlay==='chronicle' && <Chronicle archive={archive} navigate={navigate} turns={turns} close={close} follow={(text,id)=>{
+    {overlay==='chronicle' && <Chronicle archive={archive} navigate={navigate} turns={turns} close={close} openArc={arcId=>navigate('codex',arcId??'',{codexTab:'arcs'})} follow={(text,id)=>{
       setText(old=>[old,text].filter(Boolean).join('\n'));setClue(id);close();
     }}/>}
     {overlay==='inspect' && inspect && <Inspector id={inspect} archive={archive} close={close} lens={()=>navigate('lens',inspect)}/>}

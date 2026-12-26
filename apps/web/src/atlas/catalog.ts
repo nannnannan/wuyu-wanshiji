@@ -142,3 +142,34 @@ export function regionStoryArcs(catalog: StoryArcCatalog | undefined, regionId: 
     .sort((a, b) => a.rank - b.rank || (a.arc.scope === 'regional' ? 0 : 1) - (b.arc.scope === 'regional' ? 0 : 1) || a.order - b.order)
     .map(({ arc, spine }) => (spine ? { arc, spine } : { arc }));
 }
+
+const ATLAS_ARC_SECRET_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?)/giu;
+
+function cleanAtlasArcText(text: string): string {
+  return text.replace(/\u2014+/gu, '，').replace(ATLAS_ARC_SECRET_RE, '').replace(/\s+/gu, ' ').trim();
+}
+
+export function entryStoryArcs(catalog: StoryArcCatalog | undefined, entryId: string): RegionStoryArcItem[] {
+  if (!catalog?.arcs.length || !entryId) return [];
+  const spineById = new Map((catalog.activeSpines ?? []).map((spine, idx) => [spine.arcId, { spine, idx }]));
+  return catalog.arcs
+    .filter((arc) =>
+      arc.keyNpcIds.includes(entryId)
+      || arc.factionIds.includes(entryId)
+      || (arc.secretRealmIds?.includes(entryId) ?? false)
+      || arc.acts.some((act) => act.entryIds.includes(entryId)))
+    .map((arc, order) => ({
+      arc: {
+        ...arc,
+        title: cleanAtlasArcText(arc.title),
+        tone: cleanAtlasArcText(arc.tone),
+        premise: cleanAtlasArcText(arc.premise),
+        stakes: cleanAtlasArcText(arc.stakes),
+      },
+      spine: spineById.get(arc.id)?.spine,
+      rank: spineById.get(arc.id)?.idx ?? Number.MAX_SAFE_INTEGER,
+      order,
+    }))
+    .sort((a, b) => a.rank - b.rank || (a.arc.scope === 'regional' ? 0 : 1) - (b.arc.scope === 'regional' ? 0 : 1) || a.order - b.order)
+    .map(({ arc, spine }) => (spine ? { arc, spine } : { arc }));
+}

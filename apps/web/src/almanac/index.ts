@@ -7,6 +7,7 @@ export { Studio } from './Studio.tsx';
 export { Cases, Catalog } from './Crisis.tsx';
 export { Draw } from './Draw.tsx';
 export { poolNames, stages, tension, affects } from './crisis.ts';
+export { readAlmanacStoryArcs, summarizeAlmanacStorySpines } from './gateway.ts';
 export { CastMemory, relationship } from './CastMemory.tsx';
 export { DynamicLore } from './DynamicLore.tsx';
 export { TaskQueue } from './TaskQueue.tsx';
