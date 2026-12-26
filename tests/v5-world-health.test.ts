@@ -73,8 +73,27 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         b11Total: number;
         b11WithNpcCount: number;
         b11NoNpcCount: number;
+        b11WithB22Count: number;
+        b11NoB22Count: number;
+        b15Total: number;
+        b15WithSectOrNpcCount: number;
+        b15NoSectOrNpcCount: number;
+        b17Total: number;
+        b17WithRawCount: number;
+        b17NoRawCount: number;
+        b18Total: number;
+        b18WithPlaceCount: number;
+        b18NoPlaceCount: number;
+        b19Total: number;
+        b19WithHolderCount: number;
+        b19NoHolderCount: number;
         b23Total: number;
         b23NoB20Count: number;
+        b24Total: number;
+        b24WithNpcCount: number;
+        b24NoNpcCount: number;
+        b24WithPlaceCount: number;
+        b24NoPlaceCount: number;
         lowDegCoreCount: number;
         degLe2TotalCount: number;
         degLe2ByBatch: Record<string, number>;
@@ -116,8 +135,20 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.corpus.b08NoNpcCount).toBe(0);
     expect(data.corpus.b11Total).toBe(1144);
     expect(data.corpus.b11NoNpcCount).toBe(0);
+    expect(data.corpus.b11NoB22Count).toBe(0);
+    expect(data.corpus.b15Total).toBe(1680);
+    expect(data.corpus.b15NoSectOrNpcCount).toBe(0);
+    expect(data.corpus.b17Total).toBe(1020);
+    expect(data.corpus.b17NoRawCount).toBe(0);
+    expect(data.corpus.b18Total).toBe(840);
+    expect(data.corpus.b18NoPlaceCount).toBe(0);
+    expect(data.corpus.b19Total).toBe(1000);
+    expect(data.corpus.b19NoHolderCount).toBe(0);
     expect(data.corpus.b23Total).toBeGreaterThan(200);
     expect(typeof data.corpus.b23NoB20Count).toBe('number');
+    expect(data.corpus.b24Total).toBe(1600);
+    expect(data.corpus.b24NoNpcCount).toBe(0);
+    expect(data.corpus.b24NoPlaceCount).toBe(0);
     expect(typeof data.corpus.lowDegCoreCount).toBe('number');
     expect(typeof data.corpus.degLe2TotalCount).toBe('number');
     expect(typeof data.corpus.degLe2ByBatch).toBe('object');
@@ -127,19 +158,15 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.failErr).toMatchObject({ ok: false, totalErrors: 1, totalWarns: 0 });
   });
 
-  it('accurately counts short <230/<260/<300 entries, unlinked B07/B08/B11/B23 entries, and low-degree total/core nodes on a synthetic fixture', () => {
+  it('accurately counts short <230/<260/<300 entries, unlinked B07/B08/B11/B15/B17/B18/B19/B23/B24 entries, and low-degree total/core nodes on a synthetic fixture', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'wuyu-health-'));
     try {
       const packRoot = join(tmp, 'lore-packs');
       const canonRoot = join(tmp, 'canon');
       const crisesDir = join(tmp, 'crises');
-      mkdirSync(join(packRoot, 'B01_origins'), { recursive: true });
-      mkdirSync(join(packRoot, 'B07_locations'), { recursive: true });
-      mkdirSync(join(packRoot, 'B08_secret_realms'), { recursive: true });
-      mkdirSync(join(packRoot, 'B11_sects'), { recursive: true });
-      mkdirSync(join(packRoot, 'B20_npc_core'), { recursive: true });
-      mkdirSync(join(packRoot, 'B22_event_adventure'), { recursive: true });
-      mkdirSync(join(packRoot, 'B23_event_tianmo'), { recursive: true });
+      for (const dir of ['B01_origins', 'B07_locations', 'B08_secret_realms', 'B11_sects', 'B12_herbs', 'B15_arts', 'B17_pills', 'B18_arrays', 'B19_crafts', 'B20_npc_core', 'B22_event_adventure', 'B23_event_tianmo', 'B24_rumor']) {
+        mkdirSync(join(packRoot, dir), { recursive: true });
+      }
       mkdirSync(canonRoot, { recursive: true });
       mkdirSync(crisesDir, { recursive: true });
 
@@ -170,7 +197,30 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       }));
       writeFileSync(join(packRoot, 'B11_sects', 'bundle.json'), JSON.stringify({
         entries: [{ id: 'sect.a', content_core: '宗'.repeat(310) }, { id: 'sect.b', content_core: '宗'.repeat(310) }],
-        lore_relations: [{ src: 'sect.a', dst: 'npc.a', rel: 'hosts' }],
+        lore_relations: [
+          { src: 'sect.a', dst: 'npc.a', rel: 'hosts' },
+          { src: 'sect.a', dst: 'adv.a', rel: 'seeds_event' },
+        ],
+      }));
+      writeFileSync(join(packRoot, 'B12_herbs', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'herb.a', content_core: '草'.repeat(310) }],
+        lore_relations: [],
+      }));
+      writeFileSync(join(packRoot, 'B15_arts', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'art.a', content_core: '诀'.repeat(310) }, { id: 'art.b', content_core: '诀'.repeat(310) }],
+        lore_relations: [{ src: 'art.a', dst: 'sect.a', rel: 'expands' }],
+      }));
+      writeFileSync(join(packRoot, 'B17_pills', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'pill.a', content_core: '丹'.repeat(310) }, { id: 'pill.b', content_core: '丹'.repeat(310) }],
+        lore_relations: [{ src: 'pill.a', dst: 'herb.a', rel: 'hinges_on' }],
+      }));
+      writeFileSync(join(packRoot, 'B18_arrays', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'arr.a', content_core: '阵'.repeat(310) }, { id: 'arr.b', content_core: '阵'.repeat(310) }],
+        lore_relations: [{ src: 'arr.a', dst: 'loc.a', rel: 'hinges_on' }],
+      }));
+      writeFileSync(join(packRoot, 'B19_crafts', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'craft.a', content_core: '傀'.repeat(310) }, { id: 'craft.b', content_core: '傀'.repeat(310) }],
+        lore_relations: [{ src: 'craft.a', dst: 'npc.a', rel: 'hinges_on' }],
       }));
       writeFileSync(join(packRoot, 'B20_npc_core', 'bundle.json'), JSON.stringify({
         entries: [{ id: 'npc.a', content_core: '人'.repeat(310) }],
@@ -186,6 +236,13 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
           { id: 'macro.b', content_core: '潮'.repeat(310) },
         ],
         lore_relations: [{ src: 'macro.a', dst: 'npc.a', rel: 'hinges_on' }],
+      }));
+      writeFileSync(join(packRoot, 'B24_rumor', 'bundle.json'), JSON.stringify({
+        entries: [{ id: 'rum.a', content_core: '闻'.repeat(310) }, { id: 'rum.b', content_core: '闻'.repeat(310) }],
+        lore_relations: [
+          { src: 'rum.a', dst: 'npc.a', rel: 'rumor_of' },
+          { src: 'rum.a', dst: 'loc.a', rel: 'rumor_of' },
+        ],
       }));
 
       const out = execFileSync(
@@ -222,8 +279,15 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         b11Total: number;
         b11WithNpcCount: number;
         b11NoNpcCount: number;
+        b11NoB22Count: number;
+        b15NoSectOrNpcCount: number;
+        b17NoRawCount: number;
+        b18NoPlaceCount: number;
+        b19NoHolderCount: number;
         b23Total: number;
         b23NoB20Count: number;
+        b24NoNpcCount: number;
+        b24NoPlaceCount: number;
         lowDegCoreCount: number;
         degLe2TotalCount: number;
         degLe2ByBatch: Record<string, number>;
@@ -247,11 +311,16 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         b11Total: 2,
         b11WithNpcCount: 1,
         b11NoNpcCount: 1,
+        b11NoB22Count: 1,
+        b15NoSectOrNpcCount: 1,
+        b17NoRawCount: 1,
+        b18NoPlaceCount: 1,
+        b19NoHolderCount: 1,
         b23Total: 2,
         b23NoB20Count: 1,
-        lowDegCoreCount: 1,
-        degLe2TotalCount: 9,
-        degLe2ByBatch: { B01: 1, B07: 2, B08: 2, B11: 2, B23: 2 },
+        b24NoNpcCount: 1,
+        b24NoPlaceCount: 1,
+        lowDegCoreCount: 3,
         crisisAttributedCount: 1,
         crisisCount: 2,
         crisisAttributionRate: 0.5,

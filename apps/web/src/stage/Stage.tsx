@@ -293,7 +293,7 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
     </Panel>}
     {overlay==='lens'&&<Panel title="提示词透镜" width={1150} icon={<ScanText/>} close={close} kind="edge-panel lens-panel">
       <Suspense fallback={<Busy>核对主笔消息</Busy>}><PromptLens saveId={saveId} path={turns.path} head={archive.head}
-        focus={inspect} input={reply} presets={()=>navigate('presets')}/></Suspense>
+        focus={inspect} input={reply} presets={()=>navigate('presets')} openArc={arcId=>navigate('codex',arcId,{codexTab:'arcs'})}/></Suspense>
     </Panel>}
     {overlay==='season' && <Season events={events} state={state} sandbox={detail.mode==='sandbox'} archive={archive}
       status={status} checkStatus={currentYear} navigate={navigate} close={close} locked={turns.busy || turns.canRetry || !!archive.action}

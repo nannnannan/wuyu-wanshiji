@@ -460,3 +460,207 @@ it('Case 6: meets 4096-dim SIMD build, < 5ms CSR bridge load, and sub-0.1ms per-
     } finally { reader.close(); }
   } finally { f.close(); }
 }, 30_000);
+
+function scalarReferenceVectorBridges(
+  nodes: readonly VectorBridgeNode[],
+  explicitLinks: ReadonlyArray<readonly [string, string] | { readonly src: string; readonly dst: string }>,
+  options: {
+    dimension: number;
+    sameRegionMinCosine?: number;
+    crossRegionMinCosine?: number;
+    topK?: number;
+    maxInbound?: number;
+    includeCanon?: boolean;
+  },
+) {
+  const {
+    dimension,
+    sameRegionMinCosine = 0.64,
+    crossRegionMinCosine = 0.69,
+    topK = 3,
+    maxInbound = 12,
+    includeCanon = false,
+  } = options;
+  if (topK === 0 || maxInbound === 0 || nodes.length < 2) return [];
+
+  const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+  const sorted = [...nodes]
+    .filter((n) => (n.status ?? 'canon') === 'canon'
+      && (n.activation ?? 'keyword') !== 'manual'
+      && (includeCanon || !n.category.startsWith('canon_')))
+    .sort((a, b) => cmp(a.id, b.id));
+
+  const eligible: VectorBridgeNode[] = [];
+  const mat: Float32Array[] = [];
+  for (const node of sorted) {
+    if (node.values.length !== dimension) continue;
+    let norm = 0;
+    let ok = true;
+    for (let k = 0; k < dimension; k++) {
+      const v = node.values[k]!;
+      if (!Number.isFinite(v)) { ok = false; break; }
+      norm += v * v;
+    }
+    if (!ok || !(norm > 0) || !Number.isFinite(norm)) continue;
+    const row = new Float32Array(dimension);
+    if (Math.abs(norm - 1) <= 1e-5 && node.values instanceof Float32Array) {
+      row.set(node.values);
+    } else {
+      const inv = 1 / Math.sqrt(norm);
+      for (let k = 0; k < dimension; k++) row[k] = node.values[k]! * inv;
+    }
+    eligible.push(node);
+    mat.push(row);
+  }
+  const n = eligible.length;
+  if (n < 2) return [];
+
+  const idToIdx = new Map(eligible.map((item, idx) => [item.id, idx]));
+  const explicit = new Set<string>();
+  for (const link of explicitLinks) {
+    const [s, d] = 'src' in link ? [link.src, link.dst] : link;
+    const u = idToIdx.get(s);
+    const v = idToIdx.get(d);
+    if (u !== undefined && v !== undefined && u !== v) {
+      explicit.add(u < v ? `${u}:${v}` : `${v}:${u}`);
+    }
+  }
+
+  const dotScalar = (u: Float32Array, v: Float32Array): number => {
+    if (dimension % 16 === 0) {
+      let l0 = 0, l1 = 0, l2 = 0, l3 = 0;
+      for (let k = 0; k < dimension; k += 4) {
+        l0 = Math.fround(l0 + Math.fround(u[k]! * v[k]!));
+        l1 = Math.fround(l1 + Math.fround(u[k + 1]! * v[k + 1]!));
+        l2 = Math.fround(l2 + Math.fround(u[k + 2]! * v[k + 2]!));
+        l3 = Math.fround(l3 + Math.fround(u[k + 3]! * v[k + 3]!));
+      }
+      return Math.fround(Math.fround(Math.fround(l0 + l1) + l2) + l3);
+    }
+    let s = 0;
+    for (let k = 0; k < dimension; k++) s += u[k]! * v[k]!;
+    return s;
+  };
+
+  type Cand = { dst: number; score: number };
+  const pushTopK = (list: Cand[], cand: Cand) => {
+    let pos = list.length;
+    while (pos > 0) {
+      const prev = list[pos - 1]!;
+      if (cand.score > prev.score || (cand.score === prev.score && cand.dst < prev.dst)) pos--;
+      else break;
+    }
+    if (pos >= topK) return;
+    if (list.length < topK) list.push(cand);
+    for (let m = list.length - 1; m > pos; m--) list[m] = list[m - 1]!;
+    list[pos] = cand;
+  };
+
+  const outbound: Cand[][] = Array.from({ length: n }, () => []);
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (eligible[i]!.category === eligible[j]!.category) continue;
+      const sameReg = eligible[i]!.region === 'global'
+        || eligible[j]!.region === 'global'
+        || eligible[i]!.region === eligible[j]!.region;
+      const threshold = sameReg ? sameRegionMinCosine : crossRegionMinCosine;
+      const raw = dotScalar(mat[i]!, mat[j]!);
+      if (raw < threshold) continue;
+      const fullI = outbound[i]!.length === topK && raw < outbound[i]![topK - 1]!.score;
+      const fullJ = outbound[j]!.length === topK && raw < outbound[j]![topK - 1]!.score;
+      if (fullI && fullJ) continue;
+      if (explicit.has(`${i}:${j}`)) continue;
+      const score = Math.min(1, raw);
+      if (!fullI) pushTopK(outbound[i]!, { dst: j, score });
+      if (!fullJ) pushTopK(outbound[j]!, { dst: i, score });
+    }
+  }
+
+  const inbound = new Map<number, Array<{ src: number; score: number }>>();
+  for (let src = 0; src < n; src++) {
+    for (const { dst, score } of outbound[src]!) {
+      const bucket = inbound.get(dst) ?? [];
+      bucket.push({ src, score });
+      inbound.set(dst, bucket);
+    }
+  }
+
+  const out: Array<{ src: string; dst: string; score: number }> = [];
+  for (const [dst, list] of inbound) {
+    list.sort((a, b) => b.score - a.score || a.src - b.src);
+    for (const { src, score } of list.slice(0, maxInbound)) {
+      out.push({ src: eligible[src]!.id, dst: eligible[dst]!.id, score });
+    }
+  }
+  out.sort((a, b) => cmp(a.src, b.src) || cmp(a.dst, b.dst));
+  return out;
+}
+
+it('Case 7: maintains exact deterministic parity with naive scalar reference across category-grouped 3x3 blocks, L2 panels, ties, and boundary n', () => {
+  const cats = ['art_technique', 'secret_realm', 'location_city', 'treasure_artifact', 'event_adventure', 'herb_flora'] as const;
+  const regs = ['dongcang', 'xihuang', 'nanman', 'beihai', 'global'] as const;
+  let seed = 20261226;
+  const rand = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
+
+  // 1. Boundary n = 0, 1 and single-category fast skip (0 bridges without touching cross-category pairs)
+  expect(buildVectorBridges([], [], { dimension: 64 })).toEqual([]);
+  const solo: VectorBridgeNode = { id: 'art.only', category: 'art_technique', region: 'dongcang', values: Float32Array.from({ length: 64 }, () => 0.5) };
+  expect(buildVectorBridges([solo], [], { dimension: 64 })).toEqual([]);
+
+  const monoCat: VectorBridgeNode[] = Array.from({ length: 40 }, (_, i) => ({
+    id: 'herb.mono.' + String(i).padStart(2, '0'),
+    category: 'herb_flora',
+    region: regs[i % regs.length]!,
+    values: Float32Array.from({ length: 64 }, (__, k) => (k === 0 ? 1 : 0.01 * (i + 1))),
+  }));
+  expect(buildVectorBridges(monoCat, [], { dimension: 64 })).toEqual([]);
+
+  // 2. Exact tie-breaking + permutation invariance when category grouping reorders physical rows away from ID order
+  const tieVec = new Float32Array(64);
+  tieVec[0] = 0.8;
+  tieVec[1] = 0.6;
+  const tieNodes: VectorBridgeNode[] = [
+    // Intentionally interleave categories so physical category grouping differs wildly from lexicographical ID order:
+    { id: 'n.05.herb', category: 'herb_flora', region: 'dongcang', values: tieVec },
+    { id: 'n.01.art', category: 'art_technique', region: 'dongcang', values: tieVec },
+    { id: 'n.04.loc', category: 'location_city', region: 'dongcang', values: tieVec },
+    { id: 'n.02.realm', category: 'secret_realm', region: 'dongcang', values: tieVec },
+    { id: 'n.06.treasure', category: 'treasure_artifact', region: 'dongcang', values: tieVec },
+    { id: 'n.03.art2', category: 'art_technique', region: 'dongcang', values: tieVec },
+    { id: 'n.00.bad_nan', category: 'event_adventure', region: 'dongcang', values: Float32Array.from({ length: 64 }, () => Number.NaN) },
+  ];
+  const tieRef = scalarReferenceVectorBridges(tieNodes, [['n.01.art', 'n.02.realm']], { dimension: 64, topK: 2, maxInbound: 3 });
+  expect(tieRef.length).toBeGreaterThan(0);
+  expect(buildVectorBridges(tieNodes, [['n.01.art', 'n.02.realm']], { dimension: 64, topK: 2, maxInbound: 3 })).toEqual(tieRef);
+  expect(buildVectorBridges([...tieNodes].reverse(), [{ src: 'n.02.realm', dst: 'n.01.art' }], { dimension: 64, topK: 2, maxInbound: 3 })).toEqual(tieRef);
+
+  // 3. Sweep non-SIMD & SIMD dimensions and skewed/panel-crossing n (covering 3x3 tiles, 3x1/3x2 col tails, 1xN/2xN row tails, and >36 L2 panels at dim=4096)
+  for (const [dim, counts] of [
+    [15, [2, 3, 5, 14]],
+    [16, [2, 3, 4, 5, 7, 19]],
+    [64, [2, 3, 4, 5, 8, 23, 65]],
+    [4096, [2, 3, 4, 5, 11, 41, 83]],
+  ] as const) {
+    const centers = Array.from({ length: 6 }, () => Float32Array.from({ length: dim }, rand));
+    for (const n of counts) {
+      const sample: VectorBridgeNode[] = Array.from({ length: n }, (_, i) => {
+        // Skewed category assignment (cat 0 gets ~40%, cat 1 gets 1-2 items, etc.) + interleaved IDs
+        const cat = i % 7 === 0 ? cats[1]! : i % 5 === 0 ? cats[2]! : cats[(i * 3) % cats.length]!;
+        const center = centers[i % centers.length]!;
+        const values = Float32Array.from({ length: dim }, (__, k) => center[k]! + rand() * 0.35);
+        return {
+          id: `node.${String((i * 37) % 997).padStart(3, '0')}.${cat}.${i}`,
+          category: cat,
+          region: regs[(i * 2) % regs.length]!,
+          values: i % 4 === 0 ? Array.from(values) : values,
+        };
+      });
+      const explicit: Array<readonly [string, string]> = n >= 4
+        ? [[sample[0]!.id, sample[2]!.id], [sample[1]!.id, sample[3]!.id]]
+        : [];
+      const expected = scalarReferenceVectorBridges(sample, explicit, { dimension: dim });
+      const actual = buildVectorBridges(sample, explicit, { dimension: dim });
+      expect(actual).toEqual(expected);
+    }
+  }
+});
