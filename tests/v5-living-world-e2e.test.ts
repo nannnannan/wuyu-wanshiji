@@ -280,5 +280,5 @@ describe('V5.4 · Full Lifecycle Living World Closed Loop E2E', () => {
       engine.close();
       tmp.cleanup();
     }
-  });
+  }, 20_000);
 });

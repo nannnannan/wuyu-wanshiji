@@ -1,8 +1,29 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-26　**V5.4 史诗级全库 `24/24` 批次 100% `deg >= 3`（`80,923` 边）、`580/580` 去甜腻与全生命周期活世界闭环（Wave-12/13 `580` 条全清 24 批甜腻/廉价免费/安全公园残留 ＋ `REL-NEXUS-17..20` `1,275` 条边达成全库 `21,252/21,252` 词条 100% `deg >= 3`、`degLe2TotalCount = 0` ＋ 年鉴危机面板↔主线直跳 ＋ `v5-living-world-e2e` 四阶段全生命周期 E2E · PR #13）** 已在 `feat/v5-wave9-24of24-thick` 完工并准备经 PR #13 合入 `main`（上游基线为 PR #12 `2fd46ee`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-26　**V5.5 活人角色大清洗与城坊/宗门全闭环（Wave-14 `262` 名 `B20/B21` 角色深度去温情重铸 ＋ `REL-NEXUS-21/22` `423` 条边总关系破 `81,346` 达成 `B07→B22` `1,600/1,600` 100% 城坊接奇遇与 `B11→NPC` `1,144/1,144` 100% 宗门驻活人 ＋ 五域舆图地标反查主线 & 主舞台天机录因果主线分栏 & `lore:health` / 编年史双 KPI 升级 · PR #14）** 已在 `feat/v5-wave10-living-cast-and-sects` 完工并准备经 PR #14 合入 `main`（上游基线为 PR #13 `6b544ba`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.4 全库 `24/24` 批次 `deg >= 3`、`80,923` 边与活世界全闭环交付事实（2026-12-26 · PR #13）
+## V5.5 活人角色大清洗、城坊/宗门 100% 闭环与舆图/天机录主线联动交付事实（2026-12-26 · PR #14）
+
+- **Wave-14 `B20/B21` 人物库深度去温情化重铸（`262` 名活态人物：`119` 名 `B20` 核心人物 ＋ `143` 名 `B21` 原型人物）**：
+  - 严格按 `AGENTS.md` 纯血 `tavern-cards` 六组件（`B20` `<= 4` 人/批，`featureChars <= 385`）与 `npc.md` 五大模块（`B21` `<= 8` 人/批，`content_core <= 1,500` 字）精修 `262` 名角色，全清残余温情软化、免费施舍、安全公园与正魔和稀泥表达，并修正 `npc.nanman.m0w4_liao_zhichun` 跨词 `地品` 正则误撞；
+  - 实测全库 `664` 名 `B20` ＋ `2,490` 名 `B21` 卡片经 `tests/v2-s2-persona-context.test.ts` 全数冷解析通过（`18/18 PASS`，`[V2-S2 parser] cold n=664 p95=0.120ms < 0.200ms`）。
+- **Wave-9 城坊与宗门双 100% 图谱闭环（`REL-NEXUS-21/22` 共 `423` 条 G2 合规因果边，总关系跃至 `81,346` 条）**：
+  - `REL-NEXUS-21`（`3` 边）：清零最后 `3` 座无 `B22` 接入的 `B07` 城坊 → **`1,600 / 1,600` 城坊地标 100% 挂钩可游玩 `B22` 奇遇（`b07NoB22Count = 0`）**；
+  - `REL-NEXUS-22`（`420` 边）：清零最后 `420` 座无活人驻守的 `B11` 宗门 → **`1,144 / 1,144` 宗门势力 100% 锚定 `B20/B21` 活态人物（`b11NoNpcCount = 0`）**；
+  - 全图维持 `c1MoDrift = 0`、`averageDegree = 7.6125`、`maxNodeDegree = 77`、`maxContainerDegree = 65`、`degLe2TotalCount = 0`。
+- **五域舆图地标反查主线、天机录「因果主线」分栏与健康总检/年鉴 KPI 升级**：
+  - `apps/web/src/atlas/{catalog.ts,Atlas.tsx,atlas.css,catalog.test.ts}` 新增 `entryStoryArcs` 与地标/人物详情「关联因果主线」区块及一键直跳图鉴因果主线；
+  - `apps/web/src/almanac/{gateway.ts,index.ts}` 与 `apps/web/src/stage/{Scrolls.tsx,Stage.tsx,scrolls.css,v3-1-stage.test.tsx}` 为主舞台「天机录」新增「因果主线」第三分页（活档幕次、阶段、摘要、代价警示与一键跳转，零 `——`、零密层、零 React 警告）；
+  - `scripts/world_health_check.mjs`、`scripts/export_v5_chronicle.mjs` 及对应单测新增 `b07NoB22Count`（`0 / 1,600`）与 `b11NoNpcCount`（`0 / 1,144`）双项实时指标与顶部状态卡（`528 KB`）。
+- **全套八大门禁六连冠字面 `0 Error / 0 Warning` ＋ 工程与测试实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`embeddedViaApi=262`，`21,514/21,514`，`31,541` 条星簇桥梁）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`Canon 0/0`、`G1–G6 6/6`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0` `21,338` 条全扫，`shortUnder230Count=0`、`shortUnder260Count=0`、`b07NoB22Count=0`、`b08NoB22Count=0`、`b11NoNpcCount=0`、`b23NoB20Count=0`、`lowDegCoreCount=0`、`degLe2TotalCount=0`）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对，`npc_core` max `0.8353`、`npc_archetype` max `0.8581`、全局 max `0.8800`）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,770` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web` / `pnpm chronicle:export`（`528 KB`）/ `@wuyu/web` **`21/21` 文件 · `149/149` 用例（`0` 警告）**/ 服务端核心 10 套件全绿。
+
+---
+
+## V5.4 全库 `24/24` 批次 `deg >= 3`、`80,923` 边与活世界全闭环交付事实（2026-12-26 · PR #13 已合入 `main` `6b544ba`）
 
 - **Wave-12/13 全库非人物 24 批甜腻/廉价免费/安全公园彻底清零（`580` 条 ＋ `24` 组改名 `130` 处全库横扫 ＋ `B18` `0.8802` 精确解耦）**：
   - 合入 `385` 条核心批（`B01–B11/B15/B18/B22–B24`）与 `195` 条扩展批（`B12/B13/B14/B16/B17/B19`）重铸词条，将全部「廉价免费/不收分文/笑眯眯/笑盈盈/暖心暖胃/一派祥和/绝不伤人/不伤筋骨」彻底转为工本价、以工抵资、药性毒副与真实试炼损伤（含重铸 `白石云阶七星试炼塔`、`建木试炼林`、`映波剑坪`、`素雪白玉浮岛药圃`、`司牧署护鹿冰脉敕` 等关键场景）；
