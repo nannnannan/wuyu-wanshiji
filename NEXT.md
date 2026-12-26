@@ -1,8 +1,28 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-26　**V5.6 全库 `>= 300` 字底线、`1,600/1,600` 城坊驻活人、`540/540` 秘境系活人与主舞台因果引信（Wave-15 `353` 条全库 `<300` 字底线清零 ＋ `REL-NEXUS-23/24` `974` 条边总关系破 `82,320` ＋ `arcs.json` & `crisis-pools` 6 处 V4 扫雷 ＋ 主舞台 `StageArcTrigger` 活档主线引信 & `lore:health` / 编年史三 KPI 升级 · PR #15）** 已在 `feat/v5-wave11-300floor-living-world` 完工并准备经 PR #15 合入 `main`（上游基线为 PR #14 `1698941`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-26　**V5.7 遗毒清零、`1,094` 条精修、`84,825` 边七大 100% 闭环、`PromptLens` 补齐六面板全双向跳转与 `vector-bridge.ts` 4.68× Wasm SIMD 加速（Wave-16/17 `1,094` 条 ＋ `REL-NEXUS-25..30` `2,505` 条边 ＋ `StoryTracePanel` 主线直跳 ＋ `3x3` 零溢出 SIMD 内核实测 `bridgeElapsedMs: 485s → 103.6s` · PR #16）** 已在 `feat/v5-wave12-relic-sweep-and-sect-quests` 完工并准备经 PR #16 合入 `main`（上游基线为 PR #15 `2284788`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.6 全库 `>= 300` 字底线、`82,320` 边全城坊/全秘境驻活人与主舞台因果引信交付事实（2026-12-26 · PR #15）
+## V5.7 遗毒全清、七大 100% 语义闭环、六面板双向跳转收官与 `4.68×` 向量引擎提速交付事实（2026-12-26 · PR #16）
+
+- **Wave-16/17 全库旧称与免费施舍重铸（`1,094` 条精写 ＋ `B24` 单对碰撞精确解耦）**：
+  - 合入 Wave-16（`513` 条）与 Wave-17（`581` 条）共 **`1,094` 条词条**，彻底清零全库 `24` 批中残留的 `微服/体恤/暖心/摇篮/贴心/照心镜` 旧称与软化描写，并清零 `B01–B06 / B08–B10 / B20 / B22–B24` 全部福利式 `免费` 描写为料本/工价/押金/利益互换；
+  - 精确修复 `event.xihuang.m2_adv_154` 单处 `C1` `proseDrifts`（`热茶锅` → `苦茶锅`）与 `rumor.xihuang.m4_b24_15_11` vs `m4_b24_09_06`（`0.8417`）`G8.2` 擦边撞车。
+- **七大新增 100% 语义图谱闭环（`REL-NEXUS-25..30` 共 `2,505` 条非容器因果边，总关系跃至 `84,825` 条）**：
+  - 一次性清零七大高频游玩闭环缺口：**`1,144/1,144` `B11` 宗门 100% 挂钩奇遇（`b11NoB22Count = 0`）**、**`1,600/1,600` `B24` 传闻 100% 系活人且系地标（`b24NoNpcCount = 0`、`b24NoPlaceCount = 0`）**、**`840/840` `B18` 阵法 100% 落址（`b18NoPlaceCount = 0`）**、**`1,020/1,020` `B17` 丹药 100% 锚定灵材（`b17NoRawCount = 0`）**、**`1,680/1,680` `B15` 功法 100% 归宗/归人（`b15NoSectOrNpcCount = 0`）**、**`1,000/1,000` `B19` 奇珍 100% 锚定持主（`b19NoHolderCount = 0`）**；
+  - 全图维持 `c1MoDrift = 0`、`averageDegree = 7.9399`、`maxNodeDegree = 77`、`maxContainerDegree = 66`、`degLe2TotalCount = 0`。
+- **`PromptLens` 六面板双向直跳收官、`world_health_check` / 编年史七 KPI 升级与 `vector-bridge.ts` `4.68×` 性能突破**：
+  - `apps/web/src/lens/{PromptLens.tsx,lens.css,lens.test.tsx}` 与 `apps/web/src/stage/Stage.tsx` 为 `StoryTracePanel` 补齐「前往图鉴主线」直跳按钮，至此 **入世帖 / 舆图 / 图鉴词条 / 年鉴日录与危机 / 天机录 / 提示词透视镜全六大界面 100% 打通至「五域图鉴 · 因果主线」**；
+  - `scripts/world_health_check.mjs`、`scripts/export_v5_chronicle.mjs` 及单测同步纳入上述七大闭环实时 KPI 与顶部计分卡（`529 KB`）；
+  - `apps/server/src/domain/lore/read/vector-bridge.ts` 落地按 `category` 连续排布 ＋ `576 KiB` L2 驻留面板 ＋ **`3x3` 零溢出内联 WebAssembly SIMD `f32x4` 微内核**（`tests/v24-vector-bridge.test.ts` 新增 `Case 7` 逐位等价校验，`7/7 PASS`），全库 `21,514 × 4,096` 实测 `buildVectorBridges` 从 **`~485s` 暴降至 `103.6s`（`4.68×` 实测提速！）**，`pnpm world:build` 同步自 `~9.5m` 压降至 **`3m 44.8s`**。
+- **全套八大门禁八连冠字面 `0 Error / 0 Warning` ＋ 工程与测试实测**：
+  - `pnpm world:build`（`3m 44.8s`，`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`21,514/21,514`，`31,120` 条星簇桥梁，`bridgeElapsedMs=103.6s`）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`totalErrors=0`、`totalWarns=0`、`Canon 0/0`、`G1–G6 6/6`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0` `21,338` 条全扫，全部十三项闭环 KPI 均为 `0` 缺口）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对零错零警，`rumor_lore 0.8397`、`npc_core 0.8353`、`formation_array 0.8800`）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`353` 模块 / `1,773` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web`（`8.66s`）/ `pnpm chronicle:export`（`529 KB`）/ `@wuyu/web` 全套与服务端 9 套件 `49/49`（`[V2-S2 parser] cold n=664 p95=0.155ms`）全绿。
+
+---
+
+## V5.6 全库 `>= 300` 字底线、`82,320` 边全城坊/全秘境驻活人与主舞台因果引信交付事实（2026-12-26 · PR #15 已合入 `main` `2284788`）
 
 - **Wave-15 全库 `>= 300` 字底线彻底达成（`353` 条跨 19 批精写扩实 ＋ `arcs.json` / `crisis-pools` 6 处扫雷）**：
   - 全量扩实全库最后 `351` 条 `<300` 字词条（`W15A/B/C` 各 12 批、`<= 10` 条/批，零注水、补齐物价/代价/因果勾连）并重铸最后 `2` 条严格软化残留（`formation.waihai.pebble_cove_tea_barter_array`、`rumor.xihuang.m3_b24_08_05`） → **全库 `21,252 / 21,252` 词条 100% 达成 `>= 300` 字（`shortUnder300Count = 0`）**；

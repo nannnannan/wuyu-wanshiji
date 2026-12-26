@@ -82,12 +82,27 @@ export function collectCorpusHealth(paths = {}) {
   const b08WithNpc = new Set();
   const b11Ids = new Set();
   const b11WithNpc = new Set();
+  const b11WithB22 = new Set();
+  const b15Ids = new Set();
+  const b15WithSectOrNpc = new Set();
+  const b17Ids = new Set();
+  const b17WithRaw = new Set();
+  const b18Ids = new Set();
+  const b18WithPlace = new Set();
+  const b19Ids = new Set();
+  const b19WithHolder = new Set();
   const b23Ids = new Set();
   const b23WithB20 = new Set();
+  const b24Ids = new Set();
+  const b24WithNpc = new Set();
+  const b24WithPlace = new Set();
   const batchByEntryId = new Map();
   const seenRels = new Set();
   const dedupedRelations = [];
   const CORE_THICK_BATCHES = new Set(['B01', 'B02', 'B04', 'B06', 'B09', 'B10', 'B24']);
+  const NPC_BATCHES = new Set(['B20', 'B21']);
+  const PLACE_BATCHES = new Set(['B07', 'B08', 'B11']);
+  const RAW_BATCHES = new Set(['B12', 'B13', 'B14']);
 
   for (const dir of dirs) {
     const bundlePath = join(packRoot, dir, 'bundle.json');
@@ -100,7 +115,12 @@ export function collectCorpusHealth(paths = {}) {
       if (code === 'B07') b07Ids.add(entry.id);
       if (code === 'B08') b08Ids.add(entry.id);
       if (code === 'B11') b11Ids.add(entry.id);
+      if (code === 'B15') b15Ids.add(entry.id);
+      if (code === 'B17') b17Ids.add(entry.id);
+      if (code === 'B18') b18Ids.add(entry.id);
+      if (code === 'B19') b19Ids.add(entry.id);
       if (code === 'B23') b23Ids.add(entry.id);
+      if (code === 'B24') b24Ids.add(entry.id);
       const coreLen = [...(entry.content_core ?? '')].length;
       if (coreLen < 230) {
         shortUnder230Count++;
@@ -127,36 +147,58 @@ export function collectCorpusHealth(paths = {}) {
 
   const degree = new Map();
   const bump = (id) => degree.set(id, (degree.get(id) ?? 0) + 1);
+  const trackPair = (aId, aBatch, bBatch) => {
+    if (aBatch === 'B07' && bBatch === 'B22') b07WithB22.add(aId);
+    if (aBatch === 'B07' && NPC_BATCHES.has(bBatch)) b07WithNpc.add(aId);
+    if (aBatch === 'B08' && bBatch === 'B22') b08WithB22.add(aId);
+    if (aBatch === 'B08' && NPC_BATCHES.has(bBatch)) b08WithNpc.add(aId);
+    if (aBatch === 'B11' && NPC_BATCHES.has(bBatch)) b11WithNpc.add(aId);
+    if (aBatch === 'B11' && bBatch === 'B22') b11WithB22.add(aId);
+    if (aBatch === 'B15' && (bBatch === 'B11' || NPC_BATCHES.has(bBatch))) b15WithSectOrNpc.add(aId);
+    if (aBatch === 'B17' && RAW_BATCHES.has(bBatch)) b17WithRaw.add(aId);
+    if (aBatch === 'B18' && PLACE_BATCHES.has(bBatch)) b18WithPlace.add(aId);
+    if (aBatch === 'B19' && (bBatch === 'B11' || bBatch === 'B22' || NPC_BATCHES.has(bBatch))) b19WithHolder.add(aId);
+    if (aBatch === 'B23' && bBatch === 'B20') b23WithB20.add(aId);
+    if (aBatch === 'B24' && NPC_BATCHES.has(bBatch)) b24WithNpc.add(aId);
+    if (aBatch === 'B24' && PLACE_BATCHES.has(bBatch)) b24WithPlace.add(aId);
+  };
   for (const rel of dedupedRelations) {
     bump(rel.src);
     if (rel.dst !== rel.src) bump(rel.dst);
     const srcBatch = batchByEntryId.get(rel.src);
     const dstBatch = batchByEntryId.get(rel.dst);
-    if (srcBatch === 'B07' && dstBatch === 'B22') b07WithB22.add(rel.src);
-    if (dstBatch === 'B07' && srcBatch === 'B22') b07WithB22.add(rel.dst);
-    if (srcBatch === 'B07' && (dstBatch === 'B20' || dstBatch === 'B21')) b07WithNpc.add(rel.src);
-    if (dstBatch === 'B07' && (srcBatch === 'B20' || srcBatch === 'B21')) b07WithNpc.add(rel.dst);
-    if (srcBatch === 'B08' && dstBatch === 'B22') b08WithB22.add(rel.src);
-    if (dstBatch === 'B08' && srcBatch === 'B22') b08WithB22.add(rel.dst);
-    if (srcBatch === 'B08' && (dstBatch === 'B20' || dstBatch === 'B21')) b08WithNpc.add(rel.src);
-    if (dstBatch === 'B08' && (srcBatch === 'B20' || srcBatch === 'B21')) b08WithNpc.add(rel.dst);
-    if (srcBatch === 'B11' && (dstBatch === 'B20' || dstBatch === 'B21')) b11WithNpc.add(rel.src);
-    if (dstBatch === 'B11' && (srcBatch === 'B20' || srcBatch === 'B21')) b11WithNpc.add(rel.dst);
-    if (srcBatch === 'B23' && dstBatch === 'B20') b23WithB20.add(rel.src);
-    if (dstBatch === 'B23' && srcBatch === 'B20') b23WithB20.add(rel.dst);
+    if (srcBatch && dstBatch) {
+      trackPair(rel.src, srcBatch, dstBatch);
+      trackPair(rel.dst, dstBatch, srcBatch);
+    }
   }
-  const b07NoB22Count = [...b07Ids].filter((id) => !b07WithB22.has(id)).length;
+  const missingCount = (ids, hit) => [...ids].filter((id) => !hit.has(id)).length;
+  const b07NoB22Count = missingCount(b07Ids, b07WithB22);
   const b07WithB22Count = b07Ids.size - b07NoB22Count;
-  const b07NoNpcCount = [...b07Ids].filter((id) => !b07WithNpc.has(id)).length;
+  const b07NoNpcCount = missingCount(b07Ids, b07WithNpc);
   const b07WithNpcCount = b07Ids.size - b07NoNpcCount;
-  const b08NoB22Count = [...b08Ids].filter((id) => !b08WithB22.has(id)).length;
+  const b08NoB22Count = missingCount(b08Ids, b08WithB22);
   const b08WithB22Count = b08Ids.size - b08NoB22Count;
-  const b08NoNpcCount = [...b08Ids].filter((id) => !b08WithNpc.has(id)).length;
+  const b08NoNpcCount = missingCount(b08Ids, b08WithNpc);
   const b08WithNpcCount = b08Ids.size - b08NoNpcCount;
-  const b11NoNpcCount = [...b11Ids].filter((id) => !b11WithNpc.has(id)).length;
+  const b11NoNpcCount = missingCount(b11Ids, b11WithNpc);
   const b11WithNpcCount = b11Ids.size - b11NoNpcCount;
-  const b23NoB20Count = [...b23Ids].filter((id) => !b23WithB20.has(id)).length;
+  const b11NoB22Count = missingCount(b11Ids, b11WithB22);
+  const b11WithB22Count = b11Ids.size - b11NoB22Count;
+  const b15NoSectOrNpcCount = missingCount(b15Ids, b15WithSectOrNpc);
+  const b15WithSectOrNpcCount = b15Ids.size - b15NoSectOrNpcCount;
+  const b17NoRawCount = missingCount(b17Ids, b17WithRaw);
+  const b17WithRawCount = b17Ids.size - b17NoRawCount;
+  const b18NoPlaceCount = missingCount(b18Ids, b18WithPlace);
+  const b18WithPlaceCount = b18Ids.size - b18NoPlaceCount;
+  const b19NoHolderCount = missingCount(b19Ids, b19WithHolder);
+  const b19WithHolderCount = b19Ids.size - b19NoHolderCount;
+  const b23NoB20Count = missingCount(b23Ids, b23WithB20);
   const b23WithB20Count = b23Ids.size - b23NoB20Count;
+  const b24NoNpcCount = missingCount(b24Ids, b24WithNpc);
+  const b24WithNpcCount = b24Ids.size - b24NoNpcCount;
+  const b24NoPlaceCount = missingCount(b24Ids, b24WithPlace);
+  const b24WithPlaceCount = b24Ids.size - b24NoPlaceCount;
 
   let lowDegCoreCount = 0;
   const lowDegCoreByBatch = {};
@@ -214,9 +256,28 @@ export function collectCorpusHealth(paths = {}) {
     b11Total: b11Ids.size,
     b11WithNpcCount,
     b11NoNpcCount,
+    b11WithB22Count,
+    b11NoB22Count,
+    b15Total: b15Ids.size,
+    b15WithSectOrNpcCount,
+    b15NoSectOrNpcCount,
+    b17Total: b17Ids.size,
+    b17WithRawCount,
+    b17NoRawCount,
+    b18Total: b18Ids.size,
+    b18WithPlaceCount,
+    b18NoPlaceCount,
+    b19Total: b19Ids.size,
+    b19WithHolderCount,
+    b19NoHolderCount,
     b23Total: b23Ids.size,
     b23WithB20Count,
     b23NoB20Count,
+    b24Total: b24Ids.size,
+    b24WithNpcCount,
+    b24NoNpcCount,
+    b24WithPlaceCount,
+    b24NoPlaceCount,
     lowDegCoreCount,
     lowDegCoreByBatch,
     degLe2TotalCount,
@@ -455,7 +516,14 @@ function formatTextReport(report) {
     `  B08 without B22 link: ${report.corpus.b08NoB22Count} / ${report.corpus.b08Total}`,
     `  B08 without B20/B21 NPC link: ${report.corpus.b08NoNpcCount} / ${report.corpus.b08Total}`,
     `  B11 without B20/B21 NPC link: ${report.corpus.b11NoNpcCount} / ${report.corpus.b11Total}`,
+    `  B11 without B22 link: ${report.corpus.b11NoB22Count} / ${report.corpus.b11Total}`,
+    `  B15 without B11/B20/B21 link: ${report.corpus.b15NoSectOrNpcCount} / ${report.corpus.b15Total}`,
+    `  B17 without B12/B13/B14 raw link: ${report.corpus.b17NoRawCount} / ${report.corpus.b17Total}`,
+    `  B18 without B07/B08/B11 place link: ${report.corpus.b18NoPlaceCount} / ${report.corpus.b18Total}`,
+    `  B19 without holder link: ${report.corpus.b19NoHolderCount} / ${report.corpus.b19Total}`,
     `  B23 without B20 link: ${report.corpus.b23NoB20Count} / ${report.corpus.b23Total}`,
+    `  B24 without B20/B21 NPC link: ${report.corpus.b24NoNpcCount} / ${report.corpus.b24Total}`,
+    `  B24 without B07/B08/B11 place link: ${report.corpus.b24NoPlaceCount} / ${report.corpus.b24Total}`,
     `  Low-degree core (B01/02/04/06/09/10/24 deg<=2): ${report.corpus.lowDegCoreCount}`,
     `  All-batch deg<=2 total: ${report.corpus.degLe2TotalCount}`,
     `  Story Arcs: ${report.corpus.storyArcCount} arcs (${report.corpus.storyArcActCount} acts, regions=${report.corpus.storyArcRegions.join(',')})`,

@@ -44,7 +44,17 @@ describe('V5.0 · Chronicle Static HTML Exporter', () => {
       expect(html).toContain('全库 &gt;=300 字底线');
       expect(html).toContain('1,600/1,600 城坊驻活人');
       expect(html).toContain('540/540 秘境系活人');
-      expect(html).toContain('1,144/1,144 宗门驻活人');
+      expect(html).toContain('1,144/1,144 宗门接奇遇');
+      expect(html).toContain('1,600/1,600 传闻系人景');
+      expect(html).toContain('840/840 阵法落景');
+      expect(html).toContain('1,680/1,680 功法有传承');
+      expect(html).toContain('b11WithB22Count');
+      expect(html).toContain('b15WithSectOrNpcCount');
+      expect(html).toContain('b17WithRawCount');
+      expect(html).toContain('b18WithPlaceCount');
+      expect(html).toContain('b19WithHolderCount');
+      expect(html).toContain('b24WithNpcCount');
+      expect(html).toContain('b24WithPlaceCount');
       expect(html).toContain('shortUnder300Count');
       expect(html).toContain('b07WithNpcCount');
       expect(html).toContain('b08WithNpcCount');

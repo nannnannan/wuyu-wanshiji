@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { ChevronDown, ClipboardCopy, Compass, EyeOff, Feather, RefreshCw, Search, ShieldCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, ClipboardCopy, Compass, EyeOff, Feather, RefreshCw, Search, ShieldCheck } from 'lucide-react';
 import { LENS_GROUPS, LensViewSchema, PACK_ROLES, PACKS, ROLE_SPECS, RoleTextSchema, type AgentRole,
   type Granularity, type LensBlock, type LensGroup, type LensStoryTrace, type LensView, type StoryArcPhase, type TreeNode } from '@wuyu/shared';
 import { request } from '../net/index.ts';
@@ -17,6 +17,8 @@ const matchNames:Record<string,string>={
 const granularityNames:Record<Granularity,string>={0:'未入',1:'名片',2:'简卡',3:'正文'};
 const colors:Record<LensGroup,string>={rules:'#315d56',pack:'#a77432',player:'#217f76',scene:'#50798d',lore:'#956044',history:'#67885f',
   state:'#8f6083',input:'#a14232',ending:'#4f5a8c',protected:'#7a746b'};
+const LENS_SECRET_RE=/(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?)/giu;
+const cleanTrace=(text:string)=>text.replace(/\u2014+/gu,'，').replace(LENS_SECRET_RE,'').replace(/\s+/gu,' ').trim();
 type Selection=LensGroup|'all';
 export function summarizeBlocks(blocks:LensBlock[]){
   const groups=new Map<LensGroup,number>();
@@ -36,7 +38,7 @@ function formatMatchTag(token:string):string{
   const prefix=token.split(':')[0]??token;
   return matchNames[prefix]??token;
 }
-function StoryTracePanel({trace}:{trace:LensStoryTrace}){
+function StoryTracePanel({trace,openArc}:{trace:LensStoryTrace;openArc?:((arcId:string)=>void)|undefined}){
   if(!trace.spines.length&&!trace.arcSources.length)return null;
   const placedCount=trace.arcSources.filter(s=>s.placed).length;
   return <details className="lens-story-trace" open>
@@ -50,10 +52,13 @@ function StoryTracePanel({trace}:{trace:LensStoryTrace}){
       {trace.spines.length>0&&<ul className="lens-trace-spines">
         {trace.spines.map(spine=><li key={spine.arcId}>
           <div className="lens-trace-head">
-            <strong>{spine.title}</strong>
+            <strong>{cleanTrace(spine.title)}</strong>
             <span className="lens-trace-stage">第 {spine.currentStage} 幕 · {phaseNames[spine.currentPhase]}</span>
+            {openArc&&<button type="button" className="quiet lens-trace-jump" onClick={()=>openArc(spine.arcId)}>
+              查看全貌<ChevronRight size={14}/>
+            </button>}
           </div>
-          <p className="lens-trace-act">{spine.currentActTitle}</p>
+          <p className="lens-trace-act">{cleanTrace(spine.currentActTitle)}</p>
           {spine.matchedBy.length>0&&<div className="lens-trace-tags">
             {[...new Set(spine.matchedBy.map(formatMatchTag))].map(label=><span key={label}>{label}</span>)}
           </div>}
@@ -62,7 +67,7 @@ function StoryTracePanel({trace}:{trace:LensStoryTrace}){
       {trace.arcSources.length>0&&<div className="lens-trace-sources" aria-label="主线牵引词条入窗情况">
         {trace.arcSources.map(src=><span key={src.id} className={src.placed?'lens-trace-chip placed':'lens-trace-chip'}
           title={src.id}>
-          <b>{src.title}</b>
+          <b>{cleanTrace(src.title)}</b>
           <i>{src.placed
             ?`已入窗 · ${src.slot ?? 'C'}槽${src.granularity!==undefined?' · '+granularityNames[src.granularity]:''}`
             :`未入窗 · ${src.reason ?? '未选中'}`}</i>
@@ -89,7 +94,7 @@ function Block({block:b,ordinal,search,initial,copy}:{block:LensBlock;ordinal:nu
     </div>}
   </li>;
 }
-export function LensBody({view}:{view:LensView}){
+export function LensBody({view,openArc}:{view:LensView;openArc?:((arcId:string)=>void)|undefined}){
   const [group,setGroup]=useState<Selection>('all');
   const [filter,setFilter]=useState('');
   const [all,setAll]=useState<boolean|null>(null);
@@ -147,7 +152,7 @@ export function LensBody({view}:{view:LensView}){
           <b>{PACKS[pack.id].title}</b> 启用 {pack.enabled} 项，{pack.variables.length} 项赋值或留空，{pack.omitted.length} 项略过。
           {!!pack.unresolved.length&&<p>未展开 {pack.unresolved.join('、')}</p>}
         </div>}
-        {storyTrace&&<StoryTracePanel trace={storyTrace}/>}
+        {storyTrace&&<StoryTracePanel trace={storyTrace} openArc={openArc}/>}
         {view.notice.map(n=><p className="lens-note" key={n}>{n}</p>)}
         <ol key={String(all)}>{shown.slice(0,limit).map(({block,ordinal},i)=><Block block={block} key={ordinal} ordinal={ordinal}
           search={q} initial={all??(i===0||block.group==='input')} copy={copy}/>)}</ol>
@@ -186,7 +191,10 @@ function RoleDrafts(){
   </div>;
 }
 
-export function PromptLens({saveId,head,path,focus,input,presets}:{saveId:string;head:string;path:TreeNode[];focus:string;input:string;presets:()=>void}){
+export function PromptLens({saveId,head,path,focus,input,presets,openArc}:{
+  saveId:string;head:string;path:TreeNode[];focus:string;input:string;presets:()=>void;
+  openArc?:((arcId:string)=>void)|undefined;
+}){
   const nodes=path.filter(n=>!n.hidden&&!n.edited&&n.role==='narrator');
   const [selected,select]=useState(focus||nodes.at(-1)?.id||'');
   const [tab,setTab]=useState<'view'|'preview'|'roles'>(selected?'view':'preview');
@@ -221,6 +229,6 @@ export function PromptLens({saveId,head,path,focus,input,presets}:{saveId:string
     {tab==='roles'?<RoleDrafts/>:error?<Failure message={error} retry={()=>refresh(n=>n+1)}/>:!view?<Busy>核对主笔消息</Busy>:
       !view.blocks.length?<div className="lens-empty"><EyeOff size={30}/><p>{view.notice.join(' ')}</p>
         <button className="secondary" onClick={()=>setTab('preview')}>预览下一回提示词</button></div>:
-        <LensBody key={tab+selected+version} view={view}/>}
+        <LensBody key={tab+selected+version} view={view} openArc={openArc}/>}
   </div>;
 }

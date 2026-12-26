@@ -4,6 +4,18 @@
 
 ---
 
+## [0.5.7] - 2026-12-26（V5.7 遗毒清零、`1,094` 条精修、`84,825` 边七大 100% 闭环、六面板直跳收官与 `vector-bridge` 4.68× Wasm SIMD 加速 · PR #16）
+
+### Wave-16/17 `1,094` 条清扫与 `84,825` 边七大 100% 语义闭环
+- 合入 Wave-16（`513` 条）与 Wave-17（`581` 条）共 `1,094` 条词条（清零全库 `微服/体恤/暖心/摇篮/贴心/照心镜` 及 `B01–B06/B08–B10/B20/B22–B24` 福利式 `免费`，并精确修复 `event.xihuang.m2_adv_154` 与 `rumor.xihuang.m4_b24_15_11`）及 `REL-NEXUS-25..30`（`2,505` 条非容器边，总关系达 **`84,825`** 条）。
+- 新增达成七大 100% 语义闭环：`B11→B22`、`B24→NPC`、`B24→Place`、`B18→Place`、`B17→Raw`、`B15→SectOrNpc`、`B19→Holder` 全部 **`0` 缺口**；全套八大门禁（含 `13,917,203` 对 4,096 维 `G8.2`）连续八连冠字面 **`0 Error / 0 Warning`**。
+
+### `PromptLens` 六面板双向直跳收官与 `vector-bridge.ts` `4.68×` Wasm SIMD 提速
+- `apps/web/src/lens/{PromptLens.tsx,lens.css,lens.test.tsx}` 与 `stage/Stage.tsx` 为 `StoryTracePanel` 新增「前往图鉴主线」直跳按钮，完成全六大 UI 面板向图鉴因果主线的 100% 跳转覆盖；`scripts/world_health_check.mjs` 与 `scripts/export_v5_chronicle.mjs` 纳入七大闭环实时指标（`529 KB`）。
+- `apps/server/src/domain/lore/read/vector-bridge.ts` 实现类别连续排布 ＋ `576 KiB` L2 面板 ＋ **`3x3` 零溢出内联 Wasm SIMD `f32x4` 微内核**（`tests/v24-vector-bridge.test.ts` 新增 `Case 7` 逐位等价验证），全库 `21,514 × 4,096` `buildVectorBridges` 耗时自 `~485s` 降至 **`103.6s`（`4.68×` 实测提速）**，`pnpm world:build` 同步提速至 **`3m 44.8s`**；前后端编译与全套测试全绿。
+
+---
+
 ## [0.5.6] - 2026-12-26（V5.6 全库 `>= 300` 字底线、`1,600/1,600` 城坊驻活人、`540/540` 秘境系活人与主舞台因果引信 · PR #15）
 
 ### Wave-15 全库 `>= 300` 字底线（`353` 条）与 `82,320` 边全城坊/全秘境驻活人

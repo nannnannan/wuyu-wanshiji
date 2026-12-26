@@ -239,7 +239,14 @@ export function exportChronicle(options = {}) {
   const b08CoveragePct = corpus.b08Total ? ((corpus.b08WithB22Count / corpus.b08Total) * 100).toFixed(1) : '100.0';
   const b08NpcCoveragePct = corpus.b08Total ? ((corpus.b08WithNpcCount / corpus.b08Total) * 100).toFixed(1) : '100.0';
   const b11CoveragePct = corpus.b11Total ? ((corpus.b11WithNpcCount / corpus.b11Total) * 100).toFixed(1) : '100.0';
+  const b11B22Pct = corpus.b11Total ? ((corpus.b11WithB22Count / corpus.b11Total) * 100).toFixed(1) : '100.0';
+  const b15CoveragePct = corpus.b15Total ? ((corpus.b15WithSectOrNpcCount / corpus.b15Total) * 100).toFixed(1) : '100.0';
+  const b17CoveragePct = corpus.b17Total ? ((corpus.b17WithRawCount / corpus.b17Total) * 100).toFixed(1) : '100.0';
+  const b18CoveragePct = corpus.b18Total ? ((corpus.b18WithPlaceCount / corpus.b18Total) * 100).toFixed(1) : '100.0';
+  const b19CoveragePct = corpus.b19Total ? ((corpus.b19WithHolderCount / corpus.b19Total) * 100).toFixed(1) : '100.0';
   const b23CoveragePct = corpus.b23Total ? ((corpus.b23WithB20Count / corpus.b23Total) * 100).toFixed(1) : '100.0';
+  const b24NpcPct = corpus.b24Total ? ((corpus.b24WithNpcCount / corpus.b24Total) * 100).toFixed(1) : '100.0';
+  const b24PlacePct = corpus.b24Total ? ((corpus.b24WithPlaceCount / corpus.b24Total) * 100).toFixed(1) : '100.0';
   const thinBatchCount = Object.keys(corpus.degLe2ByBatch ?? {}).length;
   const thickBatchCount = Math.max(0, 24 - thinBatchCount);
   const thickBadgeTitle = corpus.degLe2TotalCount === 0
@@ -325,8 +332,20 @@ export function exportChronicle(options = {}) {
     b08WithNpcCount: corpus.b08WithNpcCount,
     b11Total: corpus.b11Total,
     b11WithNpcCount: corpus.b11WithNpcCount,
+    b11WithB22Count: corpus.b11WithB22Count,
+    b15Total: corpus.b15Total,
+    b15WithSectOrNpcCount: corpus.b15WithSectOrNpcCount,
+    b17Total: corpus.b17Total,
+    b17WithRawCount: corpus.b17WithRawCount,
+    b18Total: corpus.b18Total,
+    b18WithPlaceCount: corpus.b18WithPlaceCount,
+    b19Total: corpus.b19Total,
+    b19WithHolderCount: corpus.b19WithHolderCount,
     b23Total: corpus.b23Total,
     b23WithB20Count: corpus.b23WithB20Count,
+    b24Total: corpus.b24Total,
+    b24WithNpcCount: corpus.b24WithNpcCount,
+    b24WithPlaceCount: corpus.b24WithPlaceCount,
     shortUnder230Count: corpus.shortUnder230Count,
     shortUnder260Count: corpus.shortUnder260Count,
     shortUnder300Count: corpus.shortUnder300Count,
@@ -419,7 +438,10 @@ th{color:var(--muted)}
     <div class="stat"><b>${corpus.shortUnder300Count} 条</b><span>全库 &gt;=300 字底线（&lt;300 字 ${corpus.shortUnder300Count} · &lt;260 字 ${corpus.shortUnder260Count} · &lt;230 字 ${corpus.shortUnder230Count}）</span></div>
     <div class="stat"><b>${corpus.b07WithNpcCount.toLocaleString('en-US')}/${corpus.b07Total.toLocaleString('en-US')} 城坊驻活人</b><span>B07 城坊驻活人 ${b07NpcCoveragePct}% · 接奇遇 ${corpus.b07WithB22Count}/${corpus.b07Total}（${b07CoveragePct}%）</span></div>
     <div class="stat"><b>${corpus.b08WithNpcCount.toLocaleString('en-US')}/${corpus.b08Total.toLocaleString('en-US')} 秘境系活人</b><span>B08 秘境系活人 ${b08NpcCoveragePct}% · 接奇遇 ${corpus.b08WithB22Count}/${corpus.b08Total}（${b08CoveragePct}%）</span></div>
-    <div class="stat"><b>${corpus.b11WithNpcCount.toLocaleString('en-US')}/${corpus.b11Total.toLocaleString('en-US')} 宗门驻活人</b><span>B11 宗门势力锚定 B20/B21 活态人物覆盖率（${b11CoveragePct}%）</span></div>
+    <div class="stat"><b>${corpus.b11WithB22Count.toLocaleString('en-US')}/${corpus.b11Total.toLocaleString('en-US')} 宗门接奇遇</b><span>B11 宗门接奇遇 ${b11B22Pct}% · 驻活人 ${corpus.b11WithNpcCount}/${corpus.b11Total}（${b11CoveragePct}%）</span></div>
+    <div class="stat"><b>${corpus.b24WithNpcCount.toLocaleString('en-US')}/${corpus.b24Total.toLocaleString('en-US')} 传闻系人景</b><span>B24 系活人 ${b24NpcPct}% · 系实景 ${corpus.b24WithPlaceCount}/${corpus.b24Total}（${b24PlacePct}%）</span></div>
+    <div class="stat"><b>${corpus.b18WithPlaceCount.toLocaleString('en-US')}/${corpus.b18Total.toLocaleString('en-US')} 阵法落景</b><span>B18 阵法落地实景 ${b18CoveragePct}% · 丹药溯灵材 ${corpus.b17WithRawCount}/${corpus.b17Total}（${b17CoveragePct}%）</span></div>
+    <div class="stat"><b>${corpus.b15WithSectOrNpcCount.toLocaleString('en-US')}/${corpus.b15Total.toLocaleString('en-US')} 功法有传承</b><span>B15 功法承传 ${b15CoveragePct}% · 符傀归属 ${corpus.b19WithHolderCount}/${corpus.b19Total}（${b19CoveragePct}%）</span></div>
     <div class="stat"><b>${b23CoveragePct}%</b><span>B23 劫潮锚定核心人物覆盖率（${corpus.b23WithB20Count}/${corpus.b23Total}）</span></div>
     <div class="stat"><b>${publicArcs.length} 条 · ${publicCrises.length} 场</b><span>四幕因果主干主线与危机池</span></div>
   </section>
