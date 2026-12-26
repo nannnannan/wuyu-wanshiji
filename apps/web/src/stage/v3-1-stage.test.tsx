@@ -8,6 +8,7 @@ import type { Turns } from '../turns/index.ts';
 import { Chronicle } from './Scrolls.tsx';
 import { Story } from './Story.tsx';
 import { Almanac } from './Almanac.tsx';
+import { StageArcTrigger } from './Stage.tsx';
 
 // Keep the actual page tree, replacing only the browser portal in the Node test environment.
 vi.mock('../ui/index.ts',async importOriginal=>{
@@ -120,4 +121,47 @@ it('renders the 因果主线 tab inside Chronicle with active spines, empty fall
   );
   expect(emptyHtml).toContain('当前分支尚未踏入任何因果主线');
   expect(emptyHtml).toContain('浏览五域图鉴 · 因果主线');
+
+  const noneTrigger = renderToStaticMarkup(
+    <StageArcTrigger archive={archive} onOpenArc={noop} initialStoryArcs={{ ...storyCatalog, activeSpines: [] }} />,
+  );
+  expect(noneTrigger).toBe('');
+
+  const multiCatalog: StoryArcCatalog = {
+    ...storyCatalog,
+    arcs: [
+      ...storyCatalog.arcs,
+      {
+        ...storyCatalog.arcs[0]!,
+        id: 'arc.xihuang.02_heat',
+        title: '胡杨古渠初起风声',
+        regions: ['xihuang'],
+      },
+    ],
+    activeSpines: [
+      {
+        arcId: 'arc.xihuang.02_heat',
+        title: '胡杨古渠初起风声',
+        scope: 'regional',
+        regions: ['xihuang'],
+        currentStage: 1,
+        currentPhase: 'rumor',
+        currentActTitle: '第一幕',
+        currentActSummary: '初起。',
+        stakes: '水契将变。',
+        matchedBy: ['region:xihuang'],
+      },
+      {
+        ...storyCatalog.activeSpines![0]!,
+        title: '幽月暗峰白旗夺魂与魂绫血路——secretHint:绝密',
+      },
+    ],
+  };
+  const liveTrigger = renderToStaticMarkup(
+    <StageArcTrigger archive={archive} onOpenArc={noop} initialStoryArcs={multiCatalog} />,
+  );
+  expect(liveTrigger).toContain('因果主线 2 线');
+  expect(liveTrigger).toContain('《幽月暗峰白旗夺魂与魂绫血路');
+  expect(liveTrigger).toContain('第 3/4 幕');
+  expect(liveTrigger).not.toMatch(/——|secretHint|content_secret|affinity_hidden/u);
 });
