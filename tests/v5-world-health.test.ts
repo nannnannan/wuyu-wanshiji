@@ -60,11 +60,16 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         relations: number;
         shortUnder230Count: number;
         shortUnder260Count: number;
+        shortUnder300Count: number;
         b07Total: number;
         b07WithB22Count: number;
         b07NoB22Count: number;
+        b07WithNpcCount: number;
+        b07NoNpcCount: number;
         b08Total: number;
         b08NoB22Count: number;
+        b08WithNpcCount: number;
+        b08NoNpcCount: number;
         b11Total: number;
         b11WithNpcCount: number;
         b11NoNpcCount: number;
@@ -100,10 +105,15 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.corpus.crisisAttributionRate).toBe(1);
     expect(typeof data.corpus.shortUnder230Count).toBe('number');
     expect(typeof data.corpus.shortUnder260Count).toBe('number');
+    expect(data.corpus.shortUnder300Count).toBe(0);
     expect(data.corpus.shortUnder260Count).toBeGreaterThanOrEqual(data.corpus.shortUnder230Count);
     expect(data.corpus.b07Total).toBe(1600);
     expect(data.corpus.b07NoB22Count).toBe(0);
+    expect(data.corpus.b07WithNpcCount).toBe(1600);
+    expect(data.corpus.b07NoNpcCount).toBe(0);
     expect(typeof data.corpus.b08NoB22Count).toBe('number');
+    expect(data.corpus.b08WithNpcCount).toBe(540);
+    expect(data.corpus.b08NoNpcCount).toBe(0);
     expect(data.corpus.b11Total).toBe(1144);
     expect(data.corpus.b11NoNpcCount).toBe(0);
     expect(data.corpus.b23Total).toBeGreaterThan(200);
@@ -117,7 +127,7 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
     expect(data.failErr).toMatchObject({ ok: false, totalErrors: 1, totalWarns: 0 });
   });
 
-  it('accurately counts short <230/<260 entries, unlinked B07/B08/B11/B23 entries, and low-degree total/core nodes on a synthetic fixture', () => {
+  it('accurately counts short <230/<260/<300 entries, unlinked B07/B08/B11/B23 entries, and low-degree total/core nodes on a synthetic fixture', () => {
     const tmp = mkdtempSync(join(tmpdir(), 'wuyu-health-'));
     try {
       const packRoot = join(tmp, 'lore-packs');
@@ -140,7 +150,7 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       writeFileSync(join(crisesDir, 'periodic.json'), JSON.stringify([{ id: 'p-1' }, { id: 'p-2' }]));
       writeFileSync(join(crisesDir, 'irregular.json'), JSON.stringify([]));
       writeFileSync(join(packRoot, 'B01_origins', 'bundle.json'), JSON.stringify({
-        entries: [{ id: 'origin.a', content_core: '厚'.repeat(260) }, { id: 'origin.b', content_core: '厚'.repeat(260) }],
+        entries: [{ id: 'origin.a', content_core: '厚'.repeat(310) }, { id: 'origin.b', content_core: '厚'.repeat(310) }],
         lore_relations: [
           { src: 'origin.a', dst: 'realm.a', rel: 'echo' },
           { src: 'origin.a', dst: 'adv.a', rel: 'echo' },
@@ -148,7 +158,7 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         ],
       }));
       writeFileSync(join(packRoot, 'B07_locations', 'bundle.json'), JSON.stringify({
-        entries: [{ id: 'loc.a', content_core: '城'.repeat(260) }, { id: 'loc.b', content_core: '城'.repeat(260) }],
+        entries: [{ id: 'loc.a', content_core: '城'.repeat(310) }, { id: 'loc.b', content_core: '城'.repeat(310) }],
         lore_relations: [{ src: 'loc.a', dst: 'adv.a', rel: 'anchors' }],
       }));
       writeFileSync(join(packRoot, 'B08_secret_realms', 'bundle.json'), JSON.stringify({
@@ -159,21 +169,21 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
         lore_relations: [{ src: 'realm.a', dst: 'adv.a', rel: 'anchors' }],
       }));
       writeFileSync(join(packRoot, 'B11_sects', 'bundle.json'), JSON.stringify({
-        entries: [{ id: 'sect.a', content_core: '宗'.repeat(260) }, { id: 'sect.b', content_core: '宗'.repeat(260) }],
+        entries: [{ id: 'sect.a', content_core: '宗'.repeat(310) }, { id: 'sect.b', content_core: '宗'.repeat(310) }],
         lore_relations: [{ src: 'sect.a', dst: 'npc.a', rel: 'hosts' }],
       }));
       writeFileSync(join(packRoot, 'B20_npc_core', 'bundle.json'), JSON.stringify({
-        entries: [{ id: 'npc.a', content_core: '人'.repeat(300) }],
+        entries: [{ id: 'npc.a', content_core: '人'.repeat(310) }],
         lore_relations: [],
       }));
       writeFileSync(join(packRoot, 'B22_event_adventure', 'bundle.json'), JSON.stringify({
-        entries: [{ id: 'adv.a', content_core: '长'.repeat(260) }],
+        entries: [{ id: 'adv.a', content_core: '长'.repeat(275) }],
         lore_relations: [],
       }));
       writeFileSync(join(packRoot, 'B23_event_tianmo', 'bundle.json'), JSON.stringify({
         entries: [
-          { id: 'macro.a', content_core: '潮'.repeat(260) },
-          { id: 'macro.b', content_core: '潮'.repeat(260) },
+          { id: 'macro.a', content_core: '潮'.repeat(310) },
+          { id: 'macro.b', content_core: '潮'.repeat(310) },
         ],
         lore_relations: [{ src: 'macro.a', dst: 'npc.a', rel: 'hinges_on' }],
       }));
@@ -199,11 +209,16 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       const parsed = JSON.parse(out.trim()) as {
         shortUnder230Count: number;
         shortUnder260Count: number;
+        shortUnder300Count: number;
         b07Total: number;
         b07WithB22Count: number;
         b07NoB22Count: number;
+        b07WithNpcCount: number;
+        b07NoNpcCount: number;
         b08Total: number;
         b08NoB22Count: number;
+        b08WithNpcCount: number;
+        b08NoNpcCount: number;
         b11Total: number;
         b11WithNpcCount: number;
         b11NoNpcCount: number;
@@ -219,11 +234,16 @@ describe('V5.1 · Unified Eight-Gate World Health CLI', () => {
       expect(parsed).toMatchObject({
         shortUnder230Count: 1,
         shortUnder260Count: 2,
+        shortUnder300Count: 3,
         b07Total: 2,
         b07WithB22Count: 1,
         b07NoB22Count: 1,
+        b07WithNpcCount: 0,
+        b07NoNpcCount: 2,
         b08Total: 2,
         b08NoB22Count: 1,
+        b08WithNpcCount: 0,
+        b08NoNpcCount: 2,
         b11Total: 2,
         b11WithNpcCount: 1,
         b11NoNpcCount: 1,

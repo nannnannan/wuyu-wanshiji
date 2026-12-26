@@ -70,12 +70,16 @@ export function collectCorpusHealth(paths = {}) {
   let relations = 0;
   let shortUnder230Count = 0;
   let shortUnder260Count = 0;
+  let shortUnder300Count = 0;
   const shortUnder230ByBatch = {};
   const shortUnder260ByBatch = {};
+  const shortUnder300ByBatch = {};
   const b07Ids = new Set();
   const b07WithB22 = new Set();
+  const b07WithNpc = new Set();
   const b08Ids = new Set();
   const b08WithB22 = new Set();
+  const b08WithNpc = new Set();
   const b11Ids = new Set();
   const b11WithNpc = new Set();
   const b23Ids = new Set();
@@ -106,6 +110,10 @@ export function collectCorpusHealth(paths = {}) {
         shortUnder260Count++;
         shortUnder260ByBatch[code] = (shortUnder260ByBatch[code] ?? 0) + 1;
       }
+      if (coreLen < 300) {
+        shortUnder300Count++;
+        shortUnder300ByBatch[code] = (shortUnder300ByBatch[code] ?? 0) + 1;
+      }
     }
     for (const rel of bundle.lore_relations ?? []) {
       if (!rel || typeof rel.src !== 'string' || typeof rel.dst !== 'string') continue;
@@ -126,8 +134,12 @@ export function collectCorpusHealth(paths = {}) {
     const dstBatch = batchByEntryId.get(rel.dst);
     if (srcBatch === 'B07' && dstBatch === 'B22') b07WithB22.add(rel.src);
     if (dstBatch === 'B07' && srcBatch === 'B22') b07WithB22.add(rel.dst);
+    if (srcBatch === 'B07' && (dstBatch === 'B20' || dstBatch === 'B21')) b07WithNpc.add(rel.src);
+    if (dstBatch === 'B07' && (srcBatch === 'B20' || srcBatch === 'B21')) b07WithNpc.add(rel.dst);
     if (srcBatch === 'B08' && dstBatch === 'B22') b08WithB22.add(rel.src);
     if (dstBatch === 'B08' && srcBatch === 'B22') b08WithB22.add(rel.dst);
+    if (srcBatch === 'B08' && (dstBatch === 'B20' || dstBatch === 'B21')) b08WithNpc.add(rel.src);
+    if (dstBatch === 'B08' && (srcBatch === 'B20' || srcBatch === 'B21')) b08WithNpc.add(rel.dst);
     if (srcBatch === 'B11' && (dstBatch === 'B20' || dstBatch === 'B21')) b11WithNpc.add(rel.src);
     if (dstBatch === 'B11' && (srcBatch === 'B20' || srcBatch === 'B21')) b11WithNpc.add(rel.dst);
     if (srcBatch === 'B23' && dstBatch === 'B20') b23WithB20.add(rel.src);
@@ -135,8 +147,12 @@ export function collectCorpusHealth(paths = {}) {
   }
   const b07NoB22Count = [...b07Ids].filter((id) => !b07WithB22.has(id)).length;
   const b07WithB22Count = b07Ids.size - b07NoB22Count;
+  const b07NoNpcCount = [...b07Ids].filter((id) => !b07WithNpc.has(id)).length;
+  const b07WithNpcCount = b07Ids.size - b07NoNpcCount;
   const b08NoB22Count = [...b08Ids].filter((id) => !b08WithB22.has(id)).length;
   const b08WithB22Count = b08Ids.size - b08NoB22Count;
+  const b08NoNpcCount = [...b08Ids].filter((id) => !b08WithNpc.has(id)).length;
+  const b08WithNpcCount = b08Ids.size - b08NoNpcCount;
   const b11NoNpcCount = [...b11Ids].filter((id) => !b11WithNpc.has(id)).length;
   const b11WithNpcCount = b11Ids.size - b11NoNpcCount;
   const b23NoB20Count = [...b23Ids].filter((id) => !b23WithB20.has(id)).length;
@@ -183,12 +199,18 @@ export function collectCorpusHealth(paths = {}) {
     shortUnder230ByBatch,
     shortUnder260Count,
     shortUnder260ByBatch,
+    shortUnder300Count,
+    shortUnder300ByBatch,
     b07Total: b07Ids.size,
     b07WithB22Count,
     b07NoB22Count,
+    b07WithNpcCount,
+    b07NoNpcCount,
     b08Total: b08Ids.size,
     b08WithB22Count,
     b08NoB22Count,
+    b08WithNpcCount,
+    b08NoNpcCount,
     b11Total: b11Ids.size,
     b11WithNpcCount,
     b11NoNpcCount,
@@ -427,8 +449,11 @@ function formatTextReport(report) {
     `  Lore Packs: ${report.corpus.packEntries} entries · ${report.corpus.relations} relations`,
     `  Short <230 chars: ${report.corpus.shortUnder230Count} entries`,
     `  Short <260 chars: ${report.corpus.shortUnder260Count} entries`,
+    `  Short <300 chars: ${report.corpus.shortUnder300Count} entries`,
     `  B07 without B22 link: ${report.corpus.b07NoB22Count} / ${report.corpus.b07Total}`,
+    `  B07 without B20/B21 NPC link: ${report.corpus.b07NoNpcCount} / ${report.corpus.b07Total}`,
     `  B08 without B22 link: ${report.corpus.b08NoB22Count} / ${report.corpus.b08Total}`,
+    `  B08 without B20/B21 NPC link: ${report.corpus.b08NoNpcCount} / ${report.corpus.b08Total}`,
     `  B11 without B20/B21 NPC link: ${report.corpus.b11NoNpcCount} / ${report.corpus.b11Total}`,
     `  B23 without B20 link: ${report.corpus.b23NoB20Count} / ${report.corpus.b23Total}`,
     `  Low-degree core (B01/02/04/06/09/10/24 deg<=2): ${report.corpus.lowDegCoreCount}`,

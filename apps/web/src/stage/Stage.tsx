@@ -1,15 +1,15 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { LibraryBig, Ellipsis, ScanText } from 'lucide-react';
-import { BookOpenText, BookMarked, CalendarDays, ChevronRight, Eye, Image as ImageIcon, Mail, Map as MapIcon,
+import { BookOpenText, BookMarked, CalendarDays, ChevronRight, Eye, GitBranch, Image as ImageIcon, Mail, Map as MapIcon,
   House, MoonStar, SlidersHorizontal, MountainSnow, NotebookPen, RefreshCw, ScrollText, Sprout, Sun, Type, UserRound, Wind } from 'lucide-react';
 import { realmLabel } from '@wuyu/shared';
-import type { OpeningOptionsResponse, SaveOpeningResponse, StateResponse } from '@wuyu/shared';
+import type { OpeningOptionsResponse, SaveOpeningResponse, StateResponse, StoryArcCatalog } from '@wuyu/shared';
 import { portrait, sceneArt } from '../art/index.ts';
 import { Brand, Busy, Failure, IconButton, Panel, Tools, dateName, placeName, regionName, remember, timeName,
   type Sound, type Tool } from '../ui/index.ts';
 import { useTurns } from '../turns/index.ts';
 import { useWorldEvents } from '../events/index.ts';
-import { stages, tension, useArchive, useRead } from '../almanac/index.ts';
+import { stages, summarizeAlmanacStorySpines, tension, useArchive, useRead } from '../almanac/index.ts';
 import { Presets } from '../presets/index.ts';
 import { Story } from './Story.tsx';
 import { Character, Chronicle, Inbox, Inspector } from './Scrolls.tsx';
@@ -264,6 +264,7 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
           {!!active?.length && <button className="current-danger" onClick={()=>navigate('crises')}>
             <Wind size={17}/>五域 {active.length} 件{threat!=='quiet' && ' · 当地'+stages[threat]}<ChevronRight size={15}/>
           </button>}
+          <StageArcTrigger archive={archive} onOpenArc={arcId=>navigate('codex',arcId,{codexTab:'arcs'})}/>
         </div>
         <button className="season-control" onClick={()=>navigate('season')} aria-label={next}>
           <Sundial clock={clock} small/>
@@ -307,4 +308,29 @@ export function Stage({saveId,options,opening,show,home,publish,sound,modelReady
     </Panel>}
     {overlay==='type' && <ReadingOptions settings={reading} close={close}/>}
   </main>;
+}
+
+export function StageArcTrigger({
+  archive,
+  onOpenArc,
+  initialStoryArcs,
+}: {
+  archive: ReturnType<typeof useArchive>;
+  onOpenArc: (arcId: string) => void;
+  initialStoryArcs?: StoryArcCatalog | undefined;
+}) {
+  const arcsRead = useRead(
+    initialStoryArcs || !archive.api?.storyArcs ? '' : archive.key,
+    (signal) => archive.api.storyArcs(signal),
+  );
+  const spines = summarizeAlmanacStorySpines(initialStoryArcs ?? arcsRead.data);
+  if (!spines.length) return null;
+  const hot = [...spines].sort((a, b) => b.currentStage - a.currentStage)[0]!;
+  return (
+    <button type="button" className="current-arc" onClick={() => onOpenArc(hot.arcId)}>
+      <GitBranch size={16} />
+      <span>因果主线 {spines.length} 线 · 《{hot.title}》第 {hot.currentStage}/{hot.totalActs} 幕</span>
+      <ChevronRight size={15} />
+    </button>
+  );
 }

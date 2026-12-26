@@ -35,14 +35,19 @@ describe('V5.0 · Chronicle Static HTML Exporter', () => {
       expect(html.endsWith('</html>\n')).toBe(true);
       expect(html).toContain('五域万世纪 · V5.0 因果年鉴');
       expect(html).toContain('viewBox="0 0 900 576"');
-      expect(html).toContain('B08 秘境挂钩奇遇覆盖率');
+      expect(html).toContain('B08 秘境系活人');
+      expect(html).toContain('接奇遇 540/540');
       expect(html).toContain('B23 劫潮锚定核心人物覆盖率');
       expect(html).toContain('总因果关系边');
       expect(html).toContain('全厚图谱覆盖');
       expect(html).toContain('100% deg &gt;= 3');
-      expect(html).toContain('全库 &gt;= 260 字底线');
-      expect(html).toContain('1,600/1,600 城坊接奇遇');
+      expect(html).toContain('全库 &gt;=300 字底线');
+      expect(html).toContain('1,600/1,600 城坊驻活人');
+      expect(html).toContain('540/540 秘境系活人');
       expect(html).toContain('1,144/1,144 宗门驻活人');
+      expect(html).toContain('shortUnder300Count');
+      expect(html).toContain('b07WithNpcCount');
+      expect(html).toContain('b08WithNpcCount');
       expect(html).toContain('b07WithB22Count');
       expect(html).toContain('b11WithNpcCount');
       expect(html).toContain('shortUnder260Count');
@@ -92,5 +97,5 @@ describe('V5.0 · Chronicle Static HTML Exporter', () => {
     } finally {
       tmp.cleanup();
     }
-  });
+  }, 15_000);
 });

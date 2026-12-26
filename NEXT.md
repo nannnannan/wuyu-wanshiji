@@ -1,8 +1,28 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-26　**V5.5 活人角色大清洗与城坊/宗门全闭环（Wave-14 `262` 名 `B20/B21` 角色深度去温情重铸 ＋ `REL-NEXUS-21/22` `423` 条边总关系破 `81,346` 达成 `B07→B22` `1,600/1,600` 100% 城坊接奇遇与 `B11→NPC` `1,144/1,144` 100% 宗门驻活人 ＋ 五域舆图地标反查主线 & 主舞台天机录因果主线分栏 & `lore:health` / 编年史双 KPI 升级 · PR #14）** 已在 `feat/v5-wave10-living-cast-and-sects` 完工并准备经 PR #14 合入 `main`（上游基线为 PR #13 `6b544ba`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
+> 2026-12-26　**V5.6 全库 `>= 300` 字底线、`1,600/1,600` 城坊驻活人、`540/540` 秘境系活人与主舞台因果引信（Wave-15 `353` 条全库 `<300` 字底线清零 ＋ `REL-NEXUS-23/24` `974` 条边总关系破 `82,320` ＋ `arcs.json` & `crisis-pools` 6 处 V4 扫雷 ＋ 主舞台 `StageArcTrigger` 活档主线引信 & `lore:health` / 编年史三 KPI 升级 · PR #15）** 已在 `feat/v5-wave11-300floor-living-world` 完工并准备经 PR #15 合入 `main`（上游基线为 PR #14 `1698941`）。真实付费 LLM 对局、真机交互与本地物理机验收仍保留待驾驶员亲自确认（`driver-accepted: pending`）。
 
-## V5.5 活人角色大清洗、城坊/宗门 100% 闭环与舆图/天机录主线联动交付事实（2026-12-26 · PR #14）
+## V5.6 全库 `>= 300` 字底线、`82,320` 边全城坊/全秘境驻活人与主舞台因果引信交付事实（2026-12-26 · PR #15）
+
+- **Wave-15 全库 `>= 300` 字底线彻底达成（`353` 条跨 19 批精写扩实 ＋ `arcs.json` / `crisis-pools` 6 处扫雷）**：
+  - 全量扩实全库最后 `351` 条 `<300` 字词条（`W15A/B/C` 各 12 批、`<= 10` 条/批，零注水、补齐物价/代价/因果勾连）并重铸最后 `2` 条严格软化残留（`formation.waihai.pebble_cove_tea_barter_array`、`rumor.xihuang.m3_b24_08_05`） → **全库 `21,252 / 21,252` 词条 100% 达成 `>= 300` 字（`shortUnder300Count = 0`）**；
+  - 同步清理 `content/story-arcs/arcs.json`（`照心镜湖外岸` → `幽冥业镜湖外岸`）与 `content/crisis-pools/{periodic,irregular}.json` 全量 `5` 处福利式 `免费` 描写为料本/工账/港税公摊/铜钱茶资。
+- **Wave-10 城坊与秘境双 100% 驻活人闭环（`REL-NEXUS-23/24` 共 `974` 条非容器因果边，总关系跃至 `82,320` 条）**：
+  - `REL-NEXUS-23`（`574` 边）：清零最后 `574` 座无活人连接的 `B07` 城坊 → **`1,600 / 1,600` 城坊 100% 驻活人（`b07NoNpcCount = 0`）**；
+  - `REL-NEXUS-24`（`400` 边）：清零最后 `400` 座无活人关联的 `B08` 秘境 → **`540 / 540` 秘境 100% 系活人（`b08NoNpcCount = 0`）**；
+  - 全图维持 `c1MoDrift = 0`、`averageDegree = 7.7042`、`maxNodeDegree = 77`、`maxContainerDegree = 65`、`degLe2TotalCount = 0`。
+- **主舞台侧栏 `StageArcTrigger` 活档主线引信与 `lore:health` / 编年史三 KPI 升级**：
+  - `apps/web/src/stage/{Stage.tsx,stage.css,v3-1-stage.test.tsx}` 在 `scene-signature` 新增 `StageArcTrigger` 活档因果主线态势条（未入局零占位，入局后展示条数与最热主线幕次并一键直跳 `codex` `arcs` 页，零 `——`、零密层、零 React 警告）；
+  - `scripts/world_health_check.mjs`、`scripts/export_v5_chronicle.mjs` 及对应单测补齐 `shortUnder300Count`（`0`）、`b07NoNpcCount`（`0 / 1,600`）、`b08NoNpcCount`（`0 / 540`）实时指标与顶部状态卡。
+- **全套八大门禁七连冠字面 `0 Error / 0 Warning` ＋ 工程与测试实测**：
+  - `pnpm world:build`（`warnings: []`）＋ 4,096 维增量 `Qwen/Qwen3-Embedding-8B`（`embeddedViaApi=353`，`21,514/21,514`，`31,537` 条星簇桥梁）；
+  - `pnpm lore:health -- --quick --json`：`ok: true`（`Canon 0/0`、`G1–G6 6/6`、`G7 PASS`、`G8.1/G8.3 0/0`、`C1–C6 0/0`、`V4 Quality 0/0` `21,338` 条全扫，`shortUnder230Count=0`、`shortUnder260Count=0`、`shortUnder300Count=0`、`b07NoB22Count=0`、`b07NoNpcCount=0`、`b08NoB22Count=0`、`b08NoNpcCount=0`、`b11NoNpcCount=0`、`b23NoB20Count=0`、`degLe2TotalCount=0`）；
+  - **完整 4,096 维 `validate_vector_rerank_g8.mjs --all --milestone M4 --strict`**：**`G8.1 0/0`、`G8.2 0/0`（`13,917,203` 对余弦比对零错零警）、`G8.3 0/0`**；
+  - `pnpm run typecheck` / `pnpm --filter @wuyu/web typecheck` / `pnpm run lint:deps`（`352` 模块 / `1,771` 依赖 / `0` 违规）/ `WUYU_ISOLATED_BUILD=1 pnpm build:web` / `pnpm chronicle:export`（`528 KB`）/ `@wuyu/web` **`21/21` 文件 · `150/150` 用例（`0` 警告）**/ 服务端核心套件全绿。
+
+---
+
+## V5.5 活人角色大清洗、城坊/宗门 100% 闭环与舆图/天机录主线联动交付事实（2026-12-26 · PR #14 已合入 `main` `1698941`）
 
 - **Wave-14 `B20/B21` 人物库深度去温情化重铸（`262` 名活态人物：`119` 名 `B20` 核心人物 ＋ `143` 名 `B21` 原型人物）**：
   - 严格按 `AGENTS.md` 纯血 `tavern-cards` 六组件（`B20` `<= 4` 人/批，`featureChars <= 385`）与 `npc.md` 五大模块（`B21` `<= 8` 人/批，`content_core <= 1,500` 字）精修 `262` 名角色，全清残余温情软化、免费施舍、安全公园与正魔和稀泥表达，并修正 `npc.nanman.m0w4_liao_zhichun` 跨词 `地品` 正则误撞；

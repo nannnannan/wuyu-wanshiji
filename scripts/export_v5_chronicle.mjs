@@ -235,7 +235,9 @@ export function exportChronicle(options = {}) {
   const totalAllEntries = totalCanonEntries + lorePackCount;
   const totalRelations = corpus.relations;
   const b07CoveragePct = corpus.b07Total ? ((corpus.b07WithB22Count / corpus.b07Total) * 100).toFixed(1) : '100.0';
+  const b07NpcCoveragePct = corpus.b07Total ? ((corpus.b07WithNpcCount / corpus.b07Total) * 100).toFixed(1) : '100.0';
   const b08CoveragePct = corpus.b08Total ? ((corpus.b08WithB22Count / corpus.b08Total) * 100).toFixed(1) : '100.0';
+  const b08NpcCoveragePct = corpus.b08Total ? ((corpus.b08WithNpcCount / corpus.b08Total) * 100).toFixed(1) : '100.0';
   const b11CoveragePct = corpus.b11Total ? ((corpus.b11WithNpcCount / corpus.b11Total) * 100).toFixed(1) : '100.0';
   const b23CoveragePct = corpus.b23Total ? ((corpus.b23WithB20Count / corpus.b23Total) * 100).toFixed(1) : '100.0';
   const thinBatchCount = Object.keys(corpus.degLe2ByBatch ?? {}).length;
@@ -317,14 +319,17 @@ export function exportChronicle(options = {}) {
     relations: totalRelations,
     b07Total: corpus.b07Total,
     b07WithB22Count: corpus.b07WithB22Count,
+    b07WithNpcCount: corpus.b07WithNpcCount,
     b08Total: corpus.b08Total,
     b08WithB22Count: corpus.b08WithB22Count,
+    b08WithNpcCount: corpus.b08WithNpcCount,
     b11Total: corpus.b11Total,
     b11WithNpcCount: corpus.b11WithNpcCount,
     b23Total: corpus.b23Total,
     b23WithB20Count: corpus.b23WithB20Count,
     shortUnder230Count: corpus.shortUnder230Count,
     shortUnder260Count: corpus.shortUnder260Count,
+    shortUnder300Count: corpus.shortUnder300Count,
     degLe2TotalCount: corpus.degLe2TotalCount,
   });
 
@@ -411,10 +416,10 @@ th{color:var(--muted)}
     <div class="stat"><b>${totalAllEntries.toLocaleString('en-US')} 条</b><span>全库总词条（正典 ${totalCanonEntries} 篇 · ${totalCanonWords.toLocaleString('en-US')} 字 · 扩展 ${lorePackCount.toLocaleString('en-US')} 条 · 槽位 ${boundSlots}/${totalSlots}）</span></div>
     <div class="stat"><b>${totalRelations.toLocaleString('en-US')} 条</b><span>总因果关系边（含全批互联图谱）</span></div>
     <div class="stat"><b>${escapeHtml(thickBadgeTitle)}</b><span>全厚图谱覆盖（全库 deg&lt;=2 节点 ${corpus.degLe2TotalCount} 个）</span></div>
-    <div class="stat"><b>${corpus.shortUnder260Count} 条</b><span>全库 &gt;= 260 字底线（&lt;260 字短词条 ${corpus.shortUnder260Count} · &lt;230 字 ${corpus.shortUnder230Count}）</span></div>
-    <div class="stat"><b>${corpus.b07WithB22Count.toLocaleString('en-US')}/${corpus.b07Total.toLocaleString('en-US')} 城坊接奇遇</b><span>B07 城坊地标挂钩 B22 奇遇覆盖率（${b07CoveragePct}%）</span></div>
+    <div class="stat"><b>${corpus.shortUnder300Count} 条</b><span>全库 &gt;=300 字底线（&lt;300 字 ${corpus.shortUnder300Count} · &lt;260 字 ${corpus.shortUnder260Count} · &lt;230 字 ${corpus.shortUnder230Count}）</span></div>
+    <div class="stat"><b>${corpus.b07WithNpcCount.toLocaleString('en-US')}/${corpus.b07Total.toLocaleString('en-US')} 城坊驻活人</b><span>B07 城坊驻活人 ${b07NpcCoveragePct}% · 接奇遇 ${corpus.b07WithB22Count}/${corpus.b07Total}（${b07CoveragePct}%）</span></div>
+    <div class="stat"><b>${corpus.b08WithNpcCount.toLocaleString('en-US')}/${corpus.b08Total.toLocaleString('en-US')} 秘境系活人</b><span>B08 秘境系活人 ${b08NpcCoveragePct}% · 接奇遇 ${corpus.b08WithB22Count}/${corpus.b08Total}（${b08CoveragePct}%）</span></div>
     <div class="stat"><b>${corpus.b11WithNpcCount.toLocaleString('en-US')}/${corpus.b11Total.toLocaleString('en-US')} 宗门驻活人</b><span>B11 宗门势力锚定 B20/B21 活态人物覆盖率（${b11CoveragePct}%）</span></div>
-    <div class="stat"><b>${b08CoveragePct}%</b><span>B08 秘境挂钩奇遇覆盖率（${corpus.b08WithB22Count}/${corpus.b08Total}）</span></div>
     <div class="stat"><b>${b23CoveragePct}%</b><span>B23 劫潮锚定核心人物覆盖率（${corpus.b23WithB20Count}/${corpus.b23Total}）</span></div>
     <div class="stat"><b>${publicArcs.length} 条 · ${publicCrises.length} 场</b><span>四幕因果主干主线与危机池</span></div>
   </section>
