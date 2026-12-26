@@ -1,16 +1,79 @@
-import { useState, type FormEvent } from 'react';
-import { Check, ChevronRight, Compass, Feather, Search, Wind } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, ChevronRight, Compass, Feather, GitBranch, Search, Wind } from 'lucide-react';
 import { realmLabel, REALM_MAJORS, RegionSchema, type CrisisPool, type CrisisStage,
-  type PublicCrisisTemplate, type RealmStage, type Region, type SaveCrisis } from '@wuyu/shared';
+  type PublicCrisisTemplate, type RealmStage, type Region, type SaveCrisis, type StoryArcCatalog } from '@wuyu/shared';
 import { failureText, regionName } from '../ui/index.ts';
-import { crisisPatch, filterCatalog, nextStages, poolNames, pools, poolState, stages, timeline } from './crisis.ts';
+import { crisisPatch, filterCatalog, findArcsForCrisis, nextStages, poolNames, pools, poolState, stages, timeline } from './crisis.ts';
+import { readAlmanacStoryArcs } from './gateway.ts';
 import { Links } from './Links.tsx';
 import { Empty, ReadNotice, Split, type EditGuard } from './Workbench.tsx';
 import type { Archive } from './useArchive.ts';
 
 type Target = {template?:string; instance?:string};
-type Props = {archive:Archive;guard:EditGuard; target:Target; go:(page:'active'|'history'|'catalog'|'config',target?:Target)=>void};
+type Props = {
+  archive: Archive;
+  guard: EditGuard;
+  target: Target;
+  go: (page:'active'|'history'|'catalog'|'config',target?:Target)=>void;
+  openArc?: ((arcId?: string) => void) | undefined;
+  initialArcCatalog?: StoryArcCatalog | undefined;
+};
 const locations = (c:SaveCrisis|PublicCrisisTemplate)=>c.regions.map(regionName).join('、');
+
+function useCrisisArcCatalog(archive: Archive, initialArcCatalog?: StoryArcCatalog) {
+  const [catalog, setCatalog] = useState<StoryArcCatalog | undefined>(initialArcCatalog);
+  useEffect(() => {
+    if (initialArcCatalog) { setCatalog(initialArcCatalog); return; }
+    if (!archive.saveId) { setCatalog(undefined); return; }
+    const ctrl = new AbortController();
+    void readAlmanacStoryArcs(archive.saveId, ctrl.signal)
+      .then((loaded) => { if (!ctrl.signal.aborted) setCatalog(loaded); })
+      .catch(() => { /* Offline crisis view degrades gracefully without story-arc badges. */ });
+    return () => ctrl.abort();
+  }, [archive.head, archive.saveId, initialArcCatalog]);
+  return catalog;
+}
+
+function CrisisArcBadges({
+  templateId,
+  arcCatalog,
+  guard,
+  openArc,
+}: {
+  templateId: string;
+  arcCatalog: StoryArcCatalog | undefined;
+  guard: EditGuard;
+  openArc?: ((arcId?: string) => void) | undefined;
+}) {
+  const linked = findArcsForCrisis(arcCatalog, templateId);
+  if (!linked.length) return null;
+  return (
+    <div className="crisis-arc-badges" aria-label="归属因果主线">
+      {linked.map((item) => {
+        const label = item.isActive ? `当前第 ${item.currentStage}/${item.totalActs} 幕` : `${item.totalActs} 幕主线`;
+        return openArc ? (
+          <button
+            type="button"
+            key={item.arcId}
+            className="crisis-arc-link"
+            onClick={() => { if (guard.leave()) openArc(item.arcId); }}
+          >
+            <GitBranch size={14} />
+            <span>归属因果主线：《{item.title}》</span>
+            <em>{label}</em>
+            <ChevronRight size={14} />
+          </button>
+        ) : (
+          <span key={item.arcId} className="crisis-arc-link static">
+            <GitBranch size={14} />
+            <span>归属因果主线：《{item.title}》</span>
+            <em>{label}</em>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 function PoolPick({value,choose}: {value:CrisisPool|'';choose:(next:CrisisPool|'')=>void}) {
   return <div role="group" aria-label="筛选危机池" className="folio-picks">
@@ -64,8 +127,8 @@ function ResponseForm({item,archive,guard,go}:Props & {item:SaveCrisis}) {
   </form>;
 }
 
-function Case({item,...props}:Props & {item:SaveCrisis}) {
-  const {archive,go,guard}=props;
+function Case({item,arcCatalog,...props}:Props & {item:SaveCrisis;arcCatalog:StoryArcCatalog|undefined}) {
+  const {archive,go,guard,openArc}=props;
   const template=archive.catalog.data?.find(t=>t.id===item.templateId);
   const active=nextStages[item.stage].length>0;
   return <article className="folio-form case-file" data-stage={item.stage}>
@@ -73,6 +136,7 @@ function Case({item,...props}:Props & {item:SaveCrisis}) {
       <small>{poolNames[item.poolType]}危机 · {locations(item)} · {item.category}</small>
       <h3><span>{stages[item.stage]}</span>{item.title}</h3>
       <blockquote>{item.publicText}</blockquote>
+      <CrisisArcBadges templateId={item.templateId} arcCatalog={arcCatalog} guard={guard} openArc={openArc}/>
       {template ? <Links template={template}/> : archive.catalog.error ? <ReadNotice source={archive.catalog}/> :
         <p>{archive.catalog.loading?'正在查阅图鉴…':'图鉴已无此条，沿用存档原卷。'}</p>}
     </header>
@@ -91,8 +155,9 @@ function Case({item,...props}:Props & {item:SaveCrisis}) {
 }
 
 export function Cases({history,...props}:Props & {history:boolean}) {
-  const {archive,guard,go,target}=props;
+  const {archive,guard,go,target,initialArcCatalog}=props;
   const {active,config,history:past}=archive.crises.data!;
+  const arcCatalog=useCrisisArcCatalog(archive,initialArcCatalog);
   const [pool,setPool]=useState<CrisisPool|''>('');
   const [selected,select]=useState(target.instance??'');
   const [detail,show]=useState(!!target.instance);
@@ -111,23 +176,26 @@ export function Cases({history,...props}:Props & {history:boolean}) {
       return <span key={p}>{poolNames[p]} · {s.count} / {s.limit}{!s.enabled && ' 已关'}</span>;
     })}</div>}
     <div className="folio-list">
-      {list.map(c=><button key={c.id} aria-pressed={current?.id===c.id} onClick={()=>{
-        if(c.id!==current?.id && !guard.leave()) return;
-        select(c.id);show(true);archive.notify(undefined);
-      }}>
-        <small>{poolNames[c.poolType]} · {locations(c)}</small>
-        <strong>{c.title}</strong>
-        <small><b>{stages[c.stage]}</b> · 第 {c.startYear} 年起</small><ChevronRight size={16}/>
-      </button>)}
+      {list.map(c=>{
+        const arcHit=findArcsForCrisis(arcCatalog,c.templateId)[0];
+        return <button key={c.id} aria-pressed={current?.id===c.id} onClick={()=>{
+          if(c.id!==current?.id && !guard.leave()) return;
+          select(c.id);show(true);archive.notify(undefined);
+        }}>
+          <small>{poolNames[c.poolType]} · {locations(c)}</small>
+          <strong>{c.title}</strong>
+          <small><b>{stages[c.stage]}</b> · 第 {c.startYear} 年起{arcHit?` · ${arcHit.title}`:''}</small><ChevronRight size={16}/>
+        </button>;
+      })}
       {!list.length && <div className="compact-empty">{none}</div>}
     </div>
     {!history && list.length>0 && <button className="secondary" onClick={()=>{if(guard.leave())go('config');}}>抽签试手气</button>}
   </>}>
-    {current?<Case {...props} key={pool+current.id} item={current}/>:none}
+    {current?<Case {...props} key={pool+current.id} item={current} arcCatalog={arcCatalog}/>:none}
   </Split>;
 }
 
-function Template({c,archive,go}:Props & {c:PublicCrisisTemplate}) {
+function Template({c,archive,go,guard,openArc,arcCatalog}:Props & {c:PublicCrisisTemplate;arcCatalog:StoryArcCatalog|undefined}) {
   const state=archive.crises.data;
   const active=state?.active.find(i=>i.templateId===c.id);
   const until=state?.cooldowns.find(t=>t.templateId===c.id)?.untilYear;
@@ -138,6 +206,7 @@ function Template({c,archive,go}:Props & {c:PublicCrisisTemplate}) {
       <p>{realmLabel(c.minRealm)} 至 {realmLabel(c.maxRealm)}
         {until && ' · 第 '+until+' 年起可再遇'}</p>
       {active && <button className="quiet" onClick={()=>go('active',{instance:active.id})}>查看当前进展<ChevronRight size={16}/></button>}
+      <CrisisArcBadges templateId={c.id} arcCatalog={arcCatalog} guard={guard} openArc={openArc}/>
       <Links template={c}/>
     </header>
     <section className="case-log">
@@ -155,7 +224,8 @@ function Template({c,archive,go}:Props & {c:PublicCrisisTemplate}) {
 }
 
 export function Catalog(props:Props) {
-  const {target,archive}=props;
+  const {target,archive,initialArcCatalog}=props;
+  const arcCatalog=useCrisisArcCatalog(archive,initialArcCatalog);
   const [pool,setPool]=useState<CrisisPool|''>('');
   const [query,setQuery]=useState('');
   const [area,setArea]=useState<Region|''>('');
@@ -180,12 +250,15 @@ export function Catalog(props:Props) {
     </div>
     <small className="folio-note" role="status">共 {rows.length} 条 · {area && area!=='global'?'含全域危机':'公开图鉴'}</small>
     <div className="folio-list">
-      {rows.map(c=><button key={c.id} aria-pressed={current?.id===c.id} onClick={()=>{select(c.id);show(true);}}>
-        <small>{poolNames[c.poolType]} · {locations(c)}</small><strong>{c.title}</strong><ChevronRight size={16}/>
-      </button>)}
+      {rows.map(c=>{
+        const arcHit=findArcsForCrisis(arcCatalog,c.id)[0];
+        return <button key={c.id} aria-pressed={current?.id===c.id} onClick={()=>{select(c.id);show(true);}}>
+          <small>{poolNames[c.poolType]} · {locations(c)}{arcHit?` · ${arcHit.title}`:''}</small><strong>{c.title}</strong><ChevronRight size={16}/>
+        </button>;
+      })}
       {!rows.length && <Empty>暂无符合条件的记录。</Empty>}
     </div>
   </>}>
-    {current?<Template {...props} key={current.id} c={current}/>:<Empty>请调整筛选条件。</Empty>}
+    {current?<Template {...props} key={current.id} c={current} arcCatalog={arcCatalog}/>:<Empty>请调整筛选条件。</Empty>}
   </Split>;
 }

@@ -38,7 +38,11 @@ describe('V5.0 · Chronicle Static HTML Exporter', () => {
       expect(html).toContain('B08 秘境挂钩奇遇覆盖率');
       expect(html).toContain('B23 劫潮锚定核心人物覆盖率');
       expect(html).toContain('总因果关系边');
-      expect(html).toContain('短词条计数');
+      expect(html).toContain('全厚图谱覆盖');
+      expect(html).toContain('100% deg &gt;= 3');
+      expect(html).toContain('全库 &gt;= 260 字底线');
+      expect(html).toContain('shortUnder260Count');
+      expect(html).toContain('degLe2TotalCount');
       expect(html).toContain('data-region="waihai"');
       expect(html).toContain('data-pool="irregular"');
       expect(html).not.toMatch(/https?:\/\//i);

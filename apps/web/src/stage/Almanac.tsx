@@ -27,7 +27,7 @@ export function Almanac({initial,archive,status,close,instance,presets,settings,
     if(danger)archive.catalog.reload();
   }
   const tabs={guard,archive,refresh};
-  const cases={guard,archive,go,target};
+  const cases={guard,archive,go,target,openArc};
   const data=archive.journal.data;
   return <Panel title={danger?'危机态势':'日录与记忆'} icon={danger?<Wind/>:<NotebookPen/>} kind={'edge-panel folio'+(danger?' red-ink':'')}
     width={1090} close={()=>{if(!archive.action && guard.leave()){archive.clearComparison();close();}}}>

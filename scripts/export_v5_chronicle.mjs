@@ -236,6 +236,11 @@ export function exportChronicle(options = {}) {
   const totalRelations = corpus.relations;
   const b08CoveragePct = corpus.b08Total ? ((corpus.b08WithB22Count / corpus.b08Total) * 100).toFixed(1) : '100.0';
   const b23CoveragePct = corpus.b23Total ? ((corpus.b23WithB20Count / corpus.b23Total) * 100).toFixed(1) : '100.0';
+  const thinBatchCount = Object.keys(corpus.degLe2ByBatch ?? {}).length;
+  const thickBatchCount = Math.max(0, 24 - thinBatchCount);
+  const thickBadgeTitle = corpus.degLe2TotalCount === 0
+    ? '24/24 批次 100% deg >= 3'
+    : `${thickBatchCount}/24 批次 100% deg >= 3`;
   const boundSlots = Number(slotProgress.bound ?? 0);
   const totalSlots = Number(slotProgress.total ?? 0);
   const updatedAt = cleanPublic(arcCatalog.updatedAt || canonIndex.generated_at?.slice(0, 10) || '2026-12-25');
@@ -313,6 +318,8 @@ export function exportChronicle(options = {}) {
     b23Total: corpus.b23Total,
     b23WithB20Count: corpus.b23WithB20Count,
     shortUnder230Count: corpus.shortUnder230Count,
+    shortUnder260Count: corpus.shortUnder260Count,
+    degLe2TotalCount: corpus.degLe2TotalCount,
   });
 
   const html = `<!doctype html>
@@ -397,9 +404,10 @@ th{color:var(--muted)}
   <section class="stats" aria-label="卷宗与全库统计">
     <div class="stat"><b>${totalAllEntries.toLocaleString('en-US')} 条</b><span>全库总词条（正典 ${totalCanonEntries} 篇 · ${totalCanonWords.toLocaleString('en-US')} 字 · 扩展 ${lorePackCount.toLocaleString('en-US')} 条 · 槽位 ${boundSlots}/${totalSlots}）</span></div>
     <div class="stat"><b>${totalRelations.toLocaleString('en-US')} 条</b><span>总因果关系边（含全批互联图谱）</span></div>
+    <div class="stat"><b>${escapeHtml(thickBadgeTitle)}</b><span>全厚图谱覆盖（全库 deg&lt;=2 节点 ${corpus.degLe2TotalCount} 个）</span></div>
+    <div class="stat"><b>${corpus.shortUnder260Count} 条</b><span>全库 &gt;= 260 字底线（&lt;260 字短词条 ${corpus.shortUnder260Count} · &lt;230 字 ${corpus.shortUnder230Count}）</span></div>
     <div class="stat"><b>${b08CoveragePct}%</b><span>B08 秘境挂钩奇遇覆盖率（${corpus.b08WithB22Count}/${corpus.b08Total}）</span></div>
     <div class="stat"><b>${b23CoveragePct}%</b><span>B23 劫潮锚定核心人物覆盖率（${corpus.b23WithB20Count}/${corpus.b23Total}）</span></div>
-    <div class="stat"><b>${corpus.shortUnder230Count} 条</b><span>&lt;230 字短词条计数</span></div>
     <div class="stat"><b>${publicArcs.length} 条 · ${publicCrises.length} 场</b><span>四幕因果主干主线与危机池</span></div>
   </section>
 

@@ -1,7 +1,7 @@
 import { CrisisConfigSchema, CrisisPatchSchema, realmRank } from '@wuyu/shared';
 import type {
-  CrisisCatalogQuery, CrisisConfig, CrisisDrawResult, CrisisPatch, CrisisPool, CrisisStage,
-  PublicCrisisTemplate, Region, SaveCrisis,
+  ActiveStorySpine, CrisisCatalogQuery, CrisisConfig, CrisisDrawResult, CrisisPatch, CrisisPool, CrisisStage,
+  PublicCrisisTemplate, Region, SaveCrisis, StoryArc, StoryArcCatalog,
 } from '@wuyu/shared';
 
 export const poolNames = {periodic:'定期',irregular:'突发'} as const;
@@ -67,4 +67,42 @@ export function timeline(c:SaveCrisis) {
   return c.events.map((event,i)=>({...event,
     showText:!event.response || c.events[i-1]?.stage!==event.stage || c.events[i-1]?.text!==event.text,
   }));
+}
+
+const CRISIS_ARC_SECRET_RE = /(?:content_secret|secretHint|secret_gate|affinity_hidden|已解锁里层[：:]?)/giu;
+
+function cleanArcLabel(text: string): string {
+  return text.replace(/\u2014+/gu, '，').replace(CRISIS_ARC_SECRET_RE, '').replace(/\s+/gu, ' ').trim();
+}
+
+export interface CrisisArcLink {
+  arcId: string;
+  title: string;
+  totalActs: number;
+  currentStage: number;
+  isActive: boolean;
+  arc: StoryArc;
+  active?: ActiveStorySpine | undefined;
+}
+
+export function findArcsForCrisis(
+  catalog: StoryArcCatalog | undefined,
+  crisisTemplateId: string,
+): CrisisArcLink[] {
+  if (!catalog || !crisisTemplateId) return [];
+  const activeById = new Map((catalog.activeSpines ?? []).map((s) => [s.arcId, s]));
+  return catalog.arcs
+    .filter((arc) => arc.relatedCrisisIds.includes(crisisTemplateId))
+    .map((arc) => {
+      const active = activeById.get(arc.id);
+      return {
+        arcId: arc.id,
+        title: cleanArcLabel(arc.title),
+        totalActs: arc.acts.length,
+        currentStage: active?.currentStage ?? 1,
+        isActive: !!active,
+        arc,
+        active,
+      };
+    });
 }
