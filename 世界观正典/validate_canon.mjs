@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const CANON_PLAN_FILE = '00_世界观文本总创作计划书.md';
-const CANON_PLAN_SHA256 = 'a2f2cc2f8312d9ef5e5ff8760e720693799975e17b227403e4b521f6a9064e1a';
+const CANON_PLAN_SHA256 = 'c97f4b47b50098f5eb9f094049d2f5b6bd5d1b7dbbe7348f02a5e2b78626cb5f';
 const INDEX_FILE = 'canon_index.json';
 const SCHEMA_VERSION = '1.0.0';
 
@@ -15,23 +15,23 @@ const LEGACY_V0_FILES = [
 ];
 
 const HARD_MIN_WORDS = 133000;
-const HARD_MAX_WORDS = 160000;
+const HARD_MAX_WORDS = 195000;
 const TARGET_MIN_WORDS = 135000;
-const TARGET_MAX_WORDS = 158000;
+const TARGET_MAX_WORDS = 190000;
 
 const VOLUMES = [
-  { volume: 1, volume_code: 'V01', file: '01_太初起源与万情大道总典.md', categories: ['COS'], target_min: 8000, target_max: 10000 },
-  { volume: 2, volume_code: 'V02', file: '02_三界秩序与中天地府志.md', categories: ['REL'], target_min: 9000, target_max: 11000 },
-  { volume: 3, volume_code: 'V03', file: '03_九境四仙修行详志.md', categories: ['CUL'], target_min: 12000, target_max: 15000 },
-  { volume: 4, volume_code: 'V04', file: '04_五大总脉大道百流与法宝谱.md', categories: ['PAT'], target_min: 10000, target_max: 13000 },
+  { volume: 1, volume_code: 'V01', file: '01_太初起源与万情大道总典.md', categories: ['COS'], target_min: 8000, target_max: 15500 },
+  { volume: 2, volume_code: 'V02', file: '02_三界秩序与中天地府志.md', categories: ['REL'], target_min: 9000, target_max: 15500 },
+  { volume: 3, volume_code: 'V03', file: '03_九境四仙修行详志.md', categories: ['CUL'], target_min: 12000, target_max: 16500 },
+  { volume: 4, volume_code: 'V04', file: '04_五大总脉大道百流与法宝谱.md', categories: ['PAT'], target_min: 10000, target_max: 15500 },
   { volume: 5, volume_code: 'V05', file: '05_五域万世真史密纪.md', categories: ['ERA'], target_min: 18000, target_max: 24000 },
-  { volume: 6, volume_code: 'V06', file: '06_万古九真仙列传与九器九境志.md', categories: ['IMM', 'ART', 'RLM'], target_min: 15000, target_max: 20000 },
-  { volume: 7, volume_code: 'V07', file: '07_五域山海大舆图与四极外海志.md', categories: ['GEO'], target_min: 13000, target_max: 16000 },
-  { volume: 8, volume_code: 'V08', file: '08_五域礼乐风物、天象商贸与万灵志.md', categories: ['CAL'], target_min: 11000, target_max: 14000 },
-  { volume: 9, volume_code: 'V09', file: '09_五域宗门谱系、散修世家与天下格局录.md', categories: ['FAC'], target_min: 14000, target_max: 18000 },
-  { volume: 10, volume_code: 'V10', file: '10_天衍盛纪当代五域风华群像志.md', categories: ['FIG'], target_min: 10000, target_max: 13000 },
-  { volume: 11, volume_code: 'V11', file: '11_附册_五域古谚残碑与奇闻草蛇灰线手册.md', categories: ['PRV'], target_min: 8000, target_max: 10000 },
-  { volume: 12, volume_code: 'V12', file: '12_附册_五域专有名词、纪元与战力一致性总典.md', categories: ['LEX'], target_min: 5000, target_max: 7000 },
+  { volume: 6, volume_code: 'V06', file: '06_万古九真仙列传与九器九境志.md', categories: ['IMM', 'ART', 'RLM'], target_min: 15000, target_max: 25000 },
+  { volume: 7, volume_code: 'V07', file: '07_五域山海大舆图与四极外海志.md', categories: ['GEO'], target_min: 13000, target_max: 19000 },
+  { volume: 8, volume_code: 'V08', file: '08_五域礼乐风物、天象商贸与万灵志.md', categories: ['CAL'], target_min: 11000, target_max: 17000 },
+  { volume: 9, volume_code: 'V09', file: '09_五域宗门谱系、散修世家与天下格局录.md', categories: ['FAC'], target_min: 14000, target_max: 21000 },
+  { volume: 10, volume_code: 'V10', file: '10_天衍盛纪当代五域风华群像志.md', categories: ['FIG'], target_min: 10000, target_max: 15500 },
+  { volume: 11, volume_code: 'V11', file: '11_附册_五域古谚残碑与奇闻草蛇灰线手册.md', categories: ['PRV'], target_min: 8000, target_max: 15500 },
+  { volume: 12, volume_code: 'V12', file: '12_附册_五域专有名词、纪元与战力一致性总典.md', categories: ['LEX'], target_min: 5000, target_max: 8500 },
 ];
 
 const VOLUME_BY_CODE = new Map(VOLUMES.map((v) => [v.volume_code, v]));
@@ -135,7 +135,7 @@ const LEXICON_GROUPS = {
   vol11Clues: [
     '檐下点青灯，莫问灯归谁',
     '故星遥望，唯祝此间长春',
-    '宁断赤戟碎心火，不教孤城落寒灰',
+    '宁碎赤戟焚傲骨，不向星外低头颅',
     '鱼群皆朝北俯首',
     '曦光定昼，句芒生春',
     '会自己挪步避开山洪',

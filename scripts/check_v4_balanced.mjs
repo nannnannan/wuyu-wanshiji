@@ -1,0 +1,206 @@
+#!/usr/bin/env node
+// V4.0 Balanced Quality Gate (Yin-Yang Balance: Warmth-Protected, Zero Over-Correction).
+// NEVER flags normal human warmth (热茶/姜茶/温暖/温柔/温情/善意/仁厚/慈爱/免费) on mortals, righteous, or neutral entries.
+// ONLY checks true structural flaws:
+//   Q1: Typography & mechanical AI slop (——, pure-dialogue parentheticals, narrow AI-filler clichés)
+//   Q2: Positive-only obsession dogma (doctrinal erasure of neutral/dark obsession)
+//   Q3: Forced villain excuses / whitewash & sanitized demonic sects (护猎场/保税源/苦衷/收孤寮/融路义举)
+//   Q4: Orthodox-Demonic harmony / unity dogma (正魔一体/正魔圆融/正魔同源/燃心红莲魔仙不伤无辜)
+//   Q5: Zero-stakes safe-parks & nanny deities (前六境温和缓退绝不损根基/绝不伤人/巡天微服兜底/照心镜共情度化)
+//   Q6: Character card structural completeness (B20 6-component & B21 npc.md 5 modules)
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
+
+export const RULES = Object.freeze({
+  emDash: /——/gu,
+  aiFiller: /(嘴角微微上扬|唇角微微勾起|心湖泛起涟漪|投石入湖|像受惊的小兽|万念俱灰|一股莫名|被一种[^，。！？\n]{1,10}包裹|意识到自己)/gu,
+  q2PositiveOnlyObsession: /执念[^。！？\n]{0,24}(皆为善|必向善|归于大爱|本性向善|皆是温情|必归温善|绝无恶念|万情皆暖)/gu,
+  q3DemonicExcusePatch: /(护猎场|保税源)/gu,
+  q3MoWhitewashTerms: /(不得已而为之|自有苦衷|实乃苦衷|本性不坏|嘴硬心软|刀子嘴豆腐心|铁汉柔情|其实并不坏|实则心善|本心向善|暗中护民|默默守护凡人|为苍生甘背恶名|其实心怀慈悲)/gu,
+  q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜)/gu,
+  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道)/gu,
+  q5ZeroStakesNanny: /(前六境[^。！？\n]{0,18}(温和缓退|绝不损根基|不损道基|无大碍)|温和缓退|绝不损根基|不伤道基寿元|绝不伤人|寒意绝不伤生|寒不伤生|无生死之忧|被灵潮温和送返|陪饮热茶再启程|巡天微服使|巡天微服|微服使|微服兜底|照心镜[^。！？\n]{0,24}(共情|度化|赎罪|感化|慈悲法度)|照心镜慈悲法度)/gu,
+});
+
+export const WARMTH_SIGNALS_RE = /(温情|温暖|温柔|热茶|姜茶|善意|善良|热心|仁厚|慈爱|和蔼|宽厚|免费|无偿|笑意|体贴|烟火)/gu;
+
+const B20_REQUIRED_PATTERNS = [
+  { label: '【一 · ...】', re: /【一\s*·/u },
+  { label: '【二 · ...】', re: /【二\s*·/u },
+  { label: '【三 · ...】', re: /【三\s*·/u },
+  { label: '【四 · ...】', re: /【四\s*·/u },
+];
+
+const B21_REQUIRED_HEADERS = [
+  '【功能定位】',
+  '【基础信息与外貌特征】',
+  '【性格核心与行为模式】',
+  '【与游历者的互动画面】',
+  '【语言特征与参考语料】',
+];
+
+export function auditTextBlock(text, opts = {}) {
+  const { isMo = false, checkDialogueParens = false } = opts;
+  const findings = [];
+  const check = (gate, rule, re, severity = 'error') => {
+    const matches = [...text.matchAll(re)];
+    for (const m of matches) {
+      const idx = m.index ?? 0;
+      const excerpt = text.slice(Math.max(0, idx - 22), Math.min(text.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
+      findings.push({ gate, rule, severity, match: m[0], excerpt });
+    }
+  };
+
+  check('Q1', 'em_dash', RULES.emDash, 'error');
+  check('Q1', 'ai_filler', RULES.aiFiller, 'warn');
+  check('Q2', 'positive_only_obsession', RULES.q2PositiveOnlyObsession, 'error');
+  check('Q3', 'demonic_excuse_patch', RULES.q3DemonicExcusePatch, 'error');
+  check('Q3', 'mo_sanitized', RULES.q3MoSanitized, 'error');
+  check('Q4', 'zhengmo_unity', RULES.q4ZhengMoUnity, 'error');
+  check('Q5', 'zero_stakes_nanny', RULES.q5ZeroStakesNanny, 'error');
+
+  if (isMo) {
+    check('Q3', 'mo_whitewash_motive', RULES.q3MoWhitewashTerms, 'error');
+  }
+
+  if (checkDialogueParens) {
+    const lines = text.split('\n');
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (/^[「“].*[」”]$/.test(trimmed) && /[（(][^）)]{2,}[）)]/.test(trimmed)) {
+        findings.push({ gate: 'Q1', rule: 'dialogue_parenthetical', severity: 'error', match: trimmed.slice(0, 40), excerpt: trimmed.slice(0, 80) });
+      }
+    }
+  }
+
+  return findings;
+}
+
+export function auditEntry(entry, batchCode = '') {
+  const isMo = entry.alignment === 'mo' || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(entry.title ?? '');
+  const fields = [
+    entry.title ?? '',
+    entry.summary_compact ?? '',
+    entry.content_core ?? '',
+    entry.content_secret ?? '',
+    JSON.stringify(entry.body_json ?? {}),
+  ];
+  const combined = fields.join('\n');
+  const findings = auditTextBlock(combined, { isMo, checkDialogueParens: batchCode === 'B20' || batchCode === 'B21' });
+
+  if (Array.isArray(entry.body_json?.voice)) {
+    for (const line of entry.body_json.voice) {
+      if (typeof line === 'string' && /[（(][^）)]{2,}[）)]/.test(line)) {
+        findings.push({ gate: 'Q1', rule: 'voice_parenthetical', severity: 'error', match: line.slice(0, 40), excerpt: line.slice(0, 80) });
+      }
+    }
+  } else if (typeof entry.body_json?.voice === 'string' && /[（(][^）)]{2,}[）)]/.test(entry.body_json.voice)) {
+    findings.push({ gate: 'Q1', rule: 'voice_parenthetical', severity: 'error', match: entry.body_json.voice.slice(0, 40), excerpt: entry.body_json.voice.slice(0, 80) });
+  }
+
+  const core = entry.content_core ?? '';
+  if (batchCode === 'B20') {
+    for (const p of B20_REQUIRED_PATTERNS) {
+      if (!p.re.test(core)) {
+        findings.push({ gate: 'Q6', rule: 'b20_missing_section', severity: 'error', match: p.label, excerpt: `Missing ${p.label}` });
+      }
+    }
+  } else if (batchCode === 'B21') {
+    for (const h of B21_REQUIRED_HEADERS) {
+      if (!core.includes(h)) {
+        findings.push({ gate: 'Q6', rule: 'b21_missing_module', severity: 'error', match: h, excerpt: `Missing ${h}` });
+      }
+    }
+  }
+
+  return findings;
+}
+
+export function countWarmthSignals(text) {
+  return (text.match(WARMTH_SIGNALS_RE) || []).length;
+}
+
+function runCli() {
+  const args = new Set(process.argv.slice(2));
+  const jsonMode = args.has('--json');
+  const canonOnly = args.has('--canon');
+  const packsOnly = args.has('--packs');
+  const allMode = args.has('--all') || (!canonOnly && !packsOnly);
+
+  const report = {
+    ok: true,
+    scanned: 0,
+    errors: 0,
+    warns: 0,
+    byGate: { Q1: { e: 0, w: 0 }, Q2: { e: 0, w: 0 }, Q3: { e: 0, w: 0 }, Q4: { e: 0, w: 0 }, Q5: { e: 0, w: 0 }, Q6: { e: 0, w: 0 } },
+    samples: [],
+  };
+
+  const record = (source, list) => {
+    report.scanned++;
+    for (const f of list) {
+      if (f.severity === 'error') {
+        report.errors++;
+        report.byGate[f.gate].e++;
+      } else {
+        report.warns++;
+        report.byGate[f.gate].w++;
+      }
+      if (report.samples.length < 40) report.samples.push({ source, ...f });
+    }
+  };
+
+  if (allMode || canonOnly) {
+    const canonDir = join(ROOT_DIR, '世界观正典');
+    for (const file of readdirSync(canonDir).filter((f) => f.endsWith('.md')).sort()) {
+      const txt = readFileSync(join(canonDir, file), 'utf8');
+      record(`canon:${file}`, auditTextBlock(txt, { isMo: false }));
+    }
+    const z1 = join(ROOT_DIR, 'content', 'z1-core.md');
+    if (existsSync(z1)) record('content:z1-core.md', auditTextBlock(readFileSync(z1, 'utf8'), { isMo: false }));
+  }
+
+  if (allMode || packsOnly) {
+    const crisesDir = join(ROOT_DIR, 'content', 'crisis-pools');
+    if (existsSync(crisesDir)) {
+      for (const file of ['periodic.json', 'irregular.json']) {
+        const p = join(crisesDir, file);
+        if (!existsSync(p)) continue;
+        const arr = JSON.parse(readFileSync(p, 'utf8'));
+        for (const item of arr) {
+          record(`crisis:${file}:${item.id}`, auditTextBlock(JSON.stringify(item), { isMo: false }));
+        }
+      }
+    }
+    const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
+    for (const dir of readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort()) {
+      const p = join(packRoot, dir, 'bundle.json');
+      if (!existsSync(p)) continue;
+      const code = dir.slice(0, 3);
+      const bundle = JSON.parse(readFileSync(p, 'utf8'));
+      for (const entry of bundle.entries ?? []) {
+        record(`${code}:${entry.id}`, auditEntry(entry, code));
+      }
+    }
+  }
+
+  report.ok = report.errors === 0 && (!args.has('--fail-on-warn') || report.warns === 0);
+
+  if (jsonMode) {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(`V4-Balanced Quality Gate: scanned=${report.scanned} errors=${report.errors} warns=${report.warns} -> ${report.ok ? 'PASS' : 'FAIL'}`);
+    for (const [g, c] of Object.entries(report.byGate)) {
+      console.log(`  [${g}] errors=${c.e} warns=${c.w}`);
+    }
+  }
+  process.exit(report.ok ? 0 : 1);
+}
+
+if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
+  runCli();
+}
