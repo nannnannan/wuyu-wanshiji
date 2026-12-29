@@ -263,7 +263,7 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationTitle: '免诊碑煎药坪',
     epithet: '青梅佐药 · 义诊医官',
     publicHook: '药王义诊堂主治女医官，穿束袖月白麻袍系多袋棉围裙，腰挂青釉小梅罐，在免诊碑前煎苦药时总配一枚清甜青梅干。',
-    firstLine: '兵刃先寄存门外木架上，不论正魔宗门，进药王义诊堂一律守卸兵旧规。',
+    firstLine: '兵刃先寄存门外木架上，进了药王义诊堂，不论哪宗高人还是采药山民，一律守卸兵旧规。',
   },
   {
     id: 'npc.beihai.m0_p4_10',
@@ -285,7 +285,7 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.dongcang.jingshui_tea_roastery',
     fallbackLocationTitle: '镜水茶焙坊',
     epithet: '墨扇孤月 · 焙坊剑女',
-    publicHook: '东苍幽月魔阁新锐剑女，半支断尾素银簪松挽乌发，穿鸦青窄袖长衫手执墨竹折扇，常倚在镜水茶焙坊廊栏歇脚饮松炭清茶。',
+    publicHook: '东苍幽月魔阁新锐剑女，半支断尾素银簪松挽乌发，穿鸦青窄袖长衫手执墨竹折扇，常借镜水茶焙坊隐蔽角落冷眼听风、暗查水路消息。',
     firstLine: '扇风吹散了，方才那句没听真切，阁下不如换个清爽话头。',
   },
   {
@@ -307,8 +307,8 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     fallbackLocationId: 'loc.nanman.honglian_red_cliff_tavern',
     fallbackLocationTitle: '红莲无羁谷赤崖酒肆',
     epithet: '赤崖船契 · 踏浪堂主',
-    publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，在赤崖酒肆豪爽立契护航往来船只。',
-    firstLine: '兵刃先挂门口鹿角架，进了赤崖酒肆不问正魔门第，只问你酒量够不够大。',
+    publicHook: '红莲无羁谷南港船契堂主，乌发斜编粗辫缠红麻绳，左踝扣赤铜薄铃、腰插九曲石韵笛，在赤崖酒肆坐收南溟航道重税，违契断货者必沉海喂鲨。',
+    firstLine: '兵刃挂门口鹿角架，进了赤崖酒肆先亮海路筹码，酒量不够、筹码不足，这片海你就别想出港。',
   },
   {
     id: 'npc.beihai.xiao_mingzhu',
@@ -317,9 +317,9 @@ export const FEATURED_HEROINE_CATALOG: readonly CuratedFeaturedHeroineMeta[] = [
     alignment: 'mo',
     fallbackLocationId: 'loc.beihai.guxing_cliff_warm_inn',
     fallbackLocationTitle: '孤星崖壁暖火避风客栈',
-    epithet: '断崖暖灶 · 孤星执事',
-    publicHook: '孤星魔宗金丹女执事，暗红布带高扎马尾、别弯铁发簪，腰悬冷星铁令与冻疮膏锡盒，掌管幽烛断崖避风暖火客栈规矩。',
-    firstLine: '门楣白灰三条宿约长眼就自己看清，烤暖吃饱赶紧上路，别杵在门口挡着风往屋里灌。',
+    epithet: '断崖收税 · 孤星执事',
+    publicHook: '孤星魔宗金丹女执事，暗红布带高扎马尾、别弯铁发簪，腰悬冷星铁令与验货账牌，驻守幽烛断崖崖壁避风石栈，凭铁律收炭费与买路筹。',
+    firstLine: '门楣白灰三条规矩自己看清，交足灵晶烤火歇脚，欠账或敢在断崖生事的，连人带包袱扔去喂风雪。',
   },
 ] as const;
 
@@ -942,7 +942,7 @@ function roleAndPathParagraph(input: PlayerBackground & {
       pathBeat = `你素来中立自在，不拘门户高下，亦不喜无端争胜，只将「${cleanObsession}」记在心间，顺着四时山水与人间茶饭慢慢寻路。`;
       break;
     case 'mo':
-      pathBeat = `你道心偏属魔道真性，深知五域正魔皆以执念为源，宁燃心火破障也不肯作违心虚言；入乡仍守此地落剑息争的宿约，只把「${cleanObsession}」攥得滚烫分明。`;
+      pathBeat = `你道心偏属魔道，不屑虚套仁义，宁以炽烈心火与霸道手段破障争锋；明知此路步步皆是正道截杀与同门倾轧的实险，仍把「${cleanObsession}」攥得滚烫分明，敢夺敢争亦肯自担血偿。`;
       break;
   }
 

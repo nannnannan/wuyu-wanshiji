@@ -192,13 +192,13 @@ export const PATH_TENDENCY_OPTIONS: readonly PathTendencyOption[] = [
     id: 'zhongli',
     nameZh: '中立·自在逍遥',
     motto: '不拘门户，顺本心看遍四时山水烟火',
-    description: '不慕高台说教，亦不喜无端争狠，重眼前清茶良友与自在步履，正魔皆凭行事论交情。',
+    description: '不慕高台说教，亦不喜卷入宗门攻伐，重眼前清茶良友与自在步履，结交只凭当下信诺与分寸。',
   },
   {
     id: 'mo',
     nameZh: '魔道·燃执破障',
-    motto: '直面真欲，宁燃心火不作违心虚言',
-    description: '五域正魔同源执念，魔道并非滥杀狂徒，而是坦承爱憎、不肯自欺，守住底线与本地宿约的同时绝不向虚伪低头。',
+    motto: '纵燃凶执，以霸道手段破障争锋',
+    description: '不假仁义虚名，直以炽烈执欲与铁血手段夺机破障，敢争敢取亦自担凶险与血偿，行于人间须时刻提防正道清剿与宗门倾轧。',
   },
 ] as const;
 
@@ -235,7 +235,7 @@ export const OPENING_REGIONS_META: Readonly<Record<MortalRegion, {
   beihai: {
     nameZh: '北海',
     epithet: '霜华地热 · 寒梅暖炉',
-    summary: '蓝冰温泉长廊、寒梅剑诗古渡与悬崖暖火石屋相守的北境，风雪虽烈，正魔行客围炉共饮不拔剑。',
+    summary: '蓝冰温泉长廊、寒梅剑诗古渡与地热暖房相守的北境，风雪虽烈，凡俗渡口与正道驿亭炉火常暖，北崖冰峡则暗藏魔宗锋芒。',
   },
 };
 
@@ -349,7 +349,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.nanman.qingluan_baiyao_city',
       title: '青鸾百药城',
       region: 'nanman',
-      summary: '丹穴药谷谷口药都，青石长街百步一药庐，入城落剑卸兵，正魔凡俗皆享免诊义约与平价药茶。',
+      summary: '丹穴药谷谷口药都，青石长街百步一药庐，入城落剑卸兵，山民百姓、正道同道与寻常散修皆享免诊义约与平价药茶。',
       atmosphere: '清渠绕着晒满百草的竹匾流过青石长街，悬壶总阁前药香清润，早市背篓药农正凭留根木签慢声议价。',
       recommendedFor: ['sect_disciple', 'wandering_folk', 'legacy_heir'],
       fallbackNpcs: [
@@ -424,8 +424,8 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.guxing_cliff_warm_inn',
       title: '孤星崖壁暖火避风客栈',
       region: 'beihai',
-      summary: '幽烛断崖星石阶旁背风处敞开的三间厚石暖火屋，免费备足松炭干粮与烧水铁壶，不问正魔凡修。',
-      atmosphere: '黑玄武岩厚石屋外铁铃轻响，屋内松炭地火烧得通红，厚铁水壶咕嘟冒着热气，木架整齐搁着麦饼与冻伤药膏。',
+      summary: '幽烛断崖星石阶旁背风处的三间厚石避风栈，由孤星魔宗执事坐镇收炭费与买路筹，按筹供火与干粮，违规欠账者立逐风雪。',
+      atmosphere: '黑玄武岩厚石屋外铁铃冷响，屋内松炭地火烧得通红，柜后铁算盘与冷星木牌高悬，过客皆按筹领热汤与干粮。',
       recommendedFor: ['wandering_folk', 'legacy_heir', 'sect_disciple'],
       fallbackNpcs: [
         { id: 'npc.beihai.xiao_mingzhu', title: '萧明烛', kind: 'npc_core' },
@@ -436,7 +436,7 @@ export const CURATED_STARTER_LOCATIONS: Readonly<Record<MortalRegion, readonly C
       id: 'loc.beihai.zhaoxin_everwarm_pavilion',
       title: '照心冰窟外不熄暖亭',
       region: 'beihai',
-      summary: '玄冰裂谷深处风口外的无名石砌暖亭，松炭泥炉昼夜不熄、石龛搁泥封温酒坛，正魔共饮一盏而不拔剑。',
+      summary: '玄冰裂谷风口外由太微玄冰宫守山弟子照看的三面石砌暖亭，松炭泥炉昼夜不熄，石龛备热雪茶与温酒，专供正道同门与避风行客歇脚。',
       atmosphere: '三面青灰石弧墙挡住裂谷朔风，亭心粗陶泥炉松炭温融，石壁浅龛排着贴有年份手签的温酒坛与干粮竹篮。',
       recommendedFor: ['legacy_heir', 'reincarnated'],
       fallbackNpcs: [

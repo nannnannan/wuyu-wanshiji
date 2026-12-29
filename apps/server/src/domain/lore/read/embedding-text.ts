@@ -88,6 +88,23 @@ function extractPublicBodyTags(category: CategoryCode, body: PublicEmbeddingSour
   return [...new Set(tags)].join('｜');
 }
 
+function charLen(text: string): number {
+  return [...text].length;
+}
+
+function extractProtectedFeaturePrefix(category: CategoryCode, body: PublicEmbeddingSource['body_json']): string {
+  if (category === 'npc_core') {
+    const raw = body.uniquenessTag;
+    return typeof raw === 'string' ? cleanPublicProse(raw, 240) : '';
+  }
+  if (category === 'event_adventure') {
+    const raw = Array.isArray(body.portals) ? body.portals.slice(0, 2) : [];
+    const items = raw.flatMap((value) => (typeof value === 'string' ? [cleanPublicProse(value, 240)] : [])).filter(Boolean);
+    return [...new Set(items)].join('｜');
+  }
+  return '';
+}
+
 export interface PublicTextLimits {
   maxCoreChars?: number;
   maxTotalChars?: number;
@@ -102,13 +119,36 @@ export function buildPublicEmbeddingText(source: PublicEmbeddingSource, limits: 
     const label = cleanPublicProse(key, maxTotal);
     if (label) aliases.add(label);
   }
+  const titleLine = '标题：' + cleanPublicProse(source.title, maxTotal);
+  const categoryLine = '分类：' + categoryNames.get(source.category) + '｜地域：' + regionNames[source.region];
+  const aliasLine = '别名：' + [...aliases].join('｜');
+  let features = extractPublicBodyTags(source.category, source.body_json);
+  let summary = cleanPublicProse(source.summary_compact, maxTotal);
+  const core = cleanPublicProse(source.content_core, maxCore);
+
+  if (Number.isFinite(maxTotal)) {
+    const protectedPrefix = extractProtectedFeaturePrefix(source.category, source.body_json);
+    const minFeatureChars = charLen(protectedPrefix);
+    const minCoreReserve = Math.min(charLen(core), Math.min(maxCore, 88));
+    const headerChars = charLen(titleLine) + charLen(categoryLine) + charLen(aliasLine) + 14;
+    const availableForFeatures = Math.max(minFeatureChars, maxTotal - headerChars - charLen(summary) - minCoreReserve);
+    if (charLen(features) > availableForFeatures) {
+      features = excerpt(features, availableForFeatures).replace(/｜+$/u, '');
+      if (protectedPrefix && !features.includes(protectedPrefix)) features = protectedPrefix;
+    }
+    const maxSummaryChars = Math.max(16, maxTotal - headerChars - charLen(features) - minCoreReserve);
+    if (charLen(summary) > maxSummaryChars) {
+      summary = excerpt(summary, maxSummaryChars);
+    }
+  }
+
   return excerpt([
-    '标题：' + cleanPublicProse(source.title, maxTotal),
-    '分类：' + categoryNames.get(source.category) + '｜地域：' + regionNames[source.region],
-    '别名：' + [...aliases].join('｜'),
-    '特征：' + extractPublicBodyTags(source.category, source.body_json),
-    '摘要：' + cleanPublicProse(source.summary_compact, maxTotal),
-    '正文：' + cleanPublicProse(source.content_core, maxCore),
+    titleLine,
+    categoryLine,
+    aliasLine,
+    '特征：' + features,
+    '摘要：' + summary,
+    '正文：' + core,
   ].join('\n'), maxTotal);
 }
 
