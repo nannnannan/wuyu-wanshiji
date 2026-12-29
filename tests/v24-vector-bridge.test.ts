@@ -460,3 +460,37 @@ it('Case 6: meets 4096-dim SIMD build, < 5ms CSR bridge load, and sub-0.1ms per-
     } finally { reader.close(); }
   } finally { f.close(); }
 }, 30_000);
+
+it('Case 7: 3x3 Wasm SIMD tile kernel + same-category skip matches JS reference across odd/tail sizes and category layouts', () => {
+  const categories = ['art_technique', 'location_city', 'secret_realm', 'treasure_artifact'] as const;
+  const regions = ['dongcang', 'xihuang', 'nanman', 'beihai', 'global'] as const;
+  let rng = 1337;
+  const next = () => ((rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
+
+  for (const n of [2, 3, 4, 5, 7, 11, 23]) {
+    for (const contiguous of [true, false]) {
+      // Embed exact dim=12 vectors padded with 4 zeros to dim=16 so dim=16 runs Wasm SIMD 3x3 while dim=12 runs dotJs.
+      const centers = Array.from({ length: 3 }, () => Float32Array.from({ length: 12 }, next));
+      const nodes16: VectorBridgeNode[] = [];
+      const nodes12: VectorBridgeNode[] = [];
+      for (let i = 0; i < n; i++) {
+        const cat = contiguous ? categories[Math.floor((i * categories.length) / n)]! : categories[i % categories.length]!;
+        const id = contiguous ? `${cat}.${String(i).padStart(3, '0')}` : `mix.${String(i).padStart(3, '0')}`;
+        const reg = regions[i % regions.length]!;
+        const c = centers[i % centers.length]!;
+        const v12 = Float32Array.from({ length: 12 }, (_, k) => c[k]! + next() * 0.25);
+        const v16 = new Float32Array(16);
+        v16.set(v12, 0);
+        nodes12.push({ id, category: cat, region: reg, values: v12 });
+        nodes16.push({ id, category: cat, region: reg, values: v16 });
+      }
+      const jsRows = buildVectorBridges(nodes12, [], { dimension: 12 });
+      const simdRows = buildVectorBridges(nodes16, [], { dimension: 16 });
+      expect(simdRows.map(({ src, dst }) => [src, dst])).toEqual(jsRows.map(({ src, dst }) => [src, dst]));
+      for (let k = 0; k < jsRows.length; k++) {
+        expect(simdRows[k]!.score).toBeCloseTo(jsRows[k]!.score, 5);
+      }
+    }
+  }
+});
+
