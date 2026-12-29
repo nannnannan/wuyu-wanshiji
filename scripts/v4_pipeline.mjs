@@ -322,6 +322,18 @@ function cmdValidateOutput(ticketId) {
       for (const imm of ['id', 'category', 'batch_id', 'schema_version']) {
         if (e[imm] !== orig[imm]) errors.push(`${e.id}: immutable field ${imm} modified (${orig[imm]} -> ${e[imm]})`);
       }
+      for (const k of Object.keys(orig)) {
+        if (orig[k] !== undefined && orig[k] !== null && (e[k] === undefined || e[k] === null)) {
+          errors.push(`${e.id}: missing required original field "${k}"`);
+        }
+      }
+      if (orig.body_json && typeof orig.body_json === 'object' && e.body_json && typeof e.body_json === 'object') {
+        for (const bk of Object.keys(orig.body_json)) {
+          if (orig.body_json[bk] !== undefined && e.body_json[bk] === undefined) {
+            errors.push(`${e.id}: missing required original field "body_json.${bk}"`);
+          }
+        }
+      }
 
       const cleanEntry = { ...e };
       delete cleanEntry._rationale;
