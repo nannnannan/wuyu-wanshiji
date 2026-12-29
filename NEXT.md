@@ -1,8 +1,26 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-29　**V4.0 阴阳平衡重建 · 阶段 4E（Milestone 6 · PR #22：`feat/v4-balanced-stage4e-precision-sweep`，131 条零重叠全域精准波精修 ＋ 51/51 独立一单即焚盲审 ＋ 37 份真实打回专修）** 已通过全套确定性门禁与 4,096 维增量重嵌并准备经 PR #22 合入 `main`（累计完成 V4.0 正典十三卷 ＋ `1,039` 条零重叠核心词条 ＋ `60` 条图谱元信息 ＋ `217` 份独立短命盲审；阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`）。云端集群维持 **20 并发满载**（全员 `gemini-4-hydrogen-xhigh`、单代理严格 `< 200k` tokens 一单即焚），**阶段 5A（207 条准标签/作者元泄漏/残余魔道保姆清零波，115 份微包 ＋ `embedding-text.ts` G8.1 零错改造 ＋ `seed-entries.json` 残余清理 -> PR #23）** 正在后台稳步推进；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+> 2026-12-29　**V4.0 阴阳平衡重建 · 阶段 5A（Milestone 7 · PR #23：`feat/v4-balanced-stage5a-zero-tags-and-g81`，207 条零重叠准标签/作者元泄漏/残余魔道保姆清零波 ＋ 111/111 独立一单即焚盲审 ＋ 86 份真实打回专修 ＋ `embedding-text.ts` 首次实现全库 G8.1/G8.2/G8.3 三连全绿 ＋ 开局/种子/危机池同步精修）** 已通过全套 G1–G8 门禁、4,096 维精准增量重嵌与 52/52 单测回归并准备经 PR #23 合入 `main`（累计完成 V4.0 正典十三卷 ＋ `1,246` 条零重叠核心词条 ＋ `60` 条图谱元信息 ＋ `328` 份独立短命盲审；阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`）。云端集群维持 **20 并发满载**（全员 `gemini-4-hydrogen-xhigh`、单代理严格 `< 200k` tokens 一单即焚），紧接启动 **阶段 5B（现代出戏词清零 ＋ 剩余扩展准标签/元泄漏尾项 -> PR #24）** 与 **阶段 6（V4.0 阴阳平衡多幕故事线骨架 -> PR #25+）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
 
-## V4.0 阴阳平衡重建 · 阶段 4E（Milestone 6 · PR #22）交付事实（2026-12-29 · 20 并发 `< 200k` 一单即焚）
+## V4.0 阴阳平衡重建 · 阶段 5A ＋ G8.1 三连全绿（Milestone 7 · PR #23）交付事实（2026-12-29 · 20 并发 `< 200k` 一单即焚）
+
+- **207 条零重叠准标签/元泄漏/魔道保姆手写精修（横跨 19 批 `B01–B04, B06–B08, B11, B14–B24`、132 份分片，含 78 位 `B20` 核心人物，0 脚本批量换词）**：
+  - 全量 `115/115` 份微任务包均由一单即焚 `gemini-4-hydrogen-xhigh`（严格 `< 200k` tokens）逐条手写精修，零重叠于 PR #18–PR #22 已合入词条、零改原 `title`、零断链。
+  - **111/111 独立短命盲审 ＋ 86 份真实打回专修闭环**：全部 `207` 条（含全部 `78/78` 位 `B20` 纯血六组件人物与全部 `B21` `npc.md` 五模块原型）经 `rev-s5a-01..111` 六维独立盲审核验，真实驳回并由全新一次性代理逐一精修 `86` 份工单（修除 `海破涛`/`千灯夜饮刀社`/`章映扇`/`雷硫泉` 跨词条隐形魔道洗白、`公孙绛霓` 虚构「中天守誓一脉」与 `B11`/`B16` 冲突、`望舒照夜` 里层隐疾泄密与星石护符时序倒置、`瑶枢辞` 表里毁匙冲突与 `溟轻烟` 锚点打架、`上官云岫`/`洛微澜`/`傅天枢`/`姬灭劫`/`柏松涛`/`顾星野`/`长孙明烛`/`司命昭华`/`令狐裁岳` 等深层物理/空间/表里隔离细节，以及恢复误改原 `keys`、`血煞暗桩`/`凌青米` 正典纠偏与 G4 误触微修）。
+- **防矫枉过正温情实测遥测**：在阶段 5A 全部 `207` 条词条中，非魔道（凡人/正道/中立/天庭/地府）烟火温情信号由 `768` **升至 `1,174`（`+52.9%`）**，魔道条目洗白伪善信号维持 **`0`**。
+- **G8.1 `0/0` 工程修复与开局/种子/危机池同步 V4.0 对齐**：
+  - `apps/server/src/domain/lore/read/embedding-text.ts` ＋ `tests/v23-qwen3-reranker.test.ts`：重构有界窗压缩策略以优先保活 `summary_compact` 与 `content_core`（无限窗 `world:embed` 零哈希抖动），彻底清零基线 `f2e1968` 遗留的 G8.1 告警，首次达成 **G8.1 + G8.2 + G8.3 全库三连绿灯**；
+  - 同步清扫 `packages/shared/src/opening.ts`、`apps/server/src/domain/opening/index.ts`、`content/seeds/seed-entries.json` 与 `content/crisis-pools/{irregular,periodic}.json` 中残余 V1 口径、准标签与现代出戏词，保留全部测试锚定 ID、名称与地点标题。
+- **全套门禁、4,096 维增量重嵌与回归单测实测**：
+  - `node scripts/check_v4_balanced.mjs --all --fail-on-warn`：**`PASS`**（`scanned=21338`, `Q1–Q6` 全 `0` errors / `0` warnings）；
+  - `pnpm lore:index -- --check`：**`PASS`**（`21,514` 条、`24` 批、`262/262` 槽位）；
+  - `pnpm lore:validate -- --all --milestone M4 --gates 1-6`：**`PASS`**（第 1–6 关全绿，公开全文检索 `p95 = 7.617 ms`）；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`PASS`**（`G7.1–G7.6` 全绿，`75,432` 标准关系边、`0` 野谓词、`0` 孤岛、`averageDegree = 7.0559`）；
+  - `pnpm world:build` ＋ `pnpm world:embed`（`Qwen/Qwen3-Embedding-8B`, `dim=4096`）：**`21,514 / 21,514` 全量完成（精确增量新嵌 `207` 条、沿用 `21,307` 条、`0` pending、`32,678` 条跨品类语义桥、`bridgeElapsedMs = 147.8s`）**；
+  - `node scripts/validate_vector_rerank_g8.mjs`：**首次全项 `PASS`**：`G8.1` **`0` errors / `0` warnings**（`summarySqueezedOut=0`, `coreUnder80=0`, `minCoreAliveChars=88`）、`G8.2` 全库 `13,917,203` 对余弦 **`0` errors**（`b20FemaleMaxCosine = 0.7992`）、`G8.3` **`0` errors / `0` warnings**（`maxNodeDegree=77`, `maxContainerDegree=65`）；
+  - `pnpm typecheck`、`pnpm lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）、`pnpm build:web`（`1,955` 模块、`7.14s`）与 5 套回归测试（`c1-realm`、`v22-hybrid-graph-vector`、`v23-qwen3-reranker`、`v26-opening-role-position`、`v3-year-summary-crisis` 共 **52/52 通过**）全绿。
+
+## V4.0 阴阳平衡重建 · 阶段 4E（Milestone 6 · PR #22 `64e7989`）交付事实（2026-12-29 · 20 并发 `< 200k` 一单即焚）
 
 - **131 条零重叠全域精准扫尾手写精修（横跨 20 批 `B01–B03, B05–B12, B16–B24`、85 份分片，含 31 位 `B20` 核心人物，0 脚本批量换词）**：
   - 全量 `57/57` 份微任务包均由一单即焚 `gemini-4-hydrogen-xhigh`（严格 `< 200k` tokens）逐条手写精修，零重叠于 PR #18–PR #21 已合入词条、零改原 `title`、零断链。

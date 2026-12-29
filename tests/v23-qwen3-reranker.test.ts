@@ -387,3 +387,52 @@ it('Case 7: defaults world:embed to native 4096 dimensions without sending dimen
     expect(requestBody(init).input).toMatch(/^Instruct: .+\nQuery: /u);
   } finally { f.close(); }
 });
+
+it('Case 8: budgets feature tags inside finite rerank windows without squeezing out summary, core prose, B20 uniquenessTag, or B22 portals', () => {
+  const longCore = '青石巷口早市热茶滚沸，旧炉火光映照着往来行客与山民的衣袖。'.repeat(12);
+  const b20Doc = buildPublicEmbeddingText({
+    id: 'npc.v23.budget',
+    category: 'npc_core',
+    title: '沈照霜',
+    region: 'beihai',
+    summary_compact: '北海古渡守阁女剑修，常于雪夜在石阶外备热姜茶照看远客。',
+    content_core: longCore,
+    keys: [{ key: '沈照霜', kind: 'primary' }, { key: '照霜剑师', kind: 'alias' }],
+    body_json: {
+      uniquenessTag: '雪阶留灯守渡剑师',
+      tierRole: 'sect_pillar',
+      obsession: '记着旧年断桥雪夜的诺言，誓要守住古渡十里风雪路不被寒煞封死。'.repeat(3),
+      habit: '收剑入鞘前必先以麻布擦拭剑脊霜花并添三块耐烧松炭。'.repeat(3),
+      tenderness: '见衣衫单薄的散修与渔家孩子冻红指节便顺手递去热姜茶与暖手炭笼。'.repeat(3),
+      appearance: '玄青厚棉剑袍束银纹革带，发间插一支磨得温润的老梅木簪。'.repeat(3),
+    },
+  }, { maxCoreChars: 220, maxTotalChars: 420 });
+  expect([...b20Doc].length).toBeLessThanOrEqual(420);
+  expect(b20Doc).toContain('特征：雪阶留灯守渡剑师');
+  expect(b20Doc).toContain('\n摘要：北海古渡守阁女剑修');
+  const b20CoreIdx = b20Doc.indexOf('\n正文：');
+  expect(b20CoreIdx).toBeGreaterThan(0);
+  expect([...b20Doc.slice(b20CoreIdx + 4)].length).toBeGreaterThanOrEqual(80);
+
+  const b22Doc = buildPublicEmbeddingText({
+    id: 'event.v23.budget',
+    category: 'event_adventure',
+    title: '寒潮借舟录',
+    region: 'beihai',
+    summary_compact: '大潮初落时在古渡石阶拾得旧木牌，可循潮纹访得沉礁秘市。',
+    content_core: longCore,
+    keys: [{ key: '寒潮借舟录', kind: 'primary' }],
+    body_json: {
+      portals: ['雪夜古渡石阶拾得刻纹木牌', '沿退潮石堤问询老船工'],
+      trigger: '北海大潮初退且风雪暂歇的亥时渡口。'.repeat(8),
+      beats: ['在暗礁灯影间辨识真假渡船并守住随身干粮与暖玉符。'.repeat(6)],
+    },
+  }, { maxCoreChars: 220, maxTotalChars: 420 });
+  expect([...b22Doc].length).toBeLessThanOrEqual(420);
+  expect(b22Doc).toContain('雪夜古渡石阶拾得刻纹木牌｜沿退潮石堤问询老船工');
+  expect(b22Doc).toContain('\n摘要：大潮初落时在古渡石阶拾得旧木牌');
+  const b22CoreIdx = b22Doc.indexOf('\n正文：');
+  expect(b22CoreIdx).toBeGreaterThan(0);
+  expect([...b22Doc.slice(b22CoreIdx + 4)].length).toBeGreaterThanOrEqual(80);
+});
+
