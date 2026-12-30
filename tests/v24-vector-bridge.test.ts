@@ -7,7 +7,7 @@ import { assembleContext } from '../apps/server/src/context/index.ts';
 import { diffInspector, Timings } from '../apps/server/src/context/inspector/index.ts';
 import {
   buildVectorBridges, createVectorRecall, DEFAULT_VECTOR_BRIDGE_FACTOR, EDGE_MULTIHOP_OK, EDGE_VEC_BRIDGE,
-  LoreIndex, VectorMatrix,
+  LoreIndex, scoreUpperTrianglePairs, VectorMatrix,
 } from '../apps/server/src/domain/lore/read/index.ts';
 import type { VectorBridgeNode } from '../apps/server/src/domain/lore/read/index.ts';
 import {
@@ -493,4 +493,32 @@ it('Case 7: 3x3 Wasm SIMD tile kernel + same-category skip matches JS reference 
     }
   }
 });
+
+it('Case 8: scoreUpperTrianglePairs preserves strict row-major order and numerical parity between 3x3 Wasm SIMD and JS fallback', () => {
+  let rng = 4242;
+  const next = () => ((rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
+
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 19]) {
+    const vecs12: Float32Array[] = [];
+    const vecs16: Float32Array[] = [];
+    for (let i = 0; i < n; i++) {
+      const v12 = Float32Array.from({ length: 12 }, next);
+      const v16 = new Float32Array(16);
+      v16.set(v12, 0);
+      vecs12.push(v12);
+      vecs16.push(v16);
+    }
+    const jsPairs: Array<[number, number, number]> = [];
+    const simdPairs: Array<[number, number, number]> = [];
+    scoreUpperTrianglePairs(vecs12, 12, (i, j, d) => jsPairs.push([i, j, d]));
+    scoreUpperTrianglePairs(vecs16, 16, (i, j, d) => simdPairs.push([i, j, d]));
+
+    expect(simdPairs.length).toBe((n * (n - 1)) / 2);
+    expect(simdPairs.map(([i, j]) => [i, j])).toEqual(jsPairs.map(([i, j]) => [i, j]));
+    for (let k = 0; k < jsPairs.length; k++) {
+      expect(simdPairs[k]![2]).toBeCloseTo(jsPairs[k]![2], 5);
+    }
+  }
+});
+
 

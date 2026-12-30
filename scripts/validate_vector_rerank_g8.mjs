@@ -9,6 +9,7 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { buildPublicEmbeddingText } from '../apps/server/src/domain/lore/read/embedding-text.ts';
+import { scoreUpperTrianglePairs } from '../apps/server/src/domain/lore/read/vector-bridge.ts';
 
 export const MILESTONES = Object.freeze(['M1', 'M2', 'M3', 'M4']);
 const MILESTONE_ORDER = new Map(MILESTONES.map((m, i) => [m, i + 1]));
@@ -343,12 +344,6 @@ export function evaluateG8_1(packs, originById, effectiveMilestone, selectedBatc
   });
 }
 
-function dotProduct(a, b) {
-  let sum = 0;
-  for (let i = 0; i < a.length; i++) sum += a[i] * b[i];
-  return sum;
-}
-
 /** G8.2: Full-dimension pairwise semantic collision scan from SQLite lore_embeddings. */
 export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelations, effectiveMilestone, selectedBatches, isPartial }) {
   if (skipVectors) return makeGate('G8.2', [], [], { db: dbPath }, 'skip_vectors');
@@ -495,22 +490,41 @@ export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelat
 
   for (const [category, list] of [...byCategory.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     let catMax = 0;
-    for (let i = 0; i < list.length; i++) {
-      const a = list[i];
-      const va = vectors.get(a.id);
-      const origA = originById.get(a.id);
-      for (let j = i + 1; j < list.length; j++) {
-        const b = list[j];
-        const origB = originById.get(b.id);
-        if (isPartial && !(origA && selectedSet.has(origA.batch)) && !(origB && selectedSet.has(origB.batch))) continue;
+    const n = list.length;
+    if (n > 1) {
+      const catVectors = new Array(n);
+      const origins = new Array(n);
+      const isSelected = isPartial ? new Uint8Array(n) : null;
+      const isFemale = category === 'npc_core' ? new Uint8Array(n) : null;
+      const advSlots = category === 'event_adventure' ? new Array(n) : null;
+      for (let idx = 0; idx < n; idx++) {
+        const entry = list[idx];
+        catVectors[idx] = vectors.get(entry.id);
+        const orig = originById.get(entry.id);
+        origins[idx] = orig;
+        if (isSelected && orig && selectedSet.has(orig.batch)) isSelected[idx] = 1;
+        if (isFemale && entry.body_json?.gender === 'female') isFemale[idx] = 1;
+        if (advSlots) advSlots[idx] = entry.group_key?.startsWith('adv_slot:') ? entry.group_key : null;
+      }
 
+      scoreUpperTrianglePairs(catVectors, dim, (i, j, cos) => {
+        if (isSelected && !isSelected[i] && !isSelected[j]) return;
         pairsCompared++;
-        const cos = dotProduct(va, vectors.get(b.id));
         if (cos > catMax) catMax = cos;
         if (cos > globalMaxCosine) globalMaxCosine = cos;
 
-        const mA = origA?.milestone ?? 'M1';
-        const mB = origB?.milestone ?? 'M1';
+        const bothFemale = isFemale !== null && isFemale[i] === 1 && isFemale[j] === 1;
+        if (bothFemale && cos > b20FemaleMaxCosine) b20FemaleMaxCosine = cos;
+
+        const sameAdvSlot = advSlots !== null && advSlots[i] !== null && advSlots[i] === advSlots[j];
+        if (sameAdvSlot && cos > b22SameSlotMaxCosine) b22SameSlotMaxCosine = cos;
+
+        if (cos <= 0.82) return;
+
+        const a = list[i];
+        const b = list[j];
+        const mA = origins[i]?.milestone ?? 'M1';
+        const mB = origins[j]?.milestone ?? 'M1';
         const isLegacyPair = effectiveMilestone === 'M1' || (mA === 'M1' && mB === 'M1');
         const roundedCos = round(cos);
 
@@ -521,8 +535,7 @@ export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelat
           });
         }
 
-        if (category === 'npc_core' && a.body_json?.gender === 'female' && b.body_json?.gender === 'female') {
-          if (cos > b20FemaleMaxCosine) b20FemaleMaxCosine = cos;
+        if (bothFemale) {
           if (cos > 0.86) {
             pushCriticalPair(isLegacyPair, {
               check: 'b20_female_cos_gt_086', category, a: a.id, b: b.id,
@@ -536,14 +549,11 @@ export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelat
           }
         }
 
-        if (category === 'event_adventure' && a.group_key?.startsWith('adv_slot:') && a.group_key === b.group_key) {
-          if (cos > b22SameSlotMaxCosine) b22SameSlotMaxCosine = cos;
-          if (cos > 0.82) {
-            pushCriticalPair(isLegacyPair, {
-              check: 'b22_adv_slot_cos_gt_082', category, group_key: a.group_key,
-              a: a.id, b: b.id, milestones: [mA, mB], cosine: roundedCos, limit: 0.82,
-            });
-          }
+        if (sameAdvSlot) {
+          pushCriticalPair(isLegacyPair, {
+            check: 'b22_adv_slot_cos_gt_082', category, group_key: a.group_key,
+            a: a.id, b: b.id, milestones: [mA, mB], cosine: roundedCos, limit: 0.82,
+          });
         }
 
         if (category === 'location_city' && cos > 0.84 && cos <= 0.88 && isSameCityB07(a, b)) {
@@ -559,9 +569,9 @@ export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelat
             a: a.id, b: b.id, milestones: [mA, mB], cosine: roundedCos, range: '(0.84, 0.88]',
           });
         }
-      }
+      });
+      maxCosineByCategory[category] = round(catMax);
     }
-    if (list.length > 1) maxCosineByCategory[category] = round(catMax);
   }
 
   return makeGate('G8.2', errors, warnings, {

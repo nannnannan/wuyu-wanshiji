@@ -33,6 +33,7 @@ export type { LoreReranker, RerankOutcome, RerankProvider, RerankQuery, RerankSt
 export {
   buildVectorBridges, DEFAULT_BRIDGE_CROSS_REGION_MIN_COSINE, DEFAULT_BRIDGE_MAX_INBOUND,
   DEFAULT_BRIDGE_SAME_REGION_MIN_COSINE, DEFAULT_BRIDGE_TOP_K, DEFAULT_VECTOR_BRIDGE_FACTOR,
+  scoreUpperTrianglePairs,
 } from './vector-bridge.ts';
 export type { BuildVectorBridgesOptions, VectorBridgeNode, VectorBridgeRow } from './vector-bridge.ts';
 
