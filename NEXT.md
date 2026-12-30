@@ -1,8 +1,26 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-29　**V4.0 阴阳平衡重建 · 阶段 5A（Milestone 7 · PR #23：`feat/v4-balanced-stage5a-zero-tags-and-g81`，207 条零重叠准标签/作者元泄漏/残余魔道保姆清零波 ＋ 111/111 独立一单即焚盲审 ＋ 86 份真实打回专修 ＋ `embedding-text.ts` 首次实现全库 G8.1/G8.2/G8.3 三连全绿 ＋ 开局/种子/危机池同步精修）** 已通过全套 G1–G8 门禁、4,096 维精准增量重嵌与 52/52 单测回归并准备经 PR #23 合入 `main`（累计完成 V4.0 正典十三卷 ＋ `1,246` 条零重叠核心词条 ＋ `60` 条图谱元信息 ＋ `328` 份独立短命盲审；阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`）。云端集群维持 **20 并发满载**（全员 `gemini-4-hydrogen-xhigh`、单代理严格 `< 200k` tokens 一单即焚），紧接启动 **阶段 5B（现代出戏词清零 ＋ 剩余扩展准标签/元泄漏尾项 -> PR #24）** 与 **阶段 6（V4.0 阴阳平衡多幕故事线骨架 -> PR #25+）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+> 2026-12-30　**V4.0 阴阳平衡重建 · 阶段 5B 第一波 ＋ G8.2 `3x3` Wasm SIMD 23.5× 加速（Milestone 8 · PR #24：`feat/v4-balanced-stage5b-wave1-clean-prose-and-g82-simd`，180 条零重叠扩展准标签/作者元泄漏/高频现代出戏词精修波，含 103 位 `B20` 纯血六组件核心人物 ＋ 117/117 独立一单即焚盲审 ＋ 80 份真实打回专修 ＋ `scoreUpperTrianglePairs` Wasm SIMD 将 G8.2 全库 1,391 万对余弦由 ~340s 压至 `~14.5s`）** 已通过全套 G1–G8 门禁（**连续第二次 G8.1/G8.2/G8.3 三连全绿**）、4,096 维精准增量重嵌（精确新算 `180` 条、`0` pending）与 60/60 回归单测并合入 `main`（累计完成 V4.0 正典十三卷 ＋ `1,426` 条零重叠核心词条 ＋ `60` 条图谱元信息 ＋ `445` 份独立短命盲审；阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`，阶段 5A 见 PR #23 `55d0348`）。云端集群维持 **20 并发满载**（全员 `gemini-4-hydrogen-xhigh`、单代理严格 `< 200k` tokens 一单即焚），紧接启动 **阶段 5B 第二波（下一批 180 条非 B20 现代出戏词与扩展元指令清零 -> PR #25）**、**阶段 5B 第三波** 与 **阶段 6（V4.0 阴阳平衡多幕故事线骨架）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
 
-## V4.0 阴阳平衡重建 · 阶段 5A ＋ G8.1 三连全绿（Milestone 7 · PR #23）交付事实（2026-12-29 · 20 并发 `< 200k` 一单即焚）
+## V4.0 阴阳平衡重建 · 阶段 5B 第一波 ＋ G8.2 SIMD 23.5× 加速（Milestone 8 · PR #24）交付事实（2026-12-30 · 20 并发 `< 200k` 一单即焚）
+
+- **180 条零重叠扩展准标签/元泄漏/高频现代出戏词手写精修（横跨 13 批 `B02, B03, B07, B09, B11, B15, B16, B18, B20–B24`、68 份分片，含 103 位 `B20` 纯血六组件核心人物，0 脚本批量换词）**：
+  - 全量 `123/123` 份微任务包（`20` 份非 B20 ＋ `103` 份单人 B20）均由一单即焚 `gemini-4-hydrogen-xhigh`（严格 `< 200k` tokens）逐条手写精修，零重叠于 PR #18–PR #23 已合入词条、零改原 `title`、零断链，且合片前完成全量不可变字段/`keys`/`body_json` 子键/公密 `>=6` 字重合深层审计（`issueCount = 0`，并同步校准 `戚墨霜` `body_json.voice` 保持 `min(3).max(5)` 精确 5 句 Schema 约束）。
+  - **117/117 独立短命盲审 ＋ 80 份真实打回专修闭环**：全部 `14/14` 非 B20 包与 `103/103` 单人 B20 包经 `rev_s5b1_01..117` 五维独立盲审核验（`37` 首轮直接通过 ＋ `80` 份真实驳回并由全新一次性 `fix-5b1-*` 代理精准专修），外科级捕获并消除了三只手/独臂抓物/左手捻左腕/隔衣捻腕/坐姿靠肩高度/左右手面对面镜像等物理矛盾、`玄雪魄`「护猎场/保税源/老狐赔银重修」与 `巫蛮江`「长线税羊」等隐蔽魔道洗白残痕、`严清账`/`葛煮雪` 背景剧透与里层动机泄密、`任衔玉` 27 岁/15 年纪年算术与护体剑意十丈/三尺矛盾、`桑醉胭` 公密 6 字重合与高立领露锁骨冲突、`宁拂衣` 申酉戌时辰错位、`冷千刃` 补全第三组过渡渗透、`赵无忧` 密档玄铁古幡与黑铜阵旗材质冲突及大量隐性现代词/佛源词/AI 瞬切套词。
+- **防矫枉过正温情实测遥测**：在阶段 5B 第一波全部 `180` 条词条中，非魔道（`127` 条凡人/正道/中立/天庭/地府）烟火温情信号由 `884` **升至 `1,430`（`+61.8%`，`1.618×`）**，魔道条目洗白伪善信号维持 **`0`**。
+- **G8.2 全库余弦查重 `3x3` Wasm SIMD 23.5× 工程提速**：
+  - 在 `apps/server/src/domain/lore/read/vector-bridge.ts` 导出 `scoreUpperTrianglePairs(vectors, dim, onPair)`（经 `apps/server/src/domain/lore/read/index.ts` 重导出），复用 `3x3` Wasm SIMD 瓦片核严格按行优先 `(i < j)` 顺序计算上三角余弦；
+  - 接入 `scripts/validate_vector_rerank_g8.mjs` 的 `evaluateG8_2`，将全库 `13,917,203` 对 4,096 维余弦查重总耗时由 **~340s 压降至 `~14.5s`（`23.5×` 提速，数值逐对等价）**；在 `tests/v24-vector-bridge.test.ts` 新增 Case 8 严格行优先与数值一致性校验（`8/8` 通过）。
+- **全套门禁、4,096 维增量重嵌与回归单测实测**：
+  - `node scripts/check_v4_balanced.mjs --all --fail-on-warn`：**`PASS`**（`scanned=21338`, `Q1–Q6` 全 `0` errors / `0` warnings）；
+  - `pnpm lore:index -- --check`：**`PASS`**（`21,514` 条、`24` 批、`262/262` 槽位）；
+  - `pnpm lore:validate -- --all --milestone M4 --gates 1-6`：**`PASS`**（第 1–6 关全绿，公开全文检索 `p95 = 11.139 ms`）；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`PASS`**（`G7.1–G7.6` 全绿，`75,432` 标准关系边、`0` 野谓词、`0` 孤岛、`averageDegree = 7.0559`）；
+  - `pnpm world:build` ＋ `pnpm world:embed`（`Qwen/Qwen3-Embedding-8B`, `dim=4096`）：**`21,514 / 21,514` 全量完成（精确增量新嵌 `180` 条、沿用 `21,334` 条、`0` pending、`32,683` 条跨品类语义桥、`bridgeElapsedMs = 144.1s`）**；
+  - `node scripts/validate_vector_rerank_g8.mjs`：**连续第二次全项 `PASS`**：`G8.1` **`0` errors / `0` warnings**（`summarySqueezedOut=0`, `coreUnder80=0`, `minCoreAliveChars=88`）、`G8.2` 全库 `13,917,203` 对余弦 **`0` errors**（`b20FemaleMaxCosine = 0.7992`, `b22SameSlotMaxCosine = 0.8519`）、`G8.3` **`0` errors / `0` warnings**（`maxNodeDegree=77`, `maxContainerDegree=65`）；
+  - `pnpm typecheck`、`pnpm lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）、`pnpm build:web`（`1,955` 模块、`7.47s`）与 6 套回归测试（`v24-vector-bridge` 8/8、`c1-realm` 16/16、`v22-hybrid-graph-vector` 8/8 [`activation_p95 = 2.654 ms`]、`v23-qwen3-reranker` 8/8、`v26-opening-role-position` 6/6、`v3-year-summary-crisis` 14/14，共 **60/60 通过**）全绿。
+
+## V4.0 阴阳平衡重建 · 阶段 5A ＋ G8.1 三连全绿（Milestone 7 · PR #23 `55d0348`）交付事实（2026-12-29 · 20 并发 `< 200k` 一单即焚）
 
 - **207 条零重叠准标签/元泄漏/魔道保姆手写精修（横跨 19 批 `B01–B04, B06–B08, B11, B14–B24`、132 份分片，含 78 位 `B20` 核心人物，0 脚本批量换词）**：
   - 全量 `115/115` 份微任务包均由一单即焚 `gemini-4-hydrogen-xhigh`（严格 `< 200k` tokens）逐条手写精修，零重叠于 PR #18–PR #22 已合入词条、零改原 `title`、零断链。
