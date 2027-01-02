@@ -67,7 +67,11 @@ export function auditQuota(ctx: GateContext, pack: PackView): AuditQuota[] {
     const n = sideBuckets.reduce((sum, key) => sum + (alignment.get(key) ?? 0), 0);
     sideBuckets.forEach((key, i) => distributions.push({
       kind: '阵营', bucket: key, actual: alignment.get(key) ?? 0,
-      target: q ? milestone === 'M4' ? q.targetM4[i]! : n * q.ratio[i]! / 7 : null,
+      target: q
+        ? milestone === 'M4'
+          ? q.targetM4[i]!
+          : q.milestones?.[milestone]?.[i] ?? (n * q.ratio[i]! / 7)
+        : null,
     }));
     const groups = pack.batch.regionQuotaM4;
     let baseEntries = 0;
@@ -183,8 +187,12 @@ export function gate5(ctx: GateContext): Issue[] {
         const q = pack.batch.alignmentQuota;
         const n = alignment ? stage.distributions.filter((row) => row.kind === '阵营').reduce((sum, row) => sum + row.actual, 0) : 0;
         const ratio = q?.ratio[q.buckets.indexOf(bucket)];
-        const bad = m === 'M4' ? actual !== target : alignment && ratio !== undefined
-          ? Math.abs(actual * 7 - n * ratio) > 7 : Math.abs(actual - target) > 1;
+        const exactStageAlignment = alignment && q?.milestones?.[m] !== undefined;
+        const bad = m === 'M4' || exactStageAlignment
+          ? actual !== target
+          : alignment && ratio !== undefined
+            ? Math.abs(actual * 7 - n * ratio) > 7
+            : Math.abs(actual - target) > 1;
         if (bad) result.push(issue(5, alignment ? 'G5.alignment_ratio' : 'G5.region_quota',
           m + ' 累计 ' + bucket + ' 实际 ' + actual + '，目标 ' + Number(target.toFixed(2)),
           { batch, field: alignment ? q?.field === 'body.path' ? 'body_json.path' : 'alignment' : 'region' }));

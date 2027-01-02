@@ -8,12 +8,33 @@
 //   Q4: Orthodox-Demonic harmony / unity dogma (正魔一体/正魔圆融/正魔同源/燃心红莲魔仙不伤无辜)
 //   Q5: Zero-stakes safe-parks & nanny deities (前六境温和缓退绝不损根基/绝不伤人/巡天微服兜底/照心镜共情度化)
 //   Q6: Character card structural completeness (B20 6-component & B21 npc.md 5 modules)
+//   Q7: Cross-pack faction_id vs alignment consistency (zero zheng<->mo or tianting/difu->mo contradictions)
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
+
+export const CANON_FACTION_ALIGNMENTS = Object.freeze({
+  'wy-v09-fac-003': 'zheng',
+  'wy-v09-fac-004': 'zheng',
+  'wy-v09-fac-005': 'zheng',
+  'wy-v09-fac-006': 'zheng',
+  'wy-v09-fac-007': 'zheng',
+  'wy-v09-fac-008': 'zheng',
+  'wy-v09-fac-009': 'zheng',
+  'wy-v09-fac-010': 'zheng',
+  'wy-v09-fac-012': 'mo',
+  'wy-v09-fac-013': 'mo',
+  'wy-v09-fac-014': 'mo',
+  'wy-v09-fac-015': 'mo',
+});
+
+// Explicitly documented intentional dramatic-tension exceptions (both B20 and B11 prose confirm the split allegiance).
+export const FACTION_ALIGNMENT_ALLOWLIST = new Set([
+  'npc.beihai.baili_zhenbei->sect.beihai.m3v_baili_fuhuan_sect',
+]);
 
 export const RULES = Object.freeze({
   emDash: /——/gu,
@@ -23,7 +44,7 @@ export const RULES = Object.freeze({
   q3DemonicExcusePatch: /(护猎场|保税源)/gu,
   q3MoWhitewashTerms: /(不得已而为之|自有苦衷|实乃苦衷|本性不坏|嘴硬心软|刀子嘴豆腐心|铁汉柔情|其实并不坏|实则心善|本心向善|暗中护民|默默守护凡人|为苍生甘背恶名|其实心怀慈悲)/gu,
   q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|孤星融路|孤星魔宗融路|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜|断戟先贤堂|赤霄先贤堂|野行社从不以此牟利)/gu,
-  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道|正魔同祭|正魔哨兵|正魔和解宴|正魔海陆同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔共饮|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔换盏)/gu,
+  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道|正魔同祭|正魔哨兵|正魔和解宴|正魔海陆同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔共饮|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔换盏|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非|沿称此景为「|与)正魔共守)/gu,
   q5ZeroStakesNanny: /(前六境[^。！？\n]{0,18}(温和缓退|绝不损根基|不损道基|无大碍)|温和缓退|绝不损根基|不伤道基寿元|绝不伤人|寒意绝不伤生|寒不伤生|无生死之忧|被灵潮温和送返|陪饮热茶再启程|巡天微服使|巡天微服|微服使|微服兜底|青衫微服客|照心镜[^。！？\n]{0,24}(共情|度化|赎罪|感化|慈悲法度)|照心镜慈悲法度)/gu,
   q5NonTitleNannyEcho: /(微服玉杓)/gu,
 });
@@ -142,6 +163,27 @@ export function countWarmthSignals(text) {
   return (text.match(WARMTH_SIGNALS_RE) || []).length;
 }
 
+export function checkFactionAlignment(entry, factionAlignmentById) {
+  const fid = entry?.faction_id;
+  if (!fid || typeof fid !== 'string') return [];
+  if (FACTION_ALIGNMENT_ALLOWLIST.has(`${entry.id}->${fid}`)) return [];
+  const facAlign = factionAlignmentById.get(fid);
+  if (!facAlign) return [];
+  const align = entry.alignment;
+  const oppositeZhengMo = (align === 'zheng' && facAlign === 'mo') || (align === 'mo' && facAlign === 'zheng');
+  const divineInMo = (align === 'tianting' || align === 'difu') && facAlign === 'mo';
+  if (oppositeZhengMo || divineInMo) {
+    return [{
+      gate: 'Q7',
+      rule: 'faction_alignment_contradiction',
+      severity: 'error',
+      match: `${align}->${fid}(${facAlign})`,
+      excerpt: `${entry.id} (${entry.title ?? ''}) alignment=${align} points to ${fid} (alignment=${facAlign})`,
+    }];
+  }
+  return [];
+}
+
 function runCli() {
   const args = new Set(process.argv.slice(2));
   const jsonMode = args.has('--json');
@@ -154,7 +196,7 @@ function runCli() {
     scanned: 0,
     errors: 0,
     warns: 0,
-    byGate: { Q1: { e: 0, w: 0 }, Q2: { e: 0, w: 0 }, Q3: { e: 0, w: 0 }, Q4: { e: 0, w: 0 }, Q5: { e: 0, w: 0 }, Q6: { e: 0, w: 0 } },
+    byGate: { Q1: { e: 0, w: 0 }, Q2: { e: 0, w: 0 }, Q3: { e: 0, w: 0 }, Q4: { e: 0, w: 0 }, Q5: { e: 0, w: 0 }, Q6: { e: 0, w: 0 }, Q7: { e: 0, w: 0 } },
     samples: [],
   };
 
@@ -197,6 +239,7 @@ function runCli() {
     const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
     const packDirs = readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort();
     const moEntryIds = new Set();
+    const factionAlignmentById = new Map(Object.entries(CANON_FACTION_ALIGNMENTS));
     for (const dir of packDirs) {
       const p = join(packRoot, dir, 'bundle.json');
       if (!existsSync(p)) continue;
@@ -204,6 +247,9 @@ function runCli() {
       for (const entry of bundle.entries ?? []) {
         if (entry.alignment === 'mo' || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(entry.title ?? '')) {
           moEntryIds.add(entry.id);
+        }
+        if (dir.startsWith('B11') && typeof entry.alignment === 'string') {
+          factionAlignmentById.set(entry.id, entry.alignment);
         }
       }
     }
@@ -213,7 +259,11 @@ function runCli() {
       const code = dir.slice(0, 3);
       const bundle = JSON.parse(readFileSync(p, 'utf8'));
       for (const entry of bundle.entries ?? []) {
-        record(`${code}:${entry.id}`, auditEntry(entry, code));
+        const findings = [
+          ...auditEntry(entry, code),
+          ...checkFactionAlignment(entry, factionAlignmentById),
+        ];
+        record(`${code}:${entry.id}`, findings);
       }
       for (const rel of bundle.lore_relations ?? []) {
         const note = rel?.note ?? '';
