@@ -4,6 +4,21 @@
 
 ---
 
+## [0.4.0-m17] - 2027-01-02（V4.0 阴阳平衡重建 · `B11`/`B20` `247` 条跨阵营 `mo <-> non-mo` 亲密图谱边深度核清 ＋ `Q7.cross_alignment_bond_contradiction` 永久门禁升级：208 转为 `rival`、38 转为 `ripples_to`/`rumor_of`/`veils_canon`、1 例经典戏剧张力白名单留存、27 份 SHA 绑定独立盲审、297/297 自动化单测与连续第十一次 G8 三连全绿）
+
+### 永久门禁与回归测试升级
+- **`scripts/check_v4_balanced.mjs`**：在 Gate `Q7` 新增 **`cross_alignment_bond_contradiction`**（`CROSS_ALIGNMENT_BOND_PREDS`、`CROSS_ALIGNMENT_BOND_ALLOWLIST` 与 `checkCrossAlignmentBond`），永久守护 `B11`/`B20` 全量 `lore_relations` 零未授权 `mo <-> non-mo` `sworn`/`daolv`/`master_of`/`disciple_of` 边；全库 `102,857` 项实测 **`Q1–Q7` 0 errors / 0 warnings -> PASS**。
+- **`tests/v4-faction-alignment.test.ts`**：新增跨阵营亲密边单元测试与 live `B11`/`B20` 生产包全扫回归测试（由 `4/4` 扩充至 **`6/6` 通过**）。
+
+### `B11`/`B20` `247` 条跨阵营 `mo <-> non-mo` 亲密边重构（`p33sw_01..20` · `27` 份 SHA-256 绑定独立盲审）
+- **证据型全量重构（`25` 份分片原子落盘）**：逐条比对起止双端 V4.0 正文与同端既有谓词，完成 `B11` `3` 条与 `B20` `244` 条 `mo <-> non-mo` 结义/师徒边重构——**`208` 条改定为 `rival`、`38` 条改定为 `ripples_to`/`rumor_of`/`veils_canon`、仅 `1` 条经双端正文确证之戏剧张力特例合法保留**（`段烈阳 -> 段灼华:sworn`）；零删边、零重边、全合 22 项 G7 标准谓词；同步实勘确证 `m0_p5_20..25` 阵营无冲突，并产出 `74` 条母词条正文同步清单交付 PR #34。
+- **27 份独立盲审闭环**：`20` 份 R1 盲审拦截 `7` 包（含剧透泄漏、错字、现代词、无据旧评与漏标母词条）→ `7` 名全新 R2 专修与 `7` 名全新 R2 盲审 **7/7 通过**。
+
+### 全套门禁、4,096 维图谱重整与 `297/297` 回归单测复验
+- `check_v4_balanced.mjs --all --fail-on-warn`（`scanned=102857`, **`Q1–Q7` 全 `0/0`**）、`validate_story_spines.mjs`（`30` spines / `120` acts / `0` 错）、`lore:index --check`（`21,514` 条 / `24` 批 / `262/262` 槽位）、`G1–G6` 全绿（`p95 = 10.279 ms`）、`G7` 严格模式全绿（`75,432` 标准边 / `0` 孤岛）、`world:build` + `world:embed`（`21,514/21,514` 4,096 维、沿用 `21,514` 条、`32,722` 语义桥、`0` pending）、`G8` **连续第十一次三连全绿**（`G8.1 0/0`、`G8.2 13,917,203` 对余弦 `0` 错 [`b20FemaleMaxCosine = 0.7878`]、`G8.3 0/0`）、`typecheck` / `lint:deps`（`349` 模块 `0` 违规） / `build:web`（`1,957` 模块、`11.25s`）、13 套后端/契约单测 **157/157 通过**（`v22 activation_p95 = 2.596 ms`、`v24 deltaPerTurnMs = 0.0000 ms`）及全部 21 套前端单测 **140/140 通过**（共 **297/297 全绿**）。
+
+---
+
 ## [0.4.0-m16] - 2027-01-02（V4.0 阴阳平衡重建 · `B20`/`B11` 全库阵营归属证据型对账 ＋ 53 条跨词条正文同步 ＋ `Q7` 永久门禁升级：94 位 B20 阵营核清、56 条 `member_of` 边与 15 条伴生词条同步、31 份 SHA 绑定独立盲审、非魔道温情 +65.2% 与连续第十次 G8 三连全绿）
 
 ### 永久门禁、配额契约与回归测试升级
