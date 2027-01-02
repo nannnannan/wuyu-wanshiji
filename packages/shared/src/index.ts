@@ -20,5 +20,6 @@ export * from './scope.ts';
 export * from './season.ts';
 export * from './settings.ts';
 export * from './state.ts';
+export * from './story-arcs.ts';
 export * from './summaries.ts';
 export * from './taxonomy.ts';

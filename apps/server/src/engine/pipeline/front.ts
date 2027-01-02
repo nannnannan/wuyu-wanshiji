@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import { activate, activationTuning, activePath, currentInput } from '../../context/activate/index.ts';
 import { chooseResponder, frontScenePrefix, sceneActors } from '../../context/layout/index.ts';
 import { getProfile } from '../../context/profiles/index.ts';
+import { activeStoryArcAnchorIds, readDefaultStoryArcCatalog } from '../../domain/story-arcs/index.ts';
 import type { ReadonlyDb } from '../../infra/db/read/index.ts';
 import { schedule } from '../contracts/index.ts';
 import type { EngineClock, ModelClient, PreparedContext, VerdictDraft } from '../contracts/index.ts';
@@ -104,7 +105,10 @@ export async function runFront(input: FrontInput) {
     ...(deps.vector ? { vector: deps.vector } : {}),
     ...(deps.reranker ? { reranker: deps.reranker } : {}),
     ...(deps.frozenRerank ? { frozenRerank: deps.frozenRerank } : {}),
-    activeArcSourceRefs: (ctx.evidence.fortune ?? []).filter(({ status }) => status === 'active').map(({ sourceRef }) => sourceRef),
+    activeArcSourceRefs: [
+      ...(ctx.evidence.fortune ?? []).filter(({ status }) => status === 'active').map(({ sourceRef }) => sourceRef),
+      ...activeStoryArcAnchorIds(readDefaultStoryArcCatalog(), snap.flags),
+    ],
     sceneEntered: ctx.evidence.sceneEntered ?? false,
   });
   const rumors = drawnSceneRumors(ctx, activation);

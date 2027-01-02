@@ -27,7 +27,7 @@ const blank={scope:'save',loading:false,reload(){}};
 const archive:Archive={
   saveId:'save',head:'head',key:'save',api:archiveApi('save'),journal:{...blank,data:{rows:[day],management}},
   newer:false,comparison:undefined,latest:undefined,markDirty(){},async compare(){},clearComparison(){},
-  crises:blank,catalog:blank,action:'',blocked:false,async refreshBranch(){},message:undefined,notify(){},
+  crises:blank,storyArcs:blank,catalog:blank,action:'',blocked:false,async refreshBranch(){},message:undefined,notify(){},
   async run(){return false;},reload(){},
 };
 const guard:EditGuard={changed:false,dirty(){},leave:()=>true};
@@ -61,7 +61,7 @@ it('switches all five work tabs through their actions and respects EditGuard',()
   render(false);
   expect(select).not.toHaveBeenCalled();
   render(true);
-  expect(select.mock.calls.map(args=>args[0])).toEqual(['studio','cast','tasks','lore']);
+  expect(select.mock.calls.map(args=>args[0])).toEqual(['studio','cast','arcs','tasks','lore']);
 });
 
 it('renders all four pages with cuts, counts, accessible relations and disabled-role hints',()=>{

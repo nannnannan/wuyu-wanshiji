@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NotebookPen, Wind } from 'lucide-react';
 import type { YearStatus } from '@wuyu/shared';
 import { Panel } from '../ui/index.ts';
-import { memoryTabs, CastMemory, DynamicLore, TaskQueue, Catalog, Cases, Draw, Journal, ReadNotice, Studio, WorkTabs, useGuard, type Archive } from '../almanac/index.ts';
+import { memoryTabs, CastMemory, DynamicLore, StoryArcs, TaskQueue, Catalog, Cases, Draw, Journal, ReadNotice, Studio, WorkTabs, useGuard, type Archive } from '../almanac/index.ts';
 
 const crisisTabs = {active:'活跃',history:'往事',catalog:'危机图鉴',config:'设置与抽签'} as const;
 type MemoryTab = keyof typeof memoryTabs;
@@ -37,7 +37,7 @@ export function Almanac({initial,archive,status,close,instance,presets,settings}
       {danger ? crisis==='catalog'?<Catalog {...cases}/> : !archive.crises.data?<ReadNotice source={archive.crises}/>
         : crisis==='config'?<Draw guard={guard} archive={archive} open={id=>go('active',{instance:id})}/>
         : <Cases {...cases} key={crisis} history={crisis==='history'}/>
-        : !data?<ReadNotice source={archive.journal}/> :
+        : memory==='arcs'?<StoryArcs archive={archive} guard={guard}/> : !data?<ReadNotice source={archive.journal}/> :
           memory==='days'?<Journal archive={archive} guard={guard} status={status}/>:
           memory==='cast'?<CastMemory archive={archive} guard={guard}/>:
           memory==='lore'?<DynamicLore archive={archive} guard={guard} focusPlayer={initial==='lore'} tasks={()=>{if(guard.leave())setMemory('tasks');}}/>:

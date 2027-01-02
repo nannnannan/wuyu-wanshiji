@@ -36,6 +36,7 @@ export function useArchive(saveId:string, detail:SaveDetail|null, panels:{journa
   const api=useMemo(()=>archiveApi(saveId),[saveId]);
   const key=detail?.activeHead ? JSON.stringify([saveId,detail.activeHead,detail.clock?.seasonIndex]) : '';
   const crises=useRead(key,api.crises);
+  const storyArcs=useRead(panels.journal?key:'',api.storyArcs);
   const head=detail?.activeHead ?? '';
   const loadJournal=useCallback(async(signal:AbortSignal)=>{
     const data=await api.journal(signal);
@@ -95,7 +96,8 @@ export function useArchive(saveId:string, detail:SaveDetail|null, panels:{journa
   const reload=useCallback(()=>{
     journal.reload();
     crises.reload();
-  },[journal.reload,crises.reload]);
+    storyArcs.reload();
+  },[journal.reload,crises.reload,storyArcs.reload]);
   async function run(title:string, command:Command) {
     if(pending.current || blocked || !detail) return false;
     const ctrl=pending.current=new AbortController();
@@ -143,7 +145,7 @@ export function useArchive(saveId:string, detail:SaveDetail|null, panels:{journa
     clearComparison();
     reload();
   }
-  return {key,saveId,head,api,journal,newer,latest,comparison,markDirty,compare,clearComparison,crises,catalog,action,blocked:blocked || !!action,refreshBranch,
+  return {key,saveId,head,api,journal,newer,latest,comparison,markDirty,compare,clearComparison,crises,storyArcs,catalog,action,blocked:blocked || !!action,refreshBranch,
     message,notify:setMessage,run,reload};
 }
 

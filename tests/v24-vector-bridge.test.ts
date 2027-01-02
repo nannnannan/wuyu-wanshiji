@@ -521,4 +521,118 @@ it('Case 8: scoreUpperTrianglePairs preserves strict row-major order and numeric
   }
 });
 
+it('Case 9 (T24-01): scoreUpperTrianglePairs isolates re-entrant calls, zero-pads short vectors, and recovers after callback throw', () => {
+  const a = Float32Array.from({ length: 16 }, () => 0.25);
+  const zero = new Float32Array(16);
+
+  // Short-vector stale-buffer check: after filling scratch memory with non-zero vectors, a shorter vector must pad with zeros.
+  let afterZero = -1;
+  let afterOne = -1;
+  scoreUpperTrianglePairs([zero, zero], 16, () => {});
+  scoreUpperTrianglePairs([a, new Float32Array(8)], 16, (_i, _j, d) => { afterZero = d; });
+  scoreUpperTrianglePairs([a, a], 16, () => {});
+  scoreUpperTrianglePairs([a, new Float32Array(8)], 16, (_i, _j, d) => { afterOne = d; });
+  expect(afterZero).toBe(0);
+  expect(afterOne).toBe(0);
+
+  // Nested re-entrant call inside onPair must not corrupt the outer Wasm SIMD scratch memory.
+  let nestedTriggered = false;
+  const outerValues: number[] = [];
+  scoreUpperTrianglePairs(Array.from({ length: 6 }, () => a), 16, (_i, _j, d) => {
+    outerValues.push(d);
+    if (!nestedTriggered) {
+      nestedTriggered = true;
+      scoreUpperTrianglePairs(Array.from({ length: 6 }, () => zero), 16, () => {});
+    }
+  });
+  expect(outerValues).toHaveLength(15);
+  expect(outerValues.every((d) => Math.abs(d - 1) < 1e-6)).toBe(true);
+
+  // Throwing inside onPair must release the re-entrancy guard cleanly for subsequent SIMD calls.
+  expect(() => scoreUpperTrianglePairs([a, a], 16, () => { throw new Error('boom'); })).toThrow('boom');
+  let recovered = -1;
+  scoreUpperTrianglePairs([a, a], 16, (_i, _j, d) => { recovered = d; });
+  expect(recovered).toBeCloseTo(1, 6);
+});
+
+it('Case 10 (T24-01): evaluateG8_2 matches exact float64 threshold decisions across 0.82/0.84/0.86/0.88 regardless of vector order', async () => {
+  type G82Result = { ok: boolean; errorCount: number; warningCount: number; metrics: { globalMaxCosine: number } };
+  const g8Path: string = '../scripts/validate_vector_rerank_g8.mjs';
+  const { evaluateG8_2 } = (await import(g8Path)) as { evaluateG8_2: (arg: Record<string, unknown>) => G82Result };
+  const { DatabaseSync } = await import('node:sqlite');
+  const dim = 4096;
+  const norm = (x: Float32Array) => {
+    let sum = 0;
+    for (let i = 0; i < x.length; i++) sum += x[i]! * x[i]!;
+    const f = 1 / Math.sqrt(sum);
+    return x.map((z) => z * f);
+  };
+  const dot64 = (a: Float32Array, b: Float32Array) => {
+    let s = 0;
+    for (let i = 0; i < a.length; i++) s += a[i]! * b[i]!;
+    return s;
+  };
+  const categories: Record<string, string> = { '.82': 'event_adventure', '.84': 'npc_core', '.86': 'npc_core', '.88': 'herb_flora' };
+  const dir = tempDirectory();
+  try {
+    const cases: Array<[string, number, number]> = [
+      ['.82', 0, 1], ['.84', 2e-8, 1], ['.84', -1e-6, 4],
+      ['.86', 1e-7, 1], ['.86', -1e-6, 4], ['.88', -1e-6, 1],
+    ];
+    for (const [limit, delta, mask] of cases) {
+      const policy = Number(limit);
+      const x = policy + delta;
+      const cat = categories[limit]!;
+      const a = Float32Array.from({ length: dim }, () => 1 / 64);
+      const b = a.map((_, i) => (x + (i & mask ? -1 : 1) * Math.sqrt(1 - x * x)) / 64);
+      const fillers = [16, 32, 64, 128, 256].map((bit) => a.map((_, i) => (i & bit ? -1 : 1) / 64));
+      const exactCos = dot64(norm(a), norm(b));
+      const results = [];
+      for (const place of [1, 3, 6]) {
+        const order = ['a', 'u', 'v', 'w', 'x', 'y'];
+        order.splice(place, 0, 'b');
+        const vectors = [a, ...fillers];
+        vectors.splice(place, 0, b);
+        const dbPath = join(dir.path, `g82_${limit.slice(1)}_${delta}_${place}.sqlite`);
+        const db = new DatabaseSync(dbPath);
+        const originById = new Map<string, { batch: string; milestone: string }>();
+        try {
+          db.exec("PRAGMA synchronous=OFF; PRAGMA journal_mode=MEMORY; BEGIN; CREATE TABLE meta (key TEXT, value TEXT); INSERT INTO meta VALUES ('embedding_model','test'),('embedding_dim','4096'); CREATE TABLE lore_entries (id TEXT PRIMARY KEY, category TEXT, title TEXT, region TEXT, location_id TEXT, group_key TEXT, body_json TEXT, status TEXT); CREATE TABLE lore_embeddings (entry_id TEXT, model TEXT, dim INTEGER, vec BLOB); CREATE TABLE lore_relations (src TEXT, dst TEXT, rel TEXT)");
+          const insEntry = db.prepare('INSERT INTO lore_entries VALUES (?,?,?,?,?,?,?,?)');
+          const insEmb = db.prepare('INSERT INTO lore_embeddings VALUES (?,?,?,?)');
+          for (const [idx, id] of order.entries()) {
+            const focus = id === 'a' || id === 'b';
+            originById.set(id, { batch: id === 'a' ? 'B01' : 'B02', milestone: 'M4' });
+            insEntry.run(
+              id, cat, id, 'global', null, focus && limit === '.82' ? 'adv_slot:one' : null,
+              JSON.stringify({ gender: focus ? 'female' : 'male' }), 'canon',
+            );
+            insEmb.run(id, 'test', dim, Buffer.from(vectors[idx]!.buffer));
+          }
+          db.exec('COMMIT;');
+        } finally { db.close(); }
+        const res = evaluateG8_2({
+          dbPath, skipVectors: false, packs: new Map([['B01', { category: cat }], ['B02', { category: cat }]]),
+          originById, packRelations: [], effectiveMilestone: 'M4', selectedBatches: ['B01', 'B02'], isPartial: false,
+        });
+        results.push({ ok: res.ok, errors: res.errorCount, warnings: res.warningCount, max: res.metrics.globalMaxCosine });
+      }
+      // Order invariance across dotJs (place=1), scoreTile3x3 (place=3), and scoreRow (place=6):
+      expect(results[1]).toEqual(results[0]);
+      expect(results[2]).toEqual(results[0]);
+      // Decision must match exact float64 cosine comparison against the policy limit:
+      if (limit === '.84') {
+        expect(results[0]!.warnings).toBe(exactCos > 0.84 ? 1 : 0);
+        expect(results[0]!.errors).toBe(0);
+      } else {
+        expect(results[0]!.errors).toBe(exactCos > policy ? 1 : 0);
+        expect(results[0]!.ok).toBe(!(exactCos > policy));
+      }
+    }
+  } finally {
+    dir.cleanup();
+  }
+}, 20_000);
+
+
 

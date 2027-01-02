@@ -3,13 +3,13 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import {
   OFFSTAGE_LABEL, CrisisCatalogQuerySchema, CheckpointCreateRequestSchema, isPlaceCategory, OPENING_REGIONS_META, PLACE_CATEGORIES, ROLE_SPECS, roleForProfile,
-  SaveCreateRequestSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema, SaveSummarySchema, SandboxDialRequestSchema,
+  SaveCreateRequestSchema, SaveOpeningRequestSchema, SaveOpeningResponseSchema, SaveSummarySchema, SandboxDialRequestSchema, StoryArcCatalogQuerySchema,
   formatPublicPlayerPersona, publicPlayerDetail,
   narratorExcerpt, roleWindowSettings, realmVisibility, TreeQuerySchema, TurnCreateRequestSchema, WorldRevisionSchema,
 } from '@wuyu/shared';
 import type {
   AgentRole, DynamicLorePatch, ObsessionUpdate, ContextPreferencePatch, CrisisCatalogQuery, CrisisConfigPatch, CrisisDraw, CrisisPatch, RevisionGuard, DailySummaryGenerate,
-  DailySummaryPatch, DailySummaryQuery, DailyRestore, PresetPatch, SwipeRequest, PublicCrisisTemplate,
+  DailySummaryPatch, DailySummaryQuery, DailyRestore, PresetPatch, SwipeRequest, PublicCrisisTemplate, StoryArcCatalogQuery, StoryArcPatch,
   CanonicalMessage, ContextRequest, OpeningMode, OpeningOptionsResponse, ProfileId, SaveCreateRequest, SaveCreateResponse,
   SaveOpeningRequest, SaveOpeningResponse, TreeQuery, TurnCreateRequest,
 } from '@wuyu/shared';
@@ -24,6 +24,7 @@ import { backgroundPart, backgroundWindow, loreRef } from '../context/layout/ind
 import { compileCleaning } from '../context/render/index.ts';
 import type { Cleaner } from '../context/render/index.ts';
 import { loadCatalog, matches } from '../domain/crises/index.ts';
+import { matchesStoryArcCatalog, readDefaultStoryArcCatalog, toCatalogItem } from '../domain/story-arcs/index.ts';
 import { getPublicLore, LoreIndex, shouldRequestEmbeddingDimensions } from '../domain/lore/read/index.ts';
 import type { LoreReranker, RerankOutcome, SaveLore, VectorRecall } from '../domain/lore/read/index.ts';
 import { MemoryDraftSchema, safeMemoryLine } from '../domain/memory/index.ts';
@@ -1212,6 +1213,13 @@ export function createEngine(options: EngineOptions = {}) {
     drawCrisis: (id: string, body: CrisisDraw) => exclusive(id, () => store(id).drawCrisis(body)),
     patchCrisis: (id: string, key: string, patch: CrisisPatch) => exclusive(id, () => store(id).patchCrisis(key, patch)),
     patchCrisisConfig: (id: string, patch: CrisisConfigPatch) => exclusive(id, () => store(id).patchCrisisConfig(patch)),
+    storyArcCatalog(query: StoryArcCatalogQuery = {}) {
+      const checked = StoryArcCatalogQuerySchema.parse(query);
+      return readDefaultStoryArcCatalog().filter((item) => matchesStoryArcCatalog(item, checked)).map(toCatalogItem);
+    },
+    listStoryArcs: (id: string) => store(id).storyArcs(readDefaultStoryArcCatalog(), master()),
+    patchStoryArc: (id: string, arcId: string, patch: StoryArcPatch) =>
+      exclusive(id, () => store(id).patchStoryArc(arcId, patch, readDefaultStoryArcCatalog(), master())),
     yearStatus: (id: string) => store(id).yearStatus(),
     waitForSeasonJob: seasons.wait,
     waitForTurn(turnId: string) { getRun(turnId); return turns.wait(turnId); },

@@ -93,6 +93,19 @@ function wasmSection(id: number, payload: readonly number[]): number[] {
 }
 
 let cachedSimd: SimdEngine | null | undefined;
+let simdInUse = false;
+
+function copyVectorRow(dst: Float32Array, rowIdx: number, src: Float32Array, dim: number): void {
+  const base = rowIdx * dim;
+  if (src.length === dim) {
+    dst.set(src, base);
+  } else if (src.length < dim) {
+    dst.set(src, base);
+    dst.fill(0, base + src.length, base + dim);
+  } else {
+    dst.set(src.subarray(0, dim), base);
+  }
+}
 
 /**
  * Zero-dependency inline WebAssembly SIMD f32x4 kernels:
@@ -299,7 +312,9 @@ export function buildVectorBridges(
   }
   if (sorted.length < 2) return [];
 
-  const simd = dimension % 16 === 0 ? getSimdEngine() : null;
+  const simd = !simdInUse && dimension % 16 === 0 ? getSimdEngine() : null;
+  if (simd) simdInUse = true;
+  try {
   const maxN = sorted.length;
   const scratchFloats = maxN * dimension + (simd ? 3 * maxN : 0);
   const backing = simd ? simd.ensureBytes(scratchFloats * 4) : new Float32Array(maxN * dimension);
@@ -499,12 +514,16 @@ export function buildVectorBridges(
   }
   result.sort((a, b) => compareText(a.src, b.src) || compareText(a.dst, b.dst));
   return result;
+  } finally {
+    if (simd) simdInUse = false;
+  }
 }
 
 /**
  * Computes all upper-triangle dot products `(i < j)` over `vectors` in strict row-major order
  * (`i = 0..n-2`, `j = i+1..n-1`), using the 3x3 Wasm SIMD tile kernel when `dim` is a positive multiple of 16
- * and falling back to 8-way unrolled JS otherwise.
+ * and falling back to 8-way unrolled JS otherwise. Re-entrant calls automatically fall back to an isolated
+ * JS buffer so nested callbacks never corrupt the outer Wasm scratch memory, and short vectors are zero-padded.
  */
 export function scoreUpperTrianglePairs(
   vectors: readonly Float32Array[],
@@ -514,65 +533,70 @@ export function scoreUpperTrianglePairs(
   const n = vectors.length;
   if (n < 2 || dim <= 0) return;
 
-  const simd = dim >= 16 && dim % 16 === 0 ? getSimdEngine() : null;
+  const simd = !simdInUse && dim >= 16 && dim % 16 === 0 ? getSimdEngine() : null;
   if (simd) {
-    const matFloats = n * dim;
-    const out0Floats = matFloats;
-    const out1Floats = matFloats + n;
-    const out2Floats = matFloats + 2 * n;
-    const backing = simd.ensureBytes((matFloats + 3 * n) * 4);
-    for (let i = 0; i < n; i++) backing.set(vectors[i]!, i * dim);
+    simdInUse = true;
+    try {
+      const matFloats = n * dim;
+      const out0Floats = matFloats;
+      const out1Floats = matFloats + n;
+      const out2Floats = matFloats + 2 * n;
+      const backing = simd.ensureBytes((matFloats + 3 * n) * 4);
+      for (let i = 0; i < n; i++) copyVectorRow(backing, i, vectors[i]!, dim);
 
-    const rowBytes = dim * 4;
-    const out0ByteOff = out0Floats * 4;
-    const out1ByteOff = out1Floats * 4;
-    const out2ByteOff = out2Floats * 4;
+      const rowBytes = dim * 4;
+      const out0ByteOff = out0Floats * 4;
+      const out1ByteOff = out1Floats * 4;
+      const out2ByteOff = out2Floats * 4;
 
-    let i = 0;
-    for (; i + 2 < n; i += 3) {
-      const d01 = dotJs(backing, i * dim, (i + 1) * dim, dim);
-      const d02 = dotJs(backing, i * dim, (i + 2) * dim, dim);
-      const d12 = dotJs(backing, (i + 1) * dim, (i + 2) * dim, dim);
+      let i = 0;
+      for (; i + 2 < n; i += 3) {
+        const d01 = dotJs(backing, i * dim, (i + 1) * dim, dim);
+        const d02 = dotJs(backing, i * dim, (i + 2) * dim, dim);
+        const d12 = dotJs(backing, (i + 1) * dim, (i + 2) * dim, dim);
 
-      const jStart = i + 3;
-      const totalCols = n - jStart;
-      if (totalCols > 0) {
-        const count3 = Math.floor(totalCols / 3);
-        const tiledCols = count3 * 3;
-        if (count3 > 0) {
-          simd.scoreTile3x3(i * rowBytes, jStart * rowBytes, count3, rowBytes, out0ByteOff, out1ByteOff, out2ByteOff);
+        const jStart = i + 3;
+        const totalCols = n - jStart;
+        if (totalCols > 0) {
+          const count3 = Math.floor(totalCols / 3);
+          const tiledCols = count3 * 3;
+          if (count3 > 0) {
+            simd.scoreTile3x3(i * rowBytes, jStart * rowBytes, count3, rowBytes, out0ByteOff, out1ByteOff, out2ByteOff);
+          }
+          const tailCols = totalCols - tiledCols;
+          if (tailCols > 0) {
+            const tailB = (jStart + tiledCols) * rowBytes;
+            const tailOff = tiledCols * 4;
+            simd.scoreRow(i * rowBytes, tailB, tailCols, rowBytes, out0ByteOff + tailOff);
+            simd.scoreRow((i + 1) * rowBytes, tailB, tailCols, rowBytes, out1ByteOff + tailOff);
+            simd.scoreRow((i + 2) * rowBytes, tailB, tailCols, rowBytes, out2ByteOff + tailOff);
+          }
         }
-        const tailCols = totalCols - tiledCols;
-        if (tailCols > 0) {
-          const tailB = (jStart + tiledCols) * rowBytes;
-          const tailOff = tiledCols * 4;
-          simd.scoreRow(i * rowBytes, tailB, tailCols, rowBytes, out0ByteOff + tailOff);
-          simd.scoreRow((i + 1) * rowBytes, tailB, tailCols, rowBytes, out1ByteOff + tailOff);
-          simd.scoreRow((i + 2) * rowBytes, tailB, tailCols, rowBytes, out2ByteOff + tailOff);
-        }
+
+        onPair(i, i + 1, d01);
+        onPair(i, i + 2, d02);
+        for (let off = 0; off < totalCols; off++) onPair(i, jStart + off, backing[out0Floats + off]!);
+
+        onPair(i + 1, i + 2, d12);
+        for (let off = 0; off < totalCols; off++) onPair(i + 1, jStart + off, backing[out1Floats + off]!);
+
+        for (let off = 0; off < totalCols; off++) onPair(i + 2, jStart + off, backing[out2Floats + off]!);
       }
 
-      onPair(i, i + 1, d01);
-      onPair(i, i + 2, d02);
-      for (let off = 0; off < totalCols; off++) onPair(i, jStart + off, backing[out0Floats + off]!);
-
-      onPair(i + 1, i + 2, d12);
-      for (let off = 0; off < totalCols; off++) onPair(i + 1, jStart + off, backing[out1Floats + off]!);
-
-      for (let off = 0; off < totalCols; off++) onPair(i + 2, jStart + off, backing[out2Floats + off]!);
-    }
-
-    for (; i < n - 1; i++) {
-      const jStart = i + 1;
-      const count = n - jStart;
-      simd.scoreRow(i * rowBytes, jStart * rowBytes, count, rowBytes, out0ByteOff);
-      for (let off = 0; off < count; off++) onPair(i, jStart + off, backing[out0Floats + off]!);
+      for (; i < n - 1; i++) {
+        const jStart = i + 1;
+        const count = n - jStart;
+        simd.scoreRow(i * rowBytes, jStart * rowBytes, count, rowBytes, out0ByteOff);
+        for (let off = 0; off < count; off++) onPair(i, jStart + off, backing[out0Floats + off]!);
+      }
+    } finally {
+      simdInUse = false;
     }
     return;
   }
 
   const backing = new Float32Array(n * dim);
-  for (let i = 0; i < n; i++) backing.set(vectors[i]!, i * dim);
+  for (let i = 0; i < n; i++) copyVectorRow(backing, i, vectors[i]!, dim);
   for (let i = 0; i < n - 1; i++) {
     for (let j = i + 1; j < n; j++) {
       onPair(i, j, dotJs(backing, i * dim, j * dim, dim));

@@ -2,9 +2,10 @@ import {
   API_CONTRACTS, CastMemorySchema, DynamicLoreListSchema, DynamicLorePatchSchema, LoreScribeReceiptSchema, DailyRestoreSchema, MemoryQueueSchema, NpcPatchEditSchema, PresetPatchSchema, PresetViewSchema,
   ContextManagementSchema, ContextPreferencePatchSchema, CrisisConfigPatchSchema, CrisisConfigSchema,
   CrisisDrawResultSchema, CrisisDrawSchema, CrisisPatchSchema, CrisisStateSchema, DailySummaryGenerateSchema,
-  DailyTargetSchema, RevisionGuardSchema, DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema, YearStatusSchema,
+  DailyTargetSchema, RevisionGuardSchema, DailySummaryPatchSchema, DailySummarySchema, OkResponseSchema, SaveCrisisSchema, SaveDetailSchema,
+  SaveStoryArcSchema, SaveStoryArcStateSchema, StoryArcPatchSchema, YearStatusSchema,
 } from '@wuyu/shared';
-import type { DynamicLorePatch, DailyRestore, PresetPatch, ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummaryGenerate, DailySummaryPatch, RevisionGuard } from '@wuyu/shared';
+import type { DynamicLorePatch, DailyRestore, PresetPatch, ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummaryGenerate, DailySummaryPatch, RevisionGuard, StoryArcPatch } from '@wuyu/shared';
 import { request, type RequestOptions } from '../net/index.ts';
 import { PlayerBookGuardSchema, PlayerBookPatchSchema, PlayerBookSchema, type PlayerBookGuard, type PlayerBookPatch } from '@wuyu/shared';
 
@@ -72,6 +73,9 @@ export function archiveApi(saveId:string) {
       {method:'PATCH',body:validated(CrisisConfigPatchSchema,body),signal}),
     respond:(id:string,body:CrisisPatch,signal:AbortSignal)=>read(crises+'/'+encodeURIComponent(id),SaveCrisisSchema,
       {method:'PATCH',body:validated(CrisisPatchSchema,body),signal}),
+    storyArcs:(signal:AbortSignal)=>read(base+'/story-arcs',SaveStoryArcStateSchema,{signal}),
+    patchStoryArc:(arcId:string,body:StoryArcPatch,signal:AbortSignal)=>read(base+'/story-arcs/'+encodeURIComponent(arcId),SaveStoryArcSchema,
+      {method:'PATCH',body:validated(StoryArcPatchSchema,body),signal}),
   };
 }
 export type ArchiveApi = ReturnType<typeof archiveApi>;

@@ -4,7 +4,7 @@ import { Busy, Failure } from '../ui/index.ts';
 import type { Archive } from './useArchive.ts';
 import './workbench.css';
 
-export const memoryTabs = {days:'日录总结',studio:'记忆工坊',cast:'人物与关系',tasks:'后台任务',lore:'动态词条'} as const;
+export const memoryTabs = {days:'日录总结',studio:'记忆工坊',cast:'人物与关系',arcs:'山海脉络',tasks:'后台任务',lore:'动态词条'} as const;
 export type EditGuard = {changed:boolean; dirty:(v:boolean,discard?:()=>void)=>void; leave:()=>boolean};
 
 export function useGuard(markDirty:(v:boolean)=>void): EditGuard {
