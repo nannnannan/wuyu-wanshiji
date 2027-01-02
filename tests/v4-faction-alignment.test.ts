@@ -25,6 +25,7 @@ interface CheckV4BalancedMod {
     entryAlignmentById: ReadonlyMap<string, string>,
   ) => AuditFinding[];
   auditTextBlock: (text: string, opts?: { isMo?: boolean }) => AuditFinding[];
+  countWarmthSignals: (text: string) => number;
 }
 
 const ROOT_DIR = resolve(import.meta.dirname, '..');
@@ -176,5 +177,13 @@ describe('V4.0 Q7 faction_id vs alignment consistency & 正魔共守 guard', () 
     }
 
     expect(violations).toEqual([]);
+  });
+
+  it('recognizes classical Chinese hospitality expressions in countWarmthSignals without requiring modern 免费', async () => {
+    const { countWarmthSignals } = await loadChecker();
+    const classicalProse =
+      '冬夜雪大，掌柜笑眯眯掀帘迎客，灶上白添一碗姜汤与热粥，让迷途行脚人上暖炕借宿，天明临行分文不取，街坊都赞他古道热肠、实诚厚道。';
+    expect(countWarmthSignals(classicalProse)).toBeGreaterThanOrEqual(8);
+    expect(classicalProse.includes('免费')).toBe(false);
   });
 });
