@@ -1,8 +1,36 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2026-12-30　**V4.0 阴阳平衡重建 · 阶段 5B 第三波 A（Milestone 10 · PR #26：`feat/v4-balanced-stage5b-wave3a-clean-prose`，246 条零重叠非 B20 剩余高频现代出戏词精修波，含 95 位 `B21` 纯血 `npc.md` 五模块原型，64/64 独立一单即焚盲审 ＋ 26 份真实打回专修，达成全库非 B20 词条扩展元泄漏/套话/高频现代出戏词三项清零 `0/0/0`）** 已通过全套 G1–G8 门禁（**连续第四次 G8.1/G8.2/G8.3 三连全绿**）、4,096 维精准增量重嵌（精确新算 `246` 条、`0` pending）与 60/60 回归单测并合入 `main`（累计完成 V4.0 正典十三卷 ＋ `1,857` 条零重叠核心词条 ＋ `60` 条图谱元信息 ＋ `538` 份独立短命盲审；阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`，阶段 5A 见 PR #23 `55d0348`，阶段 5B 第一波＋G8.2 SIMD 见 PR #24 `ad1f465`，阶段 5B 第二波见 PR #25 `532e281`）。云端集群维持 **20 并发满载**（全员 `gemini-4-hydrogen-xhigh`、单代理严格 `< 200k` tokens 一单即焚），正全速推进 **阶段 5B 第三波 B（全库剩余 `124` 位 `B20` 纯血六组件核心人物，含 `110` 条高频出戏词 ＋ `14` 条剩余元泄漏/套话，冲击全库 `21,514` 条 `meta_ext / cliche_ext / slang_tier1` 全归零 `0/0/0` -> PR #27）** 与 **阶段 6（V4.0 阴阳平衡多幕故事线骨架）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+> 2027-01-01　**V4.0 阴阳平衡重建 · 阶段 5B 第三波 B ＋ 合片管线 M1–M4 原子事务加固（Milestone 11 · PR #27：`feat/v4-balanced-stage5b-wave3b-clean-prose`，独立工具修复提交 `0c5635b` ＋ `145` 位去重 `B20` 纯血六组件核心人物精修，经 `313` 份独立一单即焚 SHA 绑定盲审裁决与 `175` 次真实打回专修，达成全库 `21,514` 条 `meta_ext / cliche_ext / slang_tier1` 非锚点 `0 / 0 / 0` 清零与全库 `3,154` 名 `B20/B21` 人物 `persona-slicer` 0 回退）** 已通过全套 G1–G8 门禁（**连续第五次 G8.1/G8.2/G8.3 三连全绿**）、4,096 维精准增量重嵌（精确新算 `145` 条、`0` pending）与 `67/67` 回归单测（含 `v4-pipeline` 7/7 隔离回归与 `P23-01 上官云岫` / `P23-02 江沧冥` 切片复验）。累计完成 V4.0 正典十三卷 ＋ `1,981` 条零重叠核心词条（另含 `21` 条跨波回归/尾项二次校准） ＋ `60` 条图谱元信息 ＋ `851` 份独立短命盲审（阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`，阶段 5A 见 PR #23 `55d0348`，阶段 5B 第一波＋G8.2 SIMD 见 PR #24 `ad1f465`，阶段 5B 第二波见 PR #25 `532e281`，阶段 5B 第三波 A 见 PR #26 `308ea5d`）。PR #27 合入后立即无缝推进 **阶段 6（V4.0 阴阳平衡多幕故事线骨架 ＋ `T24-01` G8.2 float64 边界复核）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
 
-## V4.0 阴阳平衡重建 · 阶段 5B 第三波 A（Milestone 10 · PR #26）交付事实（2026-12-30 · 20 并发 `< 200k` 一单即焚）
+## V4.0 阴阳平衡重建 · 阶段 5B 第三波 B ＋ 合片管线 M1–M4 加固（Milestone 11 · PR #27）交付事实（2027-01-01 · 20 并发 `< 200k` 一单即焚）
+
+- **独立代码提交 `0c5635b`：`scripts/v4_pipeline.mjs` 三个高危合片 Bug（M1–M4）＋ 实机 `persona-slicer` 门禁修复**：
+  - **M1 并发覆写/基线过期/写入锁**：新增跨工单重复 ID 冲突拒收、落盘基线 `sourceEntrySha256` 校验（过期工单自动拒绝）与带死 PID 回收的互斥文件锁（`LOCK_CONTENTION` 结构化退出）；
+  - **M2 强制校验＋SHA 绑定盲审＋实时切片器门禁**：`apply-lore` / `apply-canon` 强制重跑完整 `validateTicket`（含实机调用 `apps/server/src/domain/lore/read/persona-slicer.ts` 校验 `B20/B21` 分段/过渡/渗透解析）并核验独立 `PASS` 裁决中 `reviewedOutputHashes[ticketId] === canonical outputSha256`，彻底堵死未经审稿、驳回稿或审后篡改稿落盘；
+  - **M3 两阶段原子事务与崩溃恢复**：合片全批次预检、正典分段完整性与唯一性校验、临时暂存写盘、写盘失败自动全量回滚与 `SIGKILL` 异常中断恢复（`recover-tx`）；
+  - **M4 完整 `body_json` 对照**：`build-review` 审稿包补齐 `bodyJsonBefore/After`、`changedFields` 与逐字段 `fieldDiffs`；
+  - **隔离回归测试**：新增 `tests/v4-pipeline.test.ts` 完整复现并验证 M1–M4 与 `上官云岫/江沧冥/百里扶寰` 切片回归，**7/7 通过**。
+- **`145` 位去重 `B20` 纯血六组件核心人物精修与全库 `0 / 0 / 0` 清零（`126` 主波 ＋ `24` 外科尾项，含 `5` 项重合；经升级版 `v4_pipeline.mjs` 两笔原子事务 `tx_1798733176129_d830ebc5` 与 `tx_1798850805814_2f5e0939` 落盘）**：
+  - **主波（`126` 位 `B20`）**：覆盖原定 `124` 位剩余 `B20` 目标（`110` 条高频现代出戏词 ＋ `14` 条剩余元泄漏/套话）及 `2` 例交接审计回归项（`P23-01 上官云岫` `npc.zhongtian.m0_p5_17`、`P23-02 江沧冥` `npc.beihai.jiang_cangming`）；经 `126/126` 一单即焚独立 SHA 绑定盲审（累计 `300` 份主波裁决：`11` 份 `rev2` 首过 ＋ `101` 份 `rev3` 返修通过 ＋ `14` 份 `rev4` 终审通过，共计 `174` 次真实驳回专修）；
+  - **全库实扫尾项外科清零（`24` 位 `B20`，切 `12` 份微包 `s5b3c_B20_01..12`）**：全库实扫同步捕获并彻底清零 `1` 处 `G4.leak_term`（`npc.xihuang.v3_di_tuling` 狄屠灵公开区「赤狼骑」→「赤霄精锐」）及全库 `B20` 最后 `23` 条漏网扩展元指令（`不要把/别把/切勿把/严禁把/绝不能把…写成/演成`）、网文标签（`病娇/反差萌`）与出戏词（`死磕/快艇`），经 `13` 份独立 SHA 绑定盲审（`11` 首过 ＋ `1` 驳回专修后 `rev2` 通过）全部过关；
+  - **全库 `21,514` 条最终实测计数**：`meta_ext = 0`、`cliche_ext = 0`、`slang_tier1 = 0` 非锚点（全库仅余 `1` 处不可改专名锚点 `event.zhongtian.m0_p5_12_adv`「心火过载传灯化暖阳执念」）。
+- **`persona-slicer` 全库与交接专项复验**：
+  - 全库 `664 / 664` 位 `B20` 核心人物与 `2,490 / 2,490` 位 `B21` 常驻原型实机 `parsePersona` 扫描：**`0` fallback、`0` 零过渡、`0` 零渗透**；
+  - 交接专项脚本 `section_check.mjs` ＋ `persona_context.mjs` 复验 `P23-01 上官云岫`（`core`, `static=1548`, `dynamic=776`, `transition=true`, `ordinary wrongLeak=false`）与 `P23-02 江沧冥`（`core`, `static=1425`, `dynamic=849`, `transition=true`, `ordinary wrongLeak=false`）全部恢复正常切片。
+- **防矫枉过正温情实测遥测**：在 PR #27 全部 `145` 位去重改动 `B20` 核心人物中，非魔道（`85` 位凡人/正道/中立/天庭/地府）烟火温情信号由 `670` **升至 `1,040`（`+370`，`+55.2%`，`1.552×`）**，魔道（`60` 位）洗白伪善信号维持 **`0`**。
+- **显式跟踪项（未盲改、留痕追踪）**：
+  - **`T24-01`（G8.2 SIMD float32 边界精度复核）**：`scoreUpperTrianglePairs` 使用 `f32x4` SIMD 累加，拟于阶段 6 同步在 `scripts/validate_vector_rerank_g8.mjs` 中对接近 `0.82 / 0.88` 阈值（如 `[limit - 0.002, limit + 0.002]`）的候选对追加 `float64` 精确复算，确保零边界误判；
+  - **`T26-01`（7 名带 `member_of` 边但 `faction_id: null` 的 NPC）**：保留原样不做盲目回填，待逐一核定「正式门徒 vs 客卿/外聘/散修挂名」后再分类落库。
+- **全套门禁、4,096 维增量重嵌与回归单测实测**：
+  - `node scripts/check_v4_balanced.mjs --all --fail-on-warn`：**`PASS`**（`scanned=21338`, `Q1–Q6` 全 `0` errors / `0` warnings）；
+  - `pnpm lore:index -- --check`：**`PASS`**（`21,514` 条、`24` 批、`262/262` 槽位）；
+  - `pnpm lore:validate -- --all --milestone M4 --gates 1-6`：**`PASS`**（第 1–6 关全绿，公开全文检索 `p95 = 8.116 ms`）；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`PASS`**（`G7.1–G7.6` 全绿，`75,432` 标准关系边、`0` 野谓词、`0` 孤岛、`averageDegree = 7.0559`）；
+  - `pnpm world:build` ＋ `pnpm world:embed`（`Qwen/Qwen3-Embedding-8B`, `dim=4096`）：**`21,514 / 21,514` 全量完成（精确增量新嵌 `145` 条、沿用 `21,369` 条、`0` pending、`32,712` 条跨品类语义桥、`bridgeElapsedMs = 177.2s`）**；
+  - `node scripts/validate_vector_rerank_g8.mjs`：**连续第五次全项 `PASS`**：`G8.1` **`0` errors / `0` warnings**（`summarySqueezedOut=0`, `coreUnder80=0`, `minCoreAliveChars=88`）、`G8.2` 全库 `13,917,203` 对余弦 **`0` errors**（`b20FemaleMaxCosine = 0.7992`, `b22SameSlotMaxCosine = 0.8519`）、`G8.3` **`0` errors / `0` warnings**（`maxNodeDegree=77`, `maxContainerDegree=65`）；
+  - `pnpm typecheck`、`pnpm lint:deps`（`345` 模块 / `1,721` 依赖 / `0` 违规）、`pnpm build:web`（`1,955` 模块、`9.69s`）与 7 套回归测试（`v4-pipeline` 7/7、`v24-vector-bridge` 8/8、`c1-realm` 16/16、`v22-hybrid-graph-vector` 8/8 [`activation_p95 = 3.195 ms`]、`v23-qwen3-reranker` 8/8、`v26-opening-role-position` 6/6、`v3-year-summary-crisis` 14/14，共 **67/67 通过**）全绿。
+
+## V4.0 阴阳平衡重建 · 阶段 5B 第三波 A（Milestone 10 · PR #26 `308ea5d`）交付事实（2026-12-30 · 20 并发 `< 200k` 一单即焚）
 
 - **246 条零重叠非 B20 剩余高频现代出戏词手写精修（横跨 9 批 `B15–B19, B21–B24`、134 份分片，含 95 位 `B21` 纯血 `npc.md` 五模块原型，0 脚本批量换词）**：
   - 全量 `64/64` 份微任务包（单包硬上限 `<= 22.4 KB`）均由一单即焚 `gemini-4-hydrogen-xhigh`（严格 `< 200k` tokens）逐条手写精修，零重叠于 PR #18–PR #25 已合入词条、零改原 `title`、零断链，合片前通过全量不可变字段/`keys`/`body_json`/公密 0 重合深层审计（`issueCount = 0`），达成全库非 B20 词条扩展元指令泄漏、套话标签与高频现代出戏词 **`0 / 0 / 0` 三项清零**（仅余物理「锁死」原义与不可变专名锚点 `心火过载传灯化暖阳执念`）。
