@@ -1,6 +1,28 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2027-01-02　**V4.0 阴阳平衡重建 · 阶段 6 多幕故事线骨架全栈落地 ＋ `T24-01` G8.2 精度与 SIMD 并发安全修复（Milestone 12 · PR #28：`feat/v4-balanced-stage6-story-spines`）**：① 彻底关闭 `T24-01`（`vector-bridge.ts` 重入保护与短向量补零 ＋ `validate_vector_rerank_g8.mjs` `float64` 临界双精复算，与 PR #23 `55d0348` 逐对复核 `affected=0 / statusFlips=0`）；② 经 **20 并发 `< 200k` 一单即焚 `gemini-4-hydrogen-xhigh` ＋ `46` 份 SHA-256 绑定独立盲审 ＋ `31` 次真实驳回外科重修**，交付 `30` 条 V4.0 阴阳平衡四幕故事线（共 `120` 幕、串联 `263` 个活体正典锚点与 `37` 条危机池、五域开局炼气全覆盖 `3/2/2/2/1`、严格防剧透隔离、零数据库 V9 迁移分支级状态账本），贯通 `@wuyu/shared` → `apps/server` → `apps/web`「山海脉络」新中式面板；全套门禁（**连续第六次 G8.1/G8.2/G8.3 三连全绿**）、`validate_story_spines.mjs`（`0` 错）、`lint:deps`（`349` 模块 `0` 违规）与 **`310/310` 自动化单测**（14 套后端/契约单测 `170/170` ＋ 全部 21 套前端单测 `140/140`）全部绿灯。累计完成 V4.0 正典十三卷 ＋ `1,981` 条零重叠核心词条（另含 `21` 条跨波回归校准） ＋ `30` 条四幕故事线骨架 ＋ `897` 份独立短命盲审（PR #17–#27 均已合入 `main`）。PR #28 合入后立即无缝推进 **PR #29（`T26-01` ＋ 全库 `113` 名 `member_of -> sect_force` 且 `faction_id: null` NPC 核定归类及 `lore_relations.note` 陈旧前 V4 口径清洗）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+> 2027-01-02　**V4.0 阴阳平衡重建 · `T26-01` 全库 `113` 名 B21 NPC 归属核定 ＋ 全库 `75,432` 条关系注释与 `6,300` 条 `canon_facts` 深度 V4 同步及质量门禁永久升级（Milestone 13 · PR #29：`feat/v4-balanced-t26-relations-alignment`）**：① 永久升级 `scripts/check_v4_balanced.mjs` 至 `102,843` 项全域扫描（覆盖 `21,338` 词条/正典/危机 ＋ `75,205` 条 `lore_relations.note` ＋ `6,300` 条 `canon_facts`），实现 **`Q1–Q6` 0 errors / 0 warnings**；② 经 **20 并发 `< 200k` 一单即焚 `gemini-4-hydrogen-xhigh` ＋ `61` 份 SHA-256 绑定独立盲审（`41` 首过 ＋ `10` 真实驳回外科重修后 R2 全部通过）**，两阶段原子合片 `221` 份分片（横跨 `23` 批）：关闭 `T26-01` 并核定全库全部 `113` 名 `member_of -> sect_force` 且 `faction_id: null` 的 B21 NPC（`70` 名核实回填正式 `faction_id`、`43` 名证据留空并完成 `14` 例正魔穿帮外科精修与 `47` 条 `member_of` 关系注释对齐）、同步重修 `109` 条陈旧 `canon_facts` 与 `450` 条陈旧/洗白 `lore_relations.note`（另防矫枉过正保留 `77` 条正常凡人/中立温情原样）；③ 全库 `3,154` 名 B20/B21 `persona-slicer` **`0` 回退**、`4,096` 维精确增量重嵌（精确新算 `14` 条、`0` pending、`32,714` 条语义桥）、**连续第七次 G8.1/G8.2/G8.3 三连全绿**、`validate_story_spines.mjs` 全绿与 **`214/214` 自动化单测**（8 套核心后端 `74/74` ＋ 全部 21 套前端 `140/140`）全部通过。累计完成 V4.0 正典十三卷 ＋ `1,995` 条核心词条精修 ＋ `30` 条四幕故事线骨架 ＋ `109` 条 `canon_facts` ＋ `497` 条 `lore_relations.note` ＋ `958` 份独立短命盲审。PR #29 合入后立即无缝推进 **PR #30（本批盲审与作者实勘检出的残留 V1 母词条深度收尾波，如 `冬至赤原换盏夜`、`护渠赤筹与火种育孤公账`、`朝槿破咒蝶盟` 等跨词条残痕清扫）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+
+## V4.0 阴阳平衡重建 · `T26-01` 归属核定 ＋ 图谱关系/`canon_facts` V4 同步与门禁升级（Milestone 13 · PR #29）交付事实（2027-01-02 · 20 并发 `< 200k` 一单即焚）
+
+- **质量门禁永久升级（`scripts/check_v4_balanced.mjs`）**：
+  - 由原本仅扫 `entries[]` 扩展为两遍低内存全域审计，将全部 24 批 `bundle.lore_relations[].note`（含两端 `isMo` 阵营感知）与 `bundle.canon_facts[]` 永久纳入 `Q1–Q5` 门禁；升级后全库实测 **`scanned=102,843, errors=0, warns=0 -> PASS`**，彻底堵死 V1 旧设与魔道洗白藏身图谱/事实层的盲区。
+- **`T26-01` 关闭与全库 `113` 名 `B21` NPC（`member_of -> sect_force` 且 `faction_id: null`）全量证据型核定（`fac_01..15` · 15 包）**：
+  - **`T26-01` 7 名 NPC 精确落库**：`屈长青`（`impostor_or_expelled` 潜伏魔修，必保 `null`）、`戚老九`（`outer_affiliate` 挂名外围，保 `null`）、`柳锦秤`（回填 `sect.beihai.canglong_sled_relay_post`）、`陶知节`（回填 `sect.dongcang.qinglian_waterwheel_mill_guild`）、`荆长缨`（回填 `sect.xihuang.starfall_wild_spear_band`）、`严啸沙`（回填 `sect.xihuang.m3_b11_04_05` 并清洗旧「护货守规」洗白关系注释）、`薛苔英`（回填 `sect.beihai.m3_b11_14_07`）；
+  - **全库 `113` 名 `B21` 完整分类**：`70` 名现役正式成员回填 `faction_id`（`formal_member`）、`43` 名合法留空（`18` 外围/挂名 `outer_affiliate` ＋ `14` 正魔穿帮调和 `reconciled_mismatch` ＋ `5` 卧底/叛逐 `impostor_or_expelled` ＋ `3` 退隐长老 `retired` ＋ `3` 不知情明面外事使 `unwitting_front`），同步更新 `47` 条 `member_of` 关系注释并执行 `14` 例最小化 B21 正文外科补丁（如 `沈书芸`、`苏簧音`、`贺清葵` 等），全库 `3,154` 名 B20/B21 实机 `parsePersona` **`0` 回退**。
+- **全库 `canon_facts`（`cf_01..10`）与 `lore_relations.note`（`rel_01..26`）V4.0 深度同步**：
+  - **`canon_facts`**：实勘全部 `6,300` 条并切分 `129` 条待核事实（含原藏于事实层的 `前六境温和缓退`、`巡天微服使兜底`、`照心镜共情赎罪`、`孤星大雪融路义举`、`收孤寮`、`赤霄火种堂育孤`、`魔道四擘护世血誓` 等 V1 铁律冲突），经逐条对照母词条 V4.0 正文手写重写 **`109` 条**、防矫枉过正保留 **`20` 条**；
+  - **`lore_relations.note`**：实勘全部 `75,432` 条边并切分 `507` 条零重叠待核注释（另 `47` 条由 `fac` 轨同步），手写重写 **`450` 条**（清除全部旧改名标题如 `红缨雪驿护崽社`/`暖火避风客栈`/`赤霄火种堂`/`断戟先贤堂` 及魔道慈善洗白）、防矫枉过正保留 **`57` 条**凡人/正道/中立正常温情与防备魔道事实，关系拓扑 `(src, dst, rel, weight)` `100%` 零破坏。
+- **61 份独立 SHA-256 绑定盲审与原子事务落盘**：
+  - 全量 `51` 份微包经 `51` 份 R1 盲审（`41` 首过 ＋ `10` 真实驳回，共精准拦截 `14` 处细微穿帮/无据尾句/错别字/现代词/节令错位）→ `10` 名全新一次性外科专修代理（锁定已过项字节一致）→ `10/10` R2 盲审全过；两阶段预检/备份/原子写入共更新 `221` 份分片（横跨 `23` 批）并同步生成 `bundle.json` 与 `pack-meta.json` 哈希。
+- **全套门禁、4,096 维增量重嵌与回归单测实测**：
+  - `node scripts/check_v4_balanced.mjs --all --fail-on-warn`：**`PASS`**（`scanned=102843`, `Q1–Q6` 全 `0/0`）；
+  - `node scripts/validate_story_spines.mjs`：**`PASS`**（`30` spines / `120` acts / `263` anchors / `37` crises / `0` errors）；
+  - `pnpm lore:index -- --check`：**`PASS`**（`21,514` 条、`24` 批、`262/262` 槽位）；
+  - `pnpm lore:validate -- --all --milestone M4 --gates 1-6`：**`PASS`**（公开全文检索 `p95 = 10.072 ms`）；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`PASS`**（`75,432` 标准边 / `0` 野谓词 / `0` 孤岛 / `averageDegree = 7.0559`）；
+  - `pnpm world:build` ＋ `pnpm world:embed`（`Qwen/Qwen3-Embedding-8B`, `dim=4096`）：**`21,514 / 21,514` 全量完成（精确增量新算 `14` 条、沿用 `21,500` 条、`0` pending、`32,714` 条语义桥、`bridgeElapsedMs = 162.6s`）**；
+  - `node scripts/validate_vector_rerank_g8.mjs`：**连续第七次三连全绿**（`G8.1 0/0`、`G8.2 13,917,203` 对余弦 `0` 错、`G8.3 0/0`）；
+  - `pnpm typecheck`、`pnpm lint:deps`（`349` 模块 / `1,748` 依赖 / `0` 违规）、`pnpm build:web`（`1,957` 模块、`7.66s`）、8 套核心后端回归单测 **74/74 通过**（`v22 activation_p95 = 3.121 ms`）及全部 21 套前端单测 **140/140 通过**（共 **`214/214` 全绿**）。
 
 ## V4.0 阴阳平衡重建 · 阶段 6 多幕故事线骨架 ＋ `T24-01` 修复（Milestone 12 · PR #28）交付事实（2027-01-02 · 20 并发 `< 200k` 一单即焚）
 
