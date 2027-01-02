@@ -177,13 +177,38 @@ function runCli() {
       }
     }
     const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
-    for (const dir of readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort()) {
+    const packDirs = readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort();
+    const moEntryIds = new Set();
+    for (const dir of packDirs) {
+      const p = join(packRoot, dir, 'bundle.json');
+      if (!existsSync(p)) continue;
+      const bundle = JSON.parse(readFileSync(p, 'utf8'));
+      for (const entry of bundle.entries ?? []) {
+        if (entry.alignment === 'mo' || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(entry.title ?? '')) {
+          moEntryIds.add(entry.id);
+        }
+      }
+    }
+    for (const dir of packDirs) {
       const p = join(packRoot, dir, 'bundle.json');
       if (!existsSync(p)) continue;
       const code = dir.slice(0, 3);
       const bundle = JSON.parse(readFileSync(p, 'utf8'));
       for (const entry of bundle.entries ?? []) {
         record(`${code}:${entry.id}`, auditEntry(entry, code));
+      }
+      for (const rel of bundle.lore_relations ?? []) {
+        const note = rel?.note ?? '';
+        if (!note) continue;
+        const isMo = moEntryIds.has(rel.src) || moEntryIds.has(rel.dst);
+        record(`${code}:rel:${rel.src}->${rel.dst}:${rel.rel}`, auditTextBlock(note, { isMo }));
+      }
+      for (let i = 0; i < (bundle.canon_facts ?? []).length; i++) {
+        const cf = bundle.canon_facts[i];
+        const txt = `${cf?.subject ?? ''} ${cf?.predicate ?? ''} ${cf?.object ?? ''}`.trim();
+        if (!txt) continue;
+        const isMo = moEntryIds.has(cf.entry_id) || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(txt);
+        record(`${code}:fact:${cf.entry_id}#${i}`, auditTextBlock(txt, { isMo }));
       }
     }
   }
