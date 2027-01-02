@@ -762,6 +762,8 @@ function verifyBlindReviewApproval(ticketId, currentOutputSha256, paths = getPat
     const revHash = digestRec?.outputSha256 ?? null;
     const verdictHash = (verdict.reviewedOutputHashes && typeof verdict.reviewedOutputHashes === 'object'
       ? verdict.reviewedOutputHashes[ticketId]
+      : null) ?? (verdict.ticketDigests && typeof verdict.ticketDigests === 'object'
+      ? verdict.ticketDigests[ticketId]?.outputSha256
       : null) ?? (verdictTickets.length <= 1 && typeof verdict.reviewedOutputSha256 === 'string'
       ? verdict.reviewedOutputSha256
       : null);
@@ -792,7 +794,12 @@ function verifyBlindReviewApproval(ticketId, currentOutputSha256, paths = getPat
     }
 
     if (verdict.verdict === 'PASS') {
-      if (typeof verdict.summary !== 'string' || verdict.summary.trim().length < 5) {
+      const summaryText = typeof verdict.summary === 'string'
+        ? verdict.summary
+        : (verdict.summary && typeof verdict.summary === 'object' && typeof verdict.summary.overview === 'string'
+          ? verdict.summary.overview
+          : '');
+      if (summaryText.trim().length < 5) {
         staleMatches.push({ vf, reviewId, reason: 'PASS verdict missing non-empty summary' });
         continue;
       }
