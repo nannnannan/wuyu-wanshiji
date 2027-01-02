@@ -147,7 +147,7 @@ describe('V4.0 Q7 faction_id vs alignment consistency & 正魔共守 guard', () 
     expect(violations).toEqual([]);
   });
 
-  it('enforces zero Q7 cross-alignment mo<->non-mo bond contradictions across live B11 and B20 production packs', async () => {
+  it('enforces zero Q7 cross-alignment mo<->non-mo bond contradictions across all 24 production lore packs', async () => {
     const { checkCrossAlignmentBond } = await loadChecker();
     const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
     const packDirs = readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort();
@@ -163,8 +163,9 @@ describe('V4.0 Q7 faction_id vs alignment consistency & 正魔共守 guard', () 
     }
 
     const violations: string[] = [];
-    for (const dir of ['B11_sect_force', 'B20_npc_core']) {
+    for (const dir of packDirs) {
       const bp = join(packRoot, dir, 'bundle.json');
+      if (!existsSync(bp)) continue;
       const bundle = JSON.parse(readFileSync(bp, 'utf8')) as {
         lore_relations?: Array<{ src: string; dst: string; rel: string; note?: string }>;
       };

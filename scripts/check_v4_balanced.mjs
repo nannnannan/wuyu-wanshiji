@@ -294,7 +294,7 @@ function runCli() {
       }
       for (const rel of bundle.lore_relations ?? []) {
         const note = rel?.note ?? '';
-        const bondFindings = (code === 'B11' || code === 'B20') ? checkCrossAlignmentBond(rel, entryAlignmentById) : [];
+        const bondFindings = checkCrossAlignmentBond(rel, entryAlignmentById);
         if (!note && !bondFindings.length) continue;
         const isMo = moEntryIds.has(rel.src) || moEntryIds.has(rel.dst);
         const textFindings = note ? auditTextBlock(note, { isMo, checkNonTitleSlang: true }) : [];
