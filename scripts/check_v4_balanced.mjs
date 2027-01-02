@@ -21,9 +21,10 @@ export const RULES = Object.freeze({
   q2PositiveOnlyObsession: /执念[^。！？\n]{0,24}(皆为善|必向善|归于大爱|本性向善|皆是温情|必归温善|绝无恶念|万情皆暖)/gu,
   q3DemonicExcusePatch: /(护猎场|保税源)/gu,
   q3MoWhitewashTerms: /(不得已而为之|自有苦衷|实乃苦衷|本性不坏|嘴硬心软|刀子嘴豆腐心|铁汉柔情|其实并不坏|实则心善|本心向善|暗中护民|默默守护凡人|为苍生甘背恶名|其实心怀慈悲)/gu,
-  q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜)/gu,
-  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道)/gu,
-  q5ZeroStakesNanny: /(前六境[^。！？\n]{0,18}(温和缓退|绝不损根基|不损道基|无大碍)|温和缓退|绝不损根基|不伤道基寿元|绝不伤人|寒意绝不伤生|寒不伤生|无生死之忧|被灵潮温和送返|陪饮热茶再启程|巡天微服使|巡天微服|微服使|微服兜底|照心镜[^。！？\n]{0,24}(共情|度化|赎罪|感化|慈悲法度)|照心镜慈悲法度)/gu,
+  q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜|断戟先贤堂|赤霄先贤堂|野行社从不以此牟利)/gu,
+  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道|正魔同祭|正魔哨兵)/gu,
+  q5ZeroStakesNanny: /(前六境[^。！？\n]{0,18}(温和缓退|绝不损根基|不损道基|无大碍)|温和缓退|绝不损根基|不伤道基寿元|绝不伤人|寒意绝不伤生|寒不伤生|无生死之忧|被灵潮温和送返|陪饮热茶再启程|巡天微服使|巡天微服|微服使|微服兜底|青衫微服客|照心镜[^。！？\n]{0,24}(共情|度化|赎罪|感化|慈悲法度)|照心镜慈悲法度)/gu,
+  q5NonTitleNannyEcho: /(微服玉杓)/gu,
 });
 
 export const WARMTH_SIGNALS_RE = /(温情|温暖|温柔|热茶|姜茶|善意|善良|热心|仁厚|慈爱|和蔼|宽厚|免费|无偿|笑意|体贴|烟火)/gu;
@@ -44,7 +45,7 @@ const B21_REQUIRED_HEADERS = [
 ];
 
 export function auditTextBlock(text, opts = {}) {
-  const { isMo = false, checkDialogueParens = false } = opts;
+  const { isMo = false, checkDialogueParens = false, checkNonTitleEcho = true } = opts;
   const findings = [];
   const check = (gate, rule, re, severity = 'error') => {
     const matches = [...text.matchAll(re)];
@@ -62,6 +63,9 @@ export function auditTextBlock(text, opts = {}) {
   check('Q3', 'mo_sanitized', RULES.q3MoSanitized, 'error');
   check('Q4', 'zhengmo_unity', RULES.q4ZhengMoUnity, 'error');
   check('Q5', 'zero_stakes_nanny', RULES.q5ZeroStakesNanny, 'error');
+  if (checkNonTitleEcho) {
+    check('Q5', 'nanny_relic_echo', RULES.q5NonTitleNannyEcho, 'error');
+  }
 
   if (isMo) {
     check('Q3', 'mo_whitewash_motive', RULES.q3MoWhitewashTerms, 'error');
@@ -82,15 +86,20 @@ export function auditTextBlock(text, opts = {}) {
 
 export function auditEntry(entry, batchCode = '') {
   const isMo = entry.alignment === 'mo' || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(entry.title ?? '');
-  const fields = [
-    entry.title ?? '',
+  const bodyFields = [
     entry.summary_compact ?? '',
     entry.content_core ?? '',
     entry.content_secret ?? '',
     JSON.stringify(entry.body_json ?? {}),
   ];
-  const combined = fields.join('\n');
-  const findings = auditTextBlock(combined, { isMo, checkDialogueParens: batchCode === 'B20' || batchCode === 'B21' });
+  const combined = [entry.title ?? '', ...bodyFields].join('\n');
+  const findings = auditTextBlock(combined, { isMo, checkDialogueParens: batchCode === 'B20' || batchCode === 'B21', checkNonTitleEcho: false });
+  const bodyCombined = bodyFields.join('\n');
+  for (const m of bodyCombined.matchAll(RULES.q5NonTitleNannyEcho)) {
+    const idx = m.index ?? 0;
+    const excerpt = bodyCombined.slice(Math.max(0, idx - 22), Math.min(bodyCombined.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
+    findings.push({ gate: 'Q5', rule: 'nanny_relic_echo', severity: 'error', match: m[0], excerpt });
+  }
 
   if (Array.isArray(entry.body_json?.voice)) {
     for (const line of entry.body_json.voice) {
@@ -208,7 +217,14 @@ function runCli() {
         const txt = `${cf?.subject ?? ''} ${cf?.predicate ?? ''} ${cf?.object ?? ''}`.trim();
         if (!txt) continue;
         const isMo = moEntryIds.has(cf.entry_id) || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(txt);
-        record(`${code}:fact:${cf.entry_id}#${i}`, auditTextBlock(txt, { isMo }));
+        const cfFindings = auditTextBlock(txt, { isMo, checkNonTitleEcho: false });
+        const po = `${cf?.predicate ?? ''} ${cf?.object ?? ''}`;
+        for (const m of po.matchAll(RULES.q5NonTitleNannyEcho)) {
+          const idx = m.index ?? 0;
+          const excerpt = po.slice(Math.max(0, idx - 22), Math.min(po.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
+          cfFindings.push({ gate: 'Q5', rule: 'nanny_relic_echo', severity: 'error', match: m[0], excerpt });
+        }
+        record(`${code}:fact:${cf.entry_id}#${i}`, cfFindings);
       }
     }
   }
