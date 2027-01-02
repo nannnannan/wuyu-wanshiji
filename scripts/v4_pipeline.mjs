@@ -563,8 +563,10 @@ export async function validateTicket(ticketId, paths = getPaths()) {
         validatePersonaWithSlicer(slicer, pkt.batch, cleanEntry, errors);
       }
 
-      if (pkt.batch === 'B20' && [...(cleanEntry.summary_compact ?? '')].length > 385) {
-        errors.push(`${e.id}: summary_compact > 385 chars`);
+      const summaryStr = typeof cleanEntry.summary_compact === 'string' ? cleanEntry.summary_compact : '';
+      const summaryLen = [...summaryStr].length;
+      if (summaryLen < 10 || summaryLen > 120 || summaryStr.includes('\0')) {
+        errors.push(`${e.id}: summary_compact must be 10..120 chars without NUL (got ${summaryLen})`);
       }
       if (pkt.batch === 'B21' && [...(cleanEntry.content_core ?? '')].length > 1480) {
         warnings.push(`${e.id}: B21 content_core > 1480 chars (${[...(cleanEntry.content_core ?? '')].length})`);
