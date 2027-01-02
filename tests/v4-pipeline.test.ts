@@ -627,4 +627,51 @@ describe('scripts/v4_pipeline.mjs M1-M4 safety guarantees', () => {
     expect(readJson<{ entries: ReturnType<typeof makeDemoEntry>[] }>(shard1).entries[0]!.content_core).toBe(e1New.content_core);
     expect(readJson<{ entries: ReturnType<typeof makeDemoEntry>[] }>(shard2).entries[0]!.content_core).toBe(e2New.content_core);
   });
+
+  it('M4: enforces LoreEntrySchema summary_compact 10..120 code-point bounds during validate-output', () => {
+    const sb = makeSandbox();
+    const shard = join(sb.b20ShardsDir, 'S01_len.bundle.json');
+    const b20 = makeDemoEntry('npc.dongcang.len_check', {
+      category: 'npc',
+      batch_id: 'B20',
+      alignment: 'zheng',
+      content_core: makeValidB20Core(),
+      body_json: {
+        voice: ['茶壶温着，你坐下慢说。', '账册核完再起行，别急着赶夜路。', '檐下风大，把披风拢紧些。'],
+      },
+    });
+    writeJson(shard, { entries: [b20] });
+    writeJson(join(sb.root, 'ids_len.json'), { ids: ['npc.dongcang.len_check'] });
+    const sliced = sb.run(['slice-lore', join(sb.root, 'ids_len.json'), 'lenchk']);
+    expect(sliced.status).toBe(0);
+    const tid = (sliced.json as { tickets: { ticketId: string }[] }).tickets[0]!.ticketId;
+
+    // 121 chars -> MUST fail validate-output (prevents merge.schema failure downstream)
+    const tooLong = { ...b20, summary_compact: '景'.repeat(121) };
+    writeJson(join(sb.pipelineDir, 'outputs', `${tid}.json`), {
+      entries: [{ entry: tooLong, _rationale: '测试超过一百二十字符上限的紧凑摘要是否被管线直接拦截。' }],
+    });
+    const resLong = sb.run(['validate-output', tid]);
+    expect(resLong.status).toBe(1);
+    expect(JSON.stringify(resLong.json?.errors)).toContain('10..120 chars');
+
+    // 9 chars -> MUST fail validate-output
+    const tooShort = { ...b20, summary_compact: '景明茶摊老掌柜短句' };
+    writeJson(join(sb.pipelineDir, 'outputs', `${tid}.json`), {
+      entries: [{ entry: tooShort, _rationale: '测试不足十字符下限的紧凑摘要是否被管线直接拦截。' }],
+    });
+    const resShort = sb.run(['validate-output', tid]);
+    expect(resShort.status).toBe(1);
+    expect(JSON.stringify(resShort.json?.errors)).toContain('10..120 chars');
+
+    // Exactly 120 chars -> MUST pass validate-output
+    const exact120 = { ...b20, summary_compact: '景明南巷茶摊旧契未断，掌柜清晨煎沸粗茶待客。' + '安'.repeat(98) };
+    expect([...exact120.summary_compact].length).toBe(120);
+    writeJson(join(sb.pipelineDir, 'outputs', `${tid}.json`), {
+      entries: [{ entry: exact120, _rationale: '测试恰好一百二十字符边界的紧凑摘要是否能够顺利通过管线校验。' }],
+    });
+    const resOk = sb.run(['validate-output', tid]);
+    expect(resOk.status, resOk.stderr || resOk.stdout).toBe(0);
+  });
 });
+

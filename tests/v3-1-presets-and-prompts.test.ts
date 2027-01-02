@@ -32,7 +32,7 @@ describe('V3.1 · save contract',()=>{
       generation:{swipeMode:'reuse_frozen',retryMaxAttempts:1,truncationHint:true,structuredModePreference:'auto'}});
     expect(Object.values(defaults.modules).filter(Boolean)).toHaveLength(9);
     expect(PRESET_CATALOG.filter(e=>e.category==='fidelity').map(e=>e.id).sort()).toEqual(Object.keys(defaults.modules).sort());
-    expect(Object.keys(API_CONTRACTS)).toHaveLength(82);
+    expect(Object.keys(API_CONTRACTS)).toHaveLength(85);
     for(const plan of Object.values(PRESET_PLANS))expect(preset(plan)).toEqual(plan);
     for(const [key,n] of [['customStyle',150],['customTone',100],['customRule',300]] as const) {
       expect(preset({[key]:'🌱'.repeat(n)})[key]).toHaveLength(2*n);
