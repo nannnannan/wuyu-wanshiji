@@ -111,6 +111,7 @@ export interface BatchSpec {
     buckets: readonly [string, string, string];
     ratio: readonly [4, 1, 2];
     targetM4: readonly [number, number, number];
+    milestones?: Partial<Record<Milestone, readonly [number, number, number]>>;
   };
   regionQuotaM4?: readonly RegionQuota[];
   regionQuotaMilestones?: Partial<Record<Milestone, readonly RegionQuota[]>>;
@@ -142,9 +143,18 @@ function batch(code: BatchCode, category: SeedCategoryCode, division: Division, 
     ...overrides,
   };
 }
-function alignment(targetM4: readonly [number, number, number], field: 'alignment' | 'body.path' = 'alignment'):
-  NonNullable<BatchSpec['alignmentQuota']> {
-  return { field, buckets: ['zheng', field === 'body.path' ? 'neutral' : 'zhongli', 'mo'], ratio: [4, 1, 2], targetM4 };
+function alignment(
+  targetM4: readonly [number, number, number],
+  field: 'alignment' | 'body.path' = 'alignment',
+  milestones?: Partial<Record<Milestone, readonly [number, number, number]>>,
+): NonNullable<BatchSpec['alignmentQuota']> {
+  const base: NonNullable<BatchSpec['alignmentQuota']> = {
+    field,
+    buckets: ['zheng', field === 'body.path' ? 'neutral' : 'zhongli', 'mo'],
+    ratio: [4, 1, 2],
+    targetM4,
+  };
+  return milestones ? { ...base, milestones } : base;
 }
 
 // A combined denominator in Neon is one quota, not a quota for each constituent bucket.
@@ -189,9 +199,10 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
     idRegionSegment: 'zhongtian_only', fixed: { region: 'zhongtian', alignment: 'difu' },
     regionQuotaM4: [rq(280, 'zhongtian')],
   }),
-  // Neon §5 gives a combined global + waihai target of 110; V3.0 adds +24 pure-evil demonic sects (1 shard).
+  // Neon §5 gives a combined global + waihai target of 110; V3.0 adds +24 pure-evil demonic sects (1 shard);
+  // V4.0 M16 reclassifies 3 demonic M3 sects (m3v_ji_suozhou_sect, m0_p2_07_sect, m0_p2_09_sect) from zheng to mo.
   batch('B11', 'sect_force', 'realm_force', 'W3-A', 'sect', [[112, 4], [224, 6], [336, 8], [472, 11]], {
-    alignmentQuota: alignment([512, 128, 280]), regionQuotaEnforced: true,
+    alignmentQuota: alignment([509, 128, 283], 'alignment', { M3: [337, 85, 173] }), regionQuotaEnforced: true,
     regionQuotaM4: [rq(265, 'dongcang'), rq(260, 'xihuang'), rq(265, 'nanman'), rq(240, 'beihai'), rq(114, 'global', 'waihai')],
   }),
   batch('B12', 'herb_flora', 'arts_items', 'W3-A', 'herb', [[90, 3], [210, 5], [310, 7], [430, 9]], {
@@ -209,9 +220,10 @@ export const LORE_PACK_BATCHES: readonly BatchSpec[] = [
   batch('B15', 'art_technique', 'arts_items', 'W4', 'art', [[168, 6], [336, 8], [504, 11], [672, 14]], {
     alignmentQuota: alignment([960, 240, 480], 'body.path'),
   }),
-  // Neon §6 gives a combined zhongtian + global target of 160, with no per-bucket split.
+  // Neon §6 gives a combined zhongtian + global target of 160, with no per-bucket split;
+  // V4.0 M16 aligns 3 companion M3 treasures with their reclassified sects/owners (2 zheng->mo, 1 zheng->none).
   batch('B16', 'treasure_artifact', 'arts_items', 'W4', 'treasure', [[126, 4], [252, 6], [378, 9], [504, 11]], {
-    alignmentQuota: alignment([560, 140, 280]), regionQuotaEnforced: true,
+    alignmentQuota: alignment([557, 140, 282], 'alignment', { M3: [373, 94, 190] }), regionQuotaEnforced: true,
     regionQuotaM4: [rq(240, 'dongcang'), rq(240, 'xihuang'), rq(240, 'nanman'), rq(240, 'beihai'),
       rq(140, 'waihai'), rq(160, 'zhongtian', 'global')],
     forbidTreasureGrades: ['zhenjie'],
