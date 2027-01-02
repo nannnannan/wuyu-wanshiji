@@ -36,8 +36,16 @@ export const M1_TOP10_HUBS = Object.freeze([
   { id: 'loc.dongcang.youyue_dark_peak_rim', title: '幽月暗峰外缘', m1Degree: 27, m1ContainerDegree: 24 },
 ]);
 
+const G82_EXACT_REFINE_FLOOR = 0.818;
+const G82_MAX_REFINE_MARGIN = 1e-4;
 const round = (value) => (Number.isFinite(value) ? Math.round(value * 10000) / 10000 : null);
 const charLen = (text) => [...text].length;
+
+function dotExact(a, b) {
+  let sum = 0;
+  for (let k = 0; k < a.length; k++) sum += a[k] * b[k];
+  return sum;
+}
 
 function cleanProse(text, maxChars = 240) {
   if (typeof text !== 'string') return '';
@@ -507,16 +515,25 @@ export function evaluateG8_2({ dbPath, skipVectors, packs, originById, packRelat
         if (advSlots) advSlots[idx] = entry.group_key?.startsWith('adv_slot:') ? entry.group_key : null;
       }
 
-      scoreUpperTrianglePairs(catVectors, dim, (i, j, cos) => {
+      scoreUpperTrianglePairs(catVectors, dim, (i, j, rawCos) => {
         if (isSelected && !isSelected[i] && !isSelected[j]) return;
         pairsCompared++;
+        const bothFemale = isFemale !== null && isFemale[i] === 1 && isFemale[j] === 1;
+        const sameAdvSlot = advSlots !== null && advSlots[i] !== null && advSlots[i] === advSlots[j];
+
+        let cos = rawCos;
+        if (
+          rawCos >= G82_EXACT_REFINE_FLOOR
+          || rawCos > catMax - G82_MAX_REFINE_MARGIN
+          || (bothFemale && rawCos > b20FemaleMaxCosine - G82_MAX_REFINE_MARGIN)
+          || (sameAdvSlot && rawCos > b22SameSlotMaxCosine - G82_MAX_REFINE_MARGIN)
+        ) {
+          cos = dotExact(catVectors[i], catVectors[j]);
+        }
+
         if (cos > catMax) catMax = cos;
         if (cos > globalMaxCosine) globalMaxCosine = cos;
-
-        const bothFemale = isFemale !== null && isFemale[i] === 1 && isFemale[j] === 1;
         if (bothFemale && cos > b20FemaleMaxCosine) b20FemaleMaxCosine = cos;
-
-        const sameAdvSlot = advSlots !== null && advSlots[i] !== null && advSlots[i] === advSlots[j];
         if (sameAdvSlot && cos > b22SameSlotMaxCosine) b22SameSlotMaxCosine = cos;
 
         if (cos <= 0.82) return;
