@@ -18,11 +18,12 @@ const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const RULES = Object.freeze({
   emDash: /——/gu,
   aiFiller: /(嘴角微微上扬|唇角微微勾起|心湖泛起涟漪|投石入湖|像受惊的小兽|万念俱灰|一股莫名|被一种[^，。！？\n]{1,10}包裹|意识到自己)/gu,
+  q1NonTitleNetSlang: /(直球|病娇|反差萌|傲娇|内卷|摆拍|打卡|社死|破防(?!线)|躺平|光速|心巴|令人动容)/gu,
   q2PositiveOnlyObsession: /执念[^。！？\n]{0,24}(皆为善|必向善|归于大爱|本性向善|皆是温情|必归温善|绝无恶念|万情皆暖)/gu,
   q3DemonicExcusePatch: /(护猎场|保税源)/gu,
   q3MoWhitewashTerms: /(不得已而为之|自有苦衷|实乃苦衷|本性不坏|嘴硬心软|刀子嘴豆腐心|铁汉柔情|其实并不坏|实则心善|本心向善|暗中护民|默默守护凡人|为苍生甘背恶名|其实心怀慈悲)/gu,
-  q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜|断戟先贤堂|赤霄先贤堂|野行社从不以此牟利)/gu,
-  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道|正魔同祭|正魔哨兵)/gu,
+  q3MoSanitized: /(收孤寮|大雪融路义举|融路义举|孤星融路|孤星魔宗融路|暖火避风客栈|魔道四擘护世血誓|孤星魔宗[^。！？\n]{0,18}(收孤|善堂|义诊|义举)|赤霄魔殿[^。！？\n]{0,18}(育孤规|善堂|义诊|义举)|血河[^。！？\n]{0,18}(善堂|义诊|收孤)|绝不伤无辜|爱憎如火而不伤无辜|断戟先贤堂|赤霄先贤堂|野行社从不以此牟利)/gu,
+  q4ZhengMoUnity: /(正魔一体|正魔同源|正魔圆融|正魔互补|正魔并炉|正魔合演|正魔一家|正魔殊途同归|正魔共话平生|正魔相惜|正魔共治|魔道亦是正道|正魔同祭|正魔哨兵|正魔和解宴|正魔海陆同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔同席|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔共饮|(?<!绝无|绝非|从无|全无|并无|半分|什么|无|非)正魔换盏)/gu,
   q5ZeroStakesNanny: /(前六境[^。！？\n]{0,18}(温和缓退|绝不损根基|不损道基|无大碍)|温和缓退|绝不损根基|不伤道基寿元|绝不伤人|寒意绝不伤生|寒不伤生|无生死之忧|被灵潮温和送返|陪饮热茶再启程|巡天微服使|巡天微服|微服使|微服兜底|青衫微服客|照心镜[^。！？\n]{0,24}(共情|度化|赎罪|感化|慈悲法度)|照心镜慈悲法度)/gu,
   q5NonTitleNannyEcho: /(微服玉杓)/gu,
 });
@@ -45,7 +46,7 @@ const B21_REQUIRED_HEADERS = [
 ];
 
 export function auditTextBlock(text, opts = {}) {
-  const { isMo = false, checkDialogueParens = false, checkNonTitleEcho = true } = opts;
+  const { isMo = false, checkDialogueParens = false, checkNonTitleEcho = true, checkNonTitleSlang = false } = opts;
   const findings = [];
   const check = (gate, rule, re, severity = 'error') => {
     const matches = [...text.matchAll(re)];
@@ -58,6 +59,9 @@ export function auditTextBlock(text, opts = {}) {
 
   check('Q1', 'em_dash', RULES.emDash, 'error');
   check('Q1', 'ai_filler', RULES.aiFiller, 'warn');
+  if (checkNonTitleSlang) {
+    check('Q1', 'net_slang_cliche', RULES.q1NonTitleNetSlang, 'error');
+  }
   check('Q2', 'positive_only_obsession', RULES.q2PositiveOnlyObsession, 'error');
   check('Q3', 'demonic_excuse_patch', RULES.q3DemonicExcusePatch, 'error');
   check('Q3', 'mo_sanitized', RULES.q3MoSanitized, 'error');
@@ -93,12 +97,17 @@ export function auditEntry(entry, batchCode = '') {
     JSON.stringify(entry.body_json ?? {}),
   ];
   const combined = [entry.title ?? '', ...bodyFields].join('\n');
-  const findings = auditTextBlock(combined, { isMo, checkDialogueParens: batchCode === 'B20' || batchCode === 'B21', checkNonTitleEcho: false });
+  const findings = auditTextBlock(combined, { isMo, checkDialogueParens: batchCode === 'B20' || batchCode === 'B21', checkNonTitleEcho: false, checkNonTitleSlang: false });
   const bodyCombined = bodyFields.join('\n');
   for (const m of bodyCombined.matchAll(RULES.q5NonTitleNannyEcho)) {
     const idx = m.index ?? 0;
     const excerpt = bodyCombined.slice(Math.max(0, idx - 22), Math.min(bodyCombined.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
     findings.push({ gate: 'Q5', rule: 'nanny_relic_echo', severity: 'error', match: m[0], excerpt });
+  }
+  for (const m of bodyCombined.matchAll(RULES.q1NonTitleNetSlang)) {
+    const idx = m.index ?? 0;
+    const excerpt = bodyCombined.slice(Math.max(0, idx - 22), Math.min(bodyCombined.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
+    findings.push({ gate: 'Q1', rule: 'net_slang_cliche', severity: 'error', match: m[0], excerpt });
   }
 
   if (Array.isArray(entry.body_json?.voice)) {
@@ -210,19 +219,24 @@ function runCli() {
         const note = rel?.note ?? '';
         if (!note) continue;
         const isMo = moEntryIds.has(rel.src) || moEntryIds.has(rel.dst);
-        record(`${code}:rel:${rel.src}->${rel.dst}:${rel.rel}`, auditTextBlock(note, { isMo }));
+        record(`${code}:rel:${rel.src}->${rel.dst}:${rel.rel}`, auditTextBlock(note, { isMo, checkNonTitleSlang: true }));
       }
       for (let i = 0; i < (bundle.canon_facts ?? []).length; i++) {
         const cf = bundle.canon_facts[i];
         const txt = `${cf?.subject ?? ''} ${cf?.predicate ?? ''} ${cf?.object ?? ''}`.trim();
         if (!txt) continue;
         const isMo = moEntryIds.has(cf.entry_id) || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(txt);
-        const cfFindings = auditTextBlock(txt, { isMo, checkNonTitleEcho: false });
+        const cfFindings = auditTextBlock(txt, { isMo, checkNonTitleEcho: false, checkNonTitleSlang: false });
         const po = `${cf?.predicate ?? ''} ${cf?.object ?? ''}`;
         for (const m of po.matchAll(RULES.q5NonTitleNannyEcho)) {
           const idx = m.index ?? 0;
           const excerpt = po.slice(Math.max(0, idx - 22), Math.min(po.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
           cfFindings.push({ gate: 'Q5', rule: 'nanny_relic_echo', severity: 'error', match: m[0], excerpt });
+        }
+        for (const m of po.matchAll(RULES.q1NonTitleNetSlang)) {
+          const idx = m.index ?? 0;
+          const excerpt = po.slice(Math.max(0, idx - 22), Math.min(po.length, idx + m[0].length + 22)).replace(/\s+/gu, ' ');
+          cfFindings.push({ gate: 'Q1', rule: 'net_slang_cliche', severity: 'error', match: m[0], excerpt });
         }
         record(`${code}:fact:${cf.entry_id}#${i}`, cfFindings);
       }
