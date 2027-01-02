@@ -36,6 +36,13 @@ export const FACTION_ALIGNMENT_ALLOWLIST = new Set([
   'npc.beihai.baili_zhenbei->sect.beihai.m3v_baili_fuhuan_sect',
 ]);
 
+// Explicitly documented intentional cross-alignment mo<->non-mo bond exceptions in B11/B20.
+export const CROSS_ALIGNMENT_BOND_ALLOWLIST = new Set([
+  'npc.xihuang.m0w3_duan_lieyang->npc.xihuang.m0_p2_31:sworn',
+]);
+
+export const CROSS_ALIGNMENT_BOND_PREDS = new Set(['sworn', 'daolv', 'master_of', 'disciple_of']);
+
 export const RULES = Object.freeze({
   emDash: /——/gu,
   aiFiller: /(嘴角微微上扬|唇角微微勾起|心湖泛起涟漪|投石入湖|像受惊的小兽|万念俱灰|一股莫名|被一种[^，。！？\n]{1,10}包裹|意识到自己)/gu,
@@ -184,6 +191,24 @@ export function checkFactionAlignment(entry, factionAlignmentById) {
   return [];
 }
 
+export function checkCrossAlignmentBond(rel, entryAlignmentById) {
+  if (!rel || !CROSS_ALIGNMENT_BOND_PREDS.has(rel.rel)) return [];
+  if (CROSS_ALIGNMENT_BOND_ALLOWLIST.has(`${rel.src}->${rel.dst}:${rel.rel}`)) return [];
+  const srcAlign = entryAlignmentById.get(rel.src);
+  const dstAlign = entryAlignmentById.get(rel.dst);
+  if (!srcAlign || !dstAlign) return [];
+  if ((srcAlign === 'mo') !== (dstAlign === 'mo')) {
+    return [{
+      gate: 'Q7',
+      rule: 'cross_alignment_bond_contradiction',
+      severity: 'error',
+      match: `${rel.src}(${srcAlign})-[${rel.rel}]->${rel.dst}(${dstAlign})`,
+      excerpt: `${rel.src}(${srcAlign}) -[${rel.rel}]-> ${rel.dst}(${dstAlign}): ${String(rel.note ?? '').slice(0, 60)}`,
+    }];
+  }
+  return [];
+}
+
 function runCli() {
   const args = new Set(process.argv.slice(2));
   const jsonMode = args.has('--json');
@@ -240,11 +265,13 @@ function runCli() {
     const packDirs = readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort();
     const moEntryIds = new Set();
     const factionAlignmentById = new Map(Object.entries(CANON_FACTION_ALIGNMENTS));
+    const entryAlignmentById = new Map();
     for (const dir of packDirs) {
       const p = join(packRoot, dir, 'bundle.json');
       if (!existsSync(p)) continue;
       const bundle = JSON.parse(readFileSync(p, 'utf8'));
       for (const entry of bundle.entries ?? []) {
+        if (typeof entry.alignment === 'string') entryAlignmentById.set(entry.id, entry.alignment);
         if (entry.alignment === 'mo' || /孤星魔宗|赤霄魔殿|幽月魔阁|红莲无羁谷|魔道四擘|血河/.test(entry.title ?? '')) {
           moEntryIds.add(entry.id);
         }
@@ -267,9 +294,11 @@ function runCli() {
       }
       for (const rel of bundle.lore_relations ?? []) {
         const note = rel?.note ?? '';
-        if (!note) continue;
+        const bondFindings = (code === 'B11' || code === 'B20') ? checkCrossAlignmentBond(rel, entryAlignmentById) : [];
+        if (!note && !bondFindings.length) continue;
         const isMo = moEntryIds.has(rel.src) || moEntryIds.has(rel.dst);
-        record(`${code}:rel:${rel.src}->${rel.dst}:${rel.rel}`, auditTextBlock(note, { isMo, checkNonTitleSlang: true }));
+        const textFindings = note ? auditTextBlock(note, { isMo, checkNonTitleSlang: true }) : [];
+        record(`${code}:rel:${rel.src}->${rel.dst}:${rel.rel}`, [...textFindings, ...bondFindings]);
       }
       for (let i = 0; i < (bundle.canon_facts ?? []).length; i++) {
         const cf = bundle.canon_facts[i];

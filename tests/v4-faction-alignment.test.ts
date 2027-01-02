@@ -14,9 +14,15 @@ interface AuditFinding {
 interface CheckV4BalancedMod {
   CANON_FACTION_ALIGNMENTS: Readonly<Record<string, string>>;
   FACTION_ALIGNMENT_ALLOWLIST: ReadonlySet<string>;
+  CROSS_ALIGNMENT_BOND_ALLOWLIST: ReadonlySet<string>;
+  CROSS_ALIGNMENT_BOND_PREDS: ReadonlySet<string>;
   checkFactionAlignment: (
     entry: { id: string; title?: string; alignment?: string; faction_id?: string | null },
     factionAlignmentById: ReadonlyMap<string, string>,
+  ) => AuditFinding[];
+  checkCrossAlignmentBond: (
+    rel: { src: string; dst: string; rel: string; note?: string },
+    entryAlignmentById: ReadonlyMap<string, string>,
   ) => AuditFinding[];
   auditTextBlock: (text: string, opts?: { isMo?: boolean }) => AuditFinding[];
 }
@@ -77,6 +83,42 @@ describe('V4.0 Q7 faction_id vs alignment consistency & 正魔共守 guard', () 
     expect(negated.some((f) => f.gate === 'Q4' && f.rule === 'zhengmo_unity')).toBe(false);
   });
 
+  it('rejects un-allowlisted mo<->non-mo sworn/daolv/master_of/disciple_of bonds while permitting rivals, same-side, and allowlist', async () => {
+    const { CROSS_ALIGNMENT_BOND_ALLOWLIST, CROSS_ALIGNMENT_BOND_PREDS, checkCrossAlignmentBond } = await loadChecker();
+    const alignMap = new Map<string, string>([
+      ['npc.mo_a', 'mo'],
+      ['npc.mo_b', 'mo'],
+      ['npc.zheng_a', 'zheng'],
+      ['npc.zhongli_a', 'zhongli'],
+      ['npc.xihuang.m0w3_duan_lieyang', 'zheng'],
+      ['npc.xihuang.m0_p2_31', 'mo'],
+    ]);
+
+    for (const pred of ['sworn', 'daolv', 'master_of', 'disciple_of']) {
+      expect(CROSS_ALIGNMENT_BOND_PREDS.has(pred)).toBe(true);
+      const res = checkCrossAlignmentBond({ src: 'npc.mo_a', dst: 'npc.zheng_a', rel: pred, note: '旧注' }, alignMap);
+      expect(res).toHaveLength(1);
+      expect(res[0]?.gate).toBe('Q7');
+      expect(res[0]?.rule).toBe('cross_alignment_bond_contradiction');
+    }
+    expect(checkCrossAlignmentBond({ src: 'npc.zhongli_a', dst: 'npc.mo_a', rel: 'sworn', note: '结义' }, alignMap)).toHaveLength(1);
+
+    // Same-side bonds and non-bond predicates (rival / ripples_to / rumor_of) are allowed
+    expect(checkCrossAlignmentBond({ src: 'npc.mo_a', dst: 'npc.mo_b', rel: 'sworn', note: '魔道同伙' }, alignMap)).toHaveLength(0);
+    expect(checkCrossAlignmentBond({ src: 'npc.zheng_a', dst: 'npc.zhongli_a', rel: 'sworn', note: '同道相惜' }, alignMap)).toHaveLength(0);
+    expect(checkCrossAlignmentBond({ src: 'npc.mo_a', dst: 'npc.zheng_a', rel: 'rival', note: '宿敌对峙' }, alignMap)).toHaveLength(0);
+    expect(checkCrossAlignmentBond({ src: 'npc.mo_a', dst: 'npc.zhongli_a', rel: 'ripples_to', note: '暗线波及' }, alignMap)).toHaveLength(0);
+
+    // Explicit canonical dramatic tension allowlist
+    expect(CROSS_ALIGNMENT_BOND_ALLOWLIST.has('npc.xihuang.m0w3_duan_lieyang->npc.xihuang.m0_p2_31:sworn')).toBe(true);
+    expect(
+      checkCrossAlignmentBond(
+        { src: 'npc.xihuang.m0w3_duan_lieyang', dst: 'npc.xihuang.m0_p2_31', rel: 'sworn', note: '沙坑救命结义旧缘' },
+        alignMap,
+      ),
+    ).toHaveLength(0);
+  });
+
   it('enforces zero Q7 faction-alignment contradictions across all 24 production lore packs', async () => {
     const { CANON_FACTION_ALIGNMENTS, checkFactionAlignment } = await loadChecker();
     const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
@@ -99,6 +141,36 @@ describe('V4.0 Q7 faction_id vs alignment consistency & 正魔共守 guard', () 
       for (const entry of bundle.entries ?? []) {
         const res = checkFactionAlignment(entry, facAlign);
         for (const r of res) violations.push(`${dir.slice(0, 3)}:${r.excerpt}`);
+      }
+    }
+
+    expect(violations).toEqual([]);
+  });
+
+  it('enforces zero Q7 cross-alignment mo<->non-mo bond contradictions across live B11 and B20 production packs', async () => {
+    const { checkCrossAlignmentBond } = await loadChecker();
+    const packRoot = join(ROOT_DIR, 'content', 'lore-packs');
+    const packDirs = readdirSync(packRoot).filter((d) => /^B\d+/u.test(d)).sort();
+    const entryAlign = new Map<string, string>();
+
+    for (const dir of packDirs) {
+      const bp = join(packRoot, dir, 'bundle.json');
+      if (!existsSync(bp)) continue;
+      const bundle = JSON.parse(readFileSync(bp, 'utf8')) as { entries?: Array<{ id: string; alignment?: string }> };
+      for (const entry of bundle.entries ?? []) {
+        if (typeof entry.alignment === 'string') entryAlign.set(entry.id, entry.alignment);
+      }
+    }
+
+    const violations: string[] = [];
+    for (const dir of ['B11_sect_force', 'B20_npc_core']) {
+      const bp = join(packRoot, dir, 'bundle.json');
+      const bundle = JSON.parse(readFileSync(bp, 'utf8')) as {
+        lore_relations?: Array<{ src: string; dst: string; rel: string; note?: string }>;
+      };
+      for (const rel of bundle.lore_relations ?? []) {
+        const res = checkCrossAlignmentBond(rel, entryAlign);
+        for (const r of res) violations.push(`${dir.slice(0, 3)}:${r.match}`);
       }
     }
 
