@@ -56,7 +56,7 @@ export const RULES = Object.freeze({
   q5NonTitleNannyEcho: /(微服玉杓)/gu,
 });
 
-export const WARMTH_SIGNALS_RE = /(温情|温暖|温柔|热茶|姜茶|善意|善良|热心|仁厚|慈爱|和蔼|宽厚|免费|无偿|笑意|体贴|烟火)/gu;
+export const WARMTH_SIGNALS_RE = /(温情|温暖|温柔|热茶|姜茶|热汤|姜汤|热粥|暖炉|暖炕|炭火|添炭|善意|善良|热心|仁厚|慈爱|和蔼|和气|宽厚|厚道|实诚|古道热肠|照拂|济急|施药|施茶|借宿|留宿|免费|无偿|分文不取|不收半文|不取分文|不收铜板|白添|白送|白尝|白喝|相赠|赠与|饶送|帮衬|顺手替|笑意|笑眯眯|眉眼含笑|体贴|烟火|热络)/gu;
 
 const B20_REQUIRED_PATTERNS = [
   { label: '【一 · ...】', re: /【一\s*·/u },
