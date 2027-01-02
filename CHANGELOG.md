@@ -4,6 +4,25 @@
 
 ---
 
+## [0.4.0-m12] - 2027-01-02（V4.0 阴阳平衡重建 · 阶段 6 多幕故事线骨架全栈落地 ＋ `T24-01` G8.2 双精复算与 SIMD 安全修复：30 条四幕故事线 / 120 幕 / 46 份 SHA 绑定独立盲审、分支隔离账本、「山海脉络」前端面板与连续第六次 G8 三连全绿）
+
+### `T24-01` G8.2 float64 边界精度与 SIMD 并发安全修复
+- **`apps/server/src/domain/lore/read/vector-bridge.ts`**：为 `buildVectorBridges` 与 `scoreUpperTrianglePairs` 新增 `simdInUse` 重入保护（嵌套调用自动回退独立 JS 缓冲，`try/finally` 异常安全释放）与 `copyVectorRow`（短向量补零、超长向量安全截断）。
+- **`scripts/validate_vector_rerank_g8.mjs`**：在 `evaluateG8_2` 中引入 `G82_EXACT_REFINE_FLOOR = 0.818`、`G82_MAX_REFINE_MARGIN = 1e-4` 与顺序 `float64` `dotExact`，对接近阈值及极值候选对自动执行双精复算，与 PR #23 `55d0348` 逐对复核 `affected=0 / statusFlips=0 / policiesMatch=true`。
+- **`tests/v24-vector-bridge.test.ts`**：新增 Case 9（重入/短向量补零/异常恢复）与 Case 10（`0.82/0.84/0.86/0.88` 阈值边界双精不变性），**10/10 通过**。
+
+### 阶段 6：30 条 V4.0 阴阳平衡多幕故事线骨架（`120` 幕 · `263` 活体锚点 · `37` 条危机 · `46` 份 SHA 绑定独立盲审）
+- **`content/story-arcs/v4-story-spines.json`**：20 并发 `< 200k` 一单即焚 `gemini-4-hydrogen-xhigh` 全手工创作，覆盖东苍/西荒/南蛮/北海/中天/全域外海各 5 条（共 30 条 / 120 幕，五域 Turn-0 炼气开局覆域 `3/2/2/2/1`），经 **5 轮 46 份 SHA-256 绑定独立短命盲审与 31 次真实驳回外科重修**全部 30/30 通过，严守「温情烟火为核、魔道锋芒与代价为锋」、四向分支（`warmth / pragmatic / ruthless / drift`）跨幕 100% 兼容与公开层严格防剧透隔离。
+- **全栈落地（零数据库 V9 迁移）**：
+  - `packages/shared/src/story-arcs.ts` & `api.ts`：定义故事线 Schema 及 3 条 HTTP 契约（`GET /api/story-arcs/catalog`、`GET /api/saves/:id/story-arcs`、`PATCH /api/saves/:id/story-arcs/:arcId`）；
+  - `apps/server/src/domain/story-arcs/index.ts`、`engine/ledger-writer.ts`、`engine/pipeline/front.ts`、`context/layout/front.ts`、`api/app/index.ts`：实现目录剥离 `secretUndercurrent`、按 `max(1, stage)` 锁幕投影、基于 `state_deltas` `flag.set` 的分支隔离推进与回退、激活锚点合入检索及 Narrator 无剧透当前幕提示；
+  - `apps/web/src/almanac/StoryArcs.tsx`（接入 `Workbench.tsx` / `Almanac.tsx` / `useArchive.ts` / `gateway.ts`）：新增新中式「山海脉络」面板，支持分域筛选、渐进追幕、四向立意抉择、手记批注、置顶与完结收束。
+
+### 全套门禁与 `310/310` 自动化单测复验
+- `scripts/validate_story_spines.mjs` `ok: true`（`30` spines / `120` acts / `263` anchors / `37` crises / `0` errors）、`check_v4_balanced.mjs --all --fail-on-warn` `0/0`、`lore:index --check`（`21,514` 条 / `24` 批 / `262/262` 槽位）、`G1–G6` 全绿（`p95 = 8.943 ms`）、`G7` 严格模式全绿（`75,432` 标准边 / `0` 孤岛）、`G8` **连续第六次三连全绿**（`G8.1 0/0`、`G8.2 13,917,203` 对余弦 `0` 错、`G8.3 0/0`）、`typecheck` / `lint:deps`（`349` 模块 `1,748` 依赖 `0` 违规） / `build:web`（`1,957` 模块、`8.11s`）、14 套后端/契约单测 **170/170 通过**（含 `tests/v4-story-spines.test.ts` 5/5）及全部 21 套前端单测 **140/140 通过**（总计 **310/310 全绿**）。
+
+---
+
 ## [0.4.0-m11] - 2027-01-01（V4.0 阴阳平衡重建 · 阶段 5B 第三波 B ＋ `v4_pipeline.mjs` M1–M4 原子事务加固：145 位 B20 核心人物精修、313 份 SHA 绑定独立盲审、全库 `meta_ext/cliche_ext/slang_tier1` 非锚点 `0/0/0` 清零与连续第五次 G8 三连全绿）
 
 ### 合片管线 M1–M4 高危修复（独立提交 `0c5635b`）

@@ -1,6 +1,33 @@
 # 《五域万世纪》当前续接清单（NEXT）
 
-> 2027-01-01　**V4.0 阴阳平衡重建 · 阶段 5B 第三波 B ＋ 合片管线 M1–M4 原子事务加固（Milestone 11 · PR #27：`feat/v4-balanced-stage5b-wave3b-clean-prose`，独立工具修复提交 `0c5635b` ＋ `145` 位去重 `B20` 纯血六组件核心人物精修，经 `313` 份独立一单即焚 SHA 绑定盲审裁决与 `175` 次真实打回专修，达成全库 `21,514` 条 `meta_ext / cliche_ext / slang_tier1` 非锚点 `0 / 0 / 0` 清零与全库 `3,154` 名 `B20/B21` 人物 `persona-slicer` 0 回退）** 已通过全套 G1–G8 门禁（**连续第五次 G8.1/G8.2/G8.3 三连全绿**）、4,096 维精准增量重嵌（精确新算 `145` 条、`0` pending）与 `67/67` 回归单测（含 `v4-pipeline` 7/7 隔离回归与 `P23-01 上官云岫` / `P23-02 江沧冥` 切片复验）。累计完成 V4.0 正典十三卷 ＋ `1,981` 条零重叠核心词条（另含 `21` 条跨波回归/尾项二次校准） ＋ `60` 条图谱元信息 ＋ `851` 份独立短命盲审（阶段 0+1 见 PR #17 `4cc6f48`，阶段 2+3+3B 见 PR #18 `286e0b3`，阶段 4A+4B+SIMD 见 PR #19 `f31b2fa`，阶段 4C 见 PR #20 `7f195c2`，阶段 4D 见 PR #21 `83541a2`，阶段 4E 见 PR #22 `64e7989`，阶段 5A 见 PR #23 `55d0348`，阶段 5B 第一波＋G8.2 SIMD 见 PR #24 `ad1f465`，阶段 5B 第二波见 PR #25 `532e281`，阶段 5B 第三波 A 见 PR #26 `308ea5d`）。PR #27 合入后立即无缝推进 **阶段 6（V4.0 阴阳平衡多幕故事线骨架 ＋ `T24-01` G8.2 float64 边界复核）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+> 2027-01-02　**V4.0 阴阳平衡重建 · 阶段 6 多幕故事线骨架全栈落地 ＋ `T24-01` G8.2 精度与 SIMD 并发安全修复（Milestone 12 · PR #28：`feat/v4-balanced-stage6-story-spines`）**：① 彻底关闭 `T24-01`（`vector-bridge.ts` 重入保护与短向量补零 ＋ `validate_vector_rerank_g8.mjs` `float64` 临界双精复算，与 PR #23 `55d0348` 逐对复核 `affected=0 / statusFlips=0`）；② 经 **20 并发 `< 200k` 一单即焚 `gemini-4-hydrogen-xhigh` ＋ `46` 份 SHA-256 绑定独立盲审 ＋ `31` 次真实驳回外科重修**，交付 `30` 条 V4.0 阴阳平衡四幕故事线（共 `120` 幕、串联 `263` 个活体正典锚点与 `37` 条危机池、五域开局炼气全覆盖 `3/2/2/2/1`、严格防剧透隔离、零数据库 V9 迁移分支级状态账本），贯通 `@wuyu/shared` → `apps/server` → `apps/web`「山海脉络」新中式面板；全套门禁（**连续第六次 G8.1/G8.2/G8.3 三连全绿**）、`validate_story_spines.mjs`（`0` 错）、`lint:deps`（`349` 模块 `0` 违规）与 **`310/310` 自动化单测**（14 套后端/契约单测 `170/170` ＋ 全部 21 套前端单测 `140/140`）全部绿灯。累计完成 V4.0 正典十三卷 ＋ `1,981` 条零重叠核心词条（另含 `21` 条跨波回归校准） ＋ `30` 条四幕故事线骨架 ＋ `897` 份独立短命盲审（PR #17–#27 均已合入 `main`）。PR #28 合入后立即无缝推进 **PR #29（`T26-01` ＋ 全库 `113` 名 `member_of -> sect_force` 且 `faction_id: null` NPC 核定归类及 `lore_relations.note` 陈旧前 V4 口径清洗）**；真实付费 LLM 对局、真机交互与最终人工验收仍保留待驾驶员亲口确认（`driver-accepted: pending`）。
+
+## V4.0 阴阳平衡重建 · 阶段 6 多幕故事线骨架 ＋ `T24-01` 修复（Milestone 12 · PR #28）交付事实（2027-01-02 · 20 并发 `< 200k` 一单即焚）
+
+- **独立工程修复：`T24-01`（G8.2 SIMD float32 边界精度与重入/短向量安全）**：
+  - `apps/server/src/domain/lore/read/vector-bridge.ts`：新增 `simdInUse` 重入保护（`buildVectorBridges` / `scoreUpperTrianglePairs` 嵌套调用自动降级至独立 JS 缓冲，`try/finally` 异常安全释放）与 `copyVectorRow`（短向量显式补零、超长向量安全截断）；
+  - `scripts/validate_vector_rerank_g8.mjs`：新增 `G82_EXACT_REFINE_FLOOR = 0.818`、`G82_MAX_REFINE_MARGIN = 1e-4` 与顺序 `float64` `dotExact(a, b)`，对接近阈值及极值候选对自动执行双精复算，兼顾全库 `13,917,203` 对 `~15s` 极速扫描与零边界漂移；
+  - `tests/v24-vector-bridge.test.ts`：新增 Case 9（重入/短向量补零/异常恢复）与 Case 10（`0.82/0.84/0.86/0.88` 阈值双精不变性），**10/10 通过**；交接复核脚本 `g82_limits.mjs` 对照 PR #23 `55d0348` 实测 `affected: 0, statusFlips: 0, short: { afterZero: 0, afterOne: 0 }, nested: { pairs: 15, incorrect: 0 }, policiesMatch: true`。
+- **阶段 6 核心内容：`content/story-arcs/v4-story-spines.json`（30 条四幕故事线 / 120 幕 / 46 份 SHA 绑定独立盲审）**：
+  - 五域全域均衡布局：东苍 `5`、西荒 `5`、南蛮 `5`、北海 `5`、中天 `5`、全域跨界与外海 `5`（共 `30` 条 / `120` 幕），五域开局炼气均可即刻感知（Turn-0 覆域 `3 / 2 / 2 / 2 / 1`），实链 **`263` 个独立活体正典锚点**与 **`37` 条危机池事件**；
+  - **四向分支与严格阴阳平衡**：每幕完整提供 `warmth / pragmatic / ruthless / drift` 四向路径与跨幕 100% 兼容收束，守住凡人烟火、师友护道与长情底色，同时赋予魔道真实凶戾与不可逆代价，彻底杜绝正魔圆融、苦衷洗白与保姆兜底；
+  - **5 轮一单即焚盲审闭环**：全部 `15` 份微包经 **46 份 SHA-256 绑定独立短命盲审**（R1 `15` 驳回 → R2 `4` 过 `11` 驳回 → R3 `7` 过 `4` 驳回 → R4 `3` 过 `1` 驳回 → R5 `1` 过，累计 **31 次真实驳回外科重修**），精准修正了东苍候风标塔与谢断风地望职务、西荒星桥金丹准入与镇西沙坪方位、南蛮熊岳岚山隙/外林行踪、北海萧孤星叛宗自立密约分利关系、中天问道大典秋分节气/青莲台化神准入/玄黄叩鼎磬禁私敲礼制等数十处深层正典细节。
+- **阶段 6 全栈工程实现（零数据库 V9 迁移 · 严格防剧透隔离）**：
+  - **共享契约（L0）**：新增 `packages/shared/src/story-arcs.ts`（`StoryArcTemplateSchema`、`PublicStoryArcTemplateSchema`、`StoryArcSaveItemSchema` 等），在 `packages/shared/src/api.ts` 注册 `GET /api/story-arcs/catalog`、`GET /api/saves/:id/story-arcs`、`PATCH /api/saves/:id/story-arcs/:arcId`；
+  - **纯读域与防剧透投影（L2）**：新增 `apps/server/src/domain/story-arcs/index.ts`——`loadStoryArcCatalog` 自动剥离 `secretUndercurrent`，公开目录仅显第 1 幕，存档投影按 `max(1, stage)` 严格锁幕且仅于 `resolved` 显露终幕余韵，Narrator 上下文仅于存在激活主线时追加无剧透当前幕提示（无痕兼容旧存档快照）；
+  - **分支级状态账本（L4–L5）**：复用 `ledger-writer.ts` `deltaBatchFor` 写入分支隔离 `flag.set`（`story_arc.<arcId>.{status,stage,stance,note,pinned,year}`），天然支持分支切换回退与检查点恢复，并在 `engine/pipeline/front.ts` 将激活主线锚点并入 `activeArcSourceRefs`；
+  - **新中式「山海脉络」前端面板**：新增 `apps/web/src/almanac/StoryArcs.tsx` 并接入 `Workbench.tsx` / `Almanac.tsx` / `useArchive.ts` / `gateway.ts`，支持按五域与状态筛选、第 1–4 幕渐进追踪、四向立意抉择、手记批注、置顶与完结收束；
+  - **确定性门禁与全量测试**：新增 `scripts/validate_story_spines.mjs`（`ok: true`, `30` 条 / `120` 幕 / `0` 错）、`tests/v4-story-spines.test.ts`（**5/5 通过**）与 `apps/web/src/almanac/story-arcs.test.tsx`。
+- **全套门禁与 `310/310` 自动化测试实测**：
+  - `node scripts/validate_story_spines.mjs`：**`PASS`**（`30` spines / `120` acts / `263` anchors / `37` crises / `0` errors）；
+  - `node scripts/check_v4_balanced.mjs --all --fail-on-warn`：**`PASS`**（`scanned=21338`, `Q1–Q6` 全 `0/0`）；
+  - `pnpm lore:index -- --check`：**`PASS`**（`21,514` 条、`24` 批、`262/262` 槽位）；
+  - `pnpm lore:validate -- --all --milestone M4 --gates 1-6`：**`PASS`**（公开全文检索 `p95 = 8.943 ms`）；
+  - `node scripts/validate_m1_graph_g7.mjs --all --milestone M4 --strict`：**`PASS`**（`75,432` 标准边 / `0` 野谓词 / `0` 孤岛 / `averageDegree = 7.0559`）；
+  - `node scripts/validate_vector_rerank_g8.mjs`（含 `T24-01` float64 边界复算）：**连续第六次三连全绿**（`G8.1 0/0`、`G8.2 13,917,203` 对余弦 `0` 错 [`b20FemaleMaxCosine = 0.7992`, `b22SameSlotMaxCosine = 0.8519`, `globalMaxCosine = 0.8976`]、`G8.3 0/0`）；
+  - `pnpm typecheck`、`pnpm lint:deps`（`349` 模块 / `1,748` 依赖 / `0` 违规）、`pnpm build:web`（`1,957` 模块、`8.11s`）、14 套后端/契约单测（`v4-pipeline` 7/7、`v24-vector-bridge` 10/10、`c1-realm` 16/16、`v22-hybrid-graph-vector` 8/8 [`activation_p95 = 4.763 ms`]、`v23-qwen3-reranker` 8/8、`v26-opening-role-position` 6/6、`v3-year-summary-crisis` 14/14、`v4-story-spines` 5/5、`s5` 23/23、`s6-api`、`context-assembly`、`batch1-front`、`dependencies` 6/6、`shared` 36/36，共 **170/170 通过**）及全部 21 套前端单测（**140/140 通过**）总计 **`310/310` 全绿**。
+- **下一里程碑（PR #29：`feat/v4-balanced-t26-relations-alignment`）只读审计已就绪**：
+  - 已完成 `T26-01` 与全库扫描：全库共有 `113` 名 `npc_core/npc_archetype` 带 `member_of -> sect_force` 边但 `faction_id IS NULL`（其中 `T26-01` 7 人精确归类为 `1` 伪装潜伏魔修必保 `null`、`1` 挂名外围、`5` 正式门徒），并检出部分魔道 NPC 的 `lore_relations.note` 残存前 V4 温和口径，将于 PR #29 系统分类核定与手写清洗。
 
 ## V4.0 阴阳平衡重建 · 阶段 5B 第三波 B ＋ 合片管线 M1–M4 加固（Milestone 11 · PR #27）交付事实（2027-01-01 · 20 并发 `< 200k` 一单即焚）
 

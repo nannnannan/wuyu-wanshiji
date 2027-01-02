@@ -6,6 +6,7 @@ import { compareText, expandPersona, parsePersona, personaNamecard, relationStag
   slicePersonaStatic } from '../../domain/lore/read/index.ts';
 import type { EntryLite, LoreView, PersonaSlice } from '../../domain/lore/read/index.ts';
 import { commitmentReminder } from '../../domain/memory/index.ts';
+import { formatActiveStoryArcPrompt, readDefaultStoryArcCatalog } from '../../domain/story-arcs/index.ts';
 import type { ContextDeps } from '../index.ts';
 import { activePath, currentInput, inactiveOverlay, isCanon, isNpc, publicReferenceAllowed, realmName } from '../activate/index.ts';
 import type { ActivationResult } from '../activate/index.ts';
@@ -693,6 +694,8 @@ export function assembleFrontLayout(req: ContextRequest, snap: ReadSnapshot, dep
       included.set(slot + ':' + id, chars(body));
     }
   }
+  const activeArcBlock = formatActiveStoryArcPrompt(readDefaultStoryArcCatalog(), snap.flags, view);
+  if (activeArcBlock) append('\n' + clean(activeArcBlock.trim(), 1));
   const newsLabels = { new: '刚送达', active: '仍有影响', archive: '历史归档' };
   const seenNews = new Set<string>();
   const rumors = [...brief.news, ...brief.ambience?.rumors.map((text) => ({ text, freshness: undefined })) ?? []];

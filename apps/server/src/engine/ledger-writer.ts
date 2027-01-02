@@ -8,13 +8,15 @@ import {
   InspectorSnapshotSchema, isPlaceCategory, publicPlayerDetail, realmVisibility, LoreIdSchema, mergeKind, MortalRegionSchema, NarratorBriefSchema, RegionSchema, ROLE_SPECS,
   contextUsage, CrisisConfigPatchSchema, CrisisDrawSchema, CrisisPatchSchema, ContextPreferencePatchSchema,
   DailyRestoreSchema, PresetPatchSchema, NarrativePresetConfigSchema, isBlankDay, DailySummaryGenerateSchema, DailySummaryPatchSchema, DailySummaryQuerySchema, yearAtSeason,
-  SCOPE_POLICY, SEASONS_PER_YEAR, YEAR_FLOW, YearStatusSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
+  SCOPE_POLICY, SEASONS_PER_YEAR, StoryArcPatchSchema, YEAR_FLOW, YearStatusSchema, SaveDetailSchema, SourceSchema, TurnStreamEventSchema,
 } from '@wuyu/shared';
 import type {
   ContextPreferencePatch, CrisisConfigPatch, CrisisDraw, CrisisPatch, DailySummary, DailySummaryGenerate, DailySummaryPatch,
-  DailySummaryQuery, DailyRestore, PresetPatch, PublicCrisisTemplate, RevisionGuard, MemoryTask, DynamicLorePatch, ObsessionPolarity,
+  DailySummaryQuery, DailyRestore, PresetPatch, PublicCrisisTemplate, PublicStoryArcTemplate, RevisionGuard, MemoryTask, DynamicLorePatch, ObsessionPolarity, StoryArcPatch,
 } from '@wuyu/shared';
 import { activeSignals, readCrises } from '../domain/crises/index.ts';
+import { planStoryArcTransition, projectSaveStoryArcs, projectSingleStoryArc } from '../domain/story-arcs/index.ts';
+import type { LoreView } from '../domain/lore/read/index.ts';
 import type { DailyEvidence } from '../domain/memory/index.ts';
 import { deliveredLetters, narrativePreset, npcPatches, readCastMemory, versionsForDay, activeSummary, managedEntries, preferences, summarizeDay, summaryLines, visibleSummaries } from '../domain/memory/index.ts';
 import { configureCrises, crisisActions, keepVersion, editSummary, refineSummary, saveSummary, setPreferences } from '../domain/state/write/index.ts';
@@ -725,6 +727,35 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       if (!ledger.change(item, CrisisPatchSchema.parse(patch))) throw new EngineError('invalid_stage', '危机阶段不能跳跃或倒退。');
       const next = ledger.current();
       return [...next.active, ...next.history].find((c) => c.id === crisisId)!;
+    });
+  }
+  function storyArcs(templates: readonly PublicStoryArcTemplate[], lore: Pick<LoreView, 'get'>) {
+    const active = head();
+    const branch = replay(active);
+    const game = branchPublicState(branch.state);
+    const activeCrisisTemplates = new Set(crises(branch.path, game.clock.year).active.map((c) => c.templateId));
+    return projectSaveStoryArcs(templates, game, branch.state.flags, activeCrisisTemplates, lore);
+  }
+  function patchStoryArc(arcId: string, patch: StoryArcPatch, templates: readonly PublicStoryArcTemplate[], lore: Pick<LoreView, 'get'>) {
+    const parsedPatch = StoryArcPatchSchema.parse(patch);
+    const template = templates.find((item) => item.id === arcId);
+    if (!template) throw new EngineError('story_arc_not_found', '没有找到这条故事脉络。', 404);
+    observe();
+    return db.transaction(() => {
+      const active = head();
+      const branch = replay(active);
+      const game = branchPublicState(branch.state);
+      const planned = planStoryArcTransition(template, branch.state.flags, parsedPatch, game.clock.year);
+      if (!planned.ok) throw new EngineError('invalid_story_arc_transition', '故事脉络当前阶段无法执行此变更。', 409);
+      const batch = deltaBatchFor({ ...branch, db, pathDeltas: branch.deltas, catalog, pace, at: at(),
+        nodeId: active, userNodeId: active, provenance: { kind: 'system', publicLore: true } });
+      const written = batch({ source: 'system', nodeId: active, ops: [...planned.ops] });
+      materializeDeltas(branch.state, written);
+      mergeView = undefined;
+      const next = replay(active);
+      const nextGame = branchPublicState(next.state);
+      const activeCrisisTemplates = new Set(crises(next.path, nextGame.clock.year).active.map((c) => c.templateId));
+      return projectSingleStoryArc(template, nextGame, next.state.flags, activeCrisisTemplates, lore);
     });
   }
   function listDaily(query: DailySummaryQuery = {}) {
@@ -2802,7 +2833,7 @@ export function openSaveWriter(file: string, options: WriterOptions, init?: Init
       const activeHeadId = head(), seq = lastSeq();
       return { ...readMaterializedLore(db), search: loreSearchAt(activeHeadId, seq), vectors: loreVectorsAt(activeHeadId, seq) };
     },
-    publicGameState, setArcVisibility, openFortuneArc, markFortuneArc,
+    publicGameState, setArcVisibility, openFortuneArc, markFortuneArc, storyArcs, patchStoryArc,
     mode: meta.mode,
     // Delivery receipts are save-wide. Only evidence supplied to characters or a journal is branch-local.
     jade: (threadId?: string) => readJade(db, threadId), chronicle: () => readChronicle(db, undefined, activePathIds()),

@@ -2,6 +2,7 @@ import { dailyRecord, formatPlayerPositioning, formatPublicPlayerPersona, player
 import type { CanonicalMessage, ContextRequest, InspectorSnapshot, PathNode, ReadSnapshot } from '@wuyu/shared';
 import { compareText } from '../../domain/lore/read/index.ts';
 import type { LoreView } from '../../domain/lore/read/index.ts';
+import { formatActiveStoryArcPrompt, readDefaultStoryArcCatalog } from '../../domain/story-arcs/index.ts';
 import { contextRegion, publicReferenceAllowed, realmName } from '../activate/index.ts';
 import type { ActivationCandidate } from '../activate/index.ts';
 import { chars, clipText } from '../budget/index.ts';
@@ -112,9 +113,11 @@ export function prepareLayout(
     ? '；地点' + tidy(values.location) + '；玩家境界' + values['player.realm'] : '';
   const background = profile.id==='narrator'&&snap.playerBook ? playerBookPrompt(snap.playerBook)
     :profile.id === 'narrator' || profile.id === 'tiandao_judge' ? formatPublicPlayerPersona(player) : '';
+  const arcHint = profile.id === 'narrator' ? formatActiveStoryArcPrompt(readDefaultStoryArcCatalog(), snap.flags, view) : '';
   put('inj_state_lore', 'C', '【当前状态，以此为准】' + tidy(values.era_year) + ' ' + values.season + '／' + values.solar_term
     + '／' + values.shichen + '；' + regions[contextRegion(req, snap, profile)] + stateTitle + '。\n'
-    + (background ? render(background, 'player-background', 1) + '\n' : ''));
+    + (background ? render(background, 'player-background', 1) + '\n' : '')
+    + (arcHint ? render(arcHint, 'story-arcs', 1) : ''));
   if (input !== '') put('user', 'D', render(input, 'user-input', 0), 'clip');
   const companion = director.interjections.length ? '；可插话：' + director.interjections.map(({ title }) => tidy(title)).join('、') : '';
   const directorText = profile.id === 'narrator' && director.main

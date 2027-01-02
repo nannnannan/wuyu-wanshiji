@@ -14,7 +14,8 @@ export type StoryRoutes = Pick<StoryEngine, 'createSave' | 'createOpening' | 'li
   | 'dynamicLore' | 'editDynamicLore' | 'deleteDynamicLore' | 'runLoreScribe' | 'updateObsession' | 'compilePlayerBook' | 'updatePlayerBook'
   | 'presets' | 'patchPresets' | 'castMemory' | 'memoryTasks' | 'dailyVersions' | 'restoreDaily' | 'promptLens' | 'previewLens'
   | 'codex' | 'codexDetail'
-  | 'retryMemory' | 'patchContextManagement' | 'crisisCatalog' | 'listCrises' | 'drawCrisis' | 'patchCrisisConfig' | 'patchCrisis'>;
+  | 'retryMemory' | 'patchContextManagement' | 'crisisCatalog' | 'listCrises' | 'drawCrisis' | 'patchCrisisConfig' | 'patchCrisis'
+  | 'storyArcCatalog' | 'listStoryArcs' | 'patchStoryArc'>;
 
 type AppOptions = Parameters<typeof createLocalRoutes>[0] & {
   diagnostics?: Diagnostics;
@@ -135,6 +136,12 @@ export function createApp(options: AppOptions) {
       ({ params, body }) => story.patchCrisisConfig(params.id, body)))
     .patch('/api/saves/:id/crises/:crisisId', jsonRoute('PATCH /api/saves/:id/crises/:crisisId',
       ({ params, body }) => story.patchCrisis(params.id, params.crisisId, body)))
+    .get('/api/story-arcs/catalog', jsonRoute('GET /api/story-arcs/catalog',
+      ({ query }) => story.storyArcCatalog(query)))
+    .get('/api/saves/:id/story-arcs', jsonRoute('GET /api/saves/:id/story-arcs',
+      ({ params }) => story.listStoryArcs(params.id)))
+    .patch('/api/saves/:id/story-arcs/:arcId', jsonRoute('PATCH /api/saves/:id/story-arcs/:arcId',
+      ({ params, body }) => story.patchStoryArc(params.id, params.arcId, body)))
     .get('/api/saves/:id/daily-summary-target', jsonRoute('GET /api/saves/:id/daily-summary-target',
       ({ params, query }) => story.dailySummaryTarget(params.id, query)))
     .get('/api/saves/:id/daily-summaries', jsonRoute('GET /api/saves/:id/daily-summaries',

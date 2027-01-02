@@ -9,5 +9,6 @@ export { Draw } from './Draw.tsx';
 export { poolNames, stages, tension, affects } from './crisis.ts';
 export { CastMemory, relationship } from './CastMemory.tsx';
 export { DynamicLore } from './DynamicLore.tsx';
+export { StoryArcs } from './StoryArcs.tsx';
 export { TaskQueue } from './TaskQueue.tsx';
 export { MarkedText } from './Versions.tsx';

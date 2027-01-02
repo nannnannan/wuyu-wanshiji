@@ -3,6 +3,9 @@ import {
   CrisisPatchSchema, CrisisStateSchema, PublicCrisisTemplateSchema, SaveCrisisSchema,
 } from './crises.ts';
 import {
+  PublicStoryArcCatalogItemSchema, SaveStoryArcSchema, SaveStoryArcStateSchema, StoryArcCatalogQuerySchema, StoryArcPatchSchema,
+} from './story-arcs.ts';
+import {
   ArchiveConflictSchema, RevisionGuardSchema, DailyTargetSchema, ContextManagementSchema, ContextPreferencePatchSchema, DailySummaryGenerateSchema, DailySummaryPatchSchema,
   DailySummaryQuerySchema, DailySummarySchema,
 } from './summaries.ts';
@@ -460,6 +463,9 @@ export const API_CONTRACTS = {
   'POST /api/saves/:id/crises/draw': { params: id, body: CrisisDrawSchema, response: CrisisDrawResultSchema },
   'PATCH /api/saves/:id/crises/config': { params: id, body: CrisisConfigPatchSchema, response: CrisisConfigSchema },
   'PATCH /api/saves/:id/crises/:crisisId': { params: id.extend({ crisisId: text }), body: CrisisPatchSchema, response: SaveCrisisSchema },
+  'GET /api/story-arcs/catalog': { query: StoryArcCatalogQuerySchema, response: z.array(PublicStoryArcCatalogItemSchema) },
+  'GET /api/saves/:id/story-arcs': { params: id, response: SaveStoryArcStateSchema },
+  'PATCH /api/saves/:id/story-arcs/:arcId': { params: id.extend({ arcId: text }), body: StoryArcPatchSchema, response: SaveStoryArcSchema },
   'GET /api/saves/:id/daily-summary-target': { params: id, query: DailySummaryQuerySchema.pick({ realDayKey: true, gameYear: true }), response: DailyTargetSchema },
   'GET /api/saves/:id/daily-summaries': { params: id, query: DailySummaryQuerySchema, response: z.array(DailySummarySchema) },
   'POST /api/saves/:id/daily-summaries': { params: id, body: DailySummaryGenerateSchema, response: DailySummarySchema },

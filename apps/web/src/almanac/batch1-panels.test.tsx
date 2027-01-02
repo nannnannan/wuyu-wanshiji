@@ -24,7 +24,7 @@ const empty={scope:'test',loading:false,reload(){}};
 const archive:Archive={
   saveId:'test',head:'head',key:'test',api:archiveApi('test'),journal:{...empty,data:{rows:[day],management}},
   newer:true,comparison:undefined,latest:undefined,markDirty(){},async compare(){},clearComparison(){},
-  crises:empty,catalog:empty,action:'',blocked:false,async refreshBranch(){},message:undefined,notify(){},
+  crises:empty,storyArcs:empty,catalog:empty,action:'',blocked:false,async refreshBranch(){},message:undefined,notify(){},
   async run(){return false;},reload(){},
 };
 const guard:EditGuard={changed:true,dirty(){},leave:()=>false};
